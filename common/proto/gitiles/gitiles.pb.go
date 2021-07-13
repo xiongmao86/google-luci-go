@@ -144,6 +144,52 @@ func (DownloadFileRequest_Format) EnumDescriptor() ([]byte, []int) {
 	return file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_rawDescGZIP(), []int{6, 0}
 }
 
+type DownloadDiffRequest_Format int32
+
+const (
+	DownloadDiffRequest_FormatInvalid DownloadDiffRequest_Format = 0
+	DownloadDiffRequest_TEXT          DownloadDiffRequest_Format = 1
+)
+
+// Enum value maps for DownloadDiffRequest_Format.
+var (
+	DownloadDiffRequest_Format_name = map[int32]string{
+		0: "FormatInvalid",
+		1: "TEXT",
+	}
+	DownloadDiffRequest_Format_value = map[string]int32{
+		"FormatInvalid": 0,
+		"TEXT":          1,
+	}
+)
+
+func (x DownloadDiffRequest_Format) Enum() *DownloadDiffRequest_Format {
+	p := new(DownloadDiffRequest_Format)
+	*p = x
+	return p
+}
+
+func (x DownloadDiffRequest_Format) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (DownloadDiffRequest_Format) Descriptor() protoreflect.EnumDescriptor {
+	return file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_enumTypes[2].Descriptor()
+}
+
+func (DownloadDiffRequest_Format) Type() protoreflect.EnumType {
+	return &file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_enumTypes[2]
+}
+
+func (x DownloadDiffRequest_Format) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use DownloadDiffRequest_Format.Descriptor instead.
+func (DownloadDiffRequest_Format) EnumDescriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_rawDescGZIP(), []int{8, 0}
+}
+
 // LogRequest is request message for Gitiles.Log rpc.
 type LogRequest struct {
 	state         protoimpl.MessageState
@@ -716,6 +762,128 @@ func (x *DownloadFileResponse) GetContents() string {
 	return ""
 }
 
+type DownloadDiffRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Gitiles project, e.g. "chromium/src" part in
+	// https://chromium.googlesource.com/chromium/src/+/master
+	// Required.
+	Project string `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	// The commit where to start the listing from.
+	// The value can be:
+	//   - a git revision as 40-char string or its prefix so long as its unique in repo.
+	//   - a ref such as "refs/heads/branch"
+	//   - a ref defined as n-th parent of R in the form "R~n".
+	//     For example, "master~2" or "deadbeef~1".
+	// Required.
+	Committish string `protobuf:"bytes,2,opt,name=committish,proto3" json:"committish,omitempty"`
+	// Format to download file in.
+	Format DownloadDiffRequest_Format `protobuf:"varint,3,opt,name=format,proto3,enum=gitiles.DownloadDiffRequest_Format" json:"format,omitempty"`
+}
+
+func (x *DownloadDiffRequest) Reset() {
+	*x = DownloadDiffRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[8]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *DownloadDiffRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadDiffRequest) ProtoMessage() {}
+
+func (x *DownloadDiffRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[8]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadDiffRequest.ProtoReflect.Descriptor instead.
+func (*DownloadDiffRequest) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *DownloadDiffRequest) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *DownloadDiffRequest) GetCommittish() string {
+	if x != nil {
+		return x.Committish
+	}
+	return ""
+}
+
+func (x *DownloadDiffRequest) GetFormat() DownloadDiffRequest_Format {
+	if x != nil {
+		return x.Format
+	}
+	return DownloadDiffRequest_FormatInvalid
+}
+
+type DownloadDiffResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Decoded contents of the diff.
+	Contents string `protobuf:"bytes,1,opt,name=contents,proto3" json:"contents,omitempty"`
+}
+
+func (x *DownloadDiffResponse) Reset() {
+	*x = DownloadDiffResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[9]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *DownloadDiffResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadDiffResponse) ProtoMessage() {}
+
+func (x *DownloadDiffResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[9]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadDiffResponse.ProtoReflect.Descriptor instead.
+func (*DownloadDiffResponse) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DownloadDiffResponse) GetContents() string {
+	if x != nil {
+		return x.Contents
+	}
+	return ""
+}
+
 type ProjectsRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -725,7 +893,7 @@ type ProjectsRequest struct {
 func (x *ProjectsRequest) Reset() {
 	*x = ProjectsRequest{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[8]
+		mi := &file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[10]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -738,7 +906,7 @@ func (x *ProjectsRequest) String() string {
 func (*ProjectsRequest) ProtoMessage() {}
 
 func (x *ProjectsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[8]
+	mi := &file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[10]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -751,7 +919,7 @@ func (x *ProjectsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectsRequest.ProtoReflect.Descriptor instead.
 func (*ProjectsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_rawDescGZIP(), []int{8}
+	return file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_rawDescGZIP(), []int{10}
 }
 
 type ProjectsResponse struct {
@@ -766,7 +934,7 @@ type ProjectsResponse struct {
 func (x *ProjectsResponse) Reset() {
 	*x = ProjectsResponse{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[9]
+		mi := &file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[11]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -779,7 +947,7 @@ func (x *ProjectsResponse) String() string {
 func (*ProjectsResponse) ProtoMessage() {}
 
 func (x *ProjectsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[9]
+	mi := &file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[11]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -792,7 +960,7 @@ func (x *ProjectsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectsResponse.ProtoReflect.Descriptor instead.
 func (*ProjectsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_rawDescGZIP(), []int{9}
+	return file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ProjectsResponse) GetProjects() []string {
@@ -876,35 +1044,54 @@ var file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_rawDesc = []byt
 	0x10, 0x01, 0x22, 0x32, 0x0a, 0x14, 0x44, 0x6f, 0x77, 0x6e, 0x6c, 0x6f, 0x61, 0x64, 0x46, 0x69,
 	0x6c, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x1a, 0x0a, 0x08, 0x63, 0x6f,
 	0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x63, 0x6f,
-	0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73, 0x22, 0x11, 0x0a, 0x0f, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63,
-	0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x22, 0x2e, 0x0a, 0x10, 0x50, 0x72, 0x6f,
-	0x6a, 0x65, 0x63, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x1a, 0x0a,
-	0x08, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x73, 0x18, 0x01, 0x20, 0x03, 0x28, 0x09, 0x52,
-	0x08, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x73, 0x32, 0xc6, 0x02, 0x0a, 0x07, 0x47, 0x69,
-	0x74, 0x69, 0x6c, 0x65, 0x73, 0x12, 0x32, 0x0a, 0x03, 0x4c, 0x6f, 0x67, 0x12, 0x13, 0x2e, 0x67,
-	0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x4c, 0x6f, 0x67, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x14, 0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x4c, 0x6f, 0x67, 0x52,
-	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12, 0x35, 0x0a, 0x04, 0x52, 0x65, 0x66,
-	0x73, 0x12, 0x14, 0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x52, 0x65, 0x66, 0x73,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x15, 0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65,
-	0x73, 0x2e, 0x52, 0x65, 0x66, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00,
-	0x12, 0x3e, 0x0a, 0x07, 0x41, 0x72, 0x63, 0x68, 0x69, 0x76, 0x65, 0x12, 0x17, 0x2e, 0x67, 0x69,
-	0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x41, 0x72, 0x63, 0x68, 0x69, 0x76, 0x65, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x18, 0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x41,
-	0x72, 0x63, 0x68, 0x69, 0x76, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00,
-	0x12, 0x4d, 0x0a, 0x0c, 0x44, 0x6f, 0x77, 0x6e, 0x6c, 0x6f, 0x61, 0x64, 0x46, 0x69, 0x6c, 0x65,
-	0x12, 0x1c, 0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x44, 0x6f, 0x77, 0x6e, 0x6c,
-	0x6f, 0x61, 0x64, 0x46, 0x69, 0x6c, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1d,
-	0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x44, 0x6f, 0x77, 0x6e, 0x6c, 0x6f, 0x61,
-	0x64, 0x46, 0x69, 0x6c, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12,
-	0x41, 0x0a, 0x08, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x73, 0x12, 0x18, 0x2e, 0x67, 0x69,
-	0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x73, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x19, 0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e,
-	0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
-	0x22, 0x00, 0x42, 0x2b, 0x5a, 0x29, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75,
-	0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x63, 0x6f, 0x6d, 0x6d, 0x6f,
-	0x6e, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x62,
-	0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73, 0x22, 0xb3, 0x01, 0x0a, 0x13, 0x44, 0x6f, 0x77, 0x6e, 0x6c,
+	0x6f, 0x61, 0x64, 0x44, 0x69, 0x66, 0x66, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x18,
+	0x0a, 0x07, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52,
+	0x07, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x12, 0x1e, 0x0a, 0x0a, 0x63, 0x6f, 0x6d, 0x6d,
+	0x69, 0x74, 0x74, 0x69, 0x73, 0x68, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0a, 0x63, 0x6f,
+	0x6d, 0x6d, 0x69, 0x74, 0x74, 0x69, 0x73, 0x68, 0x12, 0x3b, 0x0a, 0x06, 0x66, 0x6f, 0x72, 0x6d,
+	0x61, 0x74, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x23, 0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c,
+	0x65, 0x73, 0x2e, 0x44, 0x6f, 0x77, 0x6e, 0x6c, 0x6f, 0x61, 0x64, 0x44, 0x69, 0x66, 0x66, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x2e, 0x46, 0x6f, 0x72, 0x6d, 0x61, 0x74, 0x52, 0x06, 0x66,
+	0x6f, 0x72, 0x6d, 0x61, 0x74, 0x22, 0x25, 0x0a, 0x06, 0x46, 0x6f, 0x72, 0x6d, 0x61, 0x74, 0x12,
+	0x11, 0x0a, 0x0d, 0x46, 0x6f, 0x72, 0x6d, 0x61, 0x74, 0x49, 0x6e, 0x76, 0x61, 0x6c, 0x69, 0x64,
+	0x10, 0x00, 0x12, 0x08, 0x0a, 0x04, 0x54, 0x45, 0x58, 0x54, 0x10, 0x01, 0x22, 0x32, 0x0a, 0x14,
+	0x44, 0x6f, 0x77, 0x6e, 0x6c, 0x6f, 0x61, 0x64, 0x44, 0x69, 0x66, 0x66, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x1a, 0x0a, 0x08, 0x63, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73,
+	0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x63, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x73,
+	0x22, 0x11, 0x0a, 0x0f, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x22, 0x2e, 0x0a, 0x10, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x73, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x1a, 0x0a, 0x08, 0x70, 0x72, 0x6f, 0x6a, 0x65,
+	0x63, 0x74, 0x73, 0x18, 0x01, 0x20, 0x03, 0x28, 0x09, 0x52, 0x08, 0x70, 0x72, 0x6f, 0x6a, 0x65,
+	0x63, 0x74, 0x73, 0x32, 0x95, 0x03, 0x0a, 0x07, 0x47, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x12,
+	0x32, 0x0a, 0x03, 0x4c, 0x6f, 0x67, 0x12, 0x13, 0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73,
+	0x2e, 0x4c, 0x6f, 0x67, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x14, 0x2e, 0x67, 0x69,
+	0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x4c, 0x6f, 0x67, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x22, 0x00, 0x12, 0x35, 0x0a, 0x04, 0x52, 0x65, 0x66, 0x73, 0x12, 0x14, 0x2e, 0x67, 0x69,
+	0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x52, 0x65, 0x66, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x15, 0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x52, 0x65, 0x66, 0x73,
+	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12, 0x3e, 0x0a, 0x07, 0x41, 0x72,
+	0x63, 0x68, 0x69, 0x76, 0x65, 0x12, 0x17, 0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e,
+	0x41, 0x72, 0x63, 0x68, 0x69, 0x76, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x18,
+	0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x41, 0x72, 0x63, 0x68, 0x69, 0x76, 0x65,
+	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12, 0x4d, 0x0a, 0x0c, 0x44, 0x6f,
+	0x77, 0x6e, 0x6c, 0x6f, 0x61, 0x64, 0x46, 0x69, 0x6c, 0x65, 0x12, 0x1c, 0x2e, 0x67, 0x69, 0x74,
+	0x69, 0x6c, 0x65, 0x73, 0x2e, 0x44, 0x6f, 0x77, 0x6e, 0x6c, 0x6f, 0x61, 0x64, 0x46, 0x69, 0x6c,
+	0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1d, 0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c,
+	0x65, 0x73, 0x2e, 0x44, 0x6f, 0x77, 0x6e, 0x6c, 0x6f, 0x61, 0x64, 0x46, 0x69, 0x6c, 0x65, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12, 0x4d, 0x0a, 0x0c, 0x44, 0x6f, 0x77,
+	0x6e, 0x6c, 0x6f, 0x61, 0x64, 0x44, 0x69, 0x66, 0x66, 0x12, 0x1c, 0x2e, 0x67, 0x69, 0x74, 0x69,
+	0x6c, 0x65, 0x73, 0x2e, 0x44, 0x6f, 0x77, 0x6e, 0x6c, 0x6f, 0x61, 0x64, 0x44, 0x69, 0x66, 0x66,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1d, 0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65,
+	0x73, 0x2e, 0x44, 0x6f, 0x77, 0x6e, 0x6c, 0x6f, 0x61, 0x64, 0x44, 0x69, 0x66, 0x66, 0x52, 0x65,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12, 0x41, 0x0a, 0x08, 0x50, 0x72, 0x6f, 0x6a,
+	0x65, 0x63, 0x74, 0x73, 0x12, 0x18, 0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x50,
+	0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x19,
+	0x2e, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x2e, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74,
+	0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x42, 0x2b, 0x5a, 0x29, 0x67,
+	0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c,
+	0x75, 0x63, 0x69, 0x2f, 0x63, 0x6f, 0x6d, 0x6d, 0x6f, 0x6e, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f,
+	0x2f, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -919,44 +1106,50 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_rawDescGZIP() 
 	return file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_goTypes = []interface{}{
 	(ArchiveRequest_Format)(0),      // 0: gitiles.ArchiveRequest.Format
 	(DownloadFileRequest_Format)(0), // 1: gitiles.DownloadFileRequest.Format
-	(*LogRequest)(nil),              // 2: gitiles.LogRequest
-	(*LogResponse)(nil),             // 3: gitiles.LogResponse
-	(*RefsRequest)(nil),             // 4: gitiles.RefsRequest
-	(*RefsResponse)(nil),            // 5: gitiles.RefsResponse
-	(*ArchiveRequest)(nil),          // 6: gitiles.ArchiveRequest
-	(*ArchiveResponse)(nil),         // 7: gitiles.ArchiveResponse
-	(*DownloadFileRequest)(nil),     // 8: gitiles.DownloadFileRequest
-	(*DownloadFileResponse)(nil),    // 9: gitiles.DownloadFileResponse
-	(*ProjectsRequest)(nil),         // 10: gitiles.ProjectsRequest
-	(*ProjectsResponse)(nil),        // 11: gitiles.ProjectsResponse
-	nil,                             // 12: gitiles.RefsResponse.RevisionsEntry
-	(*git.Commit)(nil),              // 13: git.Commit
+	(DownloadDiffRequest_Format)(0), // 2: gitiles.DownloadDiffRequest.Format
+	(*LogRequest)(nil),              // 3: gitiles.LogRequest
+	(*LogResponse)(nil),             // 4: gitiles.LogResponse
+	(*RefsRequest)(nil),             // 5: gitiles.RefsRequest
+	(*RefsResponse)(nil),            // 6: gitiles.RefsResponse
+	(*ArchiveRequest)(nil),          // 7: gitiles.ArchiveRequest
+	(*ArchiveResponse)(nil),         // 8: gitiles.ArchiveResponse
+	(*DownloadFileRequest)(nil),     // 9: gitiles.DownloadFileRequest
+	(*DownloadFileResponse)(nil),    // 10: gitiles.DownloadFileResponse
+	(*DownloadDiffRequest)(nil),     // 11: gitiles.DownloadDiffRequest
+	(*DownloadDiffResponse)(nil),    // 12: gitiles.DownloadDiffResponse
+	(*ProjectsRequest)(nil),         // 13: gitiles.ProjectsRequest
+	(*ProjectsResponse)(nil),        // 14: gitiles.ProjectsResponse
+	nil,                             // 15: gitiles.RefsResponse.RevisionsEntry
+	(*git.Commit)(nil),              // 16: git.Commit
 }
 var file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_depIdxs = []int32{
-	13, // 0: gitiles.LogResponse.log:type_name -> git.Commit
-	12, // 1: gitiles.RefsResponse.revisions:type_name -> gitiles.RefsResponse.RevisionsEntry
+	16, // 0: gitiles.LogResponse.log:type_name -> git.Commit
+	15, // 1: gitiles.RefsResponse.revisions:type_name -> gitiles.RefsResponse.RevisionsEntry
 	0,  // 2: gitiles.ArchiveRequest.format:type_name -> gitiles.ArchiveRequest.Format
 	1,  // 3: gitiles.DownloadFileRequest.format:type_name -> gitiles.DownloadFileRequest.Format
-	2,  // 4: gitiles.Gitiles.Log:input_type -> gitiles.LogRequest
-	4,  // 5: gitiles.Gitiles.Refs:input_type -> gitiles.RefsRequest
-	6,  // 6: gitiles.Gitiles.Archive:input_type -> gitiles.ArchiveRequest
-	8,  // 7: gitiles.Gitiles.DownloadFile:input_type -> gitiles.DownloadFileRequest
-	10, // 8: gitiles.Gitiles.Projects:input_type -> gitiles.ProjectsRequest
-	3,  // 9: gitiles.Gitiles.Log:output_type -> gitiles.LogResponse
-	5,  // 10: gitiles.Gitiles.Refs:output_type -> gitiles.RefsResponse
-	7,  // 11: gitiles.Gitiles.Archive:output_type -> gitiles.ArchiveResponse
-	9,  // 12: gitiles.Gitiles.DownloadFile:output_type -> gitiles.DownloadFileResponse
-	11, // 13: gitiles.Gitiles.Projects:output_type -> gitiles.ProjectsResponse
-	9,  // [9:14] is the sub-list for method output_type
-	4,  // [4:9] is the sub-list for method input_type
-	4,  // [4:4] is the sub-list for extension type_name
-	4,  // [4:4] is the sub-list for extension extendee
-	0,  // [0:4] is the sub-list for field type_name
+	2,  // 4: gitiles.DownloadDiffRequest.format:type_name -> gitiles.DownloadDiffRequest.Format
+	3,  // 5: gitiles.Gitiles.Log:input_type -> gitiles.LogRequest
+	5,  // 6: gitiles.Gitiles.Refs:input_type -> gitiles.RefsRequest
+	7,  // 7: gitiles.Gitiles.Archive:input_type -> gitiles.ArchiveRequest
+	9,  // 8: gitiles.Gitiles.DownloadFile:input_type -> gitiles.DownloadFileRequest
+	11, // 9: gitiles.Gitiles.DownloadDiff:input_type -> gitiles.DownloadDiffRequest
+	13, // 10: gitiles.Gitiles.Projects:input_type -> gitiles.ProjectsRequest
+	4,  // 11: gitiles.Gitiles.Log:output_type -> gitiles.LogResponse
+	6,  // 12: gitiles.Gitiles.Refs:output_type -> gitiles.RefsResponse
+	8,  // 13: gitiles.Gitiles.Archive:output_type -> gitiles.ArchiveResponse
+	10, // 14: gitiles.Gitiles.DownloadFile:output_type -> gitiles.DownloadFileResponse
+	12, // 15: gitiles.Gitiles.DownloadDiff:output_type -> gitiles.DownloadDiffResponse
+	14, // 16: gitiles.Gitiles.Projects:output_type -> gitiles.ProjectsResponse
+	11, // [11:17] is the sub-list for method output_type
+	5,  // [5:11] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() }
@@ -1062,7 +1255,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ProjectsRequest); i {
+			switch v := v.(*DownloadDiffRequest); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -1074,6 +1267,30 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*DownloadDiffResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ProjectsRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*ProjectsResponse); i {
 			case 0:
 				return &v.state
@@ -1091,8 +1308,8 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_rawDesc,
-			NumEnums:      2,
-			NumMessages:   11,
+			NumEnums:      3,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
@@ -1132,6 +1349,8 @@ type GitilesClient interface {
 	Archive(ctx context.Context, in *ArchiveRequest, opts ...grpc.CallOption) (*ArchiveResponse, error)
 	// DownloadFile retrieves a file from the project.
 	DownloadFile(ctx context.Context, in *DownloadFileRequest, opts ...grpc.CallOption) (*DownloadFileResponse, error)
+	// DownloadDiff retrives a diff of a revision from the project.
+	DownloadDiff(ctx context.Context, in *DownloadDiffRequest, opts ...grpc.CallOption) (*DownloadDiffResponse, error)
 	// Projects retrieves list of available Gitiles projects
 	Projects(ctx context.Context, in *ProjectsRequest, opts ...grpc.CallOption) (*ProjectsResponse, error)
 }
@@ -1173,6 +1392,15 @@ func (c *gitilesPRPCClient) Archive(ctx context.Context, in *ArchiveRequest, opt
 func (c *gitilesPRPCClient) DownloadFile(ctx context.Context, in *DownloadFileRequest, opts ...grpc.CallOption) (*DownloadFileResponse, error) {
 	out := new(DownloadFileResponse)
 	err := c.client.Call(ctx, "gitiles.Gitiles", "DownloadFile", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gitilesPRPCClient) DownloadDiff(ctx context.Context, in *DownloadDiffRequest, opts ...grpc.CallOption) (*DownloadDiffResponse, error) {
+	out := new(DownloadDiffResponse)
+	err := c.client.Call(ctx, "gitiles.Gitiles", "DownloadDiff", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1232,6 +1460,15 @@ func (c *gitilesClient) DownloadFile(ctx context.Context, in *DownloadFileReques
 	return out, nil
 }
 
+func (c *gitilesClient) DownloadDiff(ctx context.Context, in *DownloadDiffRequest, opts ...grpc.CallOption) (*DownloadDiffResponse, error) {
+	out := new(DownloadDiffResponse)
+	err := c.cc.Invoke(ctx, "/gitiles.Gitiles/DownloadDiff", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *gitilesClient) Projects(ctx context.Context, in *ProjectsRequest, opts ...grpc.CallOption) (*ProjectsResponse, error) {
 	out := new(ProjectsResponse)
 	err := c.cc.Invoke(ctx, "/gitiles.Gitiles/Projects", in, out, opts...)
@@ -1256,6 +1493,8 @@ type GitilesServer interface {
 	Archive(context.Context, *ArchiveRequest) (*ArchiveResponse, error)
 	// DownloadFile retrieves a file from the project.
 	DownloadFile(context.Context, *DownloadFileRequest) (*DownloadFileResponse, error)
+	// DownloadDiff retrives a diff of a revision from the project.
+	DownloadDiff(context.Context, *DownloadDiffRequest) (*DownloadDiffResponse, error)
 	// Projects retrieves list of available Gitiles projects
 	Projects(context.Context, *ProjectsRequest) (*ProjectsResponse, error)
 }
@@ -1275,6 +1514,9 @@ func (*UnimplementedGitilesServer) Archive(context.Context, *ArchiveRequest) (*A
 }
 func (*UnimplementedGitilesServer) DownloadFile(context.Context, *DownloadFileRequest) (*DownloadFileResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DownloadFile not implemented")
+}
+func (*UnimplementedGitilesServer) DownloadDiff(context.Context, *DownloadDiffRequest) (*DownloadDiffResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DownloadDiff not implemented")
 }
 func (*UnimplementedGitilesServer) Projects(context.Context, *ProjectsRequest) (*ProjectsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Projects not implemented")
@@ -1356,6 +1598,24 @@ func _Gitiles_DownloadFile_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Gitiles_DownloadDiff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DownloadDiffRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GitilesServer).DownloadDiff(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gitiles.Gitiles/DownloadDiff",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GitilesServer).DownloadDiff(ctx, req.(*DownloadDiffRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Gitiles_Projects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ProjectsRequest)
 	if err := dec(in); err != nil {
@@ -1393,6 +1653,10 @@ var _Gitiles_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DownloadFile",
 			Handler:    _Gitiles_DownloadFile_Handler,
+		},
+		{
+			MethodName: "DownloadDiff",
+			Handler:    _Gitiles_DownloadDiff_Handler,
 		},
 		{
 			MethodName: "Projects",
