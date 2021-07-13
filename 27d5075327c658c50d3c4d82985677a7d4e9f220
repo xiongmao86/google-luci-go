@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a7e5683_486f2591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T17:01:49Z",
+      "side": 1,
+      "message": "SGTM 😊 This does look like a fun thing to do.\n\nBtw, #3 idea which evolves on #2, and should work fine unless LUCI is used by 1000s of projects with lots of repos:\n\u003d\u003d\u003d 3 \u003d\u003d\u003d\nstore entities with ID \u003d shard(hash(host/repo)) each containing semantically a set of LUCI projects: \n  [(LUCI project, [cfg_group_id, [host/repo, [include_regexp], [exclude_regexp]]])]\n- The writer\u0027s only extra code is to keep other LUCI projects.\n- The reader now has to filter all all un-interesting host/repos, so more CPU in CV.\n+++ major pro is reader loads exactly 1 entity by ID, no need to query. Given how rarely this changes, most calls will be served by Redis! Thus, less CPU for Datastore.\n\nOverall, i think this will have the same amount of code as the current gobmap.\n\u003d\u003d\u003d 3 \u003d\u003d\u003d",
+      "parentUuid": "c6160bbd_0bce2a0f",
+      "revId": "27d5075327c658c50d3c4d82985677a7d4e9f220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e28d0ca_cb94f22f",
