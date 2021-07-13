@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e4368d_e33089be",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T17:41:06Z",
+      "side": 1,
+      "message": "hm, i don\u0027t grasp how it can work -- b.Proto isn\u0027t assigned yet, isn\u0027t it nil? So, what\u0027s the point of taking address of memory where nil is stored?\n\nUpdate: ah, i see. b.Proto is stored as a value, not a pointer 😞\nCan you add a comment here and on L338 to help future readers familiar with Go Proto usage standard, which BB model code doesn\u0027t follow?",
+      "range": {
+        "startLine": 331,
+        "startChar": 22,
+        "endLine": 331,
+        "endChar": 29
+      },
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbc0a0d_e041ed63",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T17:41:06Z",
+      "side": 1,
+      "message": "reduce latency + efficiency: Get bcks and bldrs in the same Datastore RPC (assuming there aren\u0027t 100s of these in practice)",
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c904709_2598fac4",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T17:41:06Z",
+      "side": 1,
+      "message": "👍 very helpful.",
+      "range": {
+        "startLine": 354,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 69
+      },
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c075b65_9ec225c0",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T17:41:06Z",
+      "side": 1,
+      "message": "shouldn\u0027t this have grpc code NotFound and/or InvalidArgument? (same for other errors in this func)",
+      "range": {
+        "startLine": 366,
+        "startChar": 22,
+        "endLine": 366,
+        "endChar": 73
+      },
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca574553_54421884",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T17:41:06Z",
+      "side": 1,
+      "message": "not specific enough. Any error listing the full name of the Builder would pass this test.",
+      "range": {
+        "startLine": 110,
+        "startChar": 27,
+        "endLine": 110,
+        "endChar": 34
+      },
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21673647_3171240a",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T17:41:06Z",
+      "side": 1,
+      "message": "Is this what the BB user will see as well? If so, it seems un-actionable.\nAlso, what error code will user get? Why is it not asserted?",
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3689a38e_ed05e905",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T17:41:06Z",
+      "side": 1,
+      "message": "Is there a test for legacy + modern builder in the same scheduleBuilds() call?\n\nRational: catch future refactorings that may accidentally handle singular `err` from datastore.Get when 1 entity loaded just fine but another failed with not found.",
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a234aa_4d0c4f2f",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4119,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T17:41:06Z",
+      "side": 1,
+      "message": "curious, is this actually correct behavior?",
+      "range": {
+        "startLine": 4119,
+        "startChar": 17,
+        "endLine": 4119,
+        "endChar": 35
+      },
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
