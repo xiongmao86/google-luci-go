@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ad37d8_2a07f451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T19:26:41Z",
+      "side": 1,
+      "message": "IGTM % concern about information leakage via error strings. If there is leakage, i\u0027m ok with correcting it in a follow up CL to keep this one focused on leagcy.",
+      "revId": "57fbdf8fc352d6ffd7db4ba81f49417bf929bcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ba7ca7_126e4e63",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T19:26:41Z",
+      "side": 1,
+      "message": "this may leak information about bucket existence if lack of READ access to a bucket results in a different error.\n1. Is there a test to assert this?\n2. Is there a leak?\n\n(same for builder not found below)",
+      "revId": "57fbdf8fc352d6ffd7db4ba81f49417bf929bcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e9e73f_87cabc69",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T19:26:41Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 679,
+        "startChar": 0,
+        "endLine": 688,
+        "endChar": 7
+      },
+      "revId": "57fbdf8fc352d6ffd7db4ba81f49417bf929bcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
