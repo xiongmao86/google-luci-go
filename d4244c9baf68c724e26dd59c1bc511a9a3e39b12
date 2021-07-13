@@ -16,6 +16,24 @@
       "message": "What\u0027s the difference?",
       "revId": "d4244c9baf68c724e26dd59c1bc511a9a3e39b12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23924b5_1dbd67d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-13T23:16:10Z",
+      "side": 1,
+      "message": "Practically nothing. I didn\u0027t realize some of the functions return int64, and some others return float64.\n\n- func (d Duration) Microseconds() int64\n- func (d Duration) Milliseconds() int64\n- func (d Duration) Minutes() float64\n- func (d Duration) Nanoseconds() int64\n- func (d Duration) Seconds() float64\n\nI\u0027d still like to land this CL for the following reason.\n\n1) grpcmon.server.go is using Nanoseconds() / 1e6. It rounds off nanosecond precision. It shouldn\u0027t make any meaningful difference in most chops applications, but just for consistency?\n2) Nanoseconds()/1e6 is how Milliseconds() is implemented. Maybe, we don\u0027t need the Andrii\u0027s TODO, if we just use Nanoseconds()/1e6?",
+      "parentUuid": "0c52286f_441e1282",
+      "revId": "d4244c9baf68c724e26dd59c1bc511a9a3e39b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
