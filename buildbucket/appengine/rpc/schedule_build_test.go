@@ -64,27 +64,66 @@ func TestScheduleBuild(t *testing.T) {
 				Name: "builder 2",
 			},
 		}), ShouldBeNil)
-		So(datastore.Put(ctx, &model.Builder{
-			Parent: model.BucketKey(ctx, "project", "bucket 2"),
-			ID:     "builder 1",
-			Config: pb.Builder{
-				Name: "builder 1",
+
+		So(datastore.Put(ctx, &model.Bucket{
+			Parent: model.ProjectKey(ctx, "project"),
+			ID:     "bucket 1",
+			Proto: pb.Bucket{
+				Name:     "bucket 1",
+				Swarming: &pb.Swarming{},
+			},
+		}), ShouldBeNil)
+		So(datastore.Put(ctx, &model.Bucket{
+			Parent: model.ProjectKey(ctx, "project"),
+			ID:     "bucket 2",
+			Proto: pb.Bucket{
+				Name: "bucket 2",
 			},
 		}), ShouldBeNil)
 
-		Convey("not found", func() {
+		Convey("bucket not found", func() {
 			reqs := []*pb.ScheduleBuildRequest{
 				{
 					Builder: &pb.BuilderID{
 						Project: "project",
-						Bucket:  "bucket",
-						Builder: "builder",
+						Bucket:  "bucket 3",
+						Builder: "builder 1",
 					},
 				},
 			}
 			bldrs, err := fetchBuilderConfigs(ctx, reqs)
-			So(err, ShouldErrLike, "no such entity")
+			So(err, ShouldErrLike, "bucket")
 			So(bldrs, ShouldBeNil)
+		})
+
+		Convey("builder not found", func() {
+			reqs := []*pb.ScheduleBuildRequest{
+				{
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket 1",
+						Builder: "builder 3",
+					},
+				},
+			}
+			bldrs, err := fetchBuilderConfigs(ctx, reqs)
+			So(err, ShouldErrLike, "builder")
+			So(bldrs, ShouldBeNil)
+		})
+
+		Convey("legacy", func() {
+			reqs := []*pb.ScheduleBuildRequest{
+				{
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket 2",
+						Builder: "builder 1",
+					},
+				},
+			}
+			bldrs, err := fetchBuilderConfigs(ctx, reqs)
+			So(err, ShouldBeNil)
+			So(bldrs["project/bucket 2"]["builder 1"], ShouldBeNil)
 		})
 
 		Convey("one", func() {
@@ -136,9 +175,7 @@ func TestScheduleBuild(t *testing.T) {
 			So(bldrs["project/bucket 1"]["builder 2"], ShouldResembleProto, &pb.Builder{
 				Name: "builder 2",
 			})
-			So(bldrs["project/bucket 2"]["builder 1"], ShouldResembleProto, &pb.Builder{
-				Name: "builder 1",
-			})
+			So(bldrs["project/bucket 2"]["builder 1"], ShouldBeNil)
 		})
 	})
 
@@ -278,24 +315,109 @@ func TestScheduleBuild(t *testing.T) {
 		}
 
 		Convey("builder not found", func() {
-			req := &pb.ScheduleBuildRequest{
-				Builder: &pb.BuilderID{
-					Project: "project",
-					Bucket:  "bucket",
-					Builder: "builder",
-				},
-			}
+			Convey("error", func() {
+				req := &pb.ScheduleBuildRequest{
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+				}
 
-			blds, err := scheduleBuilds(ctx, req)
-			So(err, ShouldErrLike, "error fetching builders")
-			So(blds, ShouldBeNil)
-			So(sch.Tasks(), ShouldBeEmpty)
+				blds, err := scheduleBuilds(ctx, req)
+				So(err, ShouldErrLike, "error fetching builders")
+				So(blds, ShouldBeNil)
+				So(sch.Tasks(), ShouldBeEmpty)
+			})
+
+			Convey("legacy", func() {
+				So(datastore.Put(ctx, &model.Bucket{
+					Parent: model.ProjectKey(ctx, "project"),
+					ID:     "bucket",
+					Proto: pb.Bucket{
+						Name: "bucket",
+					},
+				}), ShouldBeNil)
+				req := &pb.ScheduleBuildRequest{
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					DryRun: true,
+				}
+
+				blds, err := scheduleBuilds(ctx, req)
+				So(err, ShouldBeNil)
+				So(stripProtos(blds), ShouldResembleProto, []*pb.Build{
+					{
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "bucket",
+							Builder: "builder",
+						},
+						Exe: &pb.Executable{
+							Cmd: []string{"recipes"},
+						},
+						ExecutionTimeout: &durationpb.Duration{
+							Seconds: 10800,
+						},
+						GracePeriod: &durationpb.Duration{
+							Seconds: 30,
+						},
+						Infra: &pb.BuildInfra{
+							Buildbucket: &pb.BuildInfra_Buildbucket{},
+							Logdog: &pb.BuildInfra_LogDog{
+								Project: "project",
+							},
+							Resultdb: &pb.BuildInfra_ResultDB{
+								Hostname: "rdbHost",
+							},
+							Swarming: &pb.BuildInfra_Swarming{
+								Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+									{
+										Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
+										Path: "builder",
+										WaitForWarmCache: &durationpb.Duration{
+											Seconds: 240,
+										},
+									},
+								},
+								Priority: 30,
+							},
+						},
+						Input: &pb.Build_Input{
+							Properties: &structpb.Struct{},
+						},
+						SchedulingTimeout: &durationpb.Duration{
+							Seconds: 21600,
+						},
+						Tags: []*pb.StringPair{
+							{
+								Key:   "builder",
+								Value: "builder",
+							},
+						},
+					},
+				})
+				So(sch.Tasks(), ShouldBeEmpty)
+			})
 		})
 
 		Convey("dry run", func() {
 			So(datastore.Put(ctx, &model.Builder{
 				Parent: model.BucketKey(ctx, "project", "bucket"),
 				ID:     "builder",
+				Config: pb.Builder{
+					Name: "builder",
+				},
+			}), ShouldBeNil)
+			So(datastore.Put(ctx, &model.Bucket{
+				Parent: model.ProjectKey(ctx, "project"),
+				ID:     "bucket",
+				Proto: pb.Bucket{
+					Name: "bucket",
+				},
 			}), ShouldBeNil)
 
 			Convey("mixed", func() {
@@ -426,6 +548,16 @@ func TestScheduleBuild(t *testing.T) {
 			So(datastore.Put(ctx, &model.Builder{
 				Parent: model.BucketKey(ctx, "project", "bucket"),
 				ID:     "builder",
+				Config: pb.Builder{
+					Name: "builder",
+				},
+			}), ShouldBeNil)
+			So(datastore.Put(ctx, &model.Bucket{
+				Parent: model.ProjectKey(ctx, "project"),
+				ID:     "bucket",
+				Proto: pb.Bucket{
+					Name: "bucket",
+				},
 			}), ShouldBeNil)
 
 			blds, err := scheduleBuilds(ctx, req)
@@ -560,6 +692,16 @@ func TestScheduleBuild(t *testing.T) {
 			So(datastore.Put(ctx, &model.Builder{
 				Parent: model.BucketKey(ctx, "project", "bucket"),
 				ID:     "builder",
+				Config: pb.Builder{
+					Name: "builder",
+				},
+			}), ShouldBeNil)
+			So(datastore.Put(ctx, &model.Bucket{
+				Parent: model.ProjectKey(ctx, "project"),
+				ID:     "bucket",
+				Proto: pb.Bucket{
+					Name: "bucket",
+				},
 			}), ShouldBeNil)
 
 			blds, err := scheduleBuilds(ctx, reqs...)
@@ -3941,6 +4083,45 @@ func TestScheduleBuild(t *testing.T) {
 				So(sch.Tasks(), ShouldBeEmpty)
 			})
 
+			Convey("legacy", func() {
+				So(datastore.Put(ctx, &model.Bucket{
+					ID:     "bucket",
+					Parent: model.ProjectKey(ctx, "project"),
+					Proto: pb.Bucket{
+						Acls: []*pb.Acl{
+							{
+								Identity: "user:caller@example.com",
+								Role:     pb.Acl_SCHEDULER,
+							},
+						},
+						Name: "bucket",
+					},
+				}), ShouldBeNil)
+				req := &pb.ScheduleBuildRequest{
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+				}
+
+				rsp, err := srv.ScheduleBuild(ctx, req)
+				So(err, ShouldBeNil)
+				So(rsp, ShouldResembleProto, &pb.Build{
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					CreatedBy:  "user:caller@example.com",
+					CreateTime: timestamppb.New(testclock.TestRecentTimeUTC),
+					Id:         9021868963221667745,
+					Input:      &pb.Build_Input{},
+					Status:     pb.Status_SCHEDULED,
+				})
+				So(sch.Tasks(), ShouldHaveLength, 1)
+			})
+
 			Convey("ok", func() {
 				So(datastore.Put(ctx, &model.Bucket{
 					ID:     "bucket",
@@ -3952,6 +4133,8 @@ func TestScheduleBuild(t *testing.T) {
 								Role:     pb.Acl_SCHEDULER,
 							},
 						},
+						Name:     "bucket",
+						Swarming: &pb.Swarming{},
 					},
 				}), ShouldBeNil)
 				req := &pb.ScheduleBuildRequest{
@@ -3973,6 +4156,9 @@ func TestScheduleBuild(t *testing.T) {
 					So(datastore.Put(ctx, &model.Builder{
 						Parent: model.BucketKey(ctx, "project", "bucket"),
 						ID:     "builder",
+						Config: pb.Builder{
+							Name: "builder",
+						},
 					}), ShouldBeNil)
 					So(datastore.Put(ctx, &model.Build{
 						ID: 9021868963221667745,
@@ -3998,6 +4184,7 @@ func TestScheduleBuild(t *testing.T) {
 						ID:     "builder",
 						Config: pb.Builder{
 							BuildNumbers: pb.Toggle_YES,
+							Name:         "builder",
 						},
 					}), ShouldBeNil)
 
@@ -4031,6 +4218,9 @@ func TestScheduleBuild(t *testing.T) {
 					So(datastore.Put(ctx, &model.Builder{
 						Parent: model.BucketKey(ctx, "project", "bucket"),
 						ID:     "builder",
+						Config: pb.Builder{
+							Name: "builder",
+						},
 					}), ShouldBeNil)
 
 					Convey("deduplication", func() {
@@ -4150,6 +4340,8 @@ func TestScheduleBuild(t *testing.T) {
 								Role:     pb.Acl_SCHEDULER,
 							},
 						},
+						Name:     "bucket",
+						Swarming: &pb.Swarming{},
 					},
 				}), ShouldBeNil)
 				So(datastore.Put(ctx, &model.Build{
@@ -4180,6 +4372,7 @@ func TestScheduleBuild(t *testing.T) {
 						ID:     "builder",
 						Config: pb.Builder{
 							BuildNumbers: pb.Toggle_YES,
+							Name:         "builder",
 						},
 					}), ShouldBeNil)
 
