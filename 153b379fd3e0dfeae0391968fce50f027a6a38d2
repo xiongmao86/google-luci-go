@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb50b605_e6c7facb",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-13T22:16:42Z",
+      "side": 1,
+      "message": "https://crrev.com/c/3024476/2",
+      "parentUuid": "964a593a_6596aa28",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 22
+      },
+      "revId": "153b379fd3e0dfeae0391968fce50f027a6a38d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6703d567_80775b02",
