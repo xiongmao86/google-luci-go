@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1dd2830_fa4aa041",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-13T21:38:23Z",
+      "side": 1,
+      "message": "It looks like it would take a lot more post-processing to take the output of the get-diff operation to actually patch a file.",
+      "parentUuid": "655a28c8_e60452b1",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "153b379fd3e0dfeae0391968fce50f027a6a38d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "964a593a_6596aa28",
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d03546c_71139786",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-13T21:38:23Z",
+      "side": 1,
+      "message": "Bad copy-paste sorry. Updated it.",
+      "parentUuid": "6703d567_80775b02",
+      "range": {
+        "startLine": 206,
+        "startChar": 27,
+        "endLine": 206,
+        "endChar": 50
+      },
+      "revId": "153b379fd3e0dfeae0391968fce50f027a6a38d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06844ad0_cac452f4",
@@ -83,6 +131,30 @@
       "writtenOn": "2021-07-13T20:39:06Z",
       "side": 1,
       "message": "I believe you\u0027ve copy-pasted from above. Per above comment i just posted, I think this isn\u0027t necessary.",
+      "range": {
+        "startLine": 215,
+        "startChar": 3,
+        "endLine": 220,
+        "endChar": 22
+      },
+      "revId": "153b379fd3e0dfeae0391968fce50f027a6a38d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c280da09_b539423d",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-13T21:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06844ad0_cac452f4",
       "range": {
         "startLine": 215,
         "startChar": 3,
