@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdc53ab_fd2fe9c7",
+        "filename": "lucicfg/examples/02-ci-and-try/generated/cr-buildbucket.cfg",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-13T21:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69bdcf1f_55cc4141",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "464e781cf5ac8b5c2359c84d1047d790319670f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6762a3bf_8f6cd6a0",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-07-13T21:34:11Z",
       "side": 1,
       "message": "nit: not needed, go can derive the type",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 34
+      },
+      "revId": "464e781cf5ac8b5c2359c84d1047d790319670f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ed2bb0_09304a57",
+        "filename": "starlark/starlarkproto/functions.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-13T21:51:21Z",
+      "side": 1,
+      "message": "Don\u0027t know why I thought I needed that.",
+      "parentUuid": "6762a3bf_8f6cd6a0",
       "range": {
         "startLine": 55,
         "startChar": 16,
