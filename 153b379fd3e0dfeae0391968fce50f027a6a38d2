@@ -22,6 +22,75 @@
       },
       "revId": "153b379fd3e0dfeae0391968fce50f027a6a38d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964a593a_6596aa28",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T20:39:06Z",
+      "side": 1,
+      "message": "I might have stamped this in the past, but I\u0027m smarter now: this should be deleted, because the content is decoded anyways, so FORMAT is impl. deatil that shouldn\u0027t be part of API.\n\nFeel free to add // TODO(tandrii): delete this...",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 22
+      },
+      "revId": "153b379fd3e0dfeae0391968fce50f027a6a38d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6703d567_80775b02",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T20:39:06Z",
+      "side": 1,
+      "message": "wait, if it\u0027s a diff, where is the commit range to produce diff?\nOr is your API targeting diff for exactly 1 commit only?",
+      "range": {
+        "startLine": 206,
+        "startChar": 27,
+        "endLine": 206,
+        "endChar": 50
+      },
+      "revId": "153b379fd3e0dfeae0391968fce50f027a6a38d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06844ad0_cac452f4",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T20:39:06Z",
+      "side": 1,
+      "message": "I believe you\u0027ve copy-pasted from above. Per above comment i just posted, I think this isn\u0027t necessary.",
+      "range": {
+        "startLine": 215,
+        "startChar": 3,
+        "endLine": 220,
+        "endChar": 22
+      },
+      "revId": "153b379fd3e0dfeae0391968fce50f027a6a38d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
