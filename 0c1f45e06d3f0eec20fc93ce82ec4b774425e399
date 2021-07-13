@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fafd863c_da29aa14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T13:05:22Z",
+      "side": 1,
+      "message": "Link to revert isn\u0027t very useful, IMO, but reason for reland is. Done.\n\n(thanks for actually finding the links!)",
+      "parentUuid": "48d6c5d3_80b4b403",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "0c1f45e06d3f0eec20fc93ce82ec4b774425e399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "64521f29_5710f356",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
