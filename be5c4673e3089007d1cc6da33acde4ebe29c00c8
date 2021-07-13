@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c2ca156_aa8a4a6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T23:13:33Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "21c77118_17ba9e27",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "be5c4673e3089007d1cc6da33acde4ebe29c00c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46136170_c9da25b0",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-07-13T21:35:45Z",
       "side": 1,
       "message": "It looks like the returning code when deadline is exceeded is codes.Internal.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/api/gerrit/rest.go;l\u003d511-515;drc\u003debf3cbd989d6e95a21fa7b0c7e36b1eb60eca5ea\n\nExample log: https://screenshot.googleplex.com/7gffDPmYx7UzXe6",
+      "revId": "be5c4673e3089007d1cc6da33acde4ebe29c00c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe1bf83_d5d26a8a",
+        "filename": "cv/internal/gerrit/updater/fetcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T23:13:33Z",
+      "side": 1,
+      "message": "after your fixes, code is a lot simpler. PTAL!",
+      "parentUuid": "46136170_c9da25b0",
       "revId": "be5c4673e3089007d1cc6da33acde4ebe29c00c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
