@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e89d837_ea8dd938",
+        "filename": "cv/internal/gerrit/updater/fetcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T14:59:10Z",
+      "side": 1,
+      "message": "this was actually missing in earlier attempt 😞",
+      "range": {
+        "startLine": 571,
+        "startChar": 2,
+        "endLine": 571,
+        "endChar": 27
+      },
+      "revId": "b6108dc3a84974ba99e8213e1bb068710eeabea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
