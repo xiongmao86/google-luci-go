@@ -22,6 +22,30 @@
       },
       "revId": "2461bfec041acdb0b77cd112c6ac03ae62d93b12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2cd6fc_1bfcd1fc",
+        "filename": "cv/internal/gerrit/instrumented.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T22:26:45Z",
+      "side": 1,
+      "message": "meh, more chars + loss of precision (not important here as gerrit will never respond in less than 1 ms) + need to wrap in float64()",
+      "parentUuid": "d9c1b879_1f555f8c",
+      "range": {
+        "startLine": 97,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "2461bfec041acdb0b77cd112c6ac03ae62d93b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
