@@ -33,6 +33,23 @@
       "message": "FWIW, this looks good to me.",
       "revId": "f11c05cf5604be02dedd5ad928870b46b0259ea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba1fec5_da606847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-13T21:43:51Z",
+      "side": 1,
+      "message": "This is fine. gRPC client RPCs *always* return gRPC errors, they never return raw context errors nor any random crap (if they need to return random crap, they wrap it in codes.Internal error).\n\nSince Gerrit client masquerades itself as a gRPC client, it should always be returning gRPC errors too.",
+      "revId": "f11c05cf5604be02dedd5ad928870b46b0259ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
