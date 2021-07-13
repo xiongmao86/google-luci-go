@@ -16,6 +16,23 @@
       "message": "Vadim, WDYT? Is this incorrect use of gRPC codes?",
       "revId": "f11c05cf5604be02dedd5ad928870b46b0259ea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a75cbf_7500aa5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T21:40:00Z",
+      "side": 1,
+      "message": "FWIW, this looks good to me.",
+      "revId": "f11c05cf5604be02dedd5ad928870b46b0259ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
