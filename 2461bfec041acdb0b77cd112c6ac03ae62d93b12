@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c1b879_1f555f8c",
+        "filename": "cv/internal/gerrit/instrumented.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-13T22:09:51Z",
+      "side": 1,
+      "message": "Use dur.Milliseconds(), as CV is running with go \u003e 1.13?",
+      "range": {
+        "startLine": 97,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "2461bfec041acdb0b77cd112c6ac03ae62d93b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
