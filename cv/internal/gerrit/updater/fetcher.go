@@ -354,8 +354,14 @@ mirrorLoop:
 		case codes.NotFound, codes.PermissionDenied:
 			// Either no access OR CL was deleted OR eventual consistency.
 			return nil, setNoAccess(true /* temporary */)
+
 		case codes.ResourceExhausted:
 			return nil, errOutOfQuota
+		case codes.Unknown:
+			if errors.Unwrap(err) == context.DeadlineExceeded {
+				return nil, errGerritDeadlineExceeded
+			}
+			fallthrough
 		default:
 			return nil, gerrit.UnhandledError(ctx, err, "failed to fetch %s", f)
 		}
@@ -395,8 +401,14 @@ func (f *fetcher) fetchRelated(ctx context.Context) error {
 				return errStaleData
 			}
 			// Else, retry with another mirror.
+
 		case codes.ResourceExhausted:
 			return errOutOfQuota
+		case codes.Unknown:
+			if errors.Unwrap(err) == context.DeadlineExceeded {
+				return errGerritDeadlineExceeded
+			}
+			fallthrough
 		default:
 			return gerrit.UnhandledError(ctx, err, "failed to fetch related changes for %s", f)
 		}
@@ -593,9 +605,14 @@ func (f *fetcher) fetchFiles(ctx context.Context) error {
 				return errStaleData
 			}
 			// Else, retry with another mirror.
+
 		case codes.ResourceExhausted:
 			return errOutOfQuota
-
+		case codes.Unknown:
+			if errors.Unwrap(err) == context.DeadlineExceeded {
+				return errGerritDeadlineExceeded
+			}
+			fallthrough
 		default:
 			return gerrit.UnhandledError(ctx, err, "failed to fetch files for %s", f)
 		}

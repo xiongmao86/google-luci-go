@@ -54,6 +54,14 @@ func UnhandledError(ctx context.Context, err error, format string, args ...inter
 		logging.Errorf(ctx, "FIXME likely bug in CV: %s while %s", err, msg)
 		return ann.Err()
 
+	case codes.Unknown:
+		// This usually means the error doesn't have a grpc code attached.
+		// Such errors should be handled explicitly by CV code or indicate a bug in
+		// how gerrit RPC is being used.
+		// NOTE: this also includes expired/cancelled context.
+		logging.Errorf(ctx, "FIXME unhandled Gerrit error: %s while %s", err, msg)
+		return err
+
 	default:
 		// Assume transient. If this turns out non-transient, then its code must be
 		// handled explicitly above.
