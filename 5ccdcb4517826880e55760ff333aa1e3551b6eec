@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f686abff_b6d7a3b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2021-07-15T21:33:21Z",
+      "side": 1,
+      "message": "Note: Currently the way I\u0027ve written this, the syntax is `swarming tasks -count`. I could also imagine writing a separate subcommand, `swarming count-tasks` (or `swarming tasks-count`). I would be happy to refactor as a separate sub-command, if you think it would be more appropriate.",
+      "revId": "5ccdcb4517826880e55760ff333aa1e3551b6eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
