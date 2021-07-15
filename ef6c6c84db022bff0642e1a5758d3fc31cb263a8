@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc16bc8_f9d2c488",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-15T21:51:41Z",
+      "side": 1,
+      "message": "PTAL. I\u0027d better keep this focused and land this sooner.",
+      "revId": "ef6c6c84db022bff0642e1a5758d3fc31cb263a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
