@@ -16,6 +16,24 @@
       "message": "Supporting task counts (and bug counts) is necessary for ChromeOS Robocrop/dut_tracker to switch over from the swarming.py client.",
       "revId": "b530f5c4a7b4e8e48cf7904be300310b94b6f19f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e698e86_894d5a12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2021-07-15T18:00:11Z",
+      "side": 1,
+      "message": "s/bug/bot",
+      "parentUuid": "37837c57_6133d4c9",
+      "revId": "b530f5c4a7b4e8e48cf7904be300310b94b6f19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
