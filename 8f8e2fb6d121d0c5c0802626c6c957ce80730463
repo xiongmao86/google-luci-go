@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e31474e0_a1ad4ab0",
+        "filename": "client/cmd/swarming/lib/tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-07-15T23:41:23Z",
+      "side": 1,
+      "message": "check for t.state",
+      "revId": "8f8e2fb6d121d0c5c0802626c6c957ce80730463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295fee08_f7abceee",
+        "filename": "client/cmd/swarming/lib/tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-07-15T23:41:23Z",
+      "side": 1,
+      "message": "\u003e?",
+      "range": {
+        "startLine": 92,
+        "startChar": 58,
+        "endLine": 92,
+        "endChar": 60
+      },
+      "revId": "8f8e2fb6d121d0c5c0802626c6c957ce80730463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
