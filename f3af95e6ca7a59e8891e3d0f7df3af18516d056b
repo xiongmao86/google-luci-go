@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc7a390_5dd7b805",
+        "filename": "common/api/gitiles/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-15T08:07:08Z",
+      "side": 1,
+      "message": "1. why? \"/\" shouldn\u0027t be in a req.Committish anyway.\n2. please, don\u0027t call it ref.\n\u003d\u003e \n\nI think just this should work:\npath :\u003d fmt.Sprintf(\"/%s/+/%s%s\", url.PathEscape(req.Project), req.Committish, url.PathEscape(\"^!\"))",
+      "range": {
+        "startLine": 189,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 46
+      },
+      "revId": "f3af95e6ca7a59e8891e3d0f7df3af18516d056b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
