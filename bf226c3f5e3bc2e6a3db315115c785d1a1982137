@@ -46,6 +46,30 @@
       },
       "revId": "bf226c3f5e3bc2e6a3db315115c785d1a1982137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ef4046_ffe45045",
+        "filename": "scripts/check_go_mod_tidy.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-15T18:08:00Z",
+      "side": 1,
+      "message": "See 🚲🏚️ on github issue below: https://github.com/golang/go/issues/27005\n\nThe bullshit here is that this has to move go.{mod,sum} back and forth in order to have the tool do a dry run.",
+      "parentUuid": "411ddbbf_7251dede",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "bf226c3f5e3bc2e6a3db315115c785d1a1982137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
