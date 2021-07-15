@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c3b5f0_3a1ebc0a",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-15T21:23:36Z",
+      "side": 1,
+      "message": "I don\u0027t know if this is usually done in LUCI, but you can also reserve the name:\nreserved \"format\";",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 34
+      },
+      "revId": "ba2a99098810b86f96731b9d3e63348ff3265013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
