@@ -22,6 +22,30 @@
       },
       "revId": "bf226c3f5e3bc2e6a3db315115c785d1a1982137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "411ddbbf_7251dede",
+        "filename": "scripts/check_go_mod_tidy.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-15T08:09:33Z",
+      "side": 1,
+      "message": "tell me more -- didn\u0027t get the joke/reference",
+      "parentUuid": "8154f0c3_8f970dd6",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "bf226c3f5e3bc2e6a3db315115c785d1a1982137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
