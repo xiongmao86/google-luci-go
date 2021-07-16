@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a58c7f3_3e3db66e",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-16T18:38:44Z",
+      "side": 1,
+      "message": "nit nit: maybe make it a temp dir(https://pkg.go.dev/io/ioutil#TempDir) under isolate dir (could use a pattern like recipe-bundle-deadbeef) so that hardcode won\u0027t work and it should avoid the conflict in case the original cipd package has a dir named \u0027recipe-bundle\u0027.",
+      "range": {
+        "startLine": 95,
+        "startChar": 64,
+        "endLine": 96,
+        "endChar": 51
+      },
+      "revId": "d0cebb34a1b7ad61b007c094479c7d8e19532063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99268d91_56fc47a3",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-16T18:38:44Z",
+      "side": 1,
+      "message": "hmm.. Do you have a working example when these operations are not done in keepexe mode? i.e Will swarming be able to download both the cipd package defined in exe and the rbe digest and then correctly invoke your original executable?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "d0cebb34a1b7ad61b007c094479c7d8e19532063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
