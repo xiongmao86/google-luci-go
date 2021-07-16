@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19e6b98_f8e6d5e8",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2021-07-16T18:58:24Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "0a58c7f3_3e3db66e",
+      "range": {
+        "startLine": 95,
+        "startChar": 64,
+        "endLine": 96,
+        "endChar": 51
+      },
+      "revId": "d0cebb34a1b7ad61b007c094479c7d8e19532063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99268d91_56fc47a3",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-16T18:38:44Z",
       "side": 1,
       "message": "hmm.. Do you have a working example when these operations are not done in keepexe mode? i.e Will swarming be able to download both the cipd package defined in exe and the rbe digest and then correctly invoke your original executable?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "d0cebb34a1b7ad61b007c094479c7d8e19532063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37fb35e_aeda082e",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2021-07-16T18:58:24Z",
+      "side": 1,
+      "message": "Yep, it does seem to work: https://ci.chromium.org/swarming/task/54c97a489a303b10?server\u003dchromium-swarm.appspot.com\n\n(launched using `led get-build 8841535313446777120 | led edit-recipe-bundle -keep-exe | led launch`)\n\nI haven\u0027t validated yet that it\u0027s possible for the original executable to then run the recipe from the recipe bundle, since that will require some fairly invasive changes to our bootstrap tool. But the recipe bundle shows up in the task\u0027s CAS inputs as expected, so I don\u0027t see why it wouldn\u0027t work.",
+      "parentUuid": "99268d91_56fc47a3",
       "range": {
         "startLine": 149,
         "startChar": 0,
