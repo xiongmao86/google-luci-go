@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e9841dd_9f91c321",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-07-16T18:45:52Z",
+      "side": 1,
+      "message": "I don\u0027t see any deletion in this CL, so I\u0027m not sure what will be replaced?",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "4fc9cf932338dd176da69d04bdc191810cc76881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53bce794_8b2f9735",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
