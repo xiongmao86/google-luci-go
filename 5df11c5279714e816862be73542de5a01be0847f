@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f31719_eaaa1cc9",
+        "filename": "cv/internal/gerrit/caching.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-16T04:37:06Z",
+      "side": 1,
+      "message": "nit: Factory",
+      "range": {
+        "startLine": 24,
+        "startChar": 53,
+        "endLine": 24,
+        "endChar": 66
+      },
+      "revId": "5df11c5279714e816862be73542de5a01be0847f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd60efc5_7800a1aa",
+        "filename": "cv/internal/gerrit/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-16T04:37:06Z",
+      "side": 1,
+      "message": "nit: Factory",
+      "range": {
+        "startLine": 70,
+        "startChar": 22,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "5df11c5279714e816862be73542de5a01be0847f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
