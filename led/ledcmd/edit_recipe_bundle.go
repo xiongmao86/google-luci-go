@@ -55,32 +55,47 @@ type EditRecipeBundleOpts struct {
 	// recipe bundle as a 'sleep X' command after the invocation of the recipe
 	// itself.
 	DebugSleep time.Duration
+
+	// KeepExe determines whether to pass the isolated hash as a property and
+	// preserve the executable of the input job rather than overwriting it.
+	KeepExe bool
 }
 
-// RecipeDirectory is a very unfortunate constant which is here for
-// a combination of reasons:
-//   1) swarming doesn't allow you to 'checkout' an isolate relative to any path
-//      in the task (other than the task root). This means that whatever value
-//      we pick for EditRecipeBundle must be used EVERYWHERE the isolated hash
-//      is used.
-//   2) Currently the 'recipe_engine/led' module will blindly take the isolated
-//      input and 'inject' it into further uses of led. This module currently
-//      doesn't specify the checkout dir, relying on kitchen's default value of
-//      (you guessed it) "kitchen-checkout".
-//
-// In order to fix this (and it will need to be fixed for bbagent support):
-//   * The 'recipe_engine/led' module needs to accept 'checkout-dir' as
-//     a parameter in its input properties.
-//   * led needs to start passing the checkout dir to the led module's input
-//     properties.
-//   * `led edit` needs a way to manipulate the checkout directory in a job
-//   * The 'recipe_engine/led' module needs to set this in the job
-//     alongside the isolate hash when it's doing the injection.
-//
-// For now, we just hard-code it.
-//
-// TODO(crbug.com/1072117): Fix this, it's weird.
-const RecipeDirectory = "kitchen-checkout"
+const (
+	// RecipeDirectory is a very unfortunate constant which is here for
+	// a combination of reasons:
+	//   1) swarming doesn't allow you to 'checkout' an isolate relative to any
+	//      path in the task (other than the task root). This means that
+	//      whatever value we pick for EditRecipeBundle must be used EVERYWHERE
+	//      the isolated hash is used.
+	//   2) Currently the 'recipe_engine/led' module will blindly take the
+	//      isolated input and 'inject' it into further uses of led. This module
+	//      currently doesn't specify the checkout dir, relying on kitchen's
+	//      default value of (you guessed it) "kitchen-checkout".
+	//
+	// In order to fix this (and it will need to be fixed for bbagent support):
+	//   * The 'recipe_engine/led' module needs to accept 'checkout-dir' as
+	//     a parameter in its input properties.
+	//   * led needs to start passing the checkout dir to the led module's input
+	//     properties.
+	//   * `led edit` needs a way to manipulate the checkout directory in a job
+	//   * The 'recipe_engine/led' module needs to set this in the job
+	//     alongside the isolate hash when it's doing the injection.
+	//
+	// For now, we just hard-code it.
+	//
+	// TODO(crbug.com/1072117): Fix this, it's weird.
+	RecipeDirectory = "kitchen-checkout"
+
+	// In KeepExe mode led will set this property to indicate to the executable
+	// where the recipe bundle is located.
+	recipeBundlePathProperty = "led_recipe_bundle_path"
+
+	// The relative path at which the recipe bundle is downloaded in KeepExe
+	// mode. Passed to the executable via recipeBundlePathProperty so the
+	// executable doesn't need to hardcode this value.
+	keepExeRecipeDirectory = "recipe-bundle"
+)
 
 // EditRecipeBundle overrides the recipe bundle in the given job with one
 // located on disk.
@@ -105,7 +120,14 @@ func EditRecipeBundle(ctx context.Context, authClient *http.Client, authOpts aut
 
 	err = EditIsolated(ctx, authClient, authOpts, jd, func(ctx context.Context, dir string) error {
 		logging.Infof(ctx, "bundling recipes")
-		bundlePath := filepath.Join(dir, RecipeDirectory)
+		recipeDir := RecipeDirectory
+		if opts.KeepExe {
+			// In KeepExe mode the "kitchen-checkout" directory will be used for
+			// the CIPD package containing the original executable, so use a
+			// separate directory for the recipe bundle.
+			recipeDir = keepExeRecipeDirectory
+		}
+		bundlePath := filepath.Join(dir, recipeDir)
 		// Remove existing bundled recipes, if any. Ignore the error.
 		os.RemoveAll(bundlePath)
 		if err := opts.prepBundle(ctx, opts.RepoDir, recipesPy, bundlePath); err != nil {
@@ -119,8 +141,14 @@ func EditRecipeBundle(ctx context.Context, authClient *http.Client, authOpts aut
 	}
 
 	return jd.HighLevelEdit(func(je job.HighLevelEditor) {
-		je.TaskPayloadSource("", "")
-		je.TaskPayloadPath(RecipeDirectory)
+		if opts.KeepExe {
+			je.Properties(map[string]string{
+				"led_recipe_bundle_path": keepExeRecipeDirectory,
+			}, true)
+		} else {
+			je.TaskPayloadSource("", "")
+			je.TaskPayloadPath(RecipeDirectory)
+		}
 		if opts.DebugSleep != 0 {
 			je.Env(map[string]string{
 				"RECIPES_DEBUG_SLEEP": fmt.Sprintf("%f", opts.DebugSleep.Seconds()),

@@ -56,6 +56,8 @@ type cmdEditRecipeBundle struct {
 
 	debugSleep time.Duration
 
+	keepExe bool
+
 	overrides stringmapflag.Value
 }
 
@@ -68,6 +70,11 @@ func (c *cmdEditRecipeBundle) initFlags(opts cmdBaseOptions) {
 			"designated amount of time after the recipe completes to allow SSH "+
 			"debugging of failed recipe state. This accepts a duration like `2h`. "+
 			"Valid units are 's', 'm', or 'h'.")
+
+	c.Flags.BoolVar(&c.keepExe, "keep-exe", false,
+		"Pass the isolated hash as a property and preserve the executable of the input "+
+			"job rather than overwriting it.")
+
 	c.cmdBase.initFlags(opts)
 }
 
@@ -118,6 +125,7 @@ func (c *cmdEditRecipeBundle) execute(ctx context.Context, authClient *http.Clie
 	return inJob, ledcmd.EditRecipeBundle(ctx, authClient, authOpts, inJob, &ledcmd.EditRecipeBundleOpts{
 		Overrides:  c.overrides,
 		DebugSleep: c.debugSleep,
+		KeepExe:    c.keepExe,
 	})
 }
 
