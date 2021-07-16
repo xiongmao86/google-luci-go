@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8408fb2c_3abee7c9",
+        "filename": "client/cmd/swarming/lib/tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2021-07-16T00:00:09Z",
+      "side": 1,
+      "message": "Gerrit is not showing my updated commit message. I have the following manual tests:\n\nTEST\u003dgo test\nTEST\u003dgo run main.go tasks\nTEST\u003dgo run main.go tasks -count -start 1626369949\nTEST\u003dgo run main.go tasks -count -start 1626369949 -state PENDING\nTEST\u003dgo run main.go tasks -count -start 1626369949 -quiet -json foo.json",
+      "parentUuid": "b38b9068_61d63bce",
+      "revId": "8f8e2fb6d121d0c5c0802626c6c957ce80730463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "295fee08_f7abceee",
