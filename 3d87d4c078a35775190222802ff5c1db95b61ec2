@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9afda8df_87efbd50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-07-16T18:40:18Z",
+      "side": 1,
+      "message": "I think https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/README.md would be a better place for this.",
+      "revId": "3d87d4c078a35775190222802ff5c1db95b61ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f27b202_46806835",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-07-16T18:40:18Z",
+      "side": 1,
+      "message": "request_id can be omitted, same below.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "3d87d4c078a35775190222802ff5c1db95b61ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac474582_873245f0",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-07-16T18:40:18Z",
+      "side": 1,
+      "message": "you could use `rdb query` for this step.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "3d87d4c078a35775190222802ff5c1db95b61ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
