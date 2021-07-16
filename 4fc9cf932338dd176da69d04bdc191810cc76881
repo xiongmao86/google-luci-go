@@ -63,6 +63,23 @@
       "message": "Hi,\n\nThere are currently two ways to upload artifacts.\n1) BatchCreateArtifacts() with ContentAddressableStorageClient\n2) HTTPStream with ByteStreamClient\n\n(1) is missing the artifact metrics, and I was looking to populate the metrics from (1). However, I also realized that grpcmon can enable monitoring for both (1) and (2), if enabled. I didn\u0027t follow all the call path of (2) to ensure that it works for (2), but let me give it a try. If it does, then we can replace the artifact metrics with the common gRPC metrics",
       "revId": "4fc9cf932338dd176da69d04bdc191810cc76881",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3dfff0b_cc3b3517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-16T18:48:05Z",
+      "side": 1,
+      "message": "thanks for a quick review!",
+      "revId": "4fc9cf932338dd176da69d04bdc191810cc76881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
