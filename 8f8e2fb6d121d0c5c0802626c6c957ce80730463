@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a96f2e_f9fa1638",
+        "filename": "client/cmd/swarming/lib/tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-07-16T00:01:23Z",
+      "side": 1,
+      "message": "You need to modify description from gerrit UI or use `git cl desc`",
+      "parentUuid": "8408fb2c_3abee7c9",
+      "revId": "8f8e2fb6d121d0c5c0802626c6c957ce80730463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "295fee08_f7abceee",
