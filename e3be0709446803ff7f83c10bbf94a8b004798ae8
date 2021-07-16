@@ -16,6 +16,172 @@
       "message": "PTAL",
       "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1d4678_b6096256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-16T23:59:28Z",
+      "side": 1,
+      "message": "LGTM % comments/questions",
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c205af46_b6064a77",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-16T23:59:28Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcd2666_bb2db393",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-16T23:59:28Z",
+      "side": 1,
+      "message": "Is there a definition somewhere?\nI mean I can imagine what error codes you are talking about based on my knowledge + reading docs about them. But for new folks, I don\u0027t see how \"Fatal\" helps explain things.",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee86ffd_56447b2e",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-16T23:59:28Z",
+      "side": 1,
+      "message": "I think we should make it required. It\u0027s not like we expect humans to type these things by hand using PPCExplorer where this would be annoying.",
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592889da_1617615d",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-16T23:59:28Z",
+      "side": 1,
+      "message": "TIL we can actually use this. So, shall I start annotating CV API with this too?",
+      "range": {
+        "startLine": 57,
+        "startChar": 19,
+        "endLine": 57,
+        "endChar": 62
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5e97a4_498fba29",
+        "filename": "mailer/client/mailer/api.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-16T23:59:28Z",
+      "side": 1,
+      "message": "I don\u0027t believe lack of request_id here is intentional, is it?",
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e3a7d50_4e41be3c",
+        "filename": "mailer/client/mailer/api.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-16T23:59:28Z",
+      "side": 1,
+      "message": "why duplicate protobuf? To avoid ugly oneof fields? Or make it easy to do \n  So(myFakeMailer.sentEmails, shouldResemble, []mailer.Mail{ {...} }) \n?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c59e60e_4fc02a62",
+        "filename": "mailer/client/mailer/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-16T23:59:28Z",
+      "side": 1,
+      "message": "nit: why not Error? It\u0027s spit out into logs infrequently (instance start), so IMO the higher severity the better.",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 18
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
