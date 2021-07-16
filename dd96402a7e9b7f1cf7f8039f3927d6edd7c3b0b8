@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80d241df_e857022f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2021-07-16T00:21:43Z",
+      "side": 1,
+      "message": "Thank you for the quick review, Takuto. I\u0027m uploading a corresponding change for `swarming bots -count`.",
+      "revId": "dd96402a7e9b7f1cf7f8039f3927d6edd7c3b0b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
