@@ -93,6 +93,30 @@
       },
       "revId": "d0cebb34a1b7ad61b007c094479c7d8e19532063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "034debcf_73f869f6",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-16T22:04:13Z",
+      "side": 1,
+      "message": "Great! Glad to see it works.\n\nfwiw, I\u0027m asking because it didn\u0027t work for me before since I have conflicting file name. And I\u0027ve never attempted without conflict as I just put everything into isolate instead.\n\n\u003e I haven\u0027t validated yet that it\u0027s possible for the original executable to then run the recipe from the recipe bundle, since that will require some fairly invasive changes to our bootstrap tool. But the recipe bundle shows up in the task\u0027s CAS inputs as expected, so I don\u0027t see why it wouldn\u0027t work.\n\nyep, I think it should work. The only part I don\u0027t know is how to get the root directory of rbe-cas digest checkout. `cwd` as seen by the bootstrap program should be a workdir set up by bbagent which is not where rbe-cas digest is checked out. Robbie, do you know?",
+      "parentUuid": "e37fb35e_aeda082e",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "d0cebb34a1b7ad61b007c094479c7d8e19532063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
