@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c727ee_fc2ae87c",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T00:30:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c205af46_b6064a77",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bcd2666_bb2db393",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-07-16T23:59:28Z",
       "side": 1,
       "message": "Is there a definition somewhere?\nI mean I can imagine what error codes you are talking about based on my knowledge + reading docs about them. But for new folks, I don\u0027t see how \"Fatal\" helps explain things.",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4bc40d_3896a0e4",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T00:30:11Z",
+      "side": 1,
+      "message": "Why so pedantic? Linked to https://google.aip.dev/194 but it just will confuse \"new folks\" more. \"Non-retryable errors ... indicate retries won\u0027t help\". Yeah, no shit.",
+      "parentUuid": "5bcd2666_bb2db393",
       "range": {
         "startLine": 38,
         "startChar": 5,
@@ -100,6 +148,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "84712d76_9be3012c",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T00:30:11Z",
+      "side": 1,
+      "message": "This is per https://google.aip.dev/155 and it is not hard to support empty request ID.",
+      "parentUuid": "cee86ffd_56447b2e",
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "592889da_1617615d",
         "filename": "mailer/api/mailer/mailer.proto",
         "patchSetId": 1
@@ -111,6 +177,30 @@
       "writtenOn": "2021-07-16T23:59:28Z",
       "side": 1,
       "message": "TIL we can actually use this. So, shall I start annotating CV API with this too?",
+      "range": {
+        "startLine": 57,
+        "startChar": 19,
+        "endLine": 57,
+        "endChar": 62
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4131ac5_a0af273d",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T00:30:11Z",
+      "side": 1,
+      "message": "It is ignored by absolutely everything in our codebase.",
+      "parentUuid": "592889da_1617615d",
       "range": {
         "startLine": 57,
         "startChar": 19,
@@ -134,6 +224,30 @@
       "writtenOn": "2021-07-17T00:01:41Z",
       "side": 1,
       "message": "field_behaviour \u003d REQUIRED?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 25
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c904e74_73ac712e",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T00:30:11Z",
+      "side": 1,
+      "message": "No. Emails can have empty \"To\" field (and have non-empty \"Cc\" field, or other field). Clarified in the message comment.",
+      "parentUuid": "245228a6_de20ff5d",
       "range": {
         "startLine": 62,
         "startChar": 2,
@@ -169,6 +283,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dd4e61b0_dc659caf",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T00:30:11Z",
+      "side": 1,
+      "message": "I was looking at https://pkg.go.dev/google.golang.org/appengine@v1.6.7/mail#Message and misinterpreted \"At least one of Body or HTMLBody must be non-empty.\". Looks like it is fine if both are set at the same time. Removed \"oneof\", the code is simpler that way.",
+      "parentUuid": "7f0c3f61_9073b13e",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 12
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "44f29ab8_229088a5",
         "filename": "mailer/api/mailer/mailer.proto",
         "patchSetId": 1
@@ -180,6 +318,30 @@
       "writtenOn": "2021-07-17T00:01:41Z",
       "side": 1,
       "message": "I guess there is no practical limit on the body length? I cannot think of any, but I\u0027m leaving this comment just in case you find any.",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046f92cd_23029523",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T00:30:11Z",
+      "side": 1,
+      "message": "The limit (and a TON of other limitations) is imposed by the SMTP server implementation and they are not generally known in advance.",
+      "parentUuid": "44f29ab8_229088a5",
       "range": {
         "startLine": 75,
         "startChar": 4,
@@ -207,6 +369,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a0e645_fa7852e7",
+        "filename": "mailer/client/mailer/api.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T00:30:11Z",
+      "side": 1,
+      "message": "It is intentionally not there. Retries and request_id will be incapsulated by the client package. It is assumed the callers will give if all retries done by the mailer package failed.",
+      "parentUuid": "3c5e97a4_498fba29",
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e3a7d50_4e41be3c",
@@ -220,6 +400,30 @@
       "writtenOn": "2021-07-16T23:59:28Z",
       "side": 1,
       "message": "why duplicate protobuf? To avoid ugly oneof fields? Or make it easy to do \n  So(myFakeMailer.sentEmails, shouldResemble, []mailer.Mail{ {...} }) \n?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a4695f_7534262d",
+        "filename": "mailer/client/mailer/api.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T00:30:11Z",
+      "side": 1,
+      "message": "Both. Also to hide internal API details like request_id. It\u0027s not like there\u0027s a lot of duplication.",
+      "parentUuid": "0e3a7d50_4e41be3c",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -276,6 +480,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "520a2cbc_f409820f",
+        "filename": "mailer/client/mailer/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T00:30:11Z",
+      "side": 1,
+      "message": "Replaced \"local\" with \"process\". It is whatever log logging.Infof(...) emits to (on GKE it ends up in Cloud Logging but it is a low level details that is unrelated to this module).",
+      "parentUuid": "783d1461_cf152195",
+      "range": {
+        "startLine": 40,
+        "startChar": 53,
+        "endLine": 40,
+        "endChar": 66
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a099d64b_46b078a9",
+        "filename": "mailer/client/mailer/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T00:30:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d91b2304_ea834a17",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c59e60e_4fc02a62",
@@ -313,6 +565,30 @@
       "side": 1,
       "message": "It can be used to disable the module w/o code update?",
       "parentUuid": "6c59e60e_4fc02a62",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 18
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "235f0e56_de81ea40",
+        "filename": "mailer/client/mailer/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T00:30:11Z",
+      "side": 1,
+      "message": "I prefer to use logging.Error during the server startup only for errors that block the server.",
+      "parentUuid": "3380e2fb_9a2d9431",
       "range": {
         "startLine": 94,
         "startChar": 10,
