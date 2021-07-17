@@ -373,6 +373,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9c6e86fb_38647323",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T22:20:02Z",
+      "side": 1,
+      "message": "It will be a multi-part MIME message with two parts with different content types. The client may choose to display the HTML one or the plain text one. They may be different.",
+      "parentUuid": "b6b37823_bdd67fa8",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 12
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "44f29ab8_229088a5",
         "filename": "mailer/api/mailer/mailer.proto",
         "patchSetId": 1
@@ -467,6 +491,24 @@
       "side": 1,
       "message": "Do you mean \"give UP if all retries ...\"?\nSo, on a concrete example of LUCI notify, is the idea that when it handles a newly finished build:\n\nfunc handleNewBuld(...) {\n  ...\n  if err :\u003d server/mailer.Send(...); err !\u003d nil {\n    return tq.Fatal.Apply(err)\n  }\n  ...\n}\n\n?    \n  \nSo, I see now that this is what GAE API used to be. But I really fail to imagine downside of supporting and even requiring request_id. If one doesn\u0027t care about de-dup, generating uuid is trivial.",
       "parentUuid": "b6a0e645_fa7852e7",
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625e4982_e3cd8214",
+        "filename": "mailer/client/mailer/api.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-17T22:20:02Z",
+      "side": 1,
+      "message": "This can be added later when necessary. Generating unique uuid is trivial, but doing it dumbly will not help with retries. In your example the UUID needs to be a part of the tq task or derived from its ID.\n\nI just want to implement a replacement for GAE Mail without overthinking it too much. All extra bells and whistles can be added later.",
+      "parentUuid": "50df0158_d7d433ee",
       "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
