@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5f990f_f635b0fd",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-17T21:34:16Z",
+      "side": 1,
+      "message": "Sorry, i didn\u0027t mean to be pedantic. However, i like the link to aip.dev. It\u0027s worth reading even if one doesn\u0027t agree with all of it, so I think this is an improvement 😊",
+      "parentUuid": "aa4bc40d_3896a0e4",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cee86ffd_56447b2e",
@@ -160,6 +184,24 @@
       "side": 1,
       "message": "This is per https://google.aip.dev/155 and it is not hard to support empty request ID.",
       "parentUuid": "cee86ffd_56447b2e",
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e55988_cfc51192",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-17T21:34:16Z",
+      "side": 1,
+      "message": "Oh, right. Meh.",
+      "parentUuid": "84712d76_9be3012c",
       "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -307,6 +349,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b6b37823_bdd67fa8",
+        "filename": "mailer/api/mailer/mailer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-17T21:34:16Z",
+      "side": 1,
+      "message": "curious, does anyone grasp what happens if both are set? What will the email look like?",
+      "parentUuid": "dd4e61b0_dc659caf",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 12
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "44f29ab8_229088a5",
         "filename": "mailer/api/mailer/mailer.proto",
         "patchSetId": 1
@@ -383,6 +449,24 @@
       "side": 1,
       "message": "It is intentionally not there. Retries and request_id will be incapsulated by the client package. It is assumed the callers will give if all retries done by the mailer package failed.",
       "parentUuid": "3c5e97a4_498fba29",
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50df0158_d7d433ee",
+        "filename": "mailer/client/mailer/api.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-17T21:34:16Z",
+      "side": 1,
+      "message": "Do you mean \"give UP if all retries ...\"?\nSo, on a concrete example of LUCI notify, is the idea that when it handles a newly finished build:\n\nfunc handleNewBuld(...) {\n  ...\n  if err :\u003d server/mailer.Send(...); err !\u003d nil {\n    return tq.Fatal.Apply(err)\n  }\n  ...\n}\n\n?    \n  \nSo, I see now that this is what GAE API used to be. But I really fail to imagine downside of supporting and even requiring request_id. If one doesn\u0027t care about de-dup, generating uuid is trivial.",
+      "parentUuid": "b6a0e645_fa7852e7",
       "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
