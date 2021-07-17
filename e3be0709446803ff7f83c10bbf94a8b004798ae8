@@ -297,6 +297,30 @@
       },
       "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3380e2fb_9a2d9431",
+        "filename": "mailer/client/mailer/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-17T00:04:09Z",
+      "side": 1,
+      "message": "It can be used to disable the module w/o code update?",
+      "parentUuid": "6c59e60e_4fc02a62",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 18
+      },
+      "revId": "e3be0709446803ff7f83c10bbf94a8b004798ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
