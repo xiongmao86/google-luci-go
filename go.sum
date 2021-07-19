@@ -85,8 +85,8 @@ github.com/aws/aws-sdk-go v1.39.3/go.mod h1:585smgzpB/KqRA+K3y/NL/oYRqQvpNJYvLm+
 github.com/bazelbuild/buildtools v0.0.0-20210526150809-4890966c38b9 h1:keyzisQXyaF+rooHcwxN98cgzc7ng3bWpHr70oxUpRM=
 github.com/bazelbuild/buildtools v0.0.0-20210526150809-4890966c38b9/go.mod h1:689QdV3hBP7Vo9dJMmzhoYIyo/9iMhEmHkJcnaPRCbo=
 github.com/bazelbuild/remote-apis v0.0.0-20210430163111-3b7a4b50d27b/go.mod h1:9Y+1FnaNUGVV6wKE0Jdh+mguqDUsyd9uUqokalrC7DQ=
-github.com/bazelbuild/remote-apis v0.0.0-20210520160108-3e385366f152 h1:UfJTKqv6n5nBSqKHkZAGAYi0RNW0u0bRMFtn3dD4HTQ=
-github.com/bazelbuild/remote-apis v0.0.0-20210520160108-3e385366f152/go.mod h1:ry8Y6CkQqCVcYsjPOlLXDX2iRVjOnjogdNwhvHmRcz8=
+github.com/bazelbuild/remote-apis v0.0.0-20210718193713-0ecef08215cf h1:DjbO/OLNTvELsPJRy5qU/aIsozQxBQVek+vTO49ybus=
+github.com/bazelbuild/remote-apis v0.0.0-20210718193713-0ecef08215cf/go.mod h1:ry8Y6CkQqCVcYsjPOlLXDX2iRVjOnjogdNwhvHmRcz8=
 github.com/bazelbuild/remote-apis-sdks v0.0.0-20210707015316-d965bf95d0af h1:xb8qCNLRXAk064fOBQ/+Vi3wuAUJebSXUk20MH06BlY=
 github.com/bazelbuild/remote-apis-sdks v0.0.0-20210707015316-d965bf95d0af/go.mod h1:4McQIiBM3wP0bbXGDUf2Ty3H+AAa3gN7K9BvpTqasQQ=
 github.com/beorn7/perks v0.0.0-20180321164747-3a771d992973/go.mod h1:Dwedo/Wpr24TaqPxmxbtue+5NUziq4I4S80YR8gNf3Q=
