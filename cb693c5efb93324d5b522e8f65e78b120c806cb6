@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "cb693c5efb93324d5b522e8f65e78b120c806cb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9828202_8a03122d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-19T20:50:44Z",
+      "side": 1,
+      "message": "LGTM % some nits",
+      "revId": "cb693c5efb93324d5b522e8f65e78b120c806cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd23524_0ace64ce",
+        "filename": "mailer/client/mailer/api.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-19T20:50:44Z",
+      "side": 1,
+      "message": "nit; I\u0027d add this to L50 instead, as Send() just returns whatever Mailer returns?",
+      "range": {
+        "startLine": 62,
+        "startChar": 48,
+        "endLine": 62,
+        "endChar": 67
+      },
+      "revId": "cb693c5efb93324d5b522e8f65e78b120c806cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381ccbef_11aae0e7",
+        "filename": "mailer/cmd/mailer/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-19T20:50:44Z",
+      "side": 1,
+      "message": "nit; \"the maximum number of parallel connection that can be made to the SMTP server\" could be clearer than \"A limit\"?\n\nThe implication of \"A limit\" wasn\u0027t super intuitive to me.",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "cb693c5efb93324d5b522e8f65e78b120c806cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db530092_6e005127",
+        "filename": "mailer/cmd/mailer/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-19T20:50:44Z",
+      "side": 1,
+      "message": "I feel that this should have taken a context param to support timeout/deadline/cancellation, instead of the timeout dedicated param. 😞",
+      "range": {
+        "startLine": 270,
+        "startChar": 9,
+        "endLine": 270,
+        "endChar": 20
+      },
+      "revId": "cb693c5efb93324d5b522e8f65e78b120c806cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
