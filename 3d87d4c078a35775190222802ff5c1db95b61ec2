@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57f18e7d_d88c3ae2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-07-19T22:01:35Z",
+      "side": 1,
+      "message": "also consider somewhere under go/resultdb. That\u0027s where we place resultdb-specific docs.",
+      "parentUuid": "9afda8df_87efbd50",
+      "revId": "3d87d4c078a35775190222802ff5c1db95b61ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f27b202_46806835",
         "filename": "README.md",
         "patchSetId": 1
