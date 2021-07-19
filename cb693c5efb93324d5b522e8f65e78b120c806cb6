@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2032e394_0fe098ab",
+        "filename": "mailer/client/mailer/api.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-19T21:15:25Z",
+      "side": 1,
+      "message": "Added to both. This comment is documenting Send API (that is returns gRPC errors). Callers generally don\u0027t care about Mailer nor don\u0027t even know it exists.\n\nThe comment in Mailer is for implementers: if you are implementing Mailer, make sure to return gRPC errors.",
+      "parentUuid": "3cd23524_0ace64ce",
+      "range": {
+        "startLine": 62,
+        "startChar": 48,
+        "endLine": 62,
+        "endChar": 67
+      },
+      "revId": "cb693c5efb93324d5b522e8f65e78b120c806cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "381ccbef_11aae0e7",
@@ -83,6 +107,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3d8795ba_0d881de2",
+        "filename": "mailer/cmd/mailer/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-19T21:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "381ccbef_11aae0e7",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "cb693c5efb93324d5b522e8f65e78b120c806cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "db530092_6e005127",
         "filename": "mailer/cmd/mailer/main.go",
         "patchSetId": 6
@@ -94,6 +142,30 @@
       "writtenOn": "2021-07-19T20:50:44Z",
       "side": 1,
       "message": "I feel that this should have taken a context param to support timeout/deadline/cancellation, instead of the timeout dedicated param. 😞",
+      "range": {
+        "startLine": 270,
+        "startChar": 9,
+        "endLine": 270,
+        "endChar": 20
+      },
+      "revId": "cb693c5efb93324d5b522e8f65e78b120c806cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db83c6aa_aaca7533",
+        "filename": "mailer/cmd/mailer/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-19T21:15:25Z",
+      "side": 1,
+      "message": "\"net/smtp\" doesn\u0027t support context.Context, and as a consequence none of SMTP go libraries I examined support timeouts.\n\nAnd `timeout` here is actually \"how long to wait for an available connection before giving up\". If the SMTP server is slow, enqueueMail will also be slow regardless of context deadline :(",
+      "parentUuid": "db530092_6e005127",
       "range": {
         "startLine": 270,
         "startChar": 9,
