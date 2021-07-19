@@ -297,6 +297,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12f92a89_0133eec1",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-19T22:44:32Z",
+      "side": 1,
+      "message": "Yay, i\u0027m happy this won\u0027t leak existence of buckets.\nBut, given what I know now, i\u0027m against marking error code NOT_FOUND. It should all be considered internal, and ideally shouldn\u0027t contain \"bucket not found\" as it\u0027s utterly misleading.",
+      "parentUuid": "3b333839_37bb23a8",
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3689a38e_ed05e905",
         "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
         "patchSetId": 1
@@ -415,6 +433,30 @@
       "side": 1,
       "message": "I\u0027m ensuring sane behavior regardless of what other functions like \"validateScheduleBuildRequest\" will ensure about the behavior of this RPC service in practice, so I think it\u0027s important to ensure that if nothing which sets non-empty input is supplied, that the test asserts that input was empty.\n\nI didn\u0027t add the comment about \"in practice\" for now, because all my tests are like this. And if \"validateSchedule\" is changed then there will be a stale comment reference nowhere near the validateSchedule tests.",
       "parentUuid": "757dcd16_729cb532",
+      "range": {
+        "startLine": 4119,
+        "startChar": 17,
+        "endLine": 4119,
+        "endChar": 35
+      },
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacfa646_0a1e3b0f",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4119,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-19T22:44:32Z",
+      "side": 1,
+      "message": "Fine. I don\u0027t care sufficiently to argue my case, and consistency makes sense.",
+      "parentUuid": "7e4b7a41_aeb43e5b",
       "range": {
         "startLine": 4119,
         "startChar": 17,
