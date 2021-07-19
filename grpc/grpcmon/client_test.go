@@ -104,8 +104,9 @@ func TestClientRPCStatsMonitor(t *testing.T) {
 			resp, rerr := client.Say(ctx, &SayRequest{Msg: msg})
 			if err == nil {
 				So(resp.GetMsg(), ShouldEqual, msg)
+			} else {
+				So(rerr.Error(), ShouldEqual, err.Error())
 			}
-			So(rerr, ShouldResemble, err)
 		}
 		Convey("Captures count and duration", func() {
 			count := func(code string) int64 {
