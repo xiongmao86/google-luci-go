@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4fa8ebd_743d22ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-19T22:29:37Z",
+      "side": 1,
+      "message": "sorry, Yiwei, can you re-stamp this please? 😊\nI deleted your CR+1 during the presentation as an example.",
+      "revId": "64c51e99760595be49a9e1434c0c1228631e5f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
