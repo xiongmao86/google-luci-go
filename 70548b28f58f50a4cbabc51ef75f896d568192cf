@@ -16,6 +16,24 @@
       "message": "and updating legacy deps isn\u0027t required any more?\n\n(fwiw, it\u0027s the first time I see go.mod bump, i dunno what\u0027s the procedure)",
       "revId": "70548b28f58f50a4cbabc51ef75f896d568192cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b3fcf9_7511a883",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-19T09:25:21Z",
+      "side": 1,
+      "message": "ah, derp. This is luci-go! Please, ignore me question, as luci-go doesn\u0027t have legacy deps itself.",
+      "parentUuid": "1f6bed54_353b77a2",
+      "revId": "70548b28f58f50a4cbabc51ef75f896d568192cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
