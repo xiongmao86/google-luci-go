@@ -279,6 +279,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b333839_37bb23a8",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-07-19T22:11:51Z",
+      "side": 1,
+      "message": "There is no test for the RPC level that checks for \"not found\" because there are already tests for \"not found\" at the level which produces \"not found\". If it gets refactored the fetchBuilderConfigs test will catch it.",
+      "parentUuid": "093982f5_77d3d83e",
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3689a38e_ed05e905",
         "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
         "patchSetId": 1
@@ -373,6 +391,30 @@
       "side": 1,
       "message": "Can you put this as a comment?\n\n// This is populated in practice, but for this test it doesn\u0027t matter.\n\nFor someone reading these tests later, it\u0027s important to know what behavior is actually a requirement and what is merely incidental due to test setup not representing reality.\n(and I agree, here exactly value doesn\u0027t matter very much)",
       "parentUuid": "0d2e6251_34b9593f",
+      "range": {
+        "startLine": 4119,
+        "startChar": 17,
+        "endLine": 4119,
+        "endChar": 35
+      },
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4b7a41_aeb43e5b",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4119,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-07-19T22:11:51Z",
+      "side": 1,
+      "message": "I\u0027m ensuring sane behavior regardless of what other functions like \"validateScheduleBuildRequest\" will ensure about the behavior of this RPC service in practice, so I think it\u0027s important to ensure that if nothing which sets non-empty input is supplied, that the test asserts that input was empty.\n\nI didn\u0027t add the comment about \"in practice\" for now, because all my tests are like this. And if \"validateSchedule\" is changed then there will be a stale comment reference nowhere near the validateSchedule tests.",
+      "parentUuid": "757dcd16_729cb532",
       "range": {
         "startLine": 4119,
         "startChar": 17,

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09bff4b_80e090a1",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-07-19T22:11:51Z",
+      "side": 1,
+      "message": "ACLs have already been checked against the request, and the user has permission to schedule builds in all referenced buckets.",
+      "parentUuid": "38ba7ca7_126e4e63",
+      "revId": "57fbdf8fc352d6ffd7db4ba81f49417bf929bcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e3e9e73f_87cabc69",
