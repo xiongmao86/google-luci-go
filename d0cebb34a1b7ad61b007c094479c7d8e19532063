@@ -117,6 +117,30 @@
       },
       "revId": "d0cebb34a1b7ad61b007c094479c7d8e19532063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec30615a_695c202e",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2021-07-20T13:35:58Z",
+      "side": 1,
+      "message": "Ah that\u0027s good to know, I assumed the build\u0027s executable was launched in the same directory as the digest is downloaded. Any suggestions for how to provide the absolute path to the executable, Robbie?",
+      "parentUuid": "034debcf_73f869f6",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "d0cebb34a1b7ad61b007c094479c7d8e19532063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
