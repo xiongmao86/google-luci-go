@@ -34,25 +34,25 @@ export async function genCacheKeyForPrpcRequest(
   // don't need to reuse the request body.
   const reqBody = await req.json();
 
-  // Remove properties that won't have any effect when the request hit the
-  // server. e.g. `{ "pageToken": "" }` is the same as `{}`.
-  removeDefaultProp(reqBody);
-
   return (
     prefix +
     stableStringify([
       req.url,
       CRITICAL_HEADERS.map((k) => req.headers.get(k)),
       additionalCriticalHeaderKeys.map((k) => req.headers.get(k)),
-      reqBody,
+      // Remove properties that won't have any effect when the request hit the
+      // server. e.g. `{ "pageToken": "" }` is the same as `{}`.
+      removeDefaultProp(reqBody),
     ])
   );
 }
 
 /**
  * Removes false-ish properties and empty arrays from the object.
+ *
+ * Returns the same object instance for convenience.
  */
-function removeDefaultProp(obj: object) {
+export function removeDefaultProp(obj: unknown): unknown {
   if (obj instanceof Array) {
     for (const item of obj) {
       removeDefaultProp(item);
@@ -66,4 +66,5 @@ function removeDefaultProp(obj: object) {
       }
     }
   }
+  return obj;
 }
