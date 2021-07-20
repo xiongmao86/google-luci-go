@@ -16,6 +16,24 @@
       "message": "this func signature matches L87.\nSeems like resultDBServer implements uipb.UIServer and uiServer can be deleted in this CL as well?",
       "revId": "76aebe959810318e471e42404970342ee74d295f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eee8a75_bda9cfe5",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-07-20T22:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97561266_a44bd38a",
+      "revId": "76aebe959810318e471e42404970342ee74d295f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
