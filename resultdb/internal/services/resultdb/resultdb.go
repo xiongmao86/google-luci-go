@@ -42,6 +42,8 @@ type resultDBServer struct {
 // uiServer implements uipb.UIServer.
 //
 // It does not return gRPC-native errors; use DecoratedUI with internal.CommonPostlude.
+// TODO(crbug.com/1186480) Remove after the traffic is fully migrated to
+// the published RPC.
 type uiServer struct {
 	//TODO(crbug.com/1154385): Add generateArtifactURL when we need to return artifacts in response.
 }
