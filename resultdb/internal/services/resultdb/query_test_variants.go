@@ -27,10 +27,61 @@ import (
 	"go.chromium.org/luci/resultdb/internal/permissions"
 	uipb "go.chromium.org/luci/resultdb/internal/proto/ui"
 	"go.chromium.org/luci/resultdb/internal/testvariants"
+	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 // QueryTestVariants implements uipb.UIServer.
+// Copy of resultDBServer.QueryTestVariants.
+// TODO(crbug.com/1186480) Remove after the traffic is fully
+// migrated to the published RPC.
 func (s *uiServer) QueryTestVariants(ctx context.Context, in *uipb.QueryTestVariantsRequest) (*uipb.QueryTestVariantsResponse, error) {
+	if err := permissions.VerifyInvNames(ctx, permListTestResults, in.Invocations...); err != nil {
+		return nil, err
+	}
+
+	if err := validateQueryRequest(in); err != nil {
+		return nil, err
+	}
+
+	// Open a transaction.
+	ctx, cancel := span.ReadOnlyTransaction(ctx)
+	defer cancel()
+
+	// Get the transitive closure.
+	invs, err := invocations.Reachable(ctx, invocations.MustParseNames(in.Invocations))
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to read the reach").Err()
+	}
+
+	// Query test variants.
+	q := testvariants.QueryUI{
+		InvocationIDs: invs,
+		Predicate:     in.Predicate,
+		PageSize:      pagination.AdjustPageSize(in.PageSize),
+		PageToken:     in.PageToken,
+	}
+
+	var tvs []*uipb.TestVariant
+	var token string
+	for len(tvs) == 0 {
+		if tvs, token, err = q.Fetch(ctx); err != nil {
+			return nil, errors.Annotate(err, "failed to read test variants").Err()
+		}
+
+		if token == "" || outOfTime(ctx) {
+			break
+		}
+		q.PageToken = token
+	}
+
+	return &uipb.QueryTestVariantsResponse{
+		TestVariants:  tvs,
+		NextPageToken: token,
+	}, nil
+}
+
+// QueryTestVariants implements pb.ResultDBServer.
+func (s *resultDBServer) QueryTestVariants(ctx context.Context, in *pb.QueryTestVariantsRequest) (*pb.QueryTestVariantsResponse, error) {
 	if err := permissions.VerifyInvNames(ctx, permListTestResults, in.Invocations...); err != nil {
 		return nil, err
 	}
@@ -57,7 +108,7 @@ func (s *uiServer) QueryTestVariants(ctx context.Context, in *uipb.QueryTestVari
 		PageToken:     in.PageToken,
 	}
 
-	var tvs []*uipb.TestVariant
+	var tvs []*pb.TestVariant
 	var token string
 	for len(tvs) == 0 {
 		if tvs, token, err = q.Fetch(ctx); err != nil {
@@ -70,7 +121,7 @@ func (s *uiServer) QueryTestVariants(ctx context.Context, in *uipb.QueryTestVari
 		q.PageToken = token
 	}
 
-	return &uipb.QueryTestVariantsResponse{
+	return &pb.QueryTestVariantsResponse{
 		TestVariants:  tvs,
 		NextPageToken: token,
 	}, nil
