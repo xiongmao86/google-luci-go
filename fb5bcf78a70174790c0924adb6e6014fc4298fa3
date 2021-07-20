@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "fb5bcf78a70174790c0924adb6e6014fc4298fa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aecea280_ad620edb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-07-20T20:56:02Z",
+      "side": 1,
+      "message": "LGTM. I didn\u0027t fully understand why protobuf messages had to be copied. Why couldn\u0027t we just move them, while the UI service still use messages from the main proto package? It is a backward compatible change since request/response bytes would be the same. It would alleviate the need to copy the code.",
+      "revId": "fb5bcf78a70174790c0924adb6e6014fc4298fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
