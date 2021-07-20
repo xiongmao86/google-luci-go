@@ -141,6 +141,30 @@
       },
       "revId": "d0cebb34a1b7ad61b007c094479c7d8e19532063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3a45f9_2570eb09",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-20T19:07:32Z",
+      "side": 1,
+      "message": "I don\u0027t actually have a good suggestion for this; The cwd that bbagent uses for the `exe` is the task root plus \"/x\" (https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/main.go;l\u003d193)\n\nSo, I think you could get to it as \"../$keepExeRecipeDirectoryProperty\"... but this seems icky.\n\nAnother alternative to all this would be to just have your bootstrap program download the CAS blob directly, itself? e.g. instead of adding -keep-exe do\n-property-only which:\n  * does a bundle minus \"kitchen-checkout\" stuff\n  * sets the led property\n  * doesn\u0027t set \"UserPayload\"\n  \nAnd then have your bootstrap look at this property and fetch the data itself?",
+      "parentUuid": "ec30615a_695c202e",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "d0cebb34a1b7ad61b007c094479c7d8e19532063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

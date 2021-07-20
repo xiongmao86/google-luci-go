@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72418d5_ee54bf0a",
+        "filename": "led/ledcli/edit_recipe_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-20T19:07:32Z",
+      "side": 1,
+      "message": "I would say something to the effect of \"this is useful for when `exe` is actually a bootstrap program that you don\u0027t want to change\"\n\nOr something like that.",
+      "revId": "ac5e608f3639546f7d61c3e7be1ae63447f80f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86f24a5_19622537",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-20T19:07:32Z",
+      "side": 1,
+      "message": "this should be doc\u0027d in the cli argument too; I think ideally this would actually be a sub-property of $recipe_engine/led? https://chromium.googlesource.com/infra/luci/recipes-py/+/main/recipe_modules/led/properties.proto#10",
+      "revId": "ac5e608f3639546f7d61c3e7be1ae63447f80f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
