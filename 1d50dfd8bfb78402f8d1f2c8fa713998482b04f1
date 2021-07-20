@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b97e562_8a74e2c5",
+        "filename": "cv/api/migration/migration.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-20T23:54:22Z",
+      "side": 1,
+      "message": "Run",
+      "range": {
+        "startLine": 81,
+        "startChar": 62,
+        "endLine": 81,
+        "endChar": 64
+      },
+      "revId": "1d50dfd8bfb78402f8d1f2c8fa713998482b04f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda2712d_772641ee",
+        "filename": "cv/api/migration/migration.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-20T23:54:22Z",
+      "side": 1,
+      "message": "You\u0027ve changed the wrong place :P",
+      "range": {
+        "startLine": 189,
+        "startChar": 9,
+        "endLine": 189,
+        "endChar": 15
+      },
+      "revId": "1d50dfd8bfb78402f8d1f2c8fa713998482b04f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
