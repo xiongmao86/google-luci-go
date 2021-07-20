@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba084c25_bf71548f",
+        "filename": "cv/api/migration/migration.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-20T17:01:49Z",
+      "side": 1,
+      "message": "is this run id or cl id?",
+      "range": {
+        "startLine": 202,
+        "startChar": 9,
+        "endLine": 202,
+        "endChar": 14
+      },
+      "revId": "4484f72b3595dd2f17a1e88387073a019e968a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
