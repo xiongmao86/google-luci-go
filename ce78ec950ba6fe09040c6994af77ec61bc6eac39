@@ -22,6 +22,30 @@
       },
       "revId": "ce78ec950ba6fe09040c6994af77ec61bc6eac39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c85420_3b1b2ee2",
+        "filename": "milo/frontend/resultui/src/libs/prpc_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-20T01:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5f24036_b5540f1c",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "ce78ec950ba6fe09040c6994af77ec61bc6eac39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
