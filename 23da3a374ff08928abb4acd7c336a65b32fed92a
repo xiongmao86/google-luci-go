@@ -333,6 +333,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54accd47_dbb6c9df",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-20T21:51:33Z",
+      "side": 1,
+      "message": "oh, i misunderstood early on.\n\nI think your point is that we\u0027ve checked ACLs, so we know for sure buckets do exist and user has access to them.\nSo, \n 1. IMO, failure to load *buckets* should be treated as internal error (race inside the server)\n 2. failure to load builders is indeed a NOT_FOUND error meaning builder doesn\u0027t exist.\n \nRight?",
+      "parentUuid": "b525aad0_62a6aa82",
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3689a38e_ed05e905",
         "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
         "patchSetId": 1
