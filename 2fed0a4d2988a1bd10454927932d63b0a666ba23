@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb5e86d_584d3f24",
+        "filename": "milo/frontend/resultui/cypress/support/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-20T00:44:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90b3b3e0_fc054136",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "2fed0a4d2988a1bd10454927932d63b0a666ba23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04dd23b6_485dad0b",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-07-19T23:24:23Z",
       "side": 1,
       "message": "Is it possible/ does it make sense to test this function?",
+      "revId": "2fed0a4d2988a1bd10454927932d63b0a666ba23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca17796_dac80292",
+        "filename": "milo/frontend/resultui/cypress/support/stub_prpc_services.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-20T00:44:27Z",
+      "side": 1,
+      "message": "I\u0027ll do it in another CL.",
+      "parentUuid": "04dd23b6_485dad0b",
       "revId": "2fed0a4d2988a1bd10454927932d63b0a666ba23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
