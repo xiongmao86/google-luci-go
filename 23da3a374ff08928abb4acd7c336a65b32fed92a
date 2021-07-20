@@ -315,6 +315,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b525aad0_62a6aa82",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-07-20T21:45:42Z",
+      "side": 1,
+      "message": "Why? The server hasn\u0027t done anything wrong, the user has, by trying to schedule while referencing a non-existent entity.",
+      "parentUuid": "12f92a89_0133eec1",
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3689a38e_ed05e905",
         "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
         "patchSetId": 1
