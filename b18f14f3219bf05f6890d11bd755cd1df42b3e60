@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad850b3_13969209",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-20T06:57:42Z",
+      "side": 1,
+      "message": "Unfortunately, no...\nActually, we don\u0027t even know if that\u0027s the culprit. I documented some details in the tracking bug.",
+      "parentUuid": "08b26ae2_2258e6d1",
+      "range": {
+        "startLine": 9,
+        "startChar": 51,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "b18f14f3219bf05f6890d11bd755cd1df42b3e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aafe5a1_53c7b576",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-20T06:43:28Z",
       "side": 1,
       "message": "Is the controller guaranteed to exist here? (Because at line 35, you have this.controller!)",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "b18f14f3219bf05f6890d11bd755cd1df42b3e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d5b524_9c9fa73b",
+        "filename": "milo/frontend/resultui/src/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-20T06:57:42Z",
+      "side": 1,
+      "message": "Yes, according to https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer#events",
+      "parentUuid": "1aafe5a1_53c7b576",
       "range": {
         "startLine": 32,
         "startChar": 27,
