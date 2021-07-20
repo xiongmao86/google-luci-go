@@ -351,6 +351,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e2781f4_18f48f96",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-07-20T22:07:34Z",
+      "side": 1,
+      "message": "I don\u0027t think NOT_FOUND in #1 is necessarily wrong. If the bucket got deleted after the ACL check then the user shouldn\u0027t retry their request (which they will do if the server 500s) because the next RPC will just return NOT_FOUND anyway (unless the bucket\u0027s been added again immediately).",
+      "parentUuid": "54accd47_dbb6c9df",
+      "revId": "23da3a374ff08928abb4acd7c336a65b32fed92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3689a38e_ed05e905",
         "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
         "patchSetId": 1
