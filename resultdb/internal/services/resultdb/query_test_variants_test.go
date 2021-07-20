@@ -53,6 +53,72 @@ func TestQueryTestVariants(t *testing.T) {
 			insert.TestExonerations("inv0", "T1", nil, 1),
 		)...)
 
+		srv := &resultDBServer{}
+
+		Convey(`Permission denied`, func() {
+			testutil.MustApply(ctx, insert.Invocation("invx", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "randomproject:testrealm"}))
+			_, err := srv.QueryTestVariants(ctx, &pb.QueryTestVariantsRequest{
+				Invocations: []string{"invocations/invx"},
+			})
+			So(err, ShouldHaveAppStatus, codes.PermissionDenied)
+		})
+
+		Convey(`Valid`, func() {
+			res, err := srv.QueryTestVariants(ctx, &pb.QueryTestVariantsRequest{
+				Invocations: []string{"invocations/inv0", "invocations/inv1"},
+			})
+			So(err, ShouldBeNil)
+			So(res.NextPageToken, ShouldEqual, pagination.Token("EXPECTED", "", ""))
+
+			So(len(res.TestVariants), ShouldEqual, 3)
+			getTVStrings := func(tvs []*pb.TestVariant) []string {
+				tvStrings := make([]string, len(tvs))
+				for i, tv := range tvs {
+					tvStrings[i] = fmt.Sprintf("%d/%s/%s", int32(tv.Status), tv.TestId, tv.VariantHash)
+				}
+				return tvStrings
+			}
+			So(getTVStrings(res.TestVariants), ShouldResemble, []string{
+				"10/T2/e3b0c44298fc1c14",
+				"30/T1/c467ccce5a16dc72",
+				"40/T1/e3b0c44298fc1c14",
+			})
+		})
+
+		Convey(`Try next page`, func() {
+			res, err := srv.QueryTestVariants(ctx, &pb.QueryTestVariantsRequest{
+				Invocations: []string{"invocations/inv0", "invocations/inv1"},
+				PageSize:    3,
+				PageToken:   pagination.Token("EXPECTED", "", ""),
+			})
+
+			So(err, ShouldBeNil)
+			So(len(res.TestVariants), ShouldEqual, 1)
+		})
+	})
+}
+
+// TODO(crbug.com/1186480) Remove after the traffic is fully
+// migrated to the published RPC.
+func TestQueryTestVariantsUI(t *testing.T) {
+	Convey(`QueryTestVariants`, t, func() {
+		ctx := auth.WithState(testutil.SpannerTestContext(t), &authtest.FakeState{
+			Identity: "user:someone@example.com",
+			IdentityPermissions: []authtest.RealmPermission{
+				{Realm: "testproject:testrealm", Permission: permListTestResults},
+			},
+		})
+
+		testutil.MustApply(ctx, insert.Invocation("inv0", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "testproject:testrealm"}))
+		testutil.MustApply(ctx, insert.Invocation("inv1", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "testproject:testrealm"}))
+		testutil.MustApply(ctx, testutil.CombineMutations(
+			insert.TestResults("inv0", "T1", nil, pb.TestStatus_FAIL),
+			insert.TestResults("inv0", "T2", nil, pb.TestStatus_FAIL),
+			insert.TestResults("inv1", "T3", nil, pb.TestStatus_PASS),
+			insert.TestResults("inv1", "T1", pbutil.Variant("a", "b"), pb.TestStatus_FAIL, pb.TestStatus_PASS),
+			insert.TestExonerations("inv0", "T1", nil, 1),
+		)...)
+
 		srv := &uiServer{}
 
 		Convey(`Permission denied`, func() {
