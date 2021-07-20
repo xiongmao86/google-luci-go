@@ -51,8 +51,10 @@ export async function genCacheKeyForPrpcRequest(
 
 /**
  * Removes false-ish properties and empty arrays from the object.
+ *
+ * Returns the same object instance for convenience.
  */
-function removeDefaultProp(obj: object) {
+export function removeDefaultProp(obj: object) {
   if (obj instanceof Array) {
     for (const item of obj) {
       removeDefaultProp(item);
@@ -66,4 +68,5 @@ function removeDefaultProp(obj: object) {
       }
     }
   }
+  return obj;
 }
