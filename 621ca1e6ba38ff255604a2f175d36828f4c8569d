@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f3b0aac_e18f2035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-21T20:43:19Z",
+      "side": 1,
+      "message": "Oh, also, can you update luciexe/doc to mention that the urls can be absolute now?",
+      "revId": "621ca1e6ba38ff255604a2f175d36828f4c8569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0862411f_5dea6852",
