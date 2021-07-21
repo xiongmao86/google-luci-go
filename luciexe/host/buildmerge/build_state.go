@@ -60,8 +60,8 @@ type buildStateTracker struct {
 
 	// The Agent that this buildStateTracker belongs to. Used to access:
 	//   * clockNow
-	//   * calculateURLs
 	//   * informNewData
+	//   * logdog
 	merger *Agent
 
 	ldNamespace types.StreamName
@@ -113,18 +113,22 @@ func (t *buildStateTracker) processDataUnlocked(state *buildState, data []byte) 
 
 		for _, step := range parsedBuild.Steps {
 			for _, log := range step.Logs {
-				url := types.StreamName(log.Url)
-				if err := url.Validate(); err != nil {
-					step.Status = bbpb.Status_INFRA_FAILURE
-					step.SummaryMarkdown += fmt.Sprintf("bad log url: %q", log.Url)
-					return errors.Annotate(
-						err, "step[%q].logs[%q].Url = %q", step.Name, log.Name, log.Url).Err()
+				if !t.merger.logdog.IsAbsoluteURL(log.Url) {
+					url := types.StreamName(log.Url)
+					if err := url.Validate(); err != nil {
+						step.Status = bbpb.Status_INFRA_FAILURE
+						step.SummaryMarkdown += fmt.Sprintf("bad log url: %q", log.Url)
+						return errors.Annotate(
+							err, "step[%q].logs[%q].Url = %q", step.Name, log.Name, log.Url).Err()
+					}
+					log.Url, log.ViewUrl = t.merger.logdog.CalcURLs(t.ldNamespace, url)
 				}
-				log.Url, log.ViewUrl = t.merger.calculateURLs(t.ldNamespace, url)
 			}
 		}
 		for _, log := range parsedBuild.GetOutput().GetLogs() {
-			log.Url, log.ViewUrl = t.merger.calculateURLs(t.ldNamespace, types.StreamName(log.Url))
+			if !t.merger.logdog.IsAbsoluteURL(log.Url) {
+				log.Url, log.ViewUrl = t.merger.logdog.CalcURLs(t.ldNamespace, types.StreamName(log.Url))
+			}
 		}
 		return nil
 	}()
@@ -157,7 +161,7 @@ func (t *buildStateTracker) processDataUnlocked(state *buildState, data []byte) 
 // `namespace` is the logdog namespace under which this build.proto is being
 // streamed from. e.g. if the updates to handleNewData are coming from a logdog
 // stream "a/b/c/build.proto", then `namespace` here should be "a/b/c". This is
-// used verbatim as the namespace argument to merger.calculateURLs.
+// used verbatim as the namespace argument to merger.logdog.CalcURLs.
 //
 // if `err` is provided, the buildStateTracker tracker is created in an errored
 // (closed) state where getLatest always returns a fixed Build in the

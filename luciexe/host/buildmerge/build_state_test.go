@@ -17,7 +17,6 @@ package buildmerge
 import (
 	"context"
 	"errors"
-	"fmt"
 	"regexp"
 	"testing"
 
@@ -27,7 +26,6 @@ import (
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/logdog/api/logpb"
-	"go.chromium.org/luci/logdog/common/types"
 
 	. "github.com/smartystreets/goconvey/convey"
 
@@ -76,9 +74,7 @@ func TestBuildState(t *testing.T) {
 		ctx, cancel := context.WithCancel(ctx)
 		defer cancel()
 
-		merger := New(ctx, "u/", &bbpb.Build{}, func(ns, stream types.StreamName) (url, viewURL string) {
-			return fmt.Sprintf("url://%s%s", ns, stream), fmt.Sprintf("view://%s%s", ns, stream)
-		})
+		merger := New(ctx, "u/", &bbpb.Build{}, &fakeLogdog{})
 		defer merger.Close()
 
 		informChan := make(chan struct{}, 1)
@@ -350,6 +346,80 @@ func TestBuildState(t *testing.T) {
 							EndTime:         now,
 						},
 					})
+				})
+			})
+
+			Convey(`accept absolute url`, func() {
+				bs.handleNewData(mkDgram(&bbpb.Build{
+					Steps: []*bbpb.Step{
+						{
+							Name: "hi",
+							Logs: []*bbpb.Log{{
+								Name: "foo",
+								Url:  "log/foo",
+							}},
+						},
+						{
+							Name: "heyo",
+							Logs: []*bbpb.Log{{
+								Name:    "bar",
+								Url:     "url://another_ns/log/bar", // absolute url populated
+								ViewUrl: "view://another_ns/log/bar",
+							}},
+						},
+					},
+					Output: &bbpb.Build_Output{
+						Logs: []*bbpb.Log{
+							{
+								Name: "stderr",
+								Url:  "stderr",
+							},
+							{
+								Name:    "another stderr",
+								Url:     "url://another_ns/stderr",
+								ViewUrl: "view://another_ns/stderr",
+							},
+						},
+					},
+				}))
+				wait()
+
+				assertStateEqual(bs.getLatest(), &buildState{
+					build: &bbpb.Build{
+						Steps: []*bbpb.Step{
+							{
+								Name: "hi",
+								Logs: []*bbpb.Log{{
+									Name:    "foo",
+									Url:     "url://ns/log/foo",
+									ViewUrl: "view://ns/log/foo",
+								}},
+							},
+							{
+								Name: "heyo",
+								Logs: []*bbpb.Log{{
+									Name:    "bar",
+									Url:     "url://another_ns/log/bar",
+									ViewUrl: "view://another_ns/log/bar",
+								}},
+							},
+						},
+						UpdateTime: now,
+						Output: &bbpb.Build_Output{
+							Logs: []*bbpb.Log{
+								{
+									Name:    "stderr",
+									Url:     "url://ns/stderr",
+									ViewUrl: "view://ns/stderr",
+								},
+								{
+									Name:    "another stderr",
+									Url:     "url://another_ns/stderr",
+									ViewUrl: "view://another_ns/stderr",
+								},
+							},
+						},
+					},
 				})
 			})
 
