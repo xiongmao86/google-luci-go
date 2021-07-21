@@ -65,7 +65,7 @@ export class InvocationState {
 
   @observable.ref sortingKeysParam?: string[];
   @computed({ equals: comparer.shallow }) get defaultSortingKeys() {
-    return ['status', ...this.defaultColumns, 'name'];
+    return ['status', 'failure_reason', ...this.defaultColumns, 'name'];
   }
   @computed({ equals: comparer.shallow }) get sortingKeys() {
     return this.sortingKeysParam || this.defaultSortingKeys;
@@ -76,13 +76,17 @@ export class InvocationState {
 
   @observable.ref groupingKeysParam?: string[];
   @computed({ equals: comparer.shallow }) get defaultGroupingKeys() {
-    return this.presentationConfig.grouping_keys || ['status'];
+    return this.presentationConfig.grouping_keys || ['status', 'failure_reason'];
   }
   @computed({ equals: comparer.shallow }) get groupingKeys() {
     return this.groupingKeysParam || this.defaultGroupingKeys;
   }
   @computed get groupers(): Array<[string, (v: TestVariant) => unknown]> {
     return this.groupingKeys.map((key) => [key, createTVPropGetter(key)]);
+  }
+
+  @computed get failureReasonGrouperPropGetter(): (v: TestVariant) => unknown {
+    return createTVPropGetter('failure_reason');
   }
 
   private disposers: Array<() => void> = [];
