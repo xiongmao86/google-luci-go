@@ -87,9 +87,30 @@ func (a *Application) validate(ctx context.Context) error {
 	return nil
 }
 
-// ErrConflict is returned when resource is currently in lease so that
-// operations like `Apply`, `Extend` can't proceed.
-var ErrConflict = errors.New("Resource is currently in lease")
+// AlreadyInLeaseErr is returned when resource is currently in lease.
+type AlreadyInLeaseErr struct {
+	ExpiryTime time.Time
+	Holder     string
+	resourceID ResourceID
+}
+
+// Error implements `error`.
+func (e *AlreadyInLeaseErr) Error() string {
+	return fmt.Sprintf("Resource %q is currently leased by %s until %s", e.resourceID, e.Holder, e.ExpiryTime)
+}
+
+// IsAlreadyInLeaseErr detects and returns `AlreadyInLeaseErr` in the given err.
+func IsAlreadyInLeaseErr(err error) (*AlreadyInLeaseErr, bool) {
+	var ret *AlreadyInLeaseErr
+	errors.WalkLeaves(err, func(leaf error) bool {
+		if e, ok := leaf.(*AlreadyInLeaseErr); ok {
+			ret = e
+			return false
+		}
+		return true
+	})
+	return ret, ret != nil
+}
 
 const tokenLen = 8
 
@@ -124,7 +145,7 @@ func (l *Lease) Expired(ctx context.Context) bool {
 
 // Extend extends the Lease by additional duration.
 //
-// Returns ErrConflict if the Lease is not current for the resource.
+// Returns AlreadyInLeaseErr if this resource is currently in lease with others.
 // The result expireTime will be truncated to millisecond.
 func (l *Lease) Extend(ctx context.Context, addition time.Duration) error {
 	switch {
@@ -151,7 +172,11 @@ func (l *Lease) Extend(ctx context.Context, addition time.Duration) error {
 		case cur == nil:
 			return errors.New("target lease doesn't exist in datastore")
 		case !bytes.Equal(cur.Token, l.Token):
-			return ErrConflict
+			return &AlreadyInLeaseErr{
+				ExpiryTime: cur.ExpireTime,
+				Holder:     cur.Holder,
+				resourceID: cur.ResourceID,
+			}
 		}
 		if err := datastore.Put(ctx, &extended); err != nil {
 			return errors.Annotate(err, "failed to put lease for resource %s", l.ResourceID).Tag(transient.Tag).Err()
@@ -171,7 +196,7 @@ func (l *Lease) Extend(ctx context.Context, addition time.Duration) error {
 
 // Terminate terminates the lease.
 //
-// Returns ErrConflict if the lease is not current for the resource.
+// Returns AlreadyInLeaseErr if this resource is currently in lease with others.
 func (l *Lease) Terminate(ctx context.Context) error {
 	var innerErr error
 	finalErr := datastore.RunInTransaction(ctx, func(ctx context.Context) (err error) {
@@ -183,7 +208,11 @@ func (l *Lease) Terminate(ctx context.Context) error {
 		case cur == nil:
 			return nil // lease is already terminated
 		case !bytes.Equal(cur.Token, l.Token):
-			return ErrConflict
+			return &AlreadyInLeaseErr{
+				ExpiryTime: cur.ExpireTime,
+				Holder:     cur.Holder,
+				resourceID: cur.ResourceID,
+			}
 		}
 		if err := datastore.Delete(ctx, l); err != nil {
 			return errors.Annotate(err, "failed to delete lease for resource %s", l.ResourceID).Tag(transient.Tag).Err()
@@ -231,7 +260,11 @@ func TryApply(ctx context.Context, latestLease *Lease, app Application) (*Lease,
 		return nil, err
 	}
 	if !latestLease.Expired(ctx) {
-		return nil, ErrConflict
+		return nil, &AlreadyInLeaseErr{
+			ExpiryTime: latestLease.ExpireTime,
+			Holder:     latestLease.Holder,
+			resourceID: latestLease.ResourceID,
+		}
 	}
 	ret := &Lease{
 		ResourceID: app.ResourceID,
@@ -248,7 +281,7 @@ func TryApply(ctx context.Context, latestLease *Lease, app Application) (*Lease,
 
 // Apply applies for a new lease.
 //
-// Returns ErrConflict if the resource is already in lease.
+// Returns AlreadyInLeaseErr if this resource is currently in lease with others.
 func Apply(ctx context.Context, app Application) (*Lease, error) {
 	if err := app.validate(ctx); err != nil {
 		return nil, err
