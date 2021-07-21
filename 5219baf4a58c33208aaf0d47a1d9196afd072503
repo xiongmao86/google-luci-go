@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2467e4_61f231b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-21T05:30:48Z",
+      "side": 1,
+      "message": "Can\u0027t remember if we have discussed this before, since it\u0027s pretty easy to group by a column in the UI, would adding a new conditional column be an option as well?\n\nMy main worry about adding a new default grouping key is that if there are many failure reasons, it could fragment the test variant list into many groups.\n\nIs there a build with failure_reason populated so I can see the effect of adding this new grouping key?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4436f82d_b8540e8c",
@@ -31,6 +54,156 @@
       "writtenOn": "2021-07-21T03:27:51Z",
       "side": 1,
       "message": "Weiwei can you please take a look? I think that this CL is ready for review.\n\n- Is there a command to automatically wrap lines?\n- How do I run resultdb_test.ts?",
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71623e00_d2d167d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-21T05:30:48Z",
+      "side": 1,
+      "message": "Thanks for working on this.",
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad2619e_a57e6851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-21T05:30:48Z",
+      "side": 1,
+      "message": "You can run `npx gts fix` or `make format`  to format the code. Or if your IDE support eslint, it should format the code automatically.\n\nYou can run `npm run test` or `make test` to run the unit tests.",
+      "parentUuid": "2560f770_51c698f1",
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6654b490_bedbfe3f",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-21T05:30:48Z",
+      "side": 1,
+      "message": "this is pretty costly.\nmaybe we can just add this as a property \u0027hasFailureReason\u0027 in testLoader and set the flag to true in https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/frontend/resultui/src/models/test_loader.ts;l\u003d275\nwhen we found a variant with a failure reason.",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 3
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c60663_0a3a24e5",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/tvt_config_widget.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-21T05:30:48Z",
+      "side": 1,
+      "message": "are we trying to prevent users from removing the failure reason here?\nwhy do we need to do this?",
+      "range": {
+        "startLine": 110,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 85
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9baecf95_fe2e5438",
+        "filename": "milo/frontend/resultui/src/context/invocation_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-21T05:30:48Z",
+      "side": 1,
+      "message": "since we are hiding the failure reason in the group header when there\u0027s no failure reason associated with any test results, wouldn\u0027t it be better to just add a conditional default grouping key here?\ni.e. we only add \u0027failure_reason\u0027 to the default grouping key iff there\u0027s at least one test result has associated failure reason?",
+      "range": {
+        "startLine": 79,
+        "startChar": 63,
+        "endLine": 79,
+        "endChar": 79
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4bf300_89749980",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-21T05:30:48Z",
+      "side": 1,
+      "message": "we need to add the new case here as well.\n\nYou will also need to modify the following files:\n1. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/frontend/resultui/src/components/test_variants_table/tvt_config_widget.ts;l\u003d129\n\n2. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/starlark/stdlib/internal/luci/lib/resultdb.star;l\u003d274\n\n3. https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/resultdb/api.py;l\u003d461\n\n4. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/frontend/resultui/src/services/buildbucket.ts;l\u003d128",
+      "range": {
+        "startLine": 371,
+        "startChar": 3,
+        "endLine": 374,
+        "endChar": 10
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f2d8aa_ce97e72b",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-21T05:30:48Z",
+      "side": 1,
+      "message": "Would it be better to compute this as a property on TestVariant on resultdb side?\n\nIf not, we can simply the code to the following.\n\nreturn (v) \u003d\u003e v.results?.find((r) \u003d\u003e r.result.failureReason?.primaryErrorMessage)?.result.failureReason?.primaryErrorMessage || \u0027\u0027;",
+      "range": {
+        "startLine": 385,
+        "startChar": 8,
+        "endLine": 394,
+        "endChar": 10
+      },
       "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
