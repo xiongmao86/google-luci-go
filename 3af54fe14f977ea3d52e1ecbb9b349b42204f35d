@@ -22,6 +22,30 @@
       },
       "revId": "3af54fe14f977ea3d52e1ecbb9b349b42204f35d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330ac106_8c2fc098",
+        "filename": "client/cmd/isolate/lib/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-07-21T07:51:31Z",
+      "side": 1,
+      "message": "RBE SDK seems to have bug not uploading symlink dir if we don\u0027t specify this.\nAlso uploading symlink as regular file/dir increase disk usage and I\u0027d like to avoid that.",
+      "parentUuid": "fe4192c1_d029fb47",
+      "range": {
+        "startLine": 377,
+        "startChar": 25,
+        "endLine": 377,
+        "endChar": 26
+      },
+      "revId": "3af54fe14f977ea3d52e1ecbb9b349b42204f35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
