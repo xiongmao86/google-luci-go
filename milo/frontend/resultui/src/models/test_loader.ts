@@ -19,10 +19,12 @@
 
 import { groupBy } from 'lodash-es';
 import { action, computed, observable } from 'mobx';
+import { Duration } from 'luxon';
 
 import {
   QueryTestVariantsRequest,
   QueryTestVariantsResponse,
+  TestStatus,
   TestVariant,
   TestVariantStatus,
   UISpecificService,
@@ -225,7 +227,51 @@ export class TestLoader {
 
     this.nextPageToken = res.nextPageToken;
 
-    const testVariants = res.testVariants || [];
+    //let testVariants = res.testVariants || [];
+    let testVariants = []
+    testVariants.push({
+        testId: 'invocation-a/test-suite-a/test-1',
+        variant: {
+          def: { 
+            bucket: 'ci',
+            builder: 'android-lollipop-arm-rel-swarming',
+            test_suite: 'chrome_public_test_apk'
+          }
+        },
+        variantHash: 'key1:val1',
+        status: TestVariantStatus.FLAKY,
+        results: [{
+          result: {
+            name: 'invocations/invocation-a/test-suite-a/test-1/tests/abcd/results/123',
+            testId: "test_id1",
+        //    result_id: "result_id1",
+        //    variant: {
+        //      def: { 
+        //        bucket: 'ci',
+        //        builder: 'android-lollipop-arm-rel-swarming',
+        //        test_suite: 'chrome_public_test_apk'
+        //     }
+        //    },
+              variantHash: 'key1:val1',
+        //    expected: false,
+            status: TestStatus.Fail,
+        //    summary_html: "summary_html",
+            duration: Duration.fromMillis(100, {}),
+            tags: [
+              {
+                "key": "tag_key",
+                "value": "tag_value"
+              }
+            ],
+            failureReason: {
+              primaryErrorMessage: 'abcd'
+            }
+          }
+        }]
+      }
+    );
+    console.log("\n\nLook\n\n");
+    console.log(testVariants.length)
     this.processTestVariants(testVariants);
     if (this.nextPageToken === undefined) {
       this._stage = LoadingStage.Done;

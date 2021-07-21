@@ -206,7 +206,7 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
               e.explanationHtml || 'This test variant had unexpected results, but was exonerated (reason not provided).'
             )}
           </div>
-        `
+      `
       )}
       ${repeat(
         this.variant.results || [],

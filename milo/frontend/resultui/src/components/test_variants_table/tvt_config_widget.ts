@@ -39,6 +39,17 @@ export class TestVariantsTableConfigWidgetElement extends MobxLitElement {
 
   @observable.ref private showTableConfigDialog = false;
 
+  private addDerivedKeys(keys: string[]) {
+    if (keys.includes("status")) {
+      keys = keys.concat(["failure_reason"]);
+    }
+    return keys;
+  }
+
+   private removeDerivedKeys(keys: string[]) {
+     return keys.filter((k) => k != "failure_reason")
+   }
+
   private renderPropKeysConfigRow(label: string, keys: string[], updateKeys: (newKeys: string[]) => void) {
     return html`
       <tr>
@@ -91,18 +102,18 @@ export class TestVariantsTableConfigWidgetElement extends MobxLitElement {
         <table>
           ${this.renderPropKeysConfigRow(
             'Additional columns',
-            this.uncommittedColumnKeys,
-            (newKeys) => (this.uncommittedColumnKeys = newKeys)
+            this.removeDerivedKeys(this.uncommittedColumnKeys),
+            (newKeys) => (this.uncommittedColumnKeys = this.addDerivedKeys(newKeys))
           )}
           ${this.renderPropKeysConfigRow(
             'Sort by',
-            this.uncommittedSortingKeys,
-            (newKeys) => (this.uncommittedSortingKeys = newKeys)
+            this.removeDerivedKeys(this.uncommittedSortingKeys),
+            (newKeys) => (this.uncommittedSortingKeys = this.addDerivedKeys(newKeys))
           )}
           ${this.renderPropKeysConfigRow(
             'Group by',
-            this.uncommittedGroupingKeys,
-            (newKeys) => (this.uncommittedGroupingKeys = newKeys)
+            this.removeDerivedKeys(this.uncommittedGroupingKeys),
+            (newKeys) => (this.uncommittedGroupingKeys = this.addDerivedKeys(newKeys))
           )}
           </tr>
         </table>
