@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb9e419_b0e8498e",
+        "filename": "luciexe/host/buildmerge/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-21T20:43:01Z",
+      "side": 0,
+      "message": "wait... wasn\u0027t this enough before? IIUC if the scheme was non-empty then we should just leave the fields alone?",
+      "revId": "6f73160ca5e7ea440030e09ef440691f54ce3058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

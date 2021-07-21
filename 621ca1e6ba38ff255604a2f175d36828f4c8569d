@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "621ca1e6ba38ff255604a2f175d36828f4c8569d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0862411f_5dea6852",
+        "filename": "luciexe/host/buildmerge/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-21T20:43:01Z",
+      "side": 1,
+      "message": "hm... why do we need multiple implementations of this?",
+      "revId": "621ca1e6ba38ff255604a2f175d36828f4c8569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17adc232_7a30bb19",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-21T20:43:01Z",
+      "side": 1,
+      "message": "I think we can just do a normal url parse and look for non-empty scheme?",
+      "revId": "621ca1e6ba38ff255604a2f175d36828f4c8569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb934d4_8849ab46",
+        "filename": "luciexe/host/logdog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-21T20:43:01Z",
+      "side": 1,
+      "message": "ah... I see what you had in mind...\n\nHowever, I don\u0027t think this will work; The intended use-case is to allow a dumb copy of some external Build.proto into this one - say you ran a build locally with the file:// protocol for the logs but that build launched and included a real buildbucket build. In that case this IsAbsoluteURL would fail because the real buildbucket build would have logdog or http Urls, not file Urls (but this would be OK)\n\nIMO there should just be one \"is absolute\" function which does a urlparse and then checks that: \n   err !\u003d nil \u0026\u0026 parsed.Scheme !\u003d \"\"\n   \nwdyt?",
+      "revId": "621ca1e6ba38ff255604a2f175d36828f4c8569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
