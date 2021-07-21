@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "896c1a13_0806dcb0",
+        "filename": "luciexe/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-21T23:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "157b6876_7aa66b4d",
+      "range": {
+        "startLine": 196,
+        "startChar": 53,
+        "endLine": 196,
+        "endChar": 56
+      },
+      "revId": "9ea70fb6acb6e5d9d2895159fcc7551b5d6d895b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f13ac7b_92268bb2",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-21T23:11:06Z",
       "side": 1,
       "message": "it occurs to me that if something makes an invalid URL then this might make everything goofed up... I guess garbage-in/garbage-out?",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "9ea70fb6acb6e5d9d2895159fcc7551b5d6d895b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79be77be_f0648d86",
+        "filename": "luciexe/host/buildmerge/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-21T23:27:36Z",
+      "side": 1,
+      "message": "true. so maybe this check should be everywhere for non-absolute url?\n\n```\nurl :\u003d types.StreamName(log.Url)\nif err :\u003d url.Validate(); err !\u003d nil {\n  // error!!\n}\n```",
+      "parentUuid": "8f13ac7b_92268bb2",
       "range": {
         "startLine": 21,
         "startChar": 8,
