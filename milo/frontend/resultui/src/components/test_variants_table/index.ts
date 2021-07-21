@@ -69,20 +69,22 @@ export class TestVariantsTableElement extends MiloBaseElement {
   private renderAllVariants() {
     const testLoader = this.invocationState.testLoader;
     const groupers = this.invocationState.groupers;
+    const shouldDisplayFailureReasonInHeader = this.shouldDisplayFailureReasonInHeader()
     return html`
       ${
         // Indicates that there are no unexpected test variants.
         testLoader?.loadedAllUnexpectedVariants && testLoader.unexpectedTestVariants.length === 0
-          ? this.renderVariantGroup([['status', TestVariantStatus.UNEXPECTED]], [])
+          ? this.renderVariantGroup([['status', TestVariantStatus.UNEXPECTED]], [], shouldDisplayFailureReasonInHeader)
           : ''
       }
       ${(testLoader?.groupedNonExpectedVariants || []).map((group) =>
         this.renderVariantGroup(
           groupers.map(([key, getter]) => [key, getter(group[0])]),
-          group
+          group,
+          shouldDisplayFailureReasonInHeader
         )
       )}
-      ${this.renderVariantGroup([['status', TestVariantStatus.EXPECTED]], testLoader?.expectedTestVariants || [])}
+      ${this.renderVariantGroup([['status', TestVariantStatus.EXPECTED]], testLoader?.expectedTestVariants || [], shouldDisplayFailureReasonInHeader)}
       <div id="variant-list-tail">
         ${testLoader?.testVariantCount === testLoader?.unfilteredTestVariantCount
           ? html`
@@ -106,7 +108,7 @@ export class TestVariantsTableElement extends MiloBaseElement {
   }
 
   @observable private collapsedVariantGroups = new Set<string>();
-  private renderVariantGroup(groupDef: [string, unknown][], variants: TestVariant[]) {
+  private renderVariantGroup(groupDef: [string, unknown][], variants: TestVariant[], shouldDisplayFailureReasonInHeader: boolean) {
     const groupId = JSON.stringify(groupDef);
     const expanded = !this.collapsedVariantGroups.has(groupId);
     return html`
@@ -128,11 +130,15 @@ export class TestVariantsTableElement extends MiloBaseElement {
         <div>
           <b>${variants.length} test variant${variants.length === 1 ? '' : 's'}:</b>
           ${groupDef.map(
-            ([k, v]) =>
-              html`<span class="group-kv"
-                ><span>${getPropKeyLabel(k)}=</span
-                ><span class=${k === 'status' ? VARIANT_STATUS_CLASS_MAP[v as TestVariantStatus] : ''}>${v}</span></span
-              >`
+            ([k, v]) => {
+              if (k !== "failure_reason" || shouldDisplayFailureReasonInHeader) {
+                return html`<span class="group-kv"
+                  ><span>${getPropKeyLabel(k)}=</span
+                  ><span class=${k === 'status' ? VARIANT_STATUS_CLASS_MAP[v as TestVariantStatus] : ''}>${v}</span></span
+                >`;
+              }
+              return ``;
+            }
           )}
         </div>
       </div>
@@ -148,6 +154,12 @@ export class TestVariantsTableElement extends MiloBaseElement {
         `
       )}
     `;
+  }
+
+  private shouldDisplayFailureReasonInHeader() {
+    const found = (this.invocationState.testLoader?.nonExpectedTestVariants || []).find(
+      (variant) => (this.invocationState.failureReasonGrouperPropGetter(variant) !== ''));
+    return found !== undefined;
   }
 
   private renderLoadMore() {
