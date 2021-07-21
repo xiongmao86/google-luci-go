@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d509fc_c217aaa8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-21T23:49:50Z",
+      "side": 1,
+      "message": "\u003e I think that you are suggesting:\n\u003e * Adding a \"failure_reason\" column to the \"Test Results\" tab by default if one of the test results has non-empty \"failure_reason\".\n\nYes.",
+      "parentUuid": "2fe7dee8_ce2c6bc3",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4436f82d_b8540e8c",
@@ -206,6 +230,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60db9d92_f01dd129",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/tvt_config_widget.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-21T23:49:50Z",
+      "side": 1,
+      "message": "If we implement it as a conditional default column/grouping key, instead of hiding the key conditionally, we should not have this concern. I think that will be more straight forward and consistent with other types of keys.",
+      "parentUuid": "12f6e291_d4883517",
+      "range": {
+        "startLine": 110,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 85
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9baecf95_fe2e5438",
         "filename": "milo/frontend/resultui/src/context/invocation_state.ts",
         "patchSetId": 4
@@ -287,6 +335,30 @@
       "side": 1,
       "message": "Are you suggesting computing this in go?",
       "parentUuid": "19f2d8aa_ce97e72b",
+      "range": {
+        "startLine": 385,
+        "startChar": 8,
+        "endLine": 394,
+        "endChar": 10
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a95ff47_0a0979c2",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-21T23:49:50Z",
+      "side": 1,
+      "message": "Yes, because this property seems more like a property of a test variant rather than a property of a test result. It would be better if we can present it as a property of a test variant directly.\n\nCan different test results of the same variant in the same build has different failure reasons?",
+      "parentUuid": "c35015f6_c5d273e7",
       "range": {
         "startLine": 385,
         "startChar": 8,
