@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4192c1_d029fb47",
+        "filename": "client/cmd/isolate/lib/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1002224
+      },
+      "writtenOn": "2021-07-21T07:37:24Z",
+      "side": 1,
+      "message": "I just wondered whether we need to follow symlink or not.",
+      "range": {
+        "startLine": 377,
+        "startChar": 25,
+        "endLine": 377,
+        "endChar": 26
+      },
+      "revId": "3af54fe14f977ea3d52e1ecbb9b349b42204f35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
