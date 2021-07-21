@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe7dee8_ce2c6bc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1176654
+      },
+      "writtenOn": "2021-07-21T23:33:36Z",
+      "side": 1,
+      "message": "Populating failure_reason is expected to be uncommon. This is the CL which would populate \u0027failure_reason\u0027 https://chromium-review.googlesource.com/c/chromium/src/+/3010217\nOne design consideration would be keeping the failure reason short\n\nI think that you are suggesting:\n- Adding a \"failure_reason\" column to the \"Test Results\" tab by default if one of the test results has non-empty \"failure_reason\".\nAm I understanding correctly? If I am understanding correctly, I am OK with implementing the proposal.\n\nIt is important that the failure_reason grouping-key or column be on by default because the goal of this CL is to better inform tree sheriffs.",
+      "parentUuid": "ab2467e4_61f231b8",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4436f82d_b8540e8c",
@@ -93,6 +117,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d30e068_7b293372",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1176654
+      },
+      "writtenOn": "2021-07-21T23:33:36Z",
+      "side": 1,
+      "message": "Weiwei can you please take another look?\n\nI think that I answered all of the high level design questions.",
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6654b490_bedbfe3f",
@@ -129,6 +170,30 @@
       "writtenOn": "2021-07-21T05:30:48Z",
       "side": 1,
       "message": "are we trying to prevent users from removing the failure reason here?\nwhy do we need to do this?",
+      "range": {
+        "startLine": 110,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 85
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12f6e291_d4883517",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/tvt_config_widget.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1176654
+      },
+      "writtenOn": "2021-07-21T23:33:36Z",
+      "side": 1,
+      "message": "The goal is to avoid confusion. It is confusing to list \"failure_reason\" in the \"Table Configuration\" dialog as a grouping key when it is not visible in the variant header.\n\nYes, it is also confusing for \"failure_reason\" to be used as a grouping key but not be present in the \"Table Configuration\" dialog. However, it is expected that all of the failure_reasons would be empty 99% of the time.",
+      "parentUuid": "b5c60663_0a3a24e5",
       "range": {
         "startLine": 110,
         "startChar": 12,
@@ -198,6 +263,30 @@
       "writtenOn": "2021-07-21T05:30:48Z",
       "side": 1,
       "message": "Would it be better to compute this as a property on TestVariant on resultdb side?\n\nIf not, we can simply the code to the following.\n\nreturn (v) \u003d\u003e v.results?.find((r) \u003d\u003e r.result.failureReason?.primaryErrorMessage)?.result.failureReason?.primaryErrorMessage || \u0027\u0027;",
+      "range": {
+        "startLine": 385,
+        "startChar": 8,
+        "endLine": 394,
+        "endChar": 10
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35015f6_c5d273e7",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1176654
+      },
+      "writtenOn": "2021-07-21T23:33:36Z",
+      "side": 1,
+      "message": "Are you suggesting computing this in go?",
+      "parentUuid": "19f2d8aa_ce97e72b",
       "range": {
         "startLine": 385,
         "startChar": 8,
