@@ -35,7 +35,6 @@ package buildmerge
 import (
 	"context"
 	"fmt"
-	"net/url"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -170,8 +169,7 @@ func New(ctx context.Context, userNamespace types.StreamName, base *bbpb.Build, 
 		baseBuild:     proto.Clone(base).(*bbpb.Build),
 	}
 	for _, log := range ret.baseBuild.GetOutput().GetLogs() {
-		u, err := url.Parse(log.Url)
-		if err == nil && u.Scheme == "" {
+		if !isAbsoluteLogURL(log.Url) {
 			log.Url, log.ViewUrl = calculateURLs(
 				userNamespace, types.StreamName(log.Url))
 		}

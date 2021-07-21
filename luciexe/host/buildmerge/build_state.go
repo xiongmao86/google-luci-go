@@ -113,6 +113,9 @@ func (t *buildStateTracker) processDataUnlocked(state *buildState, data []byte) 
 
 		for _, step := range parsedBuild.Steps {
 			for _, log := range step.Logs {
+				if !isAbsoluteLogURL(log.Url) {
+					continue
+				}
 				url := types.StreamName(log.Url)
 				if err := url.Validate(); err != nil {
 					step.Status = bbpb.Status_INFRA_FAILURE
@@ -124,7 +127,9 @@ func (t *buildStateTracker) processDataUnlocked(state *buildState, data []byte) 
 			}
 		}
 		for _, log := range parsedBuild.GetOutput().GetLogs() {
-			log.Url, log.ViewUrl = t.merger.calculateURLs(t.ldNamespace, types.StreamName(log.Url))
+			if !isAbsoluteLogURL(log.Url) {
+				log.Url, log.ViewUrl = t.merger.calculateURLs(t.ldNamespace, types.StreamName(log.Url))
+			}
 		}
 		return nil
 	}()
