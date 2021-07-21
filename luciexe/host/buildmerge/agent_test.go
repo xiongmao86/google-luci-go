@@ -17,6 +17,7 @@ package buildmerge
 import (
 	"context"
 	"fmt"
+	"strings"
 	"testing"
 
 	"github.com/golang/protobuf/ptypes"
@@ -68,9 +69,7 @@ func TestAgent(t *testing.T) {
 			},
 		}
 		// we omit view url here to keep tests simpler
-		merger := New(ctx, "u/", base, func(ns, stream types.StreamName) (url, viewURL string) {
-			return fmt.Sprintf("url://%s%s", ns, stream), ""
-		})
+		merger := New(ctx, "u/", base, &fakeLogdog{omitViewURL: true})
 		defer merger.Close()
 		defer cancel()
 
@@ -465,4 +464,20 @@ func TestAgent(t *testing.T) {
 			})
 		})
 	})
+}
+
+type fakeLogdog struct {
+	omitViewURL bool
+}
+
+func (f *fakeLogdog) CalcURLs(ns, stream types.StreamName) (url, viewURL string) {
+	url = fmt.Sprintf("url://%s%s", ns, stream)
+	if !f.omitViewURL {
+		viewURL = fmt.Sprintf("view://%s%s", ns, stream)
+	}
+	return url, viewURL
+}
+
+func (f *fakeLogdog) IsAbsoluteURL(url string) bool {
+	return strings.HasPrefix(url, "url://")
 }

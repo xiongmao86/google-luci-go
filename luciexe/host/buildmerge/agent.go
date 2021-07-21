@@ -17,7 +17,7 @@
 //
 // You probably want to use `go.chromium.org/luci/luciexe/host` instead.
 //
-// This package is separate from luciexe/host to avoid unnecessary entaglement
+// This package is separate from luciexe/host to avoid unnecessary entanglement
 // with butler/logdog; All the logic here is implemented to avoid:
 //
 //   * interacting with the environment
@@ -35,7 +35,6 @@ package buildmerge
 import (
 	"context"
 	"fmt"
-	"net/url"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -56,9 +55,15 @@ import (
 	"go.chromium.org/luci/luciexe"
 )
 
-// CalcURLFn is a stateless function which can calculate the absolute url and
-// viewUrl from a given logdog namespace (with trailing slash) and streamName.
-type CalcURLFn func(namespaceSlash, streamName types.StreamName) (url, viewUrl string)
+// Logdog encapsulates the interaction with Butler/Logdog in this pkg.
+type Logdog interface {
+	// CalcURLs calculates the absolute url and viewURL from a given Logdog
+	// namespace (with trailing slash) and streamName.
+	CalcURLs(namespaceSlash, streamName types.StreamName) (url, viewURL string)
+
+	// IsAbsoluteURL checks whether the provided Logdog url is absolute.
+	IsAbsoluteURL(url string) bool
+}
 
 // Agent holds all the logic around merging build.proto streams.
 type Agent struct {
@@ -113,12 +118,10 @@ type Agent struct {
 	// done is an atomically-accessed boolean
 	done int32
 
-	// calculateURLs is a function which can convert a logdog namespace and
-	// streamname into both the full 'Url' and 'ViewUrl' values for a Log message.
-	// This is used by the buildMerger itself when deriving keys for the `states`
-	// map, as well as for individual buildState objects to adjust their build's
-	// logs' URLs.
-	calculateURLs CalcURLFn
+	// logdog is used by the buildMerger itself when deriving keys for the
+	// `states` map, as well as for individual buildState objects to adjust their
+	// build's and steps' logs' URLs.
+	logdog Logdog
 }
 
 // New returns a new Agent.
@@ -133,9 +136,9 @@ type Agent struct {
 //   * base - The "model" Build message that all generated builds should start
 //     with. All build proto streams will be merged onto a copy of this message.
 //     Any Output.Log's which have non-absolute URLs will have their Url and
-//     ViewUrl absolutized relative to userNamespace using calculateURLs.
-//   * calculateURLs - A function to calculate Log.Url and Log.ViewUrl values.
-//     Should be a pure function.
+//     ViewUrl absolutized relative to userNamespace using logdog.CalcURLs.
+//   * logdog - handles the interaction with butler/Logdog (e.g. log url
+//     generation, checking whether a given log url is absolute).
 //
 // The following fields will be merged into `base` from the user controlled
 // build.proto stream(s):
@@ -151,11 +154,11 @@ type Agent struct {
 //
 // The frequency of updates from this Agent is governed by how quickly the
 // caller consumes from Agent.MergedBuildC.
-func New(ctx context.Context, userNamespace types.StreamName, base *bbpb.Build, calculateURLs CalcURLFn) *Agent {
+func New(ctx context.Context, userNamespace types.StreamName, base *bbpb.Build, logdog Logdog) *Agent {
 	userNamespace = userNamespace.AsNamespace()
 
 	ch := make(chan *bbpb.Build)
-	userRootURL, _ := calculateURLs(userNamespace, luciexe.BuildProtoStreamSuffix)
+	userRootURL, _ := logdog.CalcURLs(userNamespace, luciexe.BuildProtoStreamSuffix)
 
 	ret := &Agent{
 		ctx: ctx,
@@ -164,16 +167,14 @@ func New(ctx context.Context, userNamespace types.StreamName, base *bbpb.Build, 
 
 		mergedBuildC:  ch,
 		states:        map[string]*buildStateTracker{},
-		calculateURLs: calculateURLs,
 		userNamespace: userNamespace,
 		userRootURL:   userRootURL,
 		baseBuild:     proto.Clone(base).(*bbpb.Build),
+		logdog:        logdog,
 	}
 	for _, log := range ret.baseBuild.GetOutput().GetLogs() {
-		u, err := url.Parse(log.Url)
-		if err == nil && u.Scheme == "" {
-			log.Url, log.ViewUrl = calculateURLs(
-				userNamespace, types.StreamName(log.Url))
+		if !logdog.IsAbsoluteURL(log.Url) {
+			log.Url, log.ViewUrl = logdog.CalcURLs(userNamespace, types.StreamName(log.Url))
 		}
 	}
 
@@ -234,7 +235,7 @@ func (a *Agent) onNewStream(desc *logpb.LogStreamDescriptor) butler.StreamChunkC
 		return nil
 	}
 
-	url, _ := a.calculateURLs("", types.StreamName(desc.Name))
+	url, _ := a.logdog.CalcURLs("", types.StreamName(desc.Name))
 	bState := newBuildStateTracker(a.ctx, a, namespace, zlib, err)
 
 	a.statesMu.Lock()

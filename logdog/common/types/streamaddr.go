@@ -80,6 +80,15 @@ func (s *StreamAddr) URL() *url.URL {
 	}
 }
 
+// ViewURL returns a viewable URL of this LogDog Stream.
+func (s *StreamAddr) ViewURL() *url.URL {
+	return &url.URL{
+		Scheme: "https",
+		Host:   s.Host,
+		Path:   strings.Join([]string{"", "logs", string(s.Project), string(s.Path)}, "/"),
+	}
+}
+
 // ParseURL parses a LogDog URL into a Stream. If the URL is malformed, or
 // if the host, project, or path is invalid, an error will be returned.
 //
