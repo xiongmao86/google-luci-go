@@ -353,6 +353,80 @@ func TestBuildState(t *testing.T) {
 				})
 			})
 
+			Convey(`accept absolute url`, func() {
+				bs.handleNewData(mkDgram(&bbpb.Build{
+					Steps: []*bbpb.Step{
+						{
+							Name: "hi",
+							Logs: []*bbpb.Log{{
+								Name: "foo",
+								Url:  "log/foo",
+							}},
+						},
+						{
+							Name: "heyo",
+							Logs: []*bbpb.Log{{
+								Name:    "bar",
+								Url:     "url://another_ns/log/bar", // absolute url populated
+								ViewUrl: "view://another_ns/log/bar",
+							}},
+						},
+					},
+					Output: &bbpb.Build_Output{
+						Logs: []*bbpb.Log{
+							{
+								Name: "stderr",
+								Url:  "stderr",
+							},
+							{
+								Name:    "another stderr",
+								Url:     "url://another_ns/stderr", // absolute url populated
+								ViewUrl: "view://another_ns/stderr",
+							},
+						},
+					},
+				}))
+				wait()
+
+				assertStateEqual(bs.getLatest(), &buildState{
+					build: &bbpb.Build{
+						Steps: []*bbpb.Step{
+							{
+								Name: "hi",
+								Logs: []*bbpb.Log{{
+									Name:    "foo",
+									Url:     "url://ns/log/foo",
+									ViewUrl: "view://ns/log/foo",
+								}},
+							},
+							{
+								Name: "heyo",
+								Logs: []*bbpb.Log{{
+									Name:    "bar",
+									Url:     "url://another_ns/log/bar",
+									ViewUrl: "view://another_ns/log/bar",
+								}},
+							},
+						},
+						UpdateTime: now,
+						Output: &bbpb.Build_Output{
+							Logs: []*bbpb.Log{
+								{
+									Name:    "stderr",
+									Url:     "url://ns/stderr",
+									ViewUrl: "view://ns/stderr",
+								},
+								{
+									Name:    "another stderr",
+									Url:     "url://another_ns/stderr",
+									ViewUrl: "view://another_ns/stderr",
+								},
+							},
+						},
+					},
+				})
+			})
+
 			Convey(`bad log url`, func() {
 				bs.handleNewData(mkDgram(&bbpb.Build{
 					Steps: []*bbpb.Step{
