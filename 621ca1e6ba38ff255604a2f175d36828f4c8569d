@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a624f2_ad25213d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-21T22:39:47Z",
+      "side": 1,
+      "message": "Done, thanks for the remainder.",
+      "parentUuid": "3f3b0aac_e18f2035",
+      "revId": "621ca1e6ba38ff255604a2f175d36828f4c8569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0862411f_5dea6852",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-21T20:43:01Z",
       "side": 1,
       "message": "hm... why do we need multiple implementations of this?",
+      "revId": "621ca1e6ba38ff255604a2f175d36828f4c8569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b373e0e5_5faa3968",
+        "filename": "luciexe/host/buildmerge/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-21T22:39:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0862411f_5dea6852",
       "revId": "621ca1e6ba38ff255604a2f175d36828f4c8569d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7330f7bb_3b95a884",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-21T22:39:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "17adc232_7a30bb19",
+      "revId": "621ca1e6ba38ff255604a2f175d36828f4c8569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cb934d4_8849ab46",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-07-21T20:43:01Z",
       "side": 1,
       "message": "ah... I see what you had in mind...\n\nHowever, I don\u0027t think this will work; The intended use-case is to allow a dumb copy of some external Build.proto into this one - say you ran a build locally with the file:// protocol for the logs but that build launched and included a real buildbucket build. In that case this IsAbsoluteURL would fail because the real buildbucket build would have logdog or http Urls, not file Urls (but this would be OK)\n\nIMO there should just be one \"is absolute\" function which does a urlparse and then checks that: \n   err !\u003d nil \u0026\u0026 parsed.Scheme !\u003d \"\"\n   \nwdyt?",
+      "revId": "621ca1e6ba38ff255604a2f175d36828f4c8569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e22ea3_010b516d",
+        "filename": "luciexe/host/logdog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-21T22:39:47Z",
+      "side": 1,
+      "message": "ah, I didn\u0027t account for the use case where a local build that would include logs from remote build. Changed to what you proposed.",
+      "parentUuid": "4cb934d4_8849ab46",
       "revId": "621ca1e6ba38ff255604a2f175d36828f4c8569d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
