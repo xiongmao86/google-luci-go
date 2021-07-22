@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3189057c_a6b3f71e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-22T05:49:27Z",
+      "side": 1,
+      "message": "No method_test.go changes? I think the revocation was covered by tests.",
+      "revId": "a306ed0fcfa9de522e4306c85217967111a4709a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ecc3d4_51fa4590",
+        "filename": "server/encryptedcookies/method.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-22T05:49:27Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s true. \n\nThe behavior we are observing is that revoking one refresh token for Milo revokes *all* of them, and all their derivatives (access tokens).\n\nWhen we switch to ID tokens, after refresh token is revoked, there\u0027s no way to refresh the ID token. So all issues ID tokens would be valid for their validity duration (usually 1h), and when they expire, Milo won\u0027t be able to generate new ones. The only difference from what we are seeing now is that sessions will \"spoil\" after 1h, not immediately (like with access tokens).",
+      "range": {
+        "startLine": 703,
+        "startChar": 28,
+        "endLine": 703,
+        "endChar": 79
+      },
+      "revId": "a306ed0fcfa9de522e4306c85217967111a4709a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5756e054_a28ad84c",
+        "filename": "server/encryptedcookies/method.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-22T05:49:27Z",
+      "side": 1,
+      "message": "is this still called anywhere else? please delete if not",
+      "range": {
+        "startLine": 745,
+        "startChar": 21,
+        "endLine": 745,
+        "endChar": 39
+      },
+      "revId": "a306ed0fcfa9de522e4306c85217967111a4709a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
