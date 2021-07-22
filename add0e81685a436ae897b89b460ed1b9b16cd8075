@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c06643_6dac1aa4",
+        "filename": "cv/internal/common/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-22T17:18:30Z",
+      "side": 1,
+      "message": "ha I think this is the bug!",
+      "range": {
+        "startLine": 243,
+        "startChar": 40,
+        "endLine": 243,
+        "endChar": 41
+      },
+      "revId": "add0e81685a436ae897b89b460ed1b9b16cd8075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
