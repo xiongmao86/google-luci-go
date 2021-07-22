@@ -169,9 +169,10 @@ func processBatch(ctx context.Context, r Recipient, p Processor, maxEvents int) 
 		switch {
 		case err == nil:
 		case common.IsDatastoreContention(err):
+			logging.Debugf(ctx, "detetected contention in BeginPop")
 			return errors.Annotate(ErrContention, "failed to start a mutation").Err()
 		case err != nil:
-			return err
+			return errors.Annotate(err, "failed to BeginPop").Err()
 		}
 
 		var newState State
@@ -195,6 +196,7 @@ func processBatch(ctx context.Context, r Recipient, p Processor, maxEvents int) 
 	}, nil)
 	switch {
 	case innerErr != nil:
+		logging.Debugf(ctx, "forwarding innerErr %s", innerErr)
 		return nil, innerErr
 	case common.IsDatastoreContention(err):
 		return nil, errors.Annotate(ErrContention, "failed to commit mutation: %s", err).Tag(transient.Tag).Err()
