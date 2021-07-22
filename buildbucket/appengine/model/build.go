@@ -253,6 +253,14 @@ func (b *Build) Save(withMeta bool) (datastore.PropertyMap, error) {
 	if len(b.LegacyProperties.ResultDetails) == 0 {
 		p["result_details"] = datastore.MkProperty(nil)
 	}
+	switch b.Status {
+	case pb.Status_SCHEDULED:
+		b.LegacyProperties.Status = Scheduled
+	case pb.Status_STARTED:
+		b.LegacyProperties.Status = Started
+	default:
+		b.LegacyProperties.Status = Completed
+	}
 
 	// Writing a value for PubSubCallback confuses the Python implementation which
 	// expects PubSubCallback to be a LocalStructuredProperty. See also unused.go.
