@@ -16,6 +16,23 @@
       "message": "+takuto as usual swarming owner\n+estaab for US timezone review",
       "revId": "189ab36fb3586f4551a51f1901df913d857b46e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0854d560_3fa6a099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2021-07-22T16:49:30Z",
+      "side": 1,
+      "message": "+iannucci instead of me if you need a US reviewer",
+      "revId": "189ab36fb3586f4551a51f1901df913d857b46e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
