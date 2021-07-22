@@ -109,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9c89ac1_5c67794f",
+        "filename": "server/encryptedcookies/method.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-22T06:10:35Z",
+      "side": 1,
+      "message": "We don\u0027t want to check whether the token is valid every time. That will slow down the page load.\nWe could try to hit the endpoints with the cached token and ask users to signin when it failed, but we will need the backend to return a meaningful error message with proper error code. Currently, CORS header is missing when we hit 403 (or 401?), therefore the frontend can\u0027t tell what\u0027s going on.",
+      "parentUuid": "00da285c_5dd7e70b",
+      "range": {
+        "startLine": 703,
+        "startChar": 28,
+        "endLine": 703,
+        "endChar": 79
+      },
+      "revId": "a306ed0fcfa9de522e4306c85217967111a4709a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5756e054_a28ad84c",
         "filename": "server/encryptedcookies/method.go",
         "patchSetId": 1
