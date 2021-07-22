@@ -131,6 +131,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8839117_1f7f0b07",
+        "filename": "server/encryptedcookies/method.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-22T06:17:47Z",
+      "side": 1,
+      "message": "Ah, I see. So the problem is that Milo backend thinks the token is still valid (because it cached the result of the check), but when the frontend sends the token to other services, they reject it because it actually is invalid. With ID tokens there\u0027ll be no such inconsistency: if the backend returns a token, it is guaranteed to be valid.",
+      "parentUuid": "d9c89ac1_5c67794f",
+      "range": {
+        "startLine": 703,
+        "startChar": 28,
+        "endLine": 703,
+        "endChar": 79
+      },
+      "revId": "a306ed0fcfa9de522e4306c85217967111a4709a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5756e054_a28ad84c",
