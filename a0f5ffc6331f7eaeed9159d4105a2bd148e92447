@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22cc60c2_4893b545",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-22T23:02:29Z",
+      "side": 1,
+      "message": "fwiw, I did think of it in last review. But I saw FetchRunStatusRequest also have both so didn\u0027t raise it because of consistency. Now I recall that run_id in FetchRunStatusRequest maybe missing during the migration of first milestone. ",
+      "revId": "a0f5ffc6331f7eaeed9159d4105a2bd148e92447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5930e0b3_34aea316",
+        "filename": "cv/api/migration/migration.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-22T23:02:29Z",
+      "side": 1,
+      "message": "nit: change tag number as well?",
+      "range": {
+        "startLine": 203,
+        "startChar": 18,
+        "endLine": 203,
+        "endChar": 19
+      },
+      "revId": "a0f5ffc6331f7eaeed9159d4105a2bd148e92447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
