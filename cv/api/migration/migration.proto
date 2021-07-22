@@ -198,7 +198,8 @@ message FetchRunStatusResponse {
 }
 
 message ReportTryjobsRequest {
-  string luci_project = 1;
+  // RunID identifies which Run these tryjobs belong to,
+  // and implicitly identifies the LUCI project.
   string run_id = 2;
   repeated Tryjob tryjobs = 3;
 }
