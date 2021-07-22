@@ -33,6 +33,23 @@
       "message": "+iannucci instead of me if you need a US reviewer",
       "revId": "189ab36fb3586f4551a51f1901df913d857b46e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6280be3c_11e1c8d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-22T18:47:24Z",
+      "side": 1,
+      "message": "If this is urgent to land, then lgtm to unblock, but otherwise I would recommend waiting for tikuta@",
+      "revId": "189ab36fb3586f4551a51f1901df913d857b46e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
