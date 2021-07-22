@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c1c5f3_48c90c7a",
+        "filename": "cv/internal/migration/tryjob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-22T23:22:54Z",
+      "side": 1,
+      "message": "indeed pessimistic 😂",
+      "range": {
+        "startLine": 45,
+        "startChar": 22,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "af1aac2637857b1133c19255b4b5dc88318b614e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d514d5b_bbd61a36",
+        "filename": "cv/internal/migration/tryjob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-22T23:22:54Z",
+      "side": 1,
+      "message": "By CreateTime, you mean this entity create time right? I would probably use ReportTime to disambiguate with the Run creation time",
+      "range": {
+        "startLine": 50,
+        "startChar": 41,
+        "endLine": 50,
+        "endChar": 51
+      },
+      "revId": "af1aac2637857b1133c19255b4b5dc88318b614e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00001569_c28423a4",
+        "filename": "cv/internal/migration/tryjob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-22T23:22:54Z",
+      "side": 1,
+      "message": "nit: I think you\u0027ll need left padding here unless this is deleted by  Oct. 31, 2022, 02:13:19 PM which is 100,000,000 from now.",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "af1aac2637857b1133c19255b4b5dc88318b614e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b53c32ac_e3d03b89",
+        "filename": "cv/internal/migration/tryjob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-22T23:22:54Z",
+      "side": 1,
+      "message": "nit nit: Maybe *List*ReportedTryjobs?",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "af1aac2637857b1133c19255b4b5dc88318b614e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
