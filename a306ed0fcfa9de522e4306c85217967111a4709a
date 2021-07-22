@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00da285c_5dd7e70b",
+        "filename": "server/encryptedcookies/method.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-22T06:00:14Z",
+      "side": 1,
+      "message": "Why can\u0027t we ask them to login again now? Why 1h delay is so important?",
+      "parentUuid": "b91c0da4_002411e2",
+      "range": {
+        "startLine": 703,
+        "startChar": 28,
+        "endLine": 703,
+        "endChar": 79
+      },
+      "revId": "a306ed0fcfa9de522e4306c85217967111a4709a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5756e054_a28ad84c",
         "filename": "server/encryptedcookies/method.go",
         "patchSetId": 1
