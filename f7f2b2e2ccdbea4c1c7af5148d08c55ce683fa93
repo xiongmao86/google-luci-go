@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768810f6_44286e1b",
+        "filename": "server/auth/openid/json_web_keys.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-23T11:55:31Z",
+      "side": 1,
+      "message": "string",
+      "range": {
+        "startLine": 30,
+        "startChar": 58,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "f7f2b2e2ccdbea4c1c7af5148d08c55ce683fa93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
