@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "865a6688_ea219ab2",
+        "filename": "cv/internal/migration/tryjob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-23T12:05:51Z",
+      "side": 1,
+      "message": "👍 done",
+      "parentUuid": "3d514d5b_bbd61a36",
+      "range": {
+        "startLine": 50,
+        "startChar": 41,
+        "endLine": 50,
+        "endChar": 51
+      },
+      "revId": "af1aac2637857b1133c19255b4b5dc88318b614e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00001569_c28423a4",
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d848741a_9ed7ffe5",
+        "filename": "cv/internal/migration/tryjob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-23T12:05:51Z",
+      "side": 1,
+      "message": "👍👍 good catch. Added a test, too.",
+      "parentUuid": "00001569_c28423a4",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "af1aac2637857b1133c19255b4b5dc88318b614e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b53c32ac_e3d03b89",
@@ -83,6 +131,30 @@
       "writtenOn": "2021-07-22T23:22:54Z",
       "side": 1,
       "message": "nit nit: Maybe *List*ReportedTryjobs?",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "af1aac2637857b1133c19255b4b5dc88318b614e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16db86ad_e7af7597",
+        "filename": "cv/internal/migration/tryjob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-23T12:05:51Z",
+      "side": 1,
+      "message": "i like this.",
+      "parentUuid": "b53c32ac_e3d03b89",
       "range": {
         "startLine": 104,
         "startChar": 5,
