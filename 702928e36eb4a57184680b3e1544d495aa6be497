@@ -33,6 +33,24 @@
       "message": "It\u0027s a weird design. Can you add a comment to note that the bool means that the argument is required? I took me a moment to understand the purpose.",
       "revId": "702928e36eb4a57184680b3e1544d495aa6be497",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c16a7a_6e87969e",
+        "filename": "client/cmd/gerrit/change.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1340253
+      },
+      "writtenOn": "2021-07-23T16:57:41Z",
+      "side": 1,
+      "message": "Agree that it\u0027s weird 😐 Added a clarifying comment.",
+      "parentUuid": "c4d69052_8165532d",
+      "revId": "702928e36eb4a57184680b3e1544d495aa6be497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
