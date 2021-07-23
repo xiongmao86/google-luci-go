@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f7f14e_8a437e1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2021-07-23T22:19:58Z",
+      "side": 1,
+      "message": "Thanks for the feedback, and sorry for the delay in responding! Hopefully this is an improvement. I tested it here: https://ci.chromium.org/swarming/task/54ee3a7b4b3a5510?server\u003dchromium-swarm.appspot.com\n\nYou can see that the `led_cas_recipe_bundle` property is set and the job still uses the original executable, although the `led_cas_recipe_bundle` property isn\u0027t respected yet by our bootstrap tool.",
+      "revId": "c432cc3e79054954829f5318d31f4eff83b651e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

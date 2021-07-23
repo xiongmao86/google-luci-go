@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c0b23a_86f86e24",
+        "filename": "led/ledcli/edit_recipe_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2021-07-23T22:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a72418d5_ee54bf0a",
+      "revId": "ac5e608f3639546f7d61c3e7be1ae63447f80f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a86f24a5_19622537",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-07-20T19:07:32Z",
       "side": 1,
       "message": "this should be doc\u0027d in the cli argument too; I think ideally this would actually be a sub-property of $recipe_engine/led? https://chromium.googlesource.com/infra/luci/recipes-py/+/main/recipe_modules/led/properties.proto#10",
+      "revId": "ac5e608f3639546f7d61c3e7be1ae63447f80f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cc8426_13f71810",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2021-07-23T22:19:58Z",
+      "side": 1,
+      "message": "In crbug.com/1216487#c5 I thought you meant you\u0027d prefer a new top-level property, but I\u0027m also happy to nest under $recipe_engine/led if you think that\u0027s best.\n\nThe reasons I can think of for *not* nesting it under $recipe_engine/led are:\n1. $recipe_engine/led is presumably only intended to be read by the led recipe module, whereas the property is intended to be read by the user-owned executable.\n2. IIUC `led launch` currently overwrites the preexisting contents of $recipe_engine/led, so some more refactoring would be required if we wanted to have `led edit-recipe-bundle` set something under $recipe_engine/led. https://chromium.googlesource.com/infra/luci/luci-go/+/refs/changes/28/3035428/3/led/job/job.go#138",
+      "parentUuid": "a86f24a5_19622537",
       "revId": "ac5e608f3639546f7d61c3e7be1ae63447f80f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
