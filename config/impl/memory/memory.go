@@ -68,19 +68,6 @@ func (m *memoryImpl) GetConfig(ctx context.Context, configSet config.Set, path s
 	return nil, config.ErrNoConfig
 }
 
-func (m *memoryImpl) ListFiles(ctx context.Context, configSet config.Set) ([]string, error) {
-	if err := m.err; err != nil {
-		return nil, err
-	}
-
-	var files []string
-	for cf := range m.sets[configSet] {
-		files = append(files, cf)
-	}
-	sort.Strings(files)
-	return files, nil
-}
-
 func (m *memoryImpl) GetConfigByHash(ctx context.Context, contentHash string) (string, error) {
 	if err := m.err; err != nil {
 		return "", err

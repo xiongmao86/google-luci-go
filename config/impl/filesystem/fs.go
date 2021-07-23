@@ -425,21 +425,6 @@ func (fs *filesystemImpl) GetConfig(ctx context.Context, cfgSet config.Set, cfgP
 	return nil, config.ErrNoConfig
 }
 
-func (fs *filesystemImpl) ListFiles(ctx context.Context, cfgSet config.Set) ([]string, error) {
-	cs := configSet{luciPath(cfgSet)}
-	if err := cs.validate(); err != nil {
-		return nil, err
-	}
-
-	var files []string
-	err := fs.iterContentRevPath(func(lk lookupKey, cfg *config.Config) {
-		if lk.configSet == cs {
-			files = append(files, cfg.Path)
-		}
-	})
-	return files, err
-}
-
 func (fs *filesystemImpl) GetConfigByHash(ctx context.Context, contentHash string) (string, error) {
 	if _, err := fs.scanHeadRevision(); err != nil {
 		return "", err
