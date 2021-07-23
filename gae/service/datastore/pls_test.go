@@ -197,6 +197,10 @@ type T struct {
 	T time.Time
 }
 
+type TS struct {
+	TS []time.Time
+}
+
 type X0 struct {
 	S string
 	I int
@@ -870,6 +874,11 @@ var testCases = []testCase{
 		want: PropertyMap{
 			"T": mp(time.Unix(1e9, 0).UTC()),
 		},
+	},
+	{
+		desc: "time slice",
+		src:  &TS{TS: []time.Time{time.Unix(1e9, 0).UTC()}},
+		want: &TS{TS: []time.Time{time.Unix(1e9, 0).UTC()}},
 	},
 	{
 		desc: "uint32 save",
@@ -1986,6 +1995,16 @@ func TestRoundTrip(t *testing.T) {
 					// Round tripping a time.Time can result in a different time.Location: Local instead of UTC.
 					// We therefore test equality explicitly, instead of relying on reflect.DeepEqual.
 					So(gotT.T.Equal(tc.want.(*T).T), ShouldBeTrue)
+					return
+				}
+
+				if gotTS, ok := got.(*TS); ok {
+					// Round tripping a time.Time can result in a different time.Location: Local instead of UTC.
+					// We therefore test equality explicitly, instead of relying on reflect.DeepEqual.
+					So(len(gotTS.TS), ShouldEqual, len(tc.want.(*TS).TS))
+					for i := range gotTS.TS {
+						So(gotTS.TS[i].Equal(tc.want.(*TS).TS[i]), ShouldBeTrue)
+					}
 					return
 				}
 				if _, ok := tc.want.(protoEmbedder); ok {
