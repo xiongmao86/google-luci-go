@@ -16,6 +16,23 @@
       "message": "Similar past CL: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/2779662",
       "revId": "702928e36eb4a57184680b3e1544d495aa6be497",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d69052_8165532d",
+        "filename": "client/cmd/gerrit/change.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-07-23T14:47:50Z",
+      "side": 1,
+      "message": "It\u0027s a weird design. Can you add a comment to note that the bool means that the argument is required? I took me a moment to understand the purpose.",
+      "revId": "702928e36eb4a57184680b3e1544d495aa6be497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
