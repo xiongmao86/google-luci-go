@@ -117,7 +117,7 @@ module.exports = (config: Config) => {
     // start these browsers
     // available browser launchers:
     // https://npmjs.org/browse/keyword/karma-launcher
-    browsers: isDebug ? ['Chrome'] : ['ChromeHeadless'],
+    browsers: isDebug ? ['Chrome'] : ['Chrome'],
 
     // Continuous Integration mode
     // if true, Karma captures browsers, runs the tests and exits
