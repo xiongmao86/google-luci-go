@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e936611_ce9f1b70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1176654
+      },
+      "writtenOn": "2021-07-23T16:48:38Z",
+      "side": 1,
+      "message": "I have switched the CL to add a conditional \"failure_reason\" column",
+      "parentUuid": "51d509fc_c217aaa8",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4436f82d_b8540e8c",
@@ -158,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "294c441c_3d7fe9e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1176654
+      },
+      "writtenOn": "2021-07-23T16:48:38Z",
+      "side": 1,
+      "message": "Thanks! Those commands work for me.",
+      "parentUuid": "fad2619e_a57e6851",
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6654b490_bedbfe3f",
@@ -171,6 +213,30 @@
       "writtenOn": "2021-07-21T05:30:48Z",
       "side": 1,
       "message": "this is pretty costly.\nmaybe we can just add this as a property \u0027hasFailureReason\u0027 in testLoader and set the flag to true in https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/frontend/resultui/src/models/test_loader.ts;l\u003d275\nwhen we found a variant with a failure reason.",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 3
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e60a4123_f1bc5851",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1176654
+      },
+      "writtenOn": "2021-07-23T16:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6654b490_bedbfe3f",
       "range": {
         "startLine": 159,
         "startChar": 2,
@@ -254,6 +320,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "062d8875_ee9cd878",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/tvt_config_widget.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1176654
+      },
+      "writtenOn": "2021-07-23T16:48:38Z",
+      "side": 1,
+      "message": "There are no changes in tvt_config_widget.ts now",
+      "parentUuid": "60db9d92_f01dd129",
+      "range": {
+        "startLine": 110,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 85
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9baecf95_fe2e5438",
         "filename": "milo/frontend/resultui/src/context/invocation_state.ts",
         "patchSetId": 4
@@ -265,6 +355,30 @@
       "writtenOn": "2021-07-21T05:30:48Z",
       "side": 1,
       "message": "since we are hiding the failure reason in the group header when there\u0027s no failure reason associated with any test results, wouldn\u0027t it be better to just add a conditional default grouping key here?\ni.e. we only add \u0027failure_reason\u0027 to the default grouping key iff there\u0027s at least one test result has associated failure reason?",
+      "range": {
+        "startLine": 79,
+        "startChar": 63,
+        "endLine": 79,
+        "endChar": 79
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a62cc5_90fa4c8a",
+        "filename": "milo/frontend/resultui/src/context/invocation_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1176654
+      },
+      "writtenOn": "2021-07-23T16:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9baecf95_fe2e5438",
       "range": {
         "startLine": 79,
         "startChar": 63,
@@ -288,6 +402,30 @@
       "writtenOn": "2021-07-21T05:30:48Z",
       "side": 1,
       "message": "we need to add the new case here as well.\n\nYou will also need to modify the following files:\n1. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/frontend/resultui/src/components/test_variants_table/tvt_config_widget.ts;l\u003d129\n\n2. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/starlark/stdlib/internal/luci/lib/resultdb.star;l\u003d274\n\n3. https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/resultdb/api.py;l\u003d461\n\n4. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/frontend/resultui/src/services/buildbucket.ts;l\u003d128",
+      "range": {
+        "startLine": 371,
+        "startChar": 3,
+        "endLine": 374,
+        "endChar": 10
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c261d920_e1a518c6",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1176654
+      },
+      "writtenOn": "2021-07-23T16:48:38Z",
+      "side": 1,
+      "message": "I\u0027ll update the comments once we resolve whether the computation should be done in Go instead of in Typescript.",
+      "parentUuid": "2a4bf300_89749980",
       "range": {
         "startLine": 371,
         "startChar": 3,
@@ -359,6 +497,30 @@
       "side": 1,
       "message": "Yes, because this property seems more like a property of a test variant rather than a property of a test result. It would be better if we can present it as a property of a test variant directly.\n\nCan different test results of the same variant in the same build has different failure reasons?",
       "parentUuid": "c35015f6_c5d273e7",
+      "range": {
+        "startLine": 385,
+        "startChar": 8,
+        "endLine": 394,
+        "endChar": 10
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d60f757_e386cea9",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1176654
+      },
+      "writtenOn": "2021-07-23T16:48:38Z",
+      "side": 1,
+      "message": "Yes they can. If a test is retried multiple times, each test run can have a different failure reason.\n\nI am punting on switching this logic to Go till we resolve whether switching to Go is a good idea.",
+      "parentUuid": "6a95ff47_0a0979c2",
       "range": {
         "startLine": 385,
         "startChar": 8,
