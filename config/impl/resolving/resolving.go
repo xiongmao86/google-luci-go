@@ -79,11 +79,3 @@ func (r *resolvingInterface) GetProjectConfigs(ctx context.Context, path string,
 func (r *resolvingInterface) GetProjects(ctx context.Context) ([]config.Project, error) {
 	return r.next.GetProjects(ctx)
 }
-
-func (r *resolvingInterface) ListFiles(ctx context.Context, configSet config.Set) ([]string, error) {
-	configSet, err := r.configSet(ctx, configSet)
-	if err != nil {
-		return nil, err
-	}
-	return r.next.ListFiles(ctx, configSet)
-}

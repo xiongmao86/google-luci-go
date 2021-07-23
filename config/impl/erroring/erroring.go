@@ -52,7 +52,3 @@ func (i erroringInterface) GetProjectConfigs(ctx context.Context, path string, m
 func (i erroringInterface) GetProjects(ctx context.Context) ([]config.Project, error) {
 	return nil, i.err
 }
-
-func (i erroringInterface) ListFiles(ctx context.Context, configSet config.Set) ([]string, error) {
-	return nil, i.err
-}

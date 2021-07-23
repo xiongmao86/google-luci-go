@@ -116,12 +116,6 @@ func TestFSImpl(t *testing.T) {
 				})
 			})
 
-			Convey("ListFiles", func() {
-				cfg, err := client.ListFiles(ctx, "projects/foobar")
-				So(err, ShouldBeNil)
-				So(cfg, ShouldResemble, []string{"something/file.cfg"})
-			})
-
 			Convey("GetConfigByHash", func() {
 				cont, err := client.GetConfigByHash(ctx, "v1:72b8fe0ecd5e7560762aed58063aeb3795e69bd8")
 				So(err, ShouldBeNil)

@@ -109,7 +109,4 @@ type Interface interface {
 	// GetProjects returns all the registered projects in the configuration
 	// service.
 	GetProjects(ctx context.Context) ([]Project, error)
-
-	// ListFiles returns the list of files for a config set.
-	ListFiles(ctx context.Context, configSet Set) ([]string, error)
 }
