@@ -128,7 +128,11 @@ func TestOnReadyForSubmission(t *testing.T) {
 
 		rs := &state.RunState{Run: r}
 
-		h, _, _, _ := makeTestImpl(&ct)
+		h := &Impl{
+			RM:         run.NewNotifier(ct.TQDispatcher),
+			TreeClient: ct.TreeFake.Client(),
+			CLUpdater:  &clUpdaterMock{},
+		}
 
 		statuses := []run.Status{
 			run.Status_SUCCEEDED,
@@ -334,7 +338,10 @@ func TestOnSubmissionCompleted(t *testing.T) {
 		ct.GFake.SetDependsOn(gHost, ci1, ci2)
 
 		rs := &state.RunState{Run: r}
-		h, _, _, _ := makeTestImpl(&ct)
+		h := &Impl{
+			RM:        run.NewNotifier(ct.TQDispatcher),
+			CLUpdater: &clUpdaterMock{},
+		}
 
 		statuses := []run.Status{
 			run.Status_SUCCEEDED,
@@ -764,7 +771,6 @@ func TestSubmitter(t *testing.T) {
 			deadline: now.Add(1 * time.Minute),
 			clids:    common.CLIDs{1, 2},
 			rm:       run.NewNotifier(ct.TQDispatcher),
-			gFactory: ct.GFake.Factory(),
 		}
 		So(datastore.Put(ctx,
 			&run.Run{
@@ -946,7 +952,7 @@ func TestOnCLSubmitted(t *testing.T) {
 			},
 		}}
 
-		h, _, _, _ := makeTestImpl(&ct)
+		h := &Impl{}
 		Convey("Single", func() {
 			res, err := h.OnCLSubmitted(ctx, rs, common.CLIDs{3})
 			So(err, ShouldBeNil)

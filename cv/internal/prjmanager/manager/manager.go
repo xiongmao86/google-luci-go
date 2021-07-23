@@ -30,10 +30,8 @@ import (
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
-	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/gerrit/poller"
 	"go.chromium.org/luci/cv/internal/gerrit/updater"
 	"go.chromium.org/luci/cv/internal/prjmanager"
@@ -41,6 +39,7 @@ import (
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/prjmanager/state"
 	"go.chromium.org/luci/cv/internal/prjmanager/triager"
+	"go.chromium.org/luci/cv/internal/run"
 )
 
 const (
@@ -66,22 +65,22 @@ type ProjectManager struct {
 	// pmNotifier notifies itself and invokes itself via async TQ tasks.
 	pmNotifier *prjmanager.Notifier
 	// runNotifier notifies Run Manager.
-	runNotifier state.RunNotifier
+	//
+	// TODO(tandrii): define actually used subset as an interface.
+	runNotifier *run.Notifier
 
-	clMutator *changelist.Mutator
-	clPurger  *clpurger.Purger
-	clPoller  *poller.Poller
+	clPurger *clpurger.Purger
+	clPoller *poller.Poller
 }
 
 // New creates a new ProjectManager and registers it for handling tasks created
 // by the given TQ Notifier.
-func New(n *prjmanager.Notifier, rn state.RunNotifier, c *changelist.Mutator, g gerrit.ClientFactory, u *updater.Updater) *ProjectManager {
+func New(n *prjmanager.Notifier, rn *run.Notifier, u *updater.Updater) *ProjectManager {
 	pm := &ProjectManager{
 		pmNotifier:  n,
 		runNotifier: rn,
-		clMutator:   c,
-		clPurger:    clpurger.New(n, g, u),
-		clPoller:    poller.New(n.TasksBinding.TQDispatcher, g, u, n),
+		clPurger:    clpurger.New(n, u),
+		clPoller:    poller.New(n.TasksBinding.TQDispatcher, u, n),
 	}
 	n.TasksBinding.ManageProject.AttachHandler(
 		func(ctx context.Context, payload proto.Message) error {
@@ -139,7 +138,6 @@ func (pm *ProjectManager) processBatch(ctx context.Context, luciProject string) 
 		luciProject: luciProject,
 		pmNotifier:  pm.pmNotifier,
 		runNotifier: pm.runNotifier,
-		clMutator:   pm.clMutator,
 		clPurger:    pm.clPurger,
 		clPoller:    pm.clPoller,
 	}
@@ -159,8 +157,7 @@ type pmProcessor struct {
 	luciProject string
 
 	pmNotifier  *prjmanager.Notifier
-	runNotifier state.RunNotifier
-	clMutator   *changelist.Mutator
+	runNotifier *run.Notifier
 	clPurger    *clpurger.Purger
 	clPoller    *poller.Poller
 
@@ -171,7 +168,6 @@ type pmProcessor struct {
 // LoadState is called to load the state before a transaction.
 func (proc *pmProcessor) LoadState(ctx context.Context) (eventbox.State, eventbox.EVersion, error) {
 	s := &state.State{
-		CLMutator:       proc.clMutator,
 		PMNotifier:      proc.pmNotifier,
 		RunNotifier:     proc.runNotifier,
 		CLPurger:        proc.clPurger,
@@ -339,7 +335,7 @@ func (tr *triageResult) triage(ctx context.Context, item eventbox.Event) {
 		tr.triageCLUpdated(v.ClUpdated, item.ID)
 	case *prjpb.Event_ClsUpdated:
 		tr.clsUpdated.events = append(tr.clsUpdated.events, item)
-		for _, cl := range v.ClsUpdated.GetEvents() {
+		for _, cl := range v.ClsUpdated.Cls {
 			tr.triageCLUpdated(cl, item.ID)
 		}
 
@@ -370,7 +366,7 @@ func (tr *triageResult) highestIDWins(item eventbox.Event, target *eventbox.Even
 	}
 }
 
-func (tr *triageResult) triageCLUpdated(v *changelist.CLUpdatedEvent, id string) {
+func (tr *triageResult) triageCLUpdated(v *prjpb.CLUpdated, id string) {
 	clid := v.GetClid()
 	ev := v.GetEversion()
 

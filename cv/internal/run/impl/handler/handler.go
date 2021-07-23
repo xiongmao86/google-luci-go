@@ -22,7 +22,6 @@ import (
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
 	"go.chromium.org/luci/cv/internal/common/tree"
-	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/run/bq"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
@@ -62,6 +61,10 @@ type Handler interface {
 	// Run reported by CQDaemon.
 	OnCQDVerificationCompleted(context.Context, *state.RunState) (*Result, error)
 
+	// OnCQDFinished finalizes the Run according to the finished Run reported by
+	// CQDaemon.
+	OnCQDFinished(context.Context, *state.RunState) (*Result, error)
+
 	// OnReadyForSubmission acquires a slot in Submit Queue and makes sure this
 	// Run is not currently being submitted by another RM task. If all succeeded,
 	// returns a PostProcessFn for submission.
@@ -89,7 +92,7 @@ type Handler interface {
 // PM encapsulates interaction with Project Manager by the Run events handler.
 type PM interface {
 	NotifyRunFinished(ctx context.Context, runID common.RunID) error
-	NotifyCLsUpdated(ctx context.Context, luciProject string, cls *changelist.CLUpdatedEvents) error
+	NotifyCLsUpdated(ctx context.Context, luciProject string, cls []*changelist.CL) error
 }
 
 // RM encapsulates interaction with Run Manager by the Run events handler.
@@ -99,20 +102,20 @@ type RM interface {
 	NotifyReadyForSubmission(ctx context.Context, runID common.RunID, eta time.Time) error
 	NotifyCLSubmitted(ctx context.Context, runID common.RunID, clid common.CLID) error
 	NotifySubmissionCompleted(ctx context.Context, runID common.RunID, sc *eventpb.SubmissionCompleted, invokeRM bool) error
+	// TODO(crbug/1141880): Remove this API after migration. See `run.CancelAt`.
+	CancelAt(ctx context.Context, runID common.RunID, eta time.Time) error
 }
 
 // CLUpdater encapsulates interaction with CL Updater by the Run events handler.
 type CLUpdater interface {
-	ScheduleBatch(ctx context.Context, luciProject string, cls []*changelist.CL) error
+	ScheduleBatch(ctx context.Context, luciProject string, forceNotify bool, cls []*changelist.CL) error
 }
 
 // Impl is a prod implementation of Handler interface.
 type Impl struct {
 	PM         PM
 	RM         RM
-	GFactory   gerrit.ClientFactory
 	CLUpdater  CLUpdater
-	CLMutator  *changelist.Mutator
 	BQExporter *bq.Exporter
 	TreeClient tree.Client
 }

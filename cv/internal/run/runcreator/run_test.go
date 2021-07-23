@@ -99,9 +99,10 @@ func TestRunBuilder(t *testing.T) {
 		ct := cvtesting.Test{}
 		ctx, cancel := ct.SetUp()
 		defer cancel()
+		ctx, pmDispatcher := pmtest.MockDispatch(ctx)
+		ctx, rmDispatcher := runtest.MockDispatch(ctx)
 		pmNotifier := prjmanager.NewNotifier(ct.TQDispatcher)
 		runNotifier := run.NewNotifier(ct.TQDispatcher)
-		clMutator := changelist.NewMutator(ct.TQDispatcher, pmNotifier, runNotifier)
 
 		const lProject = "infra"
 		const gHost = "x-review.example.com"
@@ -130,10 +131,12 @@ func TestRunBuilder(t *testing.T) {
 			}
 		}
 		writeCL := func(snapshot *changelist.Snapshot) *changelist.CL {
-			eid := changelist.MustGobID(snapshot.GetGerrit().GetHost(), snapshot.GetGerrit().GetInfo().GetNumber())
-			cl := eid.MustCreateIfNotExists(ctx)
-			cl.Snapshot = snapshot
-			So(datastore.Put(ctx, cl), ShouldBeNil)
+			eid, err := changelist.GobID(snapshot.GetGerrit().GetHost(), snapshot.GetGerrit().GetInfo().GetNumber())
+			So(err, ShouldBeNil)
+			err = changelist.Update(ctx, eid, 0, changelist.UpdateFields{Snapshot: snapshot}, nil)
+			So(err, ShouldBeNil)
+			cl, err := eid.Get(ctx)
+			So(err, ShouldBeNil)
 			return cl
 		}
 		triggerOf := func(cl *changelist.CL) *run.Trigger {
@@ -186,7 +189,7 @@ func TestRunBuilder(t *testing.T) {
 		Convey("Checks preconditions", func() {
 			Convey("No ProjectStateOffload", func() {
 				So(datastore.Delete(ctx, projectStateOffload), ShouldBeNil)
-				_, err := rb.Create(ctx, clMutator, pmNotifier, runNotifier)
+				_, err := rb.Create(ctx, pmNotifier, runNotifier)
 				So(err, ShouldErrLike, "failed to load ProjectStateOffload")
 				So(StateChangedTag.In(err), ShouldBeFalse)
 				So(transient.Tag.In(err), ShouldBeFalse)
@@ -195,7 +198,7 @@ func TestRunBuilder(t *testing.T) {
 			Convey("Mismatched project status", func() {
 				projectStateOffload.Status = prjpb.Status_STOPPING
 				So(datastore.Put(ctx, projectStateOffload), ShouldBeNil)
-				_, err := rb.Create(ctx, clMutator, pmNotifier, runNotifier)
+				_, err := rb.Create(ctx, pmNotifier, runNotifier)
 				So(err, ShouldErrLike, "status is STOPPING, expected STARTED")
 				So(StateChangedTag.In(err), ShouldBeTrue)
 				So(transient.Tag.In(err), ShouldBeFalse)
@@ -204,7 +207,7 @@ func TestRunBuilder(t *testing.T) {
 			Convey("Mismatched project config", func() {
 				projectStateOffload.ConfigHash = "wrong-hash"
 				So(datastore.Put(ctx, projectStateOffload), ShouldBeNil)
-				_, err := rb.Create(ctx, clMutator, pmNotifier, runNotifier)
+				_, err := rb.Create(ctx, pmNotifier, runNotifier)
 				So(err, ShouldErrLike, "expected sha256:cafe")
 				So(StateChangedTag.In(err), ShouldBeTrue)
 				So(transient.Tag.In(err), ShouldBeFalse)
@@ -212,7 +215,7 @@ func TestRunBuilder(t *testing.T) {
 
 			Convey("CL not exists", func() {
 				So(datastore.Delete(ctx, cl2), ShouldBeNil)
-				_, err := rb.Create(ctx, clMutator, pmNotifier, runNotifier)
+				_, err := rb.Create(ctx, pmNotifier, runNotifier)
 				So(err, ShouldErrLike, fmt.Sprintf("CL %d doesn't exist", cl2.ID))
 				So(StateChangedTag.In(err), ShouldBeFalse)
 				So(transient.Tag.In(err), ShouldBeFalse)
@@ -220,7 +223,7 @@ func TestRunBuilder(t *testing.T) {
 
 			Convey("Mismatched CL version", func() {
 				rb.InputCLs[0].ExpectedEVersion = 11
-				_, err := rb.Create(ctx, clMutator, pmNotifier, runNotifier)
+				_, err := rb.Create(ctx, pmNotifier, runNotifier)
 				So(err, ShouldErrLike, fmt.Sprintf("CL %d changed since EVersion 11", cl1.ID))
 				So(StateChangedTag.In(err), ShouldBeTrue)
 				So(transient.Tag.In(err), ShouldBeFalse)
@@ -229,7 +232,7 @@ func TestRunBuilder(t *testing.T) {
 			Convey("Unexpected IncompleteRun in a CL", func() {
 				cl2.IncompleteRuns = common.MakeRunIDs("unexpected/111-run")
 				So(datastore.Put(ctx, cl2), ShouldBeNil)
-				_, err := rb.Create(ctx, clMutator, pmNotifier, runNotifier)
+				_, err := rb.Create(ctx, pmNotifier, runNotifier)
 				So(err, ShouldErrLike, fmt.Sprintf(`CL %d has unexpected incomplete runs: [unexpected/111-run]`, cl2.ID))
 				So(StateChangedTag.In(err), ShouldBeTrue)
 				So(transient.Tag.In(err), ShouldBeFalse)
@@ -252,7 +255,7 @@ func TestRunBuilder(t *testing.T) {
 					CreationOperationID: "concurrent runner",
 				})
 				So(err, ShouldBeNil)
-				_, err = rb.Create(ctx, clMutator, pmNotifier, runNotifier)
+				_, err = rb.Create(ctx, pmNotifier, runNotifier)
 				So(err, ShouldErrLike, `already created with OperationID "concurrent runner"`)
 				So(StateChangedTag.In(err), ShouldBeFalse)
 				So(transient.Tag.In(err), ShouldBeFalse)
@@ -264,7 +267,7 @@ func TestRunBuilder(t *testing.T) {
 					CreationOperationID: rb.OperationID,
 				})
 				So(err, ShouldBeNil)
-				r, err := rb.Create(ctx, clMutator, pmNotifier, runNotifier)
+				r, err := rb.Create(ctx, pmNotifier, runNotifier)
 				So(err, ShouldBeNil)
 				So(r, ShouldNotBeNil)
 			})
@@ -284,7 +287,7 @@ func TestRunBuilder(t *testing.T) {
 		})
 
 		Convey("New Run is created", func() {
-			r, err := rb.Create(ctx, clMutator, pmNotifier, runNotifier)
+			r, err := rb.Create(ctx, pmNotifier, runNotifier)
 			So(err, ShouldBeNil)
 
 			expectedRun := &run.Run{
@@ -335,13 +338,17 @@ func TestRunBuilder(t *testing.T) {
 				})
 			}
 
-			// Both PM and RM must be notified about new Run.
+			// PM event must sent, but PM itself must not be dispatched.
 			pmtest.AssertInEventbox(ctx, lProject, &prjpb.Event{Event: &prjpb.Event_RunCreated{RunCreated: &prjpb.RunCreated{
 				RunId: string(r.ID),
 			}}})
+			// TODO(crbug/1215792): fix this and don't actually dispatch PM.
+			So(pmDispatcher.PopProjects(), ShouldResemble, []string{lProject})
+			pmtest.AssertReceivedCLsNotified(ctx, lProject, rb.cls)
+
+			// RM must be sent an event and dispatched.
 			runtest.AssertInEventbox(ctx, r.ID, &eventpb.Event{Event: &eventpb.Event_Start{Start: &eventpb.Start{}}})
-			// RM must have an immediate task to start working on a new Run.
-			So(runtest.Runs(ct.TQ.Tasks()), ShouldResemble, common.RunIDs{r.ID})
+			So(rmDispatcher.PopRuns(), ShouldResemble, common.RunIDs{r.ID})
 		})
 	})
 }

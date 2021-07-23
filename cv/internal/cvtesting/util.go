@@ -50,6 +50,7 @@ import (
 	"go.chromium.org/luci/cv/internal/common/bq"
 	"go.chromium.org/luci/cv/internal/common/tree"
 	"go.chromium.org/luci/cv/internal/common/tree/treetest"
+	"go.chromium.org/luci/cv/internal/configs/srvcfg"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -95,39 +96,28 @@ type Test struct {
 	// Not installed into context by default.
 	migrationSettings *migrationpb.Settings
 
-	// cleanupFuncs are executed in reverse order in cleanup().
-	cleanupFuncs []func()
+	// cleanups are executed in reverse order in cleanup().
+	cleanups []func()
 }
 
-func (t *Test) SetUp() (context.Context, func()) {
+func (t *Test) SetUp() (ctx context.Context, deferme func()) {
 	t.setMaxDuration()
-	ctxShared := context.Background()
-	// Don't set the deadline (timeout) into the context given to the test,
-	// as it may interfere with test clock.
-	ctx, cancel := context.WithCancel(ctxShared)
-	ctxTimed, cancelTimed := context.WithTimeout(ctxShared, t.MaxDuration)
-	go func(ctx context.Context) {
-		// Instead, watch for expiry of ctxTimed and cancel test `ctx`.
-		select {
-		case <-ctxTimed.Done():
-			cancel()
-		case <-ctx.Done():
-			// Normal test termination.
-			cancelTimed()
-		}
-	}(ctx)
-	t.cleanupFuncs = append(t.cleanupFuncs, func() {
-		// Fail the test if the test has timed out.
-		So(ctxTimed.Err(), ShouldBeNil)
-		cancel()
-		cancelTimed()
-	})
 
-	ctx = t.setUpTestClock(ctx)
+	ctx = context.Background()
 	// TODO(tandrii): make this logger emit testclock-based timestamps.
 	if testing.Verbose() {
 		ctx = logging.SetLevel(gologger.StdConfig.Use(ctx), logging.Debug)
 	}
+
+	ctx, cancel := context.WithTimeout(ctx, t.MaxDuration)
+	topCtx := ctx
+	t.cleanups = append(t.cleanups, func() {
+		// Fail the test if the topCtx has timed out.
+		So(topCtx.Err(), ShouldBeNil)
+		cancel()
+	})
+
+	ctx = t.setUpTestClock(ctx)
 
 	if t.TQDispatcher != nil {
 		panic("TQDispatcher must not be set")
@@ -147,17 +137,48 @@ func (t *Test) SetUp() (context.Context, func()) {
 
 	ctx = t.installDS(ctx)
 	ctx = txndefer.FilterRDS(ctx)
+	ctx = t.GFake.Install(ctx)
 	return ctx, t.cleanup
 }
 
 func (t *Test) cleanup() {
-	for i := len(t.cleanupFuncs) - 1; i >= 0; i-- {
-		t.cleanupFuncs[i]()
+	for i := len(t.cleanups) - 1; i >= 0; i-- {
+		t.cleanups[i]()
 	}
 }
 
 func (t *Test) RoundTestClock(multiple time.Duration) {
 	t.Clock.Set(t.Clock.Now().Add(multiple).Truncate(multiple))
+}
+
+// EnableCVRunManagement opts in the given project for CV managing Runs.
+//
+// Can be called multiple times to add more than 1 project.
+// Not goroutine-safe, do not call concurrently.
+func (t *Test) EnableCVRunManagement(ctx context.Context, lProject string) {
+	if t.migrationSettings == nil {
+		// Disable actual (re-)initializes the migration state.
+		t.DisableCVRunManagement(ctx)
+	}
+	t.migrationSettings.UseCvRuns.ProjectRegexp = append(t.migrationSettings.UseCvRuns.ProjectRegexp, lProject)
+	So(srvcfg.SetTestMigrationConfig(ctx, t.migrationSettings), ShouldBeNil)
+}
+
+// DisableCVRunManagement disables CV Run management for all projects.
+//
+// Not goroutine-safe, do not call concurrently.
+func (t *Test) DisableCVRunManagement(ctx context.Context) {
+	t.migrationSettings = &migrationpb.Settings{
+		ApiHosts: []*migrationpb.Settings_ApiHost{
+			{
+				Host:          info.TrimmedAppID(ctx) + ".appspot.com",
+				Prod:          true,
+				ProjectRegexp: []string{".+"},
+			},
+		},
+		UseCvRuns: &migrationpb.Settings_UseCVRuns{},
+	}
+	So(srvcfg.SetTestMigrationConfig(ctx, t.migrationSettings), ShouldBeNil)
 }
 
 func (t *Test) setMaxDuration() {
@@ -260,7 +281,7 @@ func (t *Test) installDSEmulator(ctx context.Context) (context.Context, bool) {
 }
 
 func (t *Test) installDSshared(ctx context.Context, cloudProject string, client *nativeDatastore.Client) context.Context {
-	t.cleanupFuncs = append(t.cleanupFuncs, func() {
+	t.cleanups = append(t.cleanups, func() {
 		if err := client.Close(); err != nil {
 			logging.Errorf(ctx, "failed to close DS client: %s", err)
 		}
@@ -275,7 +296,7 @@ func (t *Test) installDSshared(ctx context.Context, cloudProject string, client 
 	// Failure to clear is hard before the test,
 	// ignored after the test.
 	So(clearDS(ctx), ShouldBeNil)
-	t.cleanupFuncs = append(t.cleanupFuncs, func() {
+	t.cleanups = append(t.cleanups, func() {
 		if err := clearDS(ctx); err != nil {
 			logging.Errorf(ctx, "failed to clean DS namespace %s: %s", ns, err)
 		}

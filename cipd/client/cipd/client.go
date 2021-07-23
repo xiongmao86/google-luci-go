@@ -113,7 +113,7 @@ const (
 	EnvMaxThreads          = "CIPD_MAX_THREADS"
 	EnvParallelDownloads   = "CIPD_PARALLEL_DOWNLOADS"
 	EnvAdmissionPlugin     = "CIPD_ADMISSION_PLUGIN"
-	EnvCIPDServiceURL      = "CIPD_SERVICE_URL"
+	EnvCIPDServiceUrl      = "CIPD_SERVICE_URL"
 )
 
 var (
@@ -463,7 +463,7 @@ func (opts *ClientOptions) LoadFromEnv(getEnv func(string) string) error {
 			}
 		}
 	}
-	if v := getEnv(EnvCIPDServiceURL); v != "" {
+	if v := getEnv(EnvCIPDServiceUrl); v != "" {
 		opts.ServiceURL = v
 	}
 	return nil
@@ -719,9 +719,6 @@ func (client *clientImpl) instanceCache(ctx context.Context) (*internal.Instance
 			// interfere with one another when deleting instances or cleaning them up
 			// when closing.
 			cacheDir, err = ioutil.TempDir(tmpDir, "dl_")
-			if err != nil {
-				return nil, err
-			}
 		} else {
 			// When not using a site root, just create the directory in /tmp.
 			cacheDir, err = ioutil.TempDir("", "cipd_dl_")

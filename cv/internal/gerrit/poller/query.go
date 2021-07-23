@@ -25,12 +25,18 @@ import (
 
 	gerritutil "go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
 
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/gerrit"
+	"go.chromium.org/luci/cv/internal/gerrit/updater"
 )
 
 const (
@@ -72,33 +78,41 @@ const (
 	moreChangesTrustFactor = 0.5
 )
 
-// doOneQuery queries Gerrit and updates the query's state.
-func (p *Poller) doOneQuery(ctx context.Context, luciProject string, qs *QueryState) error {
+// subpoll queries Gerrit and updates the state of individual SubPoller.
+func (p *Poller) subpoll(ctx context.Context, luciProject string, sp *SubPoller) error {
 	q := singleQuery{
 		luciProject: luciProject,
-		qs:          qs,
+		sp:          sp,
+		p:           p,
 	}
 	var err error
-	if q.client, err = p.gFactory(ctx, qs.GetHost(), luciProject); err != nil {
+	if q.client, err = gerrit.CurrentClient(ctx, sp.GetHost(), luciProject); err != nil {
 		return err
 	}
-	if qs.GetLastFullTime() == nil {
-		return p.doFullQuery(ctx, q)
+	if sp.GetLastFullTime() == nil {
+		return q.full(ctx)
 	}
-	nextFullAt := qs.GetLastFullTime().AsTime().Add(fullPollInterval)
+	nextFullAt := sp.GetLastFullTime().AsTime().Add(fullPollInterval)
 	if clock.Now(ctx).Before(nextFullAt) {
-		return p.doIncrementalQuery(ctx, q)
+		return q.incremental(ctx)
 	}
-	return p.doFullQuery(ctx, q)
+	return q.full(ctx)
 }
 
-func (p *Poller) doFullQuery(ctx context.Context, q singleQuery) error {
+type singleQuery struct {
+	luciProject string
+	sp          *SubPoller
+	p           *Poller
+	client      gerrit.Client
+}
+
+func (q *singleQuery) full(ctx context.Context) error {
 	ctx = logging.SetField(ctx, "poll", "full")
 	started := clock.Now(ctx)
 	after := started.Add(-common.MaxTriggerAge)
-	changes, err := q.fetch(ctx, after, q.qs.gerritString(queryLimited))
+	changes, err := q.fetch(ctx, after, buildQuery(q.sp, queryLimited))
 	// There can be partial result even if err != nil.
-	switch err2 := p.notifyOnMatchedCLs(ctx, q.luciProject, q.qs.GetHost(), changes, true); {
+	switch err2 := q.scheduleTasks(ctx, changes, true); {
 	case err != nil:
 		return err
 	case err2 != nil:
@@ -106,27 +120,27 @@ func (p *Poller) doFullQuery(ctx context.Context, q singleQuery) error {
 	}
 
 	cur := uniqueSortedIDsOf(changes)
-	if diff := common.DifferenceSorted(q.qs.Changes, cur); len(diff) != 0 {
+	if diff := common.DifferenceSorted(q.sp.Changes, cur); len(diff) != 0 {
 		// `diff` changes are no longer matching the limited query,
 		// so they were probably updated since.
-		if err := p.notifyOnUnmatchedCLs(ctx, q.luciProject, q.qs.GetHost(), diff); err != nil {
+		if err := q.p.scheduleRefreshTasks(ctx, q.luciProject, q.sp.GetHost(), diff); err != nil {
 			return err
 		}
 	}
 
-	q.qs.Changes = cur
-	q.qs.LastFullTime = timestamppb.New(started)
-	q.qs.LastIncrTime = nil
+	q.sp.Changes = cur
+	q.sp.LastFullTime = timestamppb.New(started)
+	q.sp.LastIncrTime = nil
 	return nil
 }
 
-func (p *Poller) doIncrementalQuery(ctx context.Context, q singleQuery) error {
+func (q *singleQuery) incremental(ctx context.Context) error {
 	ctx = logging.SetField(ctx, "poll", "incremental")
 	started := clock.Now(ctx)
 
-	lastInc := q.qs.GetLastIncrTime()
+	lastInc := q.sp.GetLastIncrTime()
 	if lastInc == nil {
-		if lastInc = q.qs.GetLastFullTime(); lastInc == nil {
+		if lastInc = q.sp.GetLastFullTime(); lastInc == nil {
 			panic("must have been a full poll")
 		}
 	}
@@ -135,27 +149,21 @@ func (p *Poller) doIncrementalQuery(ctx context.Context, q singleQuery) error {
 	// vote. This ensures that CV notices quickly when previously NEW & CQ-ed
 	// change has either CQ vote removed OR status changed (e.g. submitted or
 	// abandoned).
-	changes, err := q.fetch(ctx, after, q.qs.gerritString(queryAll))
+	changes, err := q.fetch(ctx, after, buildQuery(q.sp, queryAll))
 	// There can be partial result even if err != nil.
-	switch err2 := p.notifyOnMatchedCLs(ctx, q.luciProject, q.qs.GetHost(), changes, false); {
+	switch err2 := q.scheduleTasks(ctx, changes, false); {
 	case err != nil:
 		return err
 	case err2 != nil:
 		return err2
 	}
 
-	q.qs.Changes = common.UnionSorted(q.qs.Changes, uniqueSortedIDsOf(changes))
-	q.qs.LastIncrTime = timestamppb.New(started)
+	q.sp.Changes = common.UnionSorted(q.sp.Changes, uniqueSortedIDsOf(changes))
+	q.sp.LastIncrTime = timestamppb.New(started)
 	return nil
 }
 
-type singleQuery struct {
-	luciProject string
-	qs          *QueryState
-	client      gerrit.Client
-}
-
-func (q singleQuery) fetch(ctx context.Context, after time.Time, query string) ([]*gerritpb.ChangeInfo, error) {
+func (q *singleQuery) fetch(ctx context.Context, after time.Time, query string) ([]*gerritpb.ChangeInfo, error) {
 	opts := gerritutil.PagingListChangesOptions{
 		Limit:                  changesPerPoll,
 		PageSize:               pageSize,
@@ -183,6 +191,130 @@ func (q singleQuery) fetch(ctx context.Context, after time.Time, query string) (
 	}
 }
 
+// maxLoadCLBatchSize limits how many CL entities are loaded at once for
+// notifying PM.
+const maxLoadCLBatchSize = 100
+
+func (q *singleQuery) scheduleTasks(ctx context.Context, changes []*gerritpb.ChangeInfo, forceNotifyPM bool) error {
+	// TODO(tandrii): optimize by checking if CV is interested in the
+	// (host,project,ref) of these changes from before triggering tasks.
+	logging.Debugf(ctx, "scheduling %d CLUpdate tasks", len(changes))
+
+	var clids []common.CLID
+	if forceNotifyPM {
+		// Objective: make PM aware of all CLs.
+		// Optimization: avoid RefreshGerritCL with forceNotifyPM=true if possible,
+		// as this removes ability to de-duplicate.
+		var err error
+		eids := make([]changelist.ExternalID, len(changes))
+		for i, c := range changes {
+			if eids[i], err = changelist.GobID(q.sp.GetHost(), c.GetNumber()); err != nil {
+				return err
+			}
+		}
+		clids, err = changelist.Lookup(ctx, eids)
+		if err != nil {
+			return err
+		}
+		if err := q.p.notifyPMifKnown(ctx, q.luciProject, clids, maxLoadCLBatchSize); err != nil {
+			return err
+		}
+	}
+
+	errs := parallel.WorkPool(min(10, len(changes)), func(work chan<- func() error) {
+		for i, c := range changes {
+			payload := &updater.RefreshGerritCL{
+				LuciProject: q.luciProject,
+				Host:        q.sp.GetHost(),
+				Change:      c.GetNumber(),
+				UpdatedHint: c.GetUpdated(),
+				ForceNotify: forceNotifyPM && (clids[i] == 0),
+			}
+			work <- func() error {
+				return q.p.clUpdater.Schedule(ctx, payload)
+			}
+		}
+	})
+	return common.MostSevereError(errs)
+}
+
+func (p *Poller) scheduleRefreshTasks(ctx context.Context, luciProject, host string, changes []int64) error {
+	logging.Debugf(ctx, "scheduling %d CLUpdate tasks for no longer matched CLs", len(changes))
+	var err error
+	eids := make([]changelist.ExternalID, len(changes))
+	for i, c := range changes {
+		if eids[i], err = changelist.GobID(host, c); err != nil {
+			return err
+		}
+	}
+	// Objective: make PM aware of all CLs.
+	// Optimization: avoid RefreshGerritCL with forceNotifyPM=true if possible,
+	// as this removes ability to de-duplicate.
+	// Since all no longer matched CLs are typically already stored in the
+	// Datastore, get their internal CL IDs and notify PM directly.
+	clids, err := changelist.Lookup(ctx, eids)
+	if err != nil {
+		return err
+	}
+
+	if err := p.notifyPMifKnown(ctx, luciProject, clids, maxLoadCLBatchSize); err != nil {
+		return err
+	}
+
+	errs := parallel.WorkPool(min(10, len(changes)), func(work chan<- func() error) {
+		for i, c := range changes {
+			payload := &updater.RefreshGerritCL{
+				LuciProject: luciProject,
+				Host:        host,
+				Change:      c,
+				ForceNotify: 0 == clids[i], // notify iff CL ID isn't yet known.
+			}
+			// Distribute these tasks in time to avoid high peaks (e.g. see
+			// https://crbug.com/1211057).
+			delay := (fullPollInterval * time.Duration(i)) / time.Duration(len(clids))
+			work <- func() error {
+				return p.clUpdater.ScheduleDelayed(ctx, payload, delay)
+			}
+		}
+	})
+	return common.MostSevereError(errs)
+}
+
+// notifyPMifKnown notifies PM to update its CLs for each non-0 CLID.
+//
+// Obtains EVersion of each CL before notify a PM. Unfortunately, this loads a
+// lot of information we don't need, such as Snapshot. So, loads CLs in batches
+// to avoid large memory footprint.
+//
+// In practice, most of these CLs would be already dscache-ed, so loading them
+// is fast.
+func (p *Poller) notifyPMifKnown(ctx context.Context, luciProject string, clids []common.CLID, maxBatchSize int) error {
+	cls := make([]*changelist.CL, 0, maxBatchSize)
+	flush := func() error {
+		if err := datastore.Get(ctx, cls); err != nil {
+			return errors.Annotate(common.MostSevereError(err), "failed to load CLs").Tag(transient.Tag).Err()
+		}
+		return p.pm.NotifyCLsUpdated(ctx, luciProject, cls)
+	}
+
+	for _, clid := range clids {
+		switch l := len(cls); {
+		case clid == 0:
+		case l == maxBatchSize:
+			if err := flush(); err != nil {
+				return err
+			}
+			cls = cls[:0]
+		default:
+			cls = append(cls, &changelist.CL{ID: clid})
+		}
+	}
+	if len(cls) > 0 {
+		return flush()
+	}
+	return nil
+}
+
 type queryKind int
 
 const (
@@ -190,10 +322,10 @@ const (
 	queryAll
 )
 
-// gerritString encodes query for Gerrit.
+// buildQuery returns query string.
 //
 // If queryLimited, unlike queryAll, searches for NEW CLs with CQ vote.
-func (qs *QueryState) gerritString(kind queryKind) string {
+func buildQuery(sp *SubPoller, kind queryKind) string {
 	buf := strings.Builder{}
 	switch kind {
 	case queryLimited:
@@ -205,9 +337,8 @@ func (qs *QueryState) gerritString(kind queryKind) string {
 		panic(fmt.Errorf("unknown queryKind %d", kind))
 	}
 	// TODO(crbug/1163177): specify `branch:` search term to restrict search to
-	// specific refs. For projects watching a single ref, this will provide more
-	// targeted queries, reducing load on CV & Gerrit, but care must be taken to
-	// to avoid excessive number of queries when multiple refs are watched.
+	// specific refs. This requires changing partitioning poller into subpollers,
+	// but will provide more targeted queries, reducing load on CV & Gerrit.
 
 	emitProjectValue := func(p string) {
 		// Even though it appears to work without, Gerrit doc says project names
@@ -219,14 +350,14 @@ func (qs *QueryState) gerritString(kind queryKind) string {
 	}
 
 	// One of .OrProjects or .CommonProjectPrefix must be set.
-	switch prs := qs.GetOrProjects(); len(prs) {
+	switch prs := sp.GetOrProjects(); len(prs) {
 	case 0:
-		if qs.GetCommonProjectPrefix() == "" {
+		if sp.GetCommonProjectPrefix() == "" {
 			panic("partitionConfig function should have ensured this")
 		}
 		// project*s* means find matching projects by prefix
 		buf.WriteString("projects:")
-		emitProjectValue(qs.GetCommonProjectPrefix())
+		emitProjectValue(sp.GetCommonProjectPrefix())
 	case 1:
 		buf.WriteString("project:")
 		emitProjectValue(prs[0])

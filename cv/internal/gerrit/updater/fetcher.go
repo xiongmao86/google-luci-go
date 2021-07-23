@@ -32,6 +32,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
@@ -47,12 +48,10 @@ import (
 const (
 	// noAccessGraceDuration works around eventually consistent Gerrit,
 	// whereby Gerrit can temporarily return 404 for a CL that actually exists.
-	noAccessGraceDuration = 1 * time.Minute
+	noAccessGraceDuration = 10 * time.Minute
 
-	// noAccessGraceRetryDelay determines when to schedule the next retry task.
-	//
-	// Set it at approximately ~2 tries before noAccessGraceDuration expires.
-	noAccessGraceRetryDelay = noAccessGraceDuration / 3
+	// noAccessGraceRetryDelay determines when to schedule next retry task.
+	noAccessGraceRetryDelay = 1 * time.Minute
 
 	// autoRefreshAfter makes CLs worthy of "blind" refresh.
 	//
@@ -69,21 +68,22 @@ const (
 //
 // The prior Snapshot, if given, can reduce RPCs made to Gerrit.
 type fetcher struct {
-	clMutator       *changelist.Mutator
+	pm              PM
+	rm              RM
 	scheduleRefresh func(ctx context.Context, p *RefreshGerritCL, delay time.Duration) error
 
 	luciProject string
 	host        string
 	change      int64
 	updatedHint time.Time
+	forceNotify bool
 
-	gMirrorFactory *gerrit.MirrorIteratorFactory
-	g              gerrit.Client
+	g gerrit.Client
 
 	externalID changelist.ExternalID
 	priorCL    *changelist.CL
 
-	toUpdate updateFields
+	toUpdate changelist.UpdateFields
 }
 
 func (f *fetcher) update(ctx context.Context, clidHint common.CLID) (err error) {
@@ -157,26 +157,33 @@ func (f *fetcher) update(ctx context.Context, clidHint common.CLID) (err error) 
 	switch {
 	case err != nil:
 		return err
-	case f.toUpdate.isEmpty():
+	case f.toUpdate.IsEmpty():
 		if f.priorCL == nil {
 			panic("update can't be skipped iff priorCL is not set")
 		}
+		if f.forceNotify {
+			return f.notify(ctx, f.priorCL)
+		}
 		return nil
 	default:
-		if clid := f.clidIfKnown(); clid != 0 {
-			_, err = f.clMutator.Update(ctx, f.luciProject, clid, f.updateCLEntity)
-		} else {
-			_, err = f.clMutator.Upsert(ctx, f.luciProject, f.externalID, f.updateCLEntity)
-		}
-		return err
+		return changelist.Update(ctx, f.externalID, f.clidIfKnown(), f.toUpdate, f.notify)
 	}
 }
 
-func (f *fetcher) updateCLEntity(cl *changelist.CL) error {
-	if !f.toUpdate.apply(cl) {
-		return changelist.ErrStopMutation
+func (f *fetcher) notify(ctx context.Context, cl *changelist.CL) error {
+	eg, ectx := errgroup.WithContext(ctx)
+	eg.Go(func() error {
+		return f.pm.NotifyCLUpdated(ectx, f.luciProject, cl.ID, cl.EVersion)
+	})
+	// Generally, a CL will have only one Run at a time. Hence, use
+	// unbounded parallelism here.
+	for _, rid := range cl.IncompleteRuns {
+		rid := rid
+		eg.Go(func() error {
+			return f.rm.NotifyCLUpdated(ectx, rid, cl.ID, cl.EVersion)
+		})
 	}
-	return nil
+	return eg.Wait()
 }
 
 // fetchExisting efficiently fetches new snapshot from Gerrit,
@@ -231,9 +238,6 @@ func (f *fetcher) fetchPostChangeInfo(ctx context.Context, ci *gerritpb.ChangeIn
 	case gerritpb.ChangeStatus_NEW:
 		// OK, proceed.
 	case gerritpb.ChangeStatus_ABANDONED, gerritpb.ChangeStatus_MERGED:
-		// CV doesn't care about such CLs beyond their status, so don't fetch
-		// additional details to avoid stumbiling into edge cases with how Gerrit
-		// treates abandoned and submitted CLs.
 		logging.Debugf(ctx, "%s is %s", f, ci.GetStatus())
 		return nil
 	default:
@@ -241,23 +245,14 @@ func (f *fetcher) fetchPostChangeInfo(ctx context.Context, ci *gerritpb.ChangeIn
 		return nil
 	}
 
-	// Check if we can re-use info from previous snapshot.
-	reused := false
-	switch before := f.priorSnapshot().GetGerrit(); {
-	case before == nil:
-	case before.GetInfo().GetCurrentRevision() != f.mustHaveCurrentRevision():
-	case before.GetInfo().GetStatus() != gerritpb.ChangeStatus_NEW:
-	default:
-		reused = true
+	if f.priorSnapshot().GetGerrit().GetInfo().GetCurrentRevision() == f.mustHaveCurrentRevision() {
 		// Re-use past results since CurrentRevision is the same.
-		f.toUpdate.Snapshot.GetGerrit().Files = before.GetFiles()
-		f.toUpdate.Snapshot.GetGerrit().GitDeps = before.GetGitDeps()
+		f.toUpdate.Snapshot.GetGerrit().Files = f.priorSnapshot().GetGerrit().GetFiles()
+		f.toUpdate.Snapshot.GetGerrit().GitDeps = f.priorSnapshot().GetGerrit().GetGitDeps()
 		// NOTE: CQ-Depend deps are fixed per revision. Once soft deps are accepted
 		// via hashtags or topics, the re-use won't be possible.
-		f.toUpdate.Snapshot.GetGerrit().SoftDeps = before.GetSoftDeps()
-	}
-
-	if !reused {
+		f.toUpdate.Snapshot.GetGerrit().SoftDeps = f.priorSnapshot().GetGerrit().GetSoftDeps()
+	} else {
 		eg, ectx := errgroup.WithContext(ctx)
 		eg.Go(func() error { return f.fetchFiles(ectx) })
 		eg.Go(func() error { return f.fetchRelated(ectx) })
@@ -332,48 +327,28 @@ func (f *fetcher) fetchChangeInfo(ctx context.Context, opts ...gerritpb.QueryOpt
 		return nil, setNoAccess(false /* permanent*/)
 	}
 
-	mirrorIterator := f.gMirrorFactory.Make(ctx)
-	var ci *gerritpb.ChangeInfo
-mirrorLoop:
-	for {
-		var err error
-		ci, err = f.g.GetChange(ctx, &gerritpb.GetChangeRequest{
-			Number:  f.change,
-			Project: f.gerritProjectIfKnown(),
-			Options: opts,
-		}, mirrorIterator.Next())
-		switch grpcutil.Code(err) {
-		case codes.OK:
-			switch {
-			case !f.isStale(ctx, ci.GetUpdated()):
-				break mirrorLoop
-			case !mirrorIterator.Empty():
-				// Retry with another mirror.
-				continue mirrorLoop
-			default:
-				return nil, errStaleData
-			}
-		case codes.NotFound, codes.PermissionDenied:
-			// Either no access OR CL was deleted OR eventual consistency.
-			if !mirrorIterator.Empty() {
-				// Retry with another mirror to decrease the chance of mistakenely
-				// labeling CL as no access/deleted.
-				continue mirrorLoop
-			}
-			// Chances are it's not due to eventual consistency, but be conservative
-			// and retry later a few more times.
-			return nil, setNoAccess(true /* temporary */)
-
-		case codes.ResourceExhausted:
-			return nil, errOutOfQuota
-		case codes.DeadlineExceeded:
-			return nil, errGerritDeadlineExceeded
-		default:
-			return nil, gerrit.UnhandledError(ctx, err, "failed to fetch %s", f)
+	if err := f.ensureGerritClient(ctx); err != nil {
+		return nil, err
+	}
+	ci, err := f.g.GetChange(ctx, &gerritpb.GetChangeRequest{
+		Number:  f.change,
+		Project: f.gerritProjectIfKnown(),
+		Options: opts,
+	})
+	switch grpcutil.Code(err) {
+	case codes.OK:
+		if err := f.ensureNotStale(ctx, ci.GetUpdated()); err != nil {
+			return nil, err
 		}
+	case codes.NotFound, codes.PermissionDenied:
+		// Either no access OR CL was deleted OR eventual consistency.
+		return nil, setNoAccess(true /* temporary */)
+	case codes.ResourceExhausted:
+		return nil, errOutOfQuota
+	default:
+		return nil, gerrit.UnhandledError(ctx, err, "failed to fetch %s", f)
 	}
 
-	var err error
 	f.toUpdate.ApplicableConfig, err = gobmap.Lookup(ctx, f.host, ci.GetProject(), ci.GetRef())
 	switch {
 	case err != nil:
@@ -388,33 +363,28 @@ mirrorLoop:
 
 // fetchRelated fetches related changes and computes GerritGitDeps.
 func (f *fetcher) fetchRelated(ctx context.Context) error {
-	mirrorIterator := f.gMirrorFactory.Make(ctx)
-	for {
-		resp, err := f.g.GetRelatedChanges(ctx, &gerritpb.GetRelatedChangesRequest{
-			Number:     f.change,
-			Project:    f.gerritProjectIfKnown(),
-			RevisionId: f.mustHaveCurrentRevision(),
-		}, mirrorIterator.Next())
-		switch code := grpcutil.Code(err); code {
-		case codes.OK:
-			f.setGitDeps(ctx, resp.GetChanges())
-			return nil
-		case codes.PermissionDenied, codes.NotFound:
-			// Getting this right after successfully fetching ChangeInfo should
-			// typically be due to eventual consistency of Gerrit, and rarely due to
-			// change of ACLs.
-			if mirrorIterator.Empty() {
-				return errStaleData
-			}
-			// Else, retry with another mirror.
-
-		case codes.ResourceExhausted:
-			return errOutOfQuota
-		case codes.DeadlineExceeded:
-			return errGerritDeadlineExceeded
-		default:
-			return gerrit.UnhandledError(ctx, err, "failed to fetch related changes for %s", f)
-		}
+	if err := f.ensureGerritClient(ctx); err != nil {
+		return err
+	}
+	resp, err := f.g.GetRelatedChanges(ctx, &gerritpb.GetRelatedChangesRequest{
+		Number:     f.change,
+		Project:    f.gerritProjectIfKnown(),
+		RevisionId: f.mustHaveCurrentRevision(),
+	})
+	switch code := grpcutil.Code(err); code {
+	case codes.OK:
+		f.setGitDeps(ctx, resp.GetChanges())
+		return nil
+	case codes.PermissionDenied, codes.NotFound:
+		// Getting this right after successfully fetching ChangeInfo should
+		// typically be due to eventual consistency of Gerrit, and rarely due to
+		// change of ACLs. So, err transiently s.t. retry handles the same error
+		// when re-fetching ChangeInfo.
+		return errors.Annotate(err, "failed to fetch related changes for %s", f).Tag(transient.Tag).Err()
+	case codes.ResourceExhausted:
+		return errOutOfQuota
+	default:
+		return gerrit.UnhandledError(ctx, err, "failed to fetch related changes for %s", f)
 	}
 }
 
@@ -574,48 +544,45 @@ func (f *fetcher) countRelatedWhichAreParents(this *gerritpb.GetRelatedChangesRe
 
 // fetchFiles fetches files for the current revision of the new Snapshot.
 func (f *fetcher) fetchFiles(ctx context.Context) error {
-	mirrorIterator := f.gMirrorFactory.Make(ctx)
-	for {
-		resp, err := f.g.ListFiles(ctx, &gerritpb.ListFilesRequest{
-			Number:     f.change,
-			Project:    f.gerritProjectIfKnown(),
-			RevisionId: f.mustHaveCurrentRevision(),
-			// For CLs with >1 parent commit (aka merge commits), this relies on Gerrit
-			// ensuring that such a CL always has first parent from the target branch.
-			Parent: 1, // Request a diff against the first parent.
-		}, mirrorIterator.Next())
-		switch code := grpcutil.Code(err); code {
-		case codes.OK:
-			// Iterate files map and take keys only. CV treats all files "touched" in a
-			// Change to be interesting, including chmods. Skip special /COMMIT_MSG and
-			// /MERGE_LIST entries, which aren't files. For example output, see
-			// https://chromium-review.googlesource.com/changes/1817639/revisions/1/files?parent=1
-			fs := make([]string, 0, len(resp.GetFiles()))
-			for f := range resp.GetFiles() {
-				if !strings.HasPrefix(f, "/") {
-					fs = append(fs, f)
-				}
+	if err := f.ensureGerritClient(ctx); err != nil {
+		return err
+	}
+	resp, err := f.g.ListFiles(ctx, &gerritpb.ListFilesRequest{
+		Number:     f.change,
+		Project:    f.gerritProjectIfKnown(),
+		RevisionId: f.mustHaveCurrentRevision(),
+		// For CLs with >1 parent commit (aka merge commits), this relies on Gerrit
+		// ensuring that such a CL always has first parent from the target branch.
+		Parent: 1, // Request a diff against the first parent.
+	})
+	switch code := grpcutil.Code(err); code {
+	case codes.OK:
+		// Iterate files map and take keys only. CV treats all files "touched" in a
+		// Change to be interesting, including chmods. Skip special /COMMIT_MSG and
+		// /MERGE_LIST entries, which aren't files. For example output, see
+		// https://chromium-review.googlesource.com/changes/1817639/revisions/1/files?parent=1
+		fs := make([]string, 0, len(resp.GetFiles()))
+		for f := range resp.GetFiles() {
+			if !strings.HasPrefix(f, "/") {
+				fs = append(fs, f)
 			}
-			sort.Strings(fs)
-			f.toUpdate.Snapshot.GetGerrit().Files = fs
-			return nil
-
-		case codes.PermissionDenied, codes.NotFound:
-			// Getting this right after successfully fetching ChangeInfo should
-			// typically be due to eventual consistency of Gerrit, and rarely due to
-			// change of ACLs.
-			if mirrorIterator.Empty() {
-				return errStaleData
-			}
-			// Else, retry with another mirror.
-
-		case codes.ResourceExhausted:
-			return errOutOfQuota
-		case codes.DeadlineExceeded:
-			return errGerritDeadlineExceeded
-		default:
-			return gerrit.UnhandledError(ctx, err, "failed to fetch files for %s", f)
 		}
+		sort.Strings(fs)
+		f.toUpdate.Snapshot.GetGerrit().Files = fs
+		return nil
+
+	case codes.PermissionDenied, codes.NotFound:
+		// Getting this right after successfully fetching ChangeInfo should
+		// typically be due to eventual consistency of Gerrit, and rarely due to
+		// change of ACLs. So, err transiently s.t. retry handles the same error
+		// when re-fetching ChangeInfo.
+		return errors.Annotate(err, "failed to fetch files for %s", f).Tag(transient.Tag).Err()
+
+	case codes.ResourceExhausted:
+		return errOutOfQuota
+
+	default:
+		return gerrit.UnhandledError(ctx, err, "failed to fetch files for %s", f)
 	}
 }
 
@@ -677,19 +644,18 @@ func (f *fetcher) resolveDeps(ctx context.Context) error {
 		return nil
 	}
 
-	errs := parallel.WorkPool(min(10, len(eids)), func(work chan<- func() error) {
+	// TODO(tandrii): optimize for the typical case where each dep is already known
+	// to CV by sending just 1 multi-Get against CLMap before doing parallel
+	// GetOrInsert calls.
+
+	errs := parallel.WorkPool(10, func(work chan<- func() error) {
 		for eid, kind := range eids {
 			eid, kind := eid, kind
 			work <- func() error {
-				depCL, err := f.clMutator.Upsert(ctx, f.luciProject, eid, func(cl *changelist.CL) error {
+				depCL, err := eid.GetOrInsert(ctx, func(*changelist.CL) {
 					// TODO(tandrii): somehow record when CL was inserted,
 					// to put a boundary on how long ProjectManager should wait for
-					// the dependency to be fetched.
-					if cl.EVersion > 0 {
-						// If CL already exists, we don't need to modify it % above comment.
-						return changelist.ErrStopMutation
-					}
-					return nil
+					// dependency to be fetched.
 				})
 				if err != nil {
 					return err
@@ -739,20 +705,30 @@ func (f *fetcher) depsToExternalIDs() (map[changelist.ExternalID]changelist.DepK
 	return eids, nil
 }
 
-// isStale returns true if given Gerrit updated timestamp is older than
-// the updateHint or the existing CL state.
-func (f *fetcher) isStale(ctx context.Context, externalUpdateTime *timestamppb.Timestamp) bool {
+// ensureNotStale returns error if given Gerrit updated timestamp is older than
+// the updateHint or existing CL state.
+func (f *fetcher) ensureNotStale(ctx context.Context, externalUpdateTime *timestamppb.Timestamp) error {
 	t := externalUpdateTime.AsTime()
 	storedTS := f.priorSnapshot().GetExternalUpdateTime()
+
 	switch {
 	case !f.updatedHint.IsZero() && f.updatedHint.After(t):
 		logging.Warningf(ctx, "Fetched last Gerrit update of %s, but %s expected (%s)", t, f.updatedHint, f)
 	case storedTS != nil && storedTS.AsTime().After(t):
 		logging.Warningf(ctx, "Fetched last Gerrit update of %s, but %s was already seen & stored (%s)", t, storedTS.AsTime(), f)
 	default:
-		return false
+		return nil
 	}
-	return true
+	return errStaleData
+}
+
+func (f *fetcher) ensureGerritClient(ctx context.Context) error {
+	if f.g != nil {
+		return nil
+	}
+	var err error
+	f.g, err = gerrit.CurrentClient(ctx, f.host, f.luciProject)
+	return err
 }
 
 // Checks whether this LUCI project watches any repo on this Gerrit host.
@@ -838,98 +814,4 @@ func needsRefresh(ctx context.Context, cl *changelist.CL, luciProject string) bo
 	default:
 		return false
 	}
-}
-
-// updateFields defines what parts of CL to update.
-//
-// At least one field must be specified.
-type updateFields struct {
-	// Snapshot overwrites existing CL snapshot if newer according to its
-	// .ExternalUpdateTime.
-	Snapshot *changelist.Snapshot
-
-	// ApplicableConfig overwrites existing CL ApplicableConfig if semantically
-	// different from existing one.
-	ApplicableConfig *changelist.ApplicableConfig
-
-	// AddDependentMeta adds or overwrites metadata per LUCI project in CL AsDepMeta.
-	// Doesn't affect metadata stored for projects not referenced here.
-	AddDependentMeta *changelist.Access
-
-	// DelAccess deletes Access records for the given projects.
-	DelAccess []string
-}
-
-// isEmpty returns true if no updates are necessary.
-func (u updateFields) isEmpty() bool {
-	return (u.Snapshot == nil &&
-		u.ApplicableConfig == nil &&
-		len(u.AddDependentMeta.GetByProject()) == 0 &&
-		len(u.DelAccess) == 0)
-}
-
-func (u updateFields) shouldUpdateSnapshot(cl *changelist.CL) bool {
-	switch {
-	case u.Snapshot == nil:
-		return false
-	case cl.Snapshot == nil:
-		return true
-	case cl.Snapshot.GetOutdated() != nil:
-		return true
-	case u.Snapshot.GetExternalUpdateTime().AsTime().After(cl.Snapshot.GetExternalUpdateTime().AsTime()):
-		return true
-	case cl.Snapshot.GetLuciProject() != u.Snapshot.GetLuciProject():
-		return true
-	default:
-		return false
-	}
-}
-
-func (u updateFields) apply(cl *changelist.CL) (changed bool) {
-	if u.ApplicableConfig != nil && !cl.ApplicableConfig.SemanticallyEqual(u.ApplicableConfig) {
-		cl.ApplicableConfig = u.ApplicableConfig
-		changed = true
-	}
-
-	if u.shouldUpdateSnapshot(cl) {
-		cl.Snapshot = u.Snapshot
-		changed = true
-	}
-
-	switch {
-	case u.AddDependentMeta == nil:
-	case cl.Access == nil || cl.Access.GetByProject() == nil:
-		cl.Access = u.AddDependentMeta
-		changed = true
-	default:
-		e := cl.Access.GetByProject()
-		for lProject, v := range u.AddDependentMeta.GetByProject() {
-			if v.GetNoAccessTime() == nil {
-				panic("NoAccessTime must be set")
-			}
-			old, exists := e[lProject]
-			if !exists || old.GetUpdateTime().AsTime().Before(v.GetUpdateTime().AsTime()) {
-				if old.GetNoAccessTime() != nil && old.GetNoAccessTime().AsTime().Before(v.GetNoAccessTime().AsTime()) {
-					v.NoAccessTime = old.NoAccessTime
-				}
-				e[lProject] = v
-				changed = true
-			}
-		}
-	}
-
-	if len(u.DelAccess) > 0 && len(cl.Access.GetByProject()) > 0 {
-		for _, p := range u.DelAccess {
-			if _, exists := cl.Access.GetByProject()[p]; exists {
-				changed = true
-				delete(cl.Access.ByProject, p)
-				if len(cl.Access.GetByProject()) == 0 {
-					cl.Access = nil
-					break
-				}
-			}
-		}
-	}
-
-	return
 }

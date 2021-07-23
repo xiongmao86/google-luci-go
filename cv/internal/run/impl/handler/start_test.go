@@ -66,7 +66,7 @@ func TestStart(t *testing.T) {
 				ConfigGroupID: prjcfgtest.MustExist(ctx, lProject).ConfigGroupIDs[0],
 			},
 		}
-		h, _, _, _ := makeTestImpl(&ct)
+		h := &Impl{}
 
 		Convey("Starts when Run is PENDING", func() {
 			ctx, _, _ = tsmon.WithFakes(ctx)

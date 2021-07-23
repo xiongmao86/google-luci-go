@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
 
-	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
@@ -126,7 +125,7 @@ func (n *Notifier) UpdateConfig(ctx context.Context, runID common.RunID, hash st
 
 // Cancel tells RunManager to cancel the given Run.
 //
-// TODO(crbug/1215612): support reason.
+// TODO(yiwzhang,tandrii): support reason.
 func (n *Notifier) Cancel(ctx context.Context, runID common.RunID) error {
 	return n.SendNow(ctx, runID, &eventpb.Event{
 		Event: &eventpb.Event_Cancel{
@@ -135,13 +134,31 @@ func (n *Notifier) Cancel(ctx context.Context, runID common.RunID) error {
 	})
 }
 
+// CancelAt tells RunManager to cancel the given Run at `eta`.
+//
+// TODO(crbug/1141880): Remove this API after migration. This is only needed
+// because CV need to delay the cancellation of a Run when waiting for CQD
+// report finished Run when CQD is in charge.
+func (n *Notifier) CancelAt(ctx context.Context, runID common.RunID, eta time.Time) error {
+	evt := &eventpb.Event{
+		Event: &eventpb.Event_Cancel{
+			Cancel: &eventpb.Cancel{},
+		},
+	}
+	if eta.After(clock.Now(ctx)) {
+		evt.ProcessAfter = timestamppb.New(eta)
+		return n.Send(ctx, runID, evt, eta)
+	}
+	return n.SendNow(ctx, runID, evt)
+}
+
 // NotifyCLUpdated informs RunManager that given CL has a new version available.
 func (n *Notifier) NotifyCLUpdated(ctx context.Context, runID common.RunID, clid common.CLID, eVersion int) error {
 	return n.SendNow(ctx, runID, &eventpb.Event{
 		Event: &eventpb.Event_ClUpdated{
-			ClUpdated: &changelist.CLUpdatedEvent{
+			ClUpdated: &eventpb.CLUpdated{
 				Clid:     int64(clid),
-				Eversion: int64(eVersion),
+				EVersion: int64(eVersion),
 			},
 		},
 	})
@@ -201,6 +218,18 @@ func (n *Notifier) NotifyCQDVerificationCompleted(ctx context.Context, runID com
 	return n.SendNow(ctx, runID, &eventpb.Event{
 		Event: &eventpb.Event_CqdVerificationCompleted{
 			CqdVerificationCompleted: &eventpb.CQDVerificationCompleted{},
+		},
+	})
+}
+
+// NotifyCQDFinished tells RunManager that CQDaemon has finished the provided
+// Run.
+//
+// TODO(crbug/1224170): Remove this event after migration.
+func (n *Notifier) NotifyCQDFinished(ctx context.Context, runID common.RunID) error {
+	return n.SendNow(ctx, runID, &eventpb.Event{
+		Event: &eventpb.Event_CqdFinished{
+			CqdFinished: &eventpb.CQDFinished{},
 		},
 	})
 }

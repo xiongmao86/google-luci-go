@@ -283,8 +283,10 @@ func TestSearchRuns(t *testing.T) {
 			})
 			Convey("filtering", func() {
 				const gHost = "r-review.example.com"
-				cl1 := changelist.MustGobID(gHost, 1).MustCreateIfNotExists(ctx)
-				cl2 := changelist.MustGobID(gHost, 2).MustCreateIfNotExists(ctx)
+				cl1, err := changelist.MustGobID(gHost, 1).GetOrInsert(ctx, func(*changelist.CL) {})
+				So(err, ShouldBeNil)
+				cl2, err := changelist.MustGobID(gHost, 2).GetOrInsert(ctx, func(*changelist.CL) {})
+				So(err, ShouldBeNil)
 
 				So(datastore.Put(ctx,
 					&run.Run{
@@ -405,7 +407,7 @@ func TestRefreshProjectCLs(t *testing.T) {
 
 		const lProject = "luci"
 		d := AdminServer{
-			GerritUpdater: updater.New(ct.TQDispatcher, ct.GFake.Factory(), nil, nil),
+			GerritUpdater: updater.New(ct.TQDispatcher, nil, nil),
 			PMNotifier:    prjmanager.NewNotifier(ct.TQDispatcher),
 		}
 

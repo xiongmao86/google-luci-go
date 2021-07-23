@@ -16,7 +16,9 @@ package updater
 
 import (
 	"context"
+	"fmt"
 	"sort"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -61,7 +63,7 @@ func TestSchedule(t *testing.T) {
 		// messages.
 		const scheduleTimeIncrement = time.Nanosecond
 
-		u := New(ct.TQDispatcher, nil, nil, nil)
+		u := New(ct.TQDispatcher, nil, nil)
 
 		do := func(t *RefreshGerritCL) []proto.Message {
 			So(u.Schedule(ctx, t), ShouldBeNil)
@@ -79,9 +81,9 @@ func TestSchedule(t *testing.T) {
 			return ct.TQ.Tasks().SortByETA().Payloads()
 		}
 
-		doBatch := func(cls []*changelist.CL) []proto.Message {
+		doBatch := func(forceNotify bool, cls []*changelist.CL) []proto.Message {
 			err := datastore.RunInTransaction(ctx, func(tctx context.Context) error {
-				So(u.ScheduleBatch(tctx, lProject, cls), ShouldBeNil)
+				So(u.ScheduleBatch(tctx, lProject, forceNotify, cls), ShouldBeNil)
 				return nil
 			}, nil)
 			So(err, ShouldBeNil)
@@ -137,6 +139,25 @@ func TestSchedule(t *testing.T) {
 			So(do(taskWithHint), ShouldResembleProto, []proto.Message{taskMinimal})
 		})
 
+		Convey("ForceNotify is never deduped", func() {
+			taskForce := proto.Clone(taskMinimal).(*RefreshGerritCL)
+			taskForce.ForceNotify = true
+			So(do(taskForce), ShouldResembleProto, []proto.Message{taskForce})
+
+			Convey("itself", func() {
+				So(do(taskForce), ShouldResembleProto, []proto.Message{taskForce, taskForce})
+			})
+			Convey("task without forceNotify", func() {
+				So(do(taskMinimal), ShouldResembleProto, []proto.Message{taskForce, taskMinimal})
+			})
+			Convey("task with updatedHint", func() {
+				taskForceUpdatedHint := proto.Clone(taskForce).(*RefreshGerritCL)
+				taskForceUpdatedHint.UpdatedHint = &timestamppb.Timestamp{Seconds: 1531230000}
+				So(do(taskForceUpdatedHint), ShouldResembleProto, []proto.Message{taskForce, taskForceUpdatedHint})
+				So(do(taskForceUpdatedHint), ShouldResembleProto, []proto.Message{taskForce, taskForceUpdatedHint, taskForceUpdatedHint})
+			})
+		})
+
 		Convey("UpdateHint is de-duped with the same UpdatedHint, only", func() {
 			// updatedHint logically has no relationship to now, but realistically it's usually
 			// quite recent. So, use 1 hour ago.
@@ -180,32 +201,37 @@ func TestSchedule(t *testing.T) {
 				12: cls[1],
 				13: cls[2],
 			}
-			So(doBatch(cls), ShouldHaveLength, 1)
-			ct.TQ.Run(ctx, tqtesting.StopAfterTask(TaskClassBatch))
-			So(ct.TQ.Tasks().Payloads(), ShouldHaveLength, len(cls))
-			for _, p := range ct.TQ.Tasks().Payloads() {
-				t := p.(*RefreshGerritCL)
-				cl := clMap[t.GetChange()]
-				So(t, ShouldResembleProto, &RefreshGerritCL{
-					Change:      t.Change,
-					Host:        gHost,
-					ClidHint:    int64(cl.ID),
-					LuciProject: lProject,
+			test := func(forceNotify bool) {
+				Convey(fmt.Sprintf("forceNotify=%t", forceNotify), func() {
+					So(doBatch(forceNotify, cls), ShouldHaveLength, 1)
+					ct.TQ.Run(ctx, tqtesting.StopAfterTask(TaskClassBatch))
+					So(ct.TQ.Tasks().Payloads(), ShouldHaveLength, len(cls))
+					for _, p := range ct.TQ.Tasks().Payloads() {
+						t := p.(*RefreshGerritCL)
+						cl := clMap[t.GetChange()]
+						So(t, ShouldResembleProto, &RefreshGerritCL{
+							Change:      t.Change,
+							Host:        gHost,
+							ClidHint:    int64(cl.ID),
+							LuciProject: lProject,
+							ForceNotify: forceNotify,
+						})
+					}
 				})
 			}
-		})
+			test(false)
+			test(true)
 
-		Convey("BatchSchedule is just Schedule if there is just a single CL ", func() {
-			So(doBatch([]*changelist.CL{
-				{ID: 5, ExternalID: changelist.MustGobID(gHost, 15)},
-			}), ShouldHaveLength, 1)
-			So(ct.TQ.Tasks().Payloads(), ShouldResembleProto, []proto.Message{
-				&RefreshGerritCL{
-					Change:      15,
-					Host:        gHost,
-					ClidHint:    5,
-					LuciProject: lProject,
-				},
+			Convey("single CL optimization", func() {
+				So(doBatch(false, cls[:1]), ShouldHaveLength, 1)
+				So(ct.TQ.Tasks().Payloads(), ShouldResembleProto, []proto.Message{
+					&RefreshGerritCL{
+						Change:      11,
+						Host:        gHost,
+						ClidHint:    1,
+						LuciProject: lProject,
+					},
+				})
 			})
 		})
 	})
@@ -219,7 +245,7 @@ func TestRelatedChangeProcessing(t *testing.T) {
 		f := fetcher{
 			change: 111,
 			host:   "host",
-			toUpdate: updateFields{
+			toUpdate: changelist.UpdateFields{
 				Snapshot: &changelist.Snapshot{Kind: &changelist.Snapshot_Gerrit{Gerrit: &changelist.Gerrit{}}},
 			},
 		}
@@ -351,19 +377,9 @@ func TestUpdateCLWorks(t *testing.T) {
 			LuciProject: lProject,
 			Host:        gHost,
 		}
-		u := New(ct.TQDispatcher, ct.GFake.Factory(), &gerrit.MirrorIteratorFactory{}, changelist.NewMutator(ct.TQDispatcher, &pmMock{}, &rmMock{}))
-
-		assertScheduled := func(expected ...int) {
-			var actual []int
-			for _, p := range ct.TQ.Tasks().Payloads() {
-				if t, ok := p.(*RefreshGerritCL); ok {
-					actual = append(actual, int(t.GetChange()))
-				}
-			}
-			sort.Ints(actual)
-			sort.Ints(expected)
-			So(actual, ShouldResemble, expected)
-		}
+		pm := pmMock{}
+		rm := rmMock{}
+		u := New(ct.TQDispatcher, &pm, &rm)
 
 		Convey("No access or permission denied", func() {
 			Convey("after getting error from Gerrit", func() {
@@ -377,7 +393,9 @@ func TestUpdateCLWorks(t *testing.T) {
 						UpdateTime:   timestamppb.New(ct.Clock.Now()),
 					})
 					So(cl.AccessKind(ctx, lProject), ShouldEqual, changelist.AccessDeniedProbably)
-					assertScheduled(change)
+					tasks := ct.TQ.Tasks().Pending().Payloads()
+					So(tasks, ShouldHaveLength, 1)
+					So(tasks[0].(*RefreshGerritCL).GetChange(), ShouldEqual, change)
 				}
 				Convey("HTTP 404", func() {
 					task.Change = 404
@@ -395,7 +413,7 @@ func TestUpdateCLWorks(t *testing.T) {
 				// Add a CL readable to current LUCI project.
 				ci := gf.CI(1, gf.Project(gRepo), gf.Ref("refs/heads/main"))
 				ct.GFake.AddFrom(gf.WithCIs(gHost, gf.ACLPublic(), ci))
-				client, err := ct.GFake.Factory()(ctx, gHost, lProject)
+				client, err := gerrit.CurrentClient(ctx, gHost, lProject)
 				So(err, ShouldBeNil)
 				_, err = client.GetChange(ctx, &gerritpb.GetChangeRequest{Number: 1})
 				So(err, ShouldBeNil)
@@ -508,24 +526,48 @@ func TestUpdateCLWorks(t *testing.T) {
 				},
 			}
 			So(sortedRefreshTasks(ct), ShouldResembleProto, expectedTasks)
+			So(pm.popNotifiedProjects(), ShouldResemble, []string{lProject})
 
 			// Simulate Gerrit change being updated with +1s timestamp.
 			ct.GFake.MutateChange(gHost, 123, func(c *gf.Change) {
 				c.Info.Updated.Seconds++
 			})
 
+			Convey("Notify IncompleteRuns", func() {
+				rid1 := common.RunID("chromium/111-1-dead")
+				rid2 := common.RunID("chromium/222-1-beef")
+				cl.Mutate(ctx, func(cl *changelist.CL) (updated bool) {
+					cl.IncompleteRuns = []common.RunID{rid1, rid2}
+					return true
+				})
+				So(datastore.Put(ctx, cl), ShouldBeNil)
+				So(u.Refresh(ctx, task), ShouldBeNil)
+				So(rm.popNotifiedRuns(), ShouldResemble, common.RunIDs{rid1, rid2})
+			})
 			Convey("Skips update with updatedHint", func() {
 				task.UpdatedHint = cl.Snapshot.GetExternalUpdateTime()
 				So(u.Refresh(ctx, task), ShouldBeNil)
 				So(getCL(ctx, gHost, 123).EVersion, ShouldEqual, cl.EVersion)
+				So(pm.popNotifiedProjects(), ShouldBeEmpty)
+
+				Convey("But notifies PM if explicitly asked to do so", func() {
+					task.ForceNotify = true
+					So(u.Refresh(ctx, task), ShouldBeNil)
+					So(getCL(ctx, gHost, 123).EVersion, ShouldEqual, cl.EVersion) // not touched
+					So(pm.popNotifiedProjects(), ShouldResemble, []string{lProject})
+				})
 			})
 
 			Convey("Updates snapshots explicitly marked outdated", func() {
 				task.UpdatedHint = cl.Snapshot.GetExternalUpdateTime()
-				cl.Snapshot.Outdated = &changelist.Snapshot_Outdated{}
+				cl.Mutate(ctx, func(cl *changelist.CL) (updated bool) {
+					cl.Snapshot.Outdated = &changelist.Snapshot_Outdated{}
+					return true
+				})
 				So(datastore.Put(ctx, cl), ShouldBeNil)
 				So(u.Refresh(ctx, task), ShouldBeNil)
 				So(getCL(ctx, gHost, 123).EVersion, ShouldEqual, cl.EVersion+1)
+				So(pm.popNotifiedProjects(), ShouldResemble, []string{lProject})
 			})
 
 			Convey("Don't update iff fetched less recent than updatedHint ", func() {
@@ -537,6 +579,7 @@ func TestUpdateCLWorks(t *testing.T) {
 				So(err, ShouldErrLike, "stale Gerrit data")
 				So(transient.Tag.In(err), ShouldBeTrue)
 				So(getCL(ctx, gHost, 123).EVersion, ShouldEqual, cl.EVersion)
+				So(pm.popNotifiedProjects(), ShouldBeEmpty)
 			})
 
 			Convey("Heeds updatedHint and updates the CL", func() {
@@ -547,15 +590,14 @@ func TestUpdateCLWorks(t *testing.T) {
 				ct.GFake.MutateChange(gHost, 123, func(c *gf.Change) {
 					// Only ChangeInfo but not ListFiles and GetRelatedChanges RPCs should
 					// be called. So, ensure 2+ RPCs return 5xx.
-					// TODO(crbug/1227384): re-enable okThenErr5xx and remove file change.
-					// c.ACLs = okThenErr5xx()
-					gf.Files("crbug/1227384/detected.diff")(c.Info)
+					c.ACLs = okThenErr5xx()
 				})
 				So(u.Refresh(ctx, task), ShouldBeNil)
 				cl2 := getCL(ctx, gHost, 123)
 				So(cl2.EVersion, ShouldEqual, cl.EVersion+1)
 				So(cl2.Snapshot.GetExternalUpdateTime().AsTime(), ShouldResemble,
 					cl.Snapshot.GetExternalUpdateTime().AsTime().Add(time.Second))
+				So(pm.popNotifiedProjects(), ShouldResemble, []string{lProject})
 
 				Convey("New revision doesn't re-use files & related changes", func() {
 					// Stay within the same blindRefreshInterval for de-duping refresh
@@ -593,6 +635,7 @@ func TestUpdateCLWorks(t *testing.T) {
 							ClidHint:    int64(getCL(ctx, gHostInternal, 477).ID),
 						},
 					))
+					So(pm.popNotifiedProjects(), ShouldResemble, []string{lProject})
 				})
 			})
 
@@ -606,6 +649,8 @@ func TestUpdateCLWorks(t *testing.T) {
 				So(cl2.EVersion, ShouldEqual, cl.EVersion+1)
 				// Snapshot is preserved in case this is temporal misconfiguration.
 				So(cl2.Snapshot, ShouldResembleProto, cl.Snapshot)
+				// PM is still notified.
+				So(pm.popNotifiedProjects(), ShouldResemble, []string{lProject})
 			})
 
 			Convey("Watched by a diff project", func() {
@@ -628,6 +673,8 @@ func TestUpdateCLWorks(t *testing.T) {
 					So(cl2.Snapshot.GetExternalUpdateTime(), ShouldResemble, ct.GFake.GetChange(gHost, 123).Info.GetUpdated())
 					So(cl2.AccessKind(ctx, lProject), ShouldEqual, changelist.AccessDenied)
 					So(cl2.AccessKind(ctx, lProject2), ShouldEqual, changelist.AccessGranted)
+					// A different PM is notified.
+					So(pm.popNotifiedProjects(), ShouldResemble, []string{lProject2})
 				})
 
 				Convey("without access", func() {
@@ -644,6 +691,8 @@ func TestUpdateCLWorks(t *testing.T) {
 					// the first time (in a context of a specific LUCI project) is
 					// AccessDeniedProbably.
 					So(cl2.AccessKind(ctx, lProject2), ShouldEqual, changelist.AccessDenied)
+					// A different PM is notified anyway.
+					So(pm.popNotifiedProjects(), ShouldResemble, []string{lProject2})
 				})
 			})
 		})
@@ -651,7 +700,8 @@ func TestUpdateCLWorks(t *testing.T) {
 		Convey("Fetch dep after bare CL was created", func() {
 			eid, err := changelist.GobID(gHost, 101)
 			So(err, ShouldBeNil)
-			cl := eid.MustCreateIfNotExists(ctx)
+			cl, err := eid.GetOrInsert(ctx, func(cl *changelist.CL) {})
+			So(err, ShouldBeNil)
 			So(cl.EVersion, ShouldEqual, 1)
 
 			ci := gf.CI(101, gf.Project(gRepo), gf.Ref("refs/heads/main"))
@@ -664,52 +714,7 @@ func TestUpdateCLWorks(t *testing.T) {
 			So(cl2.EVersion, ShouldEqual, 2)
 			changelist.RemoveUnusedGerritInfo(ci)
 			So(cl2.Snapshot.GetGerrit().GetInfo(), ShouldResembleProto, ci)
-		})
-
-		FocusConvey("Handles New -> Abandon -> Restored transitions correctly", func() {
-			task.Change = 123
-
-			// Start with a NEW Gerrit change.
-			ci := gf.CI(
-				123, gf.Project(gRepo), gf.Ref("refs/heads/main"),
-				gf.Files("a.cpp", "c/b.py"),
-				gf.Desc("T.\n\nCq-Depend: 101"))
-			ciParent := gf.CI(122)
-			ct.GFake.AddFrom(gf.WithCIs(gHost, gf.ACLPublic(), ci, ciParent))
-			ct.GFake.SetDependsOn(gHost, ci, ciParent)
-
-			So(u.Refresh(ctx, task), ShouldBeNil)
-			v1 := getCL(ctx, gHost, 123)
-			So(v1.Snapshot.GetGerrit().GetInfo().GetStatus(), ShouldEqual, gerritpb.ChangeStatus_NEW)
-			So(v1.Snapshot.GetGerrit().GetFiles(), ShouldResemble, []string{"a.cpp", "c/b.py"})
-			So(v1.Snapshot.GetGerrit().GetSoftDeps(), ShouldResembleProto,
-				[]*changelist.GerritSoftDep{{Change: 101, Host: gHost}})
-			So(v1.Snapshot.GetGerrit().GetGitDeps(), ShouldResembleProto,
-				[]*changelist.GerritGitDep{{Change: 122, Immediate: true}})
-
-			// Abandon the Gerrit change.
-			ct.Clock.Add(time.Minute)
-			ct.GFake.MutateChange(gHost, 123, func(c *gf.Change) {
-				c.Info.Status = gerritpb.ChangeStatus_ABANDONED
-				c.Info.Updated = timestamppb.New(ct.Clock.Now())
-			})
-			So(u.Refresh(ctx, task), ShouldBeNil)
-			v2 := getCL(ctx, gHost, 123)
-			So(v2.Snapshot.GetGerrit().GetInfo().GetStatus(), ShouldEqual, gerritpb.ChangeStatus_ABANDONED)
-			// Files and deps don't have to be set as CV doesn't work with abandoned such CLs.
-
-			// Restore the Gerrit change.
-			ct.Clock.Add(time.Minute)
-			ct.GFake.MutateChange(gHost, 123, func(c *gf.Change) {
-				c.Info.Status = gerritpb.ChangeStatus_NEW
-				c.Info.Updated = timestamppb.New(ct.Clock.Now())
-			})
-			So(u.Refresh(ctx, task), ShouldBeNil)
-			v3 := getCL(ctx, gHost, 123)
-			So(v3.Snapshot.GetGerrit().GetInfo().GetStatus(), ShouldEqual, gerritpb.ChangeStatus_NEW)
-			So(v3.Snapshot.GetGerrit().GetFiles(), ShouldResemble, v1.Snapshot.GetGerrit().GetFiles())
-			So(v3.Snapshot.GetGerrit().GetSoftDeps(), ShouldResembleProto, v1.Snapshot.GetGerrit().GetSoftDeps())
-			So(v3.Snapshot.GetGerrit().GetGitDeps(), ShouldResembleProto, v1.Snapshot.GetGerrit().GetGitDeps())
+			So(pm.popNotifiedProjects(), ShouldResemble, []string{lProject})
 		})
 	})
 }
@@ -795,15 +800,41 @@ func (l *RefreshGerritCL) less(r *RefreshGerritCL) bool {
 }
 
 type pmMock struct {
+	projects []string
+	m        sync.Mutex
 }
 
-func (p *pmMock) NotifyCLsUpdated(ctx context.Context, project string, cls *changelist.CLUpdatedEvents) error {
+func (p *pmMock) NotifyCLUpdated(ctx context.Context, project string, cl common.CLID, eversion int) error {
+	p.m.Lock()
+	p.projects = append(p.projects, project)
+	p.m.Unlock()
 	return nil
+}
+
+func (p *pmMock) popNotifiedProjects() (res []string) {
+	p.m.Lock()
+	res, p.projects = p.projects, nil
+	p.m.Unlock()
+	sort.Strings(res)
+	return
 }
 
 type rmMock struct {
+	runs common.RunIDs
+	m    sync.Mutex
 }
 
 func (r *rmMock) NotifyCLUpdated(ctx context.Context, rid common.RunID, cl common.CLID, eversion int) error {
+	r.m.Lock()
+	r.runs = append(r.runs, rid)
+	r.m.Unlock()
 	return nil
+}
+
+func (r *rmMock) popNotifiedRuns() (res common.RunIDs) {
+	r.m.Lock()
+	res, r.runs = r.runs, nil
+	r.m.Unlock()
+	sort.Sort(res)
+	return res
 }

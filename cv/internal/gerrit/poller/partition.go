@@ -45,8 +45,8 @@ const (
 )
 
 // partitionConfig partitions LUCI Project config into minimal number of
-// queries for efficient querying.
-func partitionConfig(cgs []*prjcfg.ConfigGroup) []*QueryState {
+// SubPollers for efficient querying.
+func partitionConfig(cgs []*prjcfg.ConfigGroup) []*SubPoller {
 	// 1 LUCI project typically watches 1-2 GoB hosts.
 	hosts := make([]string, 0, 2)
 	repos := make(map[string]stringset.Set, 2)
@@ -63,16 +63,17 @@ func partitionConfig(cgs []*prjcfg.ConfigGroup) []*QueryState {
 		}
 	}
 	sort.Strings(hosts)
-	queries := make([]*QueryState, 0, len(hosts))
+	subpollers := make([]*SubPoller, 0, len(hosts))
 	for _, host := range hosts {
-		queries = append(queries, partitionHostRepos(host, repos[host].ToSlice(), maxReposPerQuery)...)
+		subpollers = append(subpollers,
+			partitionHostRepos(host, repos[host].ToSlice(), maxReposPerQuery)...)
 	}
-	return queries
+	return subpollers
 }
 
-// partitionHostRepos partitions repos of the same Gerrit host into queries.
+// partitionHostRepos partitions repos of the same Gerrit host into SubPollers.
 // Mutates the passed repos slice.
-func partitionHostRepos(host string, repos []string, maxReposPerQuery int) []*QueryState {
+func partitionHostRepos(host string, repos []string, maxReposPerQuery int) []*SubPoller {
 	// Heuristic targeting ChromeOS like structure with lots of repos under
 	// chromiumos/ prefix.
 	byPrefix := make(map[string][]string, 2)
@@ -86,51 +87,51 @@ func partitionHostRepos(host string, repos []string, maxReposPerQuery int) []*Qu
 	}
 	sort.Strings(prefixes)
 
-	queries := make([]*QueryState, 0, 1)
+	subpollers := make([]*SubPoller, 0, 1)
 	remainingRepos := repos[:0] // re-use the slice.
 	for _, prefix := range prefixes {
 		if shared := byPrefix[prefix]; len(shared) < minReposPerPrefixQuery {
 			remainingRepos = append(remainingRepos, shared...)
 		} else {
-			queries = append(queries, &QueryState{
+			subpollers = append(subpollers, &SubPoller{
 				Host:                host,
 				CommonProjectPrefix: prefix,
 			})
 		}
 	}
 	if len(remainingRepos) == 0 {
-		return queries
+		return subpollers
 	}
 
-	// Split remainingRepos into queries minimizing max of repos per query.
+	// Split remainingRepos into SubPollers minimizing max of repos per SubPoller.
 	// TODO(crbug/1163177): take ref_regexp into account, since most LUCI projects
 	// watching >1 project use the same ref(s) for each, which in turn allows to
 	// specify `branch:` search term for Gerrit.
 	// Note that rounding up positive int division is (x-1)/y + 1.
-	neededQueries := (len(remainingRepos)-1)/maxReposPerQuery + 1
-	maxPerQuery := (len(remainingRepos)-1)/neededQueries + 1
+	neededSubPollers := (len(remainingRepos)-1)/maxReposPerQuery + 1
+	maxPerSubPoller := (len(remainingRepos)-1)/neededSubPollers + 1
 	sort.Strings(remainingRepos)
 	for {
-		q := &QueryState{Host: host}
+		sp := &SubPoller{Host: host}
 		switch l := len(remainingRepos); {
 		case l == 0:
-			return queries
-		case l <= maxPerQuery:
-			q.OrProjects = remainingRepos
+			return subpollers
+		case l <= maxPerSubPoller:
+			sp.OrProjects = remainingRepos
 		default:
-			q.OrProjects = remainingRepos[:maxPerQuery]
+			sp.OrProjects = remainingRepos[:maxPerSubPoller]
 		}
-		queries = append(queries, q)
-		remainingRepos = remainingRepos[len(q.GetOrProjects()):]
+		subpollers = append(subpollers, sp)
+		remainingRepos = remainingRepos[len(sp.GetOrProjects()):]
 	}
 }
 
-func reuseIfPossible(old, proposed []*QueryState) (use, discarded []*QueryState) {
+func reuseIfPossible(old, proposed []*SubPoller) (use, discarded []*SubPoller) {
 	// Crypto quality hash is used to to infer equality.
 	//
 	// Each string is emitted as (<len>, string).
 	// List of OrProjects is prefixed by its length.
-	hash := func(s *QueryState) string {
+	hash := func(s *SubPoller) string {
 		h := sha256.New()
 
 		buf := make([]byte, 10) // varint uint64 will definitely fit.
@@ -153,7 +154,7 @@ func reuseIfPossible(old, proposed []*QueryState) (use, discarded []*QueryState)
 		return string(h.Sum(nil))
 	}
 
-	m := make(map[string]*QueryState, len(old))
+	m := make(map[string]*SubPoller, len(old))
 	for _, o := range old {
 		m[hash(o)] = o
 	}

@@ -17,7 +17,6 @@ package changelist
 import (
 	"context"
 	"fmt"
-	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -95,6 +94,10 @@ func (e ExternalID) MustURL() string {
 	return ret
 }
 
+// Notify is called with the updated CL in a transaction context after
+// CL is successfully created/updated.
+type Notify func(ctx context.Context, cl *CL) error
+
 // CL is a CL entity in Datastore.
 type CL struct {
 	_kind  string                `gae:"$kind,CL"`
@@ -143,32 +146,20 @@ type CL struct {
 // URL returns URL of the CL.
 func (cl *CL) URL() (string, error) { return cl.ExternalID.URL() }
 
-// ToUpdatedEvent returns CLUpdatedEvent corresponding to the current CL
-// version.
-func (cl *CL) ToUpdatedEvent() *CLUpdatedEvent {
-	return &CLUpdatedEvent{
-		Clid:     int64(cl.ID),
-		Eversion: int64(cl.EVersion),
+// Mutate mutates the CL by executing `mut`.
+//
+// It does basic sanity checks and ensures EVersion and UpdateTime are
+// correctly updated if `mut` has changed the CL.
+func (cl *CL) Mutate(ctx context.Context, mut func(*CL) (updated bool)) (updated bool) {
+	prevEV := cl.EVersion
+	updated = mut(cl)
+	if !updated {
+		return false
 	}
-}
-
-// ToUpdatedEvents returns CLUpdatedEvents from a slice of CLs.
-func ToUpdatedEvents(cls ...*CL) *CLUpdatedEvents {
-	events := make([]*CLUpdatedEvent, len(cls))
-	for i, cl := range cls {
-		if cl.ID == 0 || cl.EVersion == 0 {
-			panic(fmt.Errorf("ID %d and EVersion %d must not be 0", cl.ID, cl.EVersion))
-		}
-		events[i] = &CLUpdatedEvent{
-			Clid:     int64(cl.ID),
-			Eversion: int64(cl.EVersion),
-		}
-	}
-	sort.Slice(events, func(i, j int) bool {
-		// Assume unique CLIDs.
-		return events[i].GetClid() < events[j].GetClid()
-	})
-	return &CLUpdatedEvents{Events: events}
+	cl.Snapshot.PanicIfNotValid()
+	cl.EVersion = prevEV + 1
+	cl.UpdateTime = datastore.RoundTime(clock.Now(ctx).UTC())
+	return true
 }
 
 // clMap is CLMap entity in Datastore which ensures strict 1:1 mapping
@@ -193,29 +184,22 @@ func (eid ExternalID) Get(ctx context.Context) (*CL, error) {
 	case err != nil:
 		return nil, errors.Annotate(err, "failed to get CLMap").Tag(transient.Tag).Err()
 	}
-	cl := &CL{ID: m.InternalID}
-	switch err := datastore.Get(ctx, cl); {
-	case err == datastore.ErrNoSuchEntity:
-		// This should not happen in practice except in the case of a very old CL
-		// which is being deleted due to retention policy. Log error but return it
-		// as transient as it's expected that CLMap entity would be removed soon,
-		// and so a retry would be produce proper datastore.ErrNoSuchEntity error.
-		msg := fmt.Sprintf("unexpectedly failed to get CL#%d given existing CLMap%q", m.InternalID, eid)
-		logging.Errorf(ctx, msg)
-		return nil, errors.Reason(msg).Tag(transient.Tag).Err()
-	case err != nil:
-		return nil, errors.Annotate(err, "failed to get CL").Tag(transient.Tag).Err()
-	}
-	return cl, nil
+	return getExisting(ctx, m.InternalID, eid)
 }
 
-// MustCreateIfNotExists is for use in tests to ensure CL exists.
+// GetOrInsert reads a CL from Datastore, creating a new one if it doesn't
+// exist yet.
 //
-// Panicks on errors.
-func (eid ExternalID) MustCreateIfNotExists(ctx context.Context) *CL {
+// populate is called within a transaction to populate fields of a new entity.
+// It should be a fast function.
+//
+// Warning:
+//  * populate may be called several times since transaction can be retried.
+//  * cl.ExternalID and cl.ID must not be changed by populate.
+func (eid ExternalID) GetOrInsert(ctx context.Context, populate func(cl *CL)) (*CL, error) {
 	// Fast path without transaction.
 	if cl, err := eid.Get(ctx); err != datastore.ErrNoSuchEntity {
-		return cl
+		return cl, err
 	}
 	var cl *CL
 	m := clMap{ExternalID: eid}
@@ -223,36 +207,31 @@ func (eid ExternalID) MustCreateIfNotExists(ctx context.Context) *CL {
 		cl = nil
 		switch err = datastore.Get(ctx, &m); {
 		case err == nil:
-			cl, err = eid.Get(ctx)
-			return err
+			// The CL has just been created by someone else.
+			return nil
 		case err != datastore.ErrNoSuchEntity:
 			return err
 		}
-		cl = &CL{
-			ExternalID: eid,
-			EVersion:   1,
-			UpdateTime: datastore.RoundTime(clock.Now(ctx).UTC()),
-		}
-		if err := datastore.AllocateIDs(ctx, cl); err != nil {
-			return err
-		}
-		m.InternalID = cl.ID
-		return datastore.Put(ctx, &m, cl)
+		cl, err = insert(ctx, eid, populate)
+		return
 	}, nil)
 
-	if err != nil {
-		panic(err)
+	switch {
+	case err != nil:
+		return nil, errors.Annotate(err, "failed to getOrInsert a CL").Tag(transient.Tag).Err()
+	case cl == nil:
+		return getExisting(ctx, m.InternalID, eid)
 	}
-	return cl
+	return cl, nil
 }
 
 // Delete deletes CL and its CLMap entities transactionally.
 //
-// Thus, deletion and insertion (part of ExternalID.getOrInsert) are atomic with
+// Thus, Delete and insertion (part of ExternalID.getOrInsert) are atomic with
 // respect to one another.
 //
 // However, ExternalID.get and fast path of ExternalID.getOrInsert if called
-// concurrently with Delete may return a temporary error, but on retry they would
+// concurrently with Delete may return temporary error, but on retry they would
 // return ErrNoSuchEntity.
 func Delete(ctx context.Context, id common.CLID) error {
 	cl := CL{ID: id}
@@ -304,4 +283,223 @@ func Lookup(ctx context.Context, eids []ExternalID) ([]common.CLID, error) {
 		}
 		return out, nil
 	}
+}
+
+// UpdateFields defines what parts of CL metadata to update.
+//
+// At least one field must be specified.
+type UpdateFields struct {
+	// Snapshot overwrites existing CL snapshot if newer according to its
+	// .ExternalUpdateTime.
+	Snapshot *Snapshot
+
+	// ApplicableConfig overwrites existing CL ApplicableConfig if semantically
+	// different from existing one.
+	ApplicableConfig *ApplicableConfig
+
+	// AddDependentMeta adds or overwrites metadata per LUCI project in CL AsDepMeta.
+	// Doesn't affect metadata stored for projects not referenced here.
+	AddDependentMeta *Access
+
+	// DelAccess deletes Access records for the given projects.
+	DelAccess []string
+}
+
+// IsEmpty returns true if no updates are necessary.
+func (u UpdateFields) IsEmpty() bool {
+	return (u.Snapshot == nil &&
+		u.ApplicableConfig == nil &&
+		len(u.AddDependentMeta.GetByProject()) == 0 &&
+		len(u.DelAccess) == 0)
+}
+
+func (u UpdateFields) shouldUpdateSnapshot(cl *CL) bool {
+	switch {
+	case u.Snapshot == nil:
+		return false
+	case cl.Snapshot == nil:
+		return true
+	case cl.Snapshot.GetOutdated() != nil:
+		return true
+	case u.Snapshot.GetExternalUpdateTime().AsTime().After(cl.Snapshot.GetExternalUpdateTime().AsTime()):
+		return true
+	case cl.Snapshot.GetLuciProject() != u.Snapshot.GetLuciProject():
+		return true
+	default:
+		return false
+	}
+}
+
+func (u UpdateFields) apply(cl *CL) (changed bool) {
+	if u.ApplicableConfig != nil && !cl.ApplicableConfig.SemanticallyEqual(u.ApplicableConfig) {
+		cl.ApplicableConfig = u.ApplicableConfig
+		changed = true
+	}
+
+	if u.shouldUpdateSnapshot(cl) {
+		cl.Snapshot = u.Snapshot
+		changed = true
+	}
+
+	switch {
+	case u.AddDependentMeta == nil:
+	case cl.Access == nil || cl.Access.GetByProject() == nil:
+		cl.Access = u.AddDependentMeta
+		changed = true
+	default:
+		e := cl.Access.GetByProject()
+		for lProject, v := range u.AddDependentMeta.GetByProject() {
+			if v.GetNoAccessTime() == nil {
+				panic("NoAccessTime must be set")
+			}
+			old, exists := e[lProject]
+			if !exists || old.GetUpdateTime().AsTime().Before(v.GetUpdateTime().AsTime()) {
+				if old.GetNoAccessTime() != nil && old.GetNoAccessTime().AsTime().Before(v.GetNoAccessTime().AsTime()) {
+					v.NoAccessTime = old.NoAccessTime
+				}
+				e[lProject] = v
+				changed = true
+			}
+		}
+	}
+
+	if len(u.DelAccess) > 0 && len(cl.Access.GetByProject()) > 0 {
+		for _, p := range u.DelAccess {
+			if _, exists := cl.Access.GetByProject()[p]; exists {
+				changed = true
+				delete(cl.Access.ByProject, p)
+				if len(cl.Access.GetByProject()) == 0 {
+					cl.Access = nil
+					break
+				}
+			}
+		}
+	}
+
+	return
+}
+
+// Update updates CL entity.
+//
+// Either ExternalID or a known common.CLID must be provided.
+//
+// If common.CLID is not known and CL for provided ExternalID doesn't exist,
+// then a new CL is created with values from UpdateFields. Otherwise, an
+// existing CL entity will be updated as documented in UpdateFields.
+//
+// If notify is given AND CL entity is created or updated, notify will be called
+// in a transaction context after CL is successfully created or updated.
+func Update(ctx context.Context, eid ExternalID, knownCLID common.CLID, fields UpdateFields, notify Notify) error {
+	if eid == "" && knownCLID == 0 {
+		panic("either ExternalID or known common.CLID must be provided")
+	}
+	if fields.IsEmpty() {
+		panic("must specify at least one UpdateFields field")
+	}
+
+	var innerErr error
+	err := datastore.RunInTransaction(ctx, func(ctx context.Context) (err error) {
+		defer func() { innerErr = err }()
+		if knownCLID == 0 {
+			m := clMap{ExternalID: eid}
+			switch err := datastore.Get(ctx, &m); {
+			case err == datastore.ErrNoSuchEntity:
+				// Insert a new entity with EVersion = 1.
+				cl, err := insert(ctx, eid, func(cl *CL) {
+					cl.Snapshot = fields.Snapshot
+					cl.ApplicableConfig = fields.ApplicableConfig
+					cl.Access = fields.AddDependentMeta
+				})
+				if err == nil && notify != nil {
+					err = errors.Annotate(notify(ctx, cl), "notifyCallback failed on %s", eid).Err()
+				}
+				return err
+			case err != nil:
+				return errors.Annotate(err, "failed to get CLMap entity").Tag(transient.Tag).Err()
+			}
+			knownCLID = m.InternalID
+		}
+		cl, err := getExisting(ctx, knownCLID, eid)
+		if err != nil {
+			return err
+		}
+		// Update exsting entity.
+		updated, err := update(ctx, cl, fields.apply)
+		if err == nil && updated && notify != nil {
+			err = errors.Annotate(notify(ctx, cl), "notifyCallback failed on %d", cl.ID).Err()
+		}
+		return err
+	}, nil)
+
+	switch {
+	case innerErr != nil:
+		return innerErr
+	case err != nil:
+		return errors.Annotate(err, "failed to update CL").Tag(transient.Tag).Err()
+	default:
+		return nil
+	}
+}
+
+func getExisting(ctx context.Context, clid common.CLID, eid ExternalID) (*CL, error) {
+	cl := &CL{ID: clid}
+	switch err := datastore.Get(ctx, cl); {
+	case err == datastore.ErrNoSuchEntity:
+		// This should not happen in practice except in the case of a very old CL
+		// which is being deleted due to retention policy. Log error but return it
+		// as transient as it's expected that CLMap entity would be removed soon,
+		// and so a retry would be produce proper datastore.ErrNoSuchEntity error.
+		msg := fmt.Sprintf("unexpectedly failed to get CL#%d given existing CLMap%q", clid, eid)
+		logging.Errorf(ctx, msg)
+		return nil, errors.Reason(msg).Tag(transient.Tag).Err()
+	case err != nil:
+		return nil, errors.Annotate(err, "failed to get CL").Tag(transient.Tag).Err()
+	}
+	return cl, nil
+}
+
+// insert creates new CL entity for given external ID.
+//
+// Must be called after verifying that such CLMap record doesn't exist.
+func insert(ctx context.Context, eid ExternalID, populate func(*CL)) (*CL, error) {
+	if datastore.CurrentTransaction(ctx) == nil {
+		panic("must be called in transaction context")
+	}
+	// Create new CL and CLMap entry atomically.
+	cl := &CL{
+		ID:         0, // autogenerated by Datastore
+		ExternalID: eid,
+		EVersion:   1,
+	}
+	populate(cl)
+	if cl.ID != 0 || cl.ExternalID != eid || cl.EVersion != 1 {
+		panic(errors.New("populate changed ID or ExternalID or EVersion, but must not do this."))
+	}
+	cl.Snapshot.PanicIfNotValid()
+	// datastore.Put will do RoundTime on its own, but without affecting our `cl`
+	// object. Since `cl` object is passed outside, do rounding here s.t. it has
+	// exact same data as would have been read from Datastore right after the Put.
+	cl.UpdateTime = datastore.RoundTime(clock.Now(ctx).UTC())
+
+	if err := datastore.Put(ctx, cl); err != nil {
+		return nil, errors.Annotate(err, "failed to save CL entity").Tag(transient.Tag).Err()
+	}
+	if err := datastore.Put(ctx, &clMap{ExternalID: eid, InternalID: cl.ID}); err != nil {
+		return nil, errors.Annotate(err, "failed to save CLMap entity").Tag(transient.Tag).Err()
+	}
+	return cl, nil
+}
+
+func update(ctx context.Context, justRead *CL, mut func(*CL) (updated bool)) (updated bool, err error) {
+	if datastore.CurrentTransaction(ctx) == nil {
+		panic("must be called in transaction context")
+	}
+	updated = justRead.Mutate(ctx, mut)
+	if !updated {
+		return false, nil
+	}
+	if err = datastore.Put(ctx, justRead); err != nil {
+		err = errors.Annotate(err, "failed to put CL entity").Tag(transient.Tag).Err()
+	}
+	return true, err
 }

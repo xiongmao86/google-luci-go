@@ -33,7 +33,6 @@ import (
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
-	"go.chromium.org/luci/cv/internal/gerrit"
 )
 
 const (
@@ -48,21 +47,29 @@ const (
 	knownRefreshInterval = 15 * time.Minute
 )
 
-var errStaleData = errors.New("fetched stale Gerrit data", transient.Tag)
-var errGerritDeadlineExceeded = errors.New("Gerrit took too long to respond", transient.Tag)
-var errOutOfQuota = errors.New("out of Gerrit Quota", transient.Tag)
+var errStaleData = errors.New("Fetched stale Gerrit data", transient.Tag)
+var errOutOfQuota = errors.New("Out of Gerrit Quota", transient.Tag)
 
-// Updater fetches Gerrit Change details and stores them as CV CLs in Datastore.
+// PM encapsulates interaction with Project Manager by the Gerrit CL Updater.
+type PM interface {
+	NotifyCLUpdated(ctx context.Context, project string, cl common.CLID, eversion int) error
+}
+
+// RM encapsulates interaction with Run Manager by the Gerrit CL Updater.
+type RM interface {
+	NotifyCLUpdated(ctx context.Context, rid common.RunID, cl common.CLID, eversion int) error
+}
+
+// Updater updates CLs in Datastore by querying Gerrit.
 type Updater struct {
-	gFactory       gerrit.ClientFactory
-	gMirrorFactory *gerrit.MirrorIteratorFactory
-	clMutator      *changelist.Mutator
-	tqd            *tq.Dispatcher
+	pm  PM
+	rm  RM
+	tqd *tq.Dispatcher
 }
 
 // New creates a new Updater.
-func New(tqd *tq.Dispatcher, g gerrit.ClientFactory, gm *gerrit.MirrorIteratorFactory, m *changelist.Mutator) *Updater {
-	u := &Updater{g, gm, m, tqd}
+func New(tqd *tq.Dispatcher, pm PM, rm RM) *Updater {
+	u := &Updater{pm, rm, tqd}
 	tqd.RegisterTaskClass(tq.TaskClass{
 		ID:           TaskClass,
 		Prototype:    &RefreshGerritCL{},
@@ -78,7 +85,7 @@ func New(tqd *tq.Dispatcher, g gerrit.ClientFactory, gm *gerrit.MirrorIteratorFa
 			return common.TQIfy{
 				// Don't log the entire stack trace of stale data, which is sadly an
 				// hourly occurrence.
-				KnownRetry: []error{errStaleData, errOutOfQuota, errGerritDeadlineExceeded},
+				KnownRetry: []error{errStaleData, errOutOfQuota},
 			}.Error(ctx, err)
 		},
 	})
@@ -125,9 +132,12 @@ func (u *Updater) ScheduleDelayed(ctx context.Context, p *RefreshGerritCL, delay
 		updatedHint = t.AsTime().UTC()
 		task.Title += fmt.Sprintf("/u-%s", updatedHint.Format(time.RFC3339))
 	}
+	if p.GetForceNotify() {
+		task.Title += "/forceNotify"
+	}
 
 	// If done within transaction or if must notify PM, can't use de-dup.
-	if datastore.CurrentTransaction(ctx) == nil {
+	if datastore.CurrentTransaction(ctx) == nil && !p.GetForceNotify() {
 		// Dedup in the short term to avoid excessive number of refreshes,
 		// but ensure eventually calling Schedule with the same payload results in a
 		// new task. This is done by de-duping only within a single "epoch" window,
@@ -172,18 +182,20 @@ func (u *Updater) ScheduleDelayed(ctx context.Context, p *RefreshGerritCL, delay
 // Refresh fetches the latest info from Gerrit.
 //
 // If datastore already contains snapshot with Gerrit-reported update time equal
-// to or after updatedHint, then no updating or querying will be performed.
+// to or after updatedHint, then no updating or querying will be performed,
+// but forceNotify will still be obeyed.
 //
 // Prefer Schedule() instead of Refresh() in production.
 func (u *Updater) Refresh(ctx context.Context, r *RefreshGerritCL) (err error) {
 	f := fetcher{
-		gMirrorFactory:  u.gMirrorFactory,
-		clMutator:       u.clMutator,
+		pm:              u.pm,
+		rm:              u.rm,
 		scheduleRefresh: u.ScheduleDelayed,
 
 		luciProject: r.GetLuciProject(),
 		host:        r.GetHost(),
 		change:      r.GetChange(),
+		forceNotify: r.GetForceNotify(),
 	}
 	if uh := r.GetUpdatedHint(); uh != nil {
 		f.updatedHint = uh.AsTime()
@@ -193,10 +205,6 @@ func (u *Updater) Refresh(ctx context.Context, r *RefreshGerritCL) (err error) {
 	if f.externalID, err = changelist.GobID(f.host, f.change); err != nil {
 		return err
 	}
-	if f.g, err = u.gFactory(ctx, f.host, f.luciProject); err != nil {
-		return err
-	}
-
 	return f.update(ctx, common.CLID(r.GetClidHint()))
 }
 
@@ -207,7 +215,7 @@ func (u *Updater) Refresh(ctx context.Context, r *RefreshGerritCL) (err error) {
 // entities if Schedule() was used for each CL.
 //
 // Otherwise, enqueues 1 TQ task per CL non-transactionally.
-func (u *Updater) ScheduleBatch(ctx context.Context, luciProject string, cls []*changelist.CL) error {
+func (u *Updater) ScheduleBatch(ctx context.Context, luciProject string, forceNotify bool, cls []*changelist.CL) error {
 	tasks := make([]*RefreshGerritCL, len(cls))
 	for i, cl := range cls {
 		host, change, err := cl.ExternalID.ParseGobID()
@@ -219,6 +227,7 @@ func (u *Updater) ScheduleBatch(ctx context.Context, luciProject string, cls []*
 			Change:      change,
 			ClidHint:    int64(cl.ID),
 			LuciProject: luciProject,
+			ForceNotify: forceNotify,
 		}
 	}
 	switch {

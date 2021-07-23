@@ -51,6 +51,8 @@ func TestHandleLargeCLStack(t *testing.T) {
 		// thus Run and all its CLs count as 1 such group.
 		const N = 19
 
+		ct.EnableCVRunManagement(ctx, lProject)
+
 		cfg := MakeCfgCombinable("cg0", gHost, gRepo, gRef)
 		prjcfgtest.Create(ctx, lProject, cfg)
 		So(ct.PMNotifier.UpdateConfig(ctx, lProject), ShouldBeNil)
@@ -80,7 +82,7 @@ func TestHandleLargeCLStack(t *testing.T) {
 		verified := atomic.Value{}
 		verified.Store(false)
 		ct.MustCQD(ctx, lProject).SetVerifyClbk(
-			func(r *migrationpb.ReportedRun) *migrationpb.ReportedRun {
+			func(r *migrationpb.ReportedRun, cvInCharge bool) *migrationpb.ReportedRun {
 				r = proto.Clone(r).(*migrationpb.ReportedRun)
 				r.Attempt.Status = cvbqpb.AttemptStatus_SUCCESS
 				r.Attempt.Substatus = cvbqpb.AttemptSubstatus_NO_SUBSTATUS

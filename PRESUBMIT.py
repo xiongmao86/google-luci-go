@@ -23,6 +23,27 @@ import re
 import sys
 
 
+def WebChecks(input_api, output_api):
+  """Run checks on the web/ directory."""
+  if input_api.is_committing:
+    error_type = output_api.PresubmitError
+  else:
+    error_type = output_api.PresubmitPromptWarning
+
+  output = []
+  output += input_api.RunTests([input_api.Command(
+      name='web presubmit',
+      cmd=[
+          input_api.python_executable,
+          input_api.os_path.join('web', 'web.py'),
+          'presubmit',
+      ],
+      kwargs={},
+      message=error_type,
+  )])
+  return output
+
+
 COPYRIGHT_TEMPLATE = """
 Copyright YEARPATTERN The LUCI Authors.
 
@@ -79,21 +100,6 @@ def source_file_filter(input_api):
       x, files_to_check=files_to_check, files_to_skip=files_to_skip)
 
 
-def CheckGoModTidy(input_api, output_api):
-  root = input_api.change.RepositoryRoot()
-  return input_api.RunTests([
-    input_api.Command(
-      name='go mod tidy',
-      cmd=[
-        input_api.python_executable,
-        os.path.join(root, 'scripts', 'check_go_mod_tidy.py'),
-        root,
-      ],
-      kwargs={},
-      message=output_api.PresubmitError)
-  ])
-
-
 def CommonChecks(input_api, output_api):
   results = []
   results.extend(
@@ -104,8 +110,8 @@ def CommonChecks(input_api, output_api):
     input_api.canned_checks.CheckLicense(
       input_api, output_api, header(input_api),
       source_file_filter=source_file_filter(input_api)))
-  if os.environ.get('GO111MODULE') != 'off':
-    results.extend(CheckGoModTidy(input_api, output_api))
+  # currently broken: crbug.com/794670
+  #results.extend(WebChecks(input_api, output_api))
   return results
 
 

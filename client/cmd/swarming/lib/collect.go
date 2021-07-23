@@ -475,11 +475,10 @@ func (c *collectRun) pollForTasks(
 func (c *collectRun) main(_ subcommands.Application, taskIDs []string) error {
 	// Set up swarming service.
 	ctx, cancel := context.WithCancel(c.defaultFlags.MakeLoggingContext(os.Stderr))
-	defer cancel()
-	defer signals.HandleInterrupt(func() {
+	signals.HandleInterrupt(func() {
 		pprof.Lookup("goroutine").WriteTo(os.Stderr, 1)
 		cancel()
-	})()
+	})
 	service, err := c.createSwarmingClient(ctx)
 	if err != nil {
 		return err

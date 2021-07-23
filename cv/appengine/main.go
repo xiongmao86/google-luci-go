@@ -34,7 +34,6 @@ import (
 	migrationpb "go.chromium.org/luci/cv/api/migration"
 	"go.chromium.org/luci/cv/internal/admin"
 	adminpb "go.chromium.org/luci/cv/internal/admin/api"
-	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/bq"
 	"go.chromium.org/luci/cv/internal/common/tree"
@@ -63,23 +62,18 @@ func main() {
 			srv.Context = common.SetDev(srv.Context)
 		}
 
-		gFactory, err := gerrit.NewFactory(srv.Context)
-		if err != nil {
-			return err
-		}
-		gMirrorFactory := gerrit.MirrorIteratorFactory{
-			// 3 US mirrors should suffice, effectively replicating a "quorum".
-			// These can be moved to to the service config if they have to be changed
-			// frequently.
-			MirrorHostPrefixes: []string{"us1-mirror-", "us2-mirror-", "us3-mirror-"},
+		switch ctx, err := gerrit.UseProd(srv.Context); {
+		case err != nil:
+			return nil
+		default:
+			srv.Context = ctx
 		}
 
 		// Register TQ handlers.
 		pmNotifier := prjmanager.NewNotifier(&tq.Default)
 		runNotifier := run.NewNotifier(&tq.Default)
-		clMutator := changelist.NewMutator(&tq.Default, pmNotifier, runNotifier)
-		clUpdater := updater.New(&tq.Default, gFactory, &gMirrorFactory, clMutator)
-		_ = pmimpl.New(pmNotifier, runNotifier, clMutator, gFactory, clUpdater)
+		clUpdater := updater.New(&tq.Default, pmNotifier, runNotifier)
+		_ = pmimpl.New(pmNotifier, runNotifier, clUpdater)
 		tc, err := tree.NewClient(srv.Context)
 		if err != nil {
 			return err
@@ -88,11 +82,10 @@ func main() {
 		if err != nil {
 			return err
 		}
-		_ = runimpl.New(runNotifier, pmNotifier, clMutator, clUpdater, gFactory, tc, bqc)
+		_ = runimpl.New(runNotifier, pmNotifier, clUpdater, tc, bqc)
 
 		// Register pRPC servers.
 		migrationpb.RegisterMigrationServer(srv.PRPC, &migration.MigrationServer{
-			GFactory:    gFactory,
 			RunNotifier: runNotifier,
 		})
 		adminpb.RegisterAdminServer(srv.PRPC, &admin.AdminServer{

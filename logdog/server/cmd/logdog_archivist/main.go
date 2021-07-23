@@ -278,7 +278,7 @@ func cloudLoggingClient(ctx context.Context, luciProject, cloudProject string, u
 	return cloudlogging.NewClient(
 		ctx, cloudProject,
 		option.WithGRPCDialOption(grpc.WithPerRPCCredentials(cred)),
-		option.WithGRPCDialOption(grpcmon.WithClientRPCStatsMonitor()),
+		option.WithGRPCDialOption(grpc.WithUnaryInterceptor(grpcmon.NewUnaryClientInterceptor(nil))),
 	)
 }
 

@@ -32,7 +32,7 @@ import (
 )
 
 func fv(vs ...interface{}) []interface{} {
-	ret := []interface{}{"luci.project.bucket", "builder"}
+	ret := []interface{}{"bucket", "builder"}
 	return append(ret, vs...)
 }
 

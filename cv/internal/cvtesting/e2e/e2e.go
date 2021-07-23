@@ -49,7 +49,6 @@ import (
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
 	"go.chromium.org/luci/cv/internal/cvtesting"
-	"go.chromium.org/luci/cv/internal/gerrit"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/gerrit/updater"
@@ -147,17 +146,14 @@ func (t *Test) SetUp() (ctx context.Context, deferme func()) {
 		}
 	}
 
-	gFactory := t.GFake.Factory()
 	t.PMNotifier = prjmanager.NewNotifier(t.TQDispatcher)
 	t.RunNotifier = run.NewNotifier(t.TQDispatcher)
-	clMutator := changelist.NewMutator(t.TQDispatcher, t.PMNotifier, t.RunNotifier)
-	clUpdater := updater.New(t.TQDispatcher, gFactory, &gerrit.MirrorIteratorFactory{}, clMutator)
-	_ = pmimpl.New(t.PMNotifier, t.RunNotifier, clMutator, gFactory, clUpdater)
-	_ = runimpl.New(t.RunNotifier, t.PMNotifier, clMutator, clUpdater, gFactory, t.TreeFake.Client(), t.BQFake)
+	clUpdater := updater.New(t.TQDispatcher, t.PMNotifier, t.RunNotifier)
+	_ = pmimpl.New(t.PMNotifier, t.RunNotifier, clUpdater)
+	_ = runimpl.New(t.RunNotifier, t.PMNotifier, clUpdater, t.TreeFake.Client(), t.BQFake)
 
 	t.MigrationServer = &migration.MigrationServer{
 		RunNotifier: t.RunNotifier,
-		GFactory:    gFactory,
 	}
 	t.AdminServer = &admin.AdminServer{
 		TQDispatcher:  t.TQDispatcher,
@@ -435,6 +431,21 @@ func (t *Test) MigrationFetchActiveRuns(ctx context.Context, project string) []*
 		panic(err)
 	}
 	return res.GetActiveRuns()
+}
+
+// MigrationFetchExcludedCLs returns FetchExcludedCLs from the Migration API
+// formatted as "host/number" strings.
+func (t *Test) MigrationFetchExcludedCLs(ctx context.Context, project string) []string {
+	req := &migrationpb.FetchExcludedCLsRequest{LuciProject: project}
+	res, err := t.MigrationServer.FetchExcludedCLs(t.MigrationContext(ctx), req)
+	if err != nil {
+		panic(err)
+	}
+	out := make([]string, len(res.GetCls()))
+	for i, cl := range res.GetCls() {
+		out[i] = fmt.Sprintf("%s/%d", cl.GetHost(), cl.GetChange())
+	}
+	return out
 }
 
 // MigrationContext returns context authorized to call to the Migration API.

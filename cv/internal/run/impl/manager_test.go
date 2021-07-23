@@ -27,7 +27,6 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq/tqtesting"
 
-	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
 	"go.chromium.org/luci/cv/internal/cvtesting"
@@ -66,9 +65,8 @@ func TestRunManager(t *testing.T) {
 
 		notifier := run.NewNotifier(ct.TQDispatcher)
 		pm := prjmanager.NewNotifier(ct.TQDispatcher)
-		clMutator := changelist.NewMutator(ct.TQDispatcher, pm, notifier)
-		u := updater.New(ct.TQDispatcher, ct.GFake.Factory(), nil, clMutator)
-		_ = New(notifier, pm, clMutator, u, ct.GFake.Factory(), ct.TreeFake.Client(), ct.BQFake)
+		u := updater.New(ct.TQDispatcher, pm, notifier)
+		_ = New(notifier, pm, u, ct.TreeFake.Client(), ct.BQFake)
 
 		// sorted by the order of execution.
 		eventTestcases := []struct {
@@ -115,9 +113,9 @@ func TestRunManager(t *testing.T) {
 			{
 				&eventpb.Event{
 					Event: &eventpb.Event_ClUpdated{
-						ClUpdated: &changelist.CLUpdatedEvent{
+						ClUpdated: &eventpb.CLUpdated{
 							Clid:     int64(1),
-							Eversion: int64(2),
+							EVersion: int64(2),
 						},
 					},
 				},
@@ -136,6 +134,17 @@ func TestRunManager(t *testing.T) {
 					return notifier.NotifyCQDVerificationCompleted(ctx, runID)
 				},
 				"OnCQDVerificationCompleted",
+			},
+			{
+				&eventpb.Event{
+					Event: &eventpb.Event_CqdFinished{
+						CqdFinished: &eventpb.CQDFinished{},
+					},
+				},
+				func(ctx context.Context) error {
+					return notifier.NotifyCQDFinished(ctx, runID)
+				},
+				"OnCQDFinished",
 			},
 			{
 				&eventpb.Event{
@@ -312,9 +321,8 @@ func TestRunManager(t *testing.T) {
 
 		notifier := run.NewNotifier(ct.TQDispatcher)
 		pm := prjmanager.NewNotifier(ct.TQDispatcher)
-		clMutator := changelist.NewMutator(ct.TQDispatcher, pm, notifier)
-		u := updater.New(ct.TQDispatcher, ct.GFake.Factory(), nil, clMutator)
-		_ = New(notifier, pm, clMutator, u, ct.GFake.Factory(), ct.TreeFake.Client(), ct.BQFake)
+		u := updater.New(ct.TQDispatcher, pm, notifier)
+		_ = New(notifier, pm, u, ct.TreeFake.Client(), ct.BQFake)
 
 		Convey("Recursive", func() {
 			So(notifier.PokeNow(ctx, runID), ShouldBeNil)
@@ -438,6 +446,15 @@ func (fh *fakeHandler) TryResumeSubmission(ctx context.Context, rs *state.RunSta
 
 func (fh *fakeHandler) OnCQDVerificationCompleted(ctx context.Context, rs *state.RunState) (*handler.Result, error) {
 	fh.addInvocation("OnCQDVerificationCompleted")
+	return &handler.Result{
+		State:          rs.ShallowCopy(),
+		PreserveEvents: fh.preserveEvents,
+		PostProcessFn:  fh.postProcessFn,
+	}, nil
+}
+
+func (fh *fakeHandler) OnCQDFinished(ctx context.Context, rs *state.RunState) (*handler.Result, error) {
+	fh.addInvocation("OnCQDFinished")
 	return &handler.Result{
 		State:          rs.ShallowCopy(),
 		PreserveEvents: fh.preserveEvents,

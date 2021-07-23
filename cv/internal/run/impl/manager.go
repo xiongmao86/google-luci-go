@@ -27,13 +27,11 @@ import (
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/bq"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
 	"go.chromium.org/luci/cv/internal/common/lease"
 	"go.chromium.org/luci/cv/internal/common/tree"
-	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/gerrit/cancel"
 	"go.chromium.org/luci/cv/internal/gerrit/updater"
 	"go.chromium.org/luci/cv/internal/prjmanager"
@@ -57,26 +55,17 @@ const maxEventsPerBatch = 10000
 type RunManager struct {
 	runNotifier *run.Notifier
 	pmNotifier  *prjmanager.Notifier
+	clUpdater   *updater.Updater
 	handler     handler.Handler
 }
 
-func New(
-	n *run.Notifier,
-	pm *prjmanager.Notifier,
-	clm *changelist.Mutator,
-	u *updater.Updater,
-	g gerrit.ClientFactory,
-	tc tree.Client,
-	bqc bq.Client,
-) *RunManager {
-	rm := &RunManager{n, pm, &handler.Impl{
+func New(n *run.Notifier, pm *prjmanager.Notifier, u *updater.Updater, tc tree.Client, bqc bq.Client) *RunManager {
+	rm := &RunManager{n, pm, u, &handler.Impl{
 		PM:         pm,
 		RM:         n,
-		CLUpdater:  u,
-		CLMutator:  clm,
-		BQExporter: runbq.NewExporter(n.TasksBinding.TQDispatcher, bqc),
-		GFactory:   g,
 		TreeClient: tc,
+		BQExporter: runbq.NewExporter(n.TasksBinding.TQDispatcher, bqc),
+		CLUpdater:  u,
 	}}
 	n.TasksBinding.ManageRun.AttachHandler(
 		func(ctx context.Context, payload proto.Message) error {
@@ -109,6 +98,7 @@ func (rm *RunManager) manageRun(ctx context.Context, runID common.RunID) error {
 		runID:       runID,
 		runNotifier: rm.runNotifier,
 		pmNotifier:  rm.pmNotifier,
+		clUpdater:   rm.clUpdater,
 		handler:     rm.handler,
 	}
 	if h, ok := ctx.Value(&fakeHandlerKey).(handler.Handler); ok {
@@ -133,6 +123,7 @@ type runProcessor struct {
 
 	runNotifier *run.Notifier
 	pmNotifier  *prjmanager.Notifier
+	clUpdater   *updater.Updater
 
 	handler handler.Handler
 }
@@ -165,7 +156,7 @@ func (rp *runProcessor) PrepareMutation(ctx context.Context, events eventbox.Eve
 		tr.triage(ctx, e)
 	}
 	ts, err := rp.processTriageResults(ctx, tr, s.(*state.RunState))
-	return ts, tr.garbage, err
+	return ts, nil, err
 }
 
 // FetchEVersion is called at the beginning of a transaction.
@@ -219,9 +210,8 @@ type triageResult struct {
 		sc    *eventpb.SubmissionCompleted
 	}
 	cqdVerificationCompletedEvents eventbox.Events
+	cqdFinished                    eventbox.Events
 	nextReadyEventTime             time.Time
-	// These events can be deleted even before the transaction starts.
-	garbage eventbox.Events
 }
 
 func (tr *triageResult) triage(ctx context.Context, item eventbox.Event) {
@@ -269,9 +259,7 @@ func (tr *triageResult) triage(ctx context.Context, item eventbox.Event) {
 	case *eventpb.Event_CqdVerificationCompleted:
 		tr.cqdVerificationCompletedEvents = append(tr.cqdVerificationCompletedEvents, item)
 	case *eventpb.Event_CqdFinished:
-		// TODO(crbug/1227523): remove this after all such events are wiped out
-		// from datastore.
-		tr.garbage = append(tr.garbage, item)
+		tr.cqdFinished = append(tr.cqdFinished, item)
 	default:
 		panic(fmt.Errorf("unknown event: %T [id=%q]", e.GetEvent(), item.ID))
 	}
@@ -325,6 +313,14 @@ func (rp *runProcessor) processTriageResults(ctx context.Context, tr *triageResu
 		}
 		rs, transitions = applyResult(res, tr.cqdVerificationCompletedEvents, transitions)
 	}
+	if len(tr.cqdFinished) > 0 {
+		res, err := rp.handler.OnCQDFinished(ctx, rs)
+		if err != nil {
+			return nil, err
+		}
+		rs, transitions = applyResult(res, tr.cqdFinished, transitions)
+	}
+
 	if len(tr.clSubmittedEvents.events) > 0 {
 		res, err := rp.handler.OnCLSubmitted(ctx, rs, tr.clSubmittedEvents.cls)
 		if err != nil {

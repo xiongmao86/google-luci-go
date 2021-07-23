@@ -16,10 +16,8 @@ package grpcmon
 
 import (
 	"context"
-	"math"
 	"time"
 
-	"go.opencensus.io/plugin/ocgrpc"
 	gcode "google.golang.org/genproto/googleapis/rpc/code"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/stats"
@@ -33,11 +31,6 @@ import (
 )
 
 var (
-	// sizeBucket covers range of 1..4GiB
-	//
-	// This is used in the metrics of sent/received message sizes.
-	sizeBucket = distribution.GeometricBucketer(math.Pow(32, 0.064), 100)
-
 	grpcClientCount = metric.NewCounter(
 		"grpc/client/count",
 		"Total number of RPCs.",
@@ -50,40 +43,8 @@ var (
 		"Distribution of client-side RPC duration (in milliseconds).",
 		&types.MetricMetadata{Units: types.Milliseconds},
 		distribution.DefaultBucketer,
-		field.String("method"),
-		field.String("canonical_code"))
-
-	grpcClientSentMsg = metric.NewCumulativeDistribution(
-		"grpc/client/sent_messages",
-		"Count Distribution of sent messages per client-side RPC.",
-		nil,
-		// TODO(ddoman): tune bucket.
-		distribution.DefaultBucketer,
-		field.String("method"))
-
-	grpcClientRecvMsg = metric.NewCumulativeDistribution(
-		"grpc/client/received_messages",
-		"Count distribution of received messages per client-side RPC.",
-		nil,
-		// TODO(ddoman): tune bucket.
-		distribution.DefaultBucketer,
-		field.String("method"))
-
-	grpcClientSentByte = metric.NewCumulativeDistribution(
-		"grpc/client/sent_bytes",
-		"Size distribution of request protocol messages. Size is the actual number "+
-			"of bytes sent on the wire, which may have been subject to compressions.",
-		&types.MetricMetadata{Units: types.Bytes},
-		sizeBucket,
-		field.String("method"))
-
-	grpcClientRecvByte = metric.NewCumulativeDistribution(
-		"grpc/client/received_bytes",
-		"Size distribution of response protocol messages. Size is the actual number "+
-			"of bytes received on the wire, which may have been subject to compressions.",
-		&types.MetricMetadata{Units: types.Bytes},
-		sizeBucket,
-		field.String("method"))
+		field.String("method"),         // full name of the grpc method
+		field.String("canonical_code")) // grpc.Code of the result in string
 
 	rtKey = "Holds the current rpc tag"
 )
@@ -121,29 +82,13 @@ func reportClientRPCMetrics(ctx context.Context, method string, err error, dur t
 		canon = code.String() // Code(%d)
 	}
 	grpcClientCount.Add(ctx, 1, method, canon)
-	// dur.Milliseconds() is only available in go >=1.13, but not every chops apps are running
-	// with go >= 1.13.
-	grpcClientDuration.Add(ctx, float64(dur.Nanoseconds()/1e6), method, canon)
-}
-
-// WithClientRPCStatsMonitor returns a DialOption that specifies a chain of
-// ClientRPCStatsMonitor and Opencensus' gRPC stats handler for all the outgoing
-// gRPC traffic.
-//
-// ClientRPCStatsMonitor updates the grpcmon metrics, and Opencensus' handler
-// propagates Google Cloud Trace contexts.
-func WithClientRPCStatsMonitor() grpc.DialOption {
-	return WithMultiStatsHandler(
-		&ClientRPCStatsMonitor{},
-		// https://github.com/googleapis/google-api-go-client/blob/6c8f9c553065cd8c92cb6f51c2eabea88ffb3407/transport/grpc/dial.go#L180
-		&ocgrpc.ClientHandler{},
-	)
+	// TODO(tandrii): use dur.Milliseconds() once all GAE apps are >go1.11.
+	grpcClientDuration.Add(ctx, dur.Seconds()*1e3, method, canon)
 }
 
 // ClientRPCStatsMonitor implements stats.Handler to update tsmon metrics with
 // RPC stats.
 //
-// Can be passed to a gRPC client via WithStatsHandler(...) dial option.
 // To chain this with other stats handler, use WithMultiStatsHandler.
 type ClientRPCStatsMonitor struct{}
 
@@ -151,36 +96,20 @@ type ClientRPCStatsMonitor struct{}
 //
 // The context used for the rest lifetime of the RPC will be derived
 // from the returned context.
+//
+// Can be passed to a gRPC client via WithStatsHandler(...) dial option.
 func (m *ClientRPCStatsMonitor) TagRPC(ctx context.Context, tag *stats.RPCTagInfo) context.Context {
 	return context.WithValue(ctx, &rtKey, tag)
 }
 
-func methodNameFromTag(ctx context.Context) string {
+// handleRPCEnd updates the metrics for an RPC completion.
+func (m *ClientRPCStatsMonitor) handleRPCEnd(ctx context.Context, e *stats.End) {
 	rt, ok := ctx.Value(&rtKey).(*stats.RPCTagInfo)
 	if !ok {
 		// This should never happen.
 		panic("handleRPCEnd: missing rpc-tag")
 	}
-	return rt.FullMethodName
-}
-
-// handleRPCEnd updates the metrics for an RPC completion.
-func (m *ClientRPCStatsMonitor) handleRPCEnd(ctx context.Context, e *stats.End) {
-	reportClientRPCMetrics(ctx, methodNameFromTag(ctx), e.Error, e.EndTime.Sub(e.BeginTime))
-}
-
-// handleRPC updates the metrics with the information for an incoming payload.
-func (m *ClientRPCStatsMonitor) handleRPCInPayload(ctx context.Context, p *stats.InPayload) {
-	n := methodNameFromTag(ctx)
-	grpcClientRecvMsg.Add(ctx, 1, n)
-	grpcClientRecvByte.Add(ctx, float64(p.WireLength), n)
-}
-
-// handleRPC updates the metrics with the information for an outgoing payload.
-func (m *ClientRPCStatsMonitor) handleRPCOutPayload(ctx context.Context, p *stats.OutPayload) {
-	n := methodNameFromTag(ctx)
-	grpcClientSentMsg.Add(ctx, 1, n)
-	grpcClientSentByte.Add(ctx, float64(p.WireLength), n)
+	reportClientRPCMetrics(ctx, rt.FullMethodName, e.Error, e.EndTime.Sub(e.BeginTime))
 }
 
 // HandleRPC processes the RPC stats.
@@ -188,12 +117,11 @@ func (m *ClientRPCStatsMonitor) HandleRPC(ctx context.Context, s stats.RPCStats)
 	switch event := s.(type) {
 	case *stats.End:
 		m.handleRPCEnd(ctx, event)
-	case *stats.InPayload:
-		m.handleRPCInPayload(ctx, event)
-	case *stats.OutPayload:
-		m.handleRPCOutPayload(ctx, event)
 	default:
-		// do nothing.
+		// do nothing
+		//
+		// TODO(ddoman): handle InPayload and OutPayload to report
+		// sent_msg, sent_msg_bytes, recv_msg, and recv_msg_bytes.
 	}
 }
 

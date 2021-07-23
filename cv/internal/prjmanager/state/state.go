@@ -27,7 +27,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/trace"
 
-	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit/cfgmatcher"
@@ -36,6 +35,7 @@ import (
 	"go.chromium.org/luci/cv/internal/prjmanager/clpurger"
 	"go.chromium.org/luci/cv/internal/prjmanager/itriager"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"go.chromium.org/luci/cv/internal/run"
 )
 
 // State is a state of Project Manager.
@@ -68,9 +68,8 @@ type State struct {
 	LogReasons []prjpb.LogReason
 
 	// Dependencies used to prepare state transitions.
-	CLMutator       *changelist.Mutator
 	PMNotifier      *prjmanager.Notifier
-	RunNotifier     RunNotifier
+	RunNotifier     *run.Notifier
 	CLPurger        *clpurger.Purger
 	CLPoller        *poller.Poller
 	ComponentTriage itriager.Triage
@@ -88,13 +87,6 @@ type State struct {
 	//
 	// lazily created, see ensurePCLIndex().
 	pclIndex pclIndex // CLID => index in PB.Pcls slice.
-}
-
-type RunNotifier interface {
-	Start(ctx context.Context, id common.RunID) error
-	PokeNow(ctx context.Context, id common.RunID) error
-	Cancel(ctx context.Context, id common.RunID) error
-	UpdateConfig(ctx context.Context, id common.RunID, hash string, eversion int64) error
 }
 
 // UpdateConfig updates PM to the latest config version.

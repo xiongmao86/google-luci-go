@@ -116,7 +116,7 @@ func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *state.RunState) 
 			if err := markSubmitting(ctx, rs); err != nil {
 				return nil, err
 			}
-			s := newSubmitter(ctx, rs.Run.ID, rs.Run.Submission, impl.RM, impl.GFactory)
+			s := newSubmitter(ctx, rs.Run.ID, rs.Run.Submission, impl.RM)
 			rs.SubmissionScheduled = true
 			return &Result{
 				State:         rs,
@@ -190,7 +190,7 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 		if err != nil {
 			return nil, err
 		}
-		if err := impl.cancelNotSubmittedCLTriggers(ctx, rs.Run.ID, rs.Run.Submission, sc, cg); err != nil {
+		if err := cancelNotSubmittedCLTriggers(ctx, rs.Run.ID, rs.Run.Submission, sc, cg); err != nil {
 			return nil, err
 		}
 		se := impl.endRun(ctx, rs, run.Status_FAILED)
@@ -265,7 +265,7 @@ func (impl *Impl) tryResumeSubmission(ctx context.Context, rs *state.RunState, s
 			if err != nil {
 				return nil, err
 			}
-			if err := impl.cancelNotSubmittedCLTriggers(ctx, rs.Run.ID, rs.Run.Submission, sc, cg); err != nil {
+			if err := cancelNotSubmittedCLTriggers(ctx, rs.Run.ID, rs.Run.Submission, sc, cg); err != nil {
 				return nil, err
 			}
 		}
@@ -281,7 +281,7 @@ func (impl *Impl) tryResumeSubmission(ctx context.Context, rs *state.RunState, s
 		// Matching taskID indicates current task is the retry of a previous
 		// submitting task that has failed transiently. Continue the submission.
 		rs = rs.ShallowCopy()
-		s := newSubmitter(ctx, rs.Run.ID, rs.Run.Submission, impl.RM, impl.GFactory)
+		s := newSubmitter(ctx, rs.Run.ID, rs.Run.Submission, impl.RM)
 		rs.SubmissionScheduled = true
 		return &Result{
 			State:         rs,
@@ -343,17 +343,11 @@ func acquireSubmitQueue(ctx context.Context, rs *state.RunState, rm RM) (waitlis
 // releaseSubmitQueueIfTaken checks if submit queue is occupied by the given
 // Run before trying to release.
 func releaseSubmitQueueIfTaken(ctx context.Context, runID common.RunID, rm RM) error {
-	switch current, waitlist, err := submit.LoadCurrentAndWaitlist(ctx, runID); {
+	switch current, err := submit.CurrentRun(ctx, runID.LUCIProject()); {
 	case err != nil:
 		return err
 	case current == runID:
 		return releaseSubmitQueue(ctx, runID, rm)
-	default:
-		for _, w := range waitlist {
-			if w == runID {
-				return releaseSubmitQueue(ctx, runID, rm)
-			}
-		}
 	}
 	return nil
 }
@@ -387,7 +381,7 @@ func markSubmitting(ctx context.Context, rs *state.RunState) error {
 	return nil
 }
 
-func (impl *Impl) cancelNotSubmittedCLTriggers(ctx context.Context, runID common.RunID, submission *run.Submission, sc *eventpb.SubmissionCompleted, cg *prjcfg.ConfigGroup) error {
+func cancelNotSubmittedCLTriggers(ctx context.Context, runID common.RunID, submission *run.Submission, sc *eventpb.SubmissionCompleted, cg *prjcfg.ConfigGroup) error {
 	allCLIDs := common.MakeCLIDs(submission.GetCls()...)
 	allRunCLs, err := run.LoadRunCLs(ctx, runID, allCLIDs)
 	if err != nil {
@@ -413,7 +407,7 @@ func (impl *Impl) cancelNotSubmittedCLTriggers(ctx context.Context, runID common
 		default:
 			msg = defaultMsg
 		}
-		return impl.cancelCLTriggers(ctx, runID, allRunCLs, runCLExternalIDs, msg, cg)
+		return cancelCLTriggers(ctx, runID, allRunCLs, runCLExternalIDs, msg, cg)
 	}
 
 	// Multi-CL Run
@@ -434,7 +428,7 @@ func (impl *Impl) cancelNotSubmittedCLTriggers(ctx context.Context, runID common
 			go func() {
 				defer wg.Done()
 				msg := fmt.Sprintf("%s\n\n%s", messages[failedCL.ID], msgSuffix)
-				errs[i] = impl.cancelCLTriggers(ctx, runID, []*run.RunCL{failedCL}, runCLExternalIDs, msg, cg)
+				errs[i] = cancelCLTriggers(ctx, runID, []*run.RunCL{failedCL}, runCLExternalIDs, msg, cg)
 			}()
 		}
 		// cancel triggers of CLs that CV won't try to submit.
@@ -463,17 +457,17 @@ func (impl *Impl) cancelNotSubmittedCLTriggers(ctx context.Context, runID common
 			wg.Add(1)
 			go func() {
 				defer wg.Done()
-				errs[len(failed)+i] = impl.cancelCLTriggers(ctx, runID, []*run.RunCL{pendingCL}, runCLExternalIDs, pendingMsg, cg)
+				errs[len(failed)+i] = cancelCLTriggers(ctx, runID, []*run.RunCL{pendingCL}, runCLExternalIDs, pendingMsg, cg)
 			}()
 		}
 		wg.Wait()
 		return common.MostSevereError(errs)
 	case sc.GetTimeout():
 		msg := fmt.Sprintf("%s\n\n%s", timeoutMsg, msgSuffix)
-		return impl.cancelCLTriggers(ctx, runID, pending, runCLExternalIDs, msg, cg)
+		return cancelCLTriggers(ctx, runID, pending, runCLExternalIDs, msg, cg)
 	default:
 		msg := fmt.Sprintf("%s\n\n%s", defaultMsg, msgSuffix)
-		return impl.cancelCLTriggers(ctx, runID, pending, runCLExternalIDs, msg, cg)
+		return cancelCLTriggers(ctx, runID, pending, runCLExternalIDs, msg, cg)
 	}
 }
 
@@ -573,11 +567,9 @@ type submitter struct {
 	clids common.CLIDs
 	// rm is used to interact with Run Manager.
 	rm RM
-	// gFactory is used to interact with Gerrit.
-	gFactory gerrit.ClientFactory
 }
 
-func newSubmitter(ctx context.Context, runID common.RunID, submission *run.Submission, rm RM, g gerrit.ClientFactory) *submitter {
+func newSubmitter(ctx context.Context, runID common.RunID, submission *run.Submission, rm RM) *submitter {
 	notSubmittedCLs := make(common.CLIDs, 0, len(submission.GetCls())-len(submission.GetSubmittedCls()))
 	submitted := common.MakeCLIDs(submission.GetSubmittedCls()...).Set()
 	for _, cl := range submission.GetCls() {
@@ -591,7 +583,6 @@ func newSubmitter(ctx context.Context, runID common.RunID, submission *run.Submi
 		deadline: submission.GetDeadline().AsTime(),
 		clids:    notSubmittedCLs,
 		rm:       rm,
-		gFactory: g,
 	}
 }
 
@@ -715,7 +706,7 @@ func (s submitter) submitCLs(ctx context.Context, cls []*run.RunCL) *eventpb.Sub
 }
 
 func (s submitter) submitCL(ctx context.Context, cl *run.RunCL) error {
-	gc, err := s.gFactory(ctx, cl.Detail.GetGerrit().GetHost(), s.runID.LUCIProject())
+	gc, err := gerrit.CurrentClient(ctx, cl.Detail.GetGerrit().GetHost(), s.runID.LUCIProject())
 	if err != nil {
 		return err
 	}
@@ -765,9 +756,7 @@ const (
 		"allowed to do so in your Gerrit project config. Contact your " +
 		"project admin or Chrome Operations team https://goo.gl/f3mzjN"
 	resourceExhaustedMsg = "CV failed to submit this CL because it is " +
-		"throttled by Gerrit."
-	gerritTimeoutMsg = "CV failed to submit this CL because Gerrit took too " +
-		"long to respond."
+		"throttled by Gerrit"
 	timeoutMsg = "CV timed out while trying to submit this CL. " +
 		// TODO(yiwzhang): Generally, time out means CV is doing something
 		// wrong and looping over internally, However, timeout could also
@@ -797,8 +786,6 @@ func classifyGerritErr(ctx context.Context, err error) (msg string, isTransient 
 		return resourceExhaustedMsg, true
 	case codes.Internal:
 		return fmt.Sprintf(unexpectedMsgFmt, msg), true
-	case codes.DeadlineExceeded:
-		return gerritTimeoutMsg, true
 	default:
 		logging.Warningf(ctx, "unclassified grpc code [%s] received from Gerrit. Full error: %s", code, err)
 		return fmt.Sprintf(unexpectedMsgFmt, msg), false
@@ -812,12 +799,12 @@ func classifyErr(ctx context.Context, err error) *eventpb.SubmissionCompleted {
 			Result: eventpb.SubmissionResult_SUCCEEDED,
 		}
 	case transient.Tag.In(err):
-		logging.Warningf(ctx, "Submission ended with FAILED_TRANSIENT: %s", err)
+		errors.Log(ctx, err)
 		return &eventpb.SubmissionCompleted{
 			Result: eventpb.SubmissionResult_FAILED_TRANSIENT,
 		}
 	default:
-		logging.Warningf(ctx, "Submission ended with FAILED_PERMANENT: %s", err)
+		errors.Log(ctx, err)
 		return &eventpb.SubmissionCompleted{
 			Result: eventpb.SubmissionResult_FAILED_PERMANENT,
 		}

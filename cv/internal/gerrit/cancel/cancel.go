@@ -18,7 +18,6 @@ package cancel
 
 import (
 	"context"
-	"fmt"
 	"sort"
 	"strings"
 	"time"
@@ -166,18 +165,16 @@ type Input struct {
 //   * reason for abnormality,
 //   * special `botdata.BotData` which ensures CV won't consider previously
 //     triggering votes as triggering in the future.
-func Cancel(ctx context.Context, gFactory gerrit.ClientFactory, in Input) error {
+func Cancel(ctx context.Context, in Input) error {
 	switch {
 	case in.CL.Snapshot == nil:
 		panic("cl.Snapshot must be non-nil")
 	case in.Trigger == nil:
 		panic("trigger must be non-nil")
 	case in.LUCIProject != in.CL.Snapshot.GetLuciProject():
-		panic(fmt.Errorf("mismatched LUCI Project: got %q in input and %q in CL snapshot", in.LUCIProject, in.CL.Snapshot.GetLuciProject()))
+		panic(errors.Reason("mismatched LUCI Project: got %q in input and %q in CL snapshot", in.LUCIProject, in.CL.Snapshot.GetLuciProject()).Err())
 	case in.CL.AccessKindFromCodeReviewSite(ctx, in.LUCIProject) != changelist.AccessGranted:
 		return errors.New("failed to cancel trigger because CV lost access to this CL", ErrPreconditionFailedTag)
-	case len(in.ConfigGroups) == 0:
-		panic(fmt.Errorf("ConfigGroups must be given"))
 	}
 	if err := in.Notify.validate(); err != nil {
 		panic(err)
@@ -194,9 +191,7 @@ func Cancel(ctx context.Context, gFactory gerrit.ClientFactory, in Input) error 
 		Number:      in.CL.Snapshot.GetGerrit().GetInfo().GetNumber(),
 		Revision:    in.CL.Snapshot.GetGerrit().GetInfo().GetCurrentRevision(),
 	}
-
-	var err error
-	if c.gc, err = gFactory(ctx, c.Host, c.LUCIProject); err != nil {
+	if err := c.initGerritClient(ctx); err != nil {
 		return err
 	}
 
@@ -315,6 +310,13 @@ type change struct {
 	//
 	// For ease of passing to SetReview API, each label maps to 0.
 	votesToRemove map[int64]map[string]int32
+}
+
+func (c *change) initGerritClient(ctx context.Context) (err error) {
+	if c.gc == nil {
+		c.gc, err = gerrit.CurrentClient(ctx, c.Host, c.LUCIProject)
+	}
+	return err
 }
 
 func (c *change) getLatest(ctx context.Context) (*gerritpb.ChangeInfo, error) {
@@ -461,8 +463,6 @@ func (c *change) annotateGerritErr(ctx context.Context, err error, action string
 		return errors.Reason("change %s/%d not found", c.Host, c.Number).Tag(ErrPermanentTag).Err()
 	case codes.FailedPrecondition:
 		return errors.Reason("change %s/%d in an unexpected state for action %s: %s", c.Host, c.Number, action, err).Tag(ErrPermanentTag).Err()
-	case codes.DeadlineExceeded:
-		return errors.Reason("timeout when calling Gerrit to %s %s/%d", action, c.Host, c.Number).Tag(transient.Tag).Err()
 	default:
 		return gerrit.UnhandledError(ctx, err, "failed to %s %s/%d", action, c.Host, c.Number)
 	}

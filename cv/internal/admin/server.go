@@ -219,11 +219,11 @@ func (d *AdminServer) GetPoller(ctx context.Context, req *adminpb.GetPollerReque
 		return nil, status.Errorf(codes.Internal, "failed to fetch poller state")
 	}
 	resp = &adminpb.GetPollerResponse{
-		Project:     s.LuciProject,
-		Eversion:    s.EVersion,
-		ConfigHash:  s.ConfigHash,
-		UpdateTime:  timestamppb.New(s.UpdateTime),
-		QueryStates: s.QueryStates,
+		Project:    s.LuciProject,
+		Eversion:   s.EVersion,
+		ConfigHash: s.ConfigHash,
+		UpdateTime: timestamppb.New(s.UpdateTime),
+		Subpollers: s.SubPollers,
 	}
 	return resp, nil
 }
@@ -423,7 +423,7 @@ func (d *AdminServer) RefreshProjectCLs(ctx context.Context, req *adminpb.Refres
 		return nil, err
 	}
 
-	if err := d.PMNotifier.NotifyCLsUpdated(ctx, req.GetProject(), changelist.ToUpdatedEvents(cls...)); err != nil {
+	if err := d.PMNotifier.NotifyCLsUpdated(ctx, req.GetProject(), cls); err != nil {
 		return nil, err
 	}
 
@@ -646,20 +646,21 @@ func loadRunAndEvents(ctx context.Context, rid common.RunID, shouldSkip func(r *
 	}
 
 	return &adminpb.GetRunResponse{
-		Id:             string(rid),
-		Eversion:       int64(r.EVersion),
-		Mode:           string(r.Mode),
-		Status:         r.Status,
-		CreateTime:     tspbNillable(r.CreateTime),
-		StartTime:      tspbNillable(r.StartTime),
-		UpdateTime:     tspbNillable(r.UpdateTime),
-		EndTime:        tspbNillable(r.EndTime),
-		Owner:          string(r.Owner),
-		ConfigGroupId:  string(r.ConfigGroupID),
-		Cls:            common.CLIDsAsInt64s(r.CLs),
-		ExternalCls:    externalIDs,
-		Submission:     r.Submission,
-		FinalizedByCqd: r.FinalizedByCQD,
+		Id:               string(rid),
+		Eversion:         int64(r.EVersion),
+		Mode:             string(r.Mode),
+		Status:           r.Status,
+		CreateTime:       tspbNillable(r.CreateTime),
+		StartTime:        tspbNillable(r.StartTime),
+		UpdateTime:       tspbNillable(r.UpdateTime),
+		EndTime:          tspbNillable(r.EndTime),
+		Owner:            string(r.Owner),
+		ConfigGroupId:    string(r.ConfigGroupID),
+		Cls:              common.CLIDsAsInt64s(r.CLs),
+		ExternalCls:      externalIDs,
+		Submission:       r.Submission,
+		FinalizedByCqd:   r.FinalizedByCQD,
+		DelayCancelUntil: tspbNillable(r.DelayCancelUntil),
 
 		Events: events,
 	}, nil

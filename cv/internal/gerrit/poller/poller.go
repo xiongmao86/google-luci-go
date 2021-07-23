@@ -34,47 +34,36 @@ import (
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
-	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/gerrit/gobmap"
+	"go.chromium.org/luci/cv/internal/gerrit/poller/task"
 	"go.chromium.org/luci/cv/internal/gerrit/updater"
 )
 
-const TaskClassID = "poll-gerrit"
-
-// pmNotifier encapsulates interaction with Project Manager by the Poller.
-//
-// In production, implemented by prjmanager.Notifier.
-type pmNotifier interface {
-	NotifyCLsUpdated(ctx context.Context, luciProject string, cls *changelist.CLUpdatedEvents) error
-}
-
-// CLUpdater encapsulates interaction with Gerrit CL Updater by the Poller.
-type CLUpdater interface {
-	Schedule(context.Context, *updater.RefreshGerritCL) error
-	ScheduleDelayed(context.Context, *updater.RefreshGerritCL, time.Duration) error
+// PM encapsulates interaction with Project Manager by the Gerrit Poller.
+type PM interface {
+	NotifyCLsUpdated(ctx context.Context, luciProject string, cls []*changelist.CL) error
 }
 
 // Poller polls Gerrit to discover new CLs and modifications of the existing
 // ones.
 type Poller struct {
 	tqd       *tq.Dispatcher
-	gFactory  gerrit.ClientFactory
-	clUpdater CLUpdater
-	pm        pmNotifier
+	clUpdater *updater.Updater
+	pm        PM
 }
 
 // New creates a new Poller, registering it in the given TQ dispatcher.
-func New(tqd *tq.Dispatcher, g gerrit.ClientFactory, clUpdater CLUpdater, pm pmNotifier) *Poller {
-	p := &Poller{tqd, g, clUpdater, pm}
+func New(tqd *tq.Dispatcher, clUpdater *updater.Updater, pm PM) *Poller {
+	p := &Poller{tqd, clUpdater, pm}
 	tqd.RegisterTaskClass(tq.TaskClass{
-		ID:           TaskClassID,
-		Prototype:    &PollGerritTask{},
+		ID:           task.ClassID,
+		Prototype:    &task.PollGerritTask{},
 		Queue:        "poll-gerrit",
 		Quiet:        true,
 		QuietOnError: true,
 		Kind:         tq.NonTransactional,
 		Handler: func(ctx context.Context, payload proto.Message) error {
-			task := payload.(*PollGerritTask)
+			task := payload.(*task.PollGerritTask)
 			ctx = logging.SetField(ctx, "project", task.GetLuciProject())
 			err := p.poll(ctx, task.GetLuciProject(), task.GetEta().AsTime())
 			return common.TQIfy{
@@ -186,7 +175,7 @@ func (p *Poller) schedule(ctx context.Context, luciProject string, after time.Ti
 	}
 	task := &tq.Task{
 		Title: luciProject,
-		Payload: &PollGerritTask{
+		Payload: &task.PollGerritTask{
 			LuciProject: luciProject,
 			Eta:         timestamppb.New(eta),
 		},
@@ -217,14 +206,12 @@ type State struct {
 	EVersion int64 `gae:",noindex"`
 	// ConfigHash defines which Config version was last worked on.
 	ConfigHash string `gae:",noindex"`
-	// QueryStates tracks states of individual queries.
+	// SubPollers track individual states of sub pollers.
 	//
-	// Most LUCI projects will run just 1 query per Gerrit host.
-	// But, if a LUCI project is watching many Gerrit projects (a.k.a. Git repos),
-	// then the Gerrit projects may be split between several queries.
-	//
-	// TODO(tandrii): rename the datastore property name.
-	QueryStates *QueryStates `gae:"SubPollers"`
+	// Most LUCI projects will have just 1 per Gerrit host,
+	// but CV may split the set of watched Gerrit projects (aka Git repos) on the
+	// same Gerrit host among several SubPollers.
+	SubPollers *SubPollers
 }
 
 // pollWithConfig performs the poll and if necessary updates to newest project config.
@@ -239,15 +226,15 @@ func (p *Poller) pollWithConfig(ctx context.Context, luciProject string, meta pr
 		}
 	}
 
-	// Use WorkPool to limit concurrency, but keep track of errors per query
+	// Use WorkPool to limit concurrency, but keep track of errors per SubPollers
 	// ourselves because WorkPool doesn't guarantee specific errors order.
-	errs := make(errors.MultiError, len(stateBefore.QueryStates.GetStates()))
+	errs := make(errors.MultiError, len(stateBefore.SubPollers.GetSubPollers()))
 	err := parallel.WorkPool(10, func(work chan<- func() error) {
-		for i, qs := range stateBefore.QueryStates.GetStates() {
-			i, qs := i, qs
+		for i, sp := range stateBefore.SubPollers.GetSubPollers() {
+			i, sp := i, sp
 			work <- func() error {
-				err := p.doOneQuery(ctx, luciProject, qs)
-				errs[i] = errors.Annotate(err, "query %s", qs).Err()
+				err := p.subpoll(ctx, luciProject, sp)
+				errs[i] = errors.Annotate(err, "subpoller %s", sp).Err()
 				return nil
 			}
 		}
@@ -255,9 +242,9 @@ func (p *Poller) pollWithConfig(ctx context.Context, luciProject string, meta pr
 	if err != nil {
 		panic(err)
 	}
-	// Save state regardless of failure of individual queries.
+	// Save state regardless of failure of individual subpollers.
 	if saveErr := save(ctx, &stateBefore); saveErr != nil {
-		// saving error supersedes per-query errors.
+		// saving error supersedes subpoller errors.
 		return saveErr
 	}
 	err = common.MostSevereError(errs)
@@ -268,7 +255,7 @@ func (p *Poller) pollWithConfig(ctx context.Context, luciProject string, meta pr
 		// Some progress. We'll retry during next poll.
 		// TODO(tandrii): revisit this logic once CV subscribes to PubSub and makes
 		// polling much less frequent.
-		err = errors.Annotate(err, "failed %d/%d queries for %q. The most severe error:", n, len(errs), luciProject).Err()
+		err = errors.Annotate(err, "failed %d/%d pollers for %q. Most severe error:", n, len(errs), luciProject).Err()
 		common.LogError(ctx, err)
 	}
 	return nil
@@ -285,13 +272,13 @@ func (p *Poller) updateConfig(ctx context.Context, s *State, meta prjcfg.Meta) e
 		return err
 	}
 	proposed := partitionConfig(cgs)
-	toUse, discarded := reuseIfPossible(s.QueryStates.GetStates(), proposed)
+	toUse, discarded := reuseIfPossible(s.SubPollers.GetSubPollers(), proposed)
 	for _, d := range discarded {
-		if err := p.notifyOnUnmatchedCLs(ctx, s.LuciProject, d.GetHost(), d.Changes); err != nil {
+		if err := p.scheduleRefreshTasks(ctx, s.LuciProject, d.GetHost(), d.Changes); err != nil {
 			return err
 		}
 	}
-	s.QueryStates = &QueryStates{States: toUse}
+	s.SubPollers = &SubPollers{SubPollers: toUse}
 	return nil
 }
 

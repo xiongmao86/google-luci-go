@@ -62,7 +62,7 @@ type ctest struct {
 func (ct *ctest) SetUp() (context.Context, func()) {
 	ctx, cancel := ct.Test.SetUp()
 	ct.pm = prjmanager.NewNotifier(ct.TQDispatcher)
-	ct.clUpdater = updater.New(ct.TQDispatcher, ct.GFake.Factory(), nil, changelist.NewMutator(ct.TQDispatcher, ct.pm, nil))
+	ct.clUpdater = updater.New(ct.TQDispatcher, ct.pm, nil)
 	return ctx, cancel
 }
 
@@ -157,7 +157,7 @@ func TestUpdateConfig(t *testing.T) {
 		meta := prjcfgtest.MustExist(ctx, ct.lProject)
 		gobmaptest.Update(ctx, ct.lProject)
 
-		clPoller := poller.New(ct.TQDispatcher, nil, nil, nil)
+		clPoller := poller.New(ct.TQDispatcher, nil, nil)
 
 		Convey("initializes newly started project", func() {
 			// Newly started project doesn't have any CLs, yet, regardless of what CL
@@ -477,7 +477,7 @@ func TestUpdateConfig(t *testing.T) {
 				})
 			})
 
-			Convey("CL watched by several projects is unwatched but with an error", func() {
+			Convey("CL watched by several projects is unwatched", func() {
 				cl101.ApplicableConfig.Projects = append(
 					cl101.ApplicableConfig.GetProjects(),
 					&changelist.ApplicableConfig_Project{
@@ -485,25 +485,9 @@ func TestUpdateConfig(t *testing.T) {
 						Name:           "another",
 					})
 				So(s1.makePCL(ctx, cl101), ShouldResembleProto, &prjpb.PCL{
-					Clid:               int64(cl101.ID),
-					Eversion:           int64(cl101.EVersion),
-					Status:             prjpb.PCL_OK,
-					ConfigGroupIndexes: []int32{0}, // g0
-					Trigger: &run.Trigger{
-						Email:           "user-1@example.com",
-						GerritAccountId: 1,
-						Mode:            string(run.FullRun),
-						Time:            triggerTS,
-					},
-					Errors: []*changelist.CLError{
-						{
-							Kind: &changelist.CLError_WatchedByManyProjects_{
-								WatchedByManyProjects: &changelist.CLError_WatchedByManyProjects{
-									Projects: []string{s1.PB.GetLuciProject(), "another"},
-								},
-							},
-						},
-					},
+					Clid:     int64(cl101.ID),
+					Eversion: int64(cl101.EVersion),
+					Status:   prjpb.PCL_UNWATCHED,
 				})
 			})
 		})

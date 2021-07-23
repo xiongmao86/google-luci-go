@@ -25,7 +25,6 @@ import (
 	"testing"
 	"time"
 
-	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -35,30 +34,6 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
-
-func TestBuildURL(t *testing.T) {
-	t.Parallel()
-
-	Convey("buildURL works correctly", t, func() {
-		cPB, err := NewRESTClient(nil, "x-review.googlesource.com", true)
-		So(err, ShouldBeNil)
-		c, ok := cPB.(*client)
-		So(ok, ShouldBeTrue)
-
-		So(c.buildURL("/changes/project~123", nil, nil), ShouldResemble,
-			"https://x-review.googlesource.com/a/changes/project~123")
-		So(c.buildURL("/changes/project~123", url.Values{"o": []string{"ONE", "TWO"}}, nil), ShouldResemble,
-			"https://x-review.googlesource.com/a/changes/project~123?o=ONE&o=TWO")
-
-		opt := UseGerritMirror(func(host string) string { return "mirror-" + host })
-		So(c.buildURL("/changes/project~123", nil, []grpc.CallOption{opt}), ShouldResemble,
-			"https://mirror-x-review.googlesource.com/a/changes/project~123")
-
-		c.auth = false
-		So(c.buildURL("/path", nil, nil), ShouldResemble,
-			"https://x-review.googlesource.com/path")
-	})
-}
 
 func TestListChanges(t *testing.T) {
 	t.Parallel()
@@ -1340,7 +1315,7 @@ func TestGerritError(t *testing.T) {
 func newMockPbClient(handler func(w http.ResponseWriter, r *http.Request)) (*httptest.Server, gerritpb.GerritClient) {
 	// TODO(tandrii): rename this func once newMockClient name is no longer used in the same package.
 	srv := httptest.NewServer(http.HandlerFunc(handler))
-	return srv, &client{testBaseURL: srv.URL}
+	return srv, &client{baseURL: srv.URL}
 }
 
 // parseTime parses a RFC3339Nano formatted timestamp string.

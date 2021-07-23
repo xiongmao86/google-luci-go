@@ -132,7 +132,11 @@ func TestOnVerificationCompleted(t *testing.T) {
 			), ShouldBeNil)
 		}
 
-		h, _, _, _ := makeTestImpl(&ct)
+		h := &Impl{
+			RM:         run.NewNotifier(ct.TQDispatcher),
+			TreeClient: ct.TreeFake.Client(),
+			CLUpdater:  &clUpdaterMock{},
+		}
 
 		statuses := []run.Status{
 			run.Status_SUCCEEDED,

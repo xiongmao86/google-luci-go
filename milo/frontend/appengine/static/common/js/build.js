@@ -31,11 +31,9 @@ $(document).ready(function() {
     });
   }
 
-  if (!window.location.href.includes('javascript:')) {
-    trackEvent('Old Build Page', 'Page Visited', window.location.href);
-    const project = /\/p\/([^\/]+)\//.exec(window.location.href)?.[1] || 'unknown';
-    trackEvent('Project Build Page', 'Visited Legacy', project)
-  }
+  trackEvent('Old Build Page', 'Page Visited', window.location.href);
+  const project = /\/p\/([^\/]+)\//.exec(window.location.href)?.[1] || 'unknown';
+  trackEvent('Project Build Page', 'Visited Legacy', project)
 
   $('li.substeps').each(function() {
     const substep = $(this);

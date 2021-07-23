@@ -51,6 +51,9 @@ func TestSubmissionDuringClosedTree(t *testing.T) {
 			gChangeSubmit: "This is a revert.\n\nNo-Tree-Checks: True\nNo-Try: True",
 		}
 
+		// TODO(tandrii): remove this once Run creation is not conditional on CV
+		// managing Runs for a project.
+		ct.EnableCVRunManagement(ctx, lProject)
 		ct.TreeFake.ModifyState(ctx, tree.Closed)
 
 		cfg := MakeCfgSingular("cg0", gHost, gRepo, gRef)
@@ -73,7 +76,7 @@ func TestSubmissionDuringClosedTree(t *testing.T) {
 
 		// Start CQDaemon and make it succeed the Run immediately.
 		ct.MustCQD(ctx, lProject).SetVerifyClbk(
-			func(r *migrationpb.ReportedRun) *migrationpb.ReportedRun {
+			func(r *migrationpb.ReportedRun, cvInCharge bool) *migrationpb.ReportedRun {
 				r = proto.Clone(r).(*migrationpb.ReportedRun)
 				r.Attempt.Status = cvbqpb.AttemptStatus_SUCCESS
 				r.Attempt.Substatus = cvbqpb.AttemptSubstatus_NO_SUBSTATUS

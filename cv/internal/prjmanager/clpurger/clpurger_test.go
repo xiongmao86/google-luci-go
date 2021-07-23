@@ -25,8 +25,10 @@ import (
 	"go.chromium.org/luci/server/tq/tqtesting"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	migrationpb "go.chromium.org/luci/cv/api/migration"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
+	"go.chromium.org/luci/cv/internal/configs/srvcfg"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/gerrit/gobmap/gobmaptest"
@@ -49,18 +51,31 @@ func TestPurgeCL(t *testing.T) {
 		ctx, pmDispatcher := pmtest.MockDispatch(ctx)
 
 		pmNotifier := prjmanager.NewNotifier(ct.TQDispatcher)
-		clMutator := changelist.NewMutator(ct.TQDispatcher, pmNotifier, nil)
-		clUpdater := updater.New(ct.TQDispatcher, ct.GFake.Factory(), nil, clMutator)
-		purger := New(pmNotifier, ct.GFake.Factory(), clUpdater)
+		clUpdater := updater.New(ct.TQDispatcher, pmNotifier, nil)
+		purger := New(pmNotifier, clUpdater)
 
 		const lProject = "lprj"
 		const gHost = "x-review"
 		const gRepo = "repo"
 		const change = 43
 
+		// Enable CV management of Runs for all projects.
+		settings := &migrationpb.Settings{
+			ApiHosts: []*migrationpb.Settings_ApiHost{
+				{
+					Host:          "cv.appspot.com",
+					Prod:          true,
+					ProjectRegexp: []string{".+"},
+				},
+			},
+			UseCvRuns: &migrationpb.Settings_UseCVRuns{
+				ProjectRegexp: []string{".+"},
+			},
+		}
+		So(srvcfg.SetTestMigrationConfig(ctx, settings), ShouldBeNil)
+
 		cfg := makeConfig(gHost, gRepo)
 		prjcfgtest.Create(ctx, lProject, cfg)
-		cfgMeta := prjcfgtest.MustExist(ctx, lProject)
 		gobmaptest.Update(ctx, lProject)
 
 		// Fake 1 CL in gerrit & import it to Datastore.
@@ -107,7 +122,6 @@ func TestPurgeCL(t *testing.T) {
 			Reasons: []*changelist.CLError{
 				{Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true}},
 			},
-			ConfigGroups: []string{string(cfgMeta.ConfigGroupIDs[0])},
 		}
 		So(task.Trigger, ShouldNotBeNil)
 
@@ -163,6 +177,18 @@ func TestPurgeCL(t *testing.T) {
 				assertPMNotified("op")
 				// The PM task should be ASAP.
 				So(pmDispatcher.LatestETAof(lProject), ShouldHappenBefore, ct.Clock.Now().Add(2*time.Second))
+			})
+
+			Convey("Doesn't purge if CV isn't managing Runs for the project", func() {
+				settings.UseCvRuns.ProjectRegexpExclude = []string{lProject}
+				So(srvcfg.SetTestMigrationConfig(ctx, settings), ShouldBeNil)
+
+				So(schedule(), ShouldBeNil)
+				ct.TQ.Run(ctx, tqtesting.StopAfterTask(prjpb.PurgeProjectCLTaskClass))
+				So(loadCL().EVersion, ShouldEqual, clBefore.EVersion) // no changes.
+				assertPMNotified("op")
+				// Should create PM task with ETA ~1 minute later.
+				So(pmDispatcher.LatestETAof(lProject), ShouldHappenAfter, ct.Clock.Now().Add(time.Minute-2*time.Second))
 			})
 		})
 	})

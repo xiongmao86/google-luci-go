@@ -22,7 +22,6 @@ import (
 	"time"
 
 	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/server/tq/tqtesting"
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -66,7 +65,12 @@ func TestEndRun(t *testing.T) {
 		sort.Sort(cl.IncompleteRuns)
 		So(datastore.Put(ctx, &cl), ShouldBeNil)
 
-		h, _, _, clUpdater := makeTestImpl(&ct)
+		clUpdater := &clUpdaterMock{}
+		h := &Impl{
+			PM:         prjmanager.NewNotifier(ct.TQDispatcher),
+			CLUpdater:  clUpdater,
+			BQExporter: bq.NewExporter(ct.TQDispatcher, ct.BQFake),
+		}
 		se := h.endRun(ctx, rs, run.Status_FAILED)
 		So(rs.Run.Status, ShouldEqual, run.Status_FAILED)
 		So(rs.Run.EndTime, ShouldEqual, ct.Clock.Now())
@@ -79,27 +83,10 @@ func TestEndRun(t *testing.T) {
 			EVersion:       4,
 			UpdateTime:     ct.Clock.Now().UTC(),
 		})
-		ct.TQ.Run(ctx, tqtesting.StopAfterTask(changelist.BatchOnCLUpdatedTaskClass))
 		pmtest.AssertReceivedRunFinished(ctx, rid)
 		pmtest.AssertReceivedCLsNotified(ctx, rid.LUCIProject(), []*changelist.CL{&cl})
 		So(clUpdater.refreshedCLs, ShouldResemble, common.MakeCLIDs(clid))
 	})
-}
-
-func makeTestImpl(ct *cvtesting.Test) (*Impl, *prjmanager.Notifier, *run.Notifier, *clUpdaterMock) {
-	pm := prjmanager.NewNotifier(ct.TQDispatcher)
-	rm := run.NewNotifier(ct.TQDispatcher)
-	clu := &clUpdaterMock{}
-	impl := &Impl{
-		PM:         pm,
-		RM:         rm,
-		CLMutator:  changelist.NewMutator(ct.TQDispatcher, pm, rm),
-		CLUpdater:  clu,
-		TreeClient: ct.TreeFake.Client(),
-		GFactory:   ct.GFake.Factory(),
-		BQExporter: bq.NewExporter(ct.TQDispatcher, ct.BQFake),
-	}
-	return impl, pm, rm, clu
 }
 
 type clUpdaterMock struct {
@@ -107,7 +94,7 @@ type clUpdaterMock struct {
 	refreshedCLs common.CLIDs
 }
 
-func (c *clUpdaterMock) ScheduleBatch(ctx context.Context, luciProject string, cls []*changelist.CL) error {
+func (c *clUpdaterMock) ScheduleBatch(ctx context.Context, luciProject string, forceNotify bool, cls []*changelist.CL) error {
 	c.m.Lock()
 	for _, cl := range cls {
 		c.refreshedCLs = append(c.refreshedCLs, cl.ID)

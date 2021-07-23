@@ -31,11 +31,10 @@ import (
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
-	"go.chromium.org/luci/cv/internal/configs/prjcfg"
-	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/gerrit/cancel"
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/gerrit/updater"
+	"go.chromium.org/luci/cv/internal/migration/migrationcfg"
 	"go.chromium.org/luci/cv/internal/prjmanager"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
@@ -45,14 +44,13 @@ import (
 // Purger purges CLs for Project Manager.
 type Purger struct {
 	pmNotifier *prjmanager.Notifier
-	gFactory   gerrit.ClientFactory
 	clUpdater  *updater.Updater
 }
 
 // New creates a Purger and registers it for handling tasks created by the given
 // PM Notifier.
-func New(n *prjmanager.Notifier, g gerrit.ClientFactory, u *updater.Updater) *Purger {
-	p := &Purger{n, g, u}
+func New(n *prjmanager.Notifier, u *updater.Updater) *Purger {
+	p := &Purger{n, u}
 	n.TasksBinding.PurgeProjectCL.AttachHandler(
 		func(ctx context.Context, payload proto.Message) error {
 			task := payload.(*prjpb.PurgeCLTask)
@@ -78,6 +76,15 @@ func (p *Purger) PurgeCL(ctx context.Context, task *prjpb.PurgeCLTask) error {
 	ctx = logging.SetField(ctx, "cl", task.GetPurgingCl().GetClid())
 	now := clock.Now(ctx)
 
+	switch yes, err := migrationcfg.IsCVInCharge(ctx, task.GetLuciProject()); {
+	case err != nil:
+		return err
+	case !yes:
+		logging.Warningf(ctx, "this app isn't managing Runs for the project")
+		// Don't notify PM immediately to give CQD more time do the same CL purge,
+		// otherwise PM will re-create purge task.
+		return p.notifyPM(ctx, task, now.Add(time.Minute))
+	}
 	if len(task.GetReasons()) == 0 {
 		return errors.Reason("no reasons given in %s", task).Err()
 	}
@@ -96,7 +103,11 @@ func (p *Purger) PurgeCL(ctx context.Context, task *prjpb.PurgeCLTask) error {
 			return err
 		}
 	}
-	return p.pmNotifier.NotifyPurgeCompleted(ctx, task.GetLuciProject(), task.GetPurgingCl().GetOperationId())
+	return p.notifyPM(ctx, task, time.Time{} /*wake up PM ASAP*/)
+}
+
+func (p *Purger) notifyPM(ctx context.Context, task *prjpb.PurgeCLTask, eta time.Time) error {
+	return p.pmNotifier.NotifyPurgeCompleted(ctx, task.GetLuciProject(), task.GetPurgingCl().GetOperationId(), eta)
 }
 
 func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask) error {
@@ -108,18 +119,12 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 		return nil
 	}
 
-	configGroups, err := loadConfigGroups(ctx, task)
-	if err != nil {
-		return nil
-	}
-
 	msg, err := usertext.SFormatCLErrors(ctx, task.GetReasons(), cl, run.Mode(task.GetTrigger().GetMode()))
 	if err != nil {
 		return errors.Annotate(err, "CL %d of project %q", cl.ID, task.GetLuciProject()).Err()
 	}
 	logging.Debugf(ctx, "proceeding to purge CL due to\n%s", msg)
-
-	err = cancel.Cancel(ctx, p.gFactory, cancel.Input{
+	err = cancel.Cancel(ctx, cancel.Input{
 		LUCIProject:      task.GetLuciProject(),
 		CL:               cl,
 		LeaseDuration:    time.Minute,
@@ -128,7 +133,6 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 		Trigger:          task.GetTrigger(),
 		Message:          msg,
 		RunCLExternalIDs: nil, // there is no Run.
-		ConfigGroups:     configGroups,
 	})
 	switch {
 	case err == nil:
@@ -181,17 +185,4 @@ func needsPurging(ctx context.Context, cl *changelist.CL, task *prjpb.PurgeCLTas
 		return false
 	}
 	return true
-}
-
-func loadConfigGroups(ctx context.Context, task *prjpb.PurgeCLTask) ([]*prjcfg.ConfigGroup, error) {
-	// There is usually exactly 1 config group.
-	res := make([]*prjcfg.ConfigGroup, len(task.GetConfigGroups()))
-	for i, id := range task.GetConfigGroups() {
-		cg, err := prjcfg.GetConfigGroup(ctx, task.GetLuciProject(), prjcfg.ConfigGroupID(id))
-		if err != nil {
-			return nil, errors.Annotate(err, "failed to load a ConfigGroup").Tag(transient.Tag).Err()
-		}
-		res[i] = cg
-	}
-	return res, nil
 }

@@ -16,7 +16,6 @@ package manager
 
 import (
 	"context"
-	"sort"
 	"sync"
 	"testing"
 	"time"
@@ -36,15 +35,15 @@ import (
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/gerrit/gobmap/gobmaptest"
-	"go.chromium.org/luci/cv/internal/gerrit/poller"
+	"go.chromium.org/luci/cv/internal/gerrit/poller/pollertest"
 	"go.chromium.org/luci/cv/internal/gerrit/updater"
 	"go.chromium.org/luci/cv/internal/prjmanager"
 	"go.chromium.org/luci/cv/internal/prjmanager/pmtest"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/cv/internal/run/runtest"
 
 	. "github.com/smartystreets/goconvey/convey"
-
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
@@ -55,12 +54,11 @@ func TestProjectTQLateTasks(t *testing.T) {
 		ct := cvtesting.Test{}
 		ctx, cancel := ct.SetUp()
 		defer cancel()
+		ctx, _ = runtest.MockDispatch(ctx)
 
 		pmNotifier := prjmanager.NewNotifier(ct.TQDispatcher)
-		runNotifier := runNotifierMock{}
-		clMutator := changelist.NewMutator(ct.TQDispatcher, pmNotifier, &runNotifier)
-		clUpdater := updater.New(ct.TQDispatcher, ct.GFake.Factory(), nil, clMutator)
-		_ = New(pmNotifier, &runNotifier, clMutator, ct.GFake.Factory(), clUpdater)
+		runNotifier := run.NewNotifier(ct.TQDispatcher)
+		_ = New(pmNotifier, runNotifier, updater.New(ct.TQDispatcher, pmNotifier, runNotifier))
 
 		const lProject = "infra"
 		recipient := prjmanager.EventboxRecipient(ctx, lProject)
@@ -99,12 +97,11 @@ func TestProjectLifeCycle(t *testing.T) {
 		ct := cvtesting.Test{}
 		ctx, cancel := ct.SetUp()
 		defer cancel()
+		ctx, rmDispatcher := runtest.MockDispatch(ctx)
 
 		pmNotifier := prjmanager.NewNotifier(ct.TQDispatcher)
-		runNotifier := runNotifierMock{}
-		clMutator := changelist.NewMutator(ct.TQDispatcher, pmNotifier, &runNotifier)
-		clUpdater := updater.New(ct.TQDispatcher, ct.GFake.Factory(), nil, clMutator)
-		_ = New(pmNotifier, &runNotifier, clMutator, ct.GFake.Factory(), clUpdater)
+		runNotifier := run.NewNotifier(ct.TQDispatcher)
+		_ = New(pmNotifier, runNotifier, updater.New(ct.TQDispatcher, pmNotifier, runNotifier))
 
 		const lProject = "infra"
 		recipient := prjmanager.EventboxRecipient(ctx, lProject)
@@ -123,7 +120,7 @@ func TestProjectLifeCycle(t *testing.T) {
 			So(p.EVersion, ShouldEqual, 1)
 			So(ps.Status, ShouldEqual, prjpb.Status_STARTED)
 			So(plog, ShouldNotBeNil)
-			So(poller.FilterProjects(ct.TQ.Tasks().SortByETA().Payloads()), ShouldResemble, []string{lProject})
+			So(pollertest.Projects(ct.TQ.Tasks()), ShouldResemble, []string{lProject})
 
 			// Ensure first poller task gets executed.
 			ct.Clock.Add(time.Hour)
@@ -158,7 +155,9 @@ func TestProjectLifeCycle(t *testing.T) {
 				p, _, plog = loadProjectEntities(ctx, lProject)
 				So(p.IncompleteRuns(), ShouldEqual, common.MakeRunIDs(lProject+"/111-beef", lProject+"/222-cafe"))
 				So(plog, ShouldNotBeNil)
-				So(runNotifier.popUpdateConfig(), ShouldResemble, p.IncompleteRuns())
+				// Must schedule a task per Run for config updates for each of the
+				// started run.
+				So(rmDispatcher.PopRuns(), ShouldResemble, p.IncompleteRuns())
 
 				Convey("disable project with incomplete runs", func() {
 					prjcfgtest.Disable(ctx, lProject)
@@ -169,9 +168,10 @@ func TestProjectLifeCycle(t *testing.T) {
 					So(p.EVersion, ShouldEqual, 3)
 					So(ps.Status, ShouldEqual, prjpb.Status_STOPPING)
 					So(plog, ShouldNotBeNil)
-					So(poller.FilterProjects(ct.TQ.Tasks().SortByETA().Payloads()), ShouldResemble, []string{lProject})
-					// Should ask Runs to cancel themselves.
-					So(runNotifier.popCancel(), ShouldResemble, p.IncompleteRuns())
+					So(pollertest.Projects(ct.TQ.Tasks()), ShouldResemble, []string{lProject})
+
+					// Must schedule a task per Run for cancellation.
+					So(rmDispatcher.PopRuns(), ShouldResemble, p.IncompleteRuns())
 
 					Convey("wait for all IncompleteRuns to finish", func() {
 						So(pmNotifier.NotifyRunFinished(ctx, common.RunID(lProject+"/111-beef")), ShouldBeNil)
@@ -204,7 +204,7 @@ func TestProjectLifeCycle(t *testing.T) {
 				So(p.EVersion, ShouldEqual, 2)
 				So(ps.Status, ShouldEqual, prjpb.Status_STOPPED)
 				So(plog, ShouldNotBeNil)
-				So(poller.FilterProjects(ct.TQ.Tasks().SortByETA().Payloads()), ShouldResemble, []string{lProject})
+				So(pollertest.Projects(ct.TQ.Tasks()), ShouldResemble, []string{lProject})
 			})
 		})
 	})
@@ -224,10 +224,17 @@ func TestProjectHandlesManyEvents(t *testing.T) {
 
 		recipient := prjmanager.EventboxRecipient(ctx, lProject)
 		pmNotifier := prjmanager.NewNotifier(ct.TQDispatcher)
-		runNotifier := runNotifierMock{}
-		clMutator := changelist.NewMutator(ct.TQDispatcher, pmNotifier, &runNotifier)
-		clUpdater := updater.New(ct.TQDispatcher, ct.GFake.Factory(), nil, clMutator)
-		pm := New(pmNotifier, &runNotifier, clMutator, ct.GFake.Factory(), clUpdater)
+		runNotifier := run.NewNotifier(ct.TQDispatcher)
+		clUpdater := updater.New(ct.TQDispatcher, pmNotifier, runNotifier)
+		pm := New(pmNotifier, runNotifier, clUpdater)
+
+		refreshCLAndNotifyPM := func(c int64) {
+			So(clUpdater.Refresh(ctx, &updater.RefreshGerritCL{
+				LuciProject: lProject,
+				Host:        "host",
+				Change:      c,
+			}), ShouldBeNil) // this notifies PM once.
+		}
 
 		cfg := singleRepoConfig(gHost, gRepo)
 		cfg.ConfigGroups[0].CombineCls = &cfgpb.CombineCLs{
@@ -238,65 +245,55 @@ func TestProjectHandlesManyEvents(t *testing.T) {
 		gobmaptest.Update(ctx, lProject)
 
 		// Put #43 CL directly w/o notifying the PM.
-		cl43 := changelist.MustGobID(gHost, 43).MustCreateIfNotExists(ctx)
-		cl43.Snapshot = &changelist.Snapshot{
-			ExternalUpdateTime:    timestamppb.New(ct.Clock.Now()),
-			LuciProject:           lProject,
-			MinEquivalentPatchset: 1,
-			Patchset:              1,
-			Kind: &changelist.Snapshot_Gerrit{Gerrit: &changelist.Gerrit{
-				Host: gHost,
-				Info: gf.CI(43,
-					gf.Project(gRepo), gf.Ref("refs/heads/main"),
-					gf.CQ(+2, ct.Clock.Now(), gf.U("user-1"))),
-			}},
-		}
-		meta := prjcfgtest.MustExist(ctx, lProject)
-		cl43.ApplicableConfig = &changelist.ApplicableConfig{
-			Projects: []*changelist.ApplicableConfig_Project{
-				{Name: lProject, ConfigGroupIds: []string{string(meta.ConfigGroupIDs[0])}},
-			},
-		}
-		So(datastore.Put(ctx, cl43), ShouldBeNil)
+		cl43, err := changelist.MustGobID(gHost, 43).GetOrInsert(ctx, func(cl *changelist.CL) {
+			cl.Snapshot = &changelist.Snapshot{
+				ExternalUpdateTime:    timestamppb.New(ct.Clock.Now()),
+				LuciProject:           lProject,
+				MinEquivalentPatchset: 1,
+				Patchset:              1,
+				Kind: &changelist.Snapshot_Gerrit{Gerrit: &changelist.Gerrit{
+					Host: gHost,
+					Info: gf.CI(43,
+						gf.Project(gRepo), gf.Ref("refs/heads/main"),
+						gf.CQ(+2, ct.Clock.Now(), gf.U("user-1"))),
+				}},
+			}
+			meta := prjcfgtest.MustExist(ctx, lProject)
+			cl.ApplicableConfig = &changelist.ApplicableConfig{
+				Projects: []*changelist.ApplicableConfig_Project{
+					{Name: lProject, ConfigGroupIds: []string{string(meta.ConfigGroupIDs[0])}},
+				},
+			}
+		})
+		So(err, ShouldBeNil)
 
-		cl44 := changelist.MustGobID(gHost, 44).MustCreateIfNotExists(ctx)
-		cl44.Snapshot = &changelist.Snapshot{
-			ExternalUpdateTime:    timestamppb.New(ct.Clock.Now()),
-			LuciProject:           lProject,
-			MinEquivalentPatchset: 1,
-			Patchset:              1,
-			Kind: &changelist.Snapshot_Gerrit{Gerrit: &changelist.Gerrit{
-				Info: gf.CI(
-					44, gf.Project(gRepo), gf.Ref("refs/heads/main"),
-					gf.CQ(+2, ct.Clock.Now(), gf.U("user-1"))),
-			}},
-		}
-		cl44.ApplicableConfig = &changelist.ApplicableConfig{
-			Projects: []*changelist.ApplicableConfig_Project{
-				{Name: lProject, ConfigGroupIds: []string{string(meta.ConfigGroupIDs[0])}},
-			},
-		}
-		So(datastore.Put(ctx, cl44), ShouldBeNil)
+		ct.GFake.AddFrom(gf.WithCIs(gHost, gf.ACLPublic(), gf.CI(
+			44, gf.Project(gRepo), gf.Ref("refs/heads/main"),
+			gf.CQ(+2, ct.Clock.Now(), gf.U("user-1")))))
+		refreshCLAndNotifyPM(44)
+		cl44, err := changelist.MustGobID(gHost, 44).Get(ctx)
+		So(err, ShouldBeNil)
 
 		// This event is the only event notifying PM about CL#43.
-		So(pmNotifier.NotifyCLsUpdated(ctx, lProject, changelist.ToUpdatedEvents(cl43, cl44)), ShouldBeNil)
+		So(pmNotifier.NotifyCLsUpdated(ctx, lProject, []*changelist.CL{cl43, cl44}), ShouldBeNil)
 
-		const n = 20
+		const n = 10
 		for i := 0; i < n; i++ {
 			So(pmNotifier.UpdateConfig(ctx, lProject), ShouldBeNil)
 			So(pmNotifier.Poke(ctx, lProject), ShouldBeNil)
-			// Simulate updating a CL.
-			cl44.EVersion++
-			So(datastore.Put(ctx, cl44), ShouldBeNil)
-			So(pmNotifier.NotifyCLsUpdated(ctx, lProject, changelist.ToUpdatedEvents(cl44)), ShouldBeNil)
+
+			ct.Clock.Add(time.Second)
+			ct.GFake.MutateChange(gHost, 44, func(c *gf.Change) { gf.Updated(ct.Clock.Now())(c.Info) })
+			refreshCLAndNotifyPM(44)
 		}
+		// Get the latest cl44 from Datastore.
+		cl44, err = changelist.MustGobID(gHost, 44).Get(ctx)
+		So(err, ShouldBeNil)
 
 		events, err := eventbox.List(ctx, recipient)
 		So(err, ShouldBeNil)
-		// Expect the following events:
-		// +1 from NotifyCLsUpdated on cl43 and cl44,
-		// +3*n from loop.
-		So(events, ShouldHaveLength, 3*n+1)
+		// 1 refreshCLAndNotifyPM(44), 1 from NotifyCLsUpdated, 3*n from loop.
+		So(events, ShouldHaveLength, 3*n+2)
 
 		// Run `w` concurrent PMs.
 		const w = 20
@@ -333,7 +330,7 @@ func TestProjectHandlesManyEvents(t *testing.T) {
 		events, err = eventbox.List(ctx, recipient)
 		So(err, ShouldBeNil)
 		So(events, ShouldBeEmpty)
-		So(poller.FilterProjects(ct.TQ.Tasks().SortByETA().Payloads()), ShouldResemble, []string{lProject})
+		So(pollertest.Projects(ct.TQ.Tasks()), ShouldResemble, []string{lProject})
 
 		// At least 1 worker must finish successfully.
 		errCnt, _ := errs.Summary()
@@ -404,54 +401,4 @@ func singleRepoConfig(gHost string, gRepos ...string) *cfgpb.Config {
 			},
 		},
 	}
-}
-
-type runNotifierMock struct {
-	m            sync.Mutex
-	cancel       common.RunIDs
-	updateConfig common.RunIDs
-}
-
-func (r *runNotifierMock) NotifyCLUpdated(ctx context.Context, rid common.RunID, cl common.CLID, eversion int) error {
-	panic("not implemented")
-}
-
-func (r *runNotifierMock) Start(ctx context.Context, id common.RunID) error {
-	return nil
-}
-
-func (r *runNotifierMock) PokeNow(ctx context.Context, id common.RunID) error {
-	panic("not implemented")
-}
-
-func (r *runNotifierMock) Cancel(ctx context.Context, id common.RunID) error {
-	r.m.Lock()
-	r.cancel = append(r.cancel, id)
-	r.m.Unlock()
-	return nil
-}
-
-func (r *runNotifierMock) UpdateConfig(ctx context.Context, id common.RunID, hash string, eversion int64) error {
-	r.m.Lock()
-	r.updateConfig = append(r.updateConfig, id)
-	r.m.Unlock()
-	return nil
-}
-
-func (r *runNotifierMock) popUpdateConfig() common.RunIDs {
-	r.m.Lock()
-	out := r.updateConfig
-	r.updateConfig = nil
-	r.m.Unlock()
-	sort.Sort(out)
-	return out
-}
-
-func (r *runNotifierMock) popCancel() common.RunIDs {
-	r.m.Lock()
-	out := r.cancel
-	r.cancel = nil
-	r.m.Unlock()
-	sort.Sort(out)
-	return out
 }

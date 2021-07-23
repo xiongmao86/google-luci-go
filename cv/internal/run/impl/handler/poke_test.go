@@ -83,7 +83,12 @@ func TestPokeRecheckTree(t *testing.T) {
 			},
 		), ShouldBeNil)
 
-		h, _, _, clUpdater := makeTestImpl(&ct)
+		clUpdater := &clUpdaterMock{}
+		h := &Impl{
+			RM:         run.NewNotifier(ct.TQDispatcher),
+			TreeClient: ct.TreeFake.Client(),
+			CLUpdater:  clUpdater,
+		}
 
 		now := ct.Clock.Now()
 		ctx = context.WithValue(ctx, &fakeTaskIDKey, "task-foo")

@@ -77,7 +77,7 @@ func (n *Notifier) Poke(ctx context.Context, luciProject string) error {
 func (n *Notifier) NotifyCLUpdated(ctx context.Context, luciProject string, clid common.CLID, eversion int) error {
 	return n.SendNow(ctx, luciProject, &prjpb.Event{
 		Event: &prjpb.Event_ClUpdated{
-			ClUpdated: &changelist.CLUpdatedEvent{
+			ClUpdated: &prjpb.CLUpdated{
 				Clid:     int64(clid),
 				Eversion: int64(eversion),
 			},
@@ -85,12 +85,13 @@ func (n *Notifier) NotifyCLUpdated(ctx context.Context, luciProject string, clid
 	})
 }
 
-// NotifyCLsUpdated tells Project Manager to check latest versions of the given
-// CLs.
-func (n *Notifier) NotifyCLsUpdated(ctx context.Context, luciProject string, cls *changelist.CLUpdatedEvents) error {
+// NotifyCLsUpdated is a batch of NotifyCLUpdated for the same Project Manager.
+//
+// In each given CL, .ID and .EVersion must be set.
+func (n *Notifier) NotifyCLsUpdated(ctx context.Context, luciProject string, cls []*changelist.CL) error {
 	return n.SendNow(ctx, luciProject, &prjpb.Event{
 		Event: &prjpb.Event_ClsUpdated{
-			ClsUpdated: cls,
+			ClsUpdated: prjpb.MakeCLsUpdated(cls),
 		},
 	})
 }
@@ -99,14 +100,20 @@ func (n *Notifier) NotifyCLsUpdated(ctx context.Context, luciProject string, cls
 //
 // The ultimate result of CL purge is the updated state of a CL itself, thus no
 // information is provided here.
-func (n *Notifier) NotifyPurgeCompleted(ctx context.Context, luciProject string, operationID string) error {
-	return n.SendNow(ctx, luciProject, &prjpb.Event{
+//
+// TODO(crbug/1224170): remove eta parameter once CV does all the purging.
+func (n *Notifier) NotifyPurgeCompleted(ctx context.Context, luciProject string, operationID string, eta time.Time) error {
+	err := n.sendWithoutDispatch(ctx, luciProject, &prjpb.Event{
 		Event: &prjpb.Event_PurgeCompleted{
 			PurgeCompleted: &prjpb.PurgeCompleted{
 				OperationId: operationID,
 			},
 		},
 	})
+	if err != nil {
+		return err
+	}
+	return n.TasksBinding.Dispatch(ctx, luciProject, eta)
 }
 
 // NotifyRunCreated is sent by Project Manager to itself within a Run creation
