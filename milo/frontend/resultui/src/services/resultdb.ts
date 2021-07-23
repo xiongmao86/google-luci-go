@@ -80,6 +80,7 @@ export interface TestResult {
   readonly startTime: string;
   readonly duration: string;
   readonly tags?: Tag[];
+  readonly failureReason?: FailureReason;
 }
 
 export interface TestLocation {
@@ -113,6 +114,10 @@ export interface Variant {
 export interface Tag {
   readonly key: string;
   readonly value: string;
+}
+
+export interface FailureReason {
+  readonly primaryErrorMessage: string
 }
 
 export interface GetInvocationRequest {
@@ -365,7 +370,9 @@ export async function getInvIdFromBuildNum(builder: BuilderID, buildNum: number)
  * A property key must be one of the following:
  * 1. 'status': status of the test variant.
  * 2. 'name': test_metadata.name of the test variant.
- * 3. 'v.{variant_key}': variant.def[variant_key] of the test variant (e.g.
+ * 3. 'failure_reason': failureReason.primaryErrorMessage of the first test
+ *    result with a non-empty failure reason.
+ * 4. 'v.{variant_key}': variant.def[variant_key] of the test variant (e.g.
  * v.gpu).
  */
 export function createTVPropGetter(propKey: string): (v: TestVariant) => { toString(): string } {
@@ -375,10 +382,23 @@ export function createTVPropGetter(propKey: string): (v: TestVariant) => { toStr
   }
   propKey = propKey.toLowerCase();
   switch (propKey) {
-    case 'status':
-      return (v) => v.status;
+    case 'failure_reason':
+      {
+        return (v) => {
+          for (const result_bundle of v.results) {
+            const primaryErrorMessage =
+              result_bundle.result?.failureReason?.primaryErrorMessage;
+            if (primaryErrorMessage && primaryErrorMessage != '') {
+              return primaryErrorMessage;
+            }
+          }
+          return '';
+        };
+      }
     case 'name':
       return (v) => v.testMetadata?.name || v.testId;
+    case 'status':
+      return (v) => v.status;
     default:
       console.warn('invalid property key', propKey);
       return () => '';
