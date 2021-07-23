@@ -49,6 +49,16 @@ type GoogleIDTokenAuthMethod struct {
 	// used only for tokens that identify service accounts.
 	AudienceCheck func(ctx context.Context, r *http.Request, aud string) (valid bool, err error)
 
+	// SkipNotJWT indicates to ignore tokens that don't look like JWTs.
+	//
+	// This is useful when chaining together multiple auth methods that all search
+	// for tokens in the `Authorization` header.
+	//
+	// If SkipNotJWT is false and the `Authorization` header contains an invalid
+	// JWT, Authenticate would return an error which eventually would result in
+	// Unauthenticated response code (e.g. HTTP 401).
+	SkipNotJWT bool
+
 	// discoveryURL is used in tests to override GoogleDiscoveryURL.
 	discoveryURL string
 }
@@ -90,6 +100,9 @@ func (m *GoogleIDTokenAuthMethod) Authenticate(ctx context.Context, r *http.Requ
 	// Validate token's signature and expiration. Extract user info from it.
 	tok, user, err := UserFromIDToken(ctx, token, doc)
 	if err != nil {
+		if m.SkipNotJWT && NotJWT.In(err) {
+			return nil, nil, nil
+		}
 		return nil, nil, err
 	}
 
