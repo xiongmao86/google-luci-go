@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09f3928_04ede8d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513284
+      },
+      "writtenOn": "2021-07-24T03:19:47Z",
+      "side": 1,
+      "message": "\u003e Patch Set 2:\n\u003e \n\u003e (3 comments)\n\u003e \n\u003e This change is ready for review.\n\n",
+      "revId": "b873660505c5b32f3d9c8063084f401489a977b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
