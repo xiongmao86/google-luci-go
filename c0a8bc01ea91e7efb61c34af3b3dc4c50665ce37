@@ -16,6 +16,52 @@
       "message": "Weiwei can you please take another look?",
       "revId": "c0a8bc01ea91e7efb61c34af3b3dc4c50665ce37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e902c747_09ca474e",
+        "filename": "milo/frontend/resultui/src/models/test_loader.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-25T13:14:22Z",
+      "side": 1,
+      "message": "I don\u0027t think this works.\nYou probably want \u0027private readonly\u0027.\nOr move this line out of the class.\n\nBut we probably don\u0027t need this if we add TestVariant.failureReason",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 8
+      },
+      "revId": "c0a8bc01ea91e7efb61c34af3b3dc4c50665ce37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3c637d_9f09d55a",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-25T13:14:22Z",
+      "side": 1,
+      "message": "The property getter should be cheap, because All those property getters will be run when the entries are (re-)rendered.\nI reckon it would be better to add a new field TestVariant.failureReason, and populate TestVariant.failureReason in TestLoader.processTestVariants, then we can access the property here in O(1).",
+      "range": {
+        "startLine": 387,
+        "startChar": 8,
+        "endLine": 392,
+        "endChar": 9
+      },
+      "revId": "c0a8bc01ea91e7efb61c34af3b3dc4c50665ce37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

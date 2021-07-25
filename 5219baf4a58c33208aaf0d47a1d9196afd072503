@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed44cf0_a18d538e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-25T13:14:22Z",
+      "side": 1,
+      "message": "LGTM over all. Please update the commit message as well.",
+      "parentUuid": "7e936611_ce9f1b70",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4436f82d_b8540e8c",
@@ -436,6 +460,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9249640a_eac33306",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-25T13:14:22Z",
+      "side": 1,
+      "message": "SGTM, but see my comment in the thread.",
+      "parentUuid": "c261d920_e1a518c6",
+      "range": {
+        "startLine": 371,
+        "startChar": 3,
+        "endLine": 374,
+        "endChar": 10
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19f2d8aa_ce97e72b",
@@ -521,6 +569,30 @@
       "side": 1,
       "message": "Yes they can. If a test is retried multiple times, each test run can have a different failure reason.\n\nI am punting on switching this logic to Go till we resolve whether switching to Go is a good idea.",
       "parentUuid": "6a95ff47_0a0979c2",
+      "range": {
+        "startLine": 385,
+        "startChar": 8,
+        "endLine": 394,
+        "endChar": 10
+      },
+      "revId": "5219baf4a58c33208aaf0d47a1d9196afd072503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08110198_1f3fe77a",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-25T13:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d60f757_e386cea9",
       "range": {
         "startLine": 385,
         "startChar": 8,
