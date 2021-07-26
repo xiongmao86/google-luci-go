@@ -16,6 +16,24 @@
       "message": "How is this related to test history view?  Can you add some more detail to the commit message?",
       "revId": "1a434d792e2799cff72ee125cd15ae4fd3edf629",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3687c0bf_e6656b06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-26T07:03:24Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "2a806f0b_c4376dff",
+      "revId": "1a434d792e2799cff72ee125cd15ae4fd3edf629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
