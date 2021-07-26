@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0383bae4_32ce3adf",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-26T06:59:56Z",
+      "side": 1,
+      "message": "no, they are not. We don\u0027t have a codegen for this yet.\n\nFields are readonly because immutable fields are a lot easier to deal with when the codebase gets large and object references are passed around.",
+      "parentUuid": "975c1209_75fa4f6f",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 10
+      },
+      "revId": "88ff7c862c48d60270767c6d7402cf5f5d0a54e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58000f60_08727b6a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-26T05:03:10Z",
       "side": 1,
       "message": "optional: Any reason not to specify the return type here?  I see it is consistent with the others above, but it seems like it would be useful.",
+      "range": {
+        "startLine": 328,
+        "startChar": 89,
+        "endLine": 328,
+        "endChar": 90
+      },
+      "revId": "88ff7c862c48d60270767c6d7402cf5f5d0a54e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aab052c_562dcb52",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-26T06:59:56Z",
+      "side": 1,
+      "message": "Types are inferred by the complier, TSC still knows and enforces the types. Since the functions are so short (1 line with explicit type casting in the end), it\u0027s pretty easy for a human to infer the type too.\n\nOn the other hand, specifying the return type (i.e. Promise\u003cSomethingSomethingResponse\u003e) is pretty noisy, and it makes the function signature line longer than 120, which forces us to split the function signature line into multiple lines.\n\nOverall, I don\u0027t mind specifying the return type explicitly but I prefer it this way in this particular case.",
+      "parentUuid": "58000f60_08727b6a",
       "range": {
         "startLine": 328,
         "startChar": 89,
