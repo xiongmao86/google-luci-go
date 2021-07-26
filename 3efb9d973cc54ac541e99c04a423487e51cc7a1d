@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91750ab2_48fecc46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-26T17:30:55Z",
+      "side": 1,
+      "message": "hmmm... This reverts the change in the previous CL. I\u0027m okay with both landing everything in the previous CL or moving the relevant changes into this CL.",
+      "revId": "3efb9d973cc54ac541e99c04a423487e51cc7a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
