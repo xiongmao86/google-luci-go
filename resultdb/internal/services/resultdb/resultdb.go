@@ -27,7 +27,6 @@ import (
 
 	"go.chromium.org/luci/resultdb/internal"
 	"go.chromium.org/luci/resultdb/internal/artifactcontent"
-	uipb "go.chromium.org/luci/resultdb/internal/proto/ui"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
@@ -77,11 +76,6 @@ func InitServer(srv *server.Server, opts Options) error {
 	}
 	pb.RegisterResultDBServer(srv.PRPC, &pb.DecoratedResultDB{
 		Service: rdbSvr,
-		Postlude: internal.CommonPostlude,
-	})
-
-	uipb.RegisterUIServer(srv.PRPC, &uipb.DecoratedUI{
-		Service:  rdbSvr,
 		Postlude: internal.CommonPostlude,
 	})
 
