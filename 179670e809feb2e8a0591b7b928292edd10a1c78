@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcaa3ca_3b7c0122",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-07-26T00:58:05Z",
+      "side": 1,
+      "message": "Timeouts in tests often introduce more flakiness, I wonder if it would be better to extend Cypress to not cancel the network requests? (Idle thought, no need to investigate this)",
+      "revId": "179670e809feb2e8a0591b7b928292edd10a1c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
