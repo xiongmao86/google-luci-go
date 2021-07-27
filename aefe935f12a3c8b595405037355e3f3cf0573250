@@ -16,6 +16,138 @@
       "message": "PTAL.\n\nThe largest chunk are tests, but I wanted to make sure tsmon behaves the way I\u0027ve expected it to behave.",
       "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1cda86_14a5af8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-27T18:37:54Z",
+      "side": 1,
+      "message": "I need to look at the actual implementation of aggregators, but I *personally* prefer tsmon.store.Del() over reset().\n\nPlease find how resultdb did for the same problem - https://crrev.com/c/2276519\nThen, it relaxes the requirements of the time intervals synced between cron and the data aggregator. I think both this CL and the resultdb CL implements a similar thing, but it just walks through the map to find what should be removed, and call tsmon.Store(ctx).Del() instead of returning a func to defer the call of reset in the tsmon thread. I think the flow is easier to understand and more intuitive than the flow with tsmon.reset().",
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8187aa89_8177028c",
+        "filename": "cv/internal/aggrmetrics/aggregator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-27T18:37:54Z",
+      "side": 1,
+      "message": "nit; It feels like this is just an interface for fetching data and preparing the setter function. Why is this called aggregator? I cannot think of a good name for it, but I don\u0027t imagine that the implementation of this interface would necessarily aggregate something.",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "734a33b7_273e6251",
+        "filename": "cv/internal/aggrmetrics/aggregator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-27T18:37:54Z",
+      "side": 1,
+      "message": "nit; what\u0027s the intended usages of this func?",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 59
+      },
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a4ea9e_083d63a4",
+        "filename": "cv/internal/aggrmetrics/aggregator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-27T18:37:54Z",
+      "side": 1,
+      "message": "why? Also, isn\u0027t this an implementation detail? i.e., it\u0027s up to the implementation whether it should reset the metrics after each flush or not. By looking at this interface only, I don\u0027t grasp how this is related to the functions defined in this interface.\n\nI\u0027d just remove this statement.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 44
+      },
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a6f5a5b_0cd3d632",
+        "filename": "cv/internal/aggrmetrics/driver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-27T18:37:54Z",
+      "side": 1,
+      "message": "continuously",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7291a63_9954fdbe",
+        "filename": "cv/internal/aggrmetrics/driver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-27T18:37:54Z",
+      "side": 1,
+      "message": "to be called",
+      "range": {
+        "startLine": 59,
+        "startChar": 20,
+        "endLine": 59,
+        "endChar": 32
+      },
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
