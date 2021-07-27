@@ -214,6 +214,7 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
         (r, i) => html`
           <milo-result-entry
             .id=${i + 1}
+            .testId=${this.variant.testId}
             .testResult=${r.result}
             .expanded=${i === this.expandedResultIndex}
           ></milo-result-entry>
