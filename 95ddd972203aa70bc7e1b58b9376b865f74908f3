@@ -22,6 +22,30 @@
       },
       "revId": "95ddd972203aa70bc7e1b58b9376b865f74908f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc075d9a_6f4ff23c",
+        "filename": "client/downloader/downloader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-07-27T05:04:01Z",
+      "side": 1,
+      "message": "I think such case doesn\u0027t come here as name is cleaned in L548",
+      "parentUuid": "b51a620a_399aefd0",
+      "range": {
+        "startLine": 562,
+        "startChar": 6,
+        "endLine": 562,
+        "endChar": 36
+      },
+      "revId": "95ddd972203aa70bc7e1b58b9376b865f74908f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
