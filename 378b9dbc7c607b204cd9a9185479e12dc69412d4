@@ -16,6 +16,166 @@
       "message": "ptal",
       "revId": "378b9dbc7c607b204cd9a9185479e12dc69412d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee829231_a51afec7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-27T13:05:54Z",
+      "side": 1,
+      "message": "LGTM % L198 suggestion\n\nthank you!",
+      "revId": "378b9dbc7c607b204cd9a9185479e12dc69412d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b3a8a8_e30e523c",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-27T13:05:54Z",
+      "side": 1,
+      "message": "nit: to record only at the end of successful submission\n\nright?",
+      "range": {
+        "startLine": 365,
+        "startChar": 69,
+        "endLine": 366,
+        "endChar": 57
+      },
+      "revId": "378b9dbc7c607b204cd9a9185479e12dc69412d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb003d9_750f77f5",
+        "filename": "cv/internal/run/impl/submit/queue.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-27T13:05:54Z",
+      "side": 1,
+      "message": "Nit: just \"Sorted ...\"\n\n(since this is both input when read from DS and output of whatever saves it to DS)",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "revId": "378b9dbc7c607b204cd9a9185479e12dc69412d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080cb476_398ed41e",
+        "filename": "cv/internal/run/impl/submit/queue.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-27T13:05:54Z",
+      "side": 1,
+      "message": "nitty: I think eta.IsZero() is a bit cryptic given that you pass `now` in:\nif nextSubmissionETA knows about time *now*, then eta should be at least now or later, i.e.:\n  \n    now :\u003d clock.Now(ctx)\n    if eta :\u003d q.nextSubmissionETA(now); eta.Equals(now) {",
+      "revId": "378b9dbc7c607b204cd9a9185479e12dc69412d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e264e2b4_28e0cf3f",
+        "filename": "cv/internal/run/impl/submit/queue.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-27T13:05:54Z",
+      "side": 1,
+      "message": "nit: I\u0027d consider instead two APIs:\n  ReleaseOnSuccess (takes timestamp)\n  ReleaseOnAbort (doens\u0027t)",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 54
+      },
+      "revId": "378b9dbc7c607b204cd9a9185479e12dc69412d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c91aa8f_5939d9f9",
+        "filename": "cv/internal/run/impl/submit/queue.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-27T13:05:54Z",
+      "side": 1,
+      "message": "iiuc, the idea is that you want to support use case of recording submitted event even if the caller no longer remains at the head of the queue, right?\n\nIf yes, then I don\u0027t think we need to care about such case, so how about:\n\n...\ndefault:\n  if !submittedAt.IsZero(){\n    log.Errorf(ctx, \"SubmitQueue: FIXME: %q has submitted at %s, but it\u0027s no longer current (%q)\", runID, submittedAt, q.Current)\n  }\n  return nil\n}  \n  \n\nupdate: I guess there is the possibility that Release() on successful submit is called multiple times due to say DS contention on Run entity. In this case, I think it\u0027s actually a good thing to not record submitted timestamp twice, but log line above can be changed to just Warning and without FIXME.",
+      "revId": "378b9dbc7c607b204cd9a9185479e12dc69412d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9d51f3_6fa2dd9f",
+        "filename": "cv/internal/run/impl/submit/queue.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-27T13:05:54Z",
+      "side": 1,
+      "message": "efficiency 👍, but this code is hard to read and thus be certain it\u0027s correct 😞\nPersonally, I\u0027d just rely on sort.Sort(), which for \u003c\u003d 10 elements just as good yet more likely to be correct.\n\nAlso, I\u0027d create separate func for ease of testing\n\n  if !submittedAt.IsZero() {\n    modified \u003d q.recordSubmission(submittedAt) | modified\n  }\n  \nUp to you.",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 3
+      },
+      "revId": "378b9dbc7c607b204cd9a9185479e12dc69412d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c17186_9d9ab8c2",
+        "filename": "cv/internal/run/impl/submit/queue_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-27T13:05:54Z",
+      "side": 1,
+      "message": "good tests 👍",
+      "revId": "378b9dbc7c607b204cd9a9185479e12dc69412d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
