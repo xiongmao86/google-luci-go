@@ -838,7 +838,7 @@ func TestSubmitter(t *testing.T) {
 				ctx = memlogger.Use(ctx)
 				log := logging.Get(ctx).(*memlogger.MemLogger)
 				So(datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-					return submit.Release(ctx, s.rm.NotifyReadyForSubmission, s.runID)
+					return submit.Release(ctx, s.rm.NotifyReadyForSubmission, s.runID, time.Time{})
 				}, nil), ShouldBeNil)
 				So(s.submit(ctx), ShouldBeNil)
 				runtest.AssertReceivedSubmissionCompleted(ctx, s.runID,

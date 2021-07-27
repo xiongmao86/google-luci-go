@@ -59,7 +59,7 @@ func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *state.RunState) 
 		// Under certain race conditions, this Run may still occupy the submit
 		// queue. So, check first without a transaction and then initiate a
 		// transaction to release if this Run currently occupies the submit queue.
-		if err := releaseSubmitQueueIfTaken(ctx, rs.Run.ID, impl.RM); err != nil {
+		if err := releaseSubmitQueueIfTaken(ctx, rs.Run.ID, impl.RM, time.Time{}); err != nil {
 			return nil, err
 		}
 		return &Result{State: rs}, nil
@@ -106,7 +106,7 @@ func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *state.RunState) 
 				}
 				work <- func() error {
 					// Give up the Submit Queue while waiting for tree to open.
-					return releaseSubmitQueue(ctx, rs.Run.ID, impl.RM)
+					return releaseSubmitQueue(ctx, rs.Run.ID, impl.RM, time.Time{})
 				}
 			})
 			if err != nil {
@@ -163,7 +163,7 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 	switch status := rs.Run.Status; {
 	case run.IsEnded(status):
 		logging.Warningf(ctx, "received SubmissionCompleted event when Run is %s", status)
-		if err := releaseSubmitQueueIfTaken(ctx, rs.Run.ID, impl.RM); err != nil {
+		if err := releaseSubmitQueueIfTaken(ctx, rs.Run.ID, impl.RM, time.Time{}); err != nil {
 			return nil, err
 		}
 		return &Result{State: rs}, nil
@@ -230,10 +230,12 @@ func (impl *Impl) tryResumeSubmission(ctx context.Context, rs *state.RunState, s
 	case expired:
 		rs = rs.ShallowCopy()
 		var status run.Status
+		var submittedAt time.Time
 		switch submittedCnt := len(rs.Run.Submission.GetSubmittedCls()); {
 		case submittedCnt > 0 && submittedCnt == len(rs.Run.Submission.GetCls()):
 			// fully submitted
 			status = run.Status_SUCCEEDED
+			submittedAt = clock.Now(ctx)
 		default: // None submitted or partially submitted
 			status = run.Status_FAILED
 			// synthesize submission completed event with permanent failure.
@@ -270,7 +272,7 @@ func (impl *Impl) tryResumeSubmission(ctx context.Context, rs *state.RunState, s
 				return nil, err
 			}
 		}
-		if err := releaseSubmitQueueIfTaken(ctx, rs.Run.ID, impl.RM); err != nil {
+		if err := releaseSubmitQueueIfTaken(ctx, rs.Run.ID, impl.RM, submittedAt); err != nil {
 			return nil, err
 		}
 		se := impl.endRun(ctx, rs, status)
@@ -343,26 +345,30 @@ func acquireSubmitQueue(ctx context.Context, rs *state.RunState, rm RM) (waitlis
 
 // releaseSubmitQueueIfTaken checks if submit queue is occupied by the given
 // Run before trying to release.
-func releaseSubmitQueueIfTaken(ctx context.Context, runID common.RunID, rm RM) error {
+func releaseSubmitQueueIfTaken(ctx context.Context, runID common.RunID, rm RM, submittedAt time.Time) error {
 	switch current, waitlist, err := submit.LoadCurrentAndWaitlist(ctx, runID); {
 	case err != nil:
 		return err
 	case current == runID:
-		return releaseSubmitQueue(ctx, runID, rm)
+		return releaseSubmitQueue(ctx, runID, rm, submittedAt)
 	default:
 		for _, w := range waitlist {
 			if w == runID {
-				return releaseSubmitQueue(ctx, runID, rm)
+				return releaseSubmitQueue(ctx, runID, rm, submittedAt)
 			}
 		}
 	}
 	return nil
 }
 
-func releaseSubmitQueue(ctx context.Context, runID common.RunID, rm RM) error {
+func releaseSubmitQueue(ctx context.Context, runID common.RunID, rm RM, submittedAt time.Time) error {
 	var innerErr error
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		innerErr = submit.Release(ctx, rm.NotifyReadyForSubmission, runID)
+		// Passing zero `submittedAt` timestamp here because submitter has record
+		// those timestamp at the end of successful submission. However, there's a
+		// caveat here why
+		//
+		innerErr = submit.Release(ctx, rm.NotifyReadyForSubmission, runID, submittedAt)
 		return innerErr
 	}, nil)
 	switch {
@@ -632,8 +638,12 @@ func (s submitter) endSubmission(ctx context.Context, sc *eventpb.SubmissionComp
 		return ErrTransientSubmissionFailure
 	}
 	var innerErr error
+	var submitted time.Time
+	if sc.Result == eventpb.SubmissionResult_SUCCEEDED {
+		submitted = clock.Now(ctx)
+	}
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		if innerErr = submit.Release(ctx, s.rm.NotifyReadyForSubmission, s.runID); innerErr != nil {
+		if innerErr = submit.Release(ctx, s.rm.NotifyReadyForSubmission, s.runID, submitted); innerErr != nil {
 			return innerErr
 		}
 		if innerErr = s.rm.NotifySubmissionCompleted(ctx, s.runID, sc, false); innerErr != nil {
