@@ -22,6 +22,30 @@
       },
       "revId": "989fefdc9b0820c4d577141f3956eb1902fdaadb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cde4d6d_e276e72c",
+        "filename": "client/casclient/flag.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-07-27T03:16:42Z",
+      "side": 1,
+      "message": "Let me remove this entirely instead. I\u0027ll remove flag usage when roll the client.",
+      "parentUuid": "7384cf85_911e24c8",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "989fefdc9b0820c4d577141f3956eb1902fdaadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
