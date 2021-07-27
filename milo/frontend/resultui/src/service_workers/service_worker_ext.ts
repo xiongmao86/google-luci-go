@@ -71,5 +71,6 @@ async function handleRawArtifact(artifactName: string): Promise<Response> {
   }
 
   const artifact = await resultDb.getArtifact({ name: artifactName });
+  // TODO(crbug/1206109): use permanent raw artifact URL.
   return fetch(artifact.fetchUrl);
 }
