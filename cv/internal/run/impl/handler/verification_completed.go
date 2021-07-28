@@ -24,6 +24,8 @@ import (
 
 	migrationpb "go.chromium.org/luci/cv/api/migration"
 	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg"
+	"go.chromium.org/luci/cv/internal/gerrit/cancel"
 	"go.chromium.org/luci/cv/internal/migration"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
@@ -90,5 +92,10 @@ func (impl *Impl) cancelTriggers(ctx context.Context, rs *state.RunState, msg st
 	if err != nil {
 		return err
 	}
-	return impl.cancelCLTriggers(ctx, rs.Run.ID, runCLs, runCLExternalIDs, msg, cg)
+	return impl.cancelCLTriggers(ctx, rs.Run.ID, runCLs, cancel.Input{
+		ConfigGroups:     []*prjcfg.ConfigGroup{cg},
+		Message:          msg,
+		Notify:           cancel.OWNER | cancel.VOTERS,
+		RunCLExternalIDs: runCLExternalIDs,
+	})
 }

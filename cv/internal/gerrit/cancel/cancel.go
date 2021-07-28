@@ -145,6 +145,10 @@ type Input struct {
 	// TODO(yiwzhang): consider dropping after M1 is launched if it is not adding
 	// any value to include those IDs in the bot data.
 	RunCLExternalIDs []changelist.ExternalID
+	// Attention describes whom to add in the attention for the cancellation.
+	//
+	// Example: OWNER|REVIEWERS|VOTERS
+	Attention Notify
 }
 
 // Cancel removes or "deactivates" CQ-triggering votes on a CL and posts the

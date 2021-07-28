@@ -28,7 +28,6 @@ import (
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
-	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit/cancel"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
@@ -89,7 +88,7 @@ func (impl *Impl) removeRunFromCLs(ctx context.Context, runID common.RunID, clid
 	return impl.CLUpdater.ScheduleBatch(ctx, runID.LUCIProject(), cls)
 }
 
-func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCancel []*run.RunCL, runCLExternalIDs []changelist.ExternalID, message string, cg *prjcfg.ConfigGroup) error {
+func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCancel []*run.RunCL, tmpl cancel.Input) error {
 	clids := make(common.CLIDs, len(toCancel))
 	for i, runCL := range toCancel {
 		clids[i] = runCL.ID
@@ -98,23 +97,15 @@ func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCa
 	if err != nil {
 		return err
 	}
-
-	luciProject := runID.LUCIProject()
+	tmpl.Requester, tmpl.LUCIProject, tmpl.LeaseDuration =
+		"Run Manager", runID.LUCIProject(), time.Minute
 	err = parallel.WorkPool(min(len(toCancel), 10), func(work chan<- func() error) {
 		for i := range toCancel {
 			i := i
 			work <- func() error {
-				err := cancel.Cancel(ctx, impl.GFactory, cancel.Input{
-					CL:               cls[i],
-					Trigger:          toCancel[i].Trigger,
-					LUCIProject:      luciProject,
-					Message:          message,
-					Requester:        "Run Manager",
-					Notify:           cancel.OWNER | cancel.VOTERS,
-					LeaseDuration:    time.Minute,
-					ConfigGroups:     []*prjcfg.ConfigGroup{cg},
-					RunCLExternalIDs: runCLExternalIDs,
-				})
+				inp := tmpl
+				inp.CL, inp.Trigger = cls[i], toCancel[i].Trigger
+				err := cancel.Cancel(ctx, impl.GFactory, inp)
 				return errors.Annotate(err, "failed to cancel triggers for cl %d", cls[i].ID).Err()
 			}
 		}
