@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae0e7f0_30485b17",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:48:25Z",
+      "side": 1,
+      "message": "TBH, I find \"lifetime\" to be less clear than \"have been in CV\"..\nOne thing I definitely should change is s/attempt/Run. Do you feel strongly about this? Maybe Yiwei has a view?",
+      "parentUuid": "d713cd08_0ad1d2c9",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 84
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c37fe95a_f5e8b310",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "For example, I could use\n- 70% of the buckets for the first 2hrs with a fixed width,\n- 20% of the buckets for the next 2hrs with an exponential growth (or a fixed but a larger length), and\n- 10% of the buckets for the remaining hours.",
       "parentUuid": "bd27b4b0_f2038b57",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 65
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc1aa31_191f4ee9",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:48:25Z",
+      "side": 1,
+      "message": "this is fine, but what kind of code do you have in mind to express this cleanly?\nSomehow generated sequence of 100 numbers copy-pasted into Go slice? Or something cooler like\n  NewBuckets(Fixed(70, 2*time.Hours), ExpGrowth(20, 8*time.Hours), ExpGrowth(10, 24 *time.Hours))\n?",
+      "parentUuid": "7b465c7f_341fc4cf",
       "range": {
         "startLine": 54,
         "startChar": 2,
@@ -230,6 +278,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e041101b_8b6e8bd7",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:48:25Z",
+      "side": 1,
+      "message": "yep, that\u0027s exactly what I coded (also 👍 for +1 bit)",
+      "parentUuid": "e18ac856_e03a9332",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1de21a6b_697e5303",
@@ -243,6 +315,30 @@
       "writtenOn": "2021-07-28T18:10:14Z",
       "side": 1,
       "message": "I\u0027d probably rename this for better readability.\n\nfor projects, s :\u003d range stats {\n   ...\n}",
+      "range": {
+        "startLine": 106,
+        "startChar": 15,
+        "endLine": 106,
+        "endChar": 20
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ecae02_a62a88b0",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:48:25Z",
+      "side": 1,
+      "message": "good point.",
+      "parentUuid": "1de21a6b_697e5303",
       "range": {
         "startLine": 106,
         "startChar": 15,
@@ -300,6 +396,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6711a958_86961c3e",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d778854_a3d5c220",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 25
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c0a64d0_80b7c569",
@@ -313,6 +433,30 @@
       "writtenOn": "2021-07-28T22:15:34Z",
       "side": 1,
       "message": "oops",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ae6d4b_cf5a4d63",
+        "filename": "cv/internal/aggrmetrics/runs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c0a64d0_80b7c569",
       "range": {
         "startLine": 1,
         "startChar": 13,
