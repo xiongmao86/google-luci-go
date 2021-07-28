@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a6bdb73a_92ae2655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-28T22:29:27Z",
+      "side": 1,
+      "message": "For the record I don\u0027t find this weird. Bootstrap packages are a \"niche\" feature, and it puts pressure on CIPD backend (to do extra processing to unzip stuff) and I\u0027d prefer we have full control over who uses it. This can be reevaluted if such control leads to toil (frequent requests etc.), but I very much doubt it would.",
+      "parentUuid": "72c0b62c_0c719f37",
+      "revId": "2562596e4f515b56ee4e2a39c6c3b8dc588c5085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e8bad739_fadbac20",
         "filename": "cipd/appengine/backend/main.go",
         "patchSetId": 1
