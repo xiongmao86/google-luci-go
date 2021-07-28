@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52308f9_afc8d43e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:15:34Z",
+      "side": 1,
+      "message": "Thank you for review!\n\n(just responding first to things worth discussing before I make code changes)",
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28de04aa_90a2722b",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-07-28T18:10:14Z",
       "side": 1,
       "message": "what does this capital S stand for?",
+      "range": {
+        "startLine": 47,
+        "startChar": 26,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4983b630_b9cad561",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:15:34Z",
+      "side": 1,
+      "message": "S\u003dSeconds (or elsewhere MS\u003dMilliseconds)\nThis is sorta my style to hint at metric set/add time what the units are supposed to be.",
+      "parentUuid": "28de04aa_90a2722b",
       "range": {
         "startLine": 47,
         "startChar": 26,
@@ -70,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd27b4b0_f2038b57",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:15:34Z",
+      "side": 1,
+      "message": "yeah, that\u0027d be nice. But what range would you use here?",
+      "parentUuid": "c37fe95a_f5e8b310",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 65
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6be94d6_0e0eaf8a",
@@ -83,6 +148,30 @@
       "writtenOn": "2021-07-28T18:10:14Z",
       "side": 1,
       "message": "If # of activeProjects \u003e maxRunsWorkingSet, all the projects placed after the limit will be reported with the default value of ProjectStat? Wouldn\u0027t it be better to just skip reporting those?",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541076e6_e3ced140",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:15:34Z",
+      "side": 1,
+      "message": "(I assume you meant `maxRuns`)\n\nFirst, good thinking.\n\nSecond, # of activeProjects in the foreseeable future is \u003c\u003c1000 (currently, \u003c60).\nAnd maxRuns is already 2K and shouldn\u0027t be lowered, and based on how fast this takes in practice, I think I can bump the constant to 5K. So, I don\u0027t think this will ever be a problem.\n\nHowever, it\u0027s easy for someone to accidentally lower this const, which will lead to problems. So, I think I\u0027ll just make function fail w/o outputting any metrics *iff*   exactly `maxRuns` runs were fetched.",
+      "parentUuid": "a6be94d6_0e0eaf8a",
       "range": {
         "startLine": 90,
         "startChar": 3,
@@ -134,6 +223,53 @@
         "startChar": 4,
         "endLine": 127,
         "endChar": 25
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d778854_a3d5c220",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:15:34Z",
+      "side": 1,
+      "message": "The Runs may change between the time the query runs and when they are actually fetched. I\u0027ll add a comment.",
+      "parentUuid": "ad192c67_b8a4062e",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 25
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0a64d0_80b7c569",
+        "filename": "cv/internal/aggrmetrics/runs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:15:34Z",
+      "side": 1,
+      "message": "oops",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
       },
       "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
