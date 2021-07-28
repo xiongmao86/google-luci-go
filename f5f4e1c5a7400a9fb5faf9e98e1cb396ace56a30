@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4029f5f4_b0ddd8f3",
+        "filename": "auth/integration/gcemeta/gcemeta.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-07-28T05:59:30Z",
+      "side": 1,
+      "message": "this is not used?",
+      "revId": "f5f4e1c5a7400a9fb5faf9e98e1cb396ace56a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
