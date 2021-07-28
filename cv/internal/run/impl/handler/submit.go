@@ -41,6 +41,7 @@ import (
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit"
+	"go.chromium.org/luci/cv/internal/gerrit/cancel"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
@@ -398,23 +399,28 @@ func (impl *Impl) cancelNotSubmittedCLTriggers(ctx context.Context, runID common
 	for i, runCL := range allRunCLs {
 		runCLExternalIDs[i] = runCL.ExternalID
 	}
+	cinp := cancel.Input{
+		ConfigGroups:     []*prjcfg.ConfigGroup{cg},
+		Notify:           cancel.OWNER | cancel.VOTERS,
+		RunCLExternalIDs: runCLExternalIDs,
+	}
 
 	// Single-CL Run
 	if len(allRunCLs) == 1 {
-		var msg string
 		switch {
 		case sc.GetClFailures() != nil:
 			failures := sc.GetClFailures().GetFailures()
 			if len(failures) != 1 {
 				panic(fmt.Errorf("expected exactly 1 failed CL, got %v", failures))
 			}
-			msg = failures[0].GetMessage()
+			cinp.Message = failures[0].GetMessage()
 		case sc.GetTimeout():
-			msg = timeoutMsg
+			cinp.Message = timeoutMsg
 		default:
-			msg = defaultMsg
+			cinp.Message = defaultMsg
 		}
-		return impl.cancelCLTriggers(ctx, runID, allRunCLs, runCLExternalIDs, msg, cg)
+
+		return impl.cancelCLTriggers(ctx, runID, allRunCLs, cinp)
 	}
 
 	// Multi-CL Run
@@ -434,8 +440,8 @@ func (impl *Impl) cancelNotSubmittedCLTriggers(ctx context.Context, runID common
 			wg.Add(1)
 			go func() {
 				defer wg.Done()
-				msg := fmt.Sprintf("%s\n\n%s", messages[failedCL.ID], msgSuffix)
-				errs[i] = impl.cancelCLTriggers(ctx, runID, []*run.RunCL{failedCL}, runCLExternalIDs, msg, cg)
+				cinp.Message = fmt.Sprintf("%s\n\n%s", messages[failedCL.ID], msgSuffix)
+				errs[i] = impl.cancelCLTriggers(ctx, runID, []*run.RunCL{failedCL}, cinp)
 			}()
 		}
 		// cancel triggers of CLs that CV won't try to submit.
@@ -458,23 +464,23 @@ func (impl *Impl) cancelNotSubmittedCLTriggers(ctx context.Context, runID common
 		}
 		fmt.Fprint(&sb, "\n\n")
 		fmt.Fprint(&sb, msgSuffix)
-		pendingMsg := sb.String()
+		cinp.Message = sb.String()
 		for i, pendingCL := range pending {
 			i, pendingCL := i, pendingCL
 			wg.Add(1)
 			go func() {
 				defer wg.Done()
-				errs[len(failed)+i] = impl.cancelCLTriggers(ctx, runID, []*run.RunCL{pendingCL}, runCLExternalIDs, pendingMsg, cg)
+				errs[len(failed)+i] = impl.cancelCLTriggers(ctx, runID, []*run.RunCL{pendingCL}, cinp)
 			}()
 		}
 		wg.Wait()
 		return common.MostSevereError(errs)
 	case sc.GetTimeout():
-		msg := fmt.Sprintf("%s\n\n%s", timeoutMsg, msgSuffix)
-		return impl.cancelCLTriggers(ctx, runID, pending, runCLExternalIDs, msg, cg)
+		cinp.Message = fmt.Sprintf("%s\n\n%s", timeoutMsg, msgSuffix)
+		return impl.cancelCLTriggers(ctx, runID, pending, cinp)
 	default:
-		msg := fmt.Sprintf("%s\n\n%s", defaultMsg, msgSuffix)
-		return impl.cancelCLTriggers(ctx, runID, pending, runCLExternalIDs, msg, cg)
+		cinp.Message = fmt.Sprintf("%s\n\n%s", defaultMsg, msgSuffix)
+		return impl.cancelCLTriggers(ctx, runID, pending, cinp)
 	}
 }
 
