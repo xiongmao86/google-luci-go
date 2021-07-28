@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c962963_f0385203",
+        "filename": "luciexe/host/buildmerge/agent.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-28T22:01:24Z",
+      "side": 1,
+      "message": "My initial attempt is exactly like that, but I don\u0027t like the fact that it has very long func signature. However, now I look at my current impl, it smells more. So switch back to my initial attempt. Thanks for the advice!",
+      "parentUuid": "559f9502_a867daa9",
+      "revId": "9aef5101a532630ed227ca8c09e551db3da3fcf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9916b3a_9e5326f7",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-28T20:09:39Z",
       "side": 1,
       "message": "if you stick with the struct, this at least needs some docs that the fields are I/O",
+      "revId": "9aef5101a532630ed227ca8c09e551db3da3fcf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbb9a52_94efdf80",
+        "filename": "luciexe/host/buildmerge/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-28T22:01:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e9916b3a_9e5326f7",
       "revId": "9aef5101a532630ed227ca8c09e551db3da3fcf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6466e2af_773485cf",
+        "filename": "luciexe/host/buildmerge/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-28T22:01:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c23773c4_982e2799",
+      "revId": "9aef5101a532630ed227ca8c09e551db3da3fcf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55f4f837_869c1b82",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-07-28T20:09:39Z",
       "side": 1,
       "message": "this is implying that all relative log names are parseable with url.Parse?",
+      "revId": "9aef5101a532630ed227ca8c09e551db3da3fcf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "151d973a_13542687",
+        "filename": "luciexe/host/buildmerge/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-28T22:01:24Z",
+      "side": 1,
+      "message": "yes, which is true currently. Also, I think it is semantically right for these fields because they are named url and viewURL which indicates that we should expect they are valid urls.\n\n\nfwiw, I figure that url.Parse is being very tolerant 😮 (e.g. \"😄 is a bad url\" will not return a parse error here).",
+      "parentUuid": "55f4f837_869c1b82",
       "revId": "9aef5101a532630ed227ca8c09e551db3da3fcf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
