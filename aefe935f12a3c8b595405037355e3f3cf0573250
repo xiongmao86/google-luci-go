@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb19d57_d9e176fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-28T17:40:42Z",
+      "side": 1,
+      "message": "I see. That\u0027s a good point. Perhaps, I need to add a support of TTL in tsmon lib, because I will have to solve the same problem when I port the metrics with aggregated views of build stats from py-bb to go-bb.",
+      "parentUuid": "21037efb_bae769d8",
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8187aa89_8177028c",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "Because data isn\u0027t just fetched, it\u0027s aggregated, presumably at least via \"GROUP BY project\", but possibly more. For an example, \n * active Runs https://crrev.com/c/3057030.\n * active tryjobs per LUCI project\n * inactive but watched for cancelation tryjobs per LUCI project\n\nand ideally, same as above, but aggregated by (LUCI project, CQ config group name) since some projects have \u003e1 config group (e.g. CQ for \"main\" branch and CQ for release branch).",
       "parentUuid": "8187aa89_8177028c",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4feeab8_de5a4b95",
+        "filename": "cv/internal/aggrmetrics/aggregator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-28T17:40:42Z",
+      "side": 1,
+      "message": "My point was that, at this level of abstraction, the aggregation is not enforced. This interface can be implemented w/ or w/o aggregation, as the defined methods have nothing to do with aggregation by itself, in names, params, and the description.\n\nHowever, this is a private class. It\u0027s not important much as this interface is made for the specific implementations, actually.",
+      "parentUuid": "10f4b264_74918316",
       "range": {
         "startLine": 24,
         "startChar": 5,
@@ -194,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff677449_d224b4de",
+        "filename": "cv/internal/aggrmetrics/aggregator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-28T17:40:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5777382_d47026bb",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 44
+      },
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a6f5a5b_0cd3d632",
@@ -235,6 +301,29 @@
         "startChar": 20,
         "endLine": 59,
         "endChar": 32
+      },
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e962a6d0_464184e4",
+        "filename": "cv/internal/aggrmetrics/driver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-28T17:40:42Z",
+      "side": 1,
+      "message": "Couldn\u0027t it be just that L87 just skips assigning f to reports[i], if f \u003d\u003d nil?",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 33
       },
       "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
