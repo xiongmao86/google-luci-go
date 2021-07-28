@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c5225e4_063a6743",
+        "filename": "auth/integration/gcemeta/gcemeta.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2021-07-28T07:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74f44936_e1280814",
+      "revId": "55a1a3d363e76987aa2c3868e6d99111528b7087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b049aeca_5bca21a7",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-07-28T06:59:24Z",
       "side": 1,
       "message": "why you use alias?",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "55a1a3d363e76987aa2c3868e6d99111528b7087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e77522_5b71b0b5",
+        "filename": "auth/integration/gcemeta/gcemeta.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2021-07-28T07:28:22Z",
+      "side": 1,
+      "message": "I intend to use metadata as the structure name below, and renamed this.  However, I found metadata is also used as-is in gcemeta_test.go.  I was not so confident to rename this metadata to metadataapi for both.\n\nYeah, unifying to one might be good.  I am not so convinced serverMetadata is a good name, though.",
+      "parentUuid": "b049aeca_5bca21a7",
       "range": {
         "startLine": 38,
         "startChar": 1,
