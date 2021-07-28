@@ -117,6 +117,30 @@
       },
       "revId": "9ea70fb6acb6e5d9d2895159fcc7551b5d6d895b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e3d98b_f568bca3",
+        "filename": "luciexe/host/buildmerge/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-28T19:41:13Z",
+      "side": 1,
+      "message": "ptal the newest PS: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3044235/5..7",
+      "parentUuid": "61f8c007_5cf78e86",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "9ea70fb6acb6e5d9d2895159fcc7551b5d6d895b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
