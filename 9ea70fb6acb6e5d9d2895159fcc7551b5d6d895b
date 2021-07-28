@@ -93,6 +93,30 @@
       },
       "revId": "9ea70fb6acb6e5d9d2895159fcc7551b5d6d895b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f8c007_5cf78e86",
+        "filename": "luciexe/host/buildmerge/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-28T00:44:37Z",
+      "side": 1,
+      "message": "Discussed; yeah this seems like the right thing to me.",
+      "parentUuid": "79be77be_f0648d86",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "9ea70fb6acb6e5d9d2895159fcc7551b5d6d895b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
