@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f44936_e1280814",
+        "filename": "auth/integration/gcemeta/gcemeta.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-07-28T06:59:24Z",
+      "side": 1,
+      "message": "having third party import in the same block?",
+      "revId": "55a1a3d363e76987aa2c3868e6d99111528b7087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b049aeca_5bca21a7",
+        "filename": "auth/integration/gcemeta/gcemeta.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-07-28T06:59:24Z",
+      "side": 1,
+      "message": "why you use alias?",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "55a1a3d363e76987aa2c3868e6d99111528b7087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
