@@ -21,6 +21,7 @@ import { groupBy } from 'lodash-es';
 import { action, computed, observable } from 'mobx';
 
 import {
+  createTVPropGetter,
   QueryTestVariantsRequest,
   QueryTestVariantsResponse,
   TestVariant,
@@ -56,6 +57,7 @@ export class TestLoader {
   @observable.ref filter = (_v: TestVariant) => true;
   @observable.ref groupers: Array<[string, (v: TestVariant) => unknown]> = [];
   @observable.ref cmpFn = (_v1: TestVariant, _v2: TestVariant) => 0;
+  @observable.ref hasFailureReason = false;
 
   @computed get isLoading() {
     return !this.loadedAllVariants && this.loadingReqCount !== 0;
@@ -273,6 +275,8 @@ export class TestLoader {
 
   @action
   private processTestVariants(testVariants: readonly TestVariant[]) {
+    const failureReasonGrouperPropGetter = createTVPropGetter('failure_reason');
+
     this.unfilteredTestVariantCount += testVariants.length;
     for (const testVariant of testVariants) {
       switch (testVariant.status) {
@@ -304,6 +308,11 @@ export class TestLoader {
           break;
         default:
           break;
+      }
+
+      if (testVariant.status !== TestVariantStatus.EXPECTED &&
+          this.failureReasonGrouperPropGetter(testVariant) !== '') {
+        this.hasFailureReason = true;
       }
     }
   }
