@@ -278,7 +278,9 @@ def _test_presentation(*, column_keys = None, grouping_keys = None):
         A key must be one of the following:
           1. 'status': status of the test variant.
           2. 'name': name of the test variant.
-          3. 'v.{variant_key}': variant.def[variant_key] of the test variant
+          3. 'failure_reason': concatenated unique failureReason.primaryErrorMessage of the test
+             results.
+          4. 'v.{variant_key}': variant.def[variant_key] of the test variant
             (e.g. v.gpu).
         If None, defaults to ['status'].
         Caveat: test variants with only expected results are not affected by
