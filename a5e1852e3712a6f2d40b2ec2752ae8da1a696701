@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28de04aa_90a2722b",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-28T18:10:14Z",
+      "side": 1,
+      "message": "what does this capital S stand for?",
+      "range": {
+        "startLine": 47,
+        "startChar": 26,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d713cd08_0ad1d2c9",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-28T18:10:14Z",
+      "side": 1,
+      "message": "nit; alternatively,\n\"The lifetime distribution of the attempts that are currently active in CV\"\n\"Distribution of the lifetime of the attempts that are currently active in CV\"\n\"Distribution of the lifetime of active attempts\"",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 84
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37fe95a_f5e8b310",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-28T18:10:14Z",
+      "side": 1,
+      "message": "we should add a function to tsmon such that users can specify the ranges like https://github.com/census-instrumentation/opencensus-go/blob/v0.23.0/plugin/ocgrpc/stats_common.go#L56\n\n(Or custom - http://shortn/_kgvX7Cq4r8)",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 65
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6be94d6_0e0eaf8a",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-28T18:10:14Z",
+      "side": 1,
+      "message": "If # of activeProjects \u003e maxRunsWorkingSet, all the projects placed after the limit will be reported with the default value of ProjectStat? Wouldn\u0027t it be better to just skip reporting those?",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de21a6b_697e5303",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-28T18:10:14Z",
+      "side": 1,
+      "message": "I\u0027d probably rename this for better readability.\n\nfor projects, s :\u003d range stats {\n   ...\n}",
+      "range": {
+        "startLine": 106,
+        "startChar": 15,
+        "endLine": 106,
+        "endChar": 20
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad192c67_b8a4062e",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-28T18:10:14Z",
+      "side": 1,
+      "message": "I\u0027d remove this. L146 already uses a filter with ENDED_MASK. It\u0027s the caller\u0027s choice to report whichever status to be reported.",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 25
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
