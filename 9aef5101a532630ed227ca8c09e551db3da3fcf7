@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c122a45_18cf4aa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-28T20:09:39Z",
+      "side": 1,
+      "message": "lgtm w/ nit/suggestion",
+      "revId": "9aef5101a532630ed227ca8c09e551db3da3fcf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559f9502_a867daa9",
+        "filename": "luciexe/host/buildmerge/agent.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-28T20:09:39Z",
+      "side": 1,
+      "message": "this seems a bit weird to use the struct fields as i/o. Couldn\u0027t logURLs just be an absolutizeLogs function? e.g.\n\n  log.Url, log.ViewUrl, err :\u003d absolutizeLogs(userNamespace, calculateURLs, log.Url, log.ViewUrl)\n  // where absolutizeLogs is documented as returning the original values of Url/ViewUrl on error",
+      "revId": "9aef5101a532630ed227ca8c09e551db3da3fcf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9916b3a_9e5326f7",
+        "filename": "luciexe/host/buildmerge/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-28T20:09:39Z",
+      "side": 1,
+      "message": "if you stick with the struct, this at least needs some docs that the fields are I/O",
+      "revId": "9aef5101a532630ed227ca8c09e551db3da3fcf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23773c4_982e2799",
+        "filename": "luciexe/host/buildmerge/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-28T20:09:39Z",
+      "side": 1,
+      "message": "should explicitly document that this has side-effects on logURL and viewURL",
+      "revId": "9aef5101a532630ed227ca8c09e551db3da3fcf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f4f837_869c1b82",
+        "filename": "luciexe/host/buildmerge/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-28T20:09:39Z",
+      "side": 1,
+      "message": "this is implying that all relative log names are parseable with url.Parse?",
+      "revId": "9aef5101a532630ed227ca8c09e551db3da3fcf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
