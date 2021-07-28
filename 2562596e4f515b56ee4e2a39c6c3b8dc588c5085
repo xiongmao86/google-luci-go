@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "72c0b62c_0c719f37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-28T22:17:10Z",
+      "side": 1,
+      "message": "lgtm but for the record I find central bootstrap.cfg to be weird for this (rather than doing it explicitly from the uploader\u0027s side... however I understand that this is the closest bridge to existing code so meh)",
+      "revId": "2562596e4f515b56ee4e2a39c6c3b8dc588c5085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e8bad739_fadbac20",
         "filename": "cipd/appengine/backend/main.go",
         "patchSetId": 1
