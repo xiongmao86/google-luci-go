@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64738c73_e86f1838",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:29:26Z",
+      "side": 1,
+      "message": "typical TTL won\u0027t suffice: what would I set it too? 60s may be not good enough if for whatever reason next Flush is slightly delayed, as i\u0027d get gaps in the reported data. OTOH, \u003e60s value may be reported more than once, which is also not what I want.\n\nThe semantics I want is smmth like:\n  TTL \u003d min(now+60s, whenever next flush happens\nis this what you had in mind?",
+      "parentUuid": "efb19d57_d9e176fe",
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8187aa89_8177028c",
@@ -132,6 +150,30 @@
       "side": 1,
       "message": "My point was that, at this level of abstraction, the aggregation is not enforced. This interface can be implemented w/ or w/o aggregation, as the defined methods have nothing to do with aggregation by itself, in names, params, and the description.\n\nHowever, this is a private class. It\u0027s not important much as this interface is made for the specific implementations, actually.",
       "parentUuid": "10f4b264_74918316",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa850c46_fa0d4831",
+        "filename": "cv/internal/aggrmetrics/aggregator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:29:26Z",
+      "side": 1,
+      "message": "ah, i see your point. Yeah, i agree. Well, I still have aggregation by project in mind (this is why i pass list of active projects), so I\u0027ll keep the name, but I\u0027ll gladly rename if someone comes up with a better name,",
+      "parentUuid": "b4feeab8_de5a4b95",
       "range": {
         "startLine": 24,
         "startChar": 5,
@@ -283,6 +325,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e268c7_44696519",
+        "filename": "cv/internal/aggrmetrics/driver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a6f5a5b_0cd3d632",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7291a63_9954fdbe",
@@ -306,6 +372,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d19ef76c_a4ffa4b3",
+        "filename": "cv/internal/aggrmetrics/driver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7291a63_9954fdbe",
+      "range": {
+        "startLine": 59,
+        "startChar": 20,
+        "endLine": 59,
+        "endChar": 32
+      },
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e962a6d0_464184e4",
@@ -319,6 +409,30 @@
       "writtenOn": "2021-07-28T17:40:42Z",
       "side": 1,
       "message": "Couldn\u0027t it be just that L87 just skips assigning f to reports[i], if f \u003d\u003d nil?",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 33
+      },
+      "revId": "aefe935f12a3c8b595405037355e3f3cf0573250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cfaf35f_11ab39b0",
+        "filename": "cv/internal/aggrmetrics/driver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-28T22:29:26Z",
+      "side": 1,
+      "message": "On L87, f is not supposed to be nil, but it\u0027s not the reason why removeNils is required.\nThe real reason is in case L85 is taken -- reports[i] would remain nil, so filtering is required. The alternative is appending to the repots non-nil `f` only, but this requires additional locking, which is more error prone and probably slower then post-factum filtering.",
+      "parentUuid": "e962a6d0_464184e4",
       "range": {
         "startLine": 94,
         "startChar": 14,
