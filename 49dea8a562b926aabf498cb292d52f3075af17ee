@@ -16,6 +16,121 @@
       "message": "Weiwei can you please take another look?",
       "revId": "49dea8a562b926aabf498cb292d52f3075af17ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d01e89e_21e50a48",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/resultdb.star",
+        "patchSetId": 15
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-28T17:22:28Z",
+      "side": 1,
+      "message": "I believe you need to run some command to generate some files.\nAnd I think it\u0027s better to move this change to a separate CL.",
+      "range": {
+        "startLine": 281,
+        "startChar": 13,
+        "endLine": 282,
+        "endChar": 21
+      },
+      "revId": "49dea8a562b926aabf498cb292d52f3075af17ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b2c8991_becd984b",
+        "filename": "milo/frontend/resultui/src/context/invocation_state.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-28T17:22:28Z",
+      "side": 1,
+      "message": "nit:\n\nif (this.testLoader?.hasFailureReason) {",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 62
+      },
+      "revId": "49dea8a562b926aabf498cb292d52f3075af17ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f384b09_f3a535b0",
+        "filename": "milo/frontend/resultui/src/models/test_loader.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-28T17:22:28Z",
+      "side": 1,
+      "message": "Instead of using a propGetter here, we can just do\n\ntestVariant.failureReasons \u003d [\n  ...new Set(\n    testVariant.results\n      ?.map((r) \u003d\u003e r.result.failureReason?.primaryErrorMessage)\n      .filter((reason) \u003d\u003e reason !\u003d\u003d undefined)\n  ),\n].join(\u0027,\u0027);\n\nSo we only need to compute failureReasons once for each test variant.",
+      "range": {
+        "startLine": 314,
+        "startChar": 10,
+        "endLine": 314,
+        "endChar": 65
+      },
+      "revId": "49dea8a562b926aabf498cb292d52f3075af17ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df69f01_172070e5",
+        "filename": "milo/frontend/resultui/src/services/buildbucket.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-28T17:22:28Z",
+      "side": 1,
+      "message": "nit: to be consistent with the rest of the codebase, the length of the comments should not be longer than 80 cols.\n\n   * 3. \u0027failure_reason\u0027: concatenated unique\n   * failureReason.primaryErrorMessage of the test results.",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 100
+      },
+      "revId": "49dea8a562b926aabf498cb292d52f3075af17ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a40f139_c973b558",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-28T17:22:28Z",
+      "side": 1,
+      "message": "maybe failure_reasons?",
+      "range": {
+        "startLine": 384,
+        "startChar": 10,
+        "endLine": 384,
+        "endChar": 24
+      },
+      "revId": "49dea8a562b926aabf498cb292d52f3075af17ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b288e70_5f4627d1",
+        "filename": "milo/frontend/resultui/src/models/test_loader.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-28T17:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb534d09_585cc94d",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 8
+      },
+      "revId": "c0a8bc01ea91e7efb61c34af3b3dc4c50665ce37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d3c637d_9f09d55a",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Discussed offline. Agreed to keep computation in typescript for now.",
       "parentUuid": "7d3c637d_9f09d55a",
+      "range": {
+        "startLine": 387,
+        "startChar": 8,
+        "endLine": 392,
+        "endChar": 9
+      },
+      "revId": "c0a8bc01ea91e7efb61c34af3b3dc4c50665ce37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05dc374d_76ef84c9",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-28T17:22:28Z",
+      "side": 1,
+      "message": "Although we agreed to keep the computation in TS, but I still think it\u0027s better to compute the failure reason in TestLoader.processTestVariants. See my other comment.",
+      "parentUuid": "e5dd7fba_09e3bdac",
       "range": {
         "startLine": 387,
         "startChar": 8,
