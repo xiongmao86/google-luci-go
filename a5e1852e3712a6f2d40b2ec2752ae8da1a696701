@@ -135,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b465c7f_341fc4cf",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-28T22:37:20Z",
+      "side": 1,
+      "message": "For example, I could use\n- 70% of the buckets for the first 2hrs with a fixed width,\n- 20% of the buckets for the next 2hrs with an exponential growth (or a fixed but a larger length), and\n- 10% of the buckets for the remaining hours.",
+      "parentUuid": "bd27b4b0_f2038b57",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 65
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6be94d6_0e0eaf8a",
@@ -172,6 +196,30 @@
       "side": 1,
       "message": "(I assume you meant `maxRuns`)\n\nFirst, good thinking.\n\nSecond, # of activeProjects in the foreseeable future is \u003c\u003c1000 (currently, \u003c60).\nAnd maxRuns is already 2K and shouldn\u0027t be lowered, and based on how fast this takes in practice, I think I can bump the constant to 5K. So, I don\u0027t think this will ever be a problem.\n\nHowever, it\u0027s easy for someone to accidentally lower this const, which will lead to problems. So, I think I\u0027ll just make function fail w/o outputting any metrics *iff*   exactly `maxRuns` runs were fetched.",
       "parentUuid": "a6be94d6_0e0eaf8a",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e18ac856_e03a9332",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-28T22:37:20Z",
+      "side": 1,
+      "message": "I see. thanks for explanation.\nnit; Maybe, you could consider\n\nkeys, err :\u003d loadActiveRuns(ctx, maxRuns + 1)\nswitch {\ncase err !\u003d nil:\n    return nil, err\ncase len(keys) \u003d\u003d maxRuns + 1:\n    // a comment to explain why\n    panic(\"Please bump up the upper limit!\")\n}",
+      "parentUuid": "541076e6_e3ced140",
       "range": {
         "startLine": 90,
         "startChar": 3,
