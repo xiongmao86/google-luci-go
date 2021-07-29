@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819301c5_40c86aac",
+        "filename": "cipd/api/cipd/v1/repo.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-29T21:54:25Z",
+      "side": 1,
+      "message": "hm, looking at the implementation I think I\u0027ll have to put an ACL on specifying this, since using non-default expiry will require bypassing the existing signed URL cache (and as a result each call to DescribeBootstrapBundle would directly translate into a bunch of calls to IAM signBytes, which has quotas we really don\u0027t want to hit...).\n\nI assume Buildbucket will have some local cache to avoid hammering this endpoint all the time.\n\nI\u0027m considering adding the ACL into the bootstrap.cfg since the only other option is hardcoding the group name in the code which kind of smells.\n\nAnother option is to change this field to `min_acceptable_lifetime` and change the contract to \"the returned links will live at least min_acceptable_lifetime, but perhaps longer\". Then we\u0027ll be able to cache them in the CIPD backend guts. But it is actually harder to implemented.",
+      "range": {
+        "startLine": 999,
+        "startChar": 27,
+        "endLine": 999,
+        "endChar": 46
+      },
+      "revId": "5d9617302a325781e9dc20e17a23aea1f876472f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
