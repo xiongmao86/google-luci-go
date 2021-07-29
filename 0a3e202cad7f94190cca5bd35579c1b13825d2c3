@@ -16,6 +16,24 @@
       "message": "why don\u0027t you just leave log here?",
       "revId": "0a3e202cad7f94190cca5bd35579c1b13825d2c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f73e08a_6ac0b5be",
+        "filename": "common/data/caching/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-07-29T07:01:47Z",
+      "side": 1,
+      "message": "I think if this failed to marshal json, then that is not ignorable error.",
+      "parentUuid": "dc1b2b73_bbc37feb",
+      "revId": "0a3e202cad7f94190cca5bd35579c1b13825d2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
