@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d345c2_d92e0f88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-07-29T06:00:39Z",
+      "side": 1,
+      "message": "\u003e \"Enviroment\" is a possible misspelling of \"Environment\".\n\nPlease fix.",
+      "parentUuid": "a0c8466c_7a1dc576",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "fc119e820fb0c8f47a221f5b54eeb93be0f39c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eac329a_9eca3164",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-07-29T06:00:39Z",
+      "side": 1,
+      "message": "\u003e \"Enviroment\" is a possible misspelling of \"Environment\".\n\nPlease fix.",
+      "parentUuid": "27b42de1_03433bc6",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "fc119e820fb0c8f47a221f5b54eeb93be0f39c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb672ec_25faaf90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-07-29T06:00:39Z",
+      "side": 1,
+      "message": "\u003e \"enviroment\" is a possible misspelling of \"environment\".\n\nPlease fix.",
+      "parentUuid": "6d3b580c_b7da69ef",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "fc119e820fb0c8f47a221f5b54eeb93be0f39c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
