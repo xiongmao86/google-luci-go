@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d546f34b_3c74d2d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-07-29T01:10:49Z",
+      "side": 1,
+      "message": "\u003e \"enviroment\" is a possible misspelling of \"environment\".\n\nPlease fix.",
+      "parentUuid": "0057f7ab_e29cda41",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "b46af15b479696e5caa6aa8c6d8fc825abca6a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
