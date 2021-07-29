@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc69fcb_324efca6",
+        "filename": "milo/frontend/resultui/cypress/integration/test_results_tab.spec.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-07-29T06:28:35Z",
+      "side": 1,
+      "message": "Is it a good idea to do image matching (for the whole page)? Let\u0027s say we want to change something (e.g. border color), we need to update the snapshot?",
+      "revId": "47d3c6d6c180f52fe9e803a86fc4743e860246b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
