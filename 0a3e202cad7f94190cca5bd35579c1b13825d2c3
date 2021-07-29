@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc1b2b73_bbc37feb",
+        "filename": "common/data/caching/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-07-29T06:59:10Z",
+      "side": 1,
+      "message": "why don\u0027t you just leave log here?",
+      "revId": "0a3e202cad7f94190cca5bd35579c1b13825d2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
