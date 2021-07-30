@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89f02fa_1ee5d36f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-07-30T06:55:58Z",
+      "side": 1,
+      "message": "Not perfect mitigation, but there is concurrency limit for file read.\nhttps://github.com/bazelbuild/remote-apis-sdks/blob/7ce38e08f10da691c49b35a82df9fa471c65a7d2/go/pkg/cas/client.go#L146",
+      "parentUuid": "f5e09a98_cdf0acab",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "14b9223bdc194bded0e3308dbd76e1d257415cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eb3720a1_f6b1ef98",
