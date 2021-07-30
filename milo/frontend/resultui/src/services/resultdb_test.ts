@@ -19,6 +19,7 @@ import {
   createTVPropGetter,
   getInvIdFromBuildId,
   getInvIdFromBuildNum,
+  TestResult,
   TestVariant,
   TestVariantStatus,
 } from './resultdb';
@@ -67,6 +68,48 @@ describe('createTVPropGetter', () => {
     // Fallback to empty string.
     const prop2 = getter({} as Partial<TestVariant> as TestVariant);
     assert.strictEqual(prop2, '');
+  });
+
+  it('can create a failure_reason getter', async () => {
+    const getter = createTVPropGetter('failure_reason');
+
+    const testResultUndefinedFailureReason = {} as Partial<TestResult> as TestResult;
+    const testResultNonEmptyFailurReason = {
+      failureReason: {
+        primaryErrorMessage: 'primary_error_message',
+      },
+    } as Partial<TestResult> as TestResult;
+    const testResultEmptyFailureReason = {
+      failureReason: {
+        primaryErrorMessage: '',
+      },
+    } as Partial<TestResult> as TestResult;
+    const prop1 = getter({
+      results: [
+        {
+          result: testResultUndefinedFailureReason,
+        },
+        {
+          result: testResultNonEmptyFailurReason,
+        },
+        {
+          result: testResultEmptyFailureReason,
+        },
+      ],
+    } as Partial<TestVariant> as TestVariant);
+    assert.strictEqual(prop1, 'primary_error_message');
+
+    const prop2 = getter({
+      results: [
+        {
+          result: testResultEmptyFailureReason,
+        },
+      ],
+    } as Partial<TestVariant> as TestVariant);
+    assert.strictEqual(prop2, '');
+
+    const prop3 = getter({} as Partial<TestVariant> as TestVariant);
+    assert.strictEqual(prop3, '');
   });
 });
 
