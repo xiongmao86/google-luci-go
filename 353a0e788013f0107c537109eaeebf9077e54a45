@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b75bc4_4247c0df",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-07-30T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08c4a4fd_809f637c",
+      "revId": "353a0e788013f0107c537109eaeebf9077e54a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2368bf67_f01768fe",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-07-30T04:30:55Z",
       "side": 1,
       "message": "Since this returns the runtime which contains both prefix and path, perhaps it should be called \"GetRuntime\" instead?",
+      "range": {
+        "startLine": 160,
+        "startChar": 22,
+        "endLine": 160,
+        "endChar": 31
+      },
+      "revId": "353a0e788013f0107c537109eaeebf9077e54a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f889e0a6_6a3afbd0",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-07-30T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2368bf67_f01768fe",
       "range": {
         "startLine": 160,
         "startChar": 22,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "128fb122_de6d76d9",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-07-30T15:06:58Z",
+      "side": 1,
+      "message": "There is a bug that we should return `false, nil` if file not exist as it\u0027s a cache miss. Thanks!",
+      "parentUuid": "463bdce4_9a44c9cb",
+      "range": {
+        "startLine": 223,
+        "startChar": 63,
+        "endLine": 223,
+        "endChar": 81
+      },
+      "revId": "353a0e788013f0107c537109eaeebf9077e54a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ae12940_17b9260d",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-07-30T04:30:55Z",
       "side": 1,
       "message": "Nit: CheckVersionCacheExists",
+      "range": {
+        "startLine": 260,
+        "startChar": 5,
+        "endLine": 260,
+        "endChar": 27
+      },
+      "revId": "353a0e788013f0107c537109eaeebf9077e54a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abd1892_b7094423",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-07-30T15:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ae12940_17b9260d",
       "range": {
         "startLine": 260,
         "startChar": 5,
