@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e09a98_cdf0acab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002224
+      },
+      "writtenOn": "2021-07-30T06:41:29Z",
+      "side": 1,
+      "message": "I guess this increase the out of memory risk.  How can we mitigate or detect the case?",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "14b9223bdc194bded0e3308dbd76e1d257415cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb3720a1_f6b1ef98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002224
+      },
+      "writtenOn": "2021-07-30T06:41:29Z",
+      "side": 1,
+      "message": "I do not against the CL but I wonder how can we mitigate the risk to cause OOM.  Or, is there any way for us to detect OOM?",
+      "revId": "14b9223bdc194bded0e3308dbd76e1d257415cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
