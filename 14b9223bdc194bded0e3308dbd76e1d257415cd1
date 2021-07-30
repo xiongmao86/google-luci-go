@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a333c736_dc899ef6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-07-30T07:08:40Z",
+      "side": 1,
+      "message": "To be precisely, this limit the throughput of reading files into memory. But if there are delay in upload, still memory usage will increase.",
+      "parentUuid": "d9ac6d26_7d3e28ac",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "14b9223bdc194bded0e3308dbd76e1d257415cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eb3720a1_f6b1ef98",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
