@@ -46,6 +46,30 @@
       },
       "revId": "5d9617302a325781e9dc20e17a23aea1f876472f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67fe248b_e987de57",
+        "filename": "cipd/api/cipd/v1/repo.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-30T21:43:35Z",
+      "side": 1,
+      "message": "Eh. I think I\u0027ll just remove this parameter completely and document that returned links live at least 5d (and use a separate \"long living\" cache for them).",
+      "parentUuid": "5e370cff_ecd0b887",
+      "range": {
+        "startLine": 999,
+        "startChar": 27,
+        "endLine": 999,
+        "endChar": 46
+      },
+      "revId": "5d9617302a325781e9dc20e17a23aea1f876472f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
