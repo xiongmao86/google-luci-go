@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d9ac6d26_7d3e28ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002224
+      },
+      "writtenOn": "2021-07-30T07:03:41Z",
+      "side": 1,
+      "message": "Then, memory consumption due to this might be at most 320MiB if we can forget about garbage collection interval.  I guess it reasonable for the modern hardwares.",
+      "parentUuid": "f89f02fa_1ee5d36f",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "14b9223bdc194bded0e3308dbd76e1d257415cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eb3720a1_f6b1ef98",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
