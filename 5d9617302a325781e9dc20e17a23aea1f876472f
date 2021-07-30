@@ -70,6 +70,30 @@
       },
       "revId": "5d9617302a325781e9dc20e17a23aea1f876472f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a79039_85d67dde",
+        "filename": "cipd/api/cipd/v1/repo.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-30T22:45:30Z",
+      "side": 1,
+      "message": "I also realized that we use signBytes IAM call to sign URLs. IAM rotates keys ~\u003d daily. Docs actually only guarantee 12 hours of signature validity:\n\n  Signed URLs generated are usable for at least 12 hours, but may stop working prior to your set expiration time if the expiration time is greater 12 hours.\n\nSo I think we can\u0027t really use long lived signed URLs here at all 😞 I suspect we might need to serve redirects (either through Buildbucket API endpoint or CIPD API endpoint). And I kind of prefer Buildbucket API endpoint. It can do whatever authorization it wants and then call DescribeBootstrapBundle(...) to get a fresh GCS link to redirect to.",
+      "parentUuid": "67fe248b_e987de57",
+      "range": {
+        "startLine": 999,
+        "startChar": 27,
+        "endLine": 999,
+        "endChar": 46
+      },
+      "revId": "5d9617302a325781e9dc20e17a23aea1f876472f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
