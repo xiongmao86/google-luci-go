@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c4a4fd_809f637c",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-07-30T04:30:55Z",
+      "side": 1,
+      "message": "Can you add some extra function-level comments on the functions that require cachedMu to be held around them being called?",
+      "revId": "353a0e788013f0107c537109eaeebf9077e54a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2368bf67_f01768fe",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-07-30T04:30:55Z",
+      "side": 1,
+      "message": "Since this returns the runtime which contains both prefix and path, perhaps it should be called \"GetRuntime\" instead?",
+      "range": {
+        "startLine": 160,
+        "startChar": 22,
+        "endLine": 160,
+        "endChar": 31
+      },
+      "revId": "353a0e788013f0107c537109eaeebf9077e54a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463bdce4_9a44c9cb",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-07-30T04:30:55Z",
+      "side": 1,
+      "message": "IIUC this function only returns false for \"ok\" when \"err\" is non-nil. In that case, can we dispense with \"ok\" and just return \"err\"? Having the caller check \"err !\u003d nil\" rather than \"ok\".",
+      "range": {
+        "startLine": 223,
+        "startChar": 63,
+        "endLine": 223,
+        "endChar": 81
+      },
+      "revId": "353a0e788013f0107c537109eaeebf9077e54a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae12940_17b9260d",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-07-30T04:30:55Z",
+      "side": 1,
+      "message": "Nit: CheckVersionCacheExists",
+      "range": {
+        "startLine": 260,
+        "startChar": 5,
+        "endLine": 260,
+        "endChar": 27
+      },
+      "revId": "353a0e788013f0107c537109eaeebf9077e54a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
