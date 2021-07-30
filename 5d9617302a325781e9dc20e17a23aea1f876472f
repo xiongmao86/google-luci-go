@@ -22,6 +22,30 @@
       },
       "revId": "5d9617302a325781e9dc20e17a23aea1f876472f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e370cff_ecd0b887",
+        "filename": "cipd/api/cipd/v1/repo.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-30T01:07:45Z",
+      "side": 1,
+      "message": "imo min_acceptable is fine with me (and also limit it to 6 days rather than the nominal 7); how much more difficult do you think it really would be to set up a bucketed cache (e.g. {1h, 2h, 4h, 8h, etc.})?\n\nto be \"efficient\" you could slide the generated urls down a bucket when they expire... but this is probably unnecessary complexity vs. just refreshing in place.",
+      "parentUuid": "819301c5_40c86aac",
+      "range": {
+        "startLine": 999,
+        "startChar": 27,
+        "endLine": 999,
+        "endChar": 46
+      },
+      "revId": "5d9617302a325781e9dc20e17a23aea1f876472f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
