@@ -138,6 +138,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d93debcc_b983e09d",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-02T12:25:47Z",
+      "side": 1,
+      "message": "Very convincing. Done!",
+      "parentUuid": "46cb8c7c_1593a934",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 84
+      },
+      "revId": "a5e1852e3712a6f2d40b2ec2752ae8da1a696701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c37fe95a_f5e8b310",
         "filename": "cv/internal/aggrmetrics/runs.go",
         "patchSetId": 2
