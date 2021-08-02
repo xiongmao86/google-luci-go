@@ -39,6 +39,30 @@
       },
       "revId": "2064288a87f190ac9ec1d16b120e55c81d2ecb63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3f379d_22bfe105",
+        "filename": "luciexe/host/buildmerge/agent.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-02T17:52:05Z",
+      "side": 1,
+      "message": "You are exactly right, I accidentally tighten the restriction on log.url with the assumption that they are all valid urls but clearly it\u0027s wrong. Reverting it now and will upload a fix soon.",
+      "parentUuid": "6b694539_a27e7f7e",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 17
+      },
+      "revId": "2064288a87f190ac9ec1d16b120e55c81d2ecb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
