@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec15879_5abfbb98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-02T20:25:45Z",
+      "side": 1,
+      "message": "No, I don\u0027t want to invent any new scheme.\n\nRealistically our bootstrap packages will be public, so I\u0027m thinking just do what /dl/... does: authenticate users using OAuth tokens, and then apply regular CIPD ACLs. Public packages are readable anonymously, so in effect we won\u0027t be using any authentication.\n\nIf for some reason Buildbucket needs to use non-public bootstrap packages, it will have to implement its own endpoint with its own authentication. The CIPD backend will just learn to generate short-lived GCS URLs that the buildbucket will then redirect authorized callers to.",
+      "parentUuid": "97ed51bd_481421b4",
+      "revId": "2c41461fa26f346ed486c50e0fbf529c1d467d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "969c1514_2f372be8",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-02T19:54:15Z",
       "side": 1,
       "message": "is `instance` the package instance, or the individual file? I think we need both?",
+      "revId": "2c41461fa26f346ed486c50e0fbf529c1d467d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00589277_bcce6ab4",
+        "filename": "cipd/api/cipd/v1/repo.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-02T20:25:45Z",
+      "side": 1,
+      "message": "Oops, right: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3068005",
+      "parentUuid": "969c1514_2f372be8",
       "revId": "2c41461fa26f346ed486c50e0fbf529c1d467d3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
