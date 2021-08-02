@@ -16,6 +16,29 @@
       "message": "Weiwei can you please take another look?",
       "revId": "e323a7a2e5290f14282da7dc9cfa12424e229a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ccbaba_bfcfca6b",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/tvt_config_widget.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-02T01:09:12Z",
+      "side": 1,
+      "message": "Maybe just \u0027all unique failure reasons of the test variant\u0027?\nUsers don\u0027t necessary know what is failureReason.primaryErrorMessage.",
+      "range": {
+        "startLine": 129,
+        "startChar": 33,
+        "endLine": 130,
+        "endChar": 22
+      },
+      "revId": "e323a7a2e5290f14282da7dc9cfa12424e229a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
