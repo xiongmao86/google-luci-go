@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8a7fab_5f781966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002224
+      },
+      "writtenOn": "2021-08-02T05:24:21Z",
+      "side": 1,
+      "message": "I suppose this is the root cause of \nhttps://chrome-internal-review.googlesource.com/c/infradata/config/+/4019013",
+      "revId": "2064288a87f190ac9ec1d16b120e55c81d2ecb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
