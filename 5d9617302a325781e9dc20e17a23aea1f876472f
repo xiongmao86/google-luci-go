@@ -94,6 +94,30 @@
       },
       "revId": "5d9617302a325781e9dc20e17a23aea1f876472f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1098a69_a3f2a6c9",
+        "filename": "cipd/api/cipd/v1/repo.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-02T19:47:01Z",
+      "side": 1,
+      "message": "I\u0027ll just remove signed URLs from this response completely for now. We\u0027ll figure them out later (I\u0027m beginning to suspect having a \"/dl/...\"-like endpoint might be the best solution after all 😞)",
+      "parentUuid": "02a79039_85d67dde",
+      "range": {
+        "startLine": 999,
+        "startChar": 27,
+        "endLine": 999,
+        "endChar": 46
+      },
+      "revId": "5d9617302a325781e9dc20e17a23aea1f876472f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
