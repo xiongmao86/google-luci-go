@@ -12,5 +12,5 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package aggrmetrics computes & reports aggregated metrics.
+// Test Package aggrmetrics computes & reports aggregated metrics.
 package aggrmetrics
