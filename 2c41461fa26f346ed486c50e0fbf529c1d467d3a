@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ed51bd_481421b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-02T19:54:15Z",
+      "side": 1,
+      "message": "lgtm\n\n(re: /dl/ url, would cipd have to invent it\u0027s own signed-url scheme of sorts so the links could still be auth-less and time-bounded?)",
+      "revId": "2c41461fa26f346ed486c50e0fbf529c1d467d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "969c1514_2f372be8",
+        "filename": "cipd/api/cipd/v1/repo.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-02T19:54:15Z",
+      "side": 1,
+      "message": "is `instance` the package instance, or the individual file? I think we need both?",
+      "revId": "2c41461fa26f346ed486c50e0fbf529c1d467d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
