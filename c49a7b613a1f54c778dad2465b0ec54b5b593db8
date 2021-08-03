@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3f4ac69_714ab9f8",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-03T13:09:45Z",
+      "side": 1,
+      "message": "\"ps\" in CQ/CV context often means \"patchset\", so i second naming it \"pubsub\".\n\nI also think that it\u0027s quite unlikely that we\u0027ll need to import both cloud\u0027s pubsub and cv\u0027s pubsub packages in the same spot. I expect the cloud\u0027s pubsub to be imported in just one place: the cv\u0027s pubsub package. The rest of CV should consume pubsub via the Client interface you\u0027ve defined. I might be wrong if there is some useful utility func inside cloud\u0027s pubsub package.",
+      "parentUuid": "0159813d_462aad55",
+      "range": {
+        "startLine": 41,
+        "startChar": 42,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "c49a7b613a1f54c778dad2465b0ec54b5b593db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ce32ce4_cb78ff9b",
         "filename": "cv/appengine/main.go",
         "patchSetId": 1
