@@ -186,6 +186,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15a0d51e_b84969d3",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-03T20:35:11Z",
+      "side": 1,
+      "message": "\u003e Yeah, sgtm, too, though my slight preference is to keep it inside cv/api, hence perhaps cv/api/common/.\n\nthat sgtm too.",
+      "parentUuid": "75a77a7c_cd3ae504",
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55fbf75d_6a082de7",
         "filename": "cv/api/pubsub/v1/run.proto",
         "patchSetId": 1
