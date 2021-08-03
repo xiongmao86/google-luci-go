@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e23c38_b271481d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-03T20:25:50Z",
+      "side": 1,
+      "message": "sorry for delay. This makes sense to me, though I gosh so much validation...",
+      "revId": "fa032a4ca9cec58d5ad3e54358d7fb5333dbc4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ab017a_7fb21efe",
+        "filename": "cipd/appengine/impl/repo/repo_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 2918,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-03T20:25:50Z",
+      "side": 1,
+      "message": "ah, i keep forgetting about this cool thing.",
+      "range": {
+        "startLine": 2918,
+        "startChar": 11,
+        "endLine": 2918,
+        "endChar": 28
+      },
+      "revId": "fa032a4ca9cec58d5ad3e54358d7fb5333dbc4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

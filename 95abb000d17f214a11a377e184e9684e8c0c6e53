@@ -39,6 +39,29 @@
       },
       "revId": "95abb000d17f214a11a377e184e9684e8c0c6e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca7dfd4_a8f25f9f",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-03T20:25:50Z",
+      "side": 1,
+      "message": "I was uneasy about this at first, as I didn\u0027t realize that all potentially transient errors have already been dealt with, so I thought this can lead to different answers when say datastore is flaky. And then I read \"describeBootstrapFile())\" doc and I was relieved.\n\nIMO, worth a comment about this.",
+      "range": {
+        "startLine": 1553,
+        "startChar": 2,
+        "endLine": 1554,
+        "endChar": 11
+      },
+      "revId": "95abb000d17f214a11a377e184e9684e8c0c6e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
