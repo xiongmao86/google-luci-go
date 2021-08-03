@@ -62,6 +62,30 @@
       },
       "revId": "95abb000d17f214a11a377e184e9684e8c0c6e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0930c2a_c8d1f69f",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-03T20:47:35Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5ca7dfd4_a8f25f9f",
+      "range": {
+        "startLine": 1553,
+        "startChar": 2,
+        "endLine": 1554,
+        "endChar": 11
+      },
+      "revId": "95abb000d17f214a11a377e184e9684e8c0c6e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
