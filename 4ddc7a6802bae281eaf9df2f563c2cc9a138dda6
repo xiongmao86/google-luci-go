@@ -16,6 +16,23 @@
       "message": "LGTM % s/ps/pubsub\n\nAlso, I like how you kept this CL small.",
       "revId": "4ddc7a6802bae281eaf9df2f563c2cc9a138dda6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5371aeeb_c5f764bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-03T17:23:35Z",
+      "side": 1,
+      "message": "lgtm % nit on s/ps/pubsub/g",
+      "revId": "4ddc7a6802bae281eaf9df2f563c2cc9a138dda6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
