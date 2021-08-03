@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2ea530ed_a8fccbb1",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-03T21:21:24Z",
+      "side": 1,
+      "message": "That\u0027s why it is a panic, not an error. This property is being relied upon below. Think of it as assert(...).",
+      "parentUuid": "87b71606_b6871f69",
+      "revId": "fa032a4ca9cec58d5ad3e54358d7fb5333dbc4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "85ab017a_7fb21efe",
         "filename": "cipd/appengine/impl/repo/repo_test.go",
         "patchSetId": 5
