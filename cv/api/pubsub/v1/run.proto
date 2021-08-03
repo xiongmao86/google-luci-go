@@ -1,0 +1,70 @@
+// Copyright 2021 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package pubsub;
+
+option go_package = "go.chromium.org/luci/cv/api/pubsub/v1;pubsub";
+
+enum Status {
+  // Default, never set.
+  STATUS_UNSPECIFIED = 0;
+
+  // Started but not completed.
+  STARTED = 1;
+  // Succeeded in the given Mode.
+  //
+  // If mode was
+  // - quick-dry-run, CV ran a subset of the checks for the change, and
+  // they all passed.
+  // - dry-run, all checkes passed and the change is ready to submit,
+  // - full-run, CV submitted the change, and
+  SUCCEEDED = 2;
+  // Failed in the given Mode.
+  //
+  // If the mode was
+  // - quick-dry-run or dry-run, it could be due to external issues or
+  // at least one of the tests failed.
+  // - full-run, the submission failed, and it could be due to external
+  // issues or at least one of the tests failed. It's possible that
+  // a full-run fails even if all the test passed.
+  FAILED = 3;
+  // The run was canceled.
+  CANCELLED = 4;
+}
+
+enum Mode {
+  // Default, never set.
+  MODE_UNSPECIFIED = 0;
+  // Run all tests but do not submit.
+  DRY_RUN = 1;
+  // Run all tests and potentially submit.
+  FULL_RUN = 2;
+  // Run some tests but do not submit. See crbug/1189817.
+  QUICK_DRY_RUN = 3;
+}
+
+// Run includes the high-level information about a CV Run.
+message Run {
+  // An opaque key unique to the Run.
+  string id = 1;
+  // The LUCI project that this Attempt belongs to.
+  string luci_project = 2;
+
+  // Final status of the Run.
+  Status status = 3;
+  // CQ Mode for the Run, e.g., dry-run or full-run
+  Mode mode = 4;
+}
