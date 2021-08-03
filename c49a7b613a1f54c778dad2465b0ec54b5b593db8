@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0159813d_462aad55",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T07:33:19Z",
+      "side": 1,
+      "message": "I named it as \"ps\", because\n1) it\u0027s an internal package, and not to be shared externally.\n2) it would have to be imported and aliased as ps, probably in most places, to avoid naming conflicts with cloud.google.com/go/pubsub.\n\nbut I\u0027m open to other opinions. LMK.",
+      "parentUuid": "f281187d_3acbcd06",
+      "range": {
+        "startLine": 41,
+        "startChar": 42,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "c49a7b613a1f54c778dad2465b0ec54b5b593db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ce32ce4_cb78ff9b",
         "filename": "cv/appengine/main.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-03T05:38:48Z",
       "side": 1,
       "message": "return err if err !\u003d nil",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 10
+      },
+      "revId": "c49a7b613a1f54c778dad2465b0ec54b5b593db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd7469db_745ce6cb",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T07:33:19Z",
+      "side": 1,
+      "message": "oops; done",
+      "parentUuid": "5ce32ce4_cb78ff9b",
       "range": {
         "startLine": 93,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df315ba5_84caeaeb",
+        "filename": "cv/internal/common/ps/fake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T07:33:19Z",
+      "side": 1,
+      "message": "done with PubSub. I slightly prefer Pubsub over PubSub, but PubSub seems more populate in luci repo.",
+      "parentUuid": "7e93c899_e29ce7e1",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "c49a7b613a1f54c778dad2465b0ec54b5b593db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86003595_f5388e08",
@@ -83,6 +155,24 @@
       "writtenOn": "2021-08-03T05:38:48Z",
       "side": 1,
       "message": "This line is \u003e80 chars. In go, we generally wrap each line of comment within 80 chars. Consider shortening or move the last word to next line.",
+      "revId": "c49a7b613a1f54c778dad2465b0ec54b5b593db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "073fb5bc_dcca17c3",
+        "filename": "cv/internal/common/ps/ps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T07:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86003595_f5388e08",
       "revId": "c49a7b613a1f54c778dad2465b0ec54b5b593db8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
