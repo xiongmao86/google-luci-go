@@ -150,6 +150,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5e0134f_ef80f99b",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-03T17:22:52Z",
+      "side": 1,
+      "message": "\u003e Good discussion here. So, g3 recommends to use diff enums to be flexible in implementation. However, g3 also have good tooling to make it more likely that impl. enum doesn\u0027t diverge from the API enum, while we\u0027d have to write our own custom PRESUBMIT.py logic for this.\n\nCurious, can you share what tooling g3 have to ensure that?\n\n\u003e Furthermore, while I agree with\n\u003e \n\u003e \u003e  For example, I don\u0027t think subscribers would be interested in distinguishing the meaning of PENDING, RUNNING, WAITING_FOR_SUBMISSION, and SUBMITTING\n\u003e \n\u003e I can\u0027t rule this out for the future, esp. once we implement Run throttling and Runs depending on completion of other Runs. If we \"squash\" several internal statuses into 1 public status today, how will be able to expose such internal statuses in the future once the need arises?\n\u003e \n\u003e For PubSub, we probably can ignore this problem for the time being, because we only publish ended runs.\n\u003e However, we are adding public CV API *now*, and I think it must use this very enum (else, customers will be confused with 2 enums for the same thing). So, this problem actually can\u0027t be postponed.\n\nI\u0027m actually okay with having one enum for public consumption and one enum for internal because we can hide the statuses that user won\u0027t ever care in the internal enum. However, in that case, I think the public enum should be used in all our public facing apis (NOT one customize enum in pubsub, one in bq, one in other read apis) since we can write the translation code just in one place and it\u0027s less likely to diverge.\n\n\u003e Given the trade off I see now, I think I prefer your proposed alternative, Scott:\n\u003e \n\u003e \u003e  I can move the enum to this proto, and let storage.proto to import the enum from this proto.\n\nI think this approach sgtm, if we feel like this public enum is not enough for internal use, we should be able to create new internal enum fairly quickly. One nit is that I think we can move the enum to a more common place instead of in the pubsub specific proto because I can foresee it is used in the public read apis like (GetRuns, SearchRuns). How about just under `cv/proto`?",
+      "parentUuid": "5cafce30_91c07fe4",
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55fbf75d_6a082de7",
         "filename": "cv/api/pubsub/v1/run.proto",
         "patchSetId": 1
@@ -185,6 +203,30 @@
       "side": 1,
       "message": "Are you proposing that the description can be changed as follow?\n```\nmessage Run {\n  // RunID\n  string id \u003d 1;\n}\n```\n\nThis proto is to be shared with the subscribers. I believe that others would understand the implication of \"RunID\" is obviously a unique ID for the run, but the description can be a bit more verbose than \"RunID\"? WDYT?",
       "parentUuid": "55fbf75d_6a082de7",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a927fa_d5ba811c",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-03T17:22:52Z",
+      "side": 1,
+      "message": "yeah, let\u0027s do \"The unique ID of this Run\". I think I\u0027ve strong opinion about \"opaque key\" because iiuc, it\u0027s not opaque at all as the ID follows the format of \"project/creation_timestamp-version_number-cl_group_hash\".",
+      "parentUuid": "f1858001_69dd4ff8",
       "range": {
         "startLine": 61,
         "startChar": 5,
