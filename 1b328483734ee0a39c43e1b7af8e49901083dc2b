@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cea3ffc_3e94aeff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-03T01:10:58Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1b328483734ee0a39c43e1b7af8e49901083dc2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "954f394d_66441920",
@@ -14,6 +31,24 @@
       "writtenOn": "2021-08-03T01:09:39Z",
       "side": 1,
       "message": "Copy/pasted and removed deprecated \"executable_path\" (otherwise import cycle with launcher.proto).",
+      "revId": "1b328483734ee0a39c43e1b7af8e49901083dc2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d613a6c_fccc51c4",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-03T01:10:58Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "954f394d_66441920",
       "revId": "1b328483734ee0a39c43e1b7af8e49901083dc2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
