@@ -166,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa02a7f1_bcb739da",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-03T19:14:42Z",
+      "side": 1,
+      "message": "see https://chat.google.com/room/AAAAKz3_Kuw/mKsRwWrq9pQ \nand feel free to disagree there\n\nif you do agree, then let\u0027s proceed with \n  \"projects/$project/runs/$id\"\nwhich given my example will be\n  \"projects/infra/runs/123-1-deadbeef\"\n\nand yes, we should document the format.\n\n\ncaveat: the $id in format above is the customer\u0027s run ID, but obviously it\u0027s different from what CV calls RunID internally.",
+      "parentUuid": "33b0e0af_5207a5d0",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 26
+      },
+      "revId": "1f7f8ff567dab82355970d11a59f56505778b1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7977fff8_223e7ad9",
         "filename": "cv/api/pubsub/v1/run.proto",
         "patchSetId": 2

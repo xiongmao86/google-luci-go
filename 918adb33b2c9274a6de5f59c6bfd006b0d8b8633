@@ -465,6 +465,30 @@
       },
       "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c33be6_4b99b332",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-03T19:14:42Z",
+      "side": 1,
+      "message": "Well, it\u0027s better than committing to a mode-a-string and then having to do another migration OR support it for backwards compatibility.\n\nAnd for flakiness case, they\u0027d need to load Run metadata anwyay. However, note we promised them a *temporary* API, which only they can use, so it\u0027ll be OK to expose mode there as string.",
+      "parentUuid": "b2e04f46_23a4338c",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
