@@ -168,6 +168,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75a77a7c_cd3ae504",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-03T18:31:33Z",
+      "side": 1,
+      "message": "\u003e Curious, can you share what tooling g3 have to ensure that?\n\nhttp://shortn/_z2LLFEd9OC specifically, but there are lots of options there\n\n\u003e  public consumption and one enum for internal because we can hide the statuses that user won\u0027t ever care in the internal enum\n\nSame, sorry if I didn\u0027t make this clear.\nMy point is that it\u0027s non-trivial amount of extra work and complexity to do the hiding *consistently*. For instance, suppose we decide to emit PubSub on change of status. It\u0027s trivial to determine change of *internal*  status, but it\u0027s a gotcha to remember to check before emitting that the *external* status is also differnt.\n\n\u003e if we feel like this public enum is not enough for internal use, we should be able to create new internal enum fairly quickly\n\nYep.\n\n\u003e How about just under `cv/proto`?\n\nYeah, sgtm, too, though my slight preference is to keep it inside cv/api, hence perhaps cv/api/common/.",
+      "parentUuid": "f5e0134f_ef80f99b",
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55fbf75d_6a082de7",
         "filename": "cv/api/pubsub/v1/run.proto",
         "patchSetId": 1
