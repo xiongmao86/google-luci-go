@@ -142,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33b0e0af_5207a5d0",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T18:49:12Z",
+      "side": 1,
+      "message": "No, ID should be still \"infra/123-1-deadbeef\". I left a comment to explain the rationale, but let me copy\u0026paste it here.\n\n```\nJFYI, the following proto claims that the run ID implicitly identifies the luci project. Therefore, this field might not be necessary, but the intended usage of this field is to enable subscribers to filter out uninteresting messages w/o details. Therefore, this field was added.\n```\n\nI assume that the format of RunID has not been explicitly and publicly declared. Hence, it *implicitly* identifies the luci project. If the format can be documented and declared in the proto, I can remove this field, but otherwise, I\u0027d like to keep it for filtering purposes.",
+      "parentUuid": "89ff93e2_a2b0ea11",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 26
+      },
+      "revId": "1f7f8ff567dab82355970d11a59f56505778b1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7977fff8_223e7ad9",
         "filename": "cv/api/pubsub/v1/run.proto",
         "patchSetId": 2

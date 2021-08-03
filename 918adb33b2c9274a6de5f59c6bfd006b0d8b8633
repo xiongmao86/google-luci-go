@@ -441,6 +441,30 @@
       },
       "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e04f46_23a4338c",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T18:49:12Z",
+      "side": 1,
+      "message": "Ack. I can remove the mode. However, subscribers will have to call an API to find if a given run was for dry-run or full-run. For example, in the flakiness\u0027 use case, the service is only interested in being notified for the success of full-runs.\n\nIs it ok?",
+      "parentUuid": "1de10ad0_967440c4",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
