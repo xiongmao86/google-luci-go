@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97495bc_d7bffede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-03T18:42:18Z",
+      "side": 1,
+      "message": "This will make default-v2 and backend-v2 identical since they\u0027ll use the same main.go. It would be better to setup some directory structure. Something resembling \n\n//auth_service/services/frontend/\n   service-defaultv2.yaml\n   app.yaml\n   main.go\n//auth_service/services/backend/\n   service-backendv2.yaml\n   main.go\n//auth_service/api/\n   \u003cprotos go here\u003e\n//auth_service/impl/\n   \u003cany shared code goes here\u003e\n   model/...\n   tasks/...\n   \nSee how various existing projects are structured:\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/buildbucket/appengine/\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cipd/appengine/\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cv/\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/scheduler/\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/tokenserver/appengine/\n",
+      "revId": "1141f8f4a46854dc417c4da87b7eb41fca90eb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
