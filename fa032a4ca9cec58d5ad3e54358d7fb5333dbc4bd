@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "048509f8_c74c3466",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-03T22:35:24Z",
+      "side": 1,
+      "message": "Yeah I know, it just seems weird to double-check this one thing in particular... lots of other post-conditions could fail too (like returning \"exists\" for an instance which doesn\u0027t exist, returning the wrong answer from version resolution, etc.)",
+      "parentUuid": "2ea530ed_a8fccbb1",
+      "revId": "fa032a4ca9cec58d5ad3e54358d7fb5333dbc4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "85ab017a_7fb21efe",
         "filename": "cipd/appengine/impl/repo/repo_test.go",
         "patchSetId": 5
