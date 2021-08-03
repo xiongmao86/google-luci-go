@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0aa0aa_0c37874f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-03T01:59:52Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "95abb000d17f214a11a377e184e9684e8c0c6e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9236a4a_0b757789",
+        "filename": "cipd/appengine/impl/model/instance.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-03T01:59:52Z",
+      "side": 1,
+      "message": "moved from CheckInstanceReady",
+      "range": {
+        "startLine": 87,
+        "startChar": 19,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "95abb000d17f214a11a377e184e9684e8c0c6e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
