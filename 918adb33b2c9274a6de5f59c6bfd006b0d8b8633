@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a4cb1f2_c19bdb23",
+        "filename": "cv/api/pubsub/v1/gen.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T07:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8b97cb9_6b8b5e2b",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83f01f5d_c9c26361",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-03T05:30:56Z",
       "side": 1,
       "message": "CV",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34577a09_4b688627",
+        "filename": "cv/api/pubsub/v1/gen.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T07:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83f01f5d_c9c26361",
       "range": {
         "startLine": 18,
         "startChar": 10,
@@ -66,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bf6c2c3_d3f2fd7a",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T07:21:38Z",
+      "side": 1,
+      "message": "I expect that subscribers will import this proto. Ideally, shareable protos are re-distributable and use of the enum defined in an internal package will enforce the internal package to be exported for the subscriber apps. Alternatively, I can move the enum to this proto, and let storage.proto to import the enum from this proto. I didn\u0027t do it because this proto is to be shared with the subscribers.\n\nSome of the internal enum values seem too verbose or detailed to be exposed. For example, I don\u0027t think subscribers would be interested in distinguishing the meaning of PENDING, RUNNING, WAITING_FOR_SUBMISSION, and SUBMITTING. in this enum, they were all encapsulated into STARTED. I\u0027m open to other opinions. LMK",
+      "parentUuid": "464d5ebb_8e81346d",
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55fbf75d_6a082de7",
         "filename": "cv/api/pubsub/v1/run.proto",
         "patchSetId": 1
@@ -77,6 +143,30 @@
       "writtenOn": "2021-08-03T05:30:56Z",
       "side": 1,
       "message": "I think it should just be Run ID here.",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1858001_69dd4ff8",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T07:21:38Z",
+      "side": 1,
+      "message": "Are you proposing that the description can be changed as follow?\n```\nmessage Run {\n  // RunID\n  string id \u003d 1;\n}\n```\n\nThis proto is to be shared with the subscribers. I believe that others would understand the implication of \"RunID\" is obviously a unique ID for the run, but the description can be a bit more verbose than \"RunID\"? WDYT?",
+      "parentUuid": "55fbf75d_6a082de7",
       "range": {
         "startLine": 61,
         "startChar": 5,
@@ -110,6 +200,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc3e87ff_99542526",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T07:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37af25c2_d3b7e2b4",
+      "range": {
+        "startLine": 63,
+        "startChar": 32,
+        "endLine": 63,
+        "endChar": 39
+      },
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42bc0922_d04a21e9",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T07:21:38Z",
+      "side": 1,
+      "message": "JFYI, the following proto claims that the run ID implicitly identifies the luci project. Therefore, this field might not be necessary, but the intended usage of this field is to enable subscribers to filter out uninteresting messages w/o details. Therefore, this field was added.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 26
+      },
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3d3dea3_1bd268ea",
@@ -133,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5efa6ad3_7c73785b",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T07:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3d3dea3_1bd268ea",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08c8cf46_276e7027",
@@ -146,6 +307,30 @@
       "writtenOn": "2021-08-03T05:30:56Z",
       "side": 1,
       "message": "Can this just be string? Just as how we type it in Run entity: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/mode.go;l\u003d23-28;drc\u003dbfa333f4568c78a200996a0e13e51f8576d65e60\n\nSince the end goal is making mode an arbitrary string, I don\u0027t think we want to add new element to this mode enum everytime a new mode is encountered by CV.",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "918adb33b2c9274a6de5f59c6bfd006b0d8b8633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94114fb_a3dd43f2",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-03T07:21:38Z",
+      "side": 1,
+      "message": "Acked, but how would you document the possible values? Subscribers should be able to understand the possible values, so that they can run proper handlers for a given mode. It means that we will have to document this field, like following.\n\n// mode is the string representation of the CV Mode for the Run.\n// Possible values are\n// - dry_run\n// - full_run\n// - random_mode_1\n// - foo_ba\nstring mode \u003d 5;\n\napi/bigquery/v1/attempt.proto also defines an enum for these values, and it will have to find a way to document the possible string values, if Attempt is refactored and replaced by Run.\n\nI see 2 possible choices here.\n1) declare mode as a string field, and document all the enum values in the description.\n2) define the enum sets in this proto, and let all other protos import and use the Mode enum, defined in this proto.\n\nWDYT?",
+      "parentUuid": "08c8cf46_276e7027",
       "range": {
         "startLine": 69,
         "startChar": 2,
