@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "256c7a87_5502b7cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-08-03T00:20:59Z",
+      "side": 1,
+      "message": "No .proto changes, just regenerating .pb.go files to reduce diffs for future changes.",
+      "revId": "8e5d5511e0879483abcd89d30c1a5331ab8102ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
