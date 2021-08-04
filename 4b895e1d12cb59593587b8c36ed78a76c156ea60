@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e101e03_81f56329",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T23:43:57Z",
+      "side": 1,
+      "message": "due to crbug/1234877.",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "4b895e1d12cb59593587b8c36ed78a76c156ea60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7fe9d36_5d2bb9f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T23:43:57Z",
+      "side": 1,
+      "message": "LGTM % minor comments.",
+      "revId": "4b895e1d12cb59593587b8c36ed78a76c156ea60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382ff112_7c6b6c9a",
+        "filename": "cv/internal/cvtesting/e2e/purges_cl_without_starting_runs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T23:43:57Z",
+      "side": 1,
+      "message": "The description states that new tests are skipped now due to a bug. Why isn\u0027t this skipped?",
+      "range": {
+        "startLine": 184,
+        "startChar": 5,
+        "endLine": 184,
+        "endChar": 48
+      },
+      "revId": "4b895e1d12cb59593587b8c36ed78a76c156ea60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e477fd6_852681ac",
+        "filename": "cv/internal/cvtesting/e2e/purges_cl_without_starting_runs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T23:43:57Z",
+      "side": 1,
+      "message": "different Gerrit host and repo",
+      "range": {
+        "startLine": 186,
+        "startChar": 35,
+        "endLine": 186,
+        "endChar": 56
+      },
+      "revId": "4b895e1d12cb59593587b8c36ed78a76c156ea60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
