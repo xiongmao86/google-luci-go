@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe9f4acf_3d3f03ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-04T03:26:51Z",
+      "side": 1,
+      "message": "my previous assumption that a stream name is a valid url appears to be wrong. In the latest PS, I have loosen the restriction to a valid url scheme only without checking whether the path has valid url path syntax. https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3068418/1..3 is the fix. PTAL.",
+      "revId": "b424046084e17ff02252b13b6f9f01d0b5d98a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
