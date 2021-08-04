@@ -22,6 +22,30 @@
       },
       "revId": "59f08040b777d0a044e20a0b15ee220c5cfa6bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d095f3_156ecd43",
+        "filename": "common/proto/config/project_config.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-04T02:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26637e89_0307576c",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "59f08040b777d0a044e20a0b15ee220c5cfa6bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
