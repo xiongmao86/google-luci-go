@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49dcf472_bcf2f825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-08-04T05:46:49Z",
+      "side": 1,
+      "message": "agree.\nhttps://github.com/docker/go-units/blob/master/size.go",
+      "revId": "05252f1762731854d001ac0f8957c7241001bda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
