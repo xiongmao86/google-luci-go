@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ad1dab_2bf3ea27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-04T22:34:52Z",
+      "side": 1,
+      "message": "very weird... is PRESUBMIT not correctly enforcing this?",
+      "revId": "8f4287defe3c162d1af85650974033fdd50496b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
