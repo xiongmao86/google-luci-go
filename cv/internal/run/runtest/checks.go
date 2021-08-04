@@ -15,13 +15,14 @@
 package runtest
 
 import (
+	commonpb "go.chromium.org/luci/cv/api/common/v1"
 	"go.chromium.org/luci/cv/internal/run"
 )
 
 // AreRunning is true if all runs are non-nil and Running.
 func AreRunning(runs ...*run.Run) bool {
 	for _, r := range runs {
-		if r == nil || r.Status != run.Status_RUNNING {
+		if r == nil || r.Status != commonpb.Run_RUNNING {
 			return false
 		}
 	}
