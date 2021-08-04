@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7409fccb_7a58eaf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-04T05:51:25Z",
+      "side": 1,
+      "message": "Yay for fixing 3 year old bugs.  Thanks Weiwei!",
+      "revId": "520b45a2a99bf087d840a94f04fb3ed3a4298313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80cd4ef7_6e6697d9",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-04T05:51:25Z",
+      "side": 1,
+      "message": "Is this guaranteed to always be present (no null/undefined values)?",
+      "range": {
+        "startLine": 249,
+        "startChar": 24,
+        "endLine": 249,
+        "endChar": 63
+      },
+      "revId": "520b45a2a99bf087d840a94f04fb3ed3a4298313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
