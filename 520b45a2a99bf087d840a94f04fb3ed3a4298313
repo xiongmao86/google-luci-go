@@ -39,6 +39,30 @@
       },
       "revId": "520b45a2a99bf087d840a94f04fb3ed3a4298313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46468a3a_9ada5b64",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-04T05:54:14Z",
+      "side": 1,
+      "message": "The proto definition doesn\u0027t say it can be undefined.\nhttps://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_proto/go.chromium.org/luci/buildbucket/proto/build.proto;l\u003d383\nIn the worst case, this will render \u0027undefined\u0027. And we can come back to fix this if that occurs.",
+      "parentUuid": "80cd4ef7_6e6697d9",
+      "range": {
+        "startLine": 249,
+        "startChar": 24,
+        "endLine": 249,
+        "endChar": 63
+      },
+      "revId": "520b45a2a99bf087d840a94f04fb3ed3a4298313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
