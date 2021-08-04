@@ -34,6 +34,24 @@
       "parentUuid": "c7780a34_2c79ecea",
       "revId": "5c1a6c8f27a574339c263f5ab89f069932408dde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14dee4f5_255a8dfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-04T19:16:03Z",
+      "side": 1,
+      "message": "Yes. It will be accessing datastore too.",
+      "parentUuid": "108d3091_90dd71bb",
+      "revId": "5c1a6c8f27a574339c263f5ab89f069932408dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
