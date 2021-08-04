@@ -16,6 +16,24 @@
       "message": "No frontent?",
       "revId": "5c1a6c8f27a574339c263f5ab89f069932408dde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108d3091_90dd71bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-04T19:08:36Z",
+      "side": 1,
+      "message": "Are you saying to include the datastore modules in the frontend as well?",
+      "parentUuid": "c7780a34_2c79ecea",
+      "revId": "5c1a6c8f27a574339c263f5ab89f069932408dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
