@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "7b5273ecefccce5fac928cf2e56c203b830d287a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f603eb_6fa812ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-04T00:54:13Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "7b5273ecefccce5fac928cf2e56c203b830d287a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d6ca3a_c0075775",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-04T00:54:13Z",
+      "side": 1,
+      "message": "nit: it would be nice if the \u0027parse the path\u0027 bit could be a function common to this and dl\n\n(and maybe it\u0027s own set of tests would be nice)",
+      "range": {
+        "startLine": 1875,
+        "startChar": 14,
+        "endLine": 1875,
+        "endChar": 18
+      },
+      "revId": "7b5273ecefccce5fac928cf2e56c203b830d287a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
