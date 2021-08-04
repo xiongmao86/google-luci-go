@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26637e89_0307576c",
+        "filename": "common/proto/config/project_config.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-04T01:20:40Z",
+      "side": 1,
+      "message": "this looks outdated, make sure your environment is fresh, it should be 1.27.1.\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/go.mod#78",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "59f08040b777d0a044e20a0b15ee220c5cfa6bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
