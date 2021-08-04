@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "497b0a2e_f65e5c38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-04T03:21:52Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1718d960_4eec588a",
         "filename": "cv/api/common/v1/run.proto",
         "patchSetId": 5
@@ -31,6 +48,30 @@
       "writtenOn": "2021-08-04T02:16:56Z",
       "side": 1,
       "message": "I like this -- the end result of \"Run_Status and Run_PENDING\" is nice.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41bbb423_c206419e",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-04T03:21:52Z",
+      "side": 1,
+      "message": "yep, I like this as well!",
+      "parentUuid": "1718d960_4eec588a",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -59,6 +100,29 @@
         "startChar": 3,
         "endLine": 31,
         "endChar": 20
+      },
+      "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4845bd3_489ad129",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-04T03:21:52Z",
+      "side": 1,
+      "message": "nit: del",
+      "range": {
+        "startLine": 72,
+        "startChar": 70,
+        "endLine": 72,
+        "endChar": 75
       },
       "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
