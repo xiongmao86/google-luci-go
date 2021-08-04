@@ -128,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea3d8a8d_4bb133ef",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T18:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4845bd3_489ad129",
+      "range": {
+        "startLine": 72,
+        "startChar": 70,
+        "endLine": 72,
+        "endChar": 75
+      },
+      "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e112696d_247d8600",
@@ -141,6 +165,30 @@
       "writtenOn": "2021-08-04T02:16:56Z",
       "side": 1,
       "message": "LUCI",
+      "range": {
+        "startLine": 73,
+        "startChar": 41,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7b45f3_d6b00994",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T18:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e112696d_247d8600",
       "range": {
         "startLine": 73,
         "startChar": 41,
@@ -174,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ceacb70_6173b02a",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T18:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56427aa8_de5eaae5",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d649e1c_65645111",
@@ -187,6 +259,30 @@
       "writtenOn": "2021-08-04T02:16:56Z",
       "side": 1,
       "message": "nit: 2? 😊",
+      "range": {
+        "startLine": 76,
+        "startChar": 18,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88a25cf_0c7f0e6f",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T18:13:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d649e1c_65645111",
       "range": {
         "startLine": 76,
         "startChar": 18,
