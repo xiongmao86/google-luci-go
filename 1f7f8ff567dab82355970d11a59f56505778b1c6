@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56dc965_625a6f7d",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T01:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34b8f11b_e4e9f5a7",
+      "range": {
+        "startLine": 27,
+        "startChar": 14,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "1f7f8ff567dab82355970d11a59f56505778b1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27ac930e_fd394908",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-03T13:48:48Z",
       "side": 1,
       "message": "ditto.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 50
+      },
+      "revId": "1f7f8ff567dab82355970d11a59f56505778b1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74785c7d_6cd44502",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T01:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27ac930e_fd394908",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6d76fa_43387506",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T01:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c196a16e_f0d4d7b8",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "1f7f8ff567dab82355970d11a59f56505778b1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6588af4e_97e2d1fa",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-03T13:48:48Z",
       "side": 1,
       "message": "remove.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "1f7f8ff567dab82355970d11a59f56505778b1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e707fb7_d24c39aa",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T01:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6588af4e_97e2d1fa",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -212,6 +308,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb59857_de93812e",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T01:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5478b18d_655cb721",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 26
+      },
+      "revId": "1f7f8ff567dab82355970d11a59f56505778b1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7977fff8_223e7ad9",
@@ -225,6 +345,24 @@
       "writtenOn": "2021-08-03T13:48:48Z",
       "side": 1,
       "message": "let\u0027s add ever increasing (guaranteed) `eversion` and maybe an updated timestamp (for ease of filtering in case consumer had accumulated a big backlog)",
+      "revId": "1f7f8ff567dab82355970d11a59f56505778b1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709af841_d67a9b6e",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-04T01:54:51Z",
+      "side": 1,
+      "message": "This CL now adds the external representation of Run in api/common. Shouldn\u0027t the eversion field be added to the request message, not to the model of Run?\n\nIt implies that the pubsub message should use a message wrapping this.\ne.g.,\nmessage RunEnded {\n  Run run \u003d 1; // the run ended\n  int64 eversion \u003d 2;\n}\n\nLMK if I misunderstood the intention.",
+      "parentUuid": "7977fff8_223e7ad9",
       "revId": "1f7f8ff567dab82355970d11a59f56505778b1c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
