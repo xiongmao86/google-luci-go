@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bba5b8_df3f6320",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-04T02:16:56Z",
+      "side": 1,
+      "message": "LGTM % I\u0027d like LGTM from Yiwei, too.",
+      "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1718d960_4eec588a",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-04T02:16:56Z",
+      "side": 1,
+      "message": "I like this -- the end result of \"Run_Status and Run_PENDING\" is nice.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f14b60_425ab514",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-04T02:16:56Z",
+      "side": 1,
+      "message": "heh, these cmments are indeed very much internal impl details, even though status name / value is actually fine to make public.\n\nSo, while I have second thoughts about this approach (normal for me), let\u0027s proceed. We can still easily fork this enum into public \u0026 private versions and update comments in the future.",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e112696d_247d8600",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-04T02:16:56Z",
+      "side": 1,
+      "message": "LUCI",
+      "range": {
+        "startLine": 73,
+        "startChar": 41,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56427aa8_de5eaae5",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-04T02:16:56Z",
+      "side": 1,
+      "message": "Remove. We\u0027ll use the same Run proto for API response, which may include non-final status.",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d649e1c_65645111",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-04T02:16:56Z",
+      "side": 1,
+      "message": "nit: 2? 😊",
+      "range": {
+        "startLine": 76,
+        "startChar": 18,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "aa2e578b1a0012328292f2a1bf99547666c0d383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
