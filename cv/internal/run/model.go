@@ -28,11 +28,14 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 )
 
-// RunKind is the Datastore entity kind for Run.
-const RunKind = "Run"
-
-// RunKind is the Datastore entity kind for RunCL.
-const RunCLKind = "RunCL"
+const (
+	// RunKind is the Datastore entity kind for Run.
+	RunKind = "Run"
+	// RunKind is the Datastore entity kind for RunCL.
+	RunCLKind = "RunCL"
+	// RunLogKind is the Datastore entity kind for RunLog.
+	RunLogKind = "RunLog"
+)
 
 // Run is an entity that contains high-level information about a CV Run.
 //
