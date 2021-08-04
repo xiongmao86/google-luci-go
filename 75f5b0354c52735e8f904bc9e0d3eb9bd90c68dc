@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d53273e_798791d0",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-04T02:25:33Z",
+      "side": 1,
+      "message": "Ah... I think that could work, but I\u0027d need to update the design doc so that backends will prepend to agent_cli rather than append. It feels fragile (but practically speaking bbagent will always need host+build OR encoded args (from led)). If that sgty I\u0027ll update design doc.",
+      "parentUuid": "0376f7b7_412784d2",
+      "revId": "75f5b0354c52735e8f904bc9e0d3eb9bd90c68dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16006f8e_7333ff39",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 1
