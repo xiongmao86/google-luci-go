@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7d9c61_0aafeded",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-04T23:25:52Z",
+      "side": 1,
+      "message": "this was hard to parse. perhaps \u0027stored via protobuf (opaque to Datastore)\u0027 ?",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 179,
+        "endChar": 56
+      },
+      "revId": "9b8e692562284502fa087939e028de25fcf4e030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
