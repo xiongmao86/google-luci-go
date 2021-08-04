@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ca8db4_133d11e2",
+        "filename": "luciexe/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-04T23:52:12Z",
+      "side": 1,
+      "message": "+ if they are zero?",
+      "range": {
+        "startLine": 119,
+        "startChar": 79,
+        "endLine": 119,
+        "endChar": 80
+      },
+      "revId": "22544cbb6ce9f332c0d38f01622b11eb2e5f9c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
