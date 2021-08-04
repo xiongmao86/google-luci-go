@@ -93,8 +93,8 @@ func (x *ProjectCfg) GetAccess() []string {
 	return nil
 }
 
-// DEPRECATED. DO NOT USE in your project. Contact luci-team@ if you have a need
-// for this.
+// DEPRECATED per crbug/924803. DO NOT USE in your project.
+// Contact luci-team@ if you have a need for this.
 //
 // Schema of refs.cfg.
 type RefsCfg struct {
