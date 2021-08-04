@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ef171c35_5cc5a3a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-04T23:56:01Z",
+      "side": 1,
+      "message": "no, refactoring was done a while ago for a different reason.",
+      "parentUuid": "3e101e03_81f56329",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "4b895e1d12cb59593587b8c36ed78a76c156ea60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a7fe9d36_5d2bb9f3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b2ffc1_ba5b16aa",
+        "filename": "cv/internal/cvtesting/e2e/purges_cl_without_starting_runs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-04T23:56:01Z",
+      "side": 1,
+      "message": "Well, this is the old test, and it still works.",
+      "parentUuid": "382ff112_7c6b6c9a",
+      "range": {
+        "startLine": 184,
+        "startChar": 5,
+        "endLine": 184,
+        "endChar": 48
+      },
+      "revId": "4b895e1d12cb59593587b8c36ed78a76c156ea60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e477fd6_852681ac",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-08-04T23:43:57Z",
       "side": 1,
       "message": "different Gerrit host and repo",
+      "range": {
+        "startLine": 186,
+        "startChar": 35,
+        "endLine": 186,
+        "endChar": 56
+      },
+      "revId": "4b895e1d12cb59593587b8c36ed78a76c156ea60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63779fd4_3f6c651b",
+        "filename": "cv/internal/cvtesting/e2e/purges_cl_without_starting_runs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-04T23:56:01Z",
+      "side": 1,
+      "message": "The repo part isn\u0027t important -- if it\u0027s a diff host, it\u0027s already means diff repo.\n\nThe use-case being tested is that iff a user makes a typo in CQ-Depend,\nwhich leads to a wrong host, then CV can determine the mistake without even querying Gerrit (so repo doesn\u0027t matter at all). I\u0027ve actually updated the test case with this comment.",
+      "parentUuid": "6e477fd6_852681ac",
       "range": {
         "startLine": 186,
         "startChar": 35,
