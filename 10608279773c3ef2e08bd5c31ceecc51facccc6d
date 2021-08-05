@@ -34,6 +34,24 @@
       "parentUuid": "0636b1ad_bc4402d1",
       "revId": "10608279773c3ef2e08bd5c31ceecc51facccc6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49571884_ce423041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-05T19:11:27Z",
+      "side": 1,
+      "message": "nah, I won\u0027t be able to claim an inflated # LoC written in my perf!\n\nalso, let\u0027s not switch to bazel -- I want to continue claiming .pb.go files as LoC I created!\n\n\\s",
+      "parentUuid": "ef92bc61_67773f15",
+      "revId": "10608279773c3ef2e08bd5c31ceecc51facccc6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
