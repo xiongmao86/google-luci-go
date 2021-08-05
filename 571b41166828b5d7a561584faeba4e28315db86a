@@ -16,6 +16,23 @@
       "message": "Scott, can you take another quick look at the new comments?",
       "revId": "571b41166828b5d7a561584faeba4e28315db86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa15634d_71dc663f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-05T00:05:00Z",
+      "side": 1,
+      "message": "still LGTM.",
+      "revId": "571b41166828b5d7a561584faeba4e28315db86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
