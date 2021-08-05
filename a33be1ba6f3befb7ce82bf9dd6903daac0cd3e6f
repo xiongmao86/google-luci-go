@@ -16,6 +16,24 @@
       "message": "Sorry if this is a silly question, but what do we actually use the prefix for?",
       "revId": "a33be1ba6f3befb7ce82bf9dd6903daac0cd3e6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4d825f_93507a1e",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-08-05T23:32:27Z",
+      "side": 1,
+      "message": "Great question. I suspect the only usage of environment.runtime is validating vpython has the same runtime as cached (https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/vpython/venv/venv.go;l\u003d457;drc\u003da4ac53e8dd44d6491b8b9d1fe042462ec6576cd5). In that case we can remove the runtime and if it breaks any wired use case (keep python binary at the same place while moving python\u0027s home libary to other place), we can search for the landmark ourself (https://github.com/python/cpython/blob/bdb56902a3bfe12b10f85a941d5dd0eae739f1a8/Modules/getpath.c#L450).",
+      "parentUuid": "eb51c123_9987a3ee",
+      "revId": "a33be1ba6f3befb7ce82bf9dd6903daac0cd3e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
