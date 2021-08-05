@@ -16,6 +16,47 @@
       "message": "Added RunStarted to complete RunCreated.",
       "revId": "06c18ad9fae0cc68e4c753b8fc435f801bf6a814",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae29c3d_2eb2329a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-05T00:29:46Z",
+      "side": 1,
+      "message": "nice!",
+      "parentUuid": "7b3383d9_7004d671",
+      "revId": "06c18ad9fae0cc68e4c753b8fc435f801bf6a814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd7ea1a_34792b91",
+        "filename": "cv/internal/run/runcreator/run.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-05T00:29:46Z",
+      "side": 1,
+      "message": "nit: to be more accurate, this should be rb.CreateTime. We can use now, if rb.CreateTime is zero.",
+      "range": {
+        "startLine": 391,
+        "startChar": 27,
+        "endLine": 391,
+        "endChar": 30
+      },
+      "revId": "06c18ad9fae0cc68e4c753b8fc435f801bf6a814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
