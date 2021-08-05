@@ -15,14 +15,39 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
+	"strconv"
 
+	"go.chromium.org/luci/auth_service/impl"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
 )
+
+// handler for snapshot
+func snapshotHandler(ctx *router.Context) {
+	// TODO(cjacomet): remove handler and replace with internal
+	// replication handler
+	id, err := strconv.Atoi(ctx.Params.ByName("ID"))
+	if err != nil {
+		logging.Infof(ctx.Context, "err: %v", err)
+		return
+	}
+	snap, err := impl.GetAuthDBSnapshot(ctx, id)
+	if err != nil {
+		logging.Infof(ctx.Context, "err: %v", err)
+		return
+	}
+	res, err := json.MarshalIndent(snap, "", " ")
+	if err != nil {
+		logging.Infof(ctx.Context, "err: %v", err)
+		return
+	}
+	fmt.Fprintf(ctx.Writer, "%s", res)
+}
 
 func main() {
 	modules := []module.Module{
@@ -34,6 +59,8 @@ func main() {
 			logging.Infof(ctx.Context, "Hello")
 			fmt.Fprintf(ctx.Writer, "Hello from backend %s", ctx.Request.URL.Path)
 		})
+
+		srv.Routes.GET("/snapshot/:ID", router.MiddlewareChain{}, snapshotHandler)
 		return nil
 	})
 }
