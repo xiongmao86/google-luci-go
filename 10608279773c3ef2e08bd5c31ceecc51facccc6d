@@ -16,6 +16,24 @@
       "message": "Aren\u0027t we all looking forward to generics in go?",
       "revId": "10608279773c3ef2e08bd5c31ceecc51facccc6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef92bc61_67773f15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-05T19:09:05Z",
+      "side": 1,
+      "message": "+1, too many boilerplates.",
+      "parentUuid": "0636b1ad_bc4402d1",
+      "revId": "10608279773c3ef2e08bd5c31ceecc51facccc6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
