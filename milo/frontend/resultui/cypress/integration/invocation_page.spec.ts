@@ -20,4 +20,10 @@ describe('Invocation Page', () => {
       .its('invocationId')
       .should('eq', 'build-8845866669318458401');
   });
+
+  it('should initiate the signin flow if the page is 404 and the user is not logged in', () => {
+    cy.visit('/inv/not-found-8845866669318458401');
+    cy.on('uncaught:exception', () => false);
+    cy.location('pathname').should('equal', '/ui/login');
+  });
 });
