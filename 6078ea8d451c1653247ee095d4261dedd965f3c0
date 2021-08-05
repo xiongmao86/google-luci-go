@@ -22,6 +22,30 @@
       },
       "revId": "6078ea8d451c1653247ee095d4261dedd965f3c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87dd0e94_1357b8b8",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-05T00:22:31Z",
+      "side": 1,
+      "message": "Great point. Done the latter.",
+      "parentUuid": "71b66dc1_1ce126cc",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "6078ea8d451c1653247ee095d4261dedd965f3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
