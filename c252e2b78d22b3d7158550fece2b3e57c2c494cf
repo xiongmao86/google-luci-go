@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701c30cf_b7e76363",
+        "filename": "milo/frontend/resultui/src/context/app_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-05T07:10:37Z",
+      "side": 1,
+      "message": "super nit: move each value to a separate line?",
+      "revId": "c252e2b78d22b3d7158550fece2b3e57c2c494cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
