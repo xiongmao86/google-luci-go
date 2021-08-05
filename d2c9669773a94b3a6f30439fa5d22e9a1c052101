@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41931d70_820dbccd",
+        "filename": "cv/internal/common/pubsub/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-05T21:54:39Z",
+      "side": 1,
+      "message": "JFYI, there is no reason to retry, as it just enqueues the item into its own buffer.\n\n\u003e\u003e https://pkg.go.dev/cloud.google.com/go/pubsub#hdr-Publishing\nPublish queues the message for publishing and returns immediately. When enough messages have accumulated, or enough time has elapsed, the batch of messages is sent to the Pub/Sub service.\n\nIt actually starts a background goroutine to flush the buffered messages, on the first call, and topic.Stop() enforces the flush to be triggered. Stop() may not be necessary for some reasons, and I will open a discussion in a follow-up CL. This CL doesn\u0027t handle the part.",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 34
+      },
+      "revId": "d2c9669773a94b3a6f30439fa5d22e9a1c052101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
