@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ab1f55_3f558fc9",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-05T23:49:34Z",
+      "side": 1,
+      "message": "this was stupid me. Please, change here and below to \n  sepPos :\u003d strings.IndexRun(string(id), \u0027/\u0027)",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "d582aae7e8dabba310712d2316dac7da45d65b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1101a7_9e84f898",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-05T23:49:34Z",
+      "side": 1,
+      "message": "how about PublicID ?\n\nWe use ExternalID in a few places in CV already, e.g. CL.ExternalID.",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "d582aae7e8dabba310712d2316dac7da45d65b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5635c3a5_5f647104",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-05T23:49:34Z",
+      "side": 1,
+      "message": "nit-nit: if you are documenting it, then it\u0027s worth specifying that $id natural (lexicographic) sort order is in reverse-chronological order",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 52
+      },
+      "revId": "d582aae7e8dabba310712d2316dac7da45d65b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
