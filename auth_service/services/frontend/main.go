@@ -15,25 +15,34 @@
 package main
 
 import (
-	"fmt"
-
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/templates"
 )
 
+const templatePath = "auth_service/services/frontend/templates"
+
+// handleIndex serves homepage of cria
+func handleIndex(c *router.Context) {
+	templates.MustRender(
+		c.Context, c.Writer, "pages/index.html", templates.Args{})
+}
+
 func main() {
+	mw := router.MiddlewareChain{}
+	mw = mw.Extend(templates.WithTemplates(&templates.Bundle{
+		Loader:          templates.FileSystemLoader(templatePath),
+		DefaultTemplate: "base",
+	}))
+
 	modules := []module.Module{
 		gaeemulation.NewModuleFromFlags(),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {
-		srv.Routes.GET("/", router.MiddlewareChain{}, func(ctx *router.Context) {
-			logging.Infof(ctx.Context, "Hello")
-			fmt.Fprintf(ctx.Writer, "Hello from %s!", ctx.Request.URL.Path)
-		})
+		srv.Routes.GET("/", mw, handleIndex)
 		return nil
 	})
 }
