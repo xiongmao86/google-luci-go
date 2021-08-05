@@ -16,6 +16,24 @@
       "message": "super nit: move each value to a separate line?",
       "revId": "c252e2b78d22b3d7158550fece2b3e57c2c494cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e88bab_79df432c",
+        "filename": "milo/frontend/resultui/src/context/app_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-05T23:35:03Z",
+      "side": 1,
+      "message": "actually, eslint forces this to be on a single line. it\u0027s probably not long enough to qualify for the multi-line format.",
+      "parentUuid": "701c30cf_b7e76363",
+      "revId": "c252e2b78d22b3d7158550fece2b3e57c2c494cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
