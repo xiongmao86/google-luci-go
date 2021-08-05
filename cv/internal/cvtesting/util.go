@@ -100,8 +100,8 @@ type Test struct {
 	// cleanupFuncs are executed in reverse order in cleanup().
 	cleanupFuncs []func()
 
-	// PSFake is a fake PS client.
-	PSFake *pubsub.Fake
+	// PubSubFake is a fake PS client.
+	PubSubFake pubsub.Client
 }
 
 func (t *Test) SetUp() (context.Context, func()) {
@@ -149,8 +149,8 @@ func (t *Test) SetUp() (context.Context, func()) {
 	if t.BQFake == nil {
 		t.BQFake = &bq.Fake{}
 	}
-	if t.PSFake == nil {
-		t.PSFake = &pubsub.Fake{}
+	if t.PubSubFake == nil {
+		t.PubSubFake = pubsub.NewFakeClient()
 	}
 
 	ctx = t.installDS(ctx)
