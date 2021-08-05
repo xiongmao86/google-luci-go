@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "10e96ddf_dc602a53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-05T00:11:55Z",
+      "side": 1,
+      "message": "Bug with maximal context is linked to in L14.\nAs for refactoring, I can\u0027t pinpoint a specific CL, there was a stack of ~15 of them, and I don\u0027t see a good reason to figure out which one is the culprit exactly.\n\nFinally, for skip() -- I didn\u0027t care because I expected to send a fix within 2 hours (though it took just 15 minutes so you can see it already), so not worth the typing on the first glance. But I appreciate the feedback and i hope it\u0027ll be create less \"WTF\" in the future.",
+      "parentUuid": "60e1306d_f1553161",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "4b895e1d12cb59593587b8c36ed78a76c156ea60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a7fe9d36_5d2bb9f3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
