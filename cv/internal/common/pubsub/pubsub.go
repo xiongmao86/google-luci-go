@@ -27,11 +27,30 @@ import (
 	"go.chromium.org/luci/server/auth"
 )
 
-// Client defines a set of the Google pubsub.Client functions that are
-// used in CV.
-//
-// This interface is to mock the Google pubsub.Client for testing purposes.
+const (
+	// v1RunEnded is the v1 topic nmae for RunEnded events.
+	v1RunEnded = "v1.run_ended"
+)
+
+// Client wraps the Google pubsub.Client, and provide utility functions for
+// the pubsub client.
 type Client interface {
+	// RunEnded returns the topic for RunEnded events.
+	RunEnded() Topic
+}
+
+// Topic wraps the Google pubsub.Topic and defines a set of the functions that
+// are used in CV.
+type Topic interface {
+	Publish(context.Context, *pubsub.Message) PublishResult
+}
+
+// PublishResult wraps the Google pubsub.PublishResult and defines a set of
+// the functions that are used in CV.
+type PublishResult interface {
+	// Get returns the server-generated message ID and/or error result of
+	// a Publish call.
+	Get(context.Context) (string, error)
 }
 
 // NewClient constructs a PubSub client.
@@ -47,9 +66,25 @@ func NewClient(ctx context.Context, cloudProject string) (Client, error) {
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to create PubSub client").Err()
 	}
-	return &psClient{client}, nil
+	return &pubsubClient{
+		psc:      client,
+		runEnded: &pubsubTopic{client.Topic(v1RunEnded)},
+	}, nil
 }
 
-type psClient struct {
-	psc *pubsub.Client
+type pubsubClient struct {
+	psc      *pubsub.Client
+	runEnded Topic
+}
+
+func (psc *pubsubClient) RunEnded() Topic {
+	return psc.runEnded
+}
+
+type pubsubTopic struct {
+	topic *pubsub.Topic
+}
+
+func (pt *pubsubTopic) Publish(ctx context.Context, msg *pubsub.Message) PublishResult {
+	return pt.topic.Publish(ctx, msg)
 }
