@@ -50,6 +50,24 @@
       "message": "worth adding a test for the oddball relative URL you encountered which caused the revert?",
       "revId": "b424046084e17ff02252b13b6f9f01d0b5d98a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2668c2e4_637cd2ad",
+        "filename": "luciexe/host/buildmerge/util_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-05T03:33:43Z",
+      "side": 1,
+      "message": "Good idea. Done!",
+      "parentUuid": "c9921a3d_25b91a72",
+      "revId": "b424046084e17ff02252b13b6f9f01d0b5d98a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
