@@ -71,6 +71,25 @@ func (id RunID) LUCIProject() string {
 	panic(fmt.Errorf("invalid run ID %q", id))
 }
 
+// ExternalID returns the external representation of the RunID.
+//
+// The format of an external ID is `projects/$luci-project/runs/$id`, where
+// - luci-project is the name of the LUCI project the Run belongs to
+// - id is an opaque key unique in the LUCI project.
+func (id RunID) ExternalID() string {
+	sepPos := -1
+	for i, c := range id {
+		if c == '/' {
+			sepPos = i
+			break
+		}
+	}
+	if sepPos == -1 {
+		panic(fmt.Errorf("invalid run ID %q", id))
+	}
+	return fmt.Sprintf("projects/%s/runs/%s", string(id[:sepPos]), string(id[sepPos+1:]))
+}
+
 // AttemptKey returns CQDaemon attempt key.
 func (id RunID) AttemptKey() string {
 	i := strings.LastIndexByte(string(id), '-')
