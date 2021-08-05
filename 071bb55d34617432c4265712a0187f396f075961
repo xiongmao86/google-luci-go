@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc892c6_b55983a8",
+        "filename": "cv/internal/changelist/externalid.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-05T18:28:39Z",
+      "side": 1,
+      "message": "when moving existing code, even if to new file, we should keep earliest copyright year.",
+      "parentUuid": "7fa0968d_c19ec3aa",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "071bb55d34617432c4265712a0187f396f075961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbc408f6_1d527d61",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-05T18:17:51Z",
       "side": 1,
       "message": "2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "071bb55d34617432c4265712a0187f396f075961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b192c660_0de7b3f1",
+        "filename": "cv/internal/changelist/externalid_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-05T18:28:39Z",
+      "side": 1,
+      "message": "when moving existing code, even if to new file, we should keep earliest copyright year. See http://shortn/_5GGYyvDWkl",
+      "parentUuid": "fbc408f6_1d527d61",
       "range": {
         "startLine": 1,
         "startChar": 13,
