@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7690c449_ed2944b1",
+        "filename": "milo/frontend/resultui/src/libs/tag.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-05T06:24:08Z",
+      "side": 1,
+      "message": "Why are you using a WeakMap rather than storing the tags directly as properties on the object?  What do you gain by using this approach?",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "d6fdd913a810f0ab8c2b753f5528457ba0e108de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
