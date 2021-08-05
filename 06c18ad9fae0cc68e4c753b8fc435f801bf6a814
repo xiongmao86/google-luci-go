@@ -81,6 +81,30 @@
       },
       "revId": "06c18ad9fae0cc68e4c753b8fc435f801bf6a814",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a19551_a408dd54",
+        "filename": "cv/internal/run/runcreator/run.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-05T00:42:24Z",
+      "side": 1,
+      "message": "rb.CreateTime is never 0 now (it\u0027s eitehr .CreateTime from input OR now), so, it\u0027s actually better to use it as is.",
+      "parentUuid": "604be0fa_d92728d2",
+      "range": {
+        "startLine": 391,
+        "startChar": 27,
+        "endLine": 391,
+        "endChar": 30
+      },
+      "revId": "06c18ad9fae0cc68e4c753b8fc435f801bf6a814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
