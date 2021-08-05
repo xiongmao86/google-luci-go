@@ -117,6 +117,30 @@
       },
       "revId": "071bb55d34617432c4265712a0187f396f075961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af1c66b_28448dbb",
+        "filename": "cv/internal/changelist/externalid_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-05T19:09:49Z",
+      "side": 1,
+      "message": "taking to internal team chat, because I want to ack your point + maybe learn more.",
+      "parentUuid": "8f5de06f_3ca7dd7d",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "071bb55d34617432c4265712a0187f396f075961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
