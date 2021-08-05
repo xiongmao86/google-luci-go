@@ -93,6 +93,30 @@
       },
       "revId": "071bb55d34617432c4265712a0187f396f075961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f5de06f_3ca7dd7d",
+        "filename": "cv/internal/changelist/externalid_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-05T18:50:07Z",
+      "side": 1,
+      "message": "I don\u0027t want to bikeshed, but you took a specific part of an existing file and saved it somewhere else. The new file is not a moved file, but a curated extract from another file. This is how I understand it. (I don\u0027t think this matters at all, I am just being a pedant)",
+      "parentUuid": "b192c660_0de7b3f1",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "071bb55d34617432c4265712a0187f396f075961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
