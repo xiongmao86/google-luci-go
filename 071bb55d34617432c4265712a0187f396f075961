@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4344e9dc_fb3a54ea",
+        "filename": "cv/internal/changelist/externalid.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-05T21:20:35Z",
+      "side": 1,
+      "message": "nit nit: maybe rename to external_id.go for better readability.",
+      "revId": "071bb55d34617432c4265712a0187f396f075961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fa0968d_c19ec3aa",
         "filename": "cv/internal/changelist/externalid.go",
         "patchSetId": 2
