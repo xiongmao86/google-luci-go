@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
+	"go.chromium.org/luci/cv/internal/common/pubsub"
 	"go.chromium.org/luci/cv/internal/common/tree"
 	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/run/bq"
@@ -108,13 +109,14 @@ type CLUpdater interface {
 
 // Impl is a prod implementation of Handler interface.
 type Impl struct {
-	PM         PM
-	RM         RM
-	GFactory   gerrit.Factory
-	CLUpdater  CLUpdater
-	CLMutator  *changelist.Mutator
-	BQExporter *bq.Exporter
-	TreeClient tree.Client
+	PM           PM
+	RM           RM
+	GFactory     gerrit.Factory
+	CLUpdater    CLUpdater
+	CLMutator    *changelist.Mutator
+	BQExporter   *bq.Exporter
+	PubSubClient pubsub.Client
+	TreeClient   tree.Client
 }
 
 var _ Handler = (*Impl)(nil)

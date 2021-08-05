@@ -20,11 +20,13 @@ import (
 	"sync"
 	"time"
 
+	"cloud.google.com/go/pubsub"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/filter/txndefer"
+	"google.golang.org/protobuf/proto"
 
 	commonpb "go.chromium.org/luci/cv/api/common/v1"
 	"go.chromium.org/luci/cv/internal/changelist"
@@ -62,6 +64,12 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st commonpb.Ru
 		},
 		func(ctx context.Context) error {
 			return impl.BQExporter.Schedule(ctx, rid)
+		},
+		func(ctx context.Context) error {
+			d, _ := proto.Marshal(&commonpb.Run{Id: rid.ExternalID()})
+			res := impl.PubSubClient.RunEnded().Publish(ctx, &pubsub.Message{Data: d})
+			_, err := res.Get(ctx)
+			return err
 		},
 	)
 }

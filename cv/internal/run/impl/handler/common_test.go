@@ -23,12 +23,14 @@ import (
 
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq/tqtesting"
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	commonpb "go.chromium.org/luci/cv/api/common/v1"
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/common/pubsub"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	gcancel "go.chromium.org/luci/cv/internal/gerrit/cancel"
@@ -90,6 +92,16 @@ func TestEndRun(t *testing.T) {
 		pmtest.AssertReceivedRunFinished(ctx, rid)
 		pmtest.AssertReceivedCLsNotified(ctx, rid.LUCIProject(), []*changelist.CL{&cl})
 		So(clUpdater.refreshedCLs, ShouldResemble, common.MakeCLIDs(clid))
+
+		Convey("Publish messages", func() {
+			topic := ct.PubSubFake.RunEnded().(*pubsub.FakeTopic)
+			reqs := topic.Requests()
+			So(reqs, ShouldHaveLength, 1)
+
+			var msg commonpb.Run
+			So(proto.Unmarshal(reqs[0].Data, &msg), ShouldBeNil)
+			So(msg.Id, ShouldEqual, rid.ExternalID())
+		})
 	})
 }
 
@@ -168,13 +180,14 @@ func makeTestImpl(ct *cvtesting.Test) (*Impl, *prjmanager.Notifier, *run.Notifie
 	rm := run.NewNotifier(ct.TQDispatcher)
 	clu := &clUpdaterMock{}
 	impl := &Impl{
-		PM:         pm,
-		RM:         rm,
-		CLMutator:  changelist.NewMutator(ct.TQDispatcher, pm, rm),
-		CLUpdater:  clu,
-		TreeClient: ct.TreeFake.Client(),
-		GFactory:   ct.GFactory(),
-		BQExporter: bq.NewExporter(ct.TQDispatcher, ct.BQFake),
+		PM:           pm,
+		RM:           rm,
+		CLMutator:    changelist.NewMutator(ct.TQDispatcher, pm, rm),
+		CLUpdater:    clu,
+		TreeClient:   ct.TreeFake.Client(),
+		GFactory:     ct.GFactory(),
+		BQExporter:   bq.NewExporter(ct.TQDispatcher, ct.BQFake),
+		PubSubClient: ct.PubSubFake,
 	}
 	return impl, pm, rm, clu
 }

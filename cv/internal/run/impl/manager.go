@@ -74,13 +74,14 @@ func New(
 	psc pubsub.Client,
 ) *RunManager {
 	rm := &RunManager{n, pm, &handler.Impl{
-		PM:         pm,
-		RM:         n,
-		CLUpdater:  u,
-		CLMutator:  clm,
-		BQExporter: runbq.NewExporter(n.TasksBinding.TQDispatcher, bqc),
-		GFactory:   g,
-		TreeClient: tc,
+		PM:           pm,
+		RM:           n,
+		CLUpdater:    u,
+		CLMutator:    clm,
+		BQExporter:   runbq.NewExporter(n.TasksBinding.TQDispatcher, bqc),
+		GFactory:     g,
+		PubSubClient: psc,
+		TreeClient:   tc,
 	}}
 	n.TasksBinding.ManageRun.AttachHandler(
 		func(ctx context.Context, payload proto.Message) error {
