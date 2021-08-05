@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a745800_fa6c6906",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-05T22:13:57Z",
+      "side": 1,
+      "message": "From https://pkg.go.dev/cloud.google.com/go/pubsub\n\n1) The first time you call Publish on a topic, goroutines are started in the background.\n2) Publish queues the message for publishing and returns immediately. When enough messages have accumulated, or enough time has elapsed, the batch of messages is sent to the Pub/Sub service.\n\nPublishResult.Get() doesn\u0027t wake up the background goroutine to flush the buffered messages. In other words, this res.Get() will block the execution goroutine until the pubsub thread wakes up and performs the flush or the context is timed out.\n\nThis will likely add some latencies to CV.endRun(). I\u0027m not sure what the latencies will be. It may be critical or negligible.\n\nAlternatively, we could create per-Run topic, and endRun() calls topic.Stop() to wake up the flush goroutine immediately. A caveat is that it can possibly cause pubsub to throttle the incoming requests from CV.\n\nfrom https://pkg.go.dev/cloud.google.com/go/pubsub#Client.Topic\n\u003e\u003e Avoid creating many Topic instances if you use them to publish.\n\nI believe that the intent of the above advice is to minimize # of RPCs called to pubsub. If a single appengine instance ended too many Runs in a short period of time, pubsub may throttle the incoming traffic. At this moment, nothing is clear and the above theories are based on my guesses. Let\u0027s try with this res.Get(), and we can see the processing delay of endRun() is reasonable, and make a more scalable solution, if things were worse than expected?\n\nWDYT?",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "6ad10b33815f568a724409e544f4a5cf9c16db76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
