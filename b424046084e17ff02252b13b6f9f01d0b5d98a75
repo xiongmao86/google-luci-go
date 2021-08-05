@@ -16,6 +16,40 @@
       "message": "my previous assumption that a stream name is a valid url appears to be wrong. In the latest PS, I have loosen the restriction to a valid url scheme only without checking whether the path has valid url path syntax. https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3068418/1..3 is the fix. PTAL.",
       "revId": "b424046084e17ff02252b13b6f9f01d0b5d98a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4477df60_41645303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-05T00:05:45Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b424046084e17ff02252b13b6f9f01d0b5d98a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9921a3d_25b91a72",
+        "filename": "luciexe/host/buildmerge/util_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-05T00:05:45Z",
+      "side": 1,
+      "message": "worth adding a test for the oddball relative URL you encountered which caused the revert?",
+      "revId": "b424046084e17ff02252b13b6f9f01d0b5d98a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
