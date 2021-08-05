@@ -107,3 +107,5 @@ export const BUILD_STATUS_COLOR_MAP = Object.freeze({
 });
 
 export const ARTIFACT_LENGTH_LIMIT = 50000;
+
+export const POTENTIALLY_EXPIRED = Symbol('POTENTIALLY_EXPIRED');
