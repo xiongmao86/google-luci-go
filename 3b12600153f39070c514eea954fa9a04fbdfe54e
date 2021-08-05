@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2beacf7_9465a306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-05T00:46:45Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "3b12600153f39070c514eea954fa9a04fbdfe54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6786b25_b0594bde",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-05T00:46:45Z",
+      "side": 1,
+      "message": "I think we\u0027ll only be able to do this once `led launch` does CreateBuild, unfortunately.",
+      "revId": "3b12600153f39070c514eea954fa9a04fbdfe54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed8623bf_b576c587",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-05T00:46:45Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "b329f6fb_02a7df09",
+      "revId": "75f5b0354c52735e8f904bc9e0d3eb9bd90c68dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16006f8e_7333ff39",
