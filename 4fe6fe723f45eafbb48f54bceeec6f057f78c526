@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b9ae4e_4bd1803c",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-06T00:59:25Z",
+      "side": 1,
+      "message": "In other examples, this was \"templates\" but it wasn\u0027t loading the index.html when that was the given path.",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "4fe6fe723f45eafbb48f54bceeec6f057f78c526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81a4891_22b0c57e",
+        "filename": "auth_service/services/frontend/templates/includes/base.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-06T00:59:25Z",
+      "side": 1,
+      "message": "Previously this was /static/css/bootstrap.min.css but it wouldn\u0027t load the css file",
+      "range": {
+        "startLine": 8,
+        "startChar": 16,
+        "endLine": 8,
+        "endChar": 46
+      },
+      "revId": "4fe6fe723f45eafbb48f54bceeec6f057f78c526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
