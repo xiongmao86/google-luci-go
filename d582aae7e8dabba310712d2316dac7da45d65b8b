@@ -68,6 +68,29 @@
       },
       "revId": "d582aae7e8dabba310712d2316dac7da45d65b8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4a0c93_ae3426ee",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-06T00:23:30Z",
+      "side": 1,
+      "message": "nit nit: I would just do \n\n```\nproj :\u003d id.LUCIProject()\nreturn fmt.Sprintf(\"projects/%s/runs/%s\", proj, string(id[len(proj)+1:]))\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "d582aae7e8dabba310712d2316dac7da45d65b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
