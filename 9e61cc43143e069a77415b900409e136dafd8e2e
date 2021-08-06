@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400c2c5e_c4191314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-06T00:18:22Z",
+      "side": 1,
+      "message": "You may also wanna add it here https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cli/ls.go;l\u003d97-102;drc\u003d6ba3220eaf6dafba9637abffdd05408959db5a72 and here https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cli/add.go;l\u003d93-98;drc\u003d6ba3220eaf6dafba9637abffdd05408959db5a72",
+      "revId": "9e61cc43143e069a77415b900409e136dafd8e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
