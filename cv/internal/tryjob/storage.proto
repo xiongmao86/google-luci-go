@@ -1,0 +1,116 @@
+// Copyright 2021 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package cv.internal.tryjob;
+
+option go_package = "go.chromium.org/luci/cv/internal/tryjob;tryjob";
+
+import "google/protobuf/timestamp.proto";
+
+import "go.chromium.org/luci/buildbucket/proto/builder.proto";
+import "go.chromium.org/luci/buildbucket/proto/common.proto";
+
+import "go.chromium.org/luci/cv/api/recipe/v1/cq.proto";
+
+// Definition defines what a Tryjob should do.
+//
+// It must be sufficient to trigger a new tryjob.
+message Definition {
+  oneof backend {
+    // For buildbucket, it's just a builder.
+    Buildbucket buildbucket = 1;
+  }
+
+  message Buildbucket {
+    string host = 1;
+    buildbucket.v2.BuilderID builder = 2;
+  }
+}
+
+// Status is a high level status of a Tryjob from CV implementation PoV.
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+
+  // PENDING means TryJob is being triggered by CV.
+  //
+  // *may* not yet have an external ID.
+  // *must* have no Result.
+  PENDING = 1;
+
+  // TRIGGERED means tryjob was triggered.
+  //
+  // *must* have an External ID.
+  // *may* have been triggered by not CV but another user, service, etc.
+  // *may* have a Result, but the Result may change in the future.
+  TRIGGERED = 2;
+
+  // ENDED is a completed tryjob. Final status.
+  //
+  // *must* have an External ID.
+  // *must* have a Result.
+  ENDED = 3;
+  // CANCELLED is Tryjob cancelled bny CV. Final status.
+  //
+  // *must* have an External ID.
+  // *must* have no Result.
+  CANCELLED = 4;
+  // ABANDONED is tryjob which didn't actually happen. Final state.
+  //
+  // *must* have no Result.
+  // *must* have no External ID.
+  //
+  // This status is an implementation detail of CV, used for Tryjobs which
+  // weren't actually triggered.
+  ABANDONED = 5;
+}
+
+// Result of a Tryjob.
+//
+// It's interpreted by the Run Manager.
+message Result {
+  // Next tag: 5.
+
+  // Status of the Result. If unspecified, it means tryjob isn't yet ended.
+  Status status = 1;
+  enum Status {
+    RESULT_STATUS_UNSPECIFIED = 0;
+    SUCCEEDED = 1;
+    FAILED_PERMANENTLY = 2;
+    // TODO(crbug/1227363): consider removing transiency aspect if possible.
+    FAILED_TRANSIENTLY = 3;
+  }
+
+  // When the tryjob was created in the external system.
+  //
+  // This is used by CV to determine if tryjob is fresh enough to be used to
+  // verify a Run.
+  google.protobuf.Timestamp create_time = 2;
+
+  // Output is a rich result of a tryjob.
+  //
+  // It's typically set by LUCI recipes.
+  cq.recipe.Output output = 3;
+
+  // Backend houses backend-specific output.
+  oneof backend {
+    Buildbucket buildbucket = 4;
+  }
+
+  message Buildbucket {
+    int64 id = 1;
+    buildbucket.v2.Status status = 2;
+  }
+}
