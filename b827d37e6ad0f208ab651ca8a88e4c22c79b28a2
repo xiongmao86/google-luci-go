@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d7bd26_ac210c23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T21:43:01Z",
+      "side": 1,
+      "message": "Thank you for good feedback. PTAL again my responses. If we agree there, then i\u0027ll actually go ahead and update the CL.",
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28e6e0d0_3ce0120e",
@@ -49,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fc29941_480bd332",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T21:43:01Z",
+      "side": 1,
+      "message": "Yes!\n\nWhen CL is updated, we\u0027ll send batchnotify to Tryjob Manager, too,\nat which point it has to find all relevant tryjobs that may need cancellation.\n\nThat said, I\u0027ve just realized that this may result is too many tryjobs being found. For efficiency, we probably need to stick here CL + earliest equivalent patchset, so I\u0027ll comment it out + add a TODO for now.",
+      "parentUuid": "56cbabd5_10c26ff2",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c72b6bb_3ec41be1",
         "filename": "cv/internal/tryjob/model.go",
         "patchSetId": 3
@@ -84,6 +125,30 @@
       "side": 1,
       "message": "Doesn\u0027t this refer to the current instance of the service? E.g. luci-change-verifier.appspot.com vs luci-change-verifier-dev.appspot.com ? I.e. both could trigger tryjobs in the same builder, TriggeredByCV would be true only for those builds this instance knows to have triggered.",
       "parentUuid": "3c72b6bb_3ec41be1",
+      "range": {
+        "startLine": 67,
+        "startChar": 28,
+        "endLine": 67,
+        "endChar": 45
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7ae8e9_6d09082c",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T21:43:01Z",
+      "side": 1,
+      "message": "Roberto is correct.\nIf I change \"CV instance\" to \"CV host\", is this clearer?\n\n// TriggeredByCV is true if this CV host has triggered this tryjob.\n//\n// For example, this CV host is\n//  \"luci-change-verifier.appspot.com\",\n// but the tryjob was triggered by the\n//   \"luci-change-verifier-dev\", \n// then TriggeredByCV is false.",
+      "parentUuid": "c982d2cc_3415fa36",
       "range": {
         "startLine": 67,
         "startChar": 28,
@@ -165,6 +230,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85144b6d_c5dd2243",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T21:43:01Z",
+      "side": 1,
+      "message": "Cancelled by users \u003d\u003e \n  tryjob.Status \u003d ENDED\n  tryjob.Result.Status \u003d FAILED_*\n    probably start with FAILED_TRANSIENT. However, there are requests to actually handle such cases differently when trooper manually cancels 100s of build due to a large backlog. So, this may be extended.\n\n\nNote that the trade off I had here is either:\n (0) [proposed for CV] \n    * keep status relevant to the Run verification inside tryjob.Result.Status\n    * keep tryjob.Status only for management of tryjob lifetime (ie trigger/wait/cancel)\n (1) [alternative, used by CQDaemon] combine both in tryjob.Status\n\nI chose (0) because I imagine it to be cleaner than CQDaemon\u0027s approach (1).",
+      "parentUuid": "1d08a3cc_d3992300",
+      "range": {
+        "startLine": 65,
+        "startChar": 25,
+        "endLine": 65,
+        "endChar": 42
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3713c32a_5eaeab3d",
         "filename": "cv/internal/tryjob/storage.proto",
         "patchSetId": 3
@@ -176,6 +265,30 @@
       "writtenOn": "2021-08-06T20:27:41Z",
       "side": 1,
       "message": "nit about the word \"ABANDONED\" is it used for consistency with something else?\nOtherwise is it meant to imply that the tryjob was pending, but never moved to triggered? \nIntuitively ABANDONED suggests to me that something started but we stopped caring about it, so I feel that it clashes with CANCELLED. \nWould any of UNTRIGGERED/TIMED_OUT/UNSTARTED/STALE be better options?",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 11
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "825b06b2_41e2645a",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T21:43:01Z",
+      "side": 1,
+      "message": "Not for consistency. I like the UNTRIGGERED actually.\n\nTHe exact logic I had in mind is:\n1. Run Manager decides that it needs to trigger a builder X\n2. Run manager transactionally creates a new Tryjob entity \u0026\u0026 schedules TQ task to Tryjob Manager to actually schedule new build\n3. Tryjob manager may end up not doing this for some reason.\n\n\naaaaaannnddd I\u0027ve just realized that we need to somehow record the reason in (3) above. For example, if builder doesn\u0027t exist, we must eventually explain this to users.\n\nYiwei, do you have opinions?",
+      "parentUuid": "3713c32a_5eaeab3d",
       "range": {
         "startLine": 77,
         "startChar": 2,
