@@ -16,6 +16,283 @@
       "message": "This is a minimal datastore cl, when /snapshot/:ID is hit it will output json of the snapshot requested.",
       "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e4bd0d_94f0c951",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-06T00:37:51Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix. Also better to move it into a \"impl/model\" package or something like that.",
+      "parentUuid": "0fe806ac_e388d43a",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504125ee_b9c0321d",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-06T00:37:51Z",
+      "side": 1,
+      "message": "Struct comments should go before \"type Name struct\" and start with \"AuthDBSnapshot is a ...\". https://github.com/golang/go/wiki/CodeReviewComments#comment-sentences",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c15e28_73240f49",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-06T00:37:51Z",
+      "side": 1,
+      "message": "gae:\"$kind,AuthDBSnapshot\"\n\nIt sets a default. Then you don\u0027t need to specify it in GetAuthDBSnapshot.",
+      "range": {
+        "startLine": 27,
+        "startChar": 14,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c48d4b_796f4ed9",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-06T00:37:51Z",
+      "side": 1,
+      "message": "gae:\"auth_db_deflated,noindex\"",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0423c78b_8c79eb13",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-06T00:37:51Z",
+      "side": 1,
+      "message": "Does this field exist?",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e02b76c6_1eb541a2",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-06T00:37:51Z",
+      "side": 1,
+      "message": "gae:\"auth_db_sha256,noindex\"\n\nThis is what \"indexed\u003dFalse\" translates to https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/auth_service/replication.py;l\u003d99?q\u003dAuthDBSnapshot%20lang:py\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295a518d_5d301987",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-06T00:37:51Z",
+      "side": 1,
+      "message": "it should be just context.Context.\n\n*router.Context is part of HTTP routing library, it should not be used here (which is essentially a model layer)",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c894cc32_8ef5025d",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-06T00:37:51Z",
+      "side": 1,
+      "message": "This publicly exported function should have a comment.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87f22c1_70ebc691",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-06T00:37:51Z",
+      "side": 1,
+      "message": "why is it in \"backend\"?\n\nI have a feeling you may be misunderstanding what is meant by \"frontend\" and \"backend\" here. \n\n\"frontend\" is a process that handles requests directly coming from clients (web browser, API clients, etc).\n\n\"backend\" is a process that handles internal requests from other parts of the service, such as task queue tasks, cron invocations, etc.",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b42759_8610d7ec",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-06T00:37:51Z",
+      "side": 1,
+      "message": "I assume this is temporary, since the result of such marshalling is different from what Python code does.",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b57d560_217e5a6e",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-06T00:37:51Z",
+      "side": 1,
+      "message": "is repetition of \"logging.Infof(ctx.Context, \"err: %v\", err)\" not bothering you? Also errors should be reporter at either Errorf or Warningf level.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c7f6be_373f5109",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-06T00:37:51Z",
+      "side": 1,
+      "message": "This code is not safe to deploy. It opens all our groups (which include various internal names etc.) to open internet, since this endpoint is not doing any authentication or authorization.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 76
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
