@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c712e4db_43220b53",
+        "filename": "milo/frontend/resultui/src/context/build_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-06T02:56:05Z",
+      "side": 1,
+      "message": "I prefer using a generic one because this tag will be applied to other resources as well. (e.g. artifacts, test results).",
+      "parentUuid": "c67d74b7_9e301fbf",
+      "range": {
+        "startLine": 191,
+        "startChar": 26,
+        "endLine": 191,
+        "endChar": 45
+      },
+      "revId": "293fd36b5410bd4e1132b5dd5d0e94131633845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a49683f3_607c4d79",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec84e5c_22464e07",
+        "filename": "milo/frontend/resultui/src/libs/constants.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-06T02:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a49683f3_607c4d79",
+      "range": {
+        "startLine": 111,
+        "startChar": 13,
+        "endLine": 111,
+        "endChar": 32
+      },
+      "revId": "293fd36b5410bd4e1132b5dd5d0e94131633845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6890593a_6a5cacb8",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-08-06T00:55:18Z",
       "side": 1,
       "message": "Is it possible to check the error code here, so we don\u0027t have to add the tag?",
+      "range": {
+        "startLine": 119,
+        "startChar": 44,
+        "endLine": 119,
+        "endChar": 51
+      },
+      "revId": "293fd36b5410bd4e1132b5dd5d0e94131633845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c331e377_a5385094",
+        "filename": "milo/frontend/resultui/src/pages/build_page/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-06T02:56:05Z",
+      "side": 1,
+      "message": "It\u0027s possible but that doesn\u0027t play very nicely with error wrappers. We will need to depends on the internal structure of the wrapping error here.",
+      "parentUuid": "6890593a_6a5cacb8",
       "range": {
         "startLine": 119,
         "startChar": 44,
