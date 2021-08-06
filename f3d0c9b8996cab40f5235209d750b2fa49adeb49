@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e485b68_ef5638d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-06T00:41:56Z",
+      "side": 1,
+      "message": "Also this needs a unit test. At least replication.go. Not because it is a particularly difficult code, but to get into habit of writing tests and starting with something small.\n\nThe datastore library we are using have a in-memory implementation for unit tests. Here\u0027s an example https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gce/appengine/model/model_test.go;l\u003d37?q\u003d%22memory.Use%22%20lang:go\u0026ss\u003dchromium\u0026start\u003d11 (more can be found by searching for \"memory.Use\").",
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9e4bd0d_94f0c951",
