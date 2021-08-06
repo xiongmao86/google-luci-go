@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023ec440_3568a2b9",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T01:51:46Z",
+      "side": 1,
+      "message": "Also, Sorted",
+      "revId": "898b725a1a49393fcde5944026e7ff8c1ebbfb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffcca77f_55ecd87c",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T01:51:46Z",
+      "side": 1,
+      "message": "this will be useful for tryjob cancelation \u0026\u0026 for tracking of active tryjobs for monitoring.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "898b725a1a49393fcde5944026e7ff8c1ebbfb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac2c13f_9a5de22d",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T01:51:46Z",
+      "side": 1,
+      "message": "this is important when canceling tryjobs, since CV shouldn\u0027t cancel tryjobs it didn\u0027t create.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 19
+      },
+      "revId": "898b725a1a49393fcde5944026e7ff8c1ebbfb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4938e48f_52fbf69d",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T01:51:46Z",
+      "side": 1,
+      "message": "In CQ, I called this \"RequiredBuild\" (but I meant it as RequiredBuildER\")\nThis type is frequently used a map key and in tests.\n\nBy abstracting out backend, we\u0027ll definitely need helpers to avoid insanity of typing this:\n\nDefinition { Backend: \u0026Definition_Buildbucket_{ buildbucket: \u0026Definition_Buildbucket{\n  Host: \"boo\"\n  Builder: \u0026bbpb.BuilderID{\n    Project: ...\n    Bucket: ....\n    Builder: ...\n  }\n}}}\n\nAdditionally, in CQ this is often used as a key in a map. I think we\u0027ll also need this in CV. But a proto struct can\u0027t be used in a Go map 😞\nSo, yet more boilerplate ahead, e.g. via .Key() string\n\n\nThere another approach:\n\n// Schmea:\n//  \u003cbackend\u003e/\u003cstuff\u003e\n// e.g.\n//  buildbucket/host/project/bucket/builder\ntypedef Definition string\n\nThis is definitely more concise, works in maps out of the box, and is actually faster to (de)serialize. However, it\u0027s less flexible and must be backwards compatible at all times (unlike Key() method, which can be evolved as needed, since the Keys() should never be saved to DS).\nOne example of when this flexibility may be needed is iff we decide to allow adding custom Build input properties as part of CV config.\n\nWDYT?",
+      "revId": "898b725a1a49393fcde5944026e7ff8c1ebbfb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
