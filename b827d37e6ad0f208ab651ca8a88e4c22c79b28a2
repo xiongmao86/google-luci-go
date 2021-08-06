@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e56744a_2bb95443",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-06T22:37:35Z",
+      "side": 1,
+      "message": "yep, that\u0027s my follow-up question and also what we wrote on the design doc which I completely forget.",
+      "parentUuid": "8fc29941_480bd332",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c72b6bb_3ec41be1",
@@ -276,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a629366_ff2ec974",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-06T22:37:35Z",
+      "side": 1,
+      "message": "\u003e Cancelled by users \u003d\u003e \n\u003e   tryjob.Status \u003d ENDED\n\u003e   tryjob.Result.Status \u003d FAILED_*\n\u003e     probably start with FAILED_TRANSIENT. However, there are requests to actually handle such cases differently when trooper manually cancels 100s of build due to a large backlog. So, this may be extended.\n\nAck\n \n\u003e Note that the trade off I had here is either:\n\u003e  (0) [proposed for CV] \n\u003e     * keep status relevant to the Run verification inside tryjob.Result.Status\n\u003e     * keep tryjob.Status only for management of tryjob lifetime (ie trigger/wait/cancel)\n\u003e  (1) [alternative, used by CQDaemon] combine both in tryjob.Status\n\u003e \n\u003e I chose (0) because I imagine it to be cleaner than CQDaemon\u0027s approach (1).\n\nlgtm and also it\u0027s really nice that we have separate status for run verification which decouples RM from the bb build status.",
+      "parentUuid": "85144b6d_c5dd2243",
+      "range": {
+        "startLine": 65,
+        "startChar": 25,
+        "endLine": 65,
+        "endChar": 42
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3713c32a_5eaeab3d",
@@ -313,6 +361,30 @@
       "side": 1,
       "message": "Not for consistency. I like the UNTRIGGERED actually.\n\nTHe exact logic I had in mind is:\n1. Run Manager decides that it needs to trigger a builder X\n2. Run manager transactionally creates a new Tryjob entity \u0026\u0026 schedules TQ task to Tryjob Manager to actually schedule new build\n3. Tryjob manager may end up not doing this for some reason.\n\n\naaaaaannnddd I\u0027ve just realized that we need to somehow record the reason in (3) above. For example, if builder doesn\u0027t exist, we must eventually explain this to users.\n\nYiwei, do you have opinions?",
       "parentUuid": "3713c32a_5eaeab3d",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 11
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "258db66d_a61a2b07",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-06T22:37:35Z",
+      "side": 1,
+      "message": "The naming I had in mind before was `ABORTED` but I didn\u0027t make the comment because I think it might just be marginally better than `ABANDONED` because lexically, it means abandon before mature. However, in CQD, I think aborted is referred as cancelled in the context here.\n\n`UNTRIGGERED` actually sgtm since it\u0027s very explicit.",
+      "parentUuid": "825b06b2_41e2645a",
       "range": {
         "startLine": 77,
         "startChar": 2,
