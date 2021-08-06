@@ -141,6 +141,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3713c32a_5eaeab3d",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-06T20:27:41Z",
+      "side": 1,
+      "message": "nit about the word \"ABANDONED\" is it used for consistency with something else?\nOtherwise is it meant to imply that the tryjob was pending, but never moved to triggered? \nIntuitively ABANDONED suggests to me that something started but we stopped caring about it, so I feel that it clashes with CANCELLED. \nWould any of UNTRIGGERED/TIMED_OUT/UNSTARTED/STALE be better options?",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 11
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb11fc7f_845e2b81",
         "filename": "cv/internal/tryjob/storage.proto",
         "patchSetId": 3
