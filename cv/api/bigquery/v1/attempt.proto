@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package bigquery;
+package cv.bigquery;
 
 option go_package = "go.chromium.org/luci/cv/api/bigquery/v1;bigquery";
 

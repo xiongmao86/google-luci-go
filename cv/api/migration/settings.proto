@@ -15,7 +15,7 @@
 
 syntax = "proto3";
 
-package migration;
+package cv.migration;
 
 option go_package = "go.chromium.org/luci/cv/api/migration;migrationpb";
 

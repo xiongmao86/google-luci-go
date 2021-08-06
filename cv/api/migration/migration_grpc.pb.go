@@ -75,7 +75,7 @@ func NewMigrationClient(cc grpc.ClientConnInterface) MigrationClient {
 
 func (c *migrationClient) ReportVerifiedRun(ctx context.Context, in *ReportVerifiedRunRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, "/migration.Migration/ReportVerifiedRun", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/cv.migration.Migration/ReportVerifiedRun", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -84,7 +84,7 @@ func (c *migrationClient) ReportVerifiedRun(ctx context.Context, in *ReportVerif
 
 func (c *migrationClient) FetchRunStatus(ctx context.Context, in *FetchRunStatusRequest, opts ...grpc.CallOption) (*FetchRunStatusResponse, error) {
 	out := new(FetchRunStatusResponse)
-	err := c.cc.Invoke(ctx, "/migration.Migration/FetchRunStatus", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/cv.migration.Migration/FetchRunStatus", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -93,7 +93,7 @@ func (c *migrationClient) FetchRunStatus(ctx context.Context, in *FetchRunStatus
 
 func (c *migrationClient) PostGerritMessage(ctx context.Context, in *PostGerritMessageRequest, opts ...grpc.CallOption) (*PostGerritMessageResponse, error) {
 	out := new(PostGerritMessageResponse)
-	err := c.cc.Invoke(ctx, "/migration.Migration/PostGerritMessage", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/cv.migration.Migration/PostGerritMessage", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -102,7 +102,7 @@ func (c *migrationClient) PostGerritMessage(ctx context.Context, in *PostGerritM
 
 func (c *migrationClient) FetchActiveRuns(ctx context.Context, in *FetchActiveRunsRequest, opts ...grpc.CallOption) (*FetchActiveRunsResponse, error) {
 	out := new(FetchActiveRunsResponse)
-	err := c.cc.Invoke(ctx, "/migration.Migration/FetchActiveRuns", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/cv.migration.Migration/FetchActiveRuns", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -111,7 +111,7 @@ func (c *migrationClient) FetchActiveRuns(ctx context.Context, in *FetchActiveRu
 
 func (c *migrationClient) ReportUsedNetrc(ctx context.Context, in *ReportUsedNetrcRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, "/migration.Migration/ReportUsedNetrc", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/cv.migration.Migration/ReportUsedNetrc", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -120,7 +120,7 @@ func (c *migrationClient) ReportUsedNetrc(ctx context.Context, in *ReportUsedNet
 
 func (c *migrationClient) ReportTryjobs(ctx context.Context, in *ReportTryjobsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, "/migration.Migration/ReportTryjobs", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/cv.migration.Migration/ReportTryjobs", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -219,7 +219,7 @@ func _Migration_ReportVerifiedRun_Handler(srv interface{}, ctx context.Context, 
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/migration.Migration/ReportVerifiedRun",
+		FullMethod: "/cv.migration.Migration/ReportVerifiedRun",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MigrationServer).ReportVerifiedRun(ctx, req.(*ReportVerifiedRunRequest))
@@ -237,7 +237,7 @@ func _Migration_FetchRunStatus_Handler(srv interface{}, ctx context.Context, dec
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/migration.Migration/FetchRunStatus",
+		FullMethod: "/cv.migration.Migration/FetchRunStatus",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MigrationServer).FetchRunStatus(ctx, req.(*FetchRunStatusRequest))
@@ -255,7 +255,7 @@ func _Migration_PostGerritMessage_Handler(srv interface{}, ctx context.Context, 
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/migration.Migration/PostGerritMessage",
+		FullMethod: "/cv.migration.Migration/PostGerritMessage",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MigrationServer).PostGerritMessage(ctx, req.(*PostGerritMessageRequest))
@@ -273,7 +273,7 @@ func _Migration_FetchActiveRuns_Handler(srv interface{}, ctx context.Context, de
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/migration.Migration/FetchActiveRuns",
+		FullMethod: "/cv.migration.Migration/FetchActiveRuns",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MigrationServer).FetchActiveRuns(ctx, req.(*FetchActiveRunsRequest))
@@ -291,7 +291,7 @@ func _Migration_ReportUsedNetrc_Handler(srv interface{}, ctx context.Context, de
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/migration.Migration/ReportUsedNetrc",
+		FullMethod: "/cv.migration.Migration/ReportUsedNetrc",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MigrationServer).ReportUsedNetrc(ctx, req.(*ReportUsedNetrcRequest))
@@ -309,7 +309,7 @@ func _Migration_ReportTryjobs_Handler(srv interface{}, ctx context.Context, dec 
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/migration.Migration/ReportTryjobs",
+		FullMethod: "/cv.migration.Migration/ReportTryjobs",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MigrationServer).ReportTryjobs(ctx, req.(*ReportTryjobsRequest))
@@ -321,7 +321,7 @@ func _Migration_ReportTryjobs_Handler(srv interface{}, ctx context.Context, dec 
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var Migration_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "migration.Migration",
+	ServiceName: "cv.migration.Migration",
 	HandlerType: (*MigrationServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
