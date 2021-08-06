@@ -16,6 +16,24 @@
       "message": "looks okay. My only concern is that storing all Tryjobs inside Run entity would hit size limit for datastore entity if the Tryjob has numerous # of Tryjobs and less efficient because they are loaded every time even if it\u0027s not needed.\n\nSo after some basic calculation, each Tryjob message should be ~100 bytes so it means each Run should support 50K Tryjobs in theory assuming we leave 0.5 MiB for Tryjobs and another 0.5 MiB for other data.",
       "revId": "e02202f8e9b6d586ab06c64ce5f7b05f4a59113d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a55225ba_3a062527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T21:49:23Z",
+      "side": 1,
+      "message": "Thanks for checking this! I disagree with 100b estimate. I think in the bad cases of ab(using) Result we can easily end up with 500b, and iff the same bad recipe is used across most CQ builders, this will not be an isolated fluke.\n\nStill, this leaves us with 10k tryjobs for 0.5MiB *uncompressed*, but we have auto-compression above 16K \u0026\u0026 this will be highly compressible data. So, I think we\u0027ll be fine. And if really necessary, we can stick this into RunTryjobs entities in the future.\n\nRegardless, it\u0027s a good idea to hard-limit max # of tryjobs, so I\u0027ll add a constant.",
+      "parentUuid": "999609bc_dd50e69f",
+      "revId": "e02202f8e9b6d586ab06c64ce5f7b05f4a59113d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
