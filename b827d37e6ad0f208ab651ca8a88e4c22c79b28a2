@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28e6e0d0_3ce0120e",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-06T19:00:22Z",
+      "side": 1,
+      "message": "TryjobKind",
+      "range": {
+        "startLine": 32,
+        "startChar": 21,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56cbabd5_10c26ff2",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-06T19:00:22Z",
+      "side": 1,
+      "message": "Remind me what is CL needed for? Tryjob Cancellation?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c72b6bb_3ec41be1",
         "filename": "cv/internal/tryjob/model.go",
         "patchSetId": 3
@@ -42,6 +88,52 @@
         "startChar": 4,
         "endLine": 57,
         "endChar": 66
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d08a3cc_d3992300",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-06T19:00:22Z",
+      "side": 1,
+      "message": "What will be that status of non-CV-triggered Tryjobs that is getting cancelled by users?",
+      "range": {
+        "startLine": 65,
+        "startChar": 25,
+        "endLine": 65,
+        "endChar": 42
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e90a80c_b49cfcb4",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-06T19:00:22Z",
+      "side": 1,
+      "message": "by",
+      "range": {
+        "startLine": 65,
+        "startChar": 35,
+        "endLine": 65,
+        "endChar": 38
       },
       "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

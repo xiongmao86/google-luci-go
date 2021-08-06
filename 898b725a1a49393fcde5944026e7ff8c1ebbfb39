@@ -97,6 +97,24 @@
       "parentUuid": "4938e48f_52fbf69d",
       "revId": "898b725a1a49393fcde5944026e7ff8c1ebbfb39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c57f0349_73c0eabb",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-06T19:00:22Z",
+      "side": 1,
+      "message": "proto typed definition +1 as it is less likely we regret this decision in the future, although it means slightly more verbose and less efficient. I think this is the exact situation with mode where it is an plain string now and it is likely to be a multidimensional struct in the future.",
+      "parentUuid": "a36c58d0_6292efee",
+      "revId": "898b725a1a49393fcde5944026e7ff8c1ebbfb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
