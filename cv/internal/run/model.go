@@ -90,17 +90,17 @@ type Run struct {
 	CLs common.CLIDs `gae:",noindex"`
 	// Options are Run-specific additions on top of LUCI project config.
 	Options *Options
-	// Submission is the current state of Run Submission.
+	// Submission is the state of Run Submission.
 	//
 	// If set, Submission is in progress or has completed.
 	Submission *Submission
 
+	// Tryjobs is the state of the Run tryjobs.
+	Tryjobs *Tryjobs
+
 	// LatestCLsRefresh is the latest time when Run Manager scheduled async
 	// refresh of CLs.
 	LatestCLsRefresh time.Time `gae:",noindex"`
-
-	// TODO(yiwzhang): Define
-	//  * RemainingTryjobQuota: Run-level Tryjob quota.
 
 	// CQAttemptKey is what CQDaemon exports to BigQuery as Attempt's key.
 	//
