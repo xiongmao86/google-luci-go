@@ -1,0 +1,50 @@
+{{define "title"}}LUCI Change Verifier{{end}}
+
+{{define "head"}}
+<style type="text/css">
+#runs-table {
+  table-layout: fixed;
+}
+#runs-table td.long {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+</style>
+
+{{end}}
+
+{{define "content"}}
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item active">Recent Runs</li>
+</ol>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-12">
+      <table class="table" id="runs-table">
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th style="width: 160px;">Running</th>
+            <th style="width: 160px;">Scheduled</th>
+            <th style="width: 160px;">Waiting</th>
+            <th style="width: 160px;">Paused</th>
+          </tr>
+        </thead>
+        <tbody>
+       <tr>
+         <td>Hello</td>
+         <td>Sweet</td>
+         <td>Doggone</td>
+         <td>Funky</td>
+         <td>World!</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{{end}}
