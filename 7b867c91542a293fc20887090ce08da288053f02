@@ -33,6 +33,52 @@
       "message": "New: added CreateTime to Tryjob.\n\nThis is useful for instrumentation of the Tryjob Manager operation by measuring delay between Run\u0027s need to trigger a new tryjob AND tryjob actually being triggered.\n\nThe name .CreateTime .UpdateTime is chosen for consistency with other entities in CV. However, the \"NOTE\" in comment won\u0027t be shown in code review, so I\u0027m afraid this may still be accidentally mis-used. Should I rename this to:\n  EntityCreateTime\n  EntityUpdateTime\nor keep as is and expect .CreateTime to only ever be checked on .Result (as intended)?",
       "revId": "7b867c91542a293fc20887090ce08da288053f02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e917f1_8cff79cc",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-06T23:56:30Z",
+      "side": 1,
+      "message": "Let\u0027s say that\n1) a try job was triggered, and\n2) then cancelled before completion.\n\nThen, job.Result \u003d\u003d Result{Status: Unknown} at (1), and\njob.Result \u003d\u003d nil at (2)?\n\n(This question is just for curiosity)",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "7b867c91542a293fc20887090ce08da288053f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d9099a9_7726f6cc",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-06T23:56:30Z",
+      "side": 1,
+      "message": "My understanding is that \"liklely not good\" is possibly reasons of the failed_permanently. IIUC, I\u0027d show these statements to represent the immediate meaning and consequence of theses enum values first, and then use the possible reasons following.\n\ne.g.,\n\n// FAILED_PERMANENTLY means that the tryjob failed due to a permanent failure, and CV wont retry it.\n// This typically indicates that the Run\u0027s CLs are most likely not good, and a new patchset is likely required before a new tryjob is triggered.\nFAILED_PERMANENTLY \u003d 3;",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "7b867c91542a293fc20887090ce08da288053f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
