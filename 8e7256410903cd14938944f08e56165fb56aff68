@@ -16,6 +16,24 @@
       "message": "Have you tried running it locally?",
       "revId": "8e7256410903cd14938944f08e56165fb56aff68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c5eed0_74279147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-06T00:53:09Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve tried running it locally. It works locally but it wouldn\u0027t work before when I had the templatePath set to \"templates\" so I changed it to the relative path that it shows now.",
+      "parentUuid": "b03f63f5_4017013c",
+      "revId": "8e7256410903cd14938944f08e56165fb56aff68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
