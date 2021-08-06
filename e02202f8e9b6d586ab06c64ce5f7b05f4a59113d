@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999609bc_dd50e69f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-06T20:05:15Z",
+      "side": 1,
+      "message": "looks okay. My only concern is that storing all Tryjobs inside Run entity would hit size limit for datastore entity if the Tryjob has numerous # of Tryjobs and less efficient because they are loaded every time even if it\u0027s not needed.\n\nSo after some basic calculation, each Tryjob message should be ~100 bytes so it means each Run should support 50K Tryjobs in theory assuming we leave 0.5 MiB for Tryjobs and another 0.5 MiB for other data.",
+      "revId": "e02202f8e9b6d586ab06c64ce5f7b05f4a59113d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
