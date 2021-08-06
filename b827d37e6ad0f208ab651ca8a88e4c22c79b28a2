@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3efe271e_6112d144",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-06T21:58:14Z",
+      "side": 1,
+      "message": "I\u0027d simply say \"by CV\".\n\n1) A service can have multiple endpoints over multiple domains.\ne.g., cv.cr.api.dev and luci-change-verifier.appspot.com\n2) this is a model for a DS entity, and it\u0027s supposed to be visible within the service-instance only.\ni.e., we won\u0027t have a case, where an entity could be fetched by both cv-dev and cv.\n3) *host* and *service-instance* don\u0027t align well with cv-canary.",
+      "parentUuid": "1f7ae8e9_6d09082c",
+      "range": {
+        "startLine": 67,
+        "startChar": 28,
+        "endLine": 67,
+        "endChar": 45
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f0aac4f_b040cb59",
         "filename": "cv/internal/tryjob/storage.proto",
         "patchSetId": 3
