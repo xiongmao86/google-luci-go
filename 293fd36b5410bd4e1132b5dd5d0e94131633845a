@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67d74b7_9e301fbf",
+        "filename": "milo/frontend/resultui/src/context/build_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-06T00:55:18Z",
+      "side": 1,
+      "message": "As there are many reasons that a build may not be found (i.e. expired, or people simply got the wrong build ID/ number), I think it may be clearer if we change the tag to BUILD_NOT_FOUND instead, but it\u0027s up to you",
+      "range": {
+        "startLine": 191,
+        "startChar": 26,
+        "endLine": 191,
+        "endChar": 45
+      },
+      "revId": "293fd36b5410bd4e1132b5dd5d0e94131633845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49683f3_607c4d79",
+        "filename": "milo/frontend/resultui/src/libs/constants.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-06T00:55:18Z",
+      "side": 1,
+      "message": "I suggest adding a comment here to explain what this is (since this const is defined inside the constants.ts, which is a global file, I think it\u0027s hard to know the context)",
+      "range": {
+        "startLine": 111,
+        "startChar": 13,
+        "endLine": 111,
+        "endChar": 32
+      },
+      "revId": "293fd36b5410bd4e1132b5dd5d0e94131633845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6890593a_6a5cacb8",
+        "filename": "milo/frontend/resultui/src/pages/build_page/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-06T00:55:18Z",
+      "side": 1,
+      "message": "Is it possible to check the error code here, so we don\u0027t have to add the tag?",
+      "range": {
+        "startLine": 119,
+        "startChar": 44,
+        "endLine": 119,
+        "endChar": 51
+      },
+      "revId": "293fd36b5410bd4e1132b5dd5d0e94131633845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
