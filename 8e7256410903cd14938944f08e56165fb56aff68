@@ -34,6 +34,24 @@
       "parentUuid": "b03f63f5_4017013c",
       "revId": "8e7256410903cd14938944f08e56165fb56aff68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6efbc67a_2bfbe87f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-06T00:56:30Z",
+      "side": 1,
+      "message": "Actually, it runs but it was giving me a 404 on loading the bootstrap.min.css so I added a patch to fix that.",
+      "parentUuid": "02c5eed0_74279147",
+      "revId": "8e7256410903cd14938944f08e56165fb56aff68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
