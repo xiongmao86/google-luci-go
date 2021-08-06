@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4b4e2fa7_05396496",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T23:14:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "023ec440_3568a2b9",
+      "revId": "898b725a1a49393fcde5944026e7ff8c1ebbfb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ffcca77f_55ecd87c",
         "filename": "cv/internal/tryjob/model.go",
         "patchSetId": 1
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "well, proto is also my preference, but thanks for contemplating alternatives.\nStill, Go maps requiring custom stringificaiton is really annoying 😞\n\n\u003e \u003e we\u0027ll definitely need helpers to avoid insanity of typing this:\n\u003e Do you mean that someone will have to manually enter the value of this message in project config? \n\nNo. This is internal proto, so it\u0027ll only be typed in tests, but it\u0027ll be typed *a lot*, so we\u0027ll definitely need a helper.",
       "parentUuid": "c57f0349_73c0eabb",
+      "revId": "898b725a1a49393fcde5944026e7ff8c1ebbfb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d0c57d_2389c55b",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T23:14:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "827445b9_bc9a3094",
       "revId": "898b725a1a49393fcde5944026e7ff8c1ebbfb39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

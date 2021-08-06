@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18d6aea_de86e274",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T23:14:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28e6e0d0_3ce0120e",
+      "range": {
+        "startLine": 32,
+        "startChar": 21,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56cbabd5_10c26ff2",
@@ -207,6 +231,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01913d44_fbd8fa65",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T23:14:54Z",
+      "side": 1,
+      "message": "Good point. Done!",
+      "parentUuid": "3efe271e_6112d144",
+      "range": {
+        "startLine": 67,
+        "startChar": 28,
+        "endLine": 67,
+        "endChar": 45
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f0aac4f_b040cb59",
@@ -220,6 +268,30 @@
       "writtenOn": "2021-08-06T18:34:28Z",
       "side": 1,
       "message": "This implies that\n1) Whether a field with \"message Result\" is *set* or *unset* tells the tryjob *has* a Result.\n2) Result.Status \u003d\u003d RESULT_STATUS_UNSPECIFIED implies that the Result does exist, but the status is unset.\n\nThus, RESULT_STATUS_UNSPECIFIED represents an actual, existing status. However, this can be a bit of error prone because it can be the default value even when the Result was not set. e.g., tryjob.GetResult().GetStatus() can return RESULT_STATUS_UNSPECIFIED either the Result was unset or set but w/ RESULT_STATUS_UNSPECIFIED.\n\nAlso, this statement states that the Result may change in the future. The only reasonable status transition I can think of, with the current enum set, is from RESULT_STATUS_UNSPECIFIED to any of the rest, but the intended usage of RESULT_STATUS_UNSPECIFIED can have some flaws, as I stated above.\n\nI\u0027d recommend introducing a new enum, \"TRIGGERED\", and states that RESULT_STATUS_UNSPECIFIED should NEVER be used.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 66
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb5563e_0e0207e0",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T23:14:54Z",
+      "side": 1,
+      "message": "👍 very good point \u0026 done % used \"UNKNOWN\" instead of \"TRIGGERED\".",
+      "parentUuid": "5f0aac4f_b040cb59",
       "range": {
         "startLine": 57,
         "startChar": 4,
@@ -324,6 +396,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "403170d3_67743118",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T23:14:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e90a80c_b49cfcb4",
+      "range": {
+        "startLine": 65,
+        "startChar": 35,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3713c32a_5eaeab3d",
@@ -395,6 +491,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3753028_70cd2347",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T23:14:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "258db66d_a61a2b07",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 11
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb11fc7f_845e2b81",
@@ -408,6 +528,30 @@
       "writtenOn": "2021-08-06T18:34:28Z",
       "side": 1,
       "message": "s/external system/backend\nIt\u0027s called backend in this proto?",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 55
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0840608_c4abfb12",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-06T23:14:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb11fc7f_845e2b81",
       "range": {
         "startLine": 96,
         "startChar": 5,
