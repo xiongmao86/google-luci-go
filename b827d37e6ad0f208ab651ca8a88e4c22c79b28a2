@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c72b6bb_3ec41be1",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-06T18:34:28Z",
+      "side": 1,
+      "message": "The meaning of *this CV instance* is unclear. There is no *this CV*, as the struct is TryJob, and I don\u0027t see a field addressing the CV instance triggered this tryjob.",
+      "range": {
+        "startLine": 67,
+        "startChar": 28,
+        "endLine": 67,
+        "endChar": 45
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0aac4f_b040cb59",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-06T18:34:28Z",
+      "side": 1,
+      "message": "This implies that\n1) Whether a field with \"message Result\" is *set* or *unset* tells the tryjob *has* a Result.\n2) Result.Status \u003d\u003d RESULT_STATUS_UNSPECIFIED implies that the Result does exist, but the status is unset.\n\nThus, RESULT_STATUS_UNSPECIFIED represents an actual, existing status. However, this can be a bit of error prone because it can be the default value even when the Result was not set. e.g., tryjob.GetResult().GetStatus() can return RESULT_STATUS_UNSPECIFIED either the Result was unset or set but w/ RESULT_STATUS_UNSPECIFIED.\n\nAlso, this statement states that the Result may change in the future. The only reasonable status transition I can think of, with the current enum set, is from RESULT_STATUS_UNSPECIFIED to any of the rest, but the intended usage of RESULT_STATUS_UNSPECIFIED can have some flaws, as I stated above.\n\nI\u0027d recommend introducing a new enum, \"TRIGGERED\", and states that RESULT_STATUS_UNSPECIFIED should NEVER be used.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 66
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb11fc7f_845e2b81",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-06T18:34:28Z",
+      "side": 1,
+      "message": "s/external system/backend\nIt\u0027s called backend in this proto?",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 55
+      },
+      "revId": "b827d37e6ad0f208ab651ca8a88e4c22c79b28a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
