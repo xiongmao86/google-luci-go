@@ -16,6 +16,29 @@
       "message": "friendly ping",
       "revId": "80a3fc81d5a99b65bdae5acab19aa9f31beee736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd35996_c9c4868b",
+        "filename": "cv/internal/aggrmetrics/runs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-06T17:34:42Z",
+      "side": 1,
+      "message": "If this must be set for all cv testing w/ metrics, could this be moved inside cvtesting:SetUp()?",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 42
+      },
+      "revId": "80a3fc81d5a99b65bdae5acab19aa9f31beee736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
