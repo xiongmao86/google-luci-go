@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a627ca_ab1a90d8",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-07T00:04:53Z",
+      "side": 1,
+      "message": "Yes, exactly right.",
+      "parentUuid": "63e917f1_8cff79cc",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "7b867c91542a293fc20887090ce08da288053f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d9099a9_7726f6cc",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-08-06T23:56:30Z",
       "side": 1,
       "message": "My understanding is that \"liklely not good\" is possibly reasons of the failed_permanently. IIUC, I\u0027d show these statements to represent the immediate meaning and consequence of theses enum values first, and then use the possible reasons following.\n\ne.g.,\n\n// FAILED_PERMANENTLY means that the tryjob failed due to a permanent failure, and CV wont retry it.\n// This typically indicates that the Run\u0027s CLs are most likely not good, and a new patchset is likely required before a new tryjob is triggered.\nFAILED_PERMANENTLY \u003d 3;",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "7b867c91542a293fc20887090ce08da288053f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d83a8b5_91e4c2d0",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-07T00:04:53Z",
+      "side": 1,
+      "message": "good idea, but I can\u0027t document here consequences because consequences very much depend on Run\u0027s state and project config.\n\nFor instance,\n\n\u003e FAILED_PERMANENTLY means that the tryjob failed due to a permanent failure, and CV wont retry it.\n\nThis isn\u0027t true. CV *may* still retry it, but CV is less likely to do this than fAILED_TRANSIENTLY (see retry_config in https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#luci.cq_group)\n\nSo, I think my best take here to describe meaning.\nI\u0027m not entirely happy with FAILED_PERMANENTLY / FAILED_TRANSIENTLY,\nso better suggestions welcome. The good thing is that the *names* are internal impl. detail, so we can still rename them easily later.",
+      "parentUuid": "8d9099a9_7726f6cc",
       "range": {
         "startLine": 104,
         "startChar": 4,
