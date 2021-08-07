@@ -127,6 +127,30 @@
       },
       "revId": "7b867c91542a293fc20887090ce08da288053f02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77e71d8_3304dedb",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-07T00:10:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7d83a8b5_91e4c2d0",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "7b867c91542a293fc20887090ce08da288053f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
