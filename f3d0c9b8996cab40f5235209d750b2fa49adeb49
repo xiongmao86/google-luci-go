@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "877207fa_feb2cdaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:18:06Z",
+      "side": 1,
+      "message": "I have added a test.",
+      "parentUuid": "8e485b68_ef5638d8",
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9e4bd0d_94f0c951",
         "filename": "auth_service/impl/replication.go",
         "patchSetId": 2
@@ -49,6 +67,30 @@
       "side": 1,
       "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix. Also better to move it into a \"impl/model\" package or something like that.",
       "parentUuid": "0fe806ac_e388d43a",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84533103_d2ca3dd1",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9e4bd0d_94f0c951",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -82,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "568fb917_ec88c084",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "504125ee_b9c0321d",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58c15e28_73240f49",
@@ -105,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85c78f4_ed0b5e2f",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58c15e28_73240f49",
+      "range": {
+        "startLine": 27,
+        "startChar": 14,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59c48d4b_796f4ed9",
@@ -118,6 +208,30 @@
       "writtenOn": "2021-08-06T00:37:51Z",
       "side": 1,
       "message": "gae:\"auth_db_deflated,noindex\"",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2676e1bb_ece64622",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59c48d4b_796f4ed9",
       "range": {
         "startLine": 31,
         "startChar": 23,
@@ -153,6 +267,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09f47c84_224910dd",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:18:06Z",
+      "side": 1,
+      "message": "It exists on the first revision (id: 1829) listed here: https://pantheon.corp.google.com/datastore/entities;kind\u003dAuthDBSnapshot;ns\u003d__$DEFAULT$__/edit;key\u003d0%2F%257C14%2FAuthDBSnapshot%257C7%2Fid%253A1829?project\u003dchrome-infra-auth-dev\n\nBut not on any of the other ones. Do you think I should remove it?",
+      "parentUuid": "0423c78b_8c79eb13",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e02b76c6_1eb541a2",
         "filename": "auth_service/impl/replication.go",
         "patchSetId": 2
@@ -164,6 +302,30 @@
       "writtenOn": "2021-08-06T00:37:51Z",
       "side": 1,
       "message": "gae:\"auth_db_sha256,noindex\"\n\nThis is what \"indexed\u003dFalse\" translates to https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/auth_service/replication.py;l\u003d99?q\u003dAuthDBSnapshot%20lang:py\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c374b8_dfff328c",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e02b76c6_1eb541a2",
       "range": {
         "startLine": 36,
         "startChar": 21,
@@ -220,6 +382,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd64fe5_f8bc9844",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c894cc32_8ef5025d",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4ebcb7_316f4cb0",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "295a518d_5d301987",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f87f22c1_70ebc691",
@@ -233,6 +443,30 @@
       "writtenOn": "2021-08-06T00:37:51Z",
       "side": 1,
       "message": "why is it in \"backend\"?\n\nI have a feeling you may be misunderstanding what is meant by \"frontend\" and \"backend\" here. \n\n\"frontend\" is a process that handles requests directly coming from clients (web browser, API clients, etc).\n\n\"backend\" is a process that handles internal requests from other parts of the service, such as task queue tasks, cron invocations, etc.",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf218c4_d5655d72",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:18:06Z",
+      "side": 1,
+      "message": "I had it in backend because eventually the replication will be used with \"/internal/taskqueue/replication/\" so I put it there for now. Do you think it\u0027d be better suited in frontend?\n\nI have instead chosen to remove the handler and test the function without the need to hit the handler.",
+      "parentUuid": "f87f22c1_70ebc691",
       "range": {
         "startLine": 31,
         "startChar": 5,
@@ -268,6 +502,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6065f018_c09eb78a",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:18:06Z",
+      "side": 1,
+      "message": "Yes, this is temporary to just see the AuthDBSnapshot retrieved.",
+      "parentUuid": "51b42759_8610d7ec",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b57d560_217e5a6e",
         "filename": "auth_service/services/backend/main.go",
         "patchSetId": 2
@@ -291,6 +549,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4eb5bb8_949219c0",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:18:06Z",
+      "side": 1,
+      "message": "Yes it was, I have now removed this piece of code.",
+      "parentUuid": "7b57d560_217e5a6e",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29c7f6be_373f5109",
         "filename": "auth_service/services/backend/main.go",
         "patchSetId": 2
@@ -302,6 +584,30 @@
       "writtenOn": "2021-08-06T00:37:51Z",
       "side": 1,
       "message": "This code is not safe to deploy. It opens all our groups (which include various internal names etc.) to open internet, since this endpoint is not doing any authentication or authorization.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 76
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c320fe77_1002c401",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29c7f6be_373f5109",
       "range": {
         "startLine": 63,
         "startChar": 2,
