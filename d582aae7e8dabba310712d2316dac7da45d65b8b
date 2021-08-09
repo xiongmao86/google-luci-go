@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9169401_08588141",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-09T21:54:43Z",
+      "side": 1,
+      "message": "I don\u0027t care for the exact word, but I do care that using ExternalID in *3* places may lead to confusion which can be avoided if we use a different word here and the other two.\n\nCurrent meaning of ExternalID is the ID derived from the *external* system API.\nOTOH, here we have an ID which is entirely in CV\u0027s control.\n\nFWIW, I\u0027m open to renaming ExternalID in the other 2 places, but it has a downside in that they are already part of the datastore scheme (as field name), so it\u0027d mean baking more tech debt 😞",
+      "parentUuid": "829cbcc3_b23a5d2e",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "d582aae7e8dabba310712d2316dac7da45d65b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5635c3a5_5f647104",
         "filename": "cv/internal/common/run.go",
         "patchSetId": 1
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "That is a characteristic of the internal representation. The external one has no guarantee that it\u0027s in chronological order. If we like to provide it, we need to document it in the proto as well, but I don\u0027t see a reason for it.",
       "parentUuid": "5635c3a5_5f647104",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 52
+      },
+      "revId": "d582aae7e8dabba310712d2316dac7da45d65b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f486dc13_4e84d44b",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-09T21:54:43Z",
+      "side": 1,
+      "message": "TBH, I think we should as it\u0027s cheap to commit and also really nice for end-users.\nHowever, I agree it doesn\u0027t need to be exposed in this CL, we can do it later.",
+      "parentUuid": "49387c46_22095563",
       "range": {
         "startLine": 78,
         "startChar": 4,
