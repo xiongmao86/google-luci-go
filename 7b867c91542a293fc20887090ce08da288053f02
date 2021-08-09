@@ -37,6 +37,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dcf5a239_43f671e5",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-09T06:53:56Z",
+      "side": 1,
+      "message": "Good point, I think Entity*Time sounds better to me as it should prevent being mis-used and more explicit.",
+      "parentUuid": "927b43b4_9b54a594",
+      "revId": "7b867c91542a293fc20887090ce08da288053f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b1f889_a52fced5",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-09T06:53:56Z",
+      "side": 1,
+      "message": "Update",
+      "range": {
+        "startLine": 56,
+        "startChar": 39,
+        "endLine": 56,
+        "endChar": 47
+      },
+      "revId": "7b867c91542a293fc20887090ce08da288053f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63e917f1_8cff79cc",
         "filename": "cv/internal/tryjob/storage.proto",
         "patchSetId": 4
