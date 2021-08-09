@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a39058_653e845a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-09T18:40:40Z",
+      "side": 1,
+      "message": "lgtm % comments from Roberto.",
+      "revId": "dd1c92d4dfbe86bd62cc0a14e1decfd7f820ee8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25217206_a44abdab",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-09T18:40:40Z",
+      "side": 1,
+      "message": "nit nit: This field and `cqd_derived` is not that relevant to this change. Consider adding it with the Change which actually consumes those fields.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 0
+      },
+      "revId": "dd1c92d4dfbe86bd62cc0a14e1decfd7f820ee8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "864ff938_e019b7a2",
