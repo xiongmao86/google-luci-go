@@ -48,3 +48,23 @@ func TestGetAuthDBSnapshot(t *testing.T) {
 		})
 	})
 }
+
+func TestGetAuthDBSnapshotLatest(t *testing.T) {
+	t.Parallel()
+	Convey("Retrieving AuthDBSnapshotLatest", t, func() {
+		c := memory.Use(context.Background())
+		latest := &AuthDBSnapshotLatest{
+			AuthDBRev: 1,
+		}
+
+		err := datastore.Get(c, latest)
+		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
+
+		err = datastore.Put(c, latest)
+		So(err, ShouldBeNil)
+
+		latestSnap, err := GetLatestAuthDBSnapshot(c)
+		So(err, ShouldBeNil)
+		So(latestSnap, ShouldResemble, latest)
+	})
+}

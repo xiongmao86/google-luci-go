@@ -41,6 +41,24 @@ type AuthDBSnapshot struct {
 	CreatedTS time.Time `gae:"created_ts"`
 }
 
+// AuthDBSnapshotLatest points to the latest stored AuthDBSnapshot
+// entity. Exists as a single instance with key ('AuthDBSnapshotLatest, 'latest')
+type AuthDBSnapshotLatest struct {
+	Kind string `gae:"$kind,AuthDBSnapshotLatest"`
+	ID   string `gae:"$id,latest"`
+
+	// Revision number of latest stored AuthDBSnaphost. Monotonically increases.
+	AuthDBRev int `gae:"auth_db_rev,noindex"`
+
+	// SHA256 hex digest of latest AuthDBSnapshot's auth_db (before compression).
+	AuthDBSha256 string `gae:"auth_db_sha256,noindex"`
+
+	AuthDBDeflatedSHA512 string `gae:"auth_db_deflated_sha512"`
+
+	// When latest stored AuthDBSnaphost was created (and this entity updated).
+	ModifiedTS time.Time `gae:"modified_ts,noindex"`
+}
+
 // GetAuthDBSnapshot retrieves AuthDBSnapshot at given revision
 func GetAuthDBSnapshot(ctx context.Context, rev int) (*AuthDBSnapshot, error) {
 	snap := &AuthDBSnapshot{
@@ -50,4 +68,14 @@ func GetAuthDBSnapshot(ctx context.Context, rev int) (*AuthDBSnapshot, error) {
 		return nil, fmt.Errorf("error getting AuthDBSnapshot: %v", err)
 	}
 	return snap, nil
+}
+
+// GetLatestAuthDBSnapshot retrieves AuthDBSnapshotLatest from the datastore
+func GetLatestAuthDBSnapshot(ctx context.Context) (*AuthDBSnapshotLatest, error) {
+	latest := &AuthDBSnapshotLatest{}
+
+	if err := datastore.Get(ctx, latest); err != nil && err != datastore.ErrNoSuchEntity {
+		return nil, fmt.Errorf("error getting AuthDBSnapshotLatest: %v", err)
+	}
+	return latest, nil
 }
