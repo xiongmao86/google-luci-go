@@ -524,6 +524,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2306f062_d4de98a1",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:44:22Z",
+      "side": 1,
+      "message": "Has now been removed.",
+      "parentUuid": "6065f018_c09eb78a",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b57d560_217e5a6e",
@@ -561,6 +585,30 @@
       "side": 1,
       "message": "Yes it was, I have now removed this piece of code.",
       "parentUuid": "7b57d560_217e5a6e",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18993e9e_2d5fb8f0",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-09T22:44:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4eb5bb8_949219c0",
       "range": {
         "startLine": 34,
         "startChar": 0,
