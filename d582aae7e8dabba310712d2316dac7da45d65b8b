@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf4a6ff_2de3f141",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-09T18:21:27Z",
+      "side": 1,
+      "message": "please take a final look.",
+      "revId": "d582aae7e8dabba310712d2316dac7da45d65b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84ab1f55_3f558fc9",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-08-05T23:49:34Z",
       "side": 1,
       "message": "this was stupid me. Please, change here and below to \n  sepPos :\u003d strings.IndexRun(string(id), \u0027/\u0027)",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "d582aae7e8dabba310712d2316dac7da45d65b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bce7d8f_64e05fb1",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-09T18:21:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84ab1f55_3f558fc9",
       "range": {
         "startLine": 66,
         "startChar": 1,
@@ -49,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "829cbcc3_b23a5d2e",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-09T18:21:27Z",
+      "side": 1,
+      "message": "I believe all of the following seem ok? Each business object has its own definition of what ExternalID means.\n- Run.ExternalD()\n- CL.ExternalID()\n- Something.ExternalID()",
+      "parentUuid": "6a1101a7_9e84f898",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "d582aae7e8dabba310712d2316dac7da45d65b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5635c3a5_5f647104",
         "filename": "cv/internal/common/run.go",
         "patchSetId": 1
@@ -60,6 +125,30 @@
       "writtenOn": "2021-08-05T23:49:34Z",
       "side": 1,
       "message": "nit-nit: if you are documenting it, then it\u0027s worth specifying that $id natural (lexicographic) sort order is in reverse-chronological order",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 52
+      },
+      "revId": "d582aae7e8dabba310712d2316dac7da45d65b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49387c46_22095563",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-09T18:21:27Z",
+      "side": 1,
+      "message": "That is a characteristic of the internal representation. The external one has no guarantee that it\u0027s in chronological order. If we like to provide it, we need to document it in the proto as well, but I don\u0027t see a reason for it.",
+      "parentUuid": "5635c3a5_5f647104",
       "range": {
         "startLine": 78,
         "startChar": 4,
@@ -83,6 +172,30 @@
       "writtenOn": "2021-08-06T00:23:30Z",
       "side": 1,
       "message": "nit nit: I would just do \n\n```\nproj :\u003d id.LUCIProject()\nreturn fmt.Sprintf(\"projects/%s/runs/%s\", proj, string(id[len(proj)+1:]))\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "d582aae7e8dabba310712d2316dac7da45d65b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53cc1720_3fd17d63",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-09T18:21:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d4a0c93_ae3426ee",
       "range": {
         "startLine": 80,
         "startChar": 10,
