@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d0e36cc_6eb27e73",
+        "filename": "cv/internal/run/impl/handler/tryjobs_updated.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-10T20:14:55Z",
+      "side": 1,
+      "message": "Should bbStatus be STARTED if Tryjob status is RUNNING?",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "97113d1aed187191a23bda29912ba3799670cbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
