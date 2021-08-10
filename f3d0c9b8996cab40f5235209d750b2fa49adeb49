@@ -291,6 +291,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cdd8bca_0a2e6686",
+        "filename": "auth_service/impl/replication.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-10T01:18:38Z",
+      "side": 1,
+      "message": "Yes, the source of truth for fields is the corresponding python code (https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/auth_service/replication.py;l\u003d91?q\u003d%22class%20AuthDBSnapshot%22\u0026ss\u003dchromium).\n\nGo library by default will refuse to load entities that have some unrecognized properties. Add the following field to the struct:\n\n  type ... struct {\n      _extra datastore.PropertyMap `gae:\"-,extra\"`\n  }\n  \nIt tells the library to put all unrecognized properties into `_extra` instead of failing.",
+      "parentUuid": "09f47c84_224910dd",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e02b76c6_1eb541a2",
         "filename": "auth_service/impl/replication.go",
         "patchSetId": 2
@@ -467,6 +491,30 @@
       "side": 1,
       "message": "I had it in backend because eventually the replication will be used with \"/internal/taskqueue/replication/\" so I put it there for now. Do you think it\u0027d be better suited in frontend?\n\nI have instead chosen to remove the handler and test the function without the need to hit the handler.",
       "parentUuid": "f87f22c1_70ebc691",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "f3d0c9b8996cab40f5235209d750b2fa49adeb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6305533_d9ff2d1b",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-10T01:18:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "faf218c4_d5655d72",
       "range": {
         "startLine": 31,
         "startChar": 5,
