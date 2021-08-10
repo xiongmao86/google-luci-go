@@ -41,6 +41,27 @@ type AuthDBSnapshot struct {
 	_extra datastore.PropertyMap `gae:"-,extra"`
 }
 
+// AuthDBSnapshotLatest points to the latest stored AuthDBSnapshot
+// entity.
+//
+// Exists as a single instance with key ('AuthDBSnapshotLatest, 'latest')
+type AuthDBSnapshotLatest struct {
+	Kind string `gae:"$kind,AuthDBSnapshotLatest"`
+	ID   string `gae:"$id,latest"`
+
+	// AuthDBRev is the revision number of latest stored AuthDBSnaphost,
+	// monotonically increases.
+	AuthDBRev int `gae:"auth_db_rev,noindex"`
+
+	// SHA256 is hex digest of latest AuthDBSnapshot's auth_db (before compression).
+	AuthDBSha256 string `gae:"auth_db_sha256,noindex"`
+
+	// ModifiedTS is when latest stored AuthDBSnaphost was created (and this entity updated).
+	ModifiedTS time.Time `gae:"modified_ts,noindex"`
+
+	_extra datastore.PropertyMap `gae:"-,extra"`
+}
+
 // GetAuthDBSnapshot retrieves AuthDBSnapshot at given revision.
 //
 // Returns datastore.ErrNoSuchEntity if Snapshot is missing.
@@ -57,4 +78,20 @@ func GetAuthDBSnapshot(ctx context.Context, rev int) (*AuthDBSnapshot, error) {
 		}
 	}
 	return snap, nil
+}
+
+// GetLatestAuthDBSnapshot retrieves AuthDBSnapshotLatest from the datastore.
+//
+// Returns datastore.ErrNoSuchEntity if AuthDBSnapshotLatest is missing.
+// Returns luci-go annotated error if other error occurs.
+func GetLatestAuthDBSnapshot(ctx context.Context) (*AuthDBSnapshotLatest, error) {
+	latest := &AuthDBSnapshotLatest{}
+	if err := datastore.Get(ctx, latest); err != nil {
+		if err == datastore.ErrNoSuchEntity {
+			return nil, datastore.ErrNoSuchEntity
+		} else {
+			return nil, errors.Annotate(err, "error getting AuthDBSnapshotLatest").Err()
+		}
+	}
+	return latest, nil
 }

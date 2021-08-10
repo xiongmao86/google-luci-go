@@ -48,3 +48,40 @@ func TestGetAuthDBSnapshot(t *testing.T) {
 		So(actualSnapshot, ShouldResemble, expectedSnapshot)
 	})
 }
+
+func TestGetAuthDBSnapshotLatest(t *testing.T) {
+	t.Parallel()
+	Convey("Retrieving AuthDBSnapshotLatest", t, func() {
+		c := memory.Use(context.Background())
+		oldLatest := &AuthDBSnapshotLatest{
+			AuthDBRev:    1,
+			AuthDBSha256: "ADUMMYSHA256",
+			ModifiedTS:   time.Date(2021, time.August, 10, 10, 24, 0, 0, time.UTC),
+		}
+
+		newLatest := &AuthDBSnapshotLatest{
+			AuthDBRev:    2,
+			AuthDBSha256: "ADUMMYSHA256",
+			ModifiedTS:   time.Date(2021, time.August, 11, 10, 24, 0, 0, time.UTC),
+		}
+
+		// Dealing with oldLatest entity
+		err := datastore.Get(c, oldLatest)
+		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
+
+		err = datastore.Put(c, oldLatest)
+		So(err, ShouldBeNil)
+
+		actualLatestSnap, err := GetLatestAuthDBSnapshot(c)
+		So(err, ShouldBeNil)
+		So(actualLatestSnap, ShouldResemble, oldLatest)
+
+		// Dealing with newLatest entity
+		err = datastore.Put(c, newLatest)
+		So(err, ShouldBeNil)
+
+		actualLatestSnap, err = GetLatestAuthDBSnapshot(c)
+		So(err, ShouldBeNil)
+		So(actualLatestSnap, ShouldResemble, newLatest)
+	})
+}
