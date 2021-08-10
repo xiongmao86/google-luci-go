@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4426fc1c_75ab34a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-10T19:51:23Z",
+      "side": 1,
+      "message": "I suspect this broke reproducibility of Milo tarball builds. The deployment is flapping between 42982-3ec60c6 [1] and 42981-88df0a9 [2]. The diff between them is huge and confusing though. Here\u0027s just a part of it: https://paste.googleplex.com/5754573537935360\n\n[1]: gs://chops-public-tarballs-prod/gae/luci-go/milo/1eb343a958fd7dd8e467ad5343ee46f6c614b9b9e45e216c2e2abaf792537ca9.tar.gz\n[2]: gs://chops-public-tarballs-prod/gae/luci-go/milo/69c93b2746f0160a5c1accfabff47d9188caa0f461978c19015118407d472134.tar.gz",
+      "revId": "f7d46432d384d257926d546700856de833937fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
