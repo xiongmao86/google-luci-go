@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b62b44_5ba29716",
+        "filename": "auth_service/impl/model/replication_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-10T05:04:14Z",
+      "side": 1,
+      "message": "I previously had the actual SHA256 from datastore but decided to put this instead, as to not reveal information. Is this fine?",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "1892d4de623b6c02da1761e251cce51791d9fc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
