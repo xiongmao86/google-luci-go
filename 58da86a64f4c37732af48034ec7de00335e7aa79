@@ -22,6 +22,30 @@
       },
       "revId": "58da86a64f4c37732af48034ec7de00335e7aa79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4c6949_83f88cdb",
+        "filename": "cv/internal/run/impl/handler/tryjobs_updated.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-10T20:07:43Z",
+      "side": 1,
+      "message": "wow, i have absolutely no idea how it appeared here, but I definitely re-read it several times and didn\u0027t notice 😞",
+      "parentUuid": "76fe638a_0db6604b",
+      "range": {
+        "startLine": 111,
+        "startChar": 26,
+        "endLine": 111,
+        "endChar": 33
+      },
+      "revId": "58da86a64f4c37732af48034ec7de00335e7aa79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
