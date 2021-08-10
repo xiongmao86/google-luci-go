@@ -1,0 +1,66 @@
+{{define "title"}}LUCI Change Verifier{{end}}
+
+{{define "head"}}
+<style type="text/css">
+#runs-table {
+  table-layout: fixed;
+}
+#runs-table td.long {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+</style>
+
+{{end}}
+
+{{define "content"}}
+{{ $Now := .Now}}
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item active">Recent Runs</li>
+</ol>
+
+<div class="container">
+  <div>
+      <h3>Run details</h3>
+    {{ .Run }}
+    {{ $Created := .Run.CreateTime.AsTime }}
+  </div>
+
+  {{ if .Events }}
+    <div>
+        <h3>Events</h3>
+      {{ range .Events }}
+        <p>{{.}}</p>
+      {{ end }}
+    </div>
+  {{ end }}
+  {{ if .Logs }}
+  <div>
+      <h3>Logs</h3>
+      <table>
+      {{ range .Logs }}
+        {{ with Pair . (Pair $Created $Now) }}
+          {{ template "logEntry" . }}
+        {{ end }}
+      {{ end }}
+    </table>
+  </div>
+  {{ end }}
+
+  <div>
+      <h3>CLs</h3>
+
+      {{ range .Cls }}
+        {{ with .Detail.GetGerrit }}
+          <a href="https://{{ .Host }}/c/{{ .Info.Project }}/+/{{ .Info.Number }}">
+            {{ (index (Split (index .Info.Revisions .Info.CurrentRevision).Commit.Message) 0) }}
+          </a>
+        {{ end }}
+      {{ end }}
+
+  </div>
+</div>
+
+{{end}}

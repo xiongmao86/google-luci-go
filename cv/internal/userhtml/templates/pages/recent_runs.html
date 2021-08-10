@@ -1,0 +1,56 @@
+{{define "title"}}LUCI Change Verifier{{end}}
+
+{{define "head"}}
+<style type="text/css">
+#runs-table {
+  table-layout: fixed;
+}
+#runs-table td.long {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+</style>
+
+{{end}}
+
+{{define "content"}}
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item active">Recent Runs</li>
+</ol>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-12">
+      <table class="table" id="runs-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+
+            <th style="width: 160px;">MODE</th>
+            <th style="width: 160px;">STATUS</th>
+            <th style="width: 160px;">CREATE_TIME</th>
+            <th style="width: 160px;">CLs</th>
+          </tr>
+        </thead>
+        <tbody>
+      {{ range .Runs }}
+       <tr>
+         <td><a href="/runDetails/{{ .Id }}">{{ .Id }}</a></td>
+         <td>{{ .Mode }}</td>
+         <td>{{ .Status }}</td>
+         {{ with .CreateTime.AsTime }}
+           <td>{{ printf "%d-%02d-%02dT%02d:%02d:%02d-00:00\n" .Year .Month .Day .Hour .Minute .Second }}</td>
+         {{ end }}
+         <td>{{ len .ExternalCls}}{{ index .ExternalCls 0 }}</td>
+      </tr>
+      {{ end }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- TODO(): Add pager-->
+</div>
+
+{{end}}

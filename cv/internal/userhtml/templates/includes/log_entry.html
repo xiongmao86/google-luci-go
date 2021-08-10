@@ -1,0 +1,42 @@
+{{ define "logEntry" }}
+  <tr class="log-entry">
+  {{ $Created := .Second.First }}
+  {{ $Now := .Second.Second }}
+    {{ with .First }}
+      <td> {{ FmTime .GetTime.AsTime }} </td>
+      <td> {{ RelTime $Now .GetTime.AsTime }} </td>
+      <td> {{ Since .GetTime.AsTime $Created }} </td>
+      {{ with .GetTryjobsUpdated }}
+        <td>Tryjobs Updated</td></tr>
+        <tr><td class="tryjob-chips">
+        {{ range $label, $jobs := (ByStatus .TryJobs) }}
+          <span class="cv-status"> {{ $label }}:
+          {{ range $jobs }}
+            {{ with UITryjob . }}
+              <a href="{{ .Link }}" class="tryjob-chip {{- .Class }}">{{ .Display }}</a>
+              <span> </span>
+            {{ end }}
+          {{ end }}
+          </span><br>
+        {{ end }}
+        </td>
+      {{ else }}
+        {{ with .GetTryjobsRequirementUpdated }}
+          <td>Tryjob Requirements Updated</td>
+        {{ else }}
+          {{ with .GetConfigChanged }}
+            <td>Config Changed</td>
+          {{ else }}
+            {{ with .GetStarted }}
+              <td>Started</td>
+            {{ else }}
+              {{ with .GetCreated }}
+                <td>Created</td>
+              {{ end }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      </tr>
+    {{ end }}
+  {{ end }}
