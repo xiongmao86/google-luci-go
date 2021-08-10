@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21ea544_b10fa041",
+        "filename": "auth_service/impl/model/replication.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-10T04:55:56Z",
+      "side": 1,
+      "message": "I\u0027m unsure how I could test this, would there be a case where the entity is present in datastore but presents an error trying to retrieve it that I could test with a unit test?",
+      "range": {
+        "startLine": 56,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 73
+      },
+      "revId": "4c2e385444ac43d636bfdcbe0df8bd6429ae2d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
