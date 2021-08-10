@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c69975f_eb2dc38e",
+        "filename": "cv/internal/admin/api/admin.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-10T22:37:21Z",
+      "side": 1,
+      "message": "manage",
+      "range": {
+        "startLine": 85,
+        "startChar": 33,
+        "endLine": 85,
+        "endChar": 40
+      },
+      "revId": "c3e88979e7147ac823a62b3b07cb025a3391fdb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b29668_01c9b360",
+        "filename": "cv/internal/admin/api/admin.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-10T22:37:21Z",
+      "side": 1,
+      "message": "typo: scheduled",
+      "range": {
+        "startLine": 106,
+        "startChar": 24,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "c3e88979e7147ac823a62b3b07cb025a3391fdb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
