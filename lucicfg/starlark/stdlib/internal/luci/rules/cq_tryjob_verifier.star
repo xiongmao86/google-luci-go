@@ -16,6 +16,7 @@
 
 load("@stdlib//internal/graph.star", "graph")
 load("@stdlib//internal/lucicfg.star", "lucicfg")
+load("@stdlib//internal/re.star", "re")
 load("@stdlib//internal/validate.star", "validate")
 load("@stdlib//internal/luci/common.star", "keys", "kinds")
 load("@stdlib//internal/luci/lib/cq.star", "cq")
@@ -335,16 +336,42 @@ def _cq_tryjob_verifier(
         validate.string("mode_allowlist", m)
 
     if cq.MODE_ANALYZER_RUN in mode_allowlist:
+        # (TODO:crbug/1202952): Remove all following restrictions after tricium
+        # is folded into CV.
         if len(mode_allowlist) > 1:
             fail('"ANALYZER_RUN" must be the only mode in "mode_allowlist"')
         if location_regexp:
-            prefix = r".+\."
+            gerrit_url_re = r"https://([a-z]+)\-review\.googlesource\.com/([a-z0-9_\-/]+)+/\[\+\]/"
+            extension_re = r"\\\.[a-z]+"
+            re_for_location_re = r"^(%s)?\.\+(%s)?$" % (gerrit_url_re, extension_re)
+            ext_to_gerrit_urls = {}
             for r in location_regexp:
-                if not r.startswith(prefix):
-                    fail(r'"location_regexp" of an analyzer MUST start with ".+\." and followed by file extension')
+                groups = re.submatches(re_for_location_re, r)
+                if not groups:
+                    fail(r'"location_regexp" of an analyzer MUST either be in '+
+                    r'the format of ".+\.extension" (e.g. ".+\.py) '+
+                    r'or "https://host-review.googlesource.com/project/[+]/.+\.extension" '+
+                    r'(e.g. "https://chromium-review.googlesource.com/infra/infra/[+]/.+\.py"). Extension can be optional.')
+                gerrit_url, ext = groups[1].rstrip('[+]'), groups[4].lstrip(r'\.')
+                if ext not in ext_to_gerrit_urls:
+                    ext_to_gerrit_urls[ext] = []
+                if ((gerrit_url and "" in ext_to_gerrit_urls[ext]) or (
+                    gerrit_url == "" and any(ext_to_gerrit_urls[ext]))):
+                    fail(r'"location_regexp" of an analyzer MUST NOT mix the '+
+                    r'usage of two different formats (i.e. ".+\.extension" '+
+                    r'and "https://host-review.googlesource.com/project/[+]/.+\.extension").')
+                ext_to_gerrit_urls[ext].append(gerrit_url)
+
+            # Must have at least one item.
+            first_ext, first_gerrit_urls = ext_to_gerrit_urls.popitem()
+            first_gerrit_urls = sorted(first_gerrit_urls)
+            for ext, gerrit_urls in ext_to_gerrit_urls.items():
+                if sorted(gerrit_urls) != first_gerrit_urls:
+                    fail('each extension specified in "location_regexp" of an '+
+                    'analyzer MUST have the same set of gerrit URLs; got '+
+                    '%s for extension %s but %s for extension %s.' % (
+                        sorted(gerrit_urls), ext, first_gerrit_urls, first_ext))
         if location_regexp_exclude:
-            # (TODO:crbug/1202952): Remove this restriction after tricium is
-            # folded into CV.
             fail('"analyzer currently can not be used together with  "location_regexp_exclude"')
 
     if not equivalent_builder:
