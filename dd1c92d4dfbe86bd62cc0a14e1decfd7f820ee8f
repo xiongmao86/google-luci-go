@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8031dbcd_61b6a48e",
+        "filename": "cv/internal/run/tryjobs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-10T15:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "864ff938_e019b7a2",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 7
+      },
+      "revId": "dd1c92d4dfbe86bd62cc0a14e1decfd7f820ee8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b7a4249_084d31f5",
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "490137a5_b49308b4",
+        "filename": "cv/internal/run/tryjobs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-10T15:51:25Z",
+      "side": 1,
+      "message": "yes, but it\u0027s not important and nothing should rely on this.",
+      "parentUuid": "5b7a4249_084d31f5",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "dd1c92d4dfbe86bd62cc0a14e1decfd7f820ee8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b844440_2225f13b",
@@ -100,6 +148,30 @@
       "writtenOn": "2021-08-09T18:36:12Z",
       "side": 1,
       "message": "nit: this alignment looks funny.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 44
+      },
+      "revId": "dd1c92d4dfbe86bd62cc0a14e1decfd7f820ee8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "499b2822_d652b585",
+        "filename": "cv/internal/run/tryjobs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-10T15:51:25Z",
+      "side": 1,
+      "message": "yeah, but gofmt insists 😞",
+      "parentUuid": "4b844440_2225f13b",
       "range": {
         "startLine": 67,
         "startChar": 2,
