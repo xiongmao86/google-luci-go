@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76fe638a_0db6604b",
+        "filename": "cv/internal/run/impl/handler/tryjobs_updated.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-10T19:01:06Z",
+      "side": 1,
+      "message": "I don\u0027t follow this sentence. Does it mean the same as if removing this word?",
+      "range": {
+        "startLine": 111,
+        "startChar": 26,
+        "endLine": 111,
+        "endChar": 33
+      },
+      "revId": "58da86a64f4c37732af48034ec7de00335e7aa79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
