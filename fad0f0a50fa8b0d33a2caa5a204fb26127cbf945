@@ -70,6 +70,24 @@
       "parentUuid": "34e4ee76_49c2c387",
       "revId": "fad0f0a50fa8b0d33a2caa5a204fb26127cbf945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "512496be_849d68be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T23:14:13Z",
+      "side": 1,
+      "message": "ie my point is that end commit information doesn\u0027t matter whether you do a `git mv` or `cp ... \u0026\u0026 rm ... \u0026\u0026 git commit -a`",
+      "parentUuid": "89801b87_735b847c",
+      "revId": "fad0f0a50fa8b0d33a2caa5a204fb26127cbf945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
