@@ -22,6 +22,30 @@
       },
       "revId": "ebdf04baf91b60a57a4cd6605236ea3ac2a8083d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ebda90e_08263d4b",
+        "filename": "cv/api/pubsub/v1/messages.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T16:25:08Z",
+      "side": 1,
+      "message": "First, tq.TaskClass distinguishes task types based on payload at submission, hence it must be unique. However, payload at task submission doesn\u0027t have to be what is actually sent to the PubSub topic itself.\nThus, yes, CV must define a new proto type for each of the pubsub kinds, but this is orthogonal to the PubSub data being published. \n\nAlso, see comment in publisher.go about Custom func.\n\nSecond, from user PoV, I don\u0027t like RunEnded embedding a Run. It provides no benefit over just Run, it still requires reading carefully comments about which fields are actually set.\nHowever, as a user, I\u0027d have actually preferred to have a nicely scoped Run{} struct with just the fields which will be set, e.g.:\n\n    Run{ // i.e. pubsubpb.Run\n      id\n      status\n      eversion\n    }\n    \nSo, wdyt about doing this? The main downside I see is copy-pasta, but I think it\u0027s fairly minor evil vs avantages.",
+      "parentUuid": "8d6ec981_4c2038c4",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "ebdf04baf91b60a57a4cd6605236ea3ac2a8083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

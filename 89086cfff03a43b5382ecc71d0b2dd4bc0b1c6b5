@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "969d816b_bb6d054d",
+        "filename": "cv/api/pubsub/v1/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T16:25:08Z",
+      "side": 1,
+      "message": "needs updating (based on my other comments)",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "89086cfff03a43b5382ecc71d0b2dd4bc0b1c6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3877aec5_93dad958",
+        "filename": "cv/api/pubsub/v1/messages.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T16:25:08Z",
+      "side": 1,
+      "message": "nit-nit: It\u0027s not *only* for security reasons. Myabe:\n\nFor security and other reasons, this message ...",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "89086cfff03a43b5382ecc71d0b2dd4bc0b1c6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90ab11f_daea5d4e",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T16:25:08Z",
+      "side": 1,
+      "message": "nit-nit: publish-v1-run-ended",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "89086cfff03a43b5382ecc71d0b2dd4bc0b1c6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d533d9_7d0fcd0a",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T16:25:08Z",
+      "side": 1,
+      "message": "needs a Custom func\n\nOtherwise, what actually gets sent via PubSub will actually be serialized JSON of server/tq implementation.\n\n(see chat http://shortn/_7v0mUeIYqA)",
+      "revId": "89086cfff03a43b5382ecc71d0b2dd4bc0b1c6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
