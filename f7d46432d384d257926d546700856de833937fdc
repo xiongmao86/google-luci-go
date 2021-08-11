@@ -52,6 +52,24 @@
       "parentUuid": "1a40af82_d0e38e64",
       "revId": "f7d46432d384d257926d546700856de833937fdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc742f12_1c740fc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-11T00:24:26Z",
+      "side": 1,
+      "message": "I don\u0027t know how to repro it locally.\n\nHere are two consecutive builds with no changes to Milo between them, yet they results in different tarballs:\nhttps://ci.chromium.org/ui/p/infra-internal/builders/prod/infra-gae-tarballs-continuous/11495/overview (SHA256 1eb343a)\nhttps://ci.chromium.org/ui/p/infra-internal/builders/prod/infra-gae-tarballs-continuous/11496/overview (SHA256 69c93b)\n\nIt appears builds that happen on vm*-m0 end up with hash 69c93b, while builds that happen on vm*-h0 end up with 1eb343a.\n \nThe difference between them appear to be the working directory: -m0 use /mnt/data/b/s/w/ir/cache/infra_gclient_with_go/infra/go/src/infra, but -h0 use /b/s/w/ir/cache/infra_gclient_with_go/infra/go/src/infra. \n\nThus most likely Milo build depends on an absolute path to the working directory. Try renaming infra/... directory locally between builds and see if it changes the hash.",
+      "parentUuid": "dc2cb6e6_0a8f3a03",
+      "revId": "f7d46432d384d257926d546700856de833937fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
