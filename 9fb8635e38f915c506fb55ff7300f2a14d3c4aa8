@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b60c14_11efcba0",
+        "filename": "cv/api/rpc/v0/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T22:47:05Z",
+      "side": 1,
+      "message": "Good point. Removed \u0026 copy-pasted into both go package doc + proto file directly. Copy-pasta is cheaper than asking user to lookup stuff.",
+      "parentUuid": "324f803c_99a75e35",
+      "revId": "9fb8635e38f915c506fb55ff7300f2a14d3c4aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acb2dc67_76c5beaa",
