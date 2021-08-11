@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca46f60_2980aac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-11T22:56:51Z",
+      "side": 1,
+      "message": "ptal, I forget host can have hyphen e.g. chrome-internal.",
+      "revId": "bf5fb3dc632853d49775111975f09dce86fc1e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
