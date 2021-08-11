@@ -16,6 +16,24 @@
       "message": "LGTM % a minor\n\ncv/internal/rpc/admin/api/admin.pb.go and cv/internal/rpc/admin/api/dicovery.pb.go are not linked with the existing ones. They could have been marked as renamed as others.",
       "revId": "fad0f0a50fa8b0d33a2caa5a204fb26127cbf945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c579936d_1102cdc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T23:05:37Z",
+      "side": 1,
+      "message": "\u003e They could have been marked as renamed as others.\n\nI dunno how to do it in Git + Gerrit. Do you?",
+      "parentUuid": "846d8af1_978eb9ca",
+      "revId": "fad0f0a50fa8b0d33a2caa5a204fb26127cbf945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
