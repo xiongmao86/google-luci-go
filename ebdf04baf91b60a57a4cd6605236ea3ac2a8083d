@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6ec981_4c2038c4",
+        "filename": "cv/api/pubsub/v1/messages.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-11T08:39:51Z",
+      "side": 1,
+      "message": "I originally planned to use commonpb.v1.Run as the payload, but server/tq:TaskClass doesn\u0027t allow a proto-type to be associated with more than one task classes.\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/server/tq/dispatcher.go;l\u003d230\n\nIt\u0027s ok to use commonpb.v1.Run directly as the payload at this moment, because RunEnded is the only pubsub message. However, if we add other topics, like RunStarted, then this will become a problem. Therefore, I decided to add a new payload proto for each of the topics.",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "ebdf04baf91b60a57a4cd6605236ea3ac2a8083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
