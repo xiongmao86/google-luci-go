@@ -34,6 +34,24 @@
       "parentUuid": "846d8af1_978eb9ca",
       "revId": "fad0f0a50fa8b0d33a2caa5a204fb26127cbf945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e4ee76_49c2c387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-11T23:07:16Z",
+      "side": 1,
+      "message": "if you used `git mv old new`, instead of \"cp old new; git rm old; git add new\" gerrit correctly associate them. Isn\u0027t it how you linked others with the original paths?",
+      "parentUuid": "c579936d_1102cdc2",
+      "revId": "fad0f0a50fa8b0d33a2caa5a204fb26127cbf945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
