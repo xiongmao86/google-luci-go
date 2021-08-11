@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a27e94b_0cf90179",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-11T01:26:49Z",
+      "side": 1,
+      "message": "PTAL. The check in this change is quite verbose and not that readable but this is the best I can get. The use case that this change intends to support is outlined in use_gerrit_projects_in_location_regexp.star.",
+      "revId": "95207b7b38376f9a9bd2b14493c6799c34b8c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7d2fed_d58a3876",
+        "filename": "lucicfg/testdata/tricium/use_gerrit_projects_in_location_regexp.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-11T01:26:49Z",
+      "side": 1,
+      "message": "here. the watching repos are repo1 and repo2 which are specified in location_regexp instead of using repos watched by the cq_group.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 3
+      },
+      "revId": "95207b7b38376f9a9bd2b14493c6799c34b8c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
