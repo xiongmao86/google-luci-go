@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3b3c7a_80b31076",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T17:00:34Z",
+      "side": 1,
+      "message": "to be clear: this is nit-nit \u003d i don\u0027t care strongly.\n\nMy proposal was based on consistency with other TQ class names, which I believe are \"\u003cverb\u003e-...\" (though I am not certain this is 100% the case -- I just checked and indeed I have myself created a \"batch-refresh-gerrit-cl\" just recently).",
+      "parentUuid": "2d13774c_e61bbf27",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "89086cfff03a43b5382ecc71d0b2dd4bc0b1c6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7d533d9_7d0fcd0a",

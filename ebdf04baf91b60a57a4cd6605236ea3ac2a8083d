@@ -70,6 +70,30 @@
       },
       "revId": "ebdf04baf91b60a57a4cd6605236ea3ac2a8083d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d6c925_f91cd173",
+        "filename": "cv/api/pubsub/v1/messages.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T17:00:34Z",
+      "side": 1,
+      "message": "For pubsub the cost is tiny, because # of fields is tiny, so I don\u0027t care about this cost.\n\nFor BQ, I think we actually should consider having a separate structure from gRPC API. For instance, in Buildbucket, we actually have outstanding issue with BQ rows being too large, and one way to shrink them is to create a separate table for steps.\n\nThat said, if one is starting from scratch, like CV, one can just keep Run struct w/o its sub-resources which are unlimited (e.g. LogEntries and Tryjobs) and with strict limit on # of CLs (already in place). If done this way, then re-using the same struct for BQ looks OK to me.\n\n\nHence, I still think a pubsub.Run is a good thing.",
+      "parentUuid": "96a21c2d_94f02bbd",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "ebdf04baf91b60a57a4cd6605236ea3ac2a8083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
