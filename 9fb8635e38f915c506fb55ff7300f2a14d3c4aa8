@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "324f803c_99a75e35",
+        "filename": "cv/api/rpc/v0/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-11T20:03:35Z",
+      "side": 1,
+      "message": "As this message is public facing, why README instead of package doc?",
+      "revId": "9fb8635e38f915c506fb55ff7300f2a14d3c4aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acb2dc67_76c5beaa",
         "filename": "cv/api/rpc/v0/runs.proto",
         "patchSetId": 1
