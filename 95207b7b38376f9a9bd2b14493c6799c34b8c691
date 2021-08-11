@@ -20,6 +20,224 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "32bad6a8_2426f2cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T19:11:40Z",
+      "side": 1,
+      "message": "very dirty, yes, but test cases looks good to me + deletion in Q4 -\u003e LGTM",
+      "revId": "95207b7b38376f9a9bd2b14493c6799c34b8c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a283af43_9d66733a",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T19:11:40Z",
+      "side": 1,
+      "message": "specifies different",
+      "range": {
+        "startLine": 1264,
+        "startChar": 52,
+        "endLine": 1264,
+        "endChar": 70
+      },
+      "revId": "95207b7b38376f9a9bd2b14493c6799c34b8c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da242872_9d1676e7",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T19:11:40Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 1264,
+        "startChar": 95,
+        "endLine": 1264,
+        "endChar": 96
+      },
+      "revId": "95207b7b38376f9a9bd2b14493c6799c34b8c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16eaa26f_2c4da845",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T19:11:40Z",
+      "side": 1,
+      "message": "imo, worth adding that this covers only specificlyy written localtion regexps as required by the Tricium.",
+      "revId": "95207b7b38376f9a9bd2b14493c6799c34b8c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cddb5be1_b15d4773",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T19:11:40Z",
+      "side": 1,
+      "message": "nit: customarily, \"\"\" is on its own line for multi-line doc.",
+      "range": {
+        "startLine": 1344,
+        "startChar": 18,
+        "endLine": 1344,
+        "endChar": 19
+      },
+      "revId": "95207b7b38376f9a9bd2b14493c6799c34b8c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c02724_1f14ffd1",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T19:11:40Z",
+      "side": 1,
+      "message": "my brain hurts 😞",
+      "range": {
+        "startLine": 1352,
+        "startChar": 58,
+        "endLine": 1352,
+        "endChar": 71
+      },
+      "revId": "95207b7b38376f9a9bd2b14493c6799c34b8c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1224a86_655173e1",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T19:11:40Z",
+      "side": 1,
+      "message": "undo",
+      "range": {
+        "startLine": 175,
+        "startChar": 50,
+        "endLine": 175,
+        "endChar": 60
+      },
+      "revId": "95207b7b38376f9a9bd2b14493c6799c34b8c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef3bfc2_571e9589",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T19:11:40Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 180,
+        "startChar": 67,
+        "endLine": 180,
+        "endChar": 68
+      },
+      "revId": "95207b7b38376f9a9bd2b14493c6799c34b8c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e85511_f1b15ad9",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T19:11:40Z",
+      "side": 1,
+      "message": "is",
+      "range": {
+        "startLine": 361,
+        "startChar": 106,
+        "endLine": 361,
+        "endChar": 112
+      },
+      "revId": "95207b7b38376f9a9bd2b14493c6799c34b8c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b84cd2_11ea3ecd",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T19:11:40Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 373,
+        "startChar": 64,
+        "endLine": 373,
+        "endChar": 65
+      },
+      "revId": "95207b7b38376f9a9bd2b14493c6799c34b8c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ed7d2fed_d58a3876",
         "filename": "lucicfg/testdata/tricium/use_gerrit_projects_in_location_regexp.star",
         "patchSetId": 3
