@@ -1,0 +1,175 @@
+{{define "title"}}LUCI Change Verifier{{end}}
+
+{{define "head"}}
+<style type="text/css">
+table {
+  table-layout: fixed;
+}
+table td.long {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collapsible{
+  padding: 0 18px;
+  display: none;
+  overflow: hidden;
+  background-color: #f1f1f1;
+}
+.active, .clickable:hover {
+  background-color: #ccc;
+}
+div.clickable {
+  padding: 10px;
+  border: 2px;
+  border-color: black;
+  font-weight: bold;
+}
+#full-details-panel{
+  margin-left: 50px;
+}
+ #run-details {
+ margin: 25px;
+ }
+</style>
+
+{{end}}
+
+{{define "content"}}
+{{$Now := .Now}}
+<div class="container">
+  <div>
+      <h3>Run details</h3>
+        {{template "runDetails" .Run}}
+        {{$Created := .Run.CreateTime.AsTime}}
+  </div>
+
+  {{if .Logs}}
+  <div>
+      <h3>Logs</h3>
+      <table>
+        <thead>
+          <th style="width: 100px;">Event</th>
+          <th style="width: 260px;">Time</th>
+          <th>&nbsp;</th>
+        </thead> <tbody>
+          {{range .Logs}}
+            {{with Pair . (Pair $Created $Now)}}
+              {{template "logEntry" .}}
+            {{end}}
+          {{end}}
+        </tbody>
+    </table>
+  </div>
+  {{end}}
+
+  <div>
+      <h3>CLs</h3>
+      {{range .Cls}}
+        {{with .Detail.GetGerrit}}
+          <a href="https://{{.Host}}/c/{{.Info.Project}}/+/{{.Info.Number}}">
+            <!-- Use the first line of the commit message as link text. -->
+            {{(index (Split (index .Info.Revisions .Info.CurrentRevision).Commit.Message) 0)}}
+          </a>
+        {{end}}
+      {{end}}
+  </div>
+
+</div>
+{{end}}
+
+{{define "logEntry"}}
+  <tr class="log-entry">
+    {{$Created := .Second.First}}
+    {{$Now := .Second.Second}}
+    {{with .First}}
+      {{with .GetTryjobsUpdated}}
+        <td>Tryjobs Updated</td>
+        </tr><tr>
+        <td class="tryjob-chips" colspan="3">
+          {{range $label, $jobs := (ByStatus .TryJobs)}}
+            <span class="cv-status"> {{$label}}:
+            {{range $jobs}}
+              {{with UITryjob .}}
+                <a href="{{.Link}}" class="tryjob-chip {{- .Class}}">{{.Display}}</a>
+                <span> </span>
+              {{end}}
+            {{end}}
+            </span><br>
+          {{end}}
+        </td>
+      {{else}}
+        <td>{{LogTypeString .}}</td>
+      {{end}}
+      <td> {{FmTime .GetTime.AsTime}} </td>
+      <td> {{RelTime $Now .GetTime.AsTime}} </td>
+    </tr>
+  {{end}}
+{{end}}
+
+{{define "runDetails"}}
+<div id="run-details">
+  <table>
+    <thead>
+      <tr>
+      <th>Id</th>
+      <th>Mode</th>
+      <th>Status</th>
+      <th>&nbsp;</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+      <td>{{.Id}}</td>
+      <td>{{.Mode}}</td>
+      <td>{{.Status}}</td>
+      <td>
+        <div id="run-details-expander" class="clickable"> (+) Show details</div>
+        <div id="run-details-collapser" class="collapsible">(-) Hide details</div>
+      </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div id="full-details-panel" class="collapsible">
+  <table>
+  <tr><td>Id:</td><td> {{.Id}}</td></tr>
+  <tr><td>Eversion:</td><td> {{.Eversion}}</td></tr>
+  <tr><td>Mode:</td><td> {{.Mode}}</td></tr>
+  <tr><td>Status:</td><td> {{.Status}}</td></tr>
+  <tr><td>CreateTime:</td><td> {{FmTime .CreateTime.AsTime}}</td></tr>
+  <tr><td>StartTime:</td><td> {{FmTime .StartTime.AsTime}}</td></tr>
+  <tr><td>UpdateTime:</td><td> {{FmTime .UpdateTime.AsTime}}</td></tr>
+  <tr><td>EndTime:</td><td> {{FmTime .EndTime.AsTime}}</td></tr>
+  <tr><td>Owner:</td><td> {{.Owner}}</td></tr>
+  <tr><td>ConfigGroupId:</td><td> {{.ConfigGroupId}}</td></tr>
+  <tr><td>Cls:</td><td> {{.Cls}}</td></tr>
+  <tr><td>ExternalCls:</td><td> {{.ExternalCls}}</td></tr>
+  <tr><td>Submission:</td><td> {{.Submission}}</td></tr>
+  <tr><td>FinalizedByCqd:</td><td> {{.FinalizedByCqd}}</td></tr>
+  <tr><td>Events:</td><td> {{.Events}}</td></tr>
+  </table>
+  </div>
+</div>
+{{template "collapserScript"}}
+{{end}}
+
+{{define "collapserScript"}}
+  <script>
+  var expander = document.getElementById("run-details-expander");
+  var collapser = document.getElementById("run-details-collapser");
+  var collapsible = document.getElementById("full-details-panel");
+
+  function toggler(){
+    collapsible.classList.toggle("collapsible");
+    collapser.classList.toggle("collapsible")
+    collapser.classList.toggle("clickable");
+    expander.classList.toggle("collapsible")
+    expander.classList.toggle("clickable");
+  }
+
+  expander.addEventListener("click", toggler);
+  collapser.addEventListener("click", toggler);
+  </script>
+{{end}}
