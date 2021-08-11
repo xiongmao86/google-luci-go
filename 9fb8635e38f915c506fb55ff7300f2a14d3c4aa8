@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb2dc67_76c5beaa",
+        "filename": "cv/api/rpc/v0/runs.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-11T18:14:32Z",
+      "side": 1,
+      "message": "Can we add BatchGetRuns(), instead of GetRun()?",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 55
+      },
+      "revId": "9fb8635e38f915c506fb55ff7300f2a14d3c4aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
