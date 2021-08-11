@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1845f0d3_dca7326f",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T22:52:02Z",
+      "side": 1,
+      "message": "check whether user can see this specific Run. Updated comment. Makes sense?",
+      "parentUuid": "1659aea2_2b9c48f9",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "dbbe825f25c302b1c572a8eb36013163f3579cd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "561abb21_155616db",
         "filename": "cv/internal/rpc/v0/runs.go",
         "patchSetId": 1
