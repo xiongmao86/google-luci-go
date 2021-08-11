@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e27ea168_c59651ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-11T15:50:59Z",
+      "side": 1,
+      "message": "abandoning",
+      "parentUuid": "320a05e4_762abb5d",
+      "revId": "d2c9669773a94b3a6f30439fa5d22e9a1c052101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "41931d70_820dbccd",
         "filename": "cv/internal/common/pubsub/pubsub.go",
         "patchSetId": 3
