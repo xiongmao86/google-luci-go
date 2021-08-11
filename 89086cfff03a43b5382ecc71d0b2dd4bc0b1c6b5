@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "619879ef_63d4bd46",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-11T18:16:53Z",
+      "side": 1,
+      "message": "word wrap",
+      "range": {
+        "startLine": 15,
+        "startChar": 76,
+        "endLine": 15,
+        "endChar": 89
+      },
+      "revId": "89086cfff03a43b5382ecc71d0b2dd4bc0b1c6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e90ab11f_daea5d4e",
         "filename": "cv/internal/run/pubsub/publisher.go",
         "patchSetId": 5
