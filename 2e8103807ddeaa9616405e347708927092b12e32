@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "836e075e_c44eb04f",
+        "filename": "buildbucket/appengine/model/tagindex.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T12:15:10Z",
+      "side": 1,
+      "message": "this is wasteful, as you are recomputing the same ID every retry 😞\nbut whatever",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 138,
+        "endChar": 45
+      },
+      "revId": "2e8103807ddeaa9616405e347708927092b12e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
