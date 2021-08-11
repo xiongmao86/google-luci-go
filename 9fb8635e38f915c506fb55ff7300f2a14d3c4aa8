@@ -22,6 +22,30 @@
       },
       "revId": "9fb8635e38f915c506fb55ff7300f2a14d3c4aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7a7e3b_78ab6409",
+        "filename": "cv/api/rpc/v0/runs.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-11T18:48:35Z",
+      "side": 1,
+      "message": "yes, we can add it later. FWIW, I don\u0027t have a strong use-case for batch version right now and batch is harder to use correctly. What do you have in your mind?\n\nSo far, i\u0027d rater go with GetRun unless you see harm in having GetRun itself.",
+      "parentUuid": "acb2dc67_76c5beaa",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 55
+      },
+      "revId": "9fb8635e38f915c506fb55ff7300f2a14d3c4aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
