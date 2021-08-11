@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d13774c_e61bbf27",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-11T16:37:35Z",
+      "side": 1,
+      "message": "I chose to place the version first, because\n\n1) this is a TaskClass name. it won\u0027t be shared externally\n2) it matches with the const name.\n3) If all const(s) have the version prefix, then they can be grouped together by versions, like\n\nconst (\n  // Topic(s)\n  v1RunEndedTopic \u003d \"v1.run_ended\"\n  v1RunStartedTopic \u003d \"v1.run_started\"\n  ...\n  \n  v2RunEndedTopic \u003d \"v2.run_topic\"\n  v2RunStartedTopic \u003d \"v2.run_started\"\n  ...\n  \n  // TaskClass ID(s)\n  v1RunEndedTaskClass \u003d \"...\"\n  v1RunStartedTaskClass \u003d \"...\"\n  v1RunFailedTaskClass \u003d \"...\"\n  v1RunAbortedTaskClass \u003d \"...\"\n  \n  v2RunEndedTaskClass \u003d \"...\"\n  v2RunStartedTaskClass \u003d \"...\"\n  v2RunFailedTaskClass \u003d \"...\"\n  v2RunAbortedTaskClass \u003d \"...\"\n)",
+      "parentUuid": "e90ab11f_daea5d4e",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "89086cfff03a43b5382ecc71d0b2dd4bc0b1c6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7d533d9_7d0fcd0a",
         "filename": "cv/internal/run/pubsub/publisher.go",
         "patchSetId": 5

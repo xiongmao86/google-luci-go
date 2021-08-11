@@ -46,6 +46,30 @@
       },
       "revId": "ebdf04baf91b60a57a4cd6605236ea3ac2a8083d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a21c2d_94f02bbd",
+        "filename": "cv/api/pubsub/v1/messages.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-11T16:37:35Z",
+      "side": 1,
+      "message": "\u003e\u003e However, as a user, I\u0027d have actually preferred to have a nicely scoped Run{} struct with just the fields which will be set, e.g.:\n\nWe will have to manage the nicely scoped Run message defined for pubsub, BQ, and gRPC APIs separately. I\u0027m not sure it\u0027s minor evil vs advantages.",
+      "parentUuid": "4ebda90e_08263d4b",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "ebdf04baf91b60a57a4cd6605236ea3ac2a8083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
