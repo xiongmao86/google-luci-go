@@ -177,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e761fe2a_e4112166",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-12T17:30:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4693102b_19e346fc",
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70d2d352_22cc8d09",
@@ -249,6 +267,30 @@
       "side": 1,
       "message": "yeah, it was my first try, but I couldn\u0027t because TQ adds an internal key to the attributes.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/tq/internal/reminder/payload.go;l\u003d52\n\nI could remove the key from attrs, and then call ShouldResemble(), but I didn\u0027t want to hard-code the TQ internal key in this test. If # of attributes grows, I can consider a different way of checking attrs, but the current code looks ok to me.",
       "parentUuid": "3c4b1aba_9c87400e",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 55
+      },
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb3a4bf1_99013c0a",
+        "filename": "cv/internal/run/pubsub/publisher_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-12T17:30:09Z",
+      "side": 1,
+      "message": "lgtm then. Good to know TQ lib will add some data to the attributes.",
+      "parentUuid": "36f5a18c_93dbf35d",
       "range": {
         "startLine": 77,
         "startChar": 0,
