@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8017805e_2d910ebc",
+        "filename": "milo/frontend/resultui/src/components/image_diff_viewer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-12T04:19:58Z",
+      "side": 1,
+      "message": "In your demo, https://10015-30ac58b-tainted-weiweilin-zoom-in-diff-view-dot-luci-milo.appspot.com/ui/p/chromium/builders/try/linux_layout_tests_composite_after_paint/51472/test-results?q\u003dExactID%3Aninja%3A%2F%2F%3Ablink_web_tests%2Ffast%2Fforms%2Fcolor-scheme%2Fweek-picker%2Fweek-picker-appearance-highlight-es.html+VHash%3A7719654b262c175a, I tried to click outside the image to close the pixel viewer, but it is still there.\n\nThen I realized that this is a big image, with white background. So while I thought I clicked outside of the image, I am actually clicking within the image.\n\nMaybe we can add a border to the image, or support pressing Esc to close the pixel viewer?",
+      "revId": "50641665715434eda81167df35a1092b086680fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0766d0b3_2af42c00",
+        "filename": "milo/frontend/resultui/src/components/image_diff_viewer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-12T04:19:58Z",
+      "side": 1,
+      "message": "nits: new line?",
+      "range": {
+        "startLine": 130,
+        "startChar": 63,
+        "endLine": 130,
+        "endChar": 64
+      },
+      "revId": "50641665715434eda81167df35a1092b086680fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
