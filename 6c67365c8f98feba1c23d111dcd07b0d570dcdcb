@@ -16,6 +16,981 @@
       "message": "Apologies for the massive CL",
       "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59dc22f2_7080d6d4",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "on prefix in general: how about prefixing everything with \"/ui\", e.g. \"/ui/recents\"?",
+      "range": {
+        "startLine": 51,
+        "startChar": 16,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f68cfc_56fe79e8",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "how about just  /run/... ?",
+      "range": {
+        "startLine": 53,
+        "startChar": 18,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4491dd5b_11a92367",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "afais, all usages are always against a fixed \"NOW\". So, how about not requiring $NOW here and in templates?",
+      "range": {
+        "startLine": 69,
+        "startChar": 19,
+        "endLine": 69,
+        "endChar": 22
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7045cdb0_8e3760d4",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "we have lots of statuses, how about \"ByTryjobStatus\"?",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 12
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86819ec_fb8d277a",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "please add \"file a bug\" link \n(follow up is fine)",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a7b179_90e6a1e6",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "btw, why?\nI think having page with recent Runs across all projects is also useful, at least for me.\n\n(fine to start this way, however)",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "022e8f74_016931ab",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "wow, is this is really what happens if page token isn\u0027t set in the form?\nupdate: ah, this is our own value set below, i guess it\u0027s also what SCHEDULER does.\n\nActually, can we avoid *ever* passing \"NULL\" to the rendered template? ie encapsulate \"NULL\" inside the function I propose in L53.\n(i\u0027ve left a comment below on L70)",
+      "range": {
+        "startLine": 39,
+        "startChar": 18,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e8d9d1_1164ace9",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "FYI: this fragile: while AdminServer may work w/o any extra args so far,\nit\u0027s better to re-use existing admin server by passing it to this func as an argument all the way from appengine/main.go.\n\nHowever, this is fine to leave as is, as we shouldn\u0027t even be using AdminServer directly -- we should refactor useful bits of AdminServer into library functions to be used by:\n  * UI \u003cthis package\u003e\n  * AdminServer itself\n  * rpc/v0, rpc/v1 packages (future)",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde1f458_458983d3",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "you do know that this isn\u0027t implemented yet, right? 😄",
+      "range": {
+        "startLine": 46,
+        "startChar": 92,
+        "endLine": 46,
+        "endChar": 114
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e0157c_53e0e07f",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "this and all the way to L84:\n\nSince this isn\u0027t Run specific, can this be encapsulated into smth like:\n\n    func something(ctx, namespace, pageToken, nextPageToken) (prev, next, err)\n  \nand used as:\n\n    prev, next, err :\u003d pageTokens(c.Context, \"runs\", pageToken, resp.GetPageToken())\n    if err !\u003d nil {\n      errPage(c, err)\n      return\n    }",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc72313f_81b18fb4",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "It\u0027s not the same as local redis-less development.\nThis merely checks that cloud project is luci-change-verifier-dev:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/appengine/main.go;l\u003d74\n\nI think a really clean solution for this is to use server/caching/layered,\nwhich automatically degrades to just local process RAM cache if Redis is not available. For example, see CIPD usage:\nhttps://source.chromium.org/search?q\u003dsignedURLsCache\u0026ss\u003dchromium\n\nFollow up CL is fine.",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec03b3c_aaf66ea8",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "nit-nit: what\u0027s really disabled is going back. Going forward is fine.",
+      "range": {
+        "startLine": 57,
+        "startChar": 60,
+        "endLine": 57,
+        "endChar": 66
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e922900f_b95da3f5",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "what happens if the key is missing? is the returned value \n  \"\", nil\n?",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec129645_3681cfba",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "please convert \"NULL\" to \"\" here instead of on L39",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3066008f_6ca02ec9",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "ha, I\u0027ve landed a CL yesterday that makes logEntries part of GetRun response 😊",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5490d00d_53b27e95",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "[]*run.Tryjob{} if you really need a slice object, but afais you don\u0027t actually need it.\nSo, don\u0027t allocate empty slice at all, ie \n var tjs []*run.Tryjob",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397b7a04_716fb391",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "nit: imo, \"letu\" is\u0027t easily readable. How about \"diff\" or \"updated\"?",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 6
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61668797_7711e984",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "del\n\n[:] doesn\u0027t copy a slice. It\u0027s a noop in Go https://play.golang.com/p/HkRVYKqgAOj\n\nThe code works because updateTryjobs never actually modifies a slice.",
+      "range": {
+        "startLine": 60,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 36
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a328d9_d4e0ab16",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "this renders entire .TryjobsUpdated proto to a String(). Very wasteful. Can you use an index of logEntries instead?\n\nIn fact, you could make tsjPerLog a slice with exact same size as logEntries,\nand reverse both at the same time in L65..L68\n\n(follow up CL is fine after we agree on https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3076472/9/cv/internal/userhtml/templates/pages/run_details.html#139)",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "459141f7_1e151fb8",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "this is good enough to start, but please add a TODO:\n\n1. Builder names aren\u0027t guaranteed to be unique, e.g. there can be \n\"infra/try/linux\" and \"infra-internal/try/linux\".\nWe should at least add a hint when mouse cursor hovers over the builder to show the full \"infra/try/linux\", but I\u0027d personally display full name instead of just builder name here, even though it makes UI clunkier.\n(NOTE: blocked on discussion in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3076472/9/cv/internal/userhtml/templates/pages/run_details.html#139) \n\n2. ACLs. Some builder names can\u0027t be shown to all users. This is currently blocked on me, so it must be a TODO.",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56d51ec_7e0a4a17",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "use switch on the `s` itself and you won\u0027t need `s` variable:\n\n    switch t.GetStatus() {\n    case tryjob.Status_CANCELLED:\n      ...",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 11
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421f41d1_9bf3a5d4",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "simpler:\n\nswitch t.GetResult().GetStatus(){\ncase ...FAILED:\n  ...\ncase ...SUCCEEDED:\n  ...\ndefault:\n ...\n}",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 17
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf093ccd_39c7ba8e",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "i\u0027d move to `default` clause above and panic instead -- we really want to notice this. If you are against panic, then at least logging.Errorf(...)",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7ff7d3_ea44c6c0",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "//\n// Doesn\u0027t modify the original.",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6908a65_beb6bb03",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "prefer to use \n  len(slice) \u003d\u003d 0\nover \n  slice \u003d\u003d nil\n \nas more robust. APplies here and below.",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 38
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95e7206_52dff041",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "nil",
+      "range": {
+        "startLine": 128,
+        "startChar": 9,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e9978fc_50260507",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "1. this is also wasteful, though not as much as String() on entire TryjobsUpdated.\n2. this doesn\u0027t account for the possibility of 2 tryjobs for the same builder being tracked by CV. It may lead to weirdness in that the same *builder* has different URLs at different times. (however, I\u0027m fine to proceed as is)\n\nI think a cheaper approach is to use the same idea as  DiffTryjobsForReport\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/tryjobs.go;l\u003d33?q\u003dcv%2Finternal%2Frun%2Ftryjobs.go\u0026ss\u003dchromium\n\n(a) keep tjs and delta sorted consistently. The DiffTryjobsForReport already guarantees the latter.\n(b) iterate over tjs and delta, just like DiffTryjobsForReport, and produce resulting slice.\n(c) in order to use `lessTryjob`, this can be done inside run/tryjobs.go say as \"ApplyTryjobsDiff(before, diff)\".\n\nI\u0027m ok with follow up CL.",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517ec9a2_301366f4",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "use tryjob.ExternalID.URL()\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/external_id.go;l\u003d68;drc\u003d9e2f236fd1ae146b7cb79007d11b0d694af6b8f5",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 58
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c1f82f_be5cad1b",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "please use a type switch, it should also involve less of \"!\u003d nil\" copy-pasta:\n\ne.g. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/manager.go;l\u003d269;drc\u003d5efed74e82c41f27e44b78b3ef1331683ca0f554",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 47
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16382362_76be8ae6",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "Please, note here the type of the unknown LogEntry. With switch on type, it should be trivial to do, and will speed up debugging.",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e1ce3da_651bad7b",
+        "filename": "cv/internal/userhtml/templates/pages/recent_runs.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "nit: LUCI\n\n(just to reduce mental confusion with Gerrit project)",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f71108_de57cb09",
+        "filename": "cv/internal/userhtml/templates/pages/recent_runs.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "same comment about .ID here as on run_details L183",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09949757_bd6dc44b",
+        "filename": "cv/internal/userhtml/templates/pages/recent_runs.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 42
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff839cf_8aded203",
+        "filename": "cv/internal/userhtml/templates/pages/recent_runs.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "How about just .URL() here? Bonus if you make it clickable.",
+      "range": {
+        "startLine": 36,
+        "startChar": 16,
+        "endLine": 36,
+        "endChar": 22
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371e8a95_49fe77b8",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "TODO: incorporate Project name + Run ID.\n\n(follow up is fine)",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37f12f1_1c3969bb",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "👍for both. Relative time is a major pita when debugging.\n\nHowever, what will the timezone be for the .GetTime.AsTime? \nPersonally, I prefer UTC() since it\u0027s great for debugging.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 58
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46eca95f_e631bf4a",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "ah, i see.you are listing alll tryjobs accumulated so far w/o grouping and then also group those which changed last here. Right?\n\nIf so, I think it\u0027s sub-optimal. Once CQD is dead, we\u0027ll most likely have *lots* of tryjobsUpdated events, each with just 1 tryjob. In this case, showing diff is fine, but showing the state of all tryjobs isn\u0027t, IMO.\n\nSo, WDYT about (question also to other CV folks) showing:\n * all the tryjobs currently relevant to the Run from Run.Tryjobs.GetTryjobs()\n * only diff for each of the LogEntry with TryjobsUpdated (ie here)\n?\n\nfwiw, this is what I had in mind early on and why I logEntry stores Diff() and not entire snapshot. Note that in this case the updateTryjobs() func above won\u0027t be necessary.\nOTOH, if you and/or others disagree and want to see state of all tryjobs as it was at the time of a LogEntry, then I think we should just record inside each of the LogEntry.\n\n\n(once again, I am find to land as is and revisit in a follow up CL)",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 139,
+        "endChar": 0
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d55a91_fb28aafd",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "since \"LogTypeString.\" works for TryjobsUpdated kind too, I think you can de-duplicate this entire block right under the {{range .Logs}}",
+      "range": {
+        "startLine": 145,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 58
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db044bc7_81058000",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "fwiw, I think CLs should be listed before RunLog.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 16
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e9c7f33_8c72e805",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "please use cl.ExternalID.URL(), and you can do so unconditionally on Detail.GetGerrit.",
+      "range": {
+        "startLine": 160,
+        "startChar": 17,
+        "endLine": 160,
+        "endChar": 73
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a55ea1_9bb4a457",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "👍 nice touch.\n\nThat said, I think we should eventually stop storing commit message inside CV to reduce the severity of an information leak. That\u0027ll be later, once we kill CQDaemon.",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 92
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90fb66cd_2a79cb78",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "oh, please emit host, number \u0026\u0026 patchset in a readable way, too.\n(when we debug CV, we don\u0027t even care about commit message, but if one debugs CrOS multi-CL Run, both (host,num,ps) + commit message title are very useful)",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438700b3_887ecbac",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "iiuc, .ID is actually \"infra/123123-1-deadbeef\" here.\nI think we should either\n * use PublicID() here in the form of\n   \"projects/infra/runs/123123-1-deadbeef\" which is easy to copy-paste somewhere for re-use\nOR \n * use just the \"123123-1-deadbeef\" part here and add a separate \"LUCI Project\" field above with \"infra\" value\n \n(for this page, I slightly prefer the latter)",
+      "range": {
+        "startLine": 183,
+        "startChar": 13,
+        "endLine": 183,
+        "endChar": 20
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33086ace_e98c0494",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "del\n\nCLs/ExternalCLs you already have separately.\nEvents are impl. detail.\nSubmission needs separate rendering, and I think it\u0027s better to be done via LogEntries, anyway.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 48
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6893969_fb273829",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T15:53:18Z",
+      "side": 1,
+      "message": "neat 😊",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 7
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
