@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "894cfd81_0ae0ac03",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-12T21:32:16Z",
+      "side": 1,
+      "message": "BatchGetTestVariantsResponse\n\nplease include re-generated .go files in this patchset. Compilation would catch this typo.",
+      "range": {
+        "startLine": 109,
+        "startChar": 65,
+        "endLine": 109,
+        "endChar": 90
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83b5f073_4cee4793",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 2
@@ -36,6 +59,46 @@
         "startChar": 10,
         "endLine": 490,
         "endChar": 19
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0776e2_b19b69ee",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-12T21:32:16Z",
+      "side": 1,
+      "message": "perhaps refer to TestResult.test_id field which has the full documentation on the format\n\nsame below.",
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2848d0b5_c0433e5d",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-12T21:32:16Z",
+      "side": 1,
+      "message": "nit: should be two spaces",
+      "range": {
+        "startLine": 495,
+        "startChar": 2,
+        "endLine": 495,
+        "endChar": 3
       },
       "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -106,6 +169,71 @@
         "endLine": 504,
         "endChar": 22
       },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3a65e9_c3773bf5",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-12T21:32:16Z",
+      "side": 1,
+      "message": "how do we know which invocation a particular testVariantID belongs to?",
+      "parentUuid": "12194e5a_de984562",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 23
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7f36f3_66f683b7",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-12T21:32:16Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "69eedde2_2d66e161",
+      "range": {
+        "startLine": 504,
+        "startChar": 21,
+        "endLine": 504,
+        "endChar": 22
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb1c4c5_bd816c65",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-12T21:32:16Z",
+      "side": 1,
+      "message": "how does the RPC behave is one of 100 test variants has no results (i.e. not found)",
       "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
