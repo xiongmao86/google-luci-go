@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55dd3809_e5b77e34",
+        "filename": "milo/frontend/resultui/src/components/pixel_viewer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-12T05:00:50Z",
+      "side": 1,
+      "message": "Strictly speaking, it\u0027s the \"graph area\" of the pixel viewer. Because the pixel viewer also has a label area. That is not mapped in the range.\nI think having implementation details here is fine. This is a private property after all.\nUpdated it to \"Maps to pixels in the SVG of the pixel viewer.\"",
+      "parentUuid": "ebefb729_b0996a48",
+      "range": {
+        "startLine": 46,
+        "startChar": 51,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "f3c29b1bb834e8d0cfcea5f0987d5d8614a16a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d87c4eb6_51639679",
@@ -72,6 +96,24 @@
       "writtenOn": "2021-08-12T04:37:06Z",
       "side": 1,
       "message": "I am not sure if it makes sense to make those \"r\" properties computed properties? (based on dWidth, dHeight and pixelSize)?",
+      "revId": "f3c29b1bb834e8d0cfcea5f0987d5d8614a16a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7115377e_16430ea1",
+        "filename": "milo/frontend/resultui/src/components/pixel_viewer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-12T05:00:50Z",
+      "side": 1,
+      "message": "(rMiddleX, rMiddleY) is the central point of the pixel viewer.\nSo I think \u0027r\u0027 prefix is appropriate here.\n\nThat said, (rMiddleX, rMiddleY) is actually the top-left point of central square. Not exactly the middle point. I changed the property name to (dMiddleX, dMiddleY) and changed how it is used.",
+      "parentUuid": "d87c4eb6_51639679",
       "revId": "f3c29b1bb834e8d0cfcea5f0987d5d8614a16a76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
