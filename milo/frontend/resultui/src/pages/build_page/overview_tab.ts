@@ -395,6 +395,13 @@ export class OverviewTabElement extends MobxLitElement {
           <td>
             ${(build.pendingDuration && displayDuration(build.pendingDuration)) || 'N/A'}
             ${!build.startTime && !build.endTime ? '(and counting)' : ''}
+            <mwc-icon
+              class="inline-icon"
+              title="Maximum pending duration: ${build.schedulingTimeout
+                ? displayDuration(build.schedulingTimeout)
+                : 'N/A'}"
+              >info</mwc-icon
+            >
           </td>
         </tr>
         <tr>
@@ -402,6 +409,13 @@ export class OverviewTabElement extends MobxLitElement {
           <td>
             ${(build.executionDuration && displayDuration(build.executionDuration)) || 'N/A'}
             ${build.startTime && !build.endTime ? '(and counting)' : ''}
+            <mwc-icon
+              class="inline-icon"
+              title="Maximum execution duration: ${build.executionTimeout
+                ? displayDuration(build.executionTimeout)
+                : 'N/A'}"
+              >info</mwc-icon
+            >
           </td>
         </tr>
       </table>
@@ -612,6 +626,13 @@ export class OverviewTabElement extends MobxLitElement {
 
       mwc-button {
         width: 155px;
+      }
+
+      .inline-icon {
+        --mdc-icon-size: 1.2em;
+        vertical-align: bottom;
+        width: 16px;
+        height: 16px;
       }
     `,
   ];

@@ -15,6 +15,7 @@
 import { DateTime, Duration } from 'luxon';
 import { computed, IObservableValue, observable } from 'mobx';
 
+import { parseProtoDuration } from '../libs/time_utils';
 import {
   BLAMELIST_PIN_KEY,
   Build,
@@ -50,6 +51,8 @@ export class BuildExt {
   readonly infra?: BuildInfra | undefined;
   readonly tags: readonly StringPair[];
   readonly exe: Executable;
+  readonly schedulingTimeout: Duration | null;
+  readonly executionTimeout: Duration | null;
 
   readonly rootSteps: readonly StepExt[];
   private readonly renderTime: IObservableValue<DateTime>;
@@ -71,6 +74,12 @@ export class BuildExt {
     this.infra = build.infra;
     this.tags = build.tags;
     this.exe = build.exe;
+    this.schedulingTimeout = build.schedulingTimeout
+      ? Duration.fromMillis(parseProtoDuration(build.schedulingTimeout))
+      : null;
+    this.executionTimeout = build.executionTimeout
+      ? Duration.fromMillis(parseProtoDuration(build.executionTimeout))
+      : null;
 
     // Build the step-tree.
     const steps: StepExt[] = [];
