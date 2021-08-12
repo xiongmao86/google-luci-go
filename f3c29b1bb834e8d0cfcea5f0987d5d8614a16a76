@@ -34,6 +34,46 @@
       "parentUuid": "80ded650_e926cfcd",
       "revId": "f3c29b1bb834e8d0cfcea5f0987d5d8614a16a76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebefb729_b0996a48",
+        "filename": "milo/frontend/resultui/src/components/pixel_viewer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-12T04:37:06Z",
+      "side": 1,
+      "message": "This is implementation details. I think it is clearer to say \"Maps to pixel in the pixel viewer\"",
+      "range": {
+        "startLine": 46,
+        "startChar": 51,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "f3c29b1bb834e8d0cfcea5f0987d5d8614a16a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87c4eb6_51639679",
+        "filename": "milo/frontend/resultui/src/components/pixel_viewer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-12T04:37:06Z",
+      "side": 1,
+      "message": "I am not sure if it makes sense to make those \"r\" properties computed properties? (based on dWidth, dHeight and pixelSize)?",
+      "revId": "f3c29b1bb834e8d0cfcea5f0987d5d8614a16a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
