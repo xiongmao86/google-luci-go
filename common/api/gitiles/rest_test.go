@@ -177,6 +177,50 @@ func TestProjects(t *testing.T) {
 		})
 	})
 }
+func TestList(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+
+	Convey("List", t, func() {
+		srv, c := newMockClient(func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(200)
+			w.Header().Set("Content-Type", "application/json")
+			fmt.Fprintln(w, `)]}'
+				{
+					"id": "860c9c8901a8de14bf9f6210257f2400ac19d11e",
+					"entries": [
+					{
+						"mode": 33188,
+						"type": "blob",
+						"id": "7e5b457d492b50762386611fc7f1302f23b313cf",
+						"name": "foo.txt"
+					},
+					{
+						"mode": 33188,
+						"type": "blob",
+						"id": "a07e845539145d1fb697c20b75689b25e266d6d6",
+						"name": "bar.txt"
+					}
+					]
+				}
+			`)
+		})
+		defer srv.Close()
+
+		res, err := c.List(ctx, &gitiles.ListRequest{
+			Project:    "project",
+			Committish: "main",
+			Path:       "path/to/dir",
+		})
+		So(err, ShouldBeNil)
+		// Sort project to make it deterministic
+		sort.Strings(res.Files)
+		So(res.Files, ShouldResemble, []string{
+			"bar.txt",
+			"foo.txt",
+		})
+	})
+}
 
 func newMockClient(handler func(w http.ResponseWriter, r *http.Request)) (*httptest.Server, gitiles.GitilesClient) {
 	srv := httptest.NewServer(http.HandlerFunc(handler))

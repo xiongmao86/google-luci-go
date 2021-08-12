@@ -38,6 +38,8 @@ service Gitiles {
     rpc DownloadDiff(DownloadDiffRequest) returns (DownloadDiffResponse) {};
     // Projects retrieves list of available Gitiles projects
     rpc Projects(ProjectsRequest) returns (ProjectsResponse) {};
+    // List retrieves a list of files at the given path
+    rpc List(ListRequest) returns (ListResponse) {};
 }
 
 // LogRequest is request message for Gitiles.Log rpc.
@@ -224,4 +226,29 @@ message ProjectsRequest {
 message ProjectsResponse {
     // List of available Gitiles projects
   repeated string projects = 1;
+}
+
+message ListRequest {
+    // Gitiles project, e.g. "chromium/src" part in
+    // https://chromium.googlesource.com/chromium/src/+/master
+    // Required.
+    string project = 1;
+
+    // The git revision to get the diff at.
+    // The value can be:
+    //   - a git revision as 40-char string or its prefix so long as its unique in repo.
+    //   - a ref such as "refs/heads/branch"
+    //   - a ref defined as n-th parent of R in the form "R~n".
+    //     For example, "master~2" or "deadbeef~1".
+    // Required.
+    string committish = 2;
+
+    // Path relative to the project root to the file to limit the diff to.
+    // Optional.
+    string path = 3;
+}
+
+message ListResponse {
+    // List of files
+  repeated string files = 1;
 }

@@ -243,6 +243,33 @@ func (c *client) Projects(ctx context.Context, req *gitiles.ProjectsRequest, opt
 	return ret, nil
 }
 
+func (c *client) List(ctx context.Context, req *gitiles.ListRequest, opts ...grpc.CallOption) (*gitiles.ListResponse, error) {
+	if err := checkArgs(opts, req); err != nil {
+		return nil, err
+	}
+	query := make(url.Values, 1)
+	ref := strings.TrimRight(req.Committish, "/")
+	path := fmt.Sprintf("/%s/+show/%s/%s", url.PathEscape(req.Project), url.PathEscape(ref), req.Path)
+	type file struct {
+		Name string `json:"name"`
+	}
+	var data struct {
+		Files []file `json:"entries"`
+	}
+	err := c.get(ctx, path, query, &data)
+	if err != nil {
+		return nil, err
+	}
+	resp := &gitiles.ListResponse{
+		Files: make([]string, len(data.Files)),
+	}
+	for i, f := range data.Files {
+		resp.Files[i] = f.Name
+	}
+
+	return resp, nil
+}
+
 func (c *client) get(ctx context.Context, urlPath string, query url.Values, dest interface{}) error {
 	if query == nil {
 		query = make(url.Values, 1)
