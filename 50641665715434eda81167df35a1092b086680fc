@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afbb4fba_fb138cd4",
+        "filename": "milo/frontend/resultui/src/components/image_diff_viewer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-12T06:02:56Z",
+      "side": 1,
+      "message": "agreed, even clicking outside the image horizontally to the right doesn\u0027t close the viewer, I guess because the focus is held on the parent div instead of the image.\n\nAlso, it is not clear that clicking inside the image will do anything.  A simple label like \"click to zoom\" or something would help a lot with discovery here.",
+      "parentUuid": "8017805e_2d910ebc",
+      "revId": "50641665715434eda81167df35a1092b086680fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0766d0b3_2af42c00",
         "filename": "milo/frontend/resultui/src/components/image_diff_viewer.ts",
         "patchSetId": 3
