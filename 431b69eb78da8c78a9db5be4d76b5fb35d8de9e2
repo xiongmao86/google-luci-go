@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f247e2fe_487a998c",
+        "filename": "cv/api/pubsub/v1/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-12T04:33:13Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 22
+      },
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4021308_eeb44675",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-12T04:33:13Z",
+      "side": 1,
+      "message": "Is this used?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70419f13_683133f0",
+        "filename": "cv/internal/run/pubsub/doc.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-12T04:33:13Z",
+      "side": 1,
+      "message": "exceeding 80 words. Move to next line.",
+      "range": {
+        "startLine": 15,
+        "startChar": 80,
+        "endLine": 15,
+        "endChar": 97
+      },
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61a38b4e_30849a5b",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-12T04:33:13Z",
+      "side": 1,
+      "message": "Why using json encoding instead of binary encoding? I think binary encoding would be more future proof because if we want to add more fields to the pubsub message, the client side would error out during deserialization unless they have ignore unknown field flag set.",
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d2d352_22cc8d09",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-12T04:33:13Z",
+      "side": 1,
+      "message": "I thought we also agree on adding luci project?",
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4b1aba_9c87400e",
+        "filename": "cv/internal/run/pubsub/publisher_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-12T04:33:13Z",
+      "side": 1,
+      "message": "nit-nit: I would just do \n\n```\nSo(attrs, ShouldResemble, map[string]string{\n  \"status\":  r.Status.String(),\n})\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 55
+      },
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
