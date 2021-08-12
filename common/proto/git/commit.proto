@@ -86,3 +86,11 @@ message Commit {
   }
   repeated TreeDiff tree_diff = 7;
 }
+
+// File is a single file as represented in a git.
+message File {
+  uint32 mode = 1;
+  string type = 2;
+  string id = 3;
+  string name = 4;
+}
