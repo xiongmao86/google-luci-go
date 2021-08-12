@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba83254_971af626",
+        "filename": "cv/api/pubsub/v1/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T16:42:16Z",
+      "side": 1,
+      "message": "👍 for documentation",
+      "revId": "b8e6accf890ef714192216fedbb3d27d0434cc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1938f7e2_c39f7166",
+        "filename": "cv/api/pubsub/v1/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T16:42:16Z",
+      "side": 1,
+      "message": "nit: please move to the bottom. Most readers of this doc don\u0027t need to know this.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "b8e6accf890ef714192216fedbb3d27d0434cc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525bb965_819e150d",
+        "filename": "cv/api/pubsub/v1/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T16:42:16Z",
+      "side": 1,
+      "message": "luci-bug-admin",
+      "range": {
+        "startLine": 17,
+        "startChar": 53,
+        "endLine": 17,
+        "endChar": 61
+      },
+      "revId": "b8e6accf890ef714192216fedbb3d27d0434cc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245ac389_f9155f8d",
+        "filename": "cv/api/pubsub/v1/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T16:42:16Z",
+      "side": 1,
+      "message": "how about JSONPB?\n\n... in [JSONPB encoding](https://developers.google.com/protocol-buffers/docs/proto3#json). We reserve the right to add more fields in the future,\nso when decoding ignore unknown fields to avoid breakages.",
+      "revId": "b8e6accf890ef714192216fedbb3d27d0434cc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7483b3d4_90312e83",
+        "filename": "cv/api/pubsub/v1/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T16:42:16Z",
+      "side": 1,
+      "message": "missing `\n\n(see https://chromium.googlesource.com/infra/luci/luci-go/+/b8e6accf890ef714192216fedbb3d27d0434cc98/cv/api/pubsub/v1/README.md)",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "b8e6accf890ef714192216fedbb3d27d0434cc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c83c8f8_c60bc765",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T16:42:16Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 40,
+        "startChar": 52,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "b8e6accf890ef714192216fedbb3d27d0434cc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4428c2_d848f908",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T16:42:16Z",
+      "side": 1,
+      "message": "delete\n\nthis is only relevant for TQ task handlers, but we are only sending tasks here.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "b8e6accf890ef714192216fedbb3d27d0434cc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "164a460a_3b9c31fa",
+        "filename": "cv/internal/run/pubsub/publisher_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T16:42:16Z",
+      "side": 1,
+      "message": "this is better than nothing, but ideally we\u0027d assert on actual pubsubpb.Run{} being sent, as this ensures our Custom() func works correctly. Is it possible to do via t.Message.Something?",
+      "revId": "b8e6accf890ef714192216fedbb3d27d0434cc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
