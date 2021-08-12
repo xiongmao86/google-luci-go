@@ -299,6 +299,30 @@
       },
       "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f265bb13_88d9fe19",
+        "filename": "cv/internal/run/pubsub/publisher_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T17:33:16Z",
+      "side": 1,
+      "message": "yeah, TQ adds for traceability, which is really cool when it works :P",
+      "parentUuid": "eb3a4bf1_99013c0a",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 55
+      },
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
