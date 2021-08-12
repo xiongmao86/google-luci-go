@@ -164,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ebfb223_94480b44",
+        "filename": "cv/api/pubsub/v1/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T18:08:05Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "a6f63312_710e6b42",
+      "revId": "b8e6accf890ef714192216fedbb3d27d0434cc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7483b3d4_90312e83",

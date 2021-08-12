@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb424c4_745708ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T18:08:05Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2069b201e4c8da01df0345156dc07b950d4b93a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d85b6a_aeae4373",
+        "filename": "cv/api/pubsub/v1/README.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-12T18:08:05Z",
+      "side": 1,
+      "message": "nit-nit: delete\n\n\"ensure to $verb\" sounds weird to me (but i\u0027m not a native speaker), but \"ensure $noun\" is fine.",
+      "range": {
+        "startLine": 22,
+        "startChar": 53,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "2069b201e4c8da01df0345156dc07b950d4b93a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
