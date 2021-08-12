@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff2a81f_6c84f0ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-12T06:17:44Z",
+      "side": 1,
+      "message": "I\u0027ve tried regenerating the pb.go for this file, but running `go generate` produces huge diffs for all proto files. Am I setting my environment up incorrectly or something? I\u0027m just doing the normal \u0027eval `~/infra/infra/go/env.py`\u0027 thing.",
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
