@@ -16,6 +16,98 @@
       "message": "I\u0027ve tried regenerating the pb.go for this file, but running `go generate` produces huge diffs for all proto files. Am I setting my environment up incorrectly or something? I\u0027m just doing the normal \u0027eval `~/infra/infra/go/env.py`\u0027 thing.",
       "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b5f073_4cee4793",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-12T17:17:49Z",
+      "side": 1,
+      "message": "TestVariantIdentifier?",
+      "range": {
+        "startLine": 490,
+        "startChar": 10,
+        "endLine": 490,
+        "endChar": 19
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c8a645_aeab32a9",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-12T17:17:49Z",
+      "side": 1,
+      "message": "nit: variant",
+      "range": {
+        "startLine": 498,
+        "startChar": 27,
+        "endLine": 498,
+        "endChar": 35
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12194e5a_de984562",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-12T17:17:49Z",
+      "side": 1,
+      "message": "Actually, QueryTestVariants accepts a list of invocations, although in practice we usually use it for one invocation.\n\nWe should follow the patten there and also use a list of invocations here.",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 23
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69eedde2_2d66e161",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-12T17:17:49Z",
+      "side": 1,
+      "message": "Nit: I think this field should be the first one, followed by test_variants",
+      "range": {
+        "startLine": 504,
+        "startChar": 21,
+        "endLine": 504,
+        "endChar": 22
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
