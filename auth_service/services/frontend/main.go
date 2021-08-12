@@ -16,6 +16,7 @@
 package main
 
 import (
+	"context"
 	"net/http"
 
 	"go.chromium.org/luci/server"
@@ -30,10 +31,17 @@ const templatePath = "templates"
 // handleIndex serves homepage of CrIA.
 func handleIndex(ctx *router.Context) {
 	templates.MustRender(
-		ctx.Context, ctx.Writer, "pages/index.html", templates.Args{})
+		ctx.Context, ctx.Writer, "pages/index.html", nil)
+}
+
+// changeLogHandler serves the change log page of CrIA.
+func changeLogHandler(ctx *router.Context) {
+	templates.MustRender(
+		ctx.Context, ctx.Writer, "pages/change_log.html", templates.Args{})
 }
 
 func main() {
+
 	modules := []module.Module{
 		gaeemulation.NewModuleFromFlags(),
 	}
@@ -43,12 +51,19 @@ func main() {
 			srv.Routes.Static("/static", nil, http.Dir("./static"))
 		}
 
-		mw := router.MiddlewareChain{}
-		mw = mw.Extend(templates.WithTemplates(&templates.Bundle{
-			Loader:          templates.FileSystemLoader(templatePath),
+		templatesBundle := &templates.Bundle{
+			Loader: templates.FileSystemLoader("templates"),
+			DebugMode: func(context.Context) bool {
+				return !srv.Options.Prod
+			},
 			DefaultTemplate: "base",
-		}))
-		srv.Routes.GET("/", mw, handleIndex)
+		}
+
+		htmlPageMW := router.NewMiddlewareChain(
+			templates.WithTemplates(templatesBundle),
+		)
+		srv.Routes.GET("/", htmlPageMW, handleIndex)
+		srv.Routes.GET("/change_log", htmlPageMW, changeLogHandler)
 		return nil
 	})
 }
