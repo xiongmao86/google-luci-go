@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c703f752_65735d59",
+        "filename": "milo/frontend/resultui/src/components/image_diff_viewer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-12T10:21:15Z",
+      "side": 1,
+      "message": "that\u0027s a good point. added the instruction for opening/closing the pixel viewer.\nClicking anywhere will close the pixel viewer, making it more ituitive.",
+      "parentUuid": "8017805e_2d910ebc",
+      "revId": "50641665715434eda81167df35a1092b086680fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0766d0b3_2af42c00",
@@ -49,6 +67,30 @@
       "writtenOn": "2021-08-12T04:19:58Z",
       "side": 1,
       "message": "nits: new line?",
+      "range": {
+        "startLine": 130,
+        "startChar": 63,
+        "endLine": 130,
+        "endChar": 64
+      },
+      "revId": "50641665715434eda81167df35a1092b086680fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ea3b4b_ef3d92d8",
+        "filename": "milo/frontend/resultui/src/components/image_diff_viewer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-12T10:21:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0766d0b3_2af42c00",
       "range": {
         "startLine": 130,
         "startChar": 63,
