@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0387fd1_44fa49f5",
+        "filename": "vpython/application/probe.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-12T22:44:10Z",
+      "side": 1,
+      "message": "exists",
+      "range": {
+        "startLine": 112,
+        "startChar": 23,
+        "endLine": 112,
+        "endChar": 28
+      },
+      "revId": "a33be1ba6f3befb7ce82bf9dd6903daac0cd3e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005db5d9_e650521c",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-12T22:44:10Z",
+      "side": 1,
+      "message": "Seems like these comments should stay directly before the fields they describe.",
+      "revId": "a33be1ba6f3befb7ce82bf9dd6903daac0cd3e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb51c123_9987a3ee",
         "filename": "vpython/python/interpreter.go",
         "patchSetId": 9
@@ -32,6 +72,81 @@
       "side": 1,
       "message": "Great question. I suspect the only usage of environment.runtime is validating vpython has the same runtime as cached (https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/vpython/venv/venv.go;l\u003d457;drc\u003da4ac53e8dd44d6491b8b9d1fe042462ec6576cd5). In that case we can remove the runtime and if it breaks any wired use case (keep python binary at the same place while moving python\u0027s home libary to other place), we can search for the landmark ourself (https://github.com/python/cpython/blob/bdb56902a3bfe12b10f85a941d5dd0eae739f1a8/Modules/getpath.c#L450).",
       "parentUuid": "eb51c123_9987a3ee",
+      "revId": "a33be1ba6f3befb7ce82bf9dd6903daac0cd3e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8e376b_2c1610aa",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-12T22:44:10Z",
+      "side": 1,
+      "message": "Hm, let\u0027s come back to this question later.",
+      "parentUuid": "ba4d825f_93507a1e",
+      "revId": "a33be1ba6f3befb7ce82bf9dd6903daac0cd3e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b7ab95_f0075f20",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-12T22:44:10Z",
+      "side": 1,
+      "message": "I\u0027d suggest renaming \"ok\" to something like \"found\" or \"loaded\", so it\u0027s clearer how it differs from \"err\" (maybe add a comment too).",
+      "range": {
+        "startLine": 229,
+        "startChar": 63,
+        "endLine": 229,
+        "endChar": 65
+      },
+      "revId": "a33be1ba6f3befb7ce82bf9dd6903daac0cd3e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b93b1d7e_a106a692",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-12T22:44:10Z",
+      "side": 1,
+      "message": "Seems like this line isn\u0027t necessary, it could just fall through to \u0027return\u0027 below?",
+      "revId": "a33be1ba6f3befb7ce82bf9dd6903daac0cd3e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0574904d_b674214e",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-12T22:44:10Z",
+      "side": 1,
+      "message": "Similar here, I think a comment or naming the parameter would be helpful to distinguish the bool return value from the error value.",
       "revId": "a33be1ba6f3befb7ce82bf9dd6903daac0cd3e6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
