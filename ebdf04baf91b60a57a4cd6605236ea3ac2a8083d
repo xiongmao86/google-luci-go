@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c7a66f_2803b4fb",
+        "filename": "cv/api/pubsub/v1/messages.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T04:09:53Z",
+      "side": 1,
+      "message": "@tandrii, you are right. I used `git mv`, but gerrit didn\u0027t connect this file between the old and new ones. I don\u0027t know now 😄",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "ebdf04baf91b60a57a4cd6605236ea3ac2a8083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d6ec981_4c2038c4",
@@ -110,6 +133,30 @@
       "side": 1,
       "message": "+1 on Andrii\u0027s comment, I would imagine the Pubsub.Run would be a very small subset of the Run struct used by gRPC api (iiuc, commonpb.Run). So having a separately well-maintained struct definitely looks cleaner and much easier to digest to user.",
       "parentUuid": "e2d6c925_f91cd173",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "ebdf04baf91b60a57a4cd6605236ea3ac2a8083d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bfa8b30_1b1d5894",
+        "filename": "cv/api/pubsub/v1/messages.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T04:09:53Z",
+      "side": 1,
+      "message": "Done.\n\nRunEnded was removed from api.pubsub, and internal/run/publish publishes a message with api.pubsub.v1.Run directly.",
+      "parentUuid": "aaa7985f_2989d9bc",
       "range": {
         "startLine": 24,
         "startChar": 8,

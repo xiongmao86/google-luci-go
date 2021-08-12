@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1eeba1_1e24d08b",
+        "filename": "cv/api/pubsub/v1/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T04:09:53Z",
+      "side": 1,
+      "message": "I think this is still applicable with your comments. I added/removed statements in this README. PTAL.",
+      "parentUuid": "969d816b_bb6d054d",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "89086cfff03a43b5382ecc71d0b2dd4bc0b1c6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3877aec5_93dad958",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f60650_84670a6a",
+        "filename": "cv/api/pubsub/v1/messages.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T04:09:53Z",
+      "side": 1,
+      "message": "Comment removed.",
+      "parentUuid": "3877aec5_93dad958",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "89086cfff03a43b5382ecc71d0b2dd4bc0b1c6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "619879ef_63d4bd46",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-11T18:16:53Z",
       "side": 1,
       "message": "word wrap",
+      "range": {
+        "startLine": 15,
+        "startChar": 76,
+        "endLine": 15,
+        "endChar": 89
+      },
+      "revId": "89086cfff03a43b5382ecc71d0b2dd4bc0b1c6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a725199_2de87722",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T04:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "619879ef_63d4bd46",
       "range": {
         "startLine": 15,
         "startChar": 76,
@@ -154,6 +226,24 @@
       "writtenOn": "2021-08-11T16:25:08Z",
       "side": 1,
       "message": "needs a Custom func\n\nOtherwise, what actually gets sent via PubSub will actually be serialized JSON of server/tq implementation.\n\n(see chat http://shortn/_7v0mUeIYqA)",
+      "revId": "89086cfff03a43b5382ecc71d0b2dd4bc0b1c6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f577427_2edab3de",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T04:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7d533d9_7d0fcd0a",
       "revId": "89086cfff03a43b5382ecc71d0b2dd4bc0b1c6b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
