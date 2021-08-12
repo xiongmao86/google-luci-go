@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e26c4b2_fc61b26f",
+        "filename": "milo/frontend/resultui/src/context/invocation_state_test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-12T06:13:19Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "f05f66d8d622ad164d5dee51ef9d36ee6f9eabd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
