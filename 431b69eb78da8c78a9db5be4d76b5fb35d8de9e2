@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "413a64ce_648da6f8",
+        "filename": "cv/api/pubsub/v1/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T05:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f247e2fe_487a998c",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 22
+      },
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4021308_eeb44675",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-12T04:33:13Z",
       "side": 1,
       "message": "Is this used?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01905c71_1ff18014",
+        "filename": "cv/api/pubsub/v1/run.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T05:51:05Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "e4021308_eeb44675",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42990ae_16669442",
+        "filename": "cv/internal/run/pubsub/doc.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T05:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70419f13_683133f0",
+      "range": {
+        "startLine": 15,
+        "startChar": 80,
+        "endLine": 15,
+        "endChar": 97
+      },
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61a38b4e_30849a5b",
@@ -83,6 +155,24 @@
       "writtenOn": "2021-08-12T04:33:13Z",
       "side": 1,
       "message": "Why using json encoding instead of binary encoding? I think binary encoding would be more future proof because if we want to add more fields to the pubsub message, the client side would error out during deserialization unless they have ignore unknown field flag set.",
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4693102b_19e346fc",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T05:51:05Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/5F97MtU2RWJ9m3E (critique doesn\u0027t support a link on comments 😞)\n\nYou are right for deserialization, but if subscribers use protojson.Unmarshal() with CV provided protos, then it\u0027s probably reasonable for them to set true in `DiscardUnknown`.",
+      "parentUuid": "61a38b4e_30849a5b",
       "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e005b126_5c4cf6f0",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T05:51:05Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "70d2d352_22cc8d09",
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c4b1aba_9c87400e",
@@ -117,6 +225,30 @@
       "writtenOn": "2021-08-12T04:33:13Z",
       "side": 1,
       "message": "nit-nit: I would just do \n\n```\nSo(attrs, ShouldResemble, map[string]string{\n  \"status\":  r.Status.String(),\n})\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 55
+      },
+      "revId": "431b69eb78da8c78a9db5be4d76b5fb35d8de9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f5a18c_93dbf35d",
+        "filename": "cv/internal/run/pubsub/publisher_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T05:51:05Z",
+      "side": 1,
+      "message": "yeah, it was my first try, but I couldn\u0027t because TQ adds an internal key to the attributes.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/tq/internal/reminder/payload.go;l\u003d52\n\nI could remove the key from attrs, and then call ShouldResemble(), but I didn\u0027t want to hard-code the TQ internal key in this test. If # of attributes grows, I can consider a different way of checking attrs, but the current code looks ok to me.",
+      "parentUuid": "3c4b1aba_9c87400e",
       "range": {
         "startLine": 77,
         "startChar": 0,
