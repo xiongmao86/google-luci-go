@@ -24,7 +24,7 @@ import (
 
 	"github.com/golang/protobuf/ptypes"
 	dpb "google.golang.org/protobuf/types/known/durationpb"
-	tspb "google.golang.org/protobuf/types/known/timestamppb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -89,10 +89,13 @@ func ValidateSummaryHTML(summary string) error {
 }
 
 // ValidateStartTimeWithDuration returns a non-nil error if startTime and duration are invalid.
-func ValidateStartTimeWithDuration(now time.Time, startTime *tspb.Timestamp, duration *dpb.Duration) error {
-	t, err := ptypes.Timestamp(startTime)
-	if startTime != nil && err != nil {
-		return err
+func ValidateStartTimeWithDuration(now time.Time, startTime *timestamppb.Timestamp, duration *dpb.Duration) error {
+	var t time.Time
+	if startTime != nil {
+		if err := startTime.CheckValid(); err != nil {
+			return err
+		}
+		t = startTime.AsTime()
 	}
 
 	d, err := ptypes.Duration(duration)
