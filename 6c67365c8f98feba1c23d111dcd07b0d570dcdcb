@@ -277,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee009a9c_9e5d863a",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T20:27:50Z",
+      "side": 1,
+      "message": "Oops! I over-trusted vscode. (It usually does a great job inferring the imports)",
+      "parentUuid": "d9687f7b_44483433",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 19
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f86819ec_fb8d277a",
@@ -1533,6 +1557,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7657610b_977f71a7",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T20:27:50Z",
+      "side": 1,
+      "message": "I mistakenly thought this comment applied to a function that was removed. Done.",
+      "parentUuid": "f24839af_e1144e2a",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 23
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e1ce3da_651bad7b",
@@ -1734,6 +1782,24 @@
       "side": 1,
       "message": "wait, here it\u0027s not done -- it\u0027s missing Project \u0026 Run",
       "parentUuid": "02af642c_b59c2bcc",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95823884_1dcd3a96",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T20:27:50Z",
+      "side": 1,
+      "message": "My bad. Done.",
+      "parentUuid": "b23317ab_3a138fc8",
       "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
