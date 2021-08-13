@@ -51,6 +51,24 @@
       "parentUuid": "9cc33cf1_9ee8f9e4",
       "revId": "f9c62105f3d2190a89478599c91de3eac505fe48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53094464_1f5d6d14",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-13T07:15:37Z",
+      "side": 1,
+      "message": "Looks great, thanks!",
+      "parentUuid": "71a8c29a_92e7e7b4",
+      "revId": "f9c62105f3d2190a89478599c91de3eac505fe48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
