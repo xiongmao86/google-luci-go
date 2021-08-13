@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a463424_6dc6a676",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-13T01:35:48Z",
+      "side": 1,
+      "message": "Renamed.\n\nAs I noted in my earlier comment, I couldn\u0027t get it to re-generate without producing lots of spurious diffs in unchanged files. Is there some setup I haven\u0027t done correctly?",
+      "parentUuid": "894cfd81_0ae0ac03",
+      "range": {
+        "startLine": 109,
+        "startChar": 65,
+        "endLine": 109,
+        "endChar": 90
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83b5f073_4cee4793",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-12T17:17:49Z",
       "side": 1,
       "message": "TestVariantIdentifier?",
+      "range": {
+        "startLine": 490,
+        "startChar": 10,
+        "endLine": 490,
+        "endChar": 19
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee771ca_f6123dec",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-13T01:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83b5f073_4cee4793",
       "range": {
         "startLine": 490,
         "startChar": 10,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4386bbf5_ddda3a43",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-13T01:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b0776e2_b19b69ee",
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2848d0b5_c0433e5d",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "866373b0_0299970a",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-13T01:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2848d0b5_c0433e5d",
+      "range": {
+        "startLine": 495,
+        "startChar": 2,
+        "endLine": 495,
+        "endChar": 3
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19c8a645_aeab32a9",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-08-12T17:17:49Z",
       "side": 1,
       "message": "nit: variant",
+      "range": {
+        "startLine": 498,
+        "startChar": 27,
+        "endLine": 498,
+        "endChar": 35
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc319603_abeb2bbc",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-13T01:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19c8a645_aeab32a9",
       "range": {
         "startLine": 498,
         "startChar": 27,
@@ -223,6 +337,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fbaf1ab_afb3a198",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-13T01:35:48Z",
+      "side": 1,
+      "message": "If we\u0027re supporting multiple invocations it should probably be stored in VariantIdentifier, right?\n\nAlthough, is following the same pattern as QueryTestVariants enough of a reason to do this, if we don\u0027t have a usecase for it? I would lean towards just supporting one invocation for now rather than complicating things to support a feature we don\u0027t need.",
+      "parentUuid": "df3a65e9_c3773bf5",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 23
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca157f2_937aebb3",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-13T01:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c7f36f3_66f683b7",
+      "range": {
+        "startLine": 504,
+        "startChar": 21,
+        "endLine": 504,
+        "endChar": 22
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cb1c4c5_bd816c65",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 2
@@ -234,6 +396,24 @@
       "writtenOn": "2021-08-12T21:32:16Z",
       "side": 1,
       "message": "how does the RPC behave is one of 100 test variants has no results (i.e. not found)",
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ab11eb_836941bb",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-13T01:35:48Z",
+      "side": 1,
+      "message": "Good question. I don\u0027t know much about the usecase: do we expect this to be used in such cases? Or do we expect the user to only request variants that have results? If the latter I\u0027d suggest simply returning NotFound for the whole request, otherwise we\u0027ll need to support partial results somehow. Probably by having each element in the response be either a TestVariant or some sentinel entry indicating it wasn\u0027t found.",
+      "parentUuid": "9cb1c4c5_bd816c65",
       "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
