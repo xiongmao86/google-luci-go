@@ -211,6 +211,7 @@ func (t *Test) RunUntil(ctx context.Context, stopIf func() bool) {
 				return false
 			}
 		}),
+		tqtesting.SkipPubSubTask(),
 	}
 	if *tqParallelFlag {
 		tqOpts = append(tqOpts, tqtesting.ParallelExecute())
