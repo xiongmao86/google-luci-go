@@ -93,6 +93,30 @@
       },
       "revId": "00d84a1926a4c4637a5cab62b3e7280c11ef6ec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce8cc3ae_39efd357",
+        "filename": "server/tq/tqtesting/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-13T22:24:10Z",
+      "side": 1,
+      "message": "This CL has only several lines of changes and it doesn\u0027t really matter whether I have already written this or not. It\u0027s just that I\u0027m not convinced that unconditionally skipping PubSub tasks is the right solution.\n\nMaybe, it is. feel free to give me opinions, if you think they should be skipped unconditionally. I decided to take a more conservative option when I don\u0027t have enough context for the decision of the panic.\n\nfiled crbug.com/1239766 for the support.",
+      "parentUuid": "882d9ce9_b6f0aca4",
+      "range": {
+        "startLine": 367,
+        "startChar": 20,
+        "endLine": 370,
+        "endChar": 4
+      },
+      "revId": "00d84a1926a4c4637a5cab62b3e7280c11ef6ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
