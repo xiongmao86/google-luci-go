@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1c2165_820ab795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-13T04:33:46Z",
+      "side": 1,
+      "message": "You\u0027ll also need an empty of the RPC in resultdb service, otherwise this change will not pass CQ.\n\n\nPlease see an example like:\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/2350380/7/resultdb/internal/services/resultdb/get_test_result_history.go",
+      "revId": "edbfe223ee67996a953eaf025e56ebad0c82ab40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
