@@ -112,6 +112,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77749ceb_f58cd500",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-13T06:54:42Z",
+      "side": 1,
+      "message": "`errors.Unwrap(err)` because we may annotate our err in some internal funcs.\n\nhttps://pkg.go.dev/go.chromium.org/luci/common/errors#Unwrap",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 19
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f86819ec_fb8d277a",
         "filename": "cv/internal/userhtml/common.go",
         "patchSetId": 9
@@ -334,6 +357,29 @@
         "startChar": 0,
         "endLine": 48,
         "endChar": 2
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f669bb4f_62f51763",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-13T06:54:42Z",
+      "side": 1,
+      "message": "chronologically",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 36
       },
       "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -662,6 +708,29 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "Please, note here the type of the unknown LogEntry. With switch on type, it should be trivial to do, and will speed up debugging.",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e04ad70_a14ca010",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-13T06:54:42Z",
+      "side": 1,
+      "message": "nit-nit: I think ret[k] \u003d append(ret[k], t) is sufficient.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 23
+      },
       "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
