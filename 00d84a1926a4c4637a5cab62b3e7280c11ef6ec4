@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a3928c_5af69bbf",
+        "filename": "server/tq/tqtesting/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T21:51:33Z",
+      "side": 1,
+      "message": "I think we shouldn\u0027t add such option to avoid someone actually using it. Instead, we should just always skip PubSub tasks and log line + a TODO. See comment in file below.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "00d84a1926a4c4637a5cab62b3e7280c11ef6ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "953bff82_0d3a1704",
+        "filename": "server/tq/tqtesting/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T21:51:33Z",
+      "side": 1,
+      "message": "imo, the entire CL should be just these 3 lines + log line:\n\nif task.Message !\u003d nil {\n  logging.Warningf(ctx, \"tqtesting: skipping PubSub task %q. See crbug/...\", task.Class)\n  taskDone(false)\n  continue\n}\n\n+ file new crbug to actually implement the support.",
+      "range": {
+        "startLine": 367,
+        "startChar": 20,
+        "endLine": 370,
+        "endChar": 4
+      },
+      "revId": "00d84a1926a4c4637a5cab62b3e7280c11ef6ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
