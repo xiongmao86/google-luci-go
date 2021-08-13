@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85486b9_d6e91f7d",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59dc22f2_7080d6d4",
+      "range": {
+        "startLine": 51,
+        "startChar": 16,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23f68cfc_56fe79e8",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "how about just  /run/... ?",
+      "range": {
+        "startLine": 53,
+        "startChar": 18,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe17236_0c48c3ee",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23f68cfc_56fe79e8",
       "range": {
         "startLine": 53,
         "startChar": 18,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88761d8_b564ff96",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4491dd5b_11a92367",
+      "range": {
+        "startLine": 69,
+        "startChar": 19,
+        "endLine": 69,
+        "endChar": 22
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7045cdb0_8e3760d4",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "we have lots of statuses, how about \"ByTryjobStatus\"?",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 12
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d03196bd_bb93b64d",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7045cdb0_8e3760d4",
       "range": {
         "startLine": 81,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce930bcf_56a3dd70",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77749ceb_f58cd500",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 19
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f86819ec_fb8d277a",
@@ -152,6 +272,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "663694c4_1c2d503d",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86819ec_fb8d277a",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f8a7b179_90e6a1e6",
         "filename": "cv/internal/userhtml/recent_runs.go",
         "patchSetId": 9
@@ -163,6 +301,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "btw, why?\nI think having page with recent Runs across all projects is also useful, at least for me.\n\n(fine to start this way, however)",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6587085a_75455ea4",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "We don\u0027t have cross-project run search yet, right?",
+      "parentUuid": "f8a7b179_90e6a1e6",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -242,6 +404,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd896536_cc77a0cd",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Didn\u0027t find out about it until I was done.",
+      "parentUuid": "dde1f458_458983d3",
+      "range": {
+        "startLine": 46,
+        "startChar": 92,
+        "endLine": 46,
+        "endChar": 114
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2e0157c_53e0e07f",
@@ -259,6 +445,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb0c938_f7f919c7",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e0157c_53e0e07f",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc72313f_81b18fb4",
@@ -272,6 +476,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "It\u0027s not the same as local redis-less development.\nThis merely checks that cloud project is luci-change-verifier-dev:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/appengine/main.go;l\u003d74\n\nI think a really clean solution for this is to use server/caching/layered,\nwhich automatically degrades to just local process RAM cache if Redis is not available. For example, see CIPD usage:\nhttps://source.chromium.org/search?q\u003dsignedURLsCache\u0026ss\u003dchromium\n\nFollow up CL is fine.",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad5c8ac_0e87ddd1",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1239527",
+      "parentUuid": "cc72313f_81b18fb4",
       "range": {
         "startLine": 56,
         "startChar": 12,
@@ -305,6 +533,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f20e8cd_cc0f1cd9",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eec03b3c_aaf66ea8",
+      "range": {
+        "startLine": 57,
+        "startChar": 60,
+        "endLine": 57,
+        "endChar": 66
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e922900f_b95da3f5",
@@ -318,6 +570,24 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "what happens if the key is missing? is the returned value \n  \"\", nil\n?",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4129cbad_3099fbeb",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "My experimentation says its \u003cnil\u003e, \u003cnil\u003e \nAdded a check, ptal.",
+      "parentUuid": "e922900f_b95da3f5",
       "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -339,6 +609,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48120d6c_e94e17b0",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec129645_3681cfba",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3066008f_6ca02ec9",
@@ -352,6 +640,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "ha, I\u0027ve landed a CL yesterday that makes logEntries part of GetRun response 😊",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba787649_1fec6c53",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3066008f_6ca02ec9",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -385,6 +697,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e65f55_26a5c296",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f669bb4f_62f51763",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5490d00d_53b27e95",
@@ -408,6 +744,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7803b37c_d1004b05",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Good catch! I made updateTryjobs able to handle this but forgot to apply it here.",
+      "parentUuid": "5490d00d_53b27e95",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "397b7a04_716fb391",
@@ -421,6 +781,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "nit: imo, \"letu\" is\u0027t easily readable. How about \"diff\" or \"updated\"?",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 6
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3801bbcc_e2ba5279",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "397b7a04_716fb391",
       "range": {
         "startLine": 57,
         "startChar": 2,
@@ -477,6 +861,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a102643_4a1678bd",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "I think this is moot now.",
+      "parentUuid": "54a328d9_d4e0ab16",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4b2733_5dbbc896",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61668797_7711e984",
+      "range": {
+        "startLine": 60,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 36
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "459141f7_1e151fb8",
@@ -494,6 +926,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb733a8_f7939846",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "459141f7_1e151fb8",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f56d51ec_7e0a4a17",
@@ -507,6 +957,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "use switch on the `s` itself and you won\u0027t need `s` variable:\n\n    switch t.GetStatus() {\n    case tryjob.Status_CANCELLED:\n      ...",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 11
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d238b9_8563a093",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f56d51ec_7e0a4a17",
       "range": {
         "startLine": 105,
         "startChar": 6,
@@ -540,6 +1014,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "182ebaa9_5e0749a6",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "421f41d1_9bf3a5d4",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 17
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf093ccd_39c7ba8e",
@@ -553,6 +1051,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "i\u0027d move to `default` clause above and panic instead -- we really want to notice this. If you are against panic, then at least logging.Errorf(...)",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb10422_36a7a112",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf093ccd_39c7ba8e",
       "range": {
         "startLine": 119,
         "startChar": 1,
@@ -580,6 +1102,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c18a9b_ccd1a472",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "4e7ff7d3_ea44c6c0",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6908a65_beb6bb03",
@@ -593,6 +1133,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "prefer to use \n  len(slice) \u003d\u003d 0\nover \n  slice \u003d\u003d nil\n \nas more robust. APplies here and below.",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 38
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18c76aa_75fd2650",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "d6908a65_beb6bb03",
       "range": {
         "startLine": 127,
         "startChar": 6,
@@ -626,6 +1190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "603edd5f_79749ce8",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "b95e7206_52dff041",
+      "range": {
+        "startLine": 128,
+        "startChar": 9,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e9978fc_50260507",
@@ -639,6 +1227,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "1. this is also wasteful, though not as much as String() on entire TryjobsUpdated.\n2. this doesn\u0027t account for the possibility of 2 tryjobs for the same builder being tracked by CV. It may lead to weirdness in that the same *builder* has different URLs at different times. (however, I\u0027m fine to proceed as is)\n\nI think a cheaper approach is to use the same idea as  DiffTryjobsForReport\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/tryjobs.go;l\u003d33?q\u003dcv%2Finternal%2Frun%2Ftryjobs.go\u0026ss\u003dchromium\n\n(a) keep tjs and delta sorted consistently. The DiffTryjobsForReport already guarantees the latter.\n(b) iterate over tjs and delta, just like DiffTryjobsForReport, and produce resulting slice.\n(c) in order to use `lessTryjob`, this can be done inside run/tryjobs.go say as \"ApplyTryjobsDiff(before, diff)\".\n\nI\u0027m ok with follow up CL.",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14569565_445dd60b",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "6e9978fc_50260507",
       "range": {
         "startLine": 137,
         "startChar": 4,
@@ -672,6 +1284,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36908b5_2b5e26bc",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "517ec9a2_301366f4",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 58
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37c1f82f_be5cad1b",
@@ -685,6 +1321,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "please use a type switch, it should also involve less of \"!\u003d nil\" copy-pasta:\n\ne.g. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/manager.go;l\u003d269;drc\u003d5efed74e82c41f27e44b78b3ef1331683ca0f554",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 47
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dede2c7f_fc2b2714",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "TIL. Done.",
+      "parentUuid": "37c1f82f_be5cad1b",
       "range": {
         "startLine": 163,
         "startChar": 1,
@@ -712,6 +1372,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e099fe27_45e855aa",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16382362_76be8ae6",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e04ad70_a14ca010",
@@ -725,6 +1403,30 @@
       "writtenOn": "2021-08-13T06:54:42Z",
       "side": 1,
       "message": "nit-nit: I think ret[k] \u003d append(ret[k], t) is sufficient.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 23
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17e9c5c_b13b1ea3",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9e04ad70_a14ca010",
       "range": {
         "startLine": 183,
         "startChar": 0,
@@ -758,6 +1460,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c72a234_1b5362cc",
+        "filename": "cv/internal/userhtml/templates/pages/recent_runs.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e1ce3da_651bad7b",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3f71108_de57cb09",
@@ -771,6 +1497,24 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "same comment about .ID here as on run_details L183",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4e5ce0_a8dc0110",
+        "filename": "cv/internal/userhtml/templates/pages/recent_runs.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3f71108_de57cb09",
       "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -821,6 +1565,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09fecd24_323e89f1",
+        "filename": "cv/internal/userhtml/templates/pages/recent_runs.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff839cf_8aded203",
+      "range": {
+        "startLine": 36,
+        "startChar": 16,
+        "endLine": 36,
+        "endChar": 22
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "371e8a95_49fe77b8",
@@ -838,6 +1606,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02af642c_b59c2bcc",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "371e8a95_49fe77b8",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a37f12f1_1c3969bb",
@@ -851,6 +1637,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "👍for both. Relative time is a major pita when debugging.\n\nHowever, what will the timezone be for the .GetTime.AsTime? \nPersonally, I prefer UTC() since it\u0027s great for debugging.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 58
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce02b17f_4b746019",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "I just made it utc explicitly.",
+      "parentUuid": "a37f12f1_1c3969bb",
       "range": {
         "startLine": 117,
         "startChar": 0,
@@ -884,6 +1694,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "883ddad3_300b52f9",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46eca95f_e631bf4a",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 139,
+        "endChar": 0
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67d55a91_fb28aafd",
@@ -897,6 +1731,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "since \"LogTypeString.\" works for TryjobsUpdated kind too, I think you can de-duplicate this entire block right under the {{range .Logs}}",
+      "range": {
+        "startLine": 145,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 58
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "576dcf03_74609536",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67d55a91_fb28aafd",
       "range": {
         "startLine": 145,
         "startChar": 7,
@@ -930,6 +1788,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a432de_07185935",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db044bc7_81058000",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 16
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e9c7f33_8c72e805",
@@ -943,6 +1825,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "please use cl.ExternalID.URL(), and you can do so unconditionally on Detail.GetGerrit.",
+      "range": {
+        "startLine": 160,
+        "startChar": 17,
+        "endLine": 160,
+        "endChar": 73
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b461c5ca_ff93f277",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e9c7f33_8c72e805",
       "range": {
         "startLine": 160,
         "startChar": 17,
@@ -993,6 +1899,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "968712c7_5c541524",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90fb66cd_2a79cb78",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "438700b3_887ecbac",
@@ -1016,6 +1940,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d432649_575951d9",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "438700b3_887ecbac",
+      "range": {
+        "startLine": 183,
+        "startChar": 13,
+        "endLine": 183,
+        "endChar": 20
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33086ace_e98c0494",
@@ -1029,6 +1977,30 @@
       "writtenOn": "2021-08-12T15:53:18Z",
       "side": 1,
       "message": "del\n\nCLs/ExternalCLs you already have separately.\nEvents are impl. detail.\nSubmission needs separate rendering, and I think it\u0027s better to be done via LogEntries, anyway.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 48
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7f845d_de0d6d96",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-13T08:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33086ace_e98c0494",
       "range": {
         "startLine": 206,
         "startChar": 0,
