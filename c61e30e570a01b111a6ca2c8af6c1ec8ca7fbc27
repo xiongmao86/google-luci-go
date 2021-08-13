@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7868c4ae_6df091d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T22:40:24Z",
+      "side": 1,
+      "message": "np. But I don\u0027t see the second patchset; the uploading got stuck?",
+      "parentUuid": "ea75ac45_f16ee302",
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfe30358_ce8ef54d",
@@ -67,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cca2dc22_87c843fc",
+        "filename": "common/api/gitiles/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T22:40:24Z",
+      "side": 1,
+      "message": "eh, that was probably mindless copy-pasta 😊\nPlease, don\u0027t follow it unless you have a compelling use case.",
+      "parentUuid": "e8b4537e_be6aa8da",
+      "range": {
+        "startLine": 251,
+        "startChar": 40,
+        "endLine": 251,
+        "endChar": 46
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28cb406d_978776ea",
         "filename": "common/api/gitiles/rest.go",
         "patchSetId": 1
@@ -102,6 +144,30 @@
       "side": 1,
       "message": "Yep, just tested with `curl https://chromium.googlesource.com/chromiumos/manifest-versions/+show/refs/heads/main/?format\u003dJSON`",
       "parentUuid": "28cb406d_978776ea",
+      "range": {
+        "startLine": 252,
+        "startChar": 34,
+        "endLine": 252,
+        "endChar": 37
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad51b22_4466cca6",
+        "filename": "common/api/gitiles/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T22:40:24Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "ad3ba455_2203787f",
       "range": {
         "startLine": 252,
         "startChar": 34,
