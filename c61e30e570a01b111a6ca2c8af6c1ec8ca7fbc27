@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8b4537e_be6aa8da",
+        "filename": "common/api/gitiles/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-13T17:00:57Z",
+      "side": 1,
+      "message": "This seems to be the standard pattern in this file (I saw three other occurrences, e.g. https://chromium.googlesource.com/infra/luci/luci-go/+/fa7e5dd2173d07dde7dc030c20a6f257ac085b89/common/api/gitiles/rest.go#163).",
+      "parentUuid": "bfe30358_ce8ef54d",
+      "range": {
+        "startLine": 251,
+        "startChar": 40,
+        "endLine": 251,
+        "endChar": 46
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28cb406d_978776ea",
         "filename": "common/api/gitiles/rest.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-13T12:33:01Z",
       "side": 1,
       "message": "does it work as expected if `req.Path` is empty?",
+      "range": {
+        "startLine": 252,
+        "startChar": 34,
+        "endLine": 252,
+        "endChar": 37
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3ba455_2203787f",
+        "filename": "common/api/gitiles/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-13T17:00:57Z",
+      "side": 1,
+      "message": "Yep, just tested with `curl https://chromium.googlesource.com/chromiumos/manifest-versions/+show/refs/heads/main/?format\u003dJSON`",
+      "parentUuid": "28cb406d_978776ea",
       "range": {
         "startLine": 252,
         "startChar": 34,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e526491f_03b70733",
+        "filename": "common/api/gitiles/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-13T17:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c0e225c_11dee559",
+      "range": {
+        "startLine": 259,
+        "startChar": 25,
+        "endLine": 259,
+        "endChar": 30
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ead1c75_f727d004",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-13T12:33:01Z",
       "side": 1,
       "message": "so this is a struct. Then, you should declare ListResponse as a repeated set of structs, not strings.\nOtherwise, if someone in the future also needs say \"mode\", they will have to copy-pasta this into a new RPC and/or make another repeated list of Modes in ListResponse. Either way, bad outcome.",
+      "range": {
+        "startLine": 198,
+        "startChar": 5,
+        "endLine": 203,
+        "endChar": 6
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a7bd05e_5af928cc",
+        "filename": "common/api/gitiles/rest_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-13T17:00:57Z",
+      "side": 1,
+      "message": "Ack, made the change.",
+      "parentUuid": "8ead1c75_f727d004",
       "range": {
         "startLine": 198,
         "startChar": 5,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21530958_3880fb44",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-13T17:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c94212_814ca700",
+      "range": {
+        "startLine": 39,
+        "startChar": 59,
+        "endLine": 39,
+        "endChar": 60
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30281f22_5d0a4fb0",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-08-13T12:33:01Z",
       "side": 1,
       "message": "nit: given revision.\n\nthe path part is optional. Revision isn\u0027t.",
+      "range": {
+        "startLine": 41,
+        "startChar": 45,
+        "endLine": 41,
+        "endChar": 55
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57151de7_c9a76f01",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-13T17:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30281f22_5d0a4fb0",
       "range": {
         "startLine": 41,
         "startChar": 45,
@@ -164,6 +308,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cae13228_47ad3ab8",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-13T17:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79d8c4ab_f968a407",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f1354956_8c6f0b8e",
         "filename": "common/proto/gitiles/gitiles.proto",
         "patchSetId": 1
@@ -175,6 +343,30 @@
       "writtenOn": "2021-08-13T12:33:01Z",
       "side": 1,
       "message": "I\u0027m surprised the inclusivity-nazi-linter didn\u0027t complain yet 😄",
+      "range": {
+        "startLine": 233,
+        "startChar": 56,
+        "endLine": 233,
+        "endChar": 62
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abf92b0a_0fa08fd1",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-13T17:00:57Z",
+      "side": 1,
+      "message": "Went ahead and switched all occurrences of `master` to `main`.",
+      "parentUuid": "f1354956_8c6f0b8e",
       "range": {
         "startLine": 233,
         "startChar": 56,
@@ -198,6 +390,30 @@
       "writtenOn": "2021-08-13T12:33:01Z",
       "side": 1,
       "message": "git commit isn\u0027t a diff, it\u0027s a snapshot.\nDo you actually need *diff* or just list of available files at a specific revision?",
+      "range": {
+        "startLine": 237,
+        "startChar": 31,
+        "endLine": 237,
+        "endChar": 43
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a319752_e74aa603",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-13T17:00:57Z",
+      "side": 1,
+      "message": "Whoops, my bad. I copied the proto def from one of the other request protos.",
+      "parentUuid": "eebda69b_04148ad6",
       "range": {
         "startLine": 237,
         "startChar": 31,
@@ -254,6 +470,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0a9154_e06335af",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-13T17:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d94d01_8efc310a",
+      "range": {
+        "startLine": 246,
+        "startChar": 56,
+        "endLine": 246,
+        "endChar": 74
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caaae33f_4070bbd1",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-13T17:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "360d0aa1_b8e200e0",
+      "range": {
+        "startLine": 246,
+        "startChar": 41,
+        "endLine": 246,
+        "endChar": 53
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e866ca5f_e720b071",
@@ -277,6 +541,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d23fc9c_e56f31da",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-13T17:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e866ca5f_e720b071",
+      "range": {
+        "startLine": 252,
+        "startChar": 19,
+        "endLine": 252,
+        "endChar": 20
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "773ed429_96520f1a",
@@ -290,6 +578,30 @@
       "writtenOn": "2021-08-13T12:33:01Z",
       "side": 1,
       "message": "does gitiles really return just list of filenames? i think it usually returns everything that git has, which is (filename, blob hash, mode)\n\nupdate: i see in your test file that this is indeed the case.\nSo, this should be another message, not a string.\nIn fact, I think the message should be moved into\n  common/proto/git/commit.proto\nas File\n\n(see  https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/git/commit.proto;l\u003d23?q\u003do.chromium.org%2Fluci%2Fcommon%2Fproto%2Fgit%2Fcommit.proto\u0026ss\u003dchromium\n)",
+      "range": {
+        "startLine": 253,
+        "startChar": 18,
+        "endLine": 253,
+        "endChar": 23
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e44b5e_6a797d5a",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-13T17:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773ed429_96520f1a",
       "range": {
         "startLine": 253,
         "startChar": 18,
