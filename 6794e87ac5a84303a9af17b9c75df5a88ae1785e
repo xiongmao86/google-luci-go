@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "697fd9a1_3201339e",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T12:00:59Z",
+      "side": 1,
+      "message": "why is atomicity required?\nseems against the spirit of L103..L104",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 51
+      },
+      "revId": "6794e87ac5a84303a9af17b9c75df5a88ae1785e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1cf717f_87cdd9c6",
         "filename": "buildbucket/appengine/rpc/batch.go",
         "patchSetId": 1
@@ -14,6 +37,70 @@
       "writtenOn": "2021-08-13T03:08:24Z",
       "side": 1,
       "message": "Re: tricium, logDetails returns (ctx, nil) so it can also be used as an rpc service prelude. It never returns any error so there\u0027s nothing to check.",
+      "revId": "6794e87ac5a84303a9af17b9c75df5a88ae1785e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70050b1d_870b044c",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T12:00:59Z",
+      "side": 1,
+      "message": "ACK! I think you can also mark it as\n  _, _ \u003d logDetails...\ns.t. future person touching this code doesn\u0027t have to re-discover this.\n\n(Btw, I think Tricium comment is off by one line: https://crbug.com/1239584)",
+      "parentUuid": "b1cf717f_87cdd9c6",
+      "revId": "6794e87ac5a84303a9af17b9c75df5a88ae1785e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2ddce6_1ca848ee",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T12:00:59Z",
+      "side": 1,
+      "message": "This is very wasteful: each goroutine is O(KB) of allocated memory + lots of atomic ops in Go Scheduler. This is better:\n\n  min(64, len(reqs)) \n  \ndespite the annoying copy-pasta below, which in CV we have in ~every package 😞\n\n  func min(i, j int) int {\n\tif i \u003c j {\n\t\treturn i\n\t}\n\treturn j\n  }",
+      "range": {
+        "startLine": 1110,
+        "startChar": 17,
+        "endLine": 1110,
+        "endChar": 28
+      },
+      "revId": "6794e87ac5a84303a9af17b9c75df5a88ae1785e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0acd46b_5a74cd9e",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T12:00:59Z",
+      "side": 1,
+      "message": "Isn\u0027t this cheap\u0026fast and is ultimately CPU bound? Parallelizing this is likely counter-productive.\n\nUpdate: OMG, this may read ~4 datastore entities. Why is this necessary for a *schedule* RPC which knows exactly what it has written to datastore?",
+      "range": {
+        "startLine": 1140,
+        "startChar": 4,
+        "endLine": 1140,
+        "endChar": 48
+      },
       "revId": "6794e87ac5a84303a9af17b9c75df5a88ae1785e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
