@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea57afb8_9e66c40e",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-13T18:47:43Z",
+      "side": 1,
+      "message": "nit: make this into a separate block because it\u0027s CV specific.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfabe1db_37e075f8",
         "filename": "cv/internal/userhtml/recent_runs.go",
         "patchSetId": 12
@@ -65,6 +88,29 @@
         "startChar": 28,
         "endLine": 82,
         "endChar": 70
+      },
+      "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb22030_a2548a47",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-13T18:47:43Z",
+      "side": 1,
+      "message": "iiuc about this hack, the pageToken on L39 will be \" \" if user click on this hacky link. Shall we trim the whitespace there so that all the code follows won\u0027t accidentally process the whitespace?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 14
       },
       "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -111,6 +157,98 @@
         "startChar": 176,
         "endLine": 6,
         "endChar": 178
+      },
+      "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab91b655_ae9258c9",
+        "filename": "cv/internal/userhtml/templates/pages/recent_runs.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-13T18:47:43Z",
+      "side": 1,
+      "message": "indent is off.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a3e879b_e0382d9b",
+        "filename": "cv/internal/userhtml/templates/pages/recent_runs.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-13T18:47:43Z",
+      "side": 1,
+      "message": "I think later on, we will need a show-all toggle. But we can tackle it later.",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 42
+      },
+      "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24bc3d73_a5060255",
+        "filename": "cv/internal/userhtml/templates/pages/recent_runs.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-13T18:47:43Z",
+      "side": 1,
+      "message": "should this be page? same on L53 since the query key is \"page\"\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3076472/12/cv/internal/userhtml/recent_runs.go#39",
+      "range": {
+        "startLine": 50,
+        "startChar": 24,
+        "endLine": 50,
+        "endChar": 25
+      },
+      "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2615aa8_341d85cc",
+        "filename": "cv/internal/userhtml/templates/pages/recent_runs.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-13T18:47:43Z",
+      "side": 1,
+      "message": "Del. I think this is what the following html codes for.",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 42
       },
       "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
