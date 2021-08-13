@@ -16,6 +16,24 @@
       "message": "please add \n// TODO(crbug.com/1239766): use a better alternative than skipping all tasks with PubSub backend.",
       "revId": "58362c95c941a7559111d390f488e556f90328a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2fb65b_dcfa054c",
+        "filename": "cv/internal/cvtesting/e2e/e2e.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-13T22:49:59Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "84e81ce6_bafa6efb",
+      "revId": "58362c95c941a7559111d390f488e556f90328a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
