@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1cf717f_87cdd9c6",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-08-13T03:08:24Z",
+      "side": 1,
+      "message": "Re: tricium, logDetails returns (ctx, nil) so it can also be used as an rpc service prelude. It never returns any error so there\u0027s nothing to check.",
+      "revId": "6794e87ac5a84303a9af17b9c75df5a88ae1785e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
