@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53c1be9_38725129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-13T21:04:15Z",
+      "side": 1,
+      "message": "This is to update the base template. UI.go will be updated in a follow up CL to better manage the elements contained within base.",
+      "revId": "50644d538f797876b09905b1e2715adc3719ec58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
