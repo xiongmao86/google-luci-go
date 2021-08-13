@@ -1055,24 +1055,33 @@ func normalizeSchedule(req *pb.ScheduleBuildRequest) {
 	}
 }
 
-// ScheduleBuild handles a request to schedule a build. Implements pb.BuildsServer.
-func (*Builds) ScheduleBuild(ctx context.Context, req *pb.ScheduleBuildRequest) (*pb.Build, error) {
+// validateScheduleBuild validates and authorizes the given request, returning
+// a normalized version of the request and field mask.
+func validateScheduleBuild(ctx context.Context, req *pb.ScheduleBuildRequest) (*pb.ScheduleBuildRequest, *mask.Mask, error) {
 	var err error
 	if err = validateSchedule(req); err != nil {
-		return nil, appstatus.BadRequest(err)
+		return nil, nil, appstatus.BadRequest(err)
 	}
-
 	normalizeSchedule(req)
 
 	m, err := getFieldMask(req.Fields)
 	if err != nil {
-		return nil, appstatus.BadRequest(errors.Annotate(err, "fields").Err())
+		return nil, nil, appstatus.BadRequest(errors.Annotate(err, "fields").Err())
 	}
 
 	if req, err = scheduleRequestFromTemplate(ctx, req); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	if err = perm.HasInBucket(ctx, perm.BuildsAdd, req.Builder.Project, req.Builder.Bucket); err != nil {
+		return nil, nil, err
+	}
+	return req, m, nil
+}
+
+// ScheduleBuild handles a request to schedule a build. Implements pb.BuildsServer.
+func (*Builds) ScheduleBuild(ctx context.Context, req *pb.ScheduleBuildRequest) (*pb.Build, error) {
+	req, m, err := validateScheduleBuild(ctx, req)
+	if err != nil {
 		return nil, err
 	}
 
@@ -1081,4 +1090,61 @@ func (*Builds) ScheduleBuild(ctx context.Context, req *pb.ScheduleBuildRequest) 
 		return nil, err
 	}
 	return blds[0].ToProto(ctx, m)
+}
+
+// scheduleBuilds handles requests to schedule builds.
+func (*Builds) scheduleBuilds(ctx context.Context, reqs []*pb.ScheduleBuildRequest) ([]*pb.Build, error) {
+	// The ith error is the error associated with the ith request.
+	merr := make(errors.MultiError, len(reqs))
+	// The ith mask is the field mask derived from the ith request.
+	masks := make([]*mask.Mask, len(reqs))
+
+	errorInBatch := func() {
+		for i, e := range merr {
+			if e == nil {
+				merr[i] = appstatus.BadRequest(errors.Reason("error in schedule batch").Err())
+			}
+		}
+	}
+
+	err := parallel.WorkPool(64, func(work chan<- func() error) {
+		for i, req := range reqs {
+			i := i
+			req := req
+			work <- func() error {
+				reqs[i], masks[i], merr[i] = validateScheduleBuild(ctx, req)
+				return merr[i]
+			}
+		}
+	})
+	if err != nil {
+		errorInBatch()
+		return nil, merr
+	}
+
+	// Any error fails all requests.
+	blds, err := scheduleBuilds(ctx, reqs...)
+	if err != nil {
+		for i := range merr {
+			merr[i] = err
+		}
+		return nil, merr
+	}
+
+	ret := make([]*pb.Build, len(blds))
+	err = parallel.WorkPool(64, func(work chan<- func() error) {
+		for i, bld := range blds {
+			i := i
+			bld := bld
+			work <- func() error {
+				ret[i], merr[i] = bld.ToProto(ctx, masks[i])
+				return merr[i]
+			}
+		}
+	})
+	if err != nil {
+		errorInBatch()
+		return nil, merr
+	}
+	return ret, nil
 }
