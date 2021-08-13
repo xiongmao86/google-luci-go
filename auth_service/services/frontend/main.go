@@ -16,8 +16,10 @@
 package main
 
 import (
+	"context"
 	"net/http"
 
+	"go.chromium.org/luci/auth_service/services/frontend/ui"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
@@ -26,6 +28,19 @@ import (
 )
 
 const templatePath = "templates"
+
+var templateBundle = &templates.Bundle{
+	Loader:          templates.FileSystemLoader(templatePath),
+	DefaultTemplate: "base",
+	DefaultArgs: func(ctx context.Context, e *templates.Extra) (templates.Args, error) {
+		base := ui.GetBasePage()
+		return templates.Args{
+			"AppName":    base.AppName,
+			"AppVersion": base.AppVersion,
+			"Tabs":       base.Tabs,
+		}, nil
+	},
+}
 
 // handleIndex serves homepage of CrIA.
 func handleIndex(ctx *router.Context) {
@@ -44,10 +59,7 @@ func main() {
 		}
 
 		mw := router.MiddlewareChain{}
-		mw = mw.Extend(templates.WithTemplates(&templates.Bundle{
-			Loader:          templates.FileSystemLoader(templatePath),
-			DefaultTemplate: "base",
-		}))
+		mw = mw.Extend(templates.WithTemplates(templateBundle))
 		srv.Routes.GET("/", mw, handleIndex)
 		return nil
 	})
