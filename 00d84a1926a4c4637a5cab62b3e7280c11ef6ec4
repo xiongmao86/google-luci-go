@@ -141,6 +141,30 @@
       },
       "revId": "00d84a1926a4c4637a5cab62b3e7280c11ef6ec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989c40ac_8c21cfac",
+        "filename": "server/tq/tqtesting/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-13T22:58:53Z",
+      "side": 1,
+      "message": "oops. I missed adding a TODO for it.\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3095011\n\nJust to be clear, I agree that we should remove this option eventually, when tqtesting supports executing pubsub tasks w/o panic. Unconditionally skipping all pubsub tasks is also another temporarily hack, as it disables what PubSub should provide a support. I was hesitating between those two temporary solutions, and decided to go for a more conservative option.\n\n.........\nsent https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3095011 for the missing todo.",
+      "parentUuid": "15c80064_9cea4b1a",
+      "range": {
+        "startLine": 367,
+        "startChar": 20,
+        "endLine": 370,
+        "endChar": 4
+      },
+      "revId": "00d84a1926a4c4637a5cab62b3e7280c11ef6ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
