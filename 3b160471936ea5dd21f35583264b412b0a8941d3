@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c74a764_4b677129",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-13T04:30:53Z",
+      "side": 1,
+      "message": "Could you upload a patch with those files so we could take a look? I think it might be expected.",
+      "parentUuid": "0a463424_6dc6a676",
+      "range": {
+        "startLine": 109,
+        "startChar": 65,
+        "endLine": 109,
+        "endChar": 90
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83b5f073_4cee4793",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 2
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "83b5f073_4cee4793",
+      "range": {
+        "startLine": 490,
+        "startChar": 10,
+        "endLine": 490,
+        "endChar": 19
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7207d0ec_6258f2ec",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-13T04:30:53Z",
+      "side": 1,
+      "message": "TestVariantIdentifier is more accurate than VariantIdentifier",
+      "parentUuid": "9ee771ca_f6123dec",
       "range": {
         "startLine": 490,
         "startChar": 10,
@@ -385,6 +433,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a860d42_2e5389ab",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-13T04:30:53Z",
+      "side": 1,
+      "message": "Re Nodir, I think it would be the same as QueryTestVariants mentioned: \" Specifying multiple invocations is equivalent to querying one invocation that includes these.\".\n\nRe Owen, protos are hard to change, because they are the APIs between ResultDB and its clients. So I think we should make the decision now.",
+      "parentUuid": "6fbaf1ab_afb3a198",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 23
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cb1c4c5_bd816c65",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 2
@@ -414,6 +486,24 @@
       "side": 1,
       "message": "Good question. I don\u0027t know much about the usecase: do we expect this to be used in such cases? Or do we expect the user to only request variants that have results? If the latter I\u0027d suggest simply returning NotFound for the whole request, otherwise we\u0027ll need to support partial results somehow. Probably by having each element in the response be either a TestVariant or some sentinel entry indicating it wasn\u0027t found.",
       "parentUuid": "9cb1c4c5_bd816c65",
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd388615_d5ab5347",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-13T04:30:53Z",
+      "side": 1,
+      "message": "That is a valid and actually expected use case.\n\nIn Weetbix, I plan to use this RPC to find the test results of a list of know flaky test variants in a build, and I don\u0027t know whether those tests were run in the build or not.\n\nBut in my use case, I don\u0027t really care if some of the test variants don\u0027t have test results, it would be enough if ResultDB returns the test variants that have test results. In other words, it\u0027s acceptable if the list of returned test variants is shorter than the requested ones.\n\nIf we\u0027re thinking about making this more generic and also support use cases that do care about it(which I don\u0027t think exists ATM), then I think it\u0027s OK to use a place holder for the test variants with no results. But if we do so, I feel it also \"weakly\" indicates that the order of the returned test variants should also be the same as the requested test variants?",
+      "parentUuid": "e1ab11eb_836941bb",
       "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
