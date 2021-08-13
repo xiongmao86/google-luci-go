@@ -117,6 +117,30 @@
       },
       "revId": "00d84a1926a4c4637a5cab62b3e7280c11ef6ec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15c80064_9cea4b1a",
+        "filename": "server/tq/tqtesting/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T22:37:06Z",
+      "side": 1,
+      "message": "My thinking is that:\nP1: I want to unblock correct use of server/tq in CV.\nP1: I don\u0027t want to mislead other potential users of server/tq\nP2: specific code in server/tq.\n\nI think your CL satisfies it as well as not panicing, and both have downsides. YOur CL\u0027s downside is this option which I think shouldn\u0027t exist in the long term. I\u0027m only sad a bit that this landed w/o crbug.com/1239766 link in the godoc.\n\nLet\u0027s wait for vadimsh@ opinion on this, and move on with CV in the mean time.\n(intentionally un-resolving this thread for Vadim\u0027s attention)",
+      "parentUuid": "ce8cc3ae_39efd357",
+      "range": {
+        "startLine": 367,
+        "startChar": 20,
+        "endLine": 370,
+        "endChar": 4
+      },
+      "revId": "00d84a1926a4c4637a5cab62b3e7280c11ef6ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
