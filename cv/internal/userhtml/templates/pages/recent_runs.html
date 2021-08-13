@@ -1,0 +1,56 @@
+{{define "title"}}LUCI Change Verifier{{end}}
+
+{{define "head"}}
+  <style type="text/css">
+    #runs-table {
+      table-layout: fixed;
+    }
+  </style>
+{{end}}
+
+{{define "content"}}
+  {{$Prev := .Prev}}
+  {{$Next := .Next}}
+  <h2>Recent runs for Project "{{.Project}}"</h2>
+  <div class="container">
+    <table class="table" id="runs-table">
+      <thead>
+        <tr>
+          <th style="width: 320px;">ID</th>
+          <th style="width: 120px;">MODE</th>
+          <th style="width: 120px;">STATUS</th>
+          <th style="width: 240px;">CREATE_TIME</th>
+          <th style="width: 400px;">CLs</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Runs}}
+          <tr>
+            <td><a href="/ui/run/{{.Id}}">{{.Id}}</a></td>
+            <td>{{.Mode}}</td>
+            <td>{{.Status}}</td>
+              <td>{{FmTime .CreateTime.AsTime}}</td>
+            <td>
+            {{if lt (len .ExternalCls) 5}}
+              {{range .ExternalCls}}
+                {{.}}<br>
+              {{end}}
+            {{else}}
+              {{index .ExternalCls 0}}<br> ... and {{(len (slice .ExternalCls 1))}} others
+            {{end}}
+            </td>
+          </tr>
+        {{end}}
+      </tbody>
+    </table>
+
+    <div class="pager">
+      {{if $Prev}}
+        <span><a href="?p={{$Prev}}">&#10094; Previous</a></span>
+      {{end}}
+      {{if $Next}}
+        <span><a href="?p={{$Next}}">Next	&#10095;</a></span>
+      {{end}}
+    </div>
+  </div>
+{{end}}
