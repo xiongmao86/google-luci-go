@@ -69,6 +69,30 @@
       },
       "revId": "00d84a1926a4c4637a5cab62b3e7280c11ef6ec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "882d9ce9_b6f0aca4",
+        "filename": "server/tq/tqtesting/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T22:07:08Z",
+      "side": 1,
+      "message": "Oh, i see. Well, since you\u0027ve already written all this  -- lgtm but:\n * please file a bug to actually add the implementation\n * add the bug to the doc of the SkipPubSubTask explaining it\u0027s a temporary hack",
+      "parentUuid": "1c181563_e0be9db0",
+      "range": {
+        "startLine": 367,
+        "startChar": 20,
+        "endLine": 370,
+        "endChar": 4
+      },
+      "revId": "00d84a1926a4c4637a5cab62b3e7280c11ef6ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
