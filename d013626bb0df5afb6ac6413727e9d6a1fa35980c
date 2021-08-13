@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4fbfdb_65a4927a",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "derp, i keep making the same mistake. Thanks!",
+      "range": {
+        "startLine": 60,
+        "startChar": 45,
+        "endLine": 60,
+        "endChar": 47
+      },
+      "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647befb4_6fd415a6",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "nope, this must be luci\u0027s one.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfabe1db_37e075f8",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "strictly speaking, this can become fragile if namespace can have hyphens itself.\nhow about this right below L72:\n\nif strings.Contains(namespace, \"/\"){\n  panic(fmt.Errorf(\"namespace %q must not contain /\", namespace)\n}\nkey :\u003d func(token string) string {\n  return fmt.Sprintf(\"%s/%s\", namespace, token)\n}\n\nand then you can use key() here and on L101",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 82,
+        "endChar": 70
+      },
+      "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e20bcae0_7085a7f6",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "recent experience nit: if panic is caught in code with smth like\n  defer func(){\n    if err :\u003d recover(); err !\u003d nil {\n       // HERE\n    }\n  }()\n  \nthe `err` is expected to be an error, but here it\u0027s just a string, which leads to confusing additional errors from Go runtime and/or surrounding code which obscures actual problem. So, I got into a habit of always using `fmt.Errorf` for almost all panics, esp. those which may actually happen during future development. Here, it\u0027s hypothetically possible that we\u0027ll add new status.\n\nSo, I propose:\n\n  panic(fmt.Errorf(\"Unknown tryjob status %q\", t.GetStatus())",
+      "range": {
+        "startLine": 109,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 59
+      },
+      "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bef764a_c49f7814",
+        "filename": "cv/internal/userhtml/templates/pages/error.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "nit: what will it be?\n\n(but prepopulating error into summary \u0026 desc is  👍 thanks!)",
+      "range": {
+        "startLine": 6,
+        "startChar": 176,
+        "endLine": 6,
+        "endChar": 178
+      },
+      "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b61c44_fca570f2",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "imo, this should be listed in *all* cases, whether we have logs or not. So, perhaps move L134 to L147?",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 146,
+        "endChar": 12
+      },
+      "revId": "d013626bb0df5afb6ac6413727e9d6a1fa35980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

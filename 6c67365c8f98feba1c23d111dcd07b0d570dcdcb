@@ -255,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9687f7b_44483433",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "the import above says just \"errors\", whose Unwrap has bad (IMO) semantics which will break here.\n\n\n(btw, I haven\u0027t wrapped my head around `appstatus` package yet, but we may actually use it here eventually to extract codes and elsewhere to annotate them)",
+      "parentUuid": "ce930bcf_56a3dd70",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 19
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f86819ec_fb8d277a",
         "filename": "cv/internal/userhtml/common.go",
         "patchSetId": 9
@@ -325,6 +349,30 @@
       "side": 1,
       "message": "We don\u0027t have cross-project run search yet, right?",
       "parentUuid": "f8a7b179_90e6a1e6",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "962dc057_0177caa6",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "ah, true 😊 it\u0027s actually non-trivial given our Run IDs.",
+      "parentUuid": "6587085a_75455ea4",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -418,6 +466,30 @@
       "side": 1,
       "message": "Didn\u0027t find out about it until I was done.",
       "parentUuid": "dde1f458_458983d3",
+      "range": {
+        "startLine": 46,
+        "startChar": 92,
+        "endLine": 46,
+        "endChar": 114
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a143f4_ba78e675",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "just to be clear: your paging is a good thing, we\u0027ll definitely use it.",
+      "parentUuid": "fd896536_cc77a0cd",
       "range": {
         "startLine": 46,
         "startChar": 92,
@@ -1439,6 +1511,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f24839af_e1144e2a",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "please do this",
+      "parentUuid": "d17e9c5c_b13b1ea3",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 23
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e1ce3da_651bad7b",
         "filename": "cv/internal/userhtml/templates/pages/recent_runs.html",
         "patchSetId": 9
@@ -1626,6 +1722,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b23317ab_3a138fc8",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "wait, here it\u0027s not done -- it\u0027s missing Project \u0026 Run",
+      "parentUuid": "02af642c_b59c2bcc",
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a37f12f1_1c3969bb",
         "filename": "cv/internal/userhtml/templates/pages/run_details.html",
         "patchSetId": 9
@@ -1661,6 +1775,30 @@
       "side": 1,
       "message": "I just made it utc explicitly.",
       "parentUuid": "a37f12f1_1c3969bb",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 58
+      },
+      "revId": "6c67365c8f98feba1c23d111dcd07b0d570dcdcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c50f4a_c6eb1b9d",
+        "filename": "cv/internal/userhtml/templates/pages/run_details.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "ce02b17f_4b746019",
       "range": {
         "startLine": 117,
         "startChar": 0,

@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd8c87b9_3fa3c888",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix. I\u0027d just stick a doc.go file.",
+      "parentUuid": "abaf73f2_ff026e19",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "a88a0cce8df5454ecf8547f8aab769ae62cbb782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2115293_8e9aae18",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-13T13:10:00Z",
+      "side": 1,
+      "message": "\u003e ST1003: var rId should be rID\n\nPlease fix.",
+      "parentUuid": "3b3cc0d1_a70f332f",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "a88a0cce8df5454ecf8547f8aab769ae62cbb782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
