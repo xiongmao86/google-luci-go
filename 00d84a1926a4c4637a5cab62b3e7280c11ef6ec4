@@ -45,6 +45,30 @@
       },
       "revId": "00d84a1926a4c4637a5cab62b3e7280c11ef6ec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c181563_e0be9db0",
+        "filename": "server/tq/tqtesting/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-13T22:03:54Z",
+      "side": 1,
+      "message": "If we want to skip PubSub tasks unconditionally, then I\u0027d simply return instead of panic at https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/server/tq/testing.go;l\u003d54-56\n\nI believe that it was concluded, at the time of the code written, it\u0027s better to break test loudly if a pubsub task was passed to the testing executor other than skipping it. \n\nCan we keep the beaviour until we implement the support, instead of skipping PubSub messages unconditionally?",
+      "parentUuid": "953bff82_0d3a1704",
+      "range": {
+        "startLine": 367,
+        "startChar": 20,
+        "endLine": 370,
+        "endChar": 4
+      },
+      "revId": "00d84a1926a4c4637a5cab62b3e7280c11ef6ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
