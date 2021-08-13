@@ -16,6 +16,23 @@
       "message": "Demo: https://10039-a9ba374-tainted-weiweilin-max-duration-dot-luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/mac-rel-swarming/15336/overview",
       "revId": "f9c62105f3d2190a89478599c91de3eac505fe48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc33cf1_9ee8f9e4",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-13T02:57:36Z",
+      "side": 1,
+      "message": "Can we do some highlighting of this if the executionDuration is longer than the executionTmeout? \n\nThe problem I always had with this was that the build page was confusing because it just said cancelled, I had to click through to the swarming task to find out it had been killed (and the first time I didn\u0027t know to click through, someone had to point that out to me)",
+      "revId": "f9c62105f3d2190a89478599c91de3eac505fe48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
