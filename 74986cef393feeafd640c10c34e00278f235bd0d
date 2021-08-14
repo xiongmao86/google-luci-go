@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d6d147_8a9517ce",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-08-14T06:31:36Z",
+      "side": 1,
+      "message": "What the fuck is this tricium comment trying to tell me?",
+      "revId": "74986cef393feeafd640c10c34e00278f235bd0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
