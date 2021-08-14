@@ -22,6 +22,30 @@
       },
       "revId": "56ff0615d24b986e124ddda14c754356ff52b530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c2414a_c33b370e",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-08-14T06:21:49Z",
+      "side": 0,
+      "message": "I\u0027ll reconsider when ScheduleBuild is released and there\u0027s no Py shit at all.",
+      "parentUuid": "835a1b4b_6142a976",
+      "range": {
+        "startLine": 86,
+        "startChar": 34,
+        "endLine": 86,
+        "endChar": 36
+      },
+      "revId": "56ff0615d24b986e124ddda14c754356ff52b530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

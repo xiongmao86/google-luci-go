@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbb96ac_e3ba6fd8",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-08-14T06:21:49Z",
+      "side": 1,
+      "message": "I misunderstood an error message when I tried this on dev. I fixed the actual problem instead (deduping these entities) which lets this remain non-transactional.",
+      "parentUuid": "697fd9a1_3201339e",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 51
+      },
+      "revId": "6794e87ac5a84303a9af17b9c75df5a88ae1785e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1cf717f_87cdd9c6",
@@ -59,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "256ff14f_1ea23c8c",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-08-14T06:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70050b1d_870b044c",
+      "revId": "6794e87ac5a84303a9af17b9c75df5a88ae1785e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a2ddce6_1ca848ee",
@@ -82,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6b4df6_00d134c4",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-08-14T06:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a2ddce6_1ca848ee",
+      "range": {
+        "startLine": 1110,
+        "startChar": 17,
+        "endLine": 1110,
+        "endChar": 28
+      },
+      "revId": "6794e87ac5a84303a9af17b9c75df5a88ae1785e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0acd46b_5a74cd9e",
@@ -95,6 +161,30 @@
       "writtenOn": "2021-08-13T12:00:59Z",
       "side": 1,
       "message": "Isn\u0027t this cheap\u0026fast and is ultimately CPU bound? Parallelizing this is likely counter-productive.\n\nUpdate: OMG, this may read ~4 datastore entities. Why is this necessary for a *schedule* RPC which knows exactly what it has written to datastore?",
+      "range": {
+        "startLine": 1140,
+        "startChar": 4,
+        "endLine": 1140,
+        "endChar": 48
+      },
+      "revId": "6794e87ac5a84303a9af17b9c75df5a88ae1785e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78777db8_5dd13c74",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-08-14T06:21:49Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "f0acd46b_5a74cd9e",
       "range": {
         "startLine": 1140,
         "startChar": 4,
