@@ -110,10 +110,13 @@ func UpdateBuilderStat(ctx context.Context, builds []*Build, scheduledTime time.
 			}
 		}
 	}
-	if len(toPut) > 0 {
+	if len(toPut) == 0 {
+		return nil
+	}
+	return datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		if err := datastore.Put(ctx, toPut); err != nil {
 			return errors.Annotate(err, "error putting BuilderStat").Err()
 		}
-	}
-	return nil
+		return nil
+	}, nil)
 }
