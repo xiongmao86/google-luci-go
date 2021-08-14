@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f085e4e_c245971b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-14T00:23:09Z",
+      "side": 1,
+      "message": "+Vadim\n\nI don\u0027t actually know why this helps, I couldn\u0027t quickly find code in cbh tool that does this (but it\u0027s Saturday 2am here.. so it\u0027s probably me).\n",
+      "revId": "58a17e55c92d9998e1969a39d14a63daa4916fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
