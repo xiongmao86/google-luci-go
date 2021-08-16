@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d83334c_e0b55a8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-16T16:17:15Z",
+      "side": 1,
+      "message": "tl;dr please upload it as PS#2 here.\n\nEven if description doesn\u0027t have Change-Id, Gerrit generates one. It\u0027s sorta hidden these days (consider filing go/gerrit-bug), but you can fish this out this way:\n  Fetch Change Details using REST API, e.g. I copy-paste one request from the Chrome Dev Console on this page\n  https://chromium-review.googlesource.com/changes/infra%2Fluci%2Fluci-go~3092627/detail\n  \nand then see \"id\" field which here is like:\n  \"id\":\"infra%2Fluci%2Fluci-go~main~I83444234fc375fedda96276aab5c120ef7ad4ff4\"\n\u003d\u003e \n  \"I83444234fc375fedda96276aab5c120ef7ad4ff4\" is what you are after.\n  \n  \nAlternatively, with `git cl` tooling, things are way easier:\n$ cd luci-go\n$ git new-branch blablah\n$ git cherry-pick $whatever-was-your-old-branch-with-ps#2\n$ git cl issue 3092627  // associate the branch to the existing CL\n$ git cl upload --bypass-hooks // Enjoy 😊",
+      "parentUuid": "87fc71e9_b16248a8",
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfe30358_ce8ef54d",
         "filename": "common/api/gitiles/rest.go",
         "patchSetId": 1
