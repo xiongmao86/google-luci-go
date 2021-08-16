@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67d4d13_f4a73f8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-16T17:16:10Z",
+      "side": 1,
+      "message": "Thanks for the workflow, this is really helpful + will be useful in the future. Made the fix 😊",
+      "parentUuid": "8d83334c_e0b55a8b",
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfe30358_ce8ef54d",
@@ -133,6 +151,30 @@
       "side": 1,
       "message": "eh, that was probably mindless copy-pasta 😊\nPlease, don\u0027t follow it unless you have a compelling use case.",
       "parentUuid": "e8b4537e_be6aa8da",
+      "range": {
+        "startLine": 251,
+        "startChar": 40,
+        "endLine": 251,
+        "endChar": 46
+      },
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2892eaf5_b9128185",
+        "filename": "common/api/gitiles/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-16T17:16:10Z",
+      "side": 1,
+      "message": "Moved to proto/validation.go.",
+      "parentUuid": "cca2dc22_87c843fc",
       "range": {
         "startLine": 251,
         "startChar": 40,
