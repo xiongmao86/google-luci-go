@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49bed9e3_7306a3fb",
+        "filename": "cv/appengine/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-16T22:07:41Z",
+      "side": 1,
+      "message": "this comma makes it an invalid YAML apparently: https://ci.chromium.org/ui/p/infra-internal/builders/prod/infra-gae-tarballs-continuous/11594/overview",
+      "range": {
+        "startLine": 24,
+        "startChar": 35,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "dd7980d6900f5830d186e793fc9ba4f0e19d0d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
