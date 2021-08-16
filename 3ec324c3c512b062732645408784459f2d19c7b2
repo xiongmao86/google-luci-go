@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "750863e7_8a2a6602",
+        "filename": "common/api/gitiles/rest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-16T19:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e860a2b0_cb46b60f",
+      "range": {
+        "startLine": 250,
+        "startChar": 84,
+        "endLine": 251,
+        "endChar": 0
+      },
+      "revId": "3ec324c3c512b062732645408784459f2d19c7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0a1678d_98caf899",
@@ -65,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3262e2a9_2b195c80",
+        "filename": "common/proto/git/commit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-16T19:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a1678d_98caf899",
+      "range": {
+        "startLine": 90,
+        "startChar": 45,
+        "endLine": 90,
+        "endChar": 49
+      },
+      "revId": "3ec324c3c512b062732645408784459f2d19c7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d58b77f5_911883dc",
@@ -78,6 +126,24 @@
       "writtenOn": "2021-08-16T17:41:10Z",
       "side": 1,
       "message": "nit: ideally, each needs a doc -- at least I have difficulty figuring out what each has. In practice, mode is guessable.\nBut \"ID\" \u0026 \"Name\" aren\u0027t, and \"Type\" really does require deep Git knowledge.\n\nSo, to avoid blocking you, how about this proposal:\n\n{\n  // ID is sha1 hash of the file contents\n  string id \u003d 1;\n  // Path is the path to file, without leading \"/\".\n  string path \u003d 2;\n  // Mode is file mode, e.g. 0100644 (octal, often shows up 33188 in decimal).\n  uint32 mode \u003d 3;\n  // TODO: add type, perhaps as a enum if needed.\n}\n\n(and yes, i\u0027m sorry, this will require custom JSON type because the names no longer match those of the JSON output of GItiles, but I think using \"path\" is better for consistency with the above TreeDiff struct \u0026 as well as more readable)",
+      "revId": "3ec324c3c512b062732645408784459f2d19c7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb2e680_09f8ec7c",
+        "filename": "common/proto/git/commit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-16T19:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d58b77f5_911883dc",
       "revId": "3ec324c3c512b062732645408784459f2d19c7b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
