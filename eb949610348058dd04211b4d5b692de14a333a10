@@ -39,6 +39,30 @@
       },
       "revId": "eb949610348058dd04211b4d5b692de14a333a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fd2100_9b15ef5f",
+        "filename": "cv/appengine/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-16T22:37:43Z",
+      "side": 1,
+      "message": "ah true. ptal: https://crrev.com/c/3098707",
+      "parentUuid": "fa781301_97dc075c",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 18
+      },
+      "revId": "eb949610348058dd04211b4d5b692de14a333a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
