@@ -65,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13efbee_1fed1777",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-08-16T11:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "005db5d9_e650521c",
+      "revId": "a33be1ba6f3befb7ce82bf9dd6903daac0cd3e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb51c123_9987a3ee",
