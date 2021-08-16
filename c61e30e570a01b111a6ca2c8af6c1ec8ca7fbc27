@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87fc71e9_b16248a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-16T14:50:41Z",
+      "side": 1,
+      "message": "Hm. It seems that I didn\u0027t have the Change-Id hook installed for this repo (and no presubmits caught that I was uploading a CL without a Change-Id). I installed it and tried to edit this CL to have the Change-Id but Gerrit wouldn\u0027t allow it, so crrev.com/c/3096963 was created. Happy to move review over there or dig a bit more and see if we can get a new patch set on this one.",
+      "parentUuid": "7868c4ae_6df091d7",
+      "revId": "c61e30e570a01b111a6ca2c8af6c1ec8ca7fbc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfe30358_ce8ef54d",
         "filename": "common/api/gitiles/rest.go",
         "patchSetId": 1
