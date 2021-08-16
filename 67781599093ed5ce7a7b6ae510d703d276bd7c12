@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36e98b7_ad484ade",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-16T16:55:18Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported method GetRuntime should be of the form \"GetRuntime ...\"\n\nPlease fix.",
+      "parentUuid": "22f23d36_30837698",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 0
+      },
+      "revId": "67781599093ed5ce7a7b6ae510d703d276bd7c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fafb2fe4_6adaad53",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-16T16:55:18Z",
+      "side": 1,
+      "message": "I think we might need to return an error if the Close fails, because otherwise the data might not be flushed to the file so it\u0027s not available to read?",
+      "revId": "67781599093ed5ce7a7b6ae510d703d276bd7c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
