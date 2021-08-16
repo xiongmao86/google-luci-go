@@ -16,6 +16,24 @@
       "message": "You\u0027ll also need an empty of the RPC in resultdb service, otherwise this change will not pass CQ.\n\n\nPlease see an example like:\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/2350380/7/resultdb/internal/services/resultdb/get_test_result_history.go",
       "revId": "edbfe223ee67996a953eaf025e56ebad0c82ab40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f49f9f_be8450f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-16T03:48:36Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6f1c2165_820ab795",
+      "revId": "edbfe223ee67996a953eaf025e56ebad0c82ab40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
