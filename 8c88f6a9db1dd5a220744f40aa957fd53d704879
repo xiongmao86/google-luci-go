@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d444ec_b1466805",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-16T21:15:52Z",
+      "side": 1,
+      "message": "👍 thank you!",
+      "revId": "8c88f6a9db1dd5a220744f40aa957fd53d704879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced45a1a_5280e58d",
+        "filename": "common/api/gitiles/rest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-16T21:15:52Z",
+      "side": 1,
+      "message": "\u003e ST1003: struct field Id should be ID\n\nPlease fix.",
+      "parentUuid": "7dfbde06_1b9be095",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 0
+      },
+      "revId": "8c88f6a9db1dd5a220744f40aa957fd53d704879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
