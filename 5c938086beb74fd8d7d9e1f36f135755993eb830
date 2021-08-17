@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b871bc_3240e9f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-17T07:19:48Z",
+      "side": 1,
+      "message": "You can safely ignore files under cypress/http_cache/ when reviewing the code.",
+      "revId": "5c938086beb74fd8d7d9e1f36f135755993eb830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
