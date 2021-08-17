@@ -1,0 +1,141 @@
+// Copyright 2021 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package model contains datastore model definitions.
+package model
+
+import (
+	"context"
+	"time"
+
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/gae/service/datastore"
+)
+
+// AuthVersionedEntityMixin is for AuthDB entities that
+// keep track of when they change.
+type AuthVersionedEntityMixin struct {
+	// ModifiedTS is the time this entity was last modified.
+	ModifiedTS time.Time `gae:"modified_ts"`
+
+	// ModifiedBy specifies who mode the modification to this entity.
+	ModifiedBy string `gae:"modified_by"`
+
+	// AuthDBRev is the revision number that this entity was last modified at.
+	AuthDBRev int `gae:"auth_db_rev"`
+
+	// AuthDBPrevRev is revision number of the previous version of this entity.
+	AuthDBPrevRev int `gae:"auth_db_prev_rev"`
+}
+
+// AuthGlobalConfig is the root entity for auth models.
+// There should be only one instance of this model in datastore.
+type AuthGlobalConfig struct {
+	Kind string `gae:"$kind,AuthGlobalConfig"`
+	ID   string `gae:"$id,root"`
+
+	// AuthVersionedEntityMixin is embedded
+	// to include modification details related to this entity.
+	AuthVersionedEntityMixin
+
+	// OAuthAdditionalClientIDs are the additional client ID's allowed to access the service.
+	OAuthAdditionalClientIDs []string `gae:"oauth_additional_client_ids,noindex"`
+
+	// OAuthClientID is an OAuth2 token for clients.
+	OAuthClientID string `gae:"oauth_client_id,noindex"`
+
+	// OAuthClientSecret is passed to clients.
+	OAuthClientSecret string `gae:"oauth_client_secret,noindex"`
+
+	// TokenServerURL is the URL of the token server to use to generate delegation tokens.
+	TokenServerURL string `gae:"token_server_url,noindex"`
+
+	// SecurityConfig serialized security config from security_config.proto.
+	//
+	// See https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/components/components/auth/proto/security_config.proto.
+	SecurityConfig []byte `gae:"security_config"`
+}
+
+// AuthGroup is a group of identities, the entity id is the group name.
+type AuthGroup struct {
+	Kind string `gae:"$kind,AuthGroup"`
+	ID   string `gae:"$id"`
+
+	// Parent is AuthGlobalConfig.
+	Parent *datastore.Key `gae:"$parent"`
+
+	// AuthVersionedEntityMixin is embedded
+	// to include modification details related to this entity.
+	AuthVersionedEntityMixin
+
+	// Members includes the list of members that are explicitly in this group.
+	Members [][]byte `gae:"members"`
+
+	// Globs includes the list of identity-glob expressions in this group.
+	//
+	// Example: ('user@example.com').
+	Globs [][]byte `gae:"globs"`
+
+	// Nested is the list of nested group names.
+	Nested []string `gae:"nested"`
+
+	// Description is a human readable description of this group.
+	Description string `gae:"description"`
+
+	// Owners is the name of the group that owns this group.
+	// Owners can modify or delete this group.
+	Owners string `gae:"owners"`
+
+	// CreatedTS is the time when this group was created.
+	CreatedTS time.Time `gae:"created_ts"`
+
+	// CreatedBy is who this group was created by.
+	CreatedBy []byte `gae:"created_by"`
+}
+
+func getAuthGlobalConfigKey(ctx context.Context) *datastore.Key {
+	return datastore.KeyForObj(ctx, &AuthGlobalConfig{})
+}
+
+// GetAuthGroup gets the AuthGroup with the given id(groupName).
+//
+// Error
+func GetAuthGroup(ctx context.Context, groupName string) (*AuthGroup, error) {
+	authGroup := &AuthGroup{
+		ID:     groupName,
+		Parent: getAuthGlobalConfigKey(ctx),
+	}
+	err := datastore.Get(ctx, authGroup)
+	if err != nil {
+		if err == datastore.ErrNoSuchEntity {
+			return nil, datastore.ErrNoSuchEntity
+		} else {
+			return nil, errors.Annotate(err, "error getting AuthGroup").Err()
+		}
+	}
+	return authGroup, nil
+}
+
+// GetAllAuthGroups gets all the AuthGroups from the datastore.
+//
+// Error
+func GetAllAuthGroups(ctx context.Context) ([]*AuthGroup, error) {
+	query := datastore.NewQuery("").Kind("AuthGroup")
+	var dst []*AuthGroup
+	err := datastore.GetAll(ctx, query, &dst)
+	if err != nil {
+		return nil, errors.Annotate(err, "error getting all AuthGroup entities").Err()
+	}
+	return dst, nil
+}
