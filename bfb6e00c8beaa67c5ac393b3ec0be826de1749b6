@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1833321c_58e9576f",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-17T23:31:16Z",
+      "side": 1,
+      "message": "I\u0027ve been thinking a lot about this, and I don\u0027t like removing proto fields, specially many (even if in a bumped up range e.g. 101, 102, etc.)\n\nI wonder if we should have:\n\n```\nmessage LogEntry {\n  google.protobuf.Timestamp time \u003d 1;\n  oneof kind {\n    ...\n    // Intended for informational logs (E.g. temporary/during migration)\n    Info info \u003d 7;\n  }\n  ...\n  message Info {\n    string label \u003d 1;\n    string message \u003d 2;\n  }\n}\n```\n\nThen the run_details will render them as if the contents of the label field was the kind and besides that, will just have the timestamp and an optional message.",
+      "parentUuid": "7378cdc7_28bf197a",
+      "revId": "bfb6e00c8beaa67c5ac393b3ec0be826de1749b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8359c7a7_1e2f024a",
