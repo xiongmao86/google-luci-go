@@ -51,6 +51,24 @@
       "parentUuid": "51d6d147_8a9517ce",
       "revId": "74986cef393feeafd640c10c34e00278f235bd0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ed6d7a_6db02c8a",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-08-17T01:47:34Z",
+      "side": 1,
+      "message": "goimports didn\u0027t change the order so I\u0027ll leave it.",
+      "parentUuid": "1d4768ea_e3185b10",
+      "revId": "74986cef393feeafd640c10c34e00278f235bd0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
