@@ -42,18 +42,21 @@ type TestClock interface {
 // for sychronizing state when testing.
 type TimerCallback func(time.Duration, clock.Timer)
 
+type clockWithTimers struct {
+	sync.Mutex
+	pendingTimers pendingTimerHeap
+	timerCallback TimerCallback // Optional callback when a timer has been set.
+}
+
 // testClock is a test-oriented implementation of the 'Clock' interface.
 //
 // This implementation's Clock responses are configurable by modifying its
 // member variables. Time-based events are explicitly triggered by sending on a
 // Timer instance's channel.
 type testClock struct {
-	sync.Mutex
+	clockWithTimers
 
 	now time.Time // The current clock time.
-
-	timerCallback TimerCallback // Optional callback when a timer has been set.
-	pendingTimers pendingTimerHeap
 }
 
 var _ TestClock = (*testClock)(nil)
@@ -102,26 +105,25 @@ func (c *testClock) setTimeLocked(t time.Time) {
 		panic("Cannot go backwards in time. You're not Doc Brown.")
 	}
 	c.now = t
-
 	// Unblock any blocking timers that are waiting on our lock.
-	triggerTimersLocked(c.now, &c.pendingTimers)
+	c.triggerTimersLocked(c.now)
 }
 
-func triggerTimersLocked(now time.Time, pendingTimers *pendingTimerHeap) {
-	for len(*pendingTimers) > 0 {
-		e := (*pendingTimers)[0]
+func (c *clockWithTimers) triggerTimersLocked(now time.Time) {
+	for len(c.pendingTimers) > 0 {
+		e := (c.pendingTimers)[0]
 		if now.Before(e.deadline) {
 			break
 		}
 
-		heap.Pop(pendingTimers)
+		heap.Pop(&c.pendingTimers)
 		e.triggerC <- now
 		close(e.triggerC)
 	}
 }
 
-func (c *testClock) addPendingTimer(t *timer, d time.Duration, triggerC chan<- time.Time) {
-	deadline := c.Now().Add(d)
+func (c *clockWithTimers) addPendingTimer(t *timer, now time.Time, d time.Duration, triggerC chan<- time.Time) {
+	deadline := now.Add(d)
 	if callback := c.timerCallback; callback != nil {
 		callback(d, t)
 	}
@@ -134,10 +136,10 @@ func (c *testClock) addPendingTimer(t *timer, d time.Duration, triggerC chan<- t
 		deadline: deadline,
 		triggerC: triggerC,
 	})
-	triggerTimersLocked(c.now, &c.pendingTimers)
+	c.triggerTimersLocked(now)
 }
 
-func (c *testClock) clearPendingTimer(t *timer) {
+func (c *clockWithTimers) clearPendingTimer(t *timer) {
 	c.Lock()
 	defer c.Unlock()
 

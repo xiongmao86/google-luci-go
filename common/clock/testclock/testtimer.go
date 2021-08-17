@@ -21,10 +21,10 @@ import (
 	"go.chromium.org/luci/common/clock"
 )
 
-// timerClock encapsulates clock implementation for use by the `timer` type.
+// timerClock encapsulates clock implementation for use by `timer` type.
 type timerClock interface {
 	Now() time.Time
-	addPendingTimer(t *timer, d time.Duration, triggerC chan<- time.Time)
+	addPendingTimer(t *timer, now time.Time, d time.Duration, triggerC chan<- time.Time)
 	clearPendingTimer(t *timer)
 }
 
@@ -75,7 +75,7 @@ func (t *timer) Reset(d time.Duration) (active bool) {
 
 	// Add ourself to our Clock's scheduler.
 	triggerC := make(chan time.Time, 1)
-	t.clock.addPendingTimer(t, d, triggerC)
+	t.clock.addPendingTimer(t, t.clock.Now(), d, triggerC)
 
 	// Start a timer monitor goroutine.
 	t.monitorFinishedC = make(chan bool, 1)
