@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6a21f0_1e1d89f7",
+        "filename": "milo/frontend/resultui/cypress/integration/pixel_viewer.spec.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-17T08:36:31Z",
+      "side": 1,
+      "message": "What is this exception?",
+      "range": {
+        "startLine": 46,
+        "startChar": 61,
+        "endLine": 46,
+        "endChar": 94
+      },
+      "revId": "0a1c653f679ffda950a304bb3d26fd167db42229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053425bb_a645c679",
+        "filename": "milo/frontend/resultui/cypress/integration/pixel_viewer.spec.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-17T08:36:31Z",
+      "side": 1,
+      "message": "Is there any way to make all of these coordinates relative, such as reading the offset of the element we are trying to click on?  This test will break if we change anything at the top of the page.\n\nAt the very least can we pull 600 and 200 out as constants and do everything else as offsets from those so we only have to update one value when we change the page?",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "0a1c653f679ffda950a304bb3d26fd167db42229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
