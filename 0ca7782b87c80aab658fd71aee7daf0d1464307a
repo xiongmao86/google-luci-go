@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a0da689_530faf19",
+        "filename": "common/clock/testclock/testclock.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-17T16:39:49Z",
+      "side": 1,
+      "message": "FWIW: I tried moving mutex + these two members as timer-specific into a base struct handling just this. Then I could use it in both `testClock` and my new `FastClock`. This is shown in the https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3100153. However, this didn\u0027t work.\n\nReason: it needs access to Now() *before* locking (see MARK#1) and to `now` after locking (see MARK#2 below), which may be different.\nI can dependency-inject these as Now() and nowLocked() respectively, but it\u0027s complicated.\n\nSo, I\u0027ve opted in for more copy-pasta which is however easier to grasp (see also next CL). Better ideas also welcome, of course 😊",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 31
+      },
+      "revId": "0ca7782b87c80aab658fd71aee7daf0d1464307a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c90e9cc_a3659158",
+        "filename": "common/clock/testclock/testclock.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-17T16:39:49Z",
+      "side": 1,
+      "message": "MARK #1.",
+      "range": {
+        "startLine": 124,
+        "startChar": 13,
+        "endLine": 124,
+        "endChar": 20
+      },
+      "revId": "0ca7782b87c80aab658fd71aee7daf0d1464307a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd831c4_b10dcf63",
+        "filename": "common/clock/testclock/testclock.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-17T16:39:49Z",
+      "side": 1,
+      "message": "MARK #2.",
+      "range": {
+        "startLine": 137,
+        "startChar": 21,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "0ca7782b87c80aab658fd71aee7daf0d1464307a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
