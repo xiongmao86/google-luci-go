@@ -17,6 +17,7 @@ package main
 import (
 	"fmt"
 
+	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gaeemulation"
@@ -31,6 +32,9 @@ func main() {
 
 	server.Main(nil, modules, func(srv *server.Server) error {
 		srv.Routes.GET("/", router.MiddlewareChain{}, func(ctx *router.Context) {
+			// model.GetAuthGroup(ctx.Context, "all")
+			model.GetAllAuthGroups(ctx.Context)
+			// model.GetAuthDBSnapshot(ctx.Context, 1830)
 			logging.Infof(ctx.Context, "Hello")
 			fmt.Fprintf(ctx.Writer, "Hello from %s!", ctx.Request.URL.Path)
 		})
