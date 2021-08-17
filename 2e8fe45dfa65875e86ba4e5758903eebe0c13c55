@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a79614_b06cace8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-17T21:58:50Z",
+      "side": 1,
+      "message": "I\u0027ve addressed the comments from before. It should be ready for review.",
+      "revId": "2e8fe45dfa65875e86ba4e5758903eebe0c13c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
