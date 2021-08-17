@@ -33,6 +33,24 @@
       "message": "Checking in a copy of jQuery would require the jQuery license to be checked in as well. How do we handle this in the current app?",
       "revId": "50644d538f797876b09905b1e2715adc3719ec58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c13000ac_4da7036f",
+        "filename": "auth_service/services/frontend/static/third_party/js/jquery.min.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-17T21:56:18Z",
+      "side": 1,
+      "message": "I\u0027ve removed jQuery for the time being since as far as I can tell, I should be able to do most of the stuff with ES6 selectors.",
+      "parentUuid": "7f80e2a4_8256620c",
+      "revId": "50644d538f797876b09905b1e2715adc3719ec58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
