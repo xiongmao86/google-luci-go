@@ -48,7 +48,7 @@ func GetBasePage() *BasePage {
 		AppVersion: "1",
 		Tabs: []NavTab{
 			{
-				Route: "#",
+				Route: "groups",
 				Title: "Groups",
 			},
 			{
