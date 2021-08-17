@@ -75,6 +75,7 @@ func TestSubmissionObeySubmitOptions(t *testing.T) {
 				return r
 			},
 		)
+		Println("test")
 
 		ct.LogPhase(ctx, fmt.Sprintf("CV starts and successfully submitted %d Runs", burstN))
 		ct.RunUntil(ctx, func() bool {
