@@ -1,0 +1,49 @@
+{{define "base"}}
+<!DOCTYPE html>
+<!-- Copyright 2021 The LUCI Authors. All rights reserved.
+Use of this source code is governed under the Apache License, Version 2.0.
+that can be found in the LICENSE file. -->
+<html lang="en">
+<meta charset="utf-8">
+   <title>{{ .AppName }} - {{ .PageTitle }}</title>
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link href="/static/third_party/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+   <script src="/static/third_party/js/jquery.min.js"></script>
+   <style>
+     body {
+       padding-top: 10px;
+     }
+   </style>
+ {{- block "head" .}}{{ end }}
+ 
+ <div class="container">
+   <div class="navbar navbar-default" role="navigation">
+     <div class="navbar-header">
+       <span class="navbar-brand">
+         <span id="progress-spinner" class="not-spinning">{{ .AppName }}</span>
+       </span>
+     </div>
+     <div class="navbar-collapse collapse">
+       <ul class="nav navbar-nav">
+         {{ range .Tabs }}
+           <li>
+             <a href="{{ .Route }}">{{ .Title}}</a>
+           </li>
+         {{ end }}
+       </ul>
+       <p class="nav navbar-text navbar-right" id="account-text-nav">
+       </p>
+     </div>
+   </div>
+
+   {{ template "content" }}
+ 
+   <footer>
+     <hr>
+     <p class="text-right" id="app-rev-block">
+       <small>Version: {{ .AppVersion }}</small>
+     </p>
+   </footer>
+ </div>
+</html>
+{{end}}
