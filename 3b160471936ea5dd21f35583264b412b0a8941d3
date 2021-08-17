@@ -553,6 +553,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f283bac_79505516",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-17T17:46:27Z",
+      "side": 1,
+      "message": "it is backward compatible in binary form, but not JSON (in JSON it would turn from \"abc\" to [\"abc\"]).\n\nChan: I don\u0027t think this RPC can be compared to QueryTestVariants. There we provide a predicate. Here we specify exact items. Normally in a batch request, you ask for N items and you get N items back. If both invocations and test variant identifiers are repeated, then we\u0027d have to take their Cartesian product. If we really need to support multiple invocations, then I agree with Owen that invocation should be a part of the testVariantIdentifier. The downside of that approach is the size of the request (long invocation name is repeated N times).",
+      "parentUuid": "9157b990_d452bf03",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 23
+      },
+      "revId": "3b160471936ea5dd21f35583264b412b0a8941d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cb1c4c5_bd816c65",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 2
