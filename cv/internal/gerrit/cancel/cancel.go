@@ -58,9 +58,6 @@ var ErrPermanentTag = errors.BoolTag{
 }
 
 // Notify defines whom to notify for the cancellation.
-//
-// Note: REVIEWERS or VOTERS must be used together with OWNERS.
-// TODO(yiwzhang): Remove this restriction if necessary.
 type Notify int32
 
 const (
@@ -73,13 +70,6 @@ const (
 	// VOTERS notifies all users that have voted on CQ label when cancelling.
 	VOTERS Notify = 4
 )
-
-func (notify Notify) validate() error {
-	if (notify&VOTERS == VOTERS || notify&REVIEWERS == REVIEWERS) && notify&OWNER != OWNER {
-		return errors.New("must notify OWNER when notifying REVIEWERS or VOTERS")
-	}
-	return nil
-}
 
 func (notify Notify) toGerritNotify(voterAccounts []int64) (n gerritpb.Notify, nd *gerritpb.NotifyDetails) {
 	n = gerritpb.Notify_NOTIFY_NONE
@@ -180,10 +170,6 @@ func Cancel(ctx context.Context, gFactory gerrit.Factory, in Input) error {
 	case len(in.ConfigGroups) == 0:
 		panic(fmt.Errorf("ConfigGroups must be given"))
 	}
-	if err := in.Notify.validate(); err != nil {
-		panic(err)
-	}
-
 	if err := ensurePSLatestInCV(ctx, in.CL); err != nil {
 		return err
 	}
