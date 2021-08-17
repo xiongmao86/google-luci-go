@@ -16,6 +16,46 @@
       "message": "You can safely ignore files under cypress/http_cache/ when reviewing the code.",
       "revId": "5c938086beb74fd8d7d9e1f36f135755993eb830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6653515d_8c077098",
+        "filename": "milo/frontend/resultui/cypress/support/stub_requests.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-17T07:25:58Z",
+      "side": 1,
+      "message": "Not that it matters, but you can actually keep the arrow function style if you wanted to, you just need a trailing comma in the generic type:\n\nconst stripIgnoredHeaders \u003d \u003cT,\u003e(req: CachedRequest\u003cT\u003e): CachedRequest\u003cT\u003e \u003d\u003e {",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 74
+      },
+      "revId": "5c938086beb74fd8d7d9e1f36f135755993eb830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1674677_1254493d",
+        "filename": "milo/frontend/resultui/cypress/support/stub_requests.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-17T07:25:58Z",
+      "side": 1,
+      "message": "Which requests do we have that have multiple values for headers?  Is it possible to get rid of these? (not just for this, they can cause other complications too)",
+      "revId": "5c938086beb74fd8d7d9e1f36f135755993eb830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
