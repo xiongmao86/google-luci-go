@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef7b1ac_8aea1e2e",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-08-17T23:33:48Z",
+      "side": 1,
+      "message": "Nit: period at the end of URL means that copy-pasting the URL is easy to copy the period when trying to paste into a browser - maybe remove period just for URL?",
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba4a26d_69799309",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-08-17T23:33:48Z",
+      "side": 1,
+      "message": "Here and below: \"includes\" or \"is\"",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 20
+      },
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a65940c_91aa8a21",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-08-17T23:33:48Z",
+      "side": 1,
+      "message": "1. Does \"Owners\" have to be a singular group name (can multiple groups be owners)?\n\n2.  Can single humans be  direct owners, or must it be through a group?\n\nIf it\u0027s plural \"owners\", why is it a single string?",
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb08352_07e5fdea",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-08-17T23:33:48Z",
+      "side": 1,
+      "message": "What\u0027s the precision on this?",
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220cb6fb_f038bbc4",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-08-17T23:33:48Z",
+      "side": 1,
+      "message": "Is this the email of the user who created the group?\n\nIn general, prefer active tense, ex: \"CreatedBy is the email of the user who created the group\"",
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa87e8f5_d14eed69",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-08-17T23:33:48Z",
+      "side": 1,
+      "message": "\"Returns an annotated error for all other errors.",
+      "range": {
+        "startLine": 114,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 22
+      },
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d69cff82_93507ee3",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-08-17T23:33:48Z",
+      "side": 1,
+      "message": "nit: prefer a more descriptive variable name like  `authGroups`",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 8
+      },
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
