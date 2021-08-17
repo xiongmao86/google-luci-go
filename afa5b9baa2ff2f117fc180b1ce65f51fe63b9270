@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb46949_fea02c12",
+        "filename": "milo/frontend/resultui/src/libs/prpc_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-17T01:47:36Z",
+      "side": 1,
+      "message": "Maybe make it clearer: \"Returns a new objects where false-ish properties and empty arrays from the original object are removed\"",
+      "revId": "afa5b9baa2ff2f117fc180b1ce65f51fe63b9270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d8b0f7b_486d04fc",
+        "filename": "milo/frontend/resultui/src/libs/prpc_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-17T01:47:36Z",
+      "side": 1,
+      "message": "Just for my information, what is cross frame object?",
+      "range": {
+        "startLine": 56,
+        "startChar": 64,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "afa5b9baa2ff2f117fc180b1ce65f51fe63b9270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0645300_fa0aba94",
+        "filename": "milo/frontend/resultui/src/libs/prpc_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-17T01:47:36Z",
+      "side": 1,
+      "message": "nits: you don\u0027t need \"else\" here, because you already return in line 59. Maybe also move the comments from line 61-64 outside the if block?",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 8
+      },
+      "revId": "afa5b9baa2ff2f117fc180b1ce65f51fe63b9270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
