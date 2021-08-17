@@ -133,6 +133,10 @@ message LogEntry {
     TryjobsUpdated tryjobs_updated = 5;
     // TODO(crbug/1232158): add & implement events related to Submission and
     // ending of the Run.
+
+    // CQD-Related
+    CQDVerified cqd_verified = 101;
+    CQDVerificationFailed cqd_verification_failed = 102;
   }
 
   message Created {
@@ -145,6 +149,12 @@ message LogEntry {
   }
   message TryjobsRequirementUpdated {
     // TODO(crbug/1227363): define a Tryjobs.Requirement diff.
+  }
+  message CQDVerified {
+    string message  = 1;
+  }
+  message CQDVerificationFailed {
+    string message  = 1;
   }
   message TryjobsUpdated {
     // Which tryjobs had a meaningful change (e.g. change of status).

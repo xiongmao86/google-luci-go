@@ -62,6 +62,7 @@ func runDetails(c *router.Context) {
 		"RelTime": func(ts time.Time) string {
 			return humanize.RelTime(ts, startTime(c.Context), "ago", "from now")
 		},
+		"LogMessage": logMessage,
 		"AllTryjobs": r.Tryjobs.GetTryjobs(),
 	})
 }
@@ -119,8 +120,23 @@ func logTypeString(rle *run.LogEntry) (string, error) {
 		return "Started", nil
 	case *run.LogEntry_Created_:
 		return "Created", nil
+	case *run.LogEntry_CqdVerified:
+		return "Passed CQD Verification", nil
+	case *run.LogEntry_CqdVerificationFailed:
+		return "Failed CQD Verification", nil
 	default:
 		return "", fmt.Errorf("unknown kind of LogEntry %T", v)
+	}
+}
+
+func logMessage(rle *run.LogEntry) string {
+	switch v := rle.GetKind().(type) {
+	case *run.LogEntry_CqdVerified:
+		return v.CqdVerified.Message
+	case *run.LogEntry_CqdVerificationFailed:
+		return v.CqdVerificationFailed.Message
+	default:
+		return ""
 	}
 }
 
