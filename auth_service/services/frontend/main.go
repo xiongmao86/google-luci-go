@@ -18,8 +18,10 @@ package main
 import (
 	"context"
 	"net/http"
+	"time"
 
 	"go.chromium.org/luci/auth_service/services/frontend/ui"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
@@ -45,10 +47,41 @@ var templateBundle = &templates.Bundle{
 	},
 }
 
+type AuthGroup struct {
+	AuthDBPrevRev int
+	AuthDBRev     int
+	Members       []byte
+	Globs         []byte
+	Nested        []string
+	Description   string
+	Owners        string
+	CreatedTS     time.Time
+	CreatedBy     []byte
+}
+
 // handleIndex serves homepage of CrIA.
 func handleIndex(ctx *router.Context) {
 	templates.MustRender(
 		ctx.Context, ctx.Writer, "pages/index.html", templates.Args{})
+}
+
+func handleGroups(ctx *router.Context) {
+	templates.MustRender(
+		ctx.Context, ctx.Writer, "pages/groups.html", nil)
+}
+
+func GroupsHandler(ctx *router.Context) {
+	// Query authgroup
+	// get response
+	// return json response
+
+	err := datastore.RunInTransaction(ctx.Context, func(ctx context.Context) error {
+		entity := &AuthGroup{}
+		return nil
+	})
+	if err != nil {
+
+	}
 }
 
 func main() {
@@ -64,6 +97,8 @@ func main() {
 		mw := router.MiddlewareChain{}
 		mw = mw.Extend(templates.WithTemplates(templateBundle))
 		srv.Routes.GET("/", mw, handleIndex)
+		srv.Routes.GET("/groups", mw, handleGroups)
+		srv.Routes.GET("/auth/api/v1/groups/", mw, GroupsHandler)
 		return nil
 	})
 }

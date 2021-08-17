@@ -1,0 +1,208 @@
+{{ define "content" }}
+<head>
+<script src="/static/common/js/groups.js"></script>
+</head>
+<style>
+.list-group-item.readonly-group,
+.list-group-item.readonly-group:hover {
+  background-color: #eeeeee;
+}
+.list-group-item {
+  position: relative;
+}
+
+.list-item-lock-box {
+  position: absolute;
+  right: 10px;
+  min-height: 30px;
+  line-height: 30px;
+  top: 50%;
+  margin-top: -15px;
+}
+</style>
+
+<script id="group-chooser-item-template">
+  <a href="#" class="list-group-item">
+    <h5 class="list-group-item-heading">name</h5>
+        <small class="list-group-item-text">External</small>
+  </a>
+</script>
+
+<script id="group-chooser-button-template">
+  <a href="#" class="list-group-item">
+    <b>Create a new group</b>
+  </a>
+</script>
+
+<script id="frame-error-pane">
+  <div class="panel panel-danger">
+    <div class="panel-heading"><h3 class="panel-title">Error</h3></div>
+    <div class="panel-body"><pre>text</pre></div>
+  </div>
+</script>
+
+<script id="edit-group-form-template">
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <h3 class="panel-title">name
+        <span style="color: gray">(external)</span>
+        <a href="#"
+           id="full-listing-button"
+           style="float: right; padding-left: 4px"
+           title="Full listing"
+           data-toggle="tooltip"
+           data-placement="top">
+          <span class="glyphicon glyphicon-list"></span>
+        </a>
+        <a href="#"
+           id="lookup-button"
+           style="float: right; padding-right: 4px"
+           title="View in Lookup"
+           data-toggle="tooltip"
+           data-placement="top">
+          <span class="glyphicon glyphicon-search"></span>
+        </a>
+        <a href="#"
+           id="change-log-button"
+           style="float: right; padding-right: 4px"
+           title="Changes"
+           data-toggle="tooltip"
+           data-placement="top">
+          <span class="glyphicon glyphicon-calendar"></span>
+        </a>
+      </h3>
+    </div>
+    <div class="panel-body" style="padding-bottom: 5px;">
+      <div id="alerts"></div>
+      <form class="form-horizontal" role="form">
+        <input type="hidden" name="name" value="name">
+        <div class="form-group">
+          <label class="col-sm-2 control-label">Description</label>
+          <div class="col-sm-10">
+            <textarea class="form-control" rows="3" name="description">description</textarea>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-sm-2 control-label">Owners</label>
+          <div class="col-sm-10">
+            <input type="text" class="form-control" name="owners" value="owners">
+          </div>
+        </div>
+        <hr>
+        <div class="form-group">
+          <label class="col-sm-2 control-label">Members</label>
+          <div class="col-sm-10" style="font-family:monospace;">
+            <textarea class="form-control"
+                      rows="30"
+                      name="membersAndGlobs">membersAndGlobs</textarea>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-sm-2 control-label">Subgroups</label>
+          <div class="col-sm-10" style="font-family:monospace;">
+            <textarea class="form-control"
+                      rows="5" name="nested">nested</textarea>
+          </div>
+        </div>
+        <hr>
+        <div class="form-group">
+          <div class="col-sm-12">
+              <button type="submit" class="btn btn-primary">
+                Update group
+              </button>
+              <button id="delete-btn" type="button" class="btn btn-danger">
+                Delete group
+              </button>
+              <button id="propose-btn" type="button" class="btn btn-danger">
+                Propose
+              </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</script>
+
+<script id="new-group-form-template">
+  <div class="panel panel-default">
+    <div class="panel-body" style="padding-bottom: 5px;">
+      <div id="alerts"></div>
+      <form class="form-horizontal" role="form">
+        <div class="form-group">
+          <label class="col-sm-2 control-label">Group name</label>
+          <div class="col-sm-10">
+            <input type="text" class="form-control" name="name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-sm-2 control-label">Description</label>
+          <div class="col-sm-10">
+            <textarea class="form-control" rows="3" name="description"></textarea>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-sm-2 control-label">Owners</label>
+          <div class="col-sm-10">
+            <input type="text" class="form-control"
+                   placeholder="administrators" name="owners">
+          </div>
+        </div>
+        <hr>
+        <div class="form-group">
+          <label class="col-sm-2 control-label">Members</label>
+          <div class="col-sm-10" style="font-family:monospace;">
+            <textarea class="form-control" rows="10" name="membersAndGlobs"></textarea>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-sm-2 control-label">Subgroups</label>
+          <div class="col-sm-10" style="font-family:monospace;">
+            <textarea class="form-control" rows="5" name="nested"></textarea>
+          </div>
+        </div>
+        <hr>
+        <div class="form-group">
+          <div class="col-sm-12">
+            <button type="submit" class="btn btn-primary">Create group</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</script>
+
+<div class="row">
+  <div class="col-md-4">
+    <div class="row">
+      <div class="input-group" id="search-box-group">
+        <input id="search-box" type="text"
+               class="form-control" placeholder="Search" autofocus />
+        <span class="input-group-addon">
+          <i class="glyphicon glyphicon-search"></i>
+        </span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="checkbox" id="show-external-groups-box">
+        <label>
+          <input type="checkbox" id="show-external-groups">
+          <small>Show external groups</small>
+        </label>
+      </div>
+    </div>
+    <div class="row">
+        <!-- Populated by js. -->
+      <div id="group-chooser-outter">
+        <div id="group-chooser">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div id="main-content-pane">
+    </div>
+  </div>
+</div>
+
+{{ end }}
