@@ -116,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09581a8c_288b4079",
+        "filename": "common/clock/testclock/fastclock.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-18T21:40:55Z",
+      "side": 1,
+      "message": "Oh yeah, i agree.\nI have a follow up, but I have some signalling issues wrong.\nSo, I sent smaller CL first to ensure you don\u0027t hate the approach in general.",
+      "parentUuid": "e24d0443_a3eb54d4",
+      "range": {
+        "startLine": 74,
+        "startChar": 13,
+        "endLine": 74,
+        "endChar": 43
+      },
+      "revId": "a20697c73d9879cec90f1091e1b5fa43e420e539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "950d232d_7ba749d7",
@@ -129,6 +153,30 @@
       "writtenOn": "2021-08-18T19:37:00Z",
       "side": 1,
       "message": "maybe we should delete these? It\u0027s not like real clocks work and FastClock is more like a real clock than a fake clock.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "a20697c73d9879cec90f1091e1b5fa43e420e539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70fbf42_ba8650b6",
+        "filename": "common/clock/testclock/fastclock.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-18T21:40:55Z",
+      "side": 1,
+      "message": "True, not in spirit of physical clock,\nbut makes it much easier to start using experimentally in-place of what used to be a test clock before (i.e. in CV right now)\nThat said, this is probably a niche use-case. WDYT about a TODO?",
+      "parentUuid": "950d232d_7ba749d7",
       "range": {
         "startLine": 122,
         "startChar": 0,
