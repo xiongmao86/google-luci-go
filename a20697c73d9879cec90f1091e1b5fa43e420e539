@@ -185,6 +185,30 @@
       },
       "revId": "a20697c73d9879cec90f1091e1b5fa43e420e539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c19878_94d90b0a",
+        "filename": "common/clock/testclock/fastclock.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-18T21:44:36Z",
+      "side": 1,
+      "message": "nah, keep it as is. I saw your later CLs where you use this clock and TestClock interchangably, so whatever",
+      "parentUuid": "e70fbf42_ba8650b6",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "a20697c73d9879cec90f1091e1b5fa43e420e539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
