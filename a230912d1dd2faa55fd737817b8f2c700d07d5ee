@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7b1cca_61aaa97c",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-18T09:56:19Z",
+      "side": 1,
+      "message": "nit-nit: cqdVerfied, and even better cqdVerifiedLabel",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "a230912d1dd2faa55fd737817b8f2c700d07d5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0658942e_5a496438",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-18T09:56:19Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 137,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 7
+      },
+      "revId": "a230912d1dd2faa55fd737817b8f2c700d07d5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27d03f0_464de393",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-18T09:56:19Z",
+      "side": 1,
+      "message": "How about recording result of our discussion in chat here:\n\n    // If you have a need to add more fields here,\n    // strongly consider adding a new dedicated kind instead.\n    \n    string label \u003d 1;\n    string message \u003d 2;",
+      "revId": "a230912d1dd2faa55fd737817b8f2c700d07d5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
