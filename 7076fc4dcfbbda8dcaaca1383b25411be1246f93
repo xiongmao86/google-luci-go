@@ -22,6 +22,30 @@
       },
       "revId": "7076fc4dcfbbda8dcaaca1383b25411be1246f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba11dc0d_a8261227",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-18T16:56:53Z",
+      "side": 1,
+      "message": "so, there are several people who now thought about this independently, which scares me from landing this as is 😞",
+      "parentUuid": "90404e71_67f8da90",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "7076fc4dcfbbda8dcaaca1383b25411be1246f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
