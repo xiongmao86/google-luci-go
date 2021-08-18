@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "247cf978_5240e16a",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-18T18:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba4a26d_69799309",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 20
+      },
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a65940c_91aa8a21",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-08-17T23:33:48Z",
       "side": 1,
       "message": "1. Does \"Owners\" have to be a singular group name (can multiple groups be owners)?\n\n2.  Can single humans be  direct owners, or must it be through a group?\n\nIf it\u0027s plural \"owners\", why is it a single string?",
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b51d30_788c5bd0",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-18T18:29:37Z",
+      "side": 1,
+      "message": "1. Owners is a singular group\n2. It must be through a group.\n\nIt\u0027s plural owners because that\u0027s how it\u0027s indexed in the datastore. I also believe that it\u0027s plural because multiple people can be owners if they belong to the group owning this given group.",
+      "parentUuid": "4a65940c_91aa8a21",
       "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6910e205_a583e70a",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-18T18:29:37Z",
+      "side": 1,
+      "message": "It goes to the nano second, it\u0027s in UTC.",
+      "parentUuid": "9eb08352_07e5fdea",
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "220cb6fb_f038bbc4",
         "filename": "auth_service/impl/model/model.go",
         "patchSetId": 9
@@ -88,6 +148,24 @@
       "writtenOn": "2021-08-17T23:33:48Z",
       "side": 1,
       "message": "Is this the email of the user who created the group?\n\nIn general, prefer active tense, ex: \"CreatedBy is the email of the user who created the group\"",
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ae6813_5b29d267",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-18T18:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "220cb6fb_f038bbc4",
       "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b89bd9_18e625c3",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-18T18:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa87e8f5_d14eed69",
+      "range": {
+        "startLine": 114,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 22
+      },
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d69cff82_93507ee3",
@@ -128,6 +230,30 @@
       "writtenOn": "2021-08-17T23:33:48Z",
       "side": 1,
       "message": "nit: prefer a more descriptive variable name like  `authGroups`",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 8
+      },
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36061a7c_992f0078",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-18T18:29:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d69cff82_93507ee3",
       "range": {
         "startLine": 136,
         "startChar": 5,
