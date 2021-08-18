@@ -94,6 +94,12 @@ const (
 	// $recipe_engine/led) to indicate to the executable where to download the
 	// recipe bundle from.
 	CASRecipeBundleProperty = "led_cas_recipe_bundle"
+
+	// If this property is set for a build, its value must be the name of a
+	// top-level property. When executing edit-recipe-bundle the CAS digest
+	// will be written to the named property instead of overwriting the
+	// build's payload.
+	LEDRecipeBundlePropertyProperty = "led_recipe_bundle_property"
 )
 
 // EditRecipeBundle overrides the recipe bundle in the given job with one
@@ -103,7 +109,7 @@ const (
 // into the UserPayload under the directory "kitchen-checkout/". If there's an
 // existing directory in the UserPayload at that location, it will be removed.
 func EditRecipeBundle(ctx context.Context, authClient *http.Client, authOpts auth.Options, jd *job.Definition, opts *EditRecipeBundleOpts) error {
-	if jd.GetSwarming() != nil {
+	if jd.GetBuildbucket() == nil {
 		return errors.New("ledcmd.EditRecipeBundle is only available for Buildbucket tasks")
 	}
 
@@ -118,7 +124,11 @@ func EditRecipeBundle(ctx context.Context, authClient *http.Client, authOpts aut
 	logging.Debugf(ctx, "using recipes.py: %q", recipesPy)
 
 	extraProperties := make(map[string]string)
+	recipeBundleProperty := jd.GetBuildbucket().GetBbagentArgs().GetBuild().GetInput().GetProperties().GetFields()[LEDRecipeBundlePropertyProperty].GetStringValue()
 	if opts.PropertyOnly {
+		recipeBundleProperty = CASRecipeBundleProperty
+	}
+	if recipeBundleProperty != "" {
 		// In property-only mode, we want to leave the original payload as is
 		// and just upload the recipe bundle as a brand new independent CAS
 		// archive for the job's executable to download.
@@ -141,7 +151,7 @@ func EditRecipeBundle(ctx context.Context, authClient *http.Client, authOpts aut
 		if err != nil {
 			return errors.Annotate(err, "encoding CAS user payload").Err()
 		}
-		extraProperties[CASRecipeBundleProperty] = jsonCASRef
+		extraProperties[recipeBundleProperty] = jsonCASRef
 	} else {
 		if err := EditIsolated(ctx, authClient, authOpts, jd, func(ctx context.Context, dir string) error {
 			bundlePath := filepath.Join(dir, RecipeDirectory)
@@ -158,7 +168,7 @@ func EditRecipeBundle(ctx context.Context, authClient *http.Client, authOpts aut
 	}
 
 	return jd.HighLevelEdit(func(je job.HighLevelEditor) {
-		if opts.PropertyOnly {
+		if recipeBundleProperty != "" {
 			je.Properties(extraProperties, false)
 		} else {
 			je.TaskPayloadSource("", "")
