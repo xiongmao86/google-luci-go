@@ -60,11 +60,13 @@ type cmdLaunch struct {
 
 	modernize bool
 	dump      bool
+	noLEDTag  bool
 	resultdb  job.RDBEnablement
 }
 
 func (c *cmdLaunch) initFlags(opts cmdBaseOptions) {
 	c.Flags.BoolVar(&c.modernize, "modernize", false, "Update the launched task to modern LUCI standards.")
+	c.Flags.BoolVar(&c.noLEDTag, "no-led-tag", false, "Don't add user_agent:led tag")
 	c.Flags.BoolVar(&c.dump, "dump", false, "Dump swarming task to stdout instead of running it.")
 	c.resultdb = ""
 	c.Flags.Var(&c.resultdb, "resultdb", text.Doc(`
@@ -91,6 +93,10 @@ func (c *cmdLaunch) execute(ctx context.Context, authClient *http.Client, _ auth
 	// Currently modernize only means 'upgrade to bbagent from kitchen'.
 	if bb := inJob.GetBuildbucket(); c.modernize && bb != nil {
 		bb.LegacyKitchen = false
+	}
+
+	if !c.noLEDTag {
+		addUserAgentTag(inJob)
 	}
 
 	task, meta, err := ledcmd.LaunchSwarming(ctx, authClient, inJob, ledcmd.LaunchSwarmingOpts{
@@ -140,4 +146,24 @@ func (c *cmdLaunch) execute(ctx context.Context, authClient *http.Client, _ auth
 
 func (c *cmdLaunch) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	return c.doContextExecute(a, c, args, env)
+}
+
+func addUserAgentTag(inJob *job.Definition) {
+	const tag = "user_agent:led"
+
+	add := func(tags *[]string) {
+		for _, t := range *tags {
+			if t == tag {
+				return
+			}
+		}
+		*tags = append(*tags, tag)
+	}
+
+	if task := inJob.GetSwarming().GetTask(); task != nil {
+		add(&task.Tags)
+	}
+	if bb := inJob.GetBuildbucket(); bb != nil {
+		add(&bb.ExtraTags)
+	}
 }
