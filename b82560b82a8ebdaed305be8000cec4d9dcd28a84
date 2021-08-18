@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d7df79_1985542d",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-08-18T18:32:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "93b51d30_788c5bd0",
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eb08352_07e5fdea",
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "It goes to the nano second, it\u0027s in UTC.",
       "parentUuid": "9eb08352_07e5fdea",
+      "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f8b198_d6f80583",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-08-18T18:32:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6910e205_a583e70a",
       "revId": "b82560b82a8ebdaed305be8000cec4d9dcd28a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
