@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba004294_57f8acf6",
+        "filename": "milo/frontend/resultui/cypress/support/stub_requests.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-18T00:45:36Z",
+      "side": 1,
+      "message": "Thanks. But I don\u0027t think that syntax looks very nice. So I\u0027ll leave it as it.",
+      "parentUuid": "6653515d_8c077098",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 74
+      },
+      "revId": "5c938086beb74fd8d7d9e1f36f135755993eb830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1674677_1254493d",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-08-17T07:25:58Z",
       "side": 1,
       "message": "Which requests do we have that have multiple values for headers?  Is it possible to get rid of these? (not just for this, they can cause other complications too)",
+      "revId": "5c938086beb74fd8d7d9e1f36f135755993eb830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5280686_00dc78d9",
+        "filename": "milo/frontend/resultui/cypress/support/stub_requests.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-18T00:45:36Z",
+      "side": 1,
+      "message": "We don\u0027t have any. But typescript will complain without this.\nWe can do a type casting. But I\u0027d love to avoid type casting unless we are 100% sure there will be no type mismatch during run time.\n\nWhat are the complications? are they related to the order of the values?",
+      "parentUuid": "c1674677_1254493d",
       "revId": "5c938086beb74fd8d7d9e1f36f135755993eb830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
