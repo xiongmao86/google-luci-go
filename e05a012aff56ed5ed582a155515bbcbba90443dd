@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75cab15e_2c050d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-18T22:35:53Z",
+      "side": 1,
+      "message": "lgtm w/ suggestion",
+      "revId": "e05a012aff56ed5ed582a155515bbcbba90443dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baba630c_d9faa474",
+        "filename": "led/ledcli/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-18T22:35:53Z",
+      "side": 1,
+      "message": "nit; I would probably do this by putting UserAgent as a field in LaunchSwarmingOpts. Then it would only need to add the tag once (in the converted swarming job), and it will also allow this functionality to work from the ledcmd \u0027library\u0027, too",
+      "revId": "e05a012aff56ed5ed582a155515bbcbba90443dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
