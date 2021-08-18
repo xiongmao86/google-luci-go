@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "47802bdd_07738264",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-18T22:34:10Z",
+      "side": 1,
+      "message": "I think this needs to be updated",
+      "revId": "4e21f47f1cf91cdea0d6f082c4d20760829c934d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1e2faa49_cfbf4cfd",
@@ -14,6 +31,63 @@
       "writtenOn": "2021-08-18T22:17:11Z",
       "side": 1,
       "message": "This has been updated according to our chat.",
+      "revId": "4e21f47f1cf91cdea0d6f082c4d20760829c934d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4aebfa_71b27d3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-18T22:34:10Z",
+      "side": 1,
+      "message": "lgtm; +oliver FYI",
+      "revId": "4e21f47f1cf91cdea0d6f082c4d20760829c934d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2fb7c96_35de97ae",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-18T22:34:10Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "4e21f47f1cf91cdea0d6f082c4d20760829c934d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b98bc8_16aa8c46",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-18T22:34:10Z",
+      "side": 1,
+      "message": "can you update the help text on PropertyOnly to mention led_builder_is_bootstrapped, and then also put a blurb about this bootstrap/cas property business in the `led edit-recipe-bundle` help text header?\n\n\n(also, reading values from a struct like this is ugly, but I don\u0027t have a better alternative... it just looks ugly every time I see it and I thought I\u0027d share 😋. That\u0027s all)",
+      "range": {
+        "startLine": 126,
+        "startChar": 33,
+        "endLine": 126,
+        "endChar": 45
+      },
       "revId": "4e21f47f1cf91cdea0d6f082c4d20760829c934d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
