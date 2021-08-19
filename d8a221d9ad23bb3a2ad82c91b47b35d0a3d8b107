@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78712d9_4c5b4934",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-19T02:51:12Z",
+      "side": 1,
+      "message": "lgtm w/ clarifying bare string not containing *",
+      "revId": "d8a221d9ad23bb3a2ad82c91b47b35d0a3d8b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccdfb4a4_4999ca5e",
+        "filename": "common/proto/structmask/structmask.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-19T02:51:12Z",
+      "side": 1,
+      "message": "google.protobuf.Struct",
+      "range": {
+        "startLine": 21,
+        "startChar": 36,
+        "endLine": 21,
+        "endChar": 42
+      },
+      "revId": "d8a221d9ad23bb3a2ad82c91b47b35d0a3d8b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
