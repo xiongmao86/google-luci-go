@@ -16,6 +16,52 @@
       "message": "Yiwei, PTAL. FastClock has almost landed (pending 1 optimization CL)",
       "revId": "db47531ccb31ea80b4e004923babb720909e6955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c296bd_0e304456",
+        "filename": "cv/internal/cvtesting/e2e/e2e.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-19T06:30:16Z",
+      "side": 1,
+      "message": "running at",
+      "range": {
+        "startLine": 76,
+        "startChar": 68,
+        "endLine": 76,
+        "endChar": 77
+      },
+      "revId": "db47531ccb31ea80b4e004923babb720909e6955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e975219_1f2fd3c7",
+        "filename": "cv/internal/cvtesting/e2e/e2e.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-19T06:30:16Z",
+      "side": 1,
+      "message": "why multiply by 10? Should it be multiplied by the speedup number?",
+      "range": {
+        "startLine": 201,
+        "startChar": 13,
+        "endLine": 201,
+        "endChar": 17
+      },
+      "revId": "db47531ccb31ea80b4e004923babb720909e6955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
