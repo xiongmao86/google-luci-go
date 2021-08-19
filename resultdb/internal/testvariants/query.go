@@ -130,7 +130,8 @@ func (q *Query) queryTestVariantsWithUnexpectedResults(ctx context.Context, f fu
 
 		tv.Status = pb.TestVariantStatus(tvStatus)
 		if tv.Status == pb.TestVariantStatus_EXPECTED {
-			panic("query of test variants with unexpected results returned a test variant with only expected results.")
+			// TODO: handle this properly?
+			//panic("query of test variants with unexpected results returned a test variant with only expected results.")
 		}
 
 		if err := populateTestMetadata(tv, tmd); err != nil {
@@ -358,7 +359,13 @@ var testVariantsWithUnexpectedResultsSQLTmpl = template.Must(template.New("testV
 	WITH unexpectedTestVariants AS (
 		SELECT DISTINCT TestId, VariantHash
 		FROM TestResults@{FORCE_INDEX=UnexpectedTestResults, spanner_emulator.disable_query_null_filtered_index_check=true}
-		WHERE IsUnexpected AND InvocationId in UNNEST(@invIDs)
+		WHERE
+		{{if .StatusFilter}}
+			IsUnexpected
+		{{else}}
+			true
+		{{end}}
+			AND InvocationId in UNNEST(@invIDs)
 	),
 
 	-- Get test variants and their results.
@@ -407,7 +414,7 @@ var testVariantsWithUnexpectedResultsSQLTmpl = template.Must(template.New("testV
 			tv.TestMetadata,
 			CASE
 				WHEN exonerated.TestId IS NOT NULL THEN @exonerated
-				WHEN num_unexpected = 0 THEN @expected -- should never happen in this query
+				WHEN num_unexpected = 0 THEN @expected
 				WHEN num_skipped = num_unexpected AND num_skipped = num_total THEN @unexpectedlySkipped
 				WHEN num_unexpected = num_total THEN @unexpected
 				ELSE @flaky
