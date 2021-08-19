@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a835ba86_a5efc70f",
+        "filename": "cv/internal/cvtesting/e2e/e2e.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-19T13:02:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36c296bd_0e304456",
+      "range": {
+        "startLine": 76,
+        "startChar": 68,
+        "endLine": 76,
+        "endChar": 77
+      },
+      "revId": "db47531ccb31ea80b4e004923babb720909e6955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e975219_1f2fd3c7",
