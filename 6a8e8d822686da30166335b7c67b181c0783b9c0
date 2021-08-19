@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9073714c_958e9883",
+        "filename": "common/clock/testclock/fastclock.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-19T17:15:18Z",
+      "side": 1,
+      "message": "Ah... \u0027Set\u0027 is part of the testclock interface. nvm me.",
+      "revId": "6a8e8d822686da30166335b7c67b181c0783b9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
