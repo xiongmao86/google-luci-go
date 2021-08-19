@@ -34,6 +34,24 @@
       "parentUuid": "f9d8a896_69137821",
       "revId": "3ca6a8df4dec71aa90e1020c8b7ed0be5172aabf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e37911_7c501a9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-19T16:26:45Z",
+      "side": 1,
+      "message": "well, kept Set() but stopped the panic: https://crrev.com/c/3107138",
+      "parentUuid": "0d51637b_a0b564b1",
+      "revId": "3ca6a8df4dec71aa90e1020c8b7ed0be5172aabf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
