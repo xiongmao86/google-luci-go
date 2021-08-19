@@ -43,8 +43,6 @@ import (
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	migrationpb "go.chromium.org/luci/cv/api/migration"
-	"go.chromium.org/luci/cv/internal/admin"
-	adminpb "go.chromium.org/luci/cv/internal/admin/api"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
@@ -56,6 +54,8 @@ import (
 	"go.chromium.org/luci/cv/internal/migration/cqdfake"
 	"go.chromium.org/luci/cv/internal/prjmanager"
 	pmimpl "go.chromium.org/luci/cv/internal/prjmanager/manager"
+	"go.chromium.org/luci/cv/internal/rpc/admin"
+	adminpb "go.chromium.org/luci/cv/internal/rpc/admin/api"
 	"go.chromium.org/luci/cv/internal/run"
 	runbq "go.chromium.org/luci/cv/internal/run/bq"
 	runimpl "go.chromium.org/luci/cv/internal/run/impl"
@@ -152,7 +152,7 @@ func (t *Test) SetUp() (ctx context.Context, deferme func()) {
 	clMutator := changelist.NewMutator(t.TQDispatcher, t.PMNotifier, t.RunNotifier)
 	clUpdater := updater.New(t.TQDispatcher, gFactory, clMutator)
 	_ = pmimpl.New(t.PMNotifier, t.RunNotifier, clMutator, gFactory, clUpdater)
-	_ = runimpl.New(t.RunNotifier, t.PMNotifier, clMutator, clUpdater, gFactory, t.TreeFake.Client(), t.BQFake, t.PSFake)
+	_ = runimpl.New(t.RunNotifier, t.PMNotifier, clMutator, clUpdater, gFactory, t.TreeFake.Client(), t.BQFake)
 
 	t.MigrationServer = &migration.MigrationServer{
 		RunNotifier: t.RunNotifier,
@@ -211,6 +211,9 @@ func (t *Test) RunUntil(ctx context.Context, stopIf func() bool) {
 				return false
 			}
 		}),
+		// TODO(crbug.com/1239766): remove this option when tqtesting supports
+		// executing PubSub tasks.
+		tqtesting.SkipPubSubTask(),
 	}
 	if *tqParallelFlag {
 		tqOpts = append(tqOpts, tqtesting.ParallelExecute())

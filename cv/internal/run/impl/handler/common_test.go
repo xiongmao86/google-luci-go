@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/luci/server/tq/tqtesting"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	commonpb "go.chromium.org/luci/cv/api/common/v1"
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -38,8 +39,10 @@ import (
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/bq"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
+	"go.chromium.org/luci/cv/internal/run/pubsub"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestEndRun(t *testing.T) {
@@ -55,7 +58,7 @@ func TestEndRun(t *testing.T) {
 		rs := &state.RunState{
 			Run: run.Run{
 				ID:         rid,
-				Status:     run.Status_RUNNING,
+				Status:     commonpb.Run_RUNNING,
 				CreateTime: ct.Clock.Now().Add(-2 * time.Minute),
 				StartTime:  ct.Clock.Now().Add(-1 * time.Minute),
 				CLs:        common.CLIDs{1},
@@ -73,8 +76,8 @@ func TestEndRun(t *testing.T) {
 		So(datastore.Put(ctx, &cl), ShouldBeNil)
 
 		h, _, _, clUpdater := makeTestImpl(&ct)
-		se := h.endRun(ctx, rs, run.Status_FAILED)
-		So(rs.Run.Status, ShouldEqual, run.Status_FAILED)
+		se := h.endRun(ctx, rs, commonpb.Run_FAILED)
+		So(rs.Run.Status, ShouldEqual, commonpb.Run_FAILED)
 		So(rs.Run.EndTime, ShouldEqual, ct.Clock.Now())
 		So(datastore.RunInTransaction(ctx, se, nil), ShouldBeNil)
 		cl = changelist.CL{ID: clid}
@@ -89,6 +92,22 @@ func TestEndRun(t *testing.T) {
 		pmtest.AssertReceivedRunFinished(ctx, rid)
 		pmtest.AssertReceivedCLsNotified(ctx, rid.LUCIProject(), []*changelist.CL{&cl})
 		So(clUpdater.refreshedCLs, ShouldResemble, common.MakeCLIDs(clid))
+
+		Convey("Publish RunEnded event", func() {
+			var task *pubsub.PublishRunEndedTask
+			for _, t := range ct.TQ.Tasks() {
+				if p, ok := t.Payload.(*pubsub.PublishRunEndedTask); ok {
+					task = p
+					break
+				}
+			}
+			So(task, ShouldResembleProto, &pubsub.PublishRunEndedTask{
+				PublicId:    rs.Run.ID.PublicID(),
+				LuciProject: rs.Run.ID.LUCIProject(),
+				Status:      rs.Run.Status,
+				Eversion:    int64(rs.Run.EVersion),
+			})
+		})
 	})
 }
 
@@ -174,6 +193,7 @@ func makeTestImpl(ct *cvtesting.Test) (*Impl, *prjmanager.Notifier, *run.Notifie
 		TreeClient: ct.TreeFake.Client(),
 		GFactory:   ct.GFactory(),
 		BQExporter: bq.NewExporter(ct.TQDispatcher, ct.BQFake),
+		Publisher:  pubsub.NewPublisher(ct.TQDispatcher),
 	}
 	return impl, pm, rm, clu
 }

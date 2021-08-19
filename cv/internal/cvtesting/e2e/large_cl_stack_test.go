@@ -23,6 +23,7 @@ import (
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 
 	cvbqpb "go.chromium.org/luci/cv/api/bigquery/v1"
+	commonpb "go.chromium.org/luci/cv/api/common/v1"
 	migrationpb "go.chromium.org/luci/cv/api/migration"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
@@ -49,7 +50,7 @@ func TestHandleLargeCLStack(t *testing.T) {
 		// NOTE: current datastore in-memory emulates classic Datastore, not the
 		// Firestore used by CV, and as such its limit of 25 counts entity *groups*,
 		// thus Run and all its CLs count as 1 such group.
-		const N = 19
+		const N = 18
 
 		cfg := MakeCfgCombinable("cg0", gHost, gRepo, gRef)
 		prjcfgtest.Create(ctx, lProject, cfg)
@@ -96,7 +97,7 @@ func TestHandleLargeCLStack(t *testing.T) {
 			return run.IsEnded(r.Status)
 		})
 
-		So(r.Status, ShouldEqual, run.Status_SUCCEEDED)
+		So(r.Status, ShouldEqual, commonpb.Run_SUCCEEDED)
 		So(r.Submission.GetCls(), ShouldHaveLength, N)
 		So(r.Submission.GetSubmittedCls(), ShouldHaveLength, N)
 		var actual, expected []int
