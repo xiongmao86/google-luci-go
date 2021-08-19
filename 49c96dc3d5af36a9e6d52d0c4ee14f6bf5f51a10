@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7b7f38_731c9d68",
+        "filename": "cv/internal/cvtesting/e2e/concurrent_runs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-19T01:00:44Z",
+      "side": 1,
+      "message": "len(actions) is 50. It means that there are 50 runs. However, At L193, there were only 1 task for pubsub. Does it mean that handler.endRun() was ever called once?",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 66
+      },
+      "revId": "49c96dc3d5af36a9e6d52d0c4ee14f6bf5f51a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ebc5b1_386fefdd",
+        "filename": "cv/internal/cvtesting/e2e/runs_without_verifiers_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-19T01:00:44Z",
+      "side": 1,
+      "message": "this fails, because len(ptasks) \u003d\u003d 0....\n\n(1) handler.endRun() seems to be the only place calling BQExporter.Schedule()\n(2) handler.endRun() chains BQExporter.Schedule(), and Publisher.RunEnded()\n(3) bq.Schedule() seems to be the only place, adding a TQ task with ExportRunToBQTask{}.\n\nTherefore, if TQTasks for BQExporter were ever executed, TQTasks for Publisher should have been added. Any idea why len(ptasks) \u003d\u003d 0?",
+      "range": {
+        "startLine": 667,
+        "startChar": 31,
+        "endLine": 667,
+        "endChar": 33
+      },
+      "revId": "49c96dc3d5af36a9e6d52d0c4ee14f6bf5f51a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
