@@ -16,6 +16,24 @@
       "message": "Or maybe replace Set with EnsurePast(timestamp)?",
       "revId": "3ca6a8df4dec71aa90e1020c8b7ed0be5172aabf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d51637b_a0b564b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-19T15:37:16Z",
+      "side": 1,
+      "message": "The advantage of having Set() is being of the same interface as the testclock.testClock, hence ability to use either interchangibly.",
+      "parentUuid": "f9d8a896_69137821",
+      "revId": "3ca6a8df4dec71aa90e1020c8b7ed0be5172aabf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
