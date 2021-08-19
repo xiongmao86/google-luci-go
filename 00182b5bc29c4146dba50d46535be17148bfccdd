@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7afc6356_765d42f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-19T13:19:35Z",
+      "side": 1,
+      "message": "PTAL again -- the CL is basically different and I no longer mess with BB tags.",
+      "revId": "00182b5bc29c4146dba50d46535be17148bfccdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
