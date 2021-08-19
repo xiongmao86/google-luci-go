@@ -663,5 +663,7 @@ func TestCreatesMultiCLsFullRunSuccess(t *testing.T) {
 
 		ct.LogPhase(ctx, "BQ export must complete")
 		ct.RunUntil(ctx, func() bool { return ct.ExportedBQAttemptsCount() == 1 })
+		ptasks := ct.RunEndedPubSubTasks()
+		So(ptasks, ShouldHaveLength, 1)
 	})
 }
