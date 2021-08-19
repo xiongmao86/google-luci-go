@@ -20,52 +20,6 @@ option go_package = "go.chromium.org/luci/cv/internal/run;run";
 
 import "google/protobuf/timestamp.proto";
 
-// Status describes the status of a CV Run.
-enum Status {
-  // Unspecified status.
-  STATUS_UNSPECIFIED = 0;
-  // Run is pending to start.
-  //
-  // It is either because Run Manager hasn't processed the StartEvent yet or
-  // the RunOwner has exhausted all the quota and waiting for new quota to
-  // be available.
-  PENDING = 1;
-  // Run is running.
-  RUNNING = 2;
-  // Run is waiting for submission.
-  //
-  // Run is in this status if one of the following scenario is true:
-  //   1. Tree is closed at the time Run attempts to submit.
-  //   2. There is another Run in the same LUCI Project that is currently
-  //      submitting.
-  //   3. The submission is rate limited according to the submit option in
-  //      Project Config.
-  //
-  // This status is cancellable.
-  WAITING_FOR_SUBMISSION = 4;
-  // Run is submitting.
-  //
-  // A Run can't be cancelled while submitting. A Run may transition from
-  // this status to either `WAITING_FOR_SUBMISSION` status or a non-cancelled
-  // terminal status.
-  SUBMITTING = 5;
-
-  // End of non-terminal status; MUST have value less than `ENDED_MASK`.
-
-  /////////////////////////////////////////////////////////////////////////////
-  // Terminal Status
-
-  // ENDED_MASK can be used as a bitmask to check if a Run has ended.
-  // This MUST NOT be used as the status of a Run.
-  ENDED_MASK = 64;
-  // Run ends successfully.
-  SUCCEEDED = 65;
-  // Run ends unsuccessfully.
-  FAILED = 66;
-  // Run is cancelled.
-  CANCELLED = 67;
-}
-
 // Trigger describes who/how CV was triggered on a specific CL.
 message Trigger {
   google.protobuf.Timestamp time = 1;
@@ -151,4 +105,46 @@ message Options {
   bool skip_presubmit = 5;
 
   // TODO(tandrii): add CQ_INCLUDE_TRYBOTS / Cq-Include-Trybots.
+}
+
+// LogEntries contains 1+ LogEntry ordered from logically oldest to newest.
+message LogEntries {
+  repeated LogEntry entries = 1;
+}
+
+// LogEntry records what changed in a Run.
+message LogEntry {
+  // Next tag: 7.
+
+  // Time is when something was changed.
+  google.protobuf.Timestamp time = 1;
+  oneof kind {
+    // Run was created.
+    Created created = 2;
+    // Run was started.
+    Started started = 6;
+    // Run updated to a new project config version.
+    ConfigChanged config_changed = 3;
+    // Tryjobs requirement was (re-)computed.
+    TryjobsRequirementUpdated tryjobs_requirement_updated = 4;
+    // Applicable tryjobs were updated.
+    TryjobsUpdated tryjobs_updated = 5;
+    // TODO(crbug/1232158): add & implement events related to Submission and
+    // ending of the Run.
+  }
+
+  message Created {
+    string config_group_id = 1;
+  }
+  message Started {
+  }
+  message ConfigChanged {
+    string config_group_id = 1;
+  }
+  message TryjobsRequirementUpdated {
+    // TODO(crbug/1227363): expand as needed.
+  }
+  message TryjobsUpdated {
+    // TODO(crbug/1227363): expand as needed.
+  }
 }

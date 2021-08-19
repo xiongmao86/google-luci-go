@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	commonpb "go.chromium.org/luci/cv/api/common/v1"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/bq"
@@ -204,9 +205,19 @@ func (rp *runProcessor) FetchEVersion(ctx context.Context) (eventbox.EVersion, e
 func (rp *runProcessor) SaveState(ctx context.Context, st eventbox.State, ev eventbox.EVersion) error {
 	rs := st.(*state.RunState)
 	rs.Run.EVersion = int(ev)
-	rs.Run.UpdateTime = clock.Now(ctx).UTC()
+	rs.Run.UpdateTime = datastore.RoundTime(clock.Now(ctx).UTC())
 	if err := datastore.Put(ctx, &(rs.Run)); err != nil {
 		return errors.Annotate(err, "failed to put Run %q", rs.Run.ID).Tag(transient.Tag).Err()
+	}
+	if len(rs.LogEntries) > 0 {
+		l := run.RunLog{
+			ID:      int64(ev),
+			Run:     datastore.MakeKey(ctx, run.RunKind, string(rs.Run.ID)),
+			Entries: &run.LogEntries{Entries: rs.LogEntries},
+		}
+		if err := datastore.Put(ctx, &l); err != nil {
+			return errors.Annotate(err, "failed to put RunLog %q", rs.Run.ID).Tag(transient.Tag).Err()
+		}
 	}
 	return nil
 }
@@ -235,6 +246,7 @@ type triageResult struct {
 		sc    *eventpb.SubmissionCompleted
 	}
 	cqdVerificationCompletedEvents eventbox.Events
+	cqdTryjobsUpdated              eventbox.Events
 	nextReadyEventTime             time.Time
 	// These events can be deleted even before the transaction starts.
 	garbage eventbox.Events
@@ -289,6 +301,8 @@ func (tr *triageResult) triage(ctx context.Context, item eventbox.Event) {
 		tr.submissionCompletedEvent.sc = e.GetSubmissionCompleted()
 	case *eventpb.Event_CqdVerificationCompleted:
 		tr.cqdVerificationCompletedEvents = append(tr.cqdVerificationCompletedEvents, item)
+	case *eventpb.Event_CqdTryjobsUpdated:
+		tr.cqdTryjobsUpdated = append(tr.cqdTryjobsUpdated, item)
 	case *eventpb.Event_CqdFinished:
 		// TODO(crbug/1227523): remove this after all such events are wiped out
 		// from datastore.
@@ -339,6 +353,13 @@ func (rp *runProcessor) processTriageResults(ctx context.Context, tr *triageResu
 		rs, transitions = applyResult(res, tr.clUpdatedEvents.events, transitions)
 	}
 
+	if len(tr.cqdTryjobsUpdated) > 0 {
+		res, err := rp.handler.OnCQDTryjobsUpdated(ctx, rs)
+		if err != nil {
+			return nil, err
+		}
+		rs, transitions = applyResult(res, tr.cqdTryjobsUpdated, transitions)
+	}
 	if len(tr.cqdVerificationCompletedEvents) > 0 {
 		res, err := rp.handler.OnCQDVerificationCompleted(ctx, rs)
 		if err != nil {
@@ -405,7 +426,7 @@ func applyResult(res *handler.Result, events eventbox.Events, transitions []even
 	return res.State, append(transitions, t)
 }
 
-func (rp *runProcessor) enqueueNextPoke(ctx context.Context, startingStatus run.Status, nextReadyEventTime time.Time) error {
+func (rp *runProcessor) enqueueNextPoke(ctx context.Context, startingStatus commonpb.Run_Status, nextReadyEventTime time.Time) error {
 	switch now := clock.Now(ctx); {
 	case run.IsEnded(startingStatus):
 		// Do not enqueue the next poke if run is ended at the beginning of the

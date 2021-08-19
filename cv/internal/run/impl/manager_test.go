@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq/tqtesting"
 
+	commonpb "go.chromium.org/luci/cv/api/common/v1"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
@@ -54,7 +55,7 @@ func TestRunManager(t *testing.T) {
 		const initialEVersion = 10
 		So(datastore.Put(ctx, &run.Run{
 			ID:       runID,
-			Status:   run.Status_RUNNING,
+			Status:   commonpb.Run_RUNNING,
 			EVersion: initialEVersion,
 		}), ShouldBeNil)
 
@@ -136,6 +137,17 @@ func TestRunManager(t *testing.T) {
 					})
 				},
 				"OnCLsUpdated",
+			},
+			{
+				&eventpb.Event{
+					Event: &eventpb.Event_CqdTryjobsUpdated{
+						CqdTryjobsUpdated: &eventpb.CQDTryjobsUpdated{},
+					},
+				},
+				func(ctx context.Context) error {
+					return notifier.NotifyCQDTryjobsUpdated(ctx, runID)
+				},
+				"OnCQDTryjobsUpdated",
 			},
 			{
 				&eventpb.Event{
@@ -292,6 +304,24 @@ func TestRunManager(t *testing.T) {
 			)
 		})
 
+		Convey("Can save RunLog", func() {
+			fh := &fakeHandler{startAddsLogEntries: []*run.LogEntry{
+				{
+					Time: timestamppb.New(clock.Now(ctx)),
+					Kind: &run.LogEntry_Created_{Created: &run.LogEntry_Created{
+						ConfigGroupId: "deadbeef/main",
+					}},
+				},
+			}}
+			ctx = context.WithValue(ctx, &fakeHandlerKey, fh)
+			So(notifier.Start(ctx, runID), ShouldBeNil)
+			ct.TQ.Run(ctx, tqtesting.StopAfterTask(eventpb.ManageRunTaskClass))
+			So(currentRun(ctx).EVersion, ShouldEqual, initialEVersion+1)
+			entries, err := run.LoadRunLogEntries(ctx, runID)
+			So(err, ShouldBeNil)
+			So(entries, ShouldResembleProto, fh.startAddsLogEntries)
+		})
+
 		Convey("Can run PostProcessFn", func() {
 			var postProcessFnExecuted bool
 			fh := &fakeHandler{
@@ -315,7 +345,7 @@ func TestRunManager(t *testing.T) {
 		tCreate := ct.Clock.Now().UTC().Add(-2 * time.Minute)
 		So(datastore.Put(ctx, &run.Run{
 			ID:         runID,
-			Status:     run.Status_RUNNING,
+			Status:     commonpb.Run_RUNNING,
 			CreateTime: tCreate,
 			StartTime:  tCreate.Add(1 * time.Minute),
 			EVersion:   10,
@@ -345,7 +375,7 @@ func TestRunManager(t *testing.T) {
 			Convey("Stops after Run is finalized", func() {
 				So(datastore.Put(ctx, &run.Run{
 					ID:         runID,
-					Status:     run.Status_CANCELLED,
+					Status:     commonpb.Run_CANCELLED,
 					CreateTime: tCreate,
 					StartTime:  tCreate.Add(1 * time.Minute),
 					EndTime:    ct.Clock.Now().UTC(),
@@ -376,17 +406,22 @@ func TestRunManager(t *testing.T) {
 }
 
 type fakeHandler struct {
-	invocations    []string
-	preserveEvents bool
-	postProcessFn  eventbox.PostProcessFn
+	invocations         []string
+	preserveEvents      bool
+	postProcessFn       eventbox.PostProcessFn
+	startAddsLogEntries []*run.LogEntry
 }
 
 var _ handler.Handler = &fakeHandler{}
 
 func (fh *fakeHandler) Start(ctx context.Context, rs *state.RunState) (*handler.Result, error) {
 	fh.addInvocation("Start")
+	rs = rs.ShallowCopy()
+	if len(fh.startAddsLogEntries) > 0 {
+		rs.LogEntries = append(rs.LogEntries, fh.startAddsLogEntries...)
+	}
 	return &handler.Result{
-		State:          rs.ShallowCopy(),
+		State:          rs,
 		PreserveEvents: fh.preserveEvents,
 		PostProcessFn:  fh.postProcessFn,
 	}, nil
@@ -440,6 +475,15 @@ func (fh *fakeHandler) OnSubmissionCompleted(ctx context.Context, rs *state.RunS
 
 func (fh *fakeHandler) TryResumeSubmission(ctx context.Context, rs *state.RunState) (*handler.Result, error) {
 	fh.addInvocation("TryResumeSubmission")
+	return &handler.Result{
+		State:          rs.ShallowCopy(),
+		PreserveEvents: fh.preserveEvents,
+		PostProcessFn:  fh.postProcessFn,
+	}, nil
+}
+
+func (fh *fakeHandler) OnCQDTryjobsUpdated(ctx context.Context, rs *state.RunState) (*handler.Result, error) {
+	fh.addInvocation("OnCQDTryjobsUpdated")
 	return &handler.Result{
 		State:          rs.ShallowCopy(),
 		PreserveEvents: fh.preserveEvents,
