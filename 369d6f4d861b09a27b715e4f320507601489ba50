@@ -16,6 +16,24 @@
       "message": "Remind me, how do new versions of led get deployed?",
       "revId": "369d6f4d861b09a27b715e4f320507601489ba50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3353145e_f9ebc434",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-19T00:16:08Z",
+      "side": 1,
+      "message": "depot_tools: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/main/cipd_manifest.txt#42\n\nbuildbucket: https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/main/configs/cr-buildbucket/settings.cfg#100",
+      "parentUuid": "044c9e0d_7d89e679",
+      "revId": "369d6f4d861b09a27b715e4f320507601489ba50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
