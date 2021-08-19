@@ -25,6 +25,7 @@ import (
 	"sync"
 	"time"
 
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/durationpb"
 
 	"go.chromium.org/luci/common/data/stringset"
@@ -59,6 +60,7 @@ import (
 	"go.chromium.org/luci/cv/internal/run"
 	runbq "go.chromium.org/luci/cv/internal/run/bq"
 	runimpl "go.chromium.org/luci/cv/internal/run/impl"
+	"go.chromium.org/luci/cv/internal/run/pubsub"
 )
 
 const dsFlakinessFlagName = "cv.dsflakiness"
@@ -590,4 +592,16 @@ func (t *Test) enqueueTQSweep(ctx context.Context) {
 	if t.TQDispatcher.Sweeper != nil {
 		t.tqSweepChannel.C <- struct{}{}
 	}
+}
+
+// RunEndedPubSubTasks returns the payload of all TQ tasks for
+// RunEnded pubsub events.
+func (t *Test) RunEndedPubSubTasks() []proto.Message {
+	var ret []proto.Message
+	for _, task := range t.TQ.Tasks() {
+		if p, ok := task.Payload.(*pubsub.PublishRunEndedTask); ok {
+			ret = append(ret, p)
+		}
+	}
+	return ret
 }

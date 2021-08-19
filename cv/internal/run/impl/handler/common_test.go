@@ -94,14 +94,9 @@ func TestEndRun(t *testing.T) {
 		So(clUpdater.refreshedCLs, ShouldResemble, common.MakeCLIDs(clid))
 
 		Convey("Publish RunEnded event", func() {
-			var task *pubsub.PublishRunEndedTask
-			for _, t := range ct.TQ.Tasks() {
-				if p, ok := t.Payload.(*pubsub.PublishRunEndedTask); ok {
-					task = p
-					break
-				}
-			}
-			So(task, ShouldResembleProto, &pubsub.PublishRunEndedTask{
+			tasks := ct.RunEndedPubSubTasks()
+			So(tasks, ShouldHaveLength, 1)
+			So(tasks[0], ShouldResembleProto, &pubsub.PublishRunEndedTask{
 				PublicId:    rs.Run.ID.PublicID(),
 				LuciProject: rs.Run.ID.LUCIProject(),
 				Status:      rs.Run.Status,
