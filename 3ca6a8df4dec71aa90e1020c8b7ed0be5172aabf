@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d8a896_69137821",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-19T15:22:34Z",
+      "side": 1,
+      "message": "Or maybe replace Set with EnsurePast(timestamp)?",
+      "revId": "3ca6a8df4dec71aa90e1020c8b7ed0be5172aabf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
