@@ -387,6 +387,11 @@ func (r *downloadRun) doDownload(ctx context.Context) (rerr error) {
 
 	smallFiles := make(map[string][]*client.TreeOutput)
 
+	// limit the number of concurrent I/O operations.
+	ch := make(chan struct{}, runtime.NumCPU())
+
+	var hlg errgroup.Group
+
 	for path, output := range outputs {
 		if output.IsEmptyDirectory {
 			continue
@@ -409,10 +414,12 @@ func (r *downloadRun) doDownload(ctx context.Context) (rerr error) {
 			if output.IsExecutable {
 				mode = 0o700
 			}
-
-			if err := diskcache.Hardlink(isolated.HexDigest(output.Digest.Hash), path, os.FileMode(mode)); err != nil {
-				return err
-			}
+			output, path := output, path
+			hlg.Go(func() error {
+				ch <- struct{}{}
+				defer func() { <-ch }()
+				return diskcache.Hardlink(isolated.HexDigest(output.Digest.Hash), path, os.FileMode(mode))
+			})
 			continue
 		}
 
@@ -422,6 +429,11 @@ func (r *downloadRun) doDownload(ctx context.Context) (rerr error) {
 			to[output.Digest] = output
 		}
 	}
+
+	if err := hlg.Wait(); err != nil {
+		return err
+	}
+
 	logger.Infof("finished copy from cache (if any), dups: %d, to: %d, smallFiles: %d, took %s",
 		len(dups), len(to), len(smallFiles), time.Since(start))
 
