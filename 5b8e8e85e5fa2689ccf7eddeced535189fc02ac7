@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ff68d71_9b5a63d5",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-20T22:28:55Z",
+      "side": 1,
+      "message": "It should be simpler in implementation but I\u0027m not sure about efficiency, because I don\u0027t think we need to order test variants by their status in this RPC.",
+      "parentUuid": "eb342a00_89a427d7",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "5b8e8e85e5fa2689ccf7eddeced535189fc02ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbb720db_342ab7dc",
         "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
         "patchSetId": 7
