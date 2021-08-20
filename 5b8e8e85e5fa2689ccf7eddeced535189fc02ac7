@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0385251_19b27190",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-20T22:24:53Z",
+      "side": 1,
+      "message": "nit: 3rd party before 1st party, in a separate block",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "5b8e8e85e5fa2689ccf7eddeced535189fc02ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23835153_e346f7c8",
         "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
         "patchSetId": 7
@@ -37,6 +60,30 @@
       "writtenOn": "2021-08-20T18:58:36Z",
       "side": 1,
       "message": "nit: move this to a validateBatchGetTestVariantsRequest function? So that the returned error can be wrapped by appstatus.BadRequest()",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "5b8e8e85e5fa2689ccf7eddeced535189fc02ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1812d5f7_a8241bd2",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-20T22:24:53Z",
+      "side": 1,
+      "message": "+1\n\nanother reason: consistency with other RPCs",
+      "parentUuid": "e1a8ad97_a6b1e36f",
       "range": {
         "startLine": 40,
         "startChar": 1,
@@ -89,6 +136,53 @@
         "startChar": 0,
         "endLine": 65,
         "endChar": 15
+      },
+      "revId": "5b8e8e85e5fa2689ccf7eddeced535189fc02ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb342a00_89a427d7",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-20T22:24:53Z",
+      "side": 1,
+      "message": "would it be simpler and efficient enough to extend testvariants.Query with an optional set of TestIDs.",
+      "parentUuid": "c549568c_d191f793",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "5b8e8e85e5fa2689ccf7eddeced535189fc02ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbb720db_342ab7dc",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-20T22:24:53Z",
+      "side": 1,
+      "message": "this allocates a lot of long strings. more efficient:\n\n  type key struct {\n    TestID string\n    VariantHash string\n  }\n\n  variantIds :\u003d make(map[key]struct{}, len(...))",
+      "range": {
+        "startLine": 82,
+        "startChar": 21,
+        "endLine": 82,
+        "endChar": 68
       },
       "revId": "5b8e8e85e5fa2689ccf7eddeced535189fc02ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
