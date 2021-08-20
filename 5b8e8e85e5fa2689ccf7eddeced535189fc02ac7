@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23835153_e346f7c8",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-20T18:58:36Z",
+      "side": 1,
+      "message": "Probably also validate each test_id using [1]?\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/pbutil/test_result.go;l\u003d68",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "5b8e8e85e5fa2689ccf7eddeced535189fc02ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a8ad97_a6b1e36f",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-20T18:58:36Z",
+      "side": 1,
+      "message": "nit: move this to a validateBatchGetTestVariantsRequest function? So that the returned error can be wrapped by appstatus.BadRequest()",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "5b8e8e85e5fa2689ccf7eddeced535189fc02ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8bb5594_9560e823",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-20T18:58:36Z",
+      "side": 1,
+      "message": "This solution is different from https://crbug.com/1237162#c3. And read that comment again it seems that my instruction was not clear enough, sorry.\n\nThe solution in my mind is:\n1. Running a query on test results like\n@{USE_ADDITIONAL_PARALLELISM\u003dTRUE}\n\tSELECT \u003ccolumns\u003e\n\tFROM TestResults\n\tWHERE InvocationId in UNNEST(@invIDs)\n\tAND TestId in UNNEST(@testIds)\n\tAND VariantHash in UNNEST(@variantHashes)\n\tORDER BY TestId, VariantHash\n\tLIMIT @limit\nThis is essentially an extended version of [1]\n2. add a function like [2] to group test results by test variants. There might be some sharable code between [2] and the new function.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/testvariants/query.go;l\u003d450;drc\u003d687271a4f30b168edc8b72783f422393a4e76031\n\n[2]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/testvariants/query.go;l\u003d201;drc\u003d687271a4f30b168edc8b72783f422393a4e76031",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "5b8e8e85e5fa2689ccf7eddeced535189fc02ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
