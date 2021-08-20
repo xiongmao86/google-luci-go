@@ -15,19 +15,14 @@
 package handler
 
 import (
-	"context"
 	"fmt"
 	"testing"
 	"time"
 
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/tsmon"
-	"go.chromium.org/luci/common/tsmon/distribution"
-	"go.chromium.org/luci/common/tsmon/store"
-	"go.chromium.org/luci/common/tsmon/target"
-	"go.chromium.org/luci/common/tsmon/types"
 	"google.golang.org/protobuf/types/known/durationpb"
 
+	commonpb "go.chromium.org/luci/cv/api/common/v1"
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	"go.chromium.org/luci/cv/internal/cvtesting"
@@ -61,7 +56,7 @@ func TestStart(t *testing.T) {
 		rs := &state.RunState{
 			Run: run.Run{
 				ID:            lProject + "/1111111111111-deadbeef",
-				Status:        run.Status_PENDING,
+				Status:        commonpb.Run_PENDING,
 				CreateTime:    clock.Now(ctx).UTC().Add(-startLatency),
 				ConfigGroupID: prjcfgtest.MustExist(ctx, lProject).ConfigGroupIDs[0],
 			},
@@ -69,31 +64,29 @@ func TestStart(t *testing.T) {
 		h, _, _, _ := makeTestImpl(&ct)
 
 		Convey("Starts when Run is PENDING", func() {
-			// TODO(tandrii): move this to cvtesting.Test setup.
-			ctx, _, _ = tsmon.WithFakes(ctx)
-			tsmon.GetState(ctx).SetStore(store.NewInMemory(&target.Task{}))
-
-			rs.Run.Status = run.Status_PENDING
+			rs.Run.Status = commonpb.Run_PENDING
 			res, err := h.Start(ctx, rs)
 			So(err, ShouldBeNil)
-			So(res.State.Run.Status, ShouldEqual, run.Status_RUNNING)
+			So(res.State.Run.Status, ShouldEqual, commonpb.Run_RUNNING)
 			So(res.State.Run.StartTime, ShouldResemble, clock.Now(ctx).UTC())
+			So(res.State.LogEntries, ShouldHaveLength, 1)
+			So(res.State.LogEntries[0].GetStarted(), ShouldNotBeNil)
 			So(res.SideEffectFn, ShouldBeNil)
 			So(res.PreserveEvents, ShouldBeFalse)
 
-			So(tsmonSentDistr(ctx, metricPickupLatencyS, lProject).Sum(),
+			So(ct.TSMonSentDistr(ctx, metricPickupLatencyS, lProject).Sum(),
 				ShouldAlmostEqual, startLatency.Seconds())
-			So(tsmonSentDistr(ctx, metricPickupLatencyAdjustedS, lProject).Sum(),
+			So(ct.TSMonSentDistr(ctx, metricPickupLatencyAdjustedS, lProject).Sum(),
 				ShouldAlmostEqual, (startLatency - stabilizationDelay).Seconds())
 		})
 
-		statuses := []run.Status{
-			run.Status_RUNNING,
-			run.Status_WAITING_FOR_SUBMISSION,
-			run.Status_SUBMITTING,
-			run.Status_SUCCEEDED,
-			run.Status_FAILED,
-			run.Status_CANCELLED,
+		statuses := []commonpb.Run_Status{
+			commonpb.Run_RUNNING,
+			commonpb.Run_WAITING_FOR_SUBMISSION,
+			commonpb.Run_SUBMITTING,
+			commonpb.Run_SUCCEEDED,
+			commonpb.Run_FAILED,
+			commonpb.Run_CANCELLED,
 		}
 		for _, status := range statuses {
 			Convey(fmt.Sprintf("Noop when Run is %s", status), func() {
@@ -106,9 +99,4 @@ func TestStart(t *testing.T) {
 			})
 		}
 	})
-}
-
-func tsmonSentDistr(ctx context.Context, m types.Metric, fieldVals ...interface{}) *distribution.Distribution {
-	resetTime := time.Time{}
-	return tsmon.GetState(ctx).Store().Get(ctx, m, resetTime, fieldVals).(*distribution.Distribution)
 }

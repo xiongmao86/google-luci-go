@@ -20,6 +20,7 @@
 import { groupBy } from 'lodash-es';
 import { action, computed, observable } from 'mobx';
 
+import { InnerTag, TAG_SOURCE } from '../libs/tag';
 import {
   QueryTestVariantsRequest,
   QueryTestVariantsResponse,
@@ -42,9 +43,13 @@ export const enum LoadingStage {
   Done = 5,
 }
 
-export class LoadTestVariantsError extends Error {
-  constructor(readonly req: QueryTestVariantsRequest, readonly source: Error) {
+export class LoadTestVariantsError extends Error implements InnerTag {
+  readonly [TAG_SOURCE]: Error;
+
+  constructor(readonly req: QueryTestVariantsRequest, source: Error) {
     super(source.message);
+
+    this[TAG_SOURCE] = source;
   }
 }
 
@@ -56,6 +61,7 @@ export class TestLoader {
   @observable.ref filter = (_v: TestVariant) => true;
   @observable.ref groupers: Array<[string, (v: TestVariant) => unknown]> = [];
   @observable.ref cmpFn = (_v1: TestVariant, _v2: TestVariant) => 0;
+  @observable.ref hasFailureReasons = false;
 
   @computed get isLoading() {
     return !this.loadedAllVariants && this.loadingReqCount !== 0;
@@ -304,6 +310,18 @@ export class TestLoader {
           break;
         default:
           break;
+      }
+
+      if (testVariant.status !== TestVariantStatus.EXPECTED) {
+        testVariant.failureReasons =
+          Array.from(new Set(
+            testVariant.results
+                ?.map((r) => r.result.failureReason?.primaryErrorMessage)
+                .filter((reason) => reason !== undefined)
+          )).join(',');
+        if (testVariant.failureReasons !== '') {
+          this.hasFailureReasons = true;
+        }
       }
     }
   }

@@ -16,13 +16,80 @@ package resultdb
 
 import (
 	"context"
+	"fmt"
 
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/server/span"
+	"google.golang.org/grpc/codes"
 
+	"go.chromium.org/luci/resultdb/internal/invocations"
+	"go.chromium.org/luci/resultdb/internal/permissions"
+	"go.chromium.org/luci/resultdb/internal/testvariants"
+	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 // BatchGetTestVariants implements the RPC method of the same name.
 func (s *resultDBServer) BatchGetTestVariants(ctx context.Context, in *pb.BatchGetTestVariantsRequest) (*pb.BatchGetTestVariantsResponse, error) {
-	return nil, errors.Reason("Not implemented").Err()
+	if err := permissions.VerifyInvNames(ctx, permListTestResults, in.Invocation); err != nil {
+		return nil, err
+	}
+
+	if len(in.TestVariants) > 500 {
+		return nil, appstatus.Errorf(codes.InvalidArgument,
+			"a maximum of 500 test variants can be requested at once")
+	}
+
+	invId, err := pbutil.ParseInvocationName(in.Invocation)
+	if err != nil {
+		return nil, errors.Annotate(err, "invocation: %q", in.Invocation).Err()
+	}
+
+	variantIds := stringset.New(len(in.TestVariants))
+	for _, tvId := range in.TestVariants {
+		variantIds.Add(fmt.Sprintf("%s/%s", tvId.TestId, tvId.VariantHash))
+	}
+
+	// Open a transaction.
+	ctx, cancel := span.ReadOnlyTransaction(ctx)
+	defer cancel()
+
+	invs, err := invocations.Reachable(ctx, invocations.NewIDSet(invocations.ID(invId)))
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to fetch invocations").Err()
+	}
+
+	// Query test variants with an empty predicate, which will match
+	// everything.
+	q := testvariants.Query{
+		InvocationIDs: invs,
+		Predicate:     &pb.TestVariantPredicate{},
+		// Number chosen fairly arbitrarily.
+		PageSize:  1000,
+		PageToken: "",
+	}
+
+	var tvs []*pb.TestVariant
+	for {
+		allTvs, pageToken, err := q.Fetch(ctx)
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to fetch test variants").Err()
+		}
+
+		for _, tv := range allTvs {
+			if variantIds.Has(fmt.Sprintf("%s/%s", tv.TestId, tv.VariantHash)) {
+				tvs = append(tvs, tv)
+			}
+		}
+
+		if pageToken == "" {
+			break
+		}
+
+		q.PageToken = pageToken
+	}
+
+	return &pb.BatchGetTestVariantsResponse{TestVariants: tvs}, nil
 }
