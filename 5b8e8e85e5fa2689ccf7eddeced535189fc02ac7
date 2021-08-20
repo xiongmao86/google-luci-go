@@ -68,6 +68,30 @@
       },
       "revId": "5b8e8e85e5fa2689ccf7eddeced535189fc02ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c549568c_d191f793",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-20T19:06:44Z",
+      "side": 1,
+      "message": "Second thought, to improve performance and we\u0027ll have to post-process the query results to filter out unwanted test results anyway, lets only match testIds in the query, and then in the post process match variantHashes.",
+      "parentUuid": "f8bb5594_9560e823",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "5b8e8e85e5fa2689ccf7eddeced535189fc02ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
