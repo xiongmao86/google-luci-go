@@ -34,6 +34,7 @@ import (
 	"go.chromium.org/luci/server/auth"
 
 	cvbqpb "go.chromium.org/luci/cv/api/bigquery/v1"
+	commonpb "go.chromium.org/luci/cv/api/common/v1"
 	migrationpb "go.chromium.org/luci/cv/api/migration"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -48,6 +49,7 @@ const AllowGroup = "luci-cv-migration-crbug-1141880"
 // runNotifier abstracts out dependency of MigrationServer on run.Notifier.
 type runNotifier interface {
 	NotifyCQDVerificationCompleted(ctx context.Context, runID common.RunID) error
+	NotifyCQDTryjobsUpdated(ctx context.Context, runID common.RunID) error
 }
 
 // MigrationServer implements CQDaemon -> CV migration API.
@@ -106,9 +108,9 @@ func (m *MigrationServer) ReportTryjobs(ctx context.Context, req *migrationpb.Re
 	if req.GetRunId() == "" {
 		return nil, appstatus.Error(codes.InvalidArgument, "run_id required")
 	}
+	logging.Debugf(ctx, "ReportTryjobs(%q @ config rev %q): %d tryjobs", req.GetRunId(), req.GetConfigRevision(), len(req.GetTryjobs()))
 	err = saveReportedTryjobs(ctx, req, func(ctx context.Context, id string) error {
-		// TODO(crbug/1231118): notify Run Manager.
-		return nil
+		return m.RunNotifier.NotifyCQDTryjobsUpdated(ctx, common.RunID(req.GetRunId()))
 	})
 	if err != nil {
 		return nil, err
@@ -281,16 +283,16 @@ func (m *MigrationServer) FetchRunStatus(ctx context.Context, req *migrationpb.F
 		return nil, appstatus.Errorf(codes.FailedPrecondition, "Run %q is not final yet (%s)", r.ID, r.Status)
 	}
 	switch r.Status {
-	case run.Status_SUCCEEDED:
+	case commonpb.Run_SUCCEEDED:
 		if r.Mode == run.FullRun {
 			res.Event = "patch_committed"
 		} else {
 			res.Event = "patch_ready_to_commit"
 		}
-	case run.Status_FAILED:
+	case commonpb.Run_FAILED:
 		res.Event = "patch_failed"
 		// TODO(tandrii,yiwzhang): get actual failure message.
-	case run.Status_CANCELLED:
+	case commonpb.Run_CANCELLED:
 		res.Event = "patch_failed"
 		res.Extra = "CQ bit was unchecked."
 	default:

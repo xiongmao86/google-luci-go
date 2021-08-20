@@ -21,6 +21,7 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestID(t *testing.T) {
@@ -57,6 +58,29 @@ func TestID(t *testing.T) {
 			So(func() {
 				MakeRunID("infra", time.Date(1955, time.November, 5, 6, 15, 0, 0, la), 1, []byte{31, 44})
 			}, ShouldPanic)
+		})
+
+		Convey("PublicID", func() {
+			publicID := id.PublicID()
+			So(publicID, ShouldEqual, "projects/infra/runs/0000000060000-1-410f")
+			id2, err := FromPublicRunID(publicID)
+			So(err, ShouldBeNil)
+			So(id2, ShouldResemble, id)
+
+			Convey("panics if ID is invalid", func() {
+				So(func() { RunID("something good").PublicID() }, ShouldPanic)
+			})
+
+			Convey("errors if Public ID is invalid", func() {
+				_, err := FromPublicRunID("0000000060000-1-410f")
+				So(err, ShouldErrLike, "must be in the form")
+				_, err = FromPublicRunID("infra/0000000060000-1-410f")
+				So(err, ShouldErrLike, "must be in the form")
+				_, err = FromPublicRunID("pRoJeCtS/infra/runs/0000000060000-1-410f")
+				So(err, ShouldErrLike, "must be in the form")
+				_, err = FromPublicRunID("projects/infra/RuNs/0000000060000-1-410f")
+				So(err, ShouldErrLike, "must be in the form")
+			})
 		})
 	})
 }
