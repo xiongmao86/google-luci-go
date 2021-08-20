@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31a7f99b_d8688476",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-20T23:03:04Z",
+      "side": 1,
+      "message": "how long does it take to sort a 500-length array?",
+      "parentUuid": "8ff68d71_9b5a63d5",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "5b8e8e85e5fa2689ccf7eddeced535189fc02ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbb720db_342ab7dc",
         "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
         "patchSetId": 7
