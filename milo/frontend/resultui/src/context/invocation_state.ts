@@ -17,15 +17,19 @@ import { fromPromise, IPromiseBasedObservable } from 'mobx-utils';
 
 import { createContextLink } from '../libs/context';
 import { parseSearchQuery } from '../libs/search_query';
+import { InnerTag, TAG_SOURCE } from '../libs/tag';
 import { unwrapObservable } from '../libs/unwrap_observable';
 import { TestLoader } from '../models/test_loader';
 import { TestPresentationConfig } from '../services/buildbucket';
 import { createTVCmpFn, createTVPropGetter, Invocation, TestVariant } from '../services/resultdb';
 import { AppState } from './app_state';
 
-export class QueryInvocationError extends Error {
+export class QueryInvocationError extends Error implements InnerTag {
+  readonly [TAG_SOURCE]: Error;
+
   constructor(readonly invId: string, readonly source: Error) {
     super(source.message);
+    this[TAG_SOURCE] = source;
   }
 }
 
@@ -49,7 +53,11 @@ export class InvocationState {
   @observable.ref presentationConfig: TestPresentationConfig = {};
   @observable.ref columnsParam?: string[];
   @computed({ equals: comparer.shallow }) get defaultColumns() {
-    return this.presentationConfig.column_keys || [];
+    let columns = this.presentationConfig.column_keys || [];
+    if (this.testLoader?.hasFailureReasons) {
+      columns = columns.concat('failure_reasons');
+    }
+    return columns;
   }
   @computed({ equals: comparer.shallow }) get displayedColumns() {
     return this.columnsParam || this.defaultColumns;

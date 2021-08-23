@@ -12,12 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { GrpcError, RpcCode } from '@chopsui/prpc-client';
 import { autorun, computed, observable } from 'mobx';
 import { fromPromise, IPromiseBasedObservable } from 'mobx-utils';
 
 import { getGitilesRepoURL, renderBuildBugTemplate } from '../libs/build_utils';
+import { POTENTIALLY_EXPIRED } from '../libs/constants';
 import { createContextLink } from '../libs/context';
 import * as iter from '../libs/iter_utils';
+import { attachTags, InnerTag, TAG_SOURCE } from '../libs/tag';
 import { unwrapObservable } from '../libs/unwrap_observable';
 import { BuildExt } from '../models/build_ext';
 import {
@@ -32,6 +35,15 @@ import {
 import { Project, QueryBlamelistRequest, QueryBlamelistResponse } from '../services/milo_internal';
 import { getInvIdFromBuildId, getInvIdFromBuildNum } from '../services/resultdb';
 import { AppState } from './app_state';
+
+export class GetBuildError extends Error implements InnerTag {
+  readonly [TAG_SOURCE]: Error;
+
+  constructor(source: Error) {
+    super(source.message);
+    this[TAG_SOURCE] = source;
+  }
+}
 
 /**
  * Records state of a build.
@@ -171,7 +183,17 @@ export class BuildState {
       ? { id: this.buildId, fields: BUILD_FIELD_MASK }
       : { builder: this.builderIdParam, buildNumber: this.buildNum!, fields: BUILD_FIELD_MASK };
 
-    return fromPromise(this.appState.buildsService.getBuild(req, cacheOpt).then((b) => new BuildExt(b)));
+    return fromPromise(
+      this.appState.buildsService
+        .getBuild(req, cacheOpt)
+        .catch((e) => {
+          if (e instanceof GrpcError && e.code === RpcCode.NOT_FOUND) {
+            attachTags(e, POTENTIALLY_EXPIRED);
+          }
+          throw new GetBuildError(e);
+        })
+        .then((b) => new BuildExt(b))
+    );
   }
 
   @computed

@@ -20,13 +20,11 @@ import (
 	"time"
 
 	"go.chromium.org/luci/common/data/stringset"
-	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/distribution"
-	"go.chromium.org/luci/common/tsmon/store"
-	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/caching"
 
+	commonpb "go.chromium.org/luci/cv/api/common/v1"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/run"
@@ -42,28 +40,18 @@ func TestRunAggregator(t *testing.T) {
 		ct := cvtesting.Test{}
 		ctx, cancel := ct.SetUp()
 		defer cancel()
+		ctx = caching.WithEmptyProcessCache(ctx)
 		// Truncate current time to seconds to deal with integer delays.
 		ct.Clock.Set(ct.Clock.Now().UTC().Add(time.Second).Truncate(time.Second))
 
-		ctx = caching.WithEmptyProcessCache(ctx)
-
-		// TODO(tandrii): move this to cvtesting.Test.SetUp().
-		ctx, _, _ = tsmon.WithFakes(ctx)
-		tstore := store.NewInMemory(&target.Task{})
-		tsmon.GetState(ctx).SetStore(tstore)
-
 		runsSent := func(project, status string) interface{} {
-			return tstore.Get(ctx, metricActiveRunsCount, time.Time{}, []interface{}{project, status})
+			return ct.TSMonSentValue(ctx, metricActiveRunsCount, project, status)
 		}
 		durationsSent := func(project string) *distribution.Distribution {
-			d := tstore.Get(ctx, metricActiveRunsDurationsS, time.Time{}, []interface{}{project})
-			if d == nil {
-				return nil
-			}
-			return d.(*distribution.Distribution)
+			return ct.TSMonSentDistr(ctx, metricActiveRunsDurationsS, project)
 		}
 
-		putRun := func(i byte, p string, s run.Status, ct time.Time) {
+		putRun := func(i byte, p string, s commonpb.Run_Status, ct time.Time) {
 			err := datastore.Put(ctx, &run.Run{
 				ID:         common.MakeRunID(p, ct, 1, []byte{i}),
 				CreateTime: ct,
@@ -85,15 +73,15 @@ func TestRunAggregator(t *testing.T) {
 			prepareAndReport("v8")
 			So(runsSent("v8", "RUNNING"), ShouldEqual, 0)
 			So(durationsSent("v8").Count(), ShouldEqual, 0)
-			So(tstore.GetAll(ctx), ShouldHaveLength, 2)
+			So(ct.TSMonStore.GetAll(ctx), ShouldHaveLength, 2)
 		})
 
 		Convey("Active projects with various run kinds", func() {
-			putRun(1, "v8", run.Status_RUNNING, ct.Clock.Now().Add(-time.Second))
-			putRun(2, "v8", run.Status_RUNNING, ct.Clock.Now().Add(-time.Minute))
-			putRun(3, "v8", run.Status_SUBMITTING, ct.Clock.Now().Add(-time.Hour))
-			putRun(4, "fuchsia", run.Status_WAITING_FOR_SUBMISSION, ct.Clock.Now().Add(-time.Second))
-			putRun(5, "fuchsia", run.Status_WAITING_FOR_SUBMISSION, ct.Clock.Now().Add(-time.Second))
+			putRun(1, "v8", commonpb.Run_RUNNING, ct.Clock.Now().Add(-time.Second))
+			putRun(2, "v8", commonpb.Run_RUNNING, ct.Clock.Now().Add(-time.Minute))
+			putRun(3, "v8", commonpb.Run_SUBMITTING, ct.Clock.Now().Add(-time.Hour))
+			putRun(4, "fuchsia", commonpb.Run_WAITING_FOR_SUBMISSION, ct.Clock.Now().Add(-time.Second))
+			putRun(5, "fuchsia", commonpb.Run_WAITING_FOR_SUBMISSION, ct.Clock.Now().Add(-time.Second))
 			prepareAndReport("v8", "fuchsia")
 
 			So(runsSent("v8", "RUNNING"), ShouldEqual, 2)
@@ -106,7 +94,7 @@ func TestRunAggregator(t *testing.T) {
 			So(durationsSent("fuchsia").Sum(), ShouldEqual, 2)
 			So(durationsSent("fuchsia").Count(), ShouldEqual, 2)
 
-			So(tstore.GetAll(ctx), ShouldHaveLength, 6)
+			So(ct.TSMonStore.GetAll(ctx), ShouldHaveLength, 6)
 		})
 
 		putManyRuns := func(n int) map[string]int {
@@ -116,7 +104,7 @@ func TestRunAggregator(t *testing.T) {
 				project := fmt.Sprintf("p-%04d", i/128)
 				created := ct.Clock.Now().Add(-time.Duration(id) * time.Second)
 				projects[project]++
-				putRun(id, project, run.Status_RUNNING, created)
+				putRun(id, project, commonpb.Run_RUNNING, created)
 			}
 			return projects
 		}
@@ -147,7 +135,7 @@ func TestRunAggregator(t *testing.T) {
 			ra := runsAggregator{}
 			_, err := ra.prepare(ctx, stringset.Set{})
 			So(err, ShouldErrLike, "too many active Runs")
-			So(tstore.GetAll(ctx), ShouldBeEmpty)
+			So(ct.TSMonStore.GetAll(ctx), ShouldBeEmpty)
 		})
 	})
 }
