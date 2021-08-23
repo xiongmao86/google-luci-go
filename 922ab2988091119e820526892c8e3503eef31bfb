@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bf4eeed_c38e6a65",
+        "filename": "cv/internal/rpc/pagination/token.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-23T19:55:13Z",
+      "side": 1,
+      "message": "L67 may increase the length of this []byte, if cap() is smaller than required.\nhttps://github.com/protocolbuffers/protobuf-go/blob/v1.27.1/proto/encode.go#L158\n\nWhat\u0027s the intent of this size declaration? Please document the intention, like\n\"To guarantee the minimum length of token strings, ...\"",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "922ab2988091119e820526892c8e3503eef31bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8444822_12f6f616",
         "filename": "cv/internal/rpc/pagination/token.go",
         "patchSetId": 2
