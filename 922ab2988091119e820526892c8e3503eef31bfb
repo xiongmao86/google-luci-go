@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0432d149_c2e2fa2f",
+        "filename": "cv/internal/rpc/pagination/token.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-23T17:54:45Z",
+      "side": 1,
+      "message": "I haven\u0027t seen how it is being used in downstream CLs. as there\u0027s no additional logic this function is doing, I\u0027m wondering why can\u0027t the user just call Parse instead?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "922ab2988091119e820526892c8e3503eef31bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a4a7fa9_e8923cd1",
+        "filename": "cv/internal/rpc/pagination/token.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-23T17:54:45Z",
+      "side": 1,
+      "message": "nit: I would rename it to `TokenString` for readability because src itself is a token already.",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 10
+      },
+      "revId": "922ab2988091119e820526892c8e3503eef31bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8444822_12f6f616",
+        "filename": "cv/internal/rpc/pagination/token.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-23T17:54:45Z",
+      "side": 1,
+      "message": "nit: why not making this a const instead?",
+      "range": {
+        "startLine": 66,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "922ab2988091119e820526892c8e3503eef31bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
