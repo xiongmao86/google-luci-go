@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e35eab_511f9ae0",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-23T17:42:36Z",
+      "side": 1,
+      "message": "I\u0027ve never used this option :P",
+      "range": {
+        "startLine": 694,
+        "startChar": 0,
+        "endLine": 695,
+        "endChar": 47
+      },
+      "revId": "c706233e45b83c0ce057fdb1fd1532a8df65d2ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
