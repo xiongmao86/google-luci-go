@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e59463fd_5f4a88a9",
+        "filename": "cv/internal/rpc/pagination/token.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-23T23:03:15Z",
+      "side": 1,
+      "message": "no *functional* reason, but this API is nicer. That said, I think Parse() doesn\u0027t need to remain a public API. so renamed it to parse()\n\nDiff thoughts?",
+      "parentUuid": "0432d149_c2e2fa2f",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "922ab2988091119e820526892c8e3503eef31bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a4a7fa9_e8923cd1",
         "filename": "cv/internal/rpc/pagination/token.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-23T17:54:45Z",
       "side": 1,
       "message": "nit: I would rename it to `TokenString` for readability because src itself is a token already.",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 10
+      },
+      "revId": "922ab2988091119e820526892c8e3503eef31bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aed210e_4e30613b",
+        "filename": "cv/internal/rpc/pagination/token.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-23T23:03:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a4a7fa9_e8923cd1",
       "range": {
         "startLine": 60,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3dc2b1_6c644424",
+        "filename": "cv/internal/rpc/pagination/token.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-23T23:03:15Z",
+      "side": 1,
+      "message": "The intent is that i need 1 byte prefix for version right now. If I allocate exactly 1 byte, then re-allocation is guaranteed. If I alloc 64 now, I believe re-allocation is unlikely, but it\u0027s fine if it happens.",
+      "parentUuid": "1bf4eeed_c38e6a65",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "922ab2988091119e820526892c8e3503eef31bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8444822_12f6f616",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-23T17:54:45Z",
       "side": 1,
       "message": "nit: why not making this a const instead?",
+      "range": {
+        "startLine": 66,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "922ab2988091119e820526892c8e3503eef31bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef841b1c_25d1b081",
+        "filename": "cv/internal/rpc/pagination/token.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-23T23:03:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8444822_12f6f616",
       "range": {
         "startLine": 66,
         "startChar": 11,
