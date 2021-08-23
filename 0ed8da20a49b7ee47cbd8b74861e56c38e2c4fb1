@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b1f0110_03b0a8a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-23T18:57:14Z",
+      "side": 1,
+      "message": "Is the concern only about leaking the RunID that user doesn\u0027t have access to? If so, what about encrypting the serialized proto message therefore all tokens should be non-parsable to user. We could hack it for admin API though to return transparent page token.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "0ed8da20a49b7ee47cbd8b74861e56c38e2c4fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9018c3cf_7117c78d",
+        "filename": "cv/internal/rpc/pagination/size.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-23T18:57:14Z",
+      "side": 1,
+      "message": "why not just `pageSize int32`?",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "0ed8da20a49b7ee47cbd8b74861e56c38e2c4fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
