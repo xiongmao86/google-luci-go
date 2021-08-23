@@ -18,6 +18,7 @@ import (
 	"context"
 	"math/rand"
 	"testing"
+	"time"
 
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/structpb"
@@ -25,6 +26,8 @@ import (
 
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -111,7 +114,7 @@ func TestScheduleBuild(t *testing.T) {
 			So(bldrs, ShouldBeNil)
 		})
 
-		Convey("legacy", func() {
+		Convey("dynamic", func() {
 			reqs := []*pb.ScheduleBuildRequest{
 				{
 					Builder: &pb.BuilderID{
@@ -298,7 +301,9 @@ func TestScheduleBuild(t *testing.T) {
 		ctx, sch := tq.TestingContext(ctx, nil)
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
-		config.SetTestSettingsCfg(ctx, &pb.SettingsCfg{Resultdb: &pb.ResultDBSettings{Hostname: "rdbHost"}})
+		ctx, _ = tsmon.WithDummyInMemory(ctx)
+		store := tsmon.Store(ctx)
+		So(config.SetTestSettingsCfg(ctx, &pb.SettingsCfg{Resultdb: &pb.ResultDBSettings{Hostname: "rdbHost"}}), ShouldBeNil)
 
 		// stripProtos strips the Proto field from each of the given *model.Builds,
 		// returning a slice whose ith index is the stripped *pb.Build value.
@@ -328,9 +333,10 @@ func TestScheduleBuild(t *testing.T) {
 				So(err, ShouldErrLike, "error fetching builders")
 				So(blds, ShouldBeNil)
 				So(sch.Tasks(), ShouldBeEmpty)
+				So(store.Get(ctx, buildCountCreated, time.Time{}, fv("")), ShouldBeNil)
 			})
 
-			Convey("legacy", func() {
+			Convey("dynamic", func() {
 				So(datastore.Put(ctx, &model.Bucket{
 					Parent: model.ProjectKey(ctx, "project"),
 					ID:     "bucket",
@@ -455,6 +461,9 @@ func TestScheduleBuild(t *testing.T) {
 				So(err, ShouldErrLike, "all requests must have the same dry_run value")
 				So(blds, ShouldBeNil)
 				So(sch.Tasks(), ShouldBeEmpty)
+
+				// dry-run should not increase the build creation counter metric.
+				So(store.Get(ctx, buildCountCreated, time.Time{}, fv("")), ShouldBeNil)
 			})
 
 			Convey("one", func() {
@@ -551,6 +560,10 @@ func TestScheduleBuild(t *testing.T) {
 						Key:   "buildset",
 						Value: "buildset",
 					},
+					{
+						Key:   "user_agent",
+						Value: "gerrit",
+					},
 				},
 			}
 			So(datastore.Put(ctx, &model.Builder{
@@ -570,6 +583,7 @@ func TestScheduleBuild(t *testing.T) {
 
 			blds, err := scheduleBuilds(ctx, req)
 			So(err, ShouldBeNil)
+			So(store.Get(ctx, buildCountCreated, time.Time{}, fv("gerrit")), ShouldEqual, 1)
 			So(stripProtos(blds), ShouldResembleProto, []*pb.Build{
 				{
 					Builder: &pb.BuilderID{
@@ -631,6 +645,10 @@ func TestScheduleBuild(t *testing.T) {
 							Key:   "buildset",
 							Value: "buildset",
 						},
+						{
+							Key:   "user_agent",
+							Value: "gerrit",
+						},
 					},
 				},
 			})
@@ -642,6 +660,7 @@ func TestScheduleBuild(t *testing.T) {
 					CreatedBy:  "anonymous:anonymous",
 					CreateTime: testclock.TestRecentTimeUTC,
 					Experiments: []string{
+						"-" + bb.ExperimentBBAgentGetBuild,
 						"-" + bb.ExperimentBBCanarySoftware,
 						"-" + bb.ExperimentBBAgent,
 						"-" + bb.ExperimentRecipePY3,
@@ -653,6 +672,7 @@ func TestScheduleBuild(t *testing.T) {
 					Tags: []string{
 						"builder:builder",
 						"buildset:buildset",
+						"user_agent:gerrit",
 					},
 					Project: "project",
 					PubSubCallback: model.PubSubCallback{
@@ -683,7 +703,7 @@ func TestScheduleBuild(t *testing.T) {
 				{
 					Builder: &pb.BuilderID{
 						Project: "project",
-						Bucket:  "bucket",
+						Bucket:  "static bucket",
 						Builder: "static builder",
 					},
 					Critical: pb.Trinary_UNSET,
@@ -691,7 +711,7 @@ func TestScheduleBuild(t *testing.T) {
 				{
 					Builder: &pb.BuilderID{
 						Project: "project",
-						Bucket:  "bucket",
+						Bucket:  "static bucket",
 						Builder: "static builder",
 					},
 					Critical: pb.Trinary_YES,
@@ -699,14 +719,14 @@ func TestScheduleBuild(t *testing.T) {
 				{
 					Builder: &pb.BuilderID{
 						Project: "project",
-						Bucket:  "legacy bucket",
+						Bucket:  "dynamic bucket",
 						Builder: "dynamic builder",
 					},
 					Critical: pb.Trinary_NO,
 				},
 			}
 			So(datastore.Put(ctx, &model.Builder{
-				Parent: model.BucketKey(ctx, "project", "bucket"),
+				Parent: model.BucketKey(ctx, "project", "static bucket"),
 				ID:     "static builder",
 				Config: pb.Builder{
 					Name: "static builder",
@@ -714,27 +734,33 @@ func TestScheduleBuild(t *testing.T) {
 			}), ShouldBeNil)
 			So(datastore.Put(ctx, &model.Bucket{
 				Parent: model.ProjectKey(ctx, "project"),
-				ID:     "bucket",
+				ID:     "static bucket",
 				Proto: pb.Bucket{
-					Name:     "bucket",
+					Name:     "static bucket",
 					Swarming: &pb.Swarming{},
 				},
 			}), ShouldBeNil)
 			So(datastore.Put(ctx, &model.Bucket{
 				Parent: model.ProjectKey(ctx, "project"),
-				ID:     "legacy bucket",
+				ID:     "dynamic bucket",
 				Proto: pb.Bucket{
-					Name: "legacy bucket",
+					Name: "dynamic bucket",
 				},
 			}), ShouldBeNil)
 
 			blds, err := scheduleBuilds(ctx, reqs...)
 			So(err, ShouldBeNil)
+
+			fvs := []interface{}{"luci.project.static bucket", "static builder", ""}
+			So(store.Get(ctx, buildCountCreated, time.Time{}, fvs), ShouldEqual, 2)
+			fvs = []interface{}{"luci.project.dynamic bucket", "dynamic builder", ""}
+			So(store.Get(ctx, buildCountCreated, time.Time{}, fvs), ShouldEqual, 1)
+
 			So(stripProtos(blds), ShouldResembleProto, []*pb.Build{
 				{
 					Builder: &pb.BuilderID{
 						Project: "project",
-						Bucket:  "bucket",
+						Bucket:  "static bucket",
 						Builder: "static builder",
 					},
 					CreatedBy:  "anonymous:anonymous",
@@ -765,7 +791,7 @@ func TestScheduleBuild(t *testing.T) {
 						Swarming: &pb.BuildInfra_Swarming{
 							Caches: []*pb.BuildInfra_Swarming_CacheEntry{
 								{
-									Name: "builder_adb2d526b654419696251c4ba2db6006a198aa7655fd4bffa4cc91593bfebcbd_v2",
+									Name: "builder_943d53aa636f1497a9367662af111471018b08dcd116ae5405ff9fab3b2d5682_v2",
 									Path: "builder",
 									WaitForWarmCache: &durationpb.Duration{
 										Seconds: 240,
@@ -792,7 +818,7 @@ func TestScheduleBuild(t *testing.T) {
 				{
 					Builder: &pb.BuilderID{
 						Project: "project",
-						Bucket:  "bucket",
+						Bucket:  "static bucket",
 						Builder: "static builder",
 					},
 					CreatedBy:  "anonymous:anonymous",
@@ -824,7 +850,7 @@ func TestScheduleBuild(t *testing.T) {
 						Swarming: &pb.BuildInfra_Swarming{
 							Caches: []*pb.BuildInfra_Swarming_CacheEntry{
 								{
-									Name: "builder_adb2d526b654419696251c4ba2db6006a198aa7655fd4bffa4cc91593bfebcbd_v2",
+									Name: "builder_943d53aa636f1497a9367662af111471018b08dcd116ae5405ff9fab3b2d5682_v2",
 									Path: "builder",
 									WaitForWarmCache: &durationpb.Duration{
 										Seconds: 240,
@@ -851,7 +877,7 @@ func TestScheduleBuild(t *testing.T) {
 				{
 					Builder: &pb.BuilderID{
 						Project: "project",
-						Bucket:  "legacy bucket",
+						Bucket:  "dynamic bucket",
 						Builder: "dynamic builder",
 					},
 					CreatedBy:  "anonymous:anonymous",
@@ -883,7 +909,7 @@ func TestScheduleBuild(t *testing.T) {
 						Swarming: &pb.BuildInfra_Swarming{
 							Caches: []*pb.BuildInfra_Swarming_CacheEntry{
 								{
-									Name: "builder_b2f3fde9f0cc0b7f5c5c14e4466e7c060b91b9fa9c4817cef25f4ef6c65679b9_v2",
+									Name: "builder_e229fa0169afaeb5fa8340560ffb3c5fe529169e0207f7378bd115cd74977bd2_v2",
 									Path: "builder",
 									WaitForWarmCache: &durationpb.Duration{
 										Seconds: 240,
@@ -911,11 +937,12 @@ func TestScheduleBuild(t *testing.T) {
 			So(blds, ShouldResemble, []*model.Build{
 				{
 					ID:         9021868963221610337,
-					BucketID:   "project/bucket",
-					BuilderID:  "project/bucket/static builder",
+					BucketID:   "project/static bucket",
+					BuilderID:  "project/static bucket/static builder",
 					CreatedBy:  "anonymous:anonymous",
 					CreateTime: testclock.TestRecentTimeUTC,
 					Experiments: []string{
+						"-" + bb.ExperimentBBAgentGetBuild,
 						"-" + bb.ExperimentBBCanarySoftware,
 						"-" + bb.ExperimentBBAgent,
 						"-" + bb.ExperimentRecipePY3,
@@ -934,11 +961,12 @@ func TestScheduleBuild(t *testing.T) {
 				},
 				{
 					ID:         9021868963221610321,
-					BucketID:   "project/bucket",
-					BuilderID:  "project/bucket/static builder",
+					BucketID:   "project/static bucket",
+					BuilderID:  "project/static bucket/static builder",
 					CreatedBy:  "anonymous:anonymous",
 					CreateTime: testclock.TestRecentTimeUTC,
 					Experiments: []string{
+						"-" + bb.ExperimentBBAgentGetBuild,
 						"-" + bb.ExperimentBBCanarySoftware,
 						"-" + bb.ExperimentBBAgent,
 						"-" + bb.ExperimentRecipePY3,
@@ -957,11 +985,12 @@ func TestScheduleBuild(t *testing.T) {
 				},
 				{
 					ID:         9021868963221610305,
-					BucketID:   "project/legacy bucket",
-					BuilderID:  "project/legacy bucket/dynamic builder",
+					BucketID:   "project/dynamic bucket",
+					BuilderID:  "project/dynamic bucket/dynamic builder",
 					CreatedBy:  "anonymous:anonymous",
 					CreateTime: testclock.TestRecentTimeUTC,
 					Experiments: []string{
+						"-" + bb.ExperimentBBAgentGetBuild,
 						"-" + bb.ExperimentBBCanarySoftware,
 						"-" + bb.ExperimentBBAgent,
 						"-" + bb.ExperimentRecipePY3,
@@ -2346,6 +2375,7 @@ func TestScheduleBuild(t *testing.T) {
 			setExperimentsFromProto(nil, nil, ent)
 			So(ent, ShouldResemble, &model.Build{
 				Experiments: []string{
+					"-" + bb.ExperimentBBAgentGetBuild,
 					"-" + bb.ExperimentBBCanarySoftware,
 					"-" + bb.ExperimentBBAgent,
 					"-" + bb.ExperimentRecipePY3,
@@ -2537,6 +2567,7 @@ func TestScheduleBuild(t *testing.T) {
 				Experiments: []string{
 					"+experiment1",
 					"-experiment2",
+					"-" + bb.ExperimentBBAgentGetBuild,
 					"-" + bb.ExperimentBBCanarySoftware,
 					"-" + bb.ExperimentBBAgent,
 					"-" + bb.ExperimentRecipePY3,
@@ -2580,6 +2611,7 @@ func TestScheduleBuild(t *testing.T) {
 				Canary: true,
 				Experiments: []string{
 					"+" + bb.ExperimentBBCanarySoftware,
+					"-" + bb.ExperimentBBAgentGetBuild,
 					"-" + bb.ExperimentBBAgent,
 					"-" + bb.ExperimentRecipePY3,
 					"-" + bb.ExperimentUseRealms,
@@ -2624,6 +2656,7 @@ func TestScheduleBuild(t *testing.T) {
 				Experiments: []string{
 					"+experiment1",
 					"-experiment2",
+					"-" + bb.ExperimentBBAgentGetBuild,
 					"-" + bb.ExperimentBBCanarySoftware,
 					"-" + bb.ExperimentBBAgent,
 					"-" + bb.ExperimentRecipePY3,
@@ -2672,6 +2705,7 @@ func TestScheduleBuild(t *testing.T) {
 					Experimental: true,
 					Experiments: []string{
 						"+" + bb.ExperimentNonProduction,
+						"-" + bb.ExperimentBBAgentGetBuild,
 						"-" + bb.ExperimentBBCanarySoftware,
 						"-" + bb.ExperimentBBAgent,
 						"-" + bb.ExperimentRecipePY3,
@@ -2724,6 +2758,7 @@ func TestScheduleBuild(t *testing.T) {
 					Canary: true,
 					Experiments: []string{
 						"+" + bb.ExperimentBBCanarySoftware,
+						"-" + bb.ExperimentBBAgentGetBuild,
 						"-" + bb.ExperimentBBAgent,
 						"-" + bb.ExperimentRecipePY3,
 						"-" + bb.ExperimentUseRealms,
@@ -2775,6 +2810,7 @@ func TestScheduleBuild(t *testing.T) {
 					Experiments: []string{
 						"+experiment1",
 						"-experiment2",
+						"-" + bb.ExperimentBBAgentGetBuild,
 						"-" + bb.ExperimentBBCanarySoftware,
 						"-" + bb.ExperimentBBAgent,
 						"-" + bb.ExperimentRecipePY3,
@@ -2834,6 +2870,7 @@ func TestScheduleBuild(t *testing.T) {
 						"+experiment1",
 						"+" + bb.ExperimentNonProduction,
 						"-experiment2",
+						"-" + bb.ExperimentBBAgentGetBuild,
 						"-" + bb.ExperimentBBCanarySoftware,
 						"-" + bb.ExperimentBBAgent,
 						"-" + bb.ExperimentRecipePY3,
@@ -4211,7 +4248,7 @@ func TestScheduleBuild(t *testing.T) {
 		ctx = auth.WithState(ctx, &authtest.FakeState{
 			Identity: "user:caller@example.com",
 		})
-		config.SetTestSettingsCfg(ctx, &pb.SettingsCfg{Resultdb: &pb.ResultDBSettings{Hostname: "rdbHost"}})
+		So(config.SetTestSettingsCfg(ctx, &pb.SettingsCfg{Resultdb: &pb.ResultDBSettings{Hostname: "rdbHost"}}), ShouldBeNil)
 
 		Convey("builder", func() {
 			Convey("not found", func() {
@@ -4252,7 +4289,7 @@ func TestScheduleBuild(t *testing.T) {
 				So(sch.Tasks(), ShouldBeEmpty)
 			})
 
-			Convey("legacy", func() {
+			Convey("dynamic", func() {
 				So(datastore.Put(ctx, &model.Bucket{
 					ID:     "bucket",
 					Parent: model.ProjectKey(ctx, "project"),
@@ -4291,7 +4328,7 @@ func TestScheduleBuild(t *testing.T) {
 				So(sch.Tasks(), ShouldBeEmpty)
 			})
 
-			Convey("ok", func() {
+			Convey("static", func() {
 				So(datastore.Put(ctx, &model.Bucket{
 					ID:     "bucket",
 					Parent: model.ProjectKey(ctx, "project"),
@@ -4561,6 +4598,202 @@ func TestScheduleBuild(t *testing.T) {
 						Status:     pb.Status_SCHEDULED,
 					})
 					So(sch.Tasks(), ShouldHaveLength, 1)
+				})
+			})
+		})
+	})
+
+	Convey("scheduleBuilds", t, func() {
+		srv := &Builds{}
+		ctx := txndefer.FilterRDS(memory.Use(context.Background()))
+		ctx = mathrand.Set(ctx, rand.New(rand.NewSource(0)))
+		ctx, _ = testclock.UseTime(ctx, testclock.TestRecentTimeUTC)
+		ctx, sch := tq.TestingContext(ctx, nil)
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
+		ctx = auth.WithState(ctx, &authtest.FakeState{
+			Identity: "user:caller@example.com",
+		})
+		So(config.SetTestSettingsCfg(ctx, &pb.SettingsCfg{Resultdb: &pb.ResultDBSettings{Hostname: "rdbHost"}}), ShouldBeNil)
+
+		So(datastore.Put(ctx, &model.Bucket{
+			ID:     "bucket",
+			Parent: model.ProjectKey(ctx, "project"),
+			Proto: pb.Bucket{
+				Acls: []*pb.Acl{
+					{
+						Identity: "user:caller@example.com",
+						Role:     pb.Acl_SCHEDULER,
+					},
+				},
+				Name:     "bucket",
+				Swarming: &pb.Swarming{},
+			},
+		}), ShouldBeNil)
+		So(datastore.Put(ctx, &model.Build{
+			ID: 1000,
+			Proto: pb.Build{
+				Id: 1000,
+				Builder: &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				},
+			},
+		}), ShouldBeNil)
+		So(datastore.Put(ctx, &model.Builder{
+			Parent: model.BucketKey(ctx, "project", "bucket"),
+			ID:     "builder",
+			Config: pb.Builder{
+				BuildNumbers: pb.Toggle_YES,
+				Name:         "builder",
+			},
+		}), ShouldBeNil)
+
+		Convey("one", func() {
+			reqs := []*pb.ScheduleBuildRequest{
+				{
+					TemplateBuildId: 1000,
+					Tags: []*pb.StringPair{
+						{
+							Key:   "buildset",
+							Value: "buildset",
+						},
+					},
+				},
+			}
+
+			rsp, err := srv.scheduleBuilds(ctx, reqs)
+			So(err, ShouldBeNil)
+			So(rsp, ShouldHaveLength, 1)
+			So(rsp[0], ShouldResembleProto, &pb.Build{
+				Builder: &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				},
+				CreatedBy:  "user:caller@example.com",
+				CreateTime: timestamppb.New(testclock.TestRecentTimeUTC),
+				Id:         9021868963221667745,
+				Input:      &pb.Build_Input{},
+				Number:     1,
+				Status:     pb.Status_SCHEDULED,
+			})
+			So(sch.Tasks(), ShouldHaveLength, 1)
+
+			ind, err := model.SearchTagIndex(ctx, "buildset", "buildset")
+			So(err, ShouldBeNil)
+			So(ind, ShouldResemble, []*model.TagIndexEntry{
+				{
+					BuildID:     9021868963221667745,
+					BucketID:    "project/bucket",
+					CreatedTime: datastore.RoundTime(testclock.TestRecentTimeUTC),
+				},
+			})
+		})
+
+		Convey("many", func() {
+			Convey("not found", func() {
+				reqs := []*pb.ScheduleBuildRequest{
+					{
+						TemplateBuildId: 1000,
+						Tags: []*pb.StringPair{
+							{
+								Key:   "buildset",
+								Value: "buildset",
+							},
+						},
+					},
+					{
+						TemplateBuildId: 1001,
+						Tags: []*pb.StringPair{
+							{
+								Key:   "buildset",
+								Value: "buildset",
+							},
+						},
+					},
+				}
+
+				rsp, err := srv.scheduleBuilds(ctx, reqs)
+				So(err, ShouldNotBeNil)
+				So(err, ShouldHaveSameTypeAs, errors.MultiError{})
+				So(err.(errors.MultiError)[0], ShouldErrLike, "error in schedule batch")
+				So(err.(errors.MultiError)[1], ShouldErrLike, "not found")
+				So(rsp, ShouldBeEmpty)
+				So(sch.Tasks(), ShouldBeEmpty)
+
+				ind, err := model.SearchTagIndex(ctx, "buildset", "buildset")
+				So(err, ShouldBeNil)
+				So(ind, ShouldBeEmpty)
+			})
+
+			Convey("ok", func() {
+				reqs := []*pb.ScheduleBuildRequest{
+					{
+						TemplateBuildId: 1000,
+						Tags: []*pb.StringPair{
+							{
+								Key:   "buildset",
+								Value: "buildset",
+							},
+						},
+					},
+					{
+						TemplateBuildId: 1000,
+						Tags: []*pb.StringPair{
+							{
+								Key:   "buildset",
+								Value: "buildset",
+							},
+						},
+					},
+				}
+
+				rsp, err := srv.scheduleBuilds(ctx, reqs)
+				So(err, ShouldBeNil)
+				So(rsp, ShouldHaveLength, 2)
+				So(rsp[0], ShouldResembleProto, &pb.Build{
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					CreatedBy:  "user:caller@example.com",
+					CreateTime: timestamppb.New(testclock.TestRecentTimeUTC),
+					Id:         9021868963222163313,
+					Input:      &pb.Build_Input{},
+					Number:     1,
+					Status:     pb.Status_SCHEDULED,
+				})
+				So(rsp[1], ShouldResembleProto, &pb.Build{
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					CreatedBy:  "user:caller@example.com",
+					CreateTime: timestamppb.New(testclock.TestRecentTimeUTC),
+					Id:         9021868963222163297,
+					Input:      &pb.Build_Input{},
+					Number:     2,
+					Status:     pb.Status_SCHEDULED,
+				})
+				So(sch.Tasks(), ShouldHaveLength, 2)
+
+				ind, err := model.SearchTagIndex(ctx, "buildset", "buildset")
+				So(err, ShouldBeNil)
+				So(ind, ShouldResemble, []*model.TagIndexEntry{
+					{
+						BuildID:     9021868963222163313,
+						BucketID:    "project/bucket",
+						CreatedTime: datastore.RoundTime(testclock.TestRecentTimeUTC),
+					},
+					{
+						BuildID:     9021868963222163297,
+						BucketID:    "project/bucket",
+						CreatedTime: datastore.RoundTime(testclock.TestRecentTimeUTC),
+					},
 				})
 			})
 		})

@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/cv/internal/run/bq"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
+	"go.chromium.org/luci/cv/internal/run/pubsub"
 )
 
 // Result is the result of handling the events.
@@ -57,6 +58,9 @@ type Handler interface {
 	// UpdateConfig updates Run's config if possible.
 	// If Run is no longer viable, cancels the Run.
 	UpdateConfig(context.Context, *state.RunState, string) (*Result, error)
+
+	// OnCQDTryjobsUpdated incorporates CQD's tryjob state into CV's Run state.
+	OnCQDTryjobsUpdated(context.Context, *state.RunState) (*Result, error)
 
 	// OnCQDVerificationCompleted finalizes the Run according to the verified
 	// Run reported by CQDaemon.
@@ -115,6 +119,7 @@ type Impl struct {
 	CLMutator  *changelist.Mutator
 	BQExporter *bq.Exporter
 	TreeClient tree.Client
+	Publisher  *pubsub.Publisher
 }
 
 var _ Handler = (*Impl)(nil)

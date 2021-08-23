@@ -20,6 +20,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"go.chromium.org/luci/common/errors"
 )
 
 // RunID is an unique RunID to identify a Run in CV.
@@ -63,12 +65,30 @@ func MakeRunID(luciProject string, createTime time.Time, digestVersion int, clsD
 
 // LUCIProject this Run belongs to.
 func (id RunID) LUCIProject() string {
-	for i, c := range id {
-		if c == '/' {
-			return string(id[:i])
-		}
+	pos := strings.IndexRune(string(id), '/')
+	if pos == -1 {
+		panic(fmt.Errorf("invalid run ID %q", id))
 	}
-	panic(fmt.Errorf("invalid run ID %q", id))
+	return string(id[:pos])
+}
+
+// PublicID returns the public representation of the RunID.
+//
+// The format of a public ID is `projects/$luci-project/runs/$id`, where
+// - luci-project is the name of the LUCI project the Run belongs to
+// - id is an opaque key unique in the LUCI project.
+func (id RunID) PublicID() string {
+	prj := id.LUCIProject()
+	return fmt.Sprintf("projects/%s/runs/%s", prj, string(id[len(prj)+1:]))
+}
+
+// FromPublicRunID is the inverse of RunID.PublicID().
+func FromPublicRunID(id string) (RunID, error) {
+	parts := strings.Split(id, "/")
+	if len(parts) == 4 && parts[0] == "projects" && parts[2] == "runs" {
+		return RunID(parts[1] + "/" + parts[3]), nil
+	}
+	return "", errors.Reason(`Run ID must be in the form "projects/$luci-project/runs/$id", but %q given"`, id).Err()
 }
 
 // AttemptKey returns CQDaemon attempt key.
