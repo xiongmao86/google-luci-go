@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf0b8d2a_a305f828",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-23T23:10:29Z",
+      "side": 1,
+      "message": "Concern -- yes, primarily the LUCI Project part.\nYes for encrypting, though I was not sure if we should encrypt the serialized proto or just have a field for encrypted inside the proto.\nSo, this was actually another reason why I left version in the token serialization scheme.",
+      "parentUuid": "0b1f0110_03b0a8a8",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "0ed8da20a49b7ee47cbd8b74861e56c38e2c4fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9018c3cf_7117c78d",
         "filename": "cv/internal/rpc/pagination/size.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-23T18:57:14Z",
       "side": 1,
       "message": "why not just `pageSize int32`?",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "0ed8da20a49b7ee47cbd8b74861e56c38e2c4fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed81cee_d8a96b1a",
+        "filename": "cv/internal/rpc/pagination/size.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-23T23:10:29Z",
+      "side": 1,
+      "message": "1. Easier to use.\n2. Forces correct name of the page_size parameter per AIP guide\n3. Easier to read at call site. With 3 integers it\u0027s easy to get the order wrong. OTOH, getting order of just default + max is harder. Speaking of which, I added a panic if default is \u003e max.",
+      "parentUuid": "9018c3cf_7117c78d",
       "range": {
         "startLine": 35,
         "startChar": 22,
