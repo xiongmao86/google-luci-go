@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e53ba7f_dc00afa0",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-23T20:27:56Z",
+      "side": 1,
+      "message": "tvs :\u003d make([]*pb.TestVariant, 0, len(in.TestVariants))",
+      "revId": "e4a7f79a32e53a05889328922be44f8f8d24c02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb83906_de03ad57",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-08-23T20:27:56Z",
+      "side": 1,
+      "message": "for len(tvs) \u003c cap(tvs)\n\nor essentially don\u0027t go into another iteration when we already fetched everything we wanted",
+      "revId": "e4a7f79a32e53a05889328922be44f8f8d24c02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
