@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45f8d35_7306021d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-23T17:09:38Z",
+      "side": 1,
+      "message": "What about a context switch? ds.EnableSafeReset(ctx) or something?\n\nThen it could be done on a per-service basis instead of a per-model basis... Would still require going service by service...\n\nMy gut feeling is to turn it on by default, send a PSA, and start redeploying apps (or at least filing bugs to owners to redeploy and monitor them)",
+      "parentUuid": "38314ae9_3a24ca19",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 67
+      },
+      "revId": "547c5ba5d06e58e57bed6b82c5c61ef3344c19a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "181b14c6_1999c5bc",
