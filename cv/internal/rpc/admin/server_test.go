@@ -15,6 +15,8 @@
 package admin
 
 import (
+	"encoding/hex"
+	"fmt"
 	"testing"
 	"time"
 
@@ -28,8 +30,10 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 
 	commonpb "go.chromium.org/luci/cv/api/common/v1"
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/gerrit/poller"
 	"go.chromium.org/luci/cv/internal/gerrit/updater"
@@ -42,6 +46,8 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
+	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/data/stringset"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
@@ -264,6 +270,32 @@ func TestSearchRuns(t *testing.T) {
 			return out
 		}
 
+		assertOrdered := func(resp *adminpb.RunsResponse) {
+			for i := 1; i < len(resp.GetRuns()); i++ {
+				curr := resp.GetRuns()[i]
+				prev := resp.GetRuns()[i-1]
+
+				currID := common.RunID(curr.GetId())
+				prevID := common.RunID(prev.GetId())
+				So(prevID, ShouldNotResemble, currID)
+
+				currTS := curr.GetCreateTime().AsTime()
+				prevTS := prev.GetCreateTime().AsTime()
+				if !prevTS.Equal(currTS) {
+					So(prevTS, ShouldHappenAfter, currTS)
+					continue
+				}
+				// Same TS.
+
+				if prevID.LUCIProject() != currID.LUCIProject() {
+					So(prevID.LUCIProject(), ShouldBeLessThan, currID.LUCIProject())
+					continue
+				}
+				// Same LUCI project.
+				So(prevID, ShouldBeLessThan, currID)
+			}
+		}
+
 		d := AdminServer{}
 
 		Convey("without access", func() {
@@ -284,7 +316,7 @@ func TestSearchRuns(t *testing.T) {
 				So(err, ShouldBeNil)
 				So(resp.GetRuns(), ShouldHaveLength, 0)
 			})
-			Convey("two runs", func() {
+			Convey("two runs of the same project", func() {
 				So(datastore.Put(ctx, &run.Run{ID: earlierID}, &run.Run{ID: laterID}), ShouldBeNil)
 				resp, err := d.SearchRuns(ctx, &adminpb.SearchRunsRequest{Project: lProject})
 				So(err, ShouldBeNil)
@@ -320,6 +352,7 @@ func TestSearchRuns(t *testing.T) {
 					So(resp3.GetNextPageToken(), ShouldBeEmpty)
 				})
 			})
+
 			Convey("filtering", func() {
 				const gHost = "r-review.example.com"
 				cl1 := changelist.MustGobID(gHost, 1).MustCreateIfNotExists(ctx)
@@ -422,6 +455,74 @@ func TestSearchRuns(t *testing.T) {
 					So(err, ShouldBeNil)
 					So(idsOf(resp2), ShouldResemble, []string{earlierID})
 					So(resp2.GetNextPageToken(), ShouldBeEmpty)
+				})
+			})
+
+			Convey("runs aross all projects", func() {
+				// Choose epoch such that inverseTS of Run ID has zeros at the end for
+				// ease of debugging.
+				epoch := testclock.TestRecentTimeUTC.Truncate(time.Millisecond).Add(498490844 * time.Millisecond)
+
+				makeRun := func(project, createdAfter, remainder int) *run.Run {
+					remBytes, err := hex.DecodeString(fmt.Sprintf("%02d", remainder))
+					if err != nil {
+						panic(err)
+					}
+					createTime := epoch.Add(time.Duration(createdAfter) * time.Millisecond)
+					id := common.MakeRunID(
+						fmt.Sprintf("p%02d", project),
+						createTime,
+						1,
+						remBytes,
+					)
+					return &run.Run{ID: id, CreateTime: createTime}
+				}
+
+				placeRuns := func(runs []*run.Run) {
+					So(datastore.Put(ctx, runs), ShouldBeNil)
+					projects := stringset.New(10)
+					for _, r := range runs {
+						projects.Add(r.ID.LUCIProject())
+					}
+					for p := range projects {
+						prjcfgtest.Create(ctx, p, &cfgpb.Config{})
+					}
+				}
+
+				var runs []*run.Run
+				for p := 50; p < 60; p++ {
+					// Distribute # of Runs unevenly across projects.
+					for c := p - 49; c > 0; c-- {
+						// Create some Runs with the same start timestamp.
+						for r := 90; r <= 90+c%3; r++ {
+							runs = append(runs, makeRun(p, c, r))
+						}
+					}
+				}
+				placeRuns(runs)
+
+				Convey("without paging", func() {
+					So(len(runs), ShouldBeLessThan, 128)
+					resp, err := d.SearchRuns(ctx, &adminpb.SearchRunsRequest{PageSize: 128})
+					So(err, ShouldBeNil)
+					assertOrdered(resp)
+					So(resp.GetRuns(), ShouldHaveLength, len(runs))
+				})
+				Convey("with paging", func() {
+					req := &adminpb.SearchRunsRequest{PageSize: 8}
+					resp, err := d.SearchRuns(ctx, req)
+					So(err, ShouldBeNil)
+					assertOrdered(resp)
+
+					total := resp
+					for resp.GetNextPageToken() != "" {
+						req.PageToken = resp.GetNextPageToken()
+						resp, err = d.SearchRuns(ctx, req)
+						So(err, ShouldBeNil)
+						assertOrdered(resp)
+						total.Runs = append(total.Runs, resp.GetRuns()...)
+					}
+					So(total.GetRuns(), ShouldHaveLength, len(runs))
 				})
 			})
 		})
