@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbe2bb64_d66b51fd",
+        "filename": "cv/internal/rpc/pagination/token.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-24T01:01:44Z",
+      "side": 1,
+      "message": "Sorry, i don\u0027t get how \n  make([]byte, 0, 64)\n  make([]byte, 1, 64)\ndiffer wrt reallocation. The diff is initial size length (0 vs 1), not capacity (64 in either case).",
+      "parentUuid": "4b1ab691_55ea830f",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "922ab2988091119e820526892c8e3503eef31bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8444822_12f6f616",
         "filename": "cv/internal/rpc/pagination/token.go",
         "patchSetId": 2
