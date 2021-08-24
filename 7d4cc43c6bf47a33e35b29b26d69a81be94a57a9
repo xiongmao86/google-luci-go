@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30315779_e9e65291",
+        "filename": "auth/internal/user.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-24T02:00:56Z",
+      "side": 1,
+      "message": "I think it should be  \n\n  if email \u003d\u003d \"\"\n  \n(and it indeed was a bug)\n  \nNoEmail is a \"terminal\" condition, it indicates the refresh token doesn\u0027t have \"userinfo.email\" scope (and no matter how many times we retry we still won\u0027t get an email).",
+      "range": {
+        "startLine": 142,
+        "startChar": 8,
+        "endLine": 142,
+        "endChar": 27
+      },
+      "revId": "7d4cc43c6bf47a33e35b29b26d69a81be94a57a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
