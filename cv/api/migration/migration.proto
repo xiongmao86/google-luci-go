@@ -23,6 +23,7 @@ option go_package = "go.chromium.org/luci/cv/api/migration;migrationpb";
 import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
 
+import "go.chromium.org/luci/buildbucket/proto/builder.proto";
 import "go.chromium.org/luci/common/proto/gerrit/gerrit.proto";
 import "go.chromium.org/luci/cv/api/bigquery/v1/attempt.proto";
 
@@ -201,11 +202,16 @@ message ReportTryjobsRequest {
   // and implicitly identifies the LUCI project.
   string run_id = 1;
   repeated Tryjob tryjobs = 2;
+  // The Git revision of the LUCI project config under which CQDaemon is
+  // operating.
+  string config_revision = 3;
 }
 
 message Tryjob {
   bigquery.Build build = 1;
   TryjobStatus status = 2;
+  google.protobuf.Timestamp create_time = 3;
+  buildbucket.v2.BuilderID builder = 4;
 }
 
 // TryjobStatus mirrors CQDaemon's verification.tryjob_utils.Job.Status.

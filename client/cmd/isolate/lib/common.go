@@ -354,13 +354,18 @@ func (r *baseCommandRun) uploadToCASNew(ctx context.Context, authOpts auth.Optio
 	var uploadRes *cas.UploadResult
 	eg.Go(func() (err error) {
 		uploadRes, err = cl.Upload(ctx, cas.UploadOptions{
-			PreserveSymlinks: true,
+			PreserveSymlinks:      true,
+			AllowDanglingSymlinks: true,
 		}, inputC)
-		return
+		if err != nil {
+			// log for stacktrace.
+			logging.Errorf(ctx, "failed to call Upload: %+v", err)
+		}
+		return errors.Annotate(err, "failed to call Upload").Err()
 	})
 
 	if err := eg.Wait(); err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "failed to call Wait").Err()
 	}
 
 	// Collect digests.
@@ -368,6 +373,8 @@ func (r *baseCommandRun) uploadToCASNew(ctx context.Context, authOpts auth.Optio
 	rootDgs := make([]digest.Digest, len(inputs))
 	for i, in := range inputs {
 		if rootDgs[i], err = in.Digest("."); err != nil {
+			// log for stacktrace.
+			logging.Errorf(ctx, "failed to call Digest, %s: %+v", in.Path, err)
 			return nil, errors.Annotate(err, "failed to retrieve digest for %q", in.Path).Err()
 		}
 	}
