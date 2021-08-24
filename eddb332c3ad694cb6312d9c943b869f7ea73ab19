@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8585052f_08883af6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-24T22:23:59Z",
+      "side": 1,
+      "message": "ptal, trival. The giant size is due to generated discovery 😞",
+      "revId": "eddb332c3ad694cb6312d9c943b869f7ea73ab19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
