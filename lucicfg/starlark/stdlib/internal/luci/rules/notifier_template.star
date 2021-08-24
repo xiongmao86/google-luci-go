@@ -135,10 +135,16 @@ def _notifier_template(
         an external file, if necessary. Required.
     """
     name = validate.string("name", name, regexp = r"^[a-z][a-z0-9\_]*$")
+    body = validate.string("body", body)
+
+    body_lines = body.split("\n")
+    if len(body_lines) >= 2 and body_lines[1] != "":
+      fail('bad "body": second line must be blank in body of email template "%s"' % (name,))
+
     key = keys.notifier_template(name)
     graph.add_node(key, idempotent = True, props = {
         "name": name,
-        "body": validate.string("body", body),
+        "body": body,
     })
     graph.add_edge(keys.project(), key)
     return graph.keyset(key)
