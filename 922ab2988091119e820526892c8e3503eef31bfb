@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b1ab691_55ea830f",
+        "filename": "cv/internal/rpc/pagination/token.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-24T00:50:21Z",
+      "side": 1,
+      "message": "I\u0027d use make([]byte, 0, 64) if the intent was to avoid reallocation.\nThe current patch will create a slice with len() \u003d\u003d 64, and EncodeToString() will add unnecessary trailing characters to the token, if the length of the proto bytes is \u003c 64.",
+      "parentUuid": "9b3dc2b1_6c644424",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "922ab2988091119e820526892c8e3503eef31bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8444822_12f6f616",
         "filename": "cv/internal/rpc/pagination/token.go",
         "patchSetId": 2
