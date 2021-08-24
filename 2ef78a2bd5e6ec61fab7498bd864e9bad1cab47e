@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a196c7_5dffb5d1",
+        "filename": "gae/service/datastore/crbug1242998.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-24T21:15:36Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "d04fa171_0472cd55",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "2ef78a2bd5e6ec61fab7498bd864e9bad1cab47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a26c09d_ef2fa2cb",
@@ -59,6 +83,54 @@
         "startChar": 49,
         "endLine": 40,
         "endChar": 53
+      },
+      "revId": "2ef78a2bd5e6ec61fab7498bd864e9bad1cab47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14d5874_bfef8c90",
+        "filename": "gae/service/datastore/crbug1242998.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-24T21:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a26c09d_ef2fa2cb",
+      "range": {
+        "startLine": 40,
+        "startChar": 49,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "2ef78a2bd5e6ec61fab7498bd864e9bad1cab47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b02568d2_eae9e0aa",
+        "filename": "gae/service/datastore/crbug1242998.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-24T21:15:36Z",
+      "side": 1,
+      "message": "\u003e `logErrorIfSafeGetIsDisabled` is unused\n\nUsed in follow up.",
+      "parentUuid": "3daba43f_e337e715",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
       },
       "revId": "2ef78a2bd5e6ec61fab7498bd864e9bad1cab47e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
