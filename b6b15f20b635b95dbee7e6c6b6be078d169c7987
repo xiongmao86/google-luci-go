@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d37aeb0_dc569adc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-24T20:47:51Z",
+      "side": 1,
+      "message": "removed your CR+1 because CL changed a bit. PTAL again.",
+      "revId": "b6b15f20b635b95dbee7e6c6b6be078d169c7987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
