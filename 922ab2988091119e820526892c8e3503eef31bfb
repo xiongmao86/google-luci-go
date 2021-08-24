@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68845c1_e6ec6328",
+        "filename": "cv/internal/rpc/pagination/token.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-24T01:05:36Z",
+      "side": 1,
+      "message": "I guess I just didn\u0027t get the benefit of this abstraction if one can easily get the page token as a string at the callsite. But doing this makes no harm so I\u0027m fine with it.",
+      "parentUuid": "e59463fd_5f4a88a9",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "922ab2988091119e820526892c8e3503eef31bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a4a7fa9_e8923cd1",
