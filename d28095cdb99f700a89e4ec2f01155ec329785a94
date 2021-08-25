@@ -63,6 +63,30 @@
       },
       "revId": "d28095cdb99f700a89e4ec2f01155ec329785a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2432249b_0c817cae",
+        "filename": "led/ledcmd/edit_exe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-25T23:18:08Z",
+      "side": 1,
+      "message": "I would actually recommend using the cipd CLI tool for this:\n\n   cipd pkg-fetch name/of/pkg -version `some_version` \n   unzip\n   \nOtherwise when cipd has critical fixes we\u0027ll have to update `led` too",
+      "parentUuid": "d593d859_f8051e9b",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 2
+      },
+      "revId": "d28095cdb99f700a89e4ec2f01155ec329785a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

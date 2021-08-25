@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f6446a_42e65be7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-25T23:18:08Z",
+      "side": 1,
+      "message": "I\u0027m starting to wonder if `edit-isolated` should just download _EVERYTHING_ and convert it all to a single CAS input...",
+      "revId": "d26b18b5d8618a049a0b77fdbc7aae9eb02c174b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "450d8993_88351aa9",
+        "filename": "led/ledcli/edit_exe.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-25T23:18:08Z",
+      "side": 1,
+      "message": "what happens when there\u0027s no executable CIPD package?\n\nWhat about just changing `edit-isolated` to always do this instead?",
+      "revId": "d26b18b5d8618a049a0b77fdbc7aae9eb02c174b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
