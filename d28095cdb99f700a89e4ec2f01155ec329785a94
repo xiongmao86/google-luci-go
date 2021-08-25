@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a7060e_f087f1c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-25T20:32:56Z",
+      "side": 1,
+      "message": "I used edit-exe to launch with my updated bootstrapper binary: https://luci-milo.appspot.com/raw/build/logs.chromium.org/chromium/led/gbeaty_google.com/6624fc7ce595a050bda6d93d9ac179c03a47a436bd8e426f1dd92373cac78fde/+/build.proto\n\n",
+      "revId": "d28095cdb99f700a89e4ec2f01155ec329785a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f558c69_f03b1437",
