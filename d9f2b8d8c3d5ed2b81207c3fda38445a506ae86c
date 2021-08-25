@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb286eed_4a89f7a6",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-25T21:03:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "899cb11e_37fe9609",
+      "range": {
+        "startLine": 390,
+        "startChar": 74,
+        "endLine": 391,
+        "endChar": 10
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03229efd_7b12b17b",
@@ -296,6 +320,30 @@
       "side": 1,
       "message": "Yes!",
       "parentUuid": "a43a4d36_1227d2cc",
+      "range": {
+        "startLine": 482,
+        "startChar": 19,
+        "endLine": 482,
+        "endChar": 57
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "661946a7_1c703042",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-25T21:03:01Z",
+      "side": 1,
+      "message": "I don\u0027t think the change has been made?",
+      "parentUuid": "08ac2f4f_f836ce18",
       "range": {
         "startLine": 482,
         "startChar": 19,
