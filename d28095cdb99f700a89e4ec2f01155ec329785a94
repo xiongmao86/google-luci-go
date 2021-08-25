@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f558c69_f03b1437",
+        "filename": "led/ledcmd/edit_exe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-25T20:31:35Z",
+      "side": 1,
+      "message": "Is there a way to just download the files from the package without any of the deployment tracking files so that it\u0027s not necessary to clean this all up? I tried looking at the CIPD client libraries, but nothing obvious jumped out.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 2
+      },
+      "revId": "d28095cdb99f700a89e4ec2f01155ec329785a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
