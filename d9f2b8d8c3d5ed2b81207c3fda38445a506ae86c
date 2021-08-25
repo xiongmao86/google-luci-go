@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "899cb11e_37fe9609",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-25T09:15:36Z",
+      "side": 1,
+      "message": "Yes, a.k.a. Gerrit-on-borg, but I didn\u0027t want to use \"Borg\" here.\nThat said, it may be done in off the shelve Gerrit, too.",
+      "parentUuid": "547a4f1b_86f83354",
+      "range": {
+        "startLine": 390,
+        "startChar": 74,
+        "endLine": 391,
+        "endChar": 10
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03229efd_7b12b17b",
         "filename": "cv/internal/rpc/admin/server.go",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "writtenOn": "2021-08-25T07:08:06Z",
       "side": 1,
       "message": "nit: next line",
+      "range": {
+        "startLine": 399,
+        "startChar": 75,
+        "endLine": 399,
+        "endChar": 90
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d7e53c_9e9d19fd",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-25T09:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03229efd_7b12b17b",
       "range": {
         "startLine": 399,
         "startChar": 75,
@@ -83,6 +131,30 @@
       "writtenOn": "2021-08-25T07:08:06Z",
       "side": 1,
       "message": "higher",
+      "range": {
+        "startLine": 418,
+        "startChar": 58,
+        "endLine": 418,
+        "endChar": 63
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cdfc32_3cee5427",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-25T09:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c33e1b6_20a21195",
       "range": {
         "startLine": 418,
         "startChar": 58,
@@ -129,6 +201,30 @@
       "writtenOn": "2021-08-25T07:08:06Z",
       "side": 1,
       "message": "higher",
+      "range": {
+        "startLine": 423,
+        "startChar": 53,
+        "endLine": 423,
+        "endChar": 58
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37323b4c_4fc681d0",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-25T09:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "911a9aa0_fe49f07b",
       "range": {
         "startLine": 423,
         "startChar": 53,
