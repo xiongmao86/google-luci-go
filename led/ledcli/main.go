@@ -149,6 +149,7 @@ The spec (as it is) for JobDefinition is at:
 
 			// commands to edit the raw isolated files.
 			editIsolated(defaults),
+			editExe(defaults),
 
 			// commands to launch swarming tasks.
 			launchCmd(defaults),
