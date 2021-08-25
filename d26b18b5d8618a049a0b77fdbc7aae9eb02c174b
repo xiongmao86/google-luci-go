@@ -33,6 +33,24 @@
       "message": "what happens when there\u0027s no executable CIPD package?\n\nWhat about just changing `edit-isolated` to always do this instead?",
       "revId": "d26b18b5d8618a049a0b77fdbc7aae9eb02c174b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fba2901_6f80cd1c",
+        "filename": "led/ledcli/edit_exe.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-25T23:33:33Z",
+      "side": 1,
+      "message": "So you\u0027re saying instead of adding edit-exe, just change edit-isolated to download the CIPD package and clear the task payload source?",
+      "parentUuid": "450d8993_88351aa9",
+      "revId": "d26b18b5d8618a049a0b77fdbc7aae9eb02c174b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

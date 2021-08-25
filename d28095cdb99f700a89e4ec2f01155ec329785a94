@@ -87,6 +87,30 @@
       },
       "revId": "d28095cdb99f700a89e4ec2f01155ec329785a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1db97cd_e6786961",
+        "filename": "led/ledcmd/edit_exe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-25T23:33:33Z",
+      "side": 1,
+      "message": "Is unzip available on windows and have the same interface?",
+      "parentUuid": "2432249b_0c817cae",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 2
+      },
+      "revId": "d28095cdb99f700a89e4ec2f01155ec329785a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
