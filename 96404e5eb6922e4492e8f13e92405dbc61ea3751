@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd50ccb_e3f8e70b",
+        "filename": "scheduler/appengine/engine/crbug1242998_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-25T18:48:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42a748e5_17de41e2",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "96404e5eb6922e4492e8f13e92405dbc61ea3751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ed3f3e1_5dfde8e4",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "that file is for _test, so no. Would you rather have it just once inside engine/ w/o _test suffix?",
       "parentUuid": "4ed3f3e1_5dfde8e4",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 26
+      },
+      "revId": "96404e5eb6922e4492e8f13e92405dbc61ea3751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160b399a_f30719af",
+        "filename": "scheduler/appengine/frontend/handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-25T18:48:22Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "ddca8377_007411de",
       "range": {
         "startLine": 148,
         "startChar": 0,
