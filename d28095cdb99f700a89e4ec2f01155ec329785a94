@@ -39,6 +39,30 @@
       },
       "revId": "d28095cdb99f700a89e4ec2f01155ec329785a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d593d859_f8051e9b",
+        "filename": "led/ledcmd/edit_exe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-25T21:10:01Z",
+      "side": 1,
+      "message": "Found how to do it using FetchInstance and the reader package. If there\u0027s a cleaner way to exclude the CIPD bookkeeping files and/or make the files writable so that the transform program can update the files, let me know.",
+      "parentUuid": "5f558c69_f03b1437",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 2
+      },
+      "revId": "d28095cdb99f700a89e4ec2f01155ec329785a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
