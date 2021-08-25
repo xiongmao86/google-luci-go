@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f5dede_27b0f218",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-25T07:08:06Z",
+      "side": 1,
+      "message": "TIL",
+      "range": {
+        "startLine": 391,
+        "startChar": 21,
+        "endLine": 391,
+        "endChar": 57
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "547a4f1b_86f83354",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-25T07:08:06Z",
+      "side": 1,
+      "message": "Google Gerrit?",
+      "range": {
+        "startLine": 390,
+        "startChar": 74,
+        "endLine": 391,
+        "endChar": 10
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03229efd_7b12b17b",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-25T07:08:06Z",
+      "side": 1,
+      "message": "nit: next line",
+      "range": {
+        "startLine": 399,
+        "startChar": 75,
+        "endLine": 399,
+        "endChar": 90
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c33e1b6_20a21195",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-25T07:08:06Z",
+      "side": 1,
+      "message": "higher",
+      "range": {
+        "startLine": 418,
+        "startChar": 58,
+        "endLine": 418,
+        "endChar": 63
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d236dfc2_9407498f",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-25T07:08:06Z",
+      "side": 1,
+      "message": "IIUC, this comment should swap with L418. Only \"project/boundaryInverseTS.\" will load runs with inverseTS higher than boundaryInverseTS",
+      "range": {
+        "startLine": 423,
+        "startChar": 5,
+        "endLine": 423,
+        "endChar": 69
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911a9aa0_fe49f07b",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-25T07:08:06Z",
+      "side": 1,
+      "message": "higher",
+      "range": {
+        "startLine": 423,
+        "startChar": 53,
+        "endLine": 423,
+        "endChar": 58
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a43a4d36_1227d2cc",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-25T07:08:06Z",
+      "side": 1,
+      "message": "I think it should be `len(project)+1+len(inverseTS)`",
+      "range": {
+        "startLine": 482,
+        "startChar": 19,
+        "endLine": 482,
+        "endChar": 57
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
