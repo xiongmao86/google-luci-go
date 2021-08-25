@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42a748e5_17de41e2",
+        "filename": "scheduler/appengine/engine/crbug1242998_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-25T18:43:14Z",
+      "side": 1,
+      "message": "My motivation was that this should cover the most important tests which are inside engine (sorry, forgot to put into description). I can place this file in every package, of course.",
+      "parentUuid": "4ded9756_f41b875b",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "96404e5eb6922e4492e8f13e92405dbc61ea3751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ed3f3e1_5dfde8e4",
         "filename": "scheduler/appengine/frontend/handler.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-25T18:38:09Z",
       "side": 1,
       "message": "I don\u0027t think this is needed, init() in `engine` package is sufficient.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 26
+      },
+      "revId": "96404e5eb6922e4492e8f13e92405dbc61ea3751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddca8377_007411de",
+        "filename": "scheduler/appengine/frontend/handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-25T18:43:14Z",
+      "side": 1,
+      "message": "that file is for _test, so no. Would you rather have it just once inside engine/ w/o _test suffix?",
+      "parentUuid": "4ed3f3e1_5dfde8e4",
       "range": {
         "startLine": 148,
         "startChar": 0,
