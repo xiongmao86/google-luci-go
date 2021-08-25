@@ -352,6 +352,30 @@
       },
       "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d946c7_e8588d70",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-25T23:13:15Z",
+      "side": 1,
+      "message": "derp. Sorry. Done.",
+      "parentUuid": "661946a7_1c703042",
+      "range": {
+        "startLine": 482,
+        "startChar": 19,
+        "endLine": 482,
+        "endChar": 57
+      },
+      "revId": "d9f2b8d8c3d5ed2b81207c3fda38445a506ae86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
