@@ -26,6 +26,7 @@ import (
 	"github.com/golang/protobuf/proto"
 	"google.golang.org/appengine"
 
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/gae/service/info"
 
 	"go.chromium.org/luci/config/validation"
@@ -57,7 +58,7 @@ import (
 	"go.chromium.org/luci/scheduler/appengine/ui"
 )
 
-//// Global state. See init().
+//// Global state. See main().
 
 const adminGroup = "administrators"
 
@@ -143,6 +144,9 @@ func main() {
 
 	// Register tasks handled here. 'NewEngine' call below will register more.
 	globalDispatcher.RegisterTask(&internal.ReadProjectConfigTask{}, readProjectConfig, "read-project-config", nil)
+
+	// TODO(crbug/1242998): delete this once it becomes default.
+	datastore.EnableSafeGet()
 
 	// Setup global singletons.
 	globalCatalog = catalog.New()
