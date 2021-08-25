@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00273c52_ae05c463",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-08-25T00:37:42Z",
+      "side": 1,
+      "message": "Does this need to be :\u003d now that err isn\u0027t declared above?",
+      "range": {
+        "startLine": 720,
+        "startChar": 20,
+        "endLine": 720,
+        "endChar": 21
+      },
+      "revId": "2d345e1e46e0ec5203bbe460f67e151d6615a970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
