@@ -45,12 +45,18 @@ func TestSerializeDistribution(t *testing.T) {
 		})
 	})
 
-	Convey("Geometric params", t, func() {
+	Convey("Exponential buckets", t, func() {
 		d := distribution.New(distribution.GeometricBucketer(2, 20))
-		dpb := serializeDistribution(d)
+		d.Add(0)
+		d.Add(4)
+		d.Add(1024)
+		d.Add(1536)
+		d.Add(1048576)
 
+		dpb := serializeDistribution(d)
 		So(*dpb, ShouldResemble, pb.MetricsData_Distribution{
-			Count: proto.Int64(0),
+			Count: proto.Int64(5),
+			Mean:  proto.Float64(210228),
 			BucketOptions: &pb.MetricsData_Distribution_ExponentialBuckets{
 				ExponentialBuckets: &pb.MetricsData_Distribution_ExponentialOptions{
 					NumFiniteBuckets: proto.Int32(20),
@@ -58,10 +64,12 @@ func TestSerializeDistribution(t *testing.T) {
 					Scale:            proto.Float64(1),
 				},
 			},
+			BucketCount: []int64{1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0,
+				0, 0, 0, 0, 0, 1},
 		})
 	})
 
-	Convey("Populates buckets", t, func() {
+	Convey("Linear buckets", t, func() {
 		d := distribution.New(distribution.FixedWidthBucketer(10, 2))
 		d.Add(0)
 		d.Add(1)
