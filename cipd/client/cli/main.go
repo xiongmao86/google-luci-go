@@ -1368,6 +1368,11 @@ For the full syntax of the ensure file, see:
 			c.registerBaseFlags()
 			c.clientOptions.registerFlags(&c.Flags, params, withRootDir, withMaxThreads)
 			c.ensureFileOptions.registerFlags(&c.Flags, withEnsureOutFlag, withLegacyListFlag)
+
+			c.Flags.BoolVar(&c.flat, "flat-one-off", false,
+				"If specified, requires root is an empty directory. The given ensurefile will be "+
+					"extracted, without symlinks, and the cipd metadata folder will be omitted. "+
+					"This folder cannot be used for additional ensure calls.")
 			return c
 		},
 	}
@@ -1377,6 +1382,8 @@ type ensureRun struct {
 	cipdSubcommand
 	clientOptions
 	ensureFileOptions
+
+	flat bool
 }
 
 func (c *ensureRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -1390,8 +1397,45 @@ func (c *ensureRun) Run(a subcommands.Application, args []string, env subcommand
 		return c.done(nil, err)
 	}
 
+	if c.flat {
+		empty, err := isEmptyOrDNE(c.rootDir)
+		if err != nil {
+			logging.Errorf(ctx, "failed to determine if root is empty: %s", err)
+			return 1
+		}
+		if !empty {
+			logging.Errorf(ctx, "root is not empty but `flat=true`")
+			return 1
+		}
+		defer func() {
+
+		}()
+
+	}
+
 	pins, _, err := ensurePackages(ctx, ef, c.ensureFileOut, false, c.clientOptions)
 	return c.done(pins, err)
+}
+
+func isEmptyOrDNE(path string) (bool, error) {
+	path, err := filepath.Abs(path)
+	if err != nil {
+		return false, err
+	}
+
+	file, err := os.Open(path)
+	switch {
+	case os.IsNotExist(err):
+		return true, nil
+	case err != nil:
+		return false, err
+	}
+
+	names, err := file.Readdirnames(1)
+	if err != nil {
+		return false, err
+	}
+	return len(names) == 0, nil
 }
 
 func ensurePackages(ctx context.Context, ef *ensure.File, ensureFileOut string, dryRun bool, clientOpts clientOptions) (common.PinSliceBySubdir, cipd.ActionMap, error) {
@@ -1410,7 +1454,10 @@ func ensurePackages(ctx context.Context, ef *ensure.File, ensureFileOut string, 
 		return nil, nil, err
 	}
 
-	actions, err := client.EnsurePackages(ctx, resolved.PackagesBySubdir, resolved.ParanoidMode, dryRun)
+	actions, err := client.EnsurePackages(ctx, resolved.PackagesBySubdir, &cipd.EnsureOptions{
+		Paranoia: resolved.ParanoidMode,
+		DryRun:   dryRun,
+	})
 	if err != nil {
 		return nil, actions, err
 	}

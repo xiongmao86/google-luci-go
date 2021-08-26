@@ -145,7 +145,7 @@ var (
 	// ClientPackage is a package with the CIPD client. Used during self-update.
 	ClientPackage = "infra/tools/cipd/${platform}"
 	// UserAgent is HTTP user agent string for CIPD client.
-	UserAgent = "cipd 2.6.2"
+	UserAgent = "cipd 2.6.3"
 )
 
 func init() {
@@ -300,15 +300,8 @@ type Client interface {
 	// will do all necessary actions to bring the state of the site root to the
 	// desired one.
 	//
-	// Depending on the paranoia mode, will optionally verify that all installed
-	// packages are installed correctly and will attempt to fix ones that are not.
-	// See the enum for more info.
-	//
-	// If dryRun is true, will just check for changes and return them in Actions
-	// struct, but won't actually perform them.
-	//
 	// If the update was only partially applied, returns both Actions and error.
-	EnsurePackages(ctx context.Context, pkgs common.PinSliceBySubdir, paranoia ParanoidMode, dryRun bool) (ActionMap, error)
+	EnsurePackages(ctx context.Context, pkgs common.PinSliceBySubdir, opts *EnsureOptions) (ActionMap, error)
 
 	// CheckDeployment looks at what is supposed to be installed and compares it
 	// to what is really installed.
@@ -322,6 +315,22 @@ type Client interface {
 	//
 	// Returns an action map of what it did.
 	RepairDeployment(ctx context.Context, paranoia ParanoidMode) (ActionMap, error)
+}
+
+// EnsureOptions is passed to Client.EnsurePackages.
+//
+// This can be used to control HOW Ensure does its actions.
+type EnsureOptions struct {
+	// Depending on the paranoia mode, EnsurePackages will optionally verify that
+	// all installed packages are installed correctly and will attempt to fix ones
+	// that are not.
+	//
+	// See the enum for more info.
+	Paranoia ParanoidMode
+
+	// If True, EnsurePackages will just check for changes and return them in
+	// Actions struct, but won't actually perform them.
+	DryRun bool
 }
 
 // ClientOptions is passed to NewClient factory function.
@@ -1616,7 +1625,13 @@ func (client *clientImpl) FindDeployed(ctx context.Context) (common.PinSliceBySu
 	return client.deployer.FindDeployed(ctx)
 }
 
-func (client *clientImpl) EnsurePackages(ctx context.Context, allPins common.PinSliceBySubdir, paranoia ParanoidMode, dryRun bool) (ActionMap, error) {
+func (client *clientImpl) EnsurePackages(ctx context.Context, allPins common.PinSliceBySubdir, opts *EnsureOptions) (ActionMap, error) {
+	paranoia := NotParanoid
+	dryRun := false
+	if opts != nil {
+		paranoia = opts.Paranoia
+		dryRun = opts.DryRun
+	}
 	return client.ensurePackagesImpl(ctx, allPins, paranoia, dryRun, false)
 }
 
@@ -1872,7 +1887,7 @@ func (client *clientImpl) RepairDeployment(ctx context.Context, paranoia Paranoi
 	if err != nil {
 		return nil, err
 	}
-	return client.EnsurePackages(ctx, existing, paranoia, false)
+	return client.ensurePackagesImpl(ctx, existing, paranoia, false, false)
 }
 
 // makeRepairChecker returns a function that decided whether we should attempt
