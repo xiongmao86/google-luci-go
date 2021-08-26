@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f49c127_f8dbba1d",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-26T23:59:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0393fd92_8ba7845d",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 16
+      },
+      "revId": "c77f890dbaa849b6e5ca4c2cac22ddcf1623dfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27572797_d849de01",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-26T23:13:37Z",
       "side": 1,
       "message": "And perhaps this one too.",
+      "range": {
+        "startLine": 317,
+        "startChar": 1,
+        "endLine": 317,
+        "endChar": 17
+      },
+      "revId": "c77f890dbaa849b6e5ca4c2cac22ddcf1623dfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e369385f_8bd016de",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-26T23:59:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27572797_d849de01",
       "range": {
         "startLine": 317,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce046850_8a98398e",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-26T23:59:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5a31b5e_644a6c3b",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 324,
+        "endChar": 13
+      },
+      "revId": "c77f890dbaa849b6e5ca4c2cac22ddcf1623dfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b747be3_9f0afd57",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-26T23:13:37Z",
       "side": 1,
       "message": "nit: DryRun, if true, ...",
+      "range": {
+        "startLine": 331,
+        "startChar": 2,
+        "endLine": 331,
+        "endChar": 11
+      },
+      "revId": "c77f890dbaa849b6e5ca4c2cac22ddcf1623dfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed2221f_7b2e1840",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-26T23:59:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b747be3_9f0afd57",
       "range": {
         "startLine": 331,
         "startChar": 2,
