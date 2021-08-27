@@ -16,6 +16,23 @@
       "message": "PTAL. This will be used by LUCI Auth service since its web UI uses cookies for auth, but calls pRPC methods.",
       "revId": "e9101ad85598bd269d31f448461e2e49b1a6e43b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "688256b7_860d1a72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-27T16:53:41Z",
+      "side": 1,
+      "message": "LGTM % looking forward to seeing how it\u0027s used\n\nAlso, superb documentation. I wish i wrote code this way ... 😞",
+      "revId": "e9101ad85598bd269d31f448461e2e49b1a6e43b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
