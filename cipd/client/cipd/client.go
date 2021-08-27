@@ -145,7 +145,7 @@ var (
 	// ClientPackage is a package with the CIPD client. Used during self-update.
 	ClientPackage = "infra/tools/cipd/${platform}"
 	// UserAgent is HTTP user agent string for CIPD client.
-	UserAgent = "cipd 2.6.3"
+	UserAgent = "cipd 2.6.4"
 )
 
 func init() {
@@ -328,6 +328,10 @@ type EnsureOptions struct {
 
 	// Silent, if true, suppresses all logging output from EnsurePackages.
 	Silent bool
+
+	// Treat all target packages as if they had their install mode set to
+	// InstallModeCopy.
+	AlwaysCopy bool
 }
 
 // ClientOptions is passed to NewClient factory function.
@@ -1647,7 +1651,7 @@ func (client *clientImpl) EnsurePackages(ctx context.Context, allPins common.Pin
 	}
 
 	// Figure out what needs to be updated and deleted, log it.
-	aMap = buildActionPlan(allPins, existing, client.makeRepairChecker(ctx, realOpts.Paranoia))
+	aMap = buildActionPlan(allPins, existing, client.makeRepairChecker(ctx, realOpts.Paranoia, realOpts.AlwaysCopy))
 	if len(aMap) == 0 {
 		if !realOpts.Silent {
 			logging.Debugf(ctx, "Everything is up-to-date.")
@@ -1745,7 +1749,7 @@ func (client *clientImpl) EnsurePackages(ctx context.Context, allPins common.Pin
 			case ActionRemove:
 				err = client.deployer.RemoveDeployed(ctx, a.subdir, a.pin.PackageName)
 			case ActionRelink:
-				err = client.deployer.RepairDeployed(ctx, a.subdir, a.pin, client.MaxThreads, deployer.RepairParams{
+				err = client.deployer.RepairDeployed(ctx, a.subdir, a.pin, realOpts.AlwaysCopy, client.MaxThreads, deployer.RepairParams{
 					ToRelink: a.repairPlan.ToRelink,
 				})
 			default:
@@ -1789,9 +1793,9 @@ func (client *clientImpl) EnsurePackages(ctx context.Context, allPins common.Pin
 		for deployErr == nil && actionIdx < len(state.updates) {
 			switch a := state.updates[actionIdx]; a.action {
 			case ActionInstall:
-				_, deployErr = client.deployer.DeployInstance(unzipCtx, a.subdir, res.Instance, client.MaxThreads)
+				_, deployErr = client.deployer.DeployInstance(unzipCtx, a.subdir, res.Instance, realOpts.AlwaysCopy, client.MaxThreads)
 			case ActionRepair:
-				deployErr = client.deployer.RepairDeployed(unzipCtx, a.subdir, state.pin, client.MaxThreads, deployer.RepairParams{
+				deployErr = client.deployer.RepairDeployed(unzipCtx, a.subdir, state.pin, realOpts.AlwaysCopy, client.MaxThreads, deployer.RepairParams{
 					Instance:   res.Instance,
 					ToRedeploy: a.repairPlan.ToRedeploy,
 					ToRelink:   a.repairPlan.ToRelink,
@@ -1868,7 +1872,7 @@ func (client *clientImpl) EnsurePackages(ctx context.Context, allPins common.Pin
 // to repair an already installed package.
 //
 // The implementation depends on selected paranoia mode.
-func (client *clientImpl) makeRepairChecker(ctx context.Context, paranoia ParanoidMode) repairCB {
+func (client *clientImpl) makeRepairChecker(ctx context.Context, paranoia ParanoidMode, alwaysCopy bool) repairCB {
 	if paranoia == NotParanoid {
 		return func(string, common.Pin) *RepairPlan { return nil }
 	}
@@ -1888,6 +1892,11 @@ func (client *clientImpl) makeRepairChecker(ctx context.Context, paranoia Parano
 			return &RepairPlan{
 				NeedsReinstall:  true,
 				ReinstallReason: "the package is not deployed at all",
+			}
+		case alwaysCopy && state.InstallMode != pkg.InstallModeCopy:
+			return &RepairPlan{
+				NeedsReinstall:  true,
+				ReinstallReason: "the package is not deployed in copy-mode",
 			}
 		case state.Pin.InstanceID != pin.InstanceID:
 			// Same here.
