@@ -89,6 +89,21 @@ func (rs *RunState) CheckTree(ctx context.Context, tc tree.Client) (bool, error)
 				return false, err
 			}
 			treeOpen = status.State == tree.Open || status.State == tree.Throttled
+			if treeOpen {
+				rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+					Time: timestamppb.New(clock.Now(ctx)),
+					Kind: &run.LogEntry_TreeOpen_{
+						TreeOpen: &run.LogEntry_TreeOpen{},
+					},
+				})
+			} else {
+				rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+					Time: timestamppb.New(clock.Now(ctx)),
+					Kind: &run.LogEntry_TreeClosed_{
+						TreeClosed: &run.LogEntry_TreeClosed{},
+					},
+				})
+			}
 		}
 	}
 	rs.Run.Submission.TreeOpen = treeOpen
