@@ -39,6 +39,30 @@
       },
       "revId": "14e4e168ae9f90b6613d3a063bd45039fb834810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da07a26_c8c07f5b",
+        "filename": "common/tsmon/monitor/serialize_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1433084
+      },
+      "writtenOn": "2021-08-27T04:29:52Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "94555323_7bd4e801",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "14e4e168ae9f90b6613d3a063bd45039fb834810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
