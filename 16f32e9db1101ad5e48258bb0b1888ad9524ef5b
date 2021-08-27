@@ -22,6 +22,30 @@
       },
       "revId": "16f32e9db1101ad5e48258bb0b1888ad9524ef5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8308ca0_506e5bff",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-27T21:51:18Z",
+      "side": 1,
+      "message": "Middlewares are chained together. `next` calls the next middleware in the chain (or the actual handler if the current middleware is the last one). The chain is constructed in \n\n```\n\t\tmw :\u003d router.MiddlewareChain{\n\t\t\ttemplates.WithTemplates(prepareTemplates(\u0026srv.Options)),\n\t\t\tauth.Authenticate(srv.CookieAuth),\n\t\t\trequireLogin,\n\t\t\tauthorizeUIAccess,\n\t\t}\n```\n\nSo here `next` is actually a call to the rest of the chain (`authorizeUIAccess` \u003d\u003e `the actual handler`). In `authorizeUIAccess` `next` is the actual handler (since it is the last middleware in the chain).",
+      "parentUuid": "fedc956f_51d8b3aa",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 11
+      },
+      "revId": "16f32e9db1101ad5e48258bb0b1888ad9524ef5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

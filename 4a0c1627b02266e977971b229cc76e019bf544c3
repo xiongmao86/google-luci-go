@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ff28812a_275de2ae",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-27T21:51:18Z",
+      "side": 1,
+      "message": "Yes, it is ultimately derived from `GAE_VERSION` env var set by GAE. It is \"ContainerImageID\" because on non-GAE it is part of the container image ID and on GAE server.Server kind of \"pretends\" to be a container for better compatibility between GAE and non-GAE code.",
+      "parentUuid": "5179c863_9ae24fd9",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "4a0c1627b02266e977971b229cc76e019bf544c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ae99bd8a_1df487ef",
         "filename": "auth_service/services/frontend/service-defaultv2.yaml",
         "patchSetId": 1
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Is this the CL that will create these secrets?\n\nhttp://cl/393416832",
       "parentUuid": "ae99bd8a_1df487ef",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 106
+      },
+      "revId": "4a0c1627b02266e977971b229cc76e019bf544c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5dee53_c11517b6",
+        "filename": "auth_service/services/frontend/service-defaultv2.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-27T21:51:18Z",
+      "side": 1,
+      "message": "Yes. It just creates the secret objects, with no values. I then populated them manually following https://pkg.go.dev/go.chromium.org/luci/server/encryptedcookies#hdr-Configuration.\n\n\"root-secret\" should just be some random string. I ran `openssl rand -base64 42` to generate it and the put into the secret manager.\n\nI did it all on -dev, not touching prod yet. I don\u0027t think we should be touching prod anytime soon.",
+      "parentUuid": "40124240_25e36912",
       "range": {
         "startLine": 8,
         "startChar": 0,
