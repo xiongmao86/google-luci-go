@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40bcfa71_456d2ff8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-27T02:14:36Z",
+      "side": 1,
+      "message": "Thanks for improving tests!",
+      "revId": "14e4e168ae9f90b6613d3a063bd45039fb834810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94555323_7bd4e801",
+        "filename": "common/tsmon/monitor/serialize_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-27T02:14:36Z",
+      "side": 1,
+      "message": "Please use ShouldResembleProto.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/testing/assertions/proto_tests.go;l\u003d37",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "14e4e168ae9f90b6613d3a063bd45039fb834810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
