@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a263594_e6751023",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-27T00:27:25Z",
+      "side": 1,
+      "message": "LGTM % please wait for Yiwei\u0027s LGTM.",
+      "revId": "d8acb1ddc4dcf1070c29c2bdb1266c8693b98528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "908bbae6_a8ad5ff1",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-27T00:27:25Z",
+      "side": 1,
+      "message": "tbh, i\u0027d use a bool, but if this is easier to render, i don\u0027t mind.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 3
+      },
+      "revId": "d8acb1ddc4dcf1070c29c2bdb1266c8693b98528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
