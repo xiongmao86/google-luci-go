@@ -39,6 +39,30 @@
       },
       "revId": "92dce1e81401a229b4d14b533c857a97bb475195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd82641_777cc43c",
+        "filename": "auth_service/impl/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-27T19:58:39Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/hardcoded/chromeinfra/chromeinfra.go?q\u003d446450136466-2hr92jrq8e6i4tnsa56b52vacp7t3936.apps.googleusercontent.com\u0026ss\u003dchromium\u0026start\u003d1 but ultimately yes, from Pantheon\n\nIn production chrome-infra-auth it is a part of https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/main/configs/chrome-infra-auth/oauth.cfg",
+      "parentUuid": "1556df4f_0388c3b4",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "92dce1e81401a229b4d14b533c857a97bb475195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
