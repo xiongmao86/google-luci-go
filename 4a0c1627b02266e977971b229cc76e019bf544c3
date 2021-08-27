@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce889b2_9fe4abd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-27T03:32:00Z",
+      "side": 1,
+      "message": "PTAL. It is partially based on https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3076460 but adds authentication and authorization.",
+      "revId": "4a0c1627b02266e977971b229cc76e019bf544c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae99bd8a_1df487ef",
+        "filename": "auth_service/services/frontend/service-defaultv2.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-27T03:32:00Z",
+      "side": 1,
+      "message": "I haven\u0027t tested this stuff yet since I need to land a CL that creates all Cloud Secret Manager secrets referred by sm://... here.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 106
+      },
+      "revId": "4a0c1627b02266e977971b229cc76e019bf544c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
