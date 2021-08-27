@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "837eaa04_ce8ea410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-27T06:38:22Z",
+      "side": 1,
+      "message": "PTAL. This will be used by LUCI Auth service since its web UI uses cookies for auth, but calls pRPC methods.",
+      "revId": "e9101ad85598bd269d31f448461e2e49b1a6e43b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
