@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8557da5_b9c7ab9c",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-27T19:56:58Z",
+      "side": 1,
+      "message": "not as a command line, but as an explicitly set field in Options like in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3123111/1/auth_service/impl/service.go#58. It is a callback, it can\u0027t be a command line flag.",
+      "parentUuid": "33399b66_04b3c15f",
+      "range": {
+        "startLine": 1610,
+        "startChar": 1,
+        "endLine": 1610,
+        "endChar": 21
+      },
+      "revId": "d551bfc5133f4765bab27c6f433313db88f5411e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a841dab_0f221165",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-27T19:03:36Z",
       "side": 1,
       "message": "This doesn\u0027t necessarily test that the AuthDBProvider was set, but just sets it up for the test server. Am I understanding that correct? If so, do we need a test to test that the AuthDBProvider was set to something?",
+      "range": {
+        "startLine": 656,
+        "startChar": 1,
+        "endLine": 656,
+        "endChar": 27
+      },
+      "revId": "d551bfc5133f4765bab27c6f433313db88f5411e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9163e94_057452d5",
+        "filename": "server/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-27T19:56:58Z",
+      "side": 1,
+      "message": "AuthDBProvider codepath is tested by testContextFeatures: it compares `state.DB()` to `fakeAuthDB`. The only way fakeAuthDB appears there is through opts.AuthDBProvider callback below. It happens because this test do populate opts.AuthDBPath (so it is \"\" and we execute the branch that initializes opts.AuthDBProvider).\n\nCodepath with AuthDBProvider \u003d\u003d nil is tested by TestOptions. It passes AuthDBPath with a path to a text proto file with AuthDB (this is how opts.AuthDBPath !\u003d \"\" branch is executed here).",
+      "parentUuid": "6a841dab_0f221165",
       "range": {
         "startLine": 656,
         "startChar": 1,
