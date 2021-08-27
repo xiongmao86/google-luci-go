@@ -16,6 +16,23 @@
       "message": "I finished the setup and deployed it for real to verify it works: https://defaultv2-dot-chrome-infra-auth-dev.appspot.com/",
       "revId": "6297500303b64ed8b47ca0b4ce6ad419e33159e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "920556d1_a663a660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-27T22:01:34Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6297500303b64ed8b47ca0b4ce6ad419e33159e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
