@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88bf6f0b_2f6a3b41",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-27T23:16:36Z",
+      "side": 1,
+      "message": "But that\u0027s before the transaction attempting to acquire the queue. A delay there may yield important information.",
+      "parentUuid": "552d9812_01704bb3",
+      "range": {
+        "startLine": 338,
+        "startChar": 25,
+        "endLine": 338,
+        "endChar": 39
+      },
+      "revId": "d8acb1ddc4dcf1070c29c2bdb1266c8693b98528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0b3ab81_c0445fed",
@@ -107,6 +131,30 @@
       "writtenOn": "2021-08-27T00:27:25Z",
       "side": 1,
       "message": "tbh, i\u0027d use a bool, but if this is easier to render, i don\u0027t mind.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 3
+      },
+      "revId": "d8acb1ddc4dcf1070c29c2bdb1266c8693b98528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f75314_114ff47b",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-27T23:16:36Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "908bbae6_a8ad5ff1",
       "range": {
         "startLine": 170,
         "startChar": 0,
