@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f45b43_e4c1f022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-27T01:28:01Z",
+      "side": 1,
+      "message": "PTAL. All other services use AuthDB dumps in the cloud storage, but the Auth service itself should use the datastore directly.",
+      "revId": "d551bfc5133f4765bab27c6f433313db88f5411e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
