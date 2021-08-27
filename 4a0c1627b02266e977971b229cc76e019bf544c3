@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5179c863_9ae24fd9",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-27T21:40:13Z",
+      "side": 1,
+      "message": "This is to get the version of CrIA is that correct? This gets pulled from the pantheon project?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "4a0c1627b02266e977971b229cc76e019bf544c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ae99bd8a_1df487ef",
@@ -31,6 +54,30 @@
       "writtenOn": "2021-08-27T03:32:00Z",
       "side": 1,
       "message": "I haven\u0027t tested this stuff yet since I need to land a CL that creates all Cloud Secret Manager secrets referred by sm://... here.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 106
+      },
+      "revId": "4a0c1627b02266e977971b229cc76e019bf544c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40124240_25e36912",
+        "filename": "auth_service/services/frontend/service-defaultv2.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-27T21:40:13Z",
+      "side": 1,
+      "message": "Is this the CL that will create these secrets?\n\nhttp://cl/393416832",
+      "parentUuid": "ae99bd8a_1df487ef",
       "range": {
         "startLine": 8,
         "startChar": 0,

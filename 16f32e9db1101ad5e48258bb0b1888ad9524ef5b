@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedc956f_51d8b3aa",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-27T21:40:13Z",
+      "side": 1,
+      "message": "next in this case and the one in authorizeUIAccess() would route to index.html after the requireLogin or authorizeUIAccess get called by being passed in as middleware to the srv.Routes.GET?",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 11
+      },
+      "revId": "16f32e9db1101ad5e48258bb0b1888ad9524ef5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
