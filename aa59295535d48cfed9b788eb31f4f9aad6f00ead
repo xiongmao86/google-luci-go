@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c6c630b_ccdc17c9",
+        "filename": "common/tsmon/distribution/distribution.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-27T20:21:37Z",
+      "side": 1,
+      "message": "Maybe, it\u0027d be good to add a comment, explaining why this doesn\u0027t clone the Bucketer.\n\ne.g.,\n// Bucketer is read-only after init(), and doesn\u0027t have a mutable state.\n// No reason to clone Bucketer.",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "aa59295535d48cfed9b788eb31f4f9aad6f00ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a899f1_ce58f806",
+        "filename": "common/tsmon/store/inmemory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-27T20:21:37Z",
+      "side": 1,
+      "message": "Readers would have to take a look at the definition of distribution.Distribution{} to understand this statement. The following statement could sound more intuitive.\n\n// Distribution has a slice field. Hence, use Clone() to make a deep copy.",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 324,
+        "endChar": 72
+      },
+      "revId": "aa59295535d48cfed9b788eb31f4f9aad6f00ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11adc85f_439d6f5e",
+        "filename": "common/tsmon/store/storetest/testing.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-27T20:21:37Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 586,
+        "startChar": 2,
+        "endLine": 586,
+        "endChar": 78
+      },
+      "revId": "aa59295535d48cfed9b788eb31f4f9aad6f00ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
