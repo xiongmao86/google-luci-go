@@ -16,6 +16,52 @@
       "message": "PTAL. All other services use AuthDB dumps in the cloud storage, but the Auth service itself should use the datastore directly.",
       "revId": "d551bfc5133f4765bab27c6f433313db88f5411e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33399b66_04b3c15f",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-27T19:03:36Z",
+      "side": 1,
+      "message": "Just to confirm, at the moment the only case this would be non nil is if it was passed in as a command line flag?",
+      "range": {
+        "startLine": 1610,
+        "startChar": 1,
+        "endLine": 1610,
+        "endChar": 21
+      },
+      "revId": "d551bfc5133f4765bab27c6f433313db88f5411e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a841dab_0f221165",
+        "filename": "server/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-27T19:03:36Z",
+      "side": 1,
+      "message": "This doesn\u0027t necessarily test that the AuthDBProvider was set, but just sets it up for the test server. Am I understanding that correct? If so, do we need a test to test that the AuthDBProvider was set to something?",
+      "range": {
+        "startLine": 656,
+        "startChar": 1,
+        "endLine": 656,
+        "endChar": 27
+      },
+      "revId": "d551bfc5133f4765bab27c6f433313db88f5411e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
