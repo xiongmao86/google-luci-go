@@ -58,6 +58,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1029325_41ab623a",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-27T12:02:11Z",
+      "side": 1,
+      "message": "I disagree because RunLog may not be saved (e.g. DS contention on Run entity), but the SQ was already acquired. That said, it\u0027s an argument for maybe moving these logging statements into the SQ package itself.",
+      "parentUuid": "c0b3ab81_c0445fed",
+      "revId": "d8acb1ddc4dcf1070c29c2bdb1266c8693b98528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "908bbae6_a8ad5ff1",
