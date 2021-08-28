@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c4fb76_13246f80",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-28T00:10:16Z",
+      "side": 1,
+      "message": "fair enough.",
+      "parentUuid": "88bf6f0b_2f6a3b41",
+      "range": {
+        "startLine": 338,
+        "startChar": 25,
+        "endLine": 338,
+        "endChar": 39
+      },
+      "revId": "d8acb1ddc4dcf1070c29c2bdb1266c8693b98528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0b3ab81_c0445fed",
