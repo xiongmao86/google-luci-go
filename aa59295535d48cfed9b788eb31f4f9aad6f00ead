@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "905a52fb_03ebce1a",
+        "filename": "common/tsmon/distribution/distribution.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1433084
+      },
+      "writtenOn": "2021-08-28T08:43:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c6c630b_ccdc17c9",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "aa59295535d48cfed9b788eb31f4f9aad6f00ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6a899f1_ce58f806",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-27T20:21:37Z",
       "side": 1,
       "message": "Readers would have to take a look at the definition of distribution.Distribution{} to understand this statement. The following statement could sound more intuitive.\n\n// Distribution has a slice field. Hence, use Clone() to make a deep copy.",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 324,
+        "endChar": 72
+      },
+      "revId": "aa59295535d48cfed9b788eb31f4f9aad6f00ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887d172e_68df80ca",
+        "filename": "common/tsmon/store/inmemory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1433084
+      },
+      "writtenOn": "2021-08-28T08:43:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6a899f1_ce58f806",
       "range": {
         "startLine": 324,
         "startChar": 4,
