@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d33fd9_a8c361ac",
+        "filename": "buildbucket/cli/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-08-28T04:25:24Z",
+      "side": 1,
+      "message": "It does.",
+      "parentUuid": "678f9a11_1e0dacde",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 67
+      },
+      "revId": "001c96461fe337380f4813fc51693508d9817e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "993ddf55_b403af22",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-08-26T23:55:28Z",
       "side": 1,
       "message": "here we might exceed the limit.\nI think the pageSize logic in L82-85 should be before the each request.\nIt would also remove the need for extra variable pageSize.",
+      "revId": "001c96461fe337380f4813fc51693508d9817e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb13b2f_7c966662",
+        "filename": "buildbucket/cli/builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-08-28T04:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "993ddf55_b403af22",
       "revId": "001c96461fe337380f4813fc51693508d9817e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
