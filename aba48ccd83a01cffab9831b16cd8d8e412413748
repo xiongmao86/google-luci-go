@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b16ab5_27520cd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-28T01:06:31Z",
+      "side": 1,
+      "message": "PTAL.\n\nJavascript and HTML code in Python version of the auth service is old and ugly, but I think we should not try to modernize it too much and concentrate on the Go portion of the code first. So api.js will be structurally similar to https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/components/components/auth/ui/static/js/api.js (I just replaced the custom protocol with pRPC one and jQuery defers with native Javascript promises).",
+      "revId": "aba48ccd83a01cffab9831b16cd8d8e412413748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
