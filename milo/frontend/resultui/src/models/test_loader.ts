@@ -226,7 +226,7 @@ export class TestLoader {
     try {
       res = await this.resultDb.queryTestVariants(req);
     } catch (e) {
-      throw new LoadTestVariantsError(req, e);
+      throw new LoadTestVariantsError(req, e instanceof Error ? e : new Error(`${e}`));
     }
 
     this.nextPageToken = res.nextPageToken;
@@ -313,12 +313,13 @@ export class TestLoader {
       }
 
       if (testVariant.status !== TestVariantStatus.EXPECTED) {
-        testVariant.failureReasons =
-          Array.from(new Set(
+        testVariant.failureReasons = Array.from(
+          new Set(
             testVariant.results
-                ?.map((r) => r.result.failureReason?.primaryErrorMessage)
-                .filter((reason) => reason !== undefined)
-          )).join(',');
+              ?.map((r) => r.result.failureReason?.primaryErrorMessage)
+              .filter((reason) => reason !== undefined)
+          )
+        ).join(',');
         if (testVariant.failureReasons !== '') {
           this.hasFailureReasons = true;
         }
