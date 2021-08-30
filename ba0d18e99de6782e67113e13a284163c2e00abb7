@@ -70,6 +70,24 @@
       "parentUuid": "80b1b1af_1af60f97",
       "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01bc75b1_b8f5020b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-30T07:26:00Z",
+      "side": 1,
+      "message": "How easy is it to put the \u0027\u0027Failure Reason:\u0027 text outside of the grey box, in a normal font (at the moment it looks more like data, not as the label?)",
+      "parentUuid": "bfdaae55_5817c4e2",
+      "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
