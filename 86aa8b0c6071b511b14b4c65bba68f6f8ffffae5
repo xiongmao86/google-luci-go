@@ -16,6 +16,29 @@
       "message": "PTAL; I know I need to add a new test for this, but if you can check before I do that, I\u0027d appreciate it.\n\nI\u0027m not super attached to any of the names picked in this... if you have better suggestions I\u0027m happy to take them.",
       "revId": "86aa8b0c6071b511b14b4c65bba68f6f8ffffae5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5856f8d2_0107447b",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-30T15:55:29Z",
+      "side": 1,
+      "message": "Flat sounds like any structure within the package will be lost, maybe just name the flag something like untracked or unmanaged?",
+      "range": {
+        "startLine": 1372,
+        "startChar": 29,
+        "endLine": 1372,
+        "endChar": 33
+      },
+      "revId": "86aa8b0c6071b511b14b4c65bba68f6f8ffffae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
