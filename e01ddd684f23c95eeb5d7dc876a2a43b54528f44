@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3b0b1649_27ac3081",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-30T13:10:50Z",
+      "side": 1,
+      "message": "LGTM % have you actually modified the generator (ie Junji\u0027s comment)?\n\nBtw, it\u0027d be cool if generator also recommended to the new feature of our Datastore library I\u0027ve added to automatically shuffle arbitrary proto, incl. compression with just\n\ntype Blah struct {\n  Anything *mypb.Message\n}",
+      "revId": "e01ddd684f23c95eeb5d7dc876a2a43b54528f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "19a577fd_b2287d70",
         "filename": "gae/tools/proto-gae/proto_gae.go",
         "patchSetId": 6
