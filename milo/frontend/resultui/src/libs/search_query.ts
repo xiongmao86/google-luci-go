@@ -13,9 +13,11 @@
 // limitations under the License.
 
 import { html, TemplateResult } from 'lit-html';
+import { Duration } from 'luxon';
 
 import { Suggestion } from '../components/auto_complete';
 import { TestVariant } from '../services/resultdb';
+import { parseProtoDuration } from './time_utils';
 
 const SPECIAL_QUERY_RE = /^(-?)([a-zA-Z]+):(.+)$/;
 
@@ -91,6 +93,26 @@ export function parseSearchQuery(searchQuery: string): TestVariantFilter {
               negate !==
               Boolean(v.results?.some((r) => r.result.tags?.some((t) => t.key === tKey && t.value === tValue)));
       }
+      // Whether the test has at least one run with a duration in the specified
+      // range.
+      case 'DURATION': {
+        const match = value.match(/^([^-]*)-(.*)$/);
+        if (!match) {
+          throw new Error(`invalid duration: ${value}`);
+        }
+        const [, minTimeStr, maxTimeStr] = match;
+        const minTime = Duration.fromISO(minTimeStr.toUpperCase() || 'PT0S').toMillis();
+        const maxTime = maxTimeStr ? Duration.fromISO(maxTimeStr.toUpperCase()) : Infinity;
+        return (v: TestVariant) =>
+          negate ===
+          !v.results?.some((r) => {
+            if (!r.result.duration) {
+              return false;
+            }
+            const durationMs = parseProtoDuration(r.result.duration);
+            return durationMs >= minTime && durationMs <= maxTime;
+          });
+      }
       default: {
         throw new Error(`invalid query type: ${type}`);
       }
@@ -146,6 +168,9 @@ const QUERY_TYPE_SUGGESTIONS = [
 
   { type: 'ExactID:', explanation: 'Include only tests with the specified ID (case sensitive)' },
   { type: '-ExactID:', explanation: 'Exclude tests with the specified ID (case sensitive)' },
+
+  { type: 'Duration:', explanation: 'Include only tests with a run that has a duration in the specified range' },
+  { type: '-Duration:', explanation: 'Exclude tests with a run that has a duration in the specified range' },
 
   { type: 'ExactName:', explanation: 'Include only tests with the specified name (case sensitive)' },
   { type: '-ExactName:', explanation: 'Exclude tests with the specified name (case sensitive)' },
@@ -224,6 +249,10 @@ export function suggestSearchQuery(query: string): readonly Suggestion[] {
       {
         value: 'Name:test-name-substr',
         explanation: 'Include only tests with the specified substring in their name (case insensitive)',
+      },
+      {
+        value: 'Duration:PT0.05S-PT15S',
+        explanation: 'Include only tests with a run that has a duration in the specified range',
       },
       {
         value: 'ExactID:test-id',
