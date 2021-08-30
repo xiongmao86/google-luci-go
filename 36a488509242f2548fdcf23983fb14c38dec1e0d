@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1bea48_48c3f23a",
+        "filename": "milo/frontend/resultui/src/libs/search_query.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-30T04:21:23Z",
+      "side": 1,
+      "message": "Need to accept decimal point as well?  \\d+(?:\\.\\d+)?",
+      "range": {
+        "startLine": 99,
+        "startChar": 37,
+        "endLine": 99,
+        "endChar": 39
+      },
+      "revId": "36a488509242f2548fdcf23983fb14c38dec1e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
