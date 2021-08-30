@@ -16,6 +16,75 @@
       "message": "PTAL.\n\nJavascript and HTML code in Python version of the auth service is old and ugly, but I think we should not try to modernize it too much and concentrate on the Go portion of the code first. So api.js will be structurally similar to https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/components/components/auth/ui/static/js/api.js (I just replaced the custom protocol with pRPC one and jQuery defers with native Javascript promises).",
       "revId": "aba48ccd83a01cffab9831b16cd8d8e412413748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee41c98_27fd48d2",
+        "filename": "auth_service/impl/servers/accounts/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-30T18:33:54Z",
+      "side": 1,
+      "message": "Should there be any info about the type of errors it could return in the future?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 51
+      },
+      "revId": "aba48ccd83a01cffab9831b16cd8d8e412413748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4587c6_080e3045",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-30T18:33:54Z",
+      "side": 1,
+      "message": "So this ACL check that is TODO, is it another interceptor like the xsrf interceptor?\n\nOr is it the srv.PRPC.AccessControl listed here: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/grpc/prpc/server.go;l\u003d111;drc\u003d4a0fdb3768f2d1ed283b4a65a4a8cb164606f5e5",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "aba48ccd83a01cffab9831b16cd8d8e412413748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446125e1_a1b5f33c",
+        "filename": "auth_service/services/frontend/static/js/api.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-30T18:33:54Z",
+      "side": 1,
+      "message": "nit : instead of ;",
+      "range": {
+        "startLine": 70,
+        "startChar": 13,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "aba48ccd83a01cffab9831b16cd8d8e412413748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
