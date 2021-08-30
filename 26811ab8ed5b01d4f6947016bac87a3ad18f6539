@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b8a351_3bdbaa07",
+        "filename": "common/tsmon/monitor/serialize.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-30T19:00:18Z",
+      "side": 1,
+      "message": "can we replace this with `timestamppb.New(t)`?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 1
+      },
+      "revId": "26811ab8ed5b01d4f6947016bac87a3ad18f6539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
