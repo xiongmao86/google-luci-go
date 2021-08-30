@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efc2e3b0_6a821fa4",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-30T18:46:41Z",
+      "side": 1,
+      "message": "We\u0027ll have to write another interceptor like: https://crrev.com/c/3123117 ?",
+      "parentUuid": "fc4587c6_080e3045",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "aba48ccd83a01cffab9831b16cd8d8e412413748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "446125e1_a1b5f33c",
         "filename": "auth_service/services/frontend/static/js/api.js",
         "patchSetId": 1
