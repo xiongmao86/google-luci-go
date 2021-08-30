@@ -34,6 +34,41 @@
       "parentUuid": "1432906a_0b927c43",
       "revId": "e7f77275f46bc5e1396c03217d95e5c745205ac6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "297656a7_111a68bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-30T22:39:38Z",
+      "side": 1,
+      "message": "If then, I\u0027d add a separate go into each of the folders to indicate the intention clearly. With the current patchset, it\u0027s not super easy to determine whether a given package has imported the crbug module or not.\n\nCan we add \"safedsget.go\" in each of the folders, instead?\n\n--------------------\nAlso, it\u0027d be nice to copy\u0026paste your answer into the description.",
+      "parentUuid": "f1ee7e40_fd6fd06c",
+      "revId": "e7f77275f46bc5e1396c03217d95e5c745205ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7c9f17_8b026c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-30T22:39:38Z",
+      "side": 1,
+      "message": "LGTM % a recommendation",
+      "revId": "e7f77275f46bc5e1396c03217d95e5c745205ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
