@@ -52,6 +52,24 @@
       "parentUuid": "56f3cfc0_bb49bbce",
       "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfdaae55_5817c4e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-30T06:54:30Z",
+      "side": 1,
+      "message": "updated the layout\nhttps://screenshot.googleplex.com/A8DqYZFq8bjdVic.png\nWDYT?\nIn the future, if we have more fields in failure reason, we could add to the grey box. Even with some colour/highlights. But that probably won\u0027t work well if there are items we want to hide (behind an expandable entry.)",
+      "parentUuid": "80b1b1af_1af60f97",
+      "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
