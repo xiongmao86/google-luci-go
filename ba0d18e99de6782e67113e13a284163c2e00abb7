@@ -34,6 +34,24 @@
       "parentUuid": "3e82fc2a_8fbac569",
       "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b1b1af_1af60f97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-30T05:39:14Z",
+      "side": 1,
+      "message": "Thanks weiweilin@ for putting this together!\n\nRe: Matthew\u0027s comments. We could also consider putting a label above the logs (and/or failure reason?) to describe what we are showing. It will detract from information density but it should at least be clear then.",
+      "parentUuid": "56f3cfc0_bb49bbce",
+      "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
