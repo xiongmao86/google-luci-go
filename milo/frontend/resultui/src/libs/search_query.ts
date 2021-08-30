@@ -100,9 +100,9 @@ export function parseSearchQuery(searchQuery: string): TestVariantFilter {
         if (!match) {
           throw new Error(`invalid duration range: ${value}`);
         }
-        const [, minDurationStr, maxDurationStr] = match;
-        const minDuration = Number(minDurationStr) * 1000;
-        const maxDuration = maxDurationStr ? Number(maxDurationStr) * 1000 : Infinity;
+        const [, minTimeStr, maxTimeStr] = match;
+        const minTime = Number(minTimeStr) * 1000;
+        const maxTime = maxTimeStr ? Number(maxTimeStr) * 1000 : Infinity;
         return (v: TestVariant) =>
           negate ===
           !v.results?.some((r) => {
@@ -110,7 +110,7 @@ export function parseSearchQuery(searchQuery: string): TestVariantFilter {
               return false;
             }
             const durationMs = parseProtoDuration(r.result.duration);
-            return durationMs >= minDuration && durationMs <= maxDuration;
+            return durationMs >= minTime && durationMs <= maxTime;
           });
       }
       default: {
