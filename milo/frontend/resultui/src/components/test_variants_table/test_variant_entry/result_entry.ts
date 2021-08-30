@@ -136,13 +136,21 @@ export class ResultEntryElement extends MobxLitElement {
     };
   }
 
+  private renderFailureReason() {
+    const errMsg = this.testResult.failureReason?.primaryErrorMessage;
+    if (!errMsg) {
+      return html``;
+    }
+    return html`<pre id="failure-reason" class="info-block">${'Failure Reason:\n' + errMsg}</pre>`;
+  }
+
   private renderSummaryHtml() {
     if (!this.testResult.summaryHtml) {
       return html``;
     }
 
     return html`
-      <div id="summary-html">
+      <div id="summary-html" class="info-block">
         <milo-artifact-provider
           .artifacts=${this.artifactsMapping}
           .finalized=${this.invArtifacts$.state !== PENDING && this.resultArtifacts$.state !== PENDING}
@@ -240,8 +248,9 @@ export class ResultEntryElement extends MobxLitElement {
     if (!this.shouldRenderContent) {
       return html``;
     }
+
     return html`
-      ${this.renderSummaryHtml()}
+      ${this.renderFailureReason()}${this.renderSummaryHtml()}
       ${this.textDiffArtifact &&
       html` <milo-text-diff-artifact .artifact=${this.textDiffArtifact}> </milo-text-diff-artifact> `}
       ${this.imageDiffArtifactGroup.diff &&
@@ -310,15 +319,26 @@ export class ResultEntryElement extends MobxLitElement {
         overflow: hidden;
       }
 
-      #summary-html {
+      .info-block {
         background-color: var(--block-background-color);
         padding: 5px;
       }
-      #summary-html pre {
+
+      pre {
         margin: 0;
         font-size: 12px;
         white-space: pre-wrap;
         overflow-wrap: break-word;
+      }
+
+      #summary-html:not(:first-child) {
+        margin-top: 5px;
+      }
+      #summary-html p:first-child {
+        margin-top: 0;
+      }
+      #summary-html p:last-child {
+        margin-bottom: 0;
       }
 
       .kv-key::after {
