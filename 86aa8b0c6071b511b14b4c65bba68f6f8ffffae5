@@ -63,6 +63,30 @@
       },
       "revId": "86aa8b0c6071b511b14b4c65bba68f6f8ffffae5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4237025_ec8e6a05",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-30T22:35:21Z",
+      "side": 1,
+      "message": "-untracked -install-mode\u003dcopy looks more readable to me than -flat-one-off",
+      "parentUuid": "a1ec6d06_5839f53f",
+      "range": {
+        "startLine": 1372,
+        "startChar": 29,
+        "endLine": 1372,
+        "endChar": 33
+      },
+      "revId": "86aa8b0c6071b511b14b4c65bba68f6f8ffffae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
