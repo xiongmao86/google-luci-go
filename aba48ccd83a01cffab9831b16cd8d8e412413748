@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9593f6_df4ccbb6",
+        "filename": "auth_service/impl/servers/accounts/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-30T20:01:54Z",
+      "side": 1,
+      "message": "The primary documentation for gRPC/pRPC methods is in the *.proto file and yes, it should document possible errors there (e.g. https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cipd/api/cipd/v1/repo.proto#258).\n\nBut GetSelf doesn\u0027t return any errors.",
+      "parentUuid": "9ee41c98_27fd48d2",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 51
+      },
+      "revId": "aba48ccd83a01cffab9831b16cd8d8e412413748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc4587c6_080e3045",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9985e082_7c85ef46",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-30T20:01:54Z",
+      "side": 1,
+      "message": "Yes, it will be an interceptor that calls auth.IsMember.\n\nsrv.PRPC.AccessControl is for CORS (it is named after Access-Control-* headers involved in the CORS protocol, see e.g. https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Origin).",
+      "parentUuid": "efc2e3b0_6a821fa4",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "aba48ccd83a01cffab9831b16cd8d8e412413748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "446125e1_a1b5f33c",
@@ -101,6 +149,30 @@
       "writtenOn": "2021-08-30T18:33:54Z",
       "side": 1,
       "message": "nit : instead of ;",
+      "range": {
+        "startLine": 70,
+        "startChar": 13,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "aba48ccd83a01cffab9831b16cd8d8e412413748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eafc48a_6dfb9a5a",
+        "filename": "auth_service/services/frontend/static/js/api.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-30T20:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "446125e1_a1b5f33c",
       "range": {
         "startLine": 70,
         "startChar": 13,
