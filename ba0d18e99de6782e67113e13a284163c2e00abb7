@@ -16,6 +16,24 @@
       "message": "Not sure if this is the best place for displaying failure reasons. Please let me know what you think.\n\nScreenshot: https://screenshot.googleplex.com/8PZ74KExZnMGoz5.png\n\n",
       "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56f3cfc0_bb49bbce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-30T03:54:21Z",
+      "side": 1,
+      "message": "I think the place makes sense, however currently it looks too much like it is just part of the log.\n\nI think it needs some sort of visual distinction, although I\u0027m not sure what would be best.\n\nperhaps instead of the hr you could split into different grey boxes, with some white in between?  That would clearly visually separate the two.\n\nA tooltip or some de-emphasized label letting people know where that is coming from would be good too.\n\nIt\u0027s also worth thinking about how this might look if we start adding more fields to failure reason, eg. stack traces, process crashes, etc.  Not that we need to design it up front, but I think that without clear separation it is going to get very confusing.",
+      "parentUuid": "3e82fc2a_8fbac569",
+      "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

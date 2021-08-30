@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3c9d20_3d5cecda",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/test_variant_entry/result_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-30T03:54:21Z",
+      "side": 1,
+      "message": "nit: newline?",
+      "range": {
+        "startLine": 145,
+        "startChar": 50,
+        "endLine": 145,
+        "endChar": 52
+      },
+      "revId": "f60bdc20805abd33db39385b065228510021daa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b0c1d1_e0d01d74",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/test_variant_entry/result_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-30T03:54:21Z",
+      "side": 1,
+      "message": "This ID doesn\u0027t exist?",
+      "range": {
+        "startLine": 318,
+        "startChar": 6,
+        "endLine": 318,
+        "endChar": 21
+      },
+      "revId": "f60bdc20805abd33db39385b065228510021daa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
