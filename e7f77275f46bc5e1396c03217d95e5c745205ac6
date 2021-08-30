@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1432906a_0b927c43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-30T19:13:07Z",
+      "side": 1,
+      "message": "how did you determine what files should import crbug1242998safeget and what doesn\u0027t have to?\n\nFor example, why safeget was added in [1], but not in [2]?\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/logdog/appengine/coordinator/flex/logs/http.go;l\u003d246\n[2]: https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/logdog/appengine/coordinator/flex/logs/query.go;l\u003d113\n\n\n\n",
+      "revId": "e7f77275f46bc5e1396c03217d95e5c745205ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
