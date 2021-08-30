@@ -88,6 +88,24 @@
       "parentUuid": "bfdaae55_5817c4e2",
       "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74adcf12_de2ed4c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-30T07:36:27Z",
+      "side": 1,
+      "message": "On an unrelated point... the failure reasons for the test in your screenshot does not line up with the logs. I wonder what is going on there?\nI assume this is some sort of import glitch.",
+      "parentUuid": "01bc75b1_b8f5020b",
+      "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
