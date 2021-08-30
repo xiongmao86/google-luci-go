@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5a6251_c0639a07",
+        "filename": "milo/frontend/resultui/src/libs/search_query.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-30T03:36:07Z",
+      "side": 1,
+      "message": "This syntax has the unfortunate representation of values larger than some value being:\n\nduration:-PT60S\n\nwhich to me looks like a negative number.",
+      "range": {
+        "startLine": 99,
+        "startChar": 35,
+        "endLine": 99,
+        "endChar": 48
+      },
+      "revId": "866ea6831bd32360f7a7f5ce54e5d121e705a81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1502dadd_390129e6",
+        "filename": "milo/frontend/resultui/src/libs/search_query.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-30T03:36:07Z",
+      "side": 1,
+      "message": "Is the feature you are replacing using ISO format for durations?\n\nIt doesn\u0027t seem like a good match for the problem domain, given our longest test durations are measured in hours.\n\nI have also never seen this ISO format before, is it common knowledge?\n\nwould a simple (floating point) number of seconds work?  It seems a lot more intuitive to me, since we would typically be searching say all tests longer than 60 seconds.",
+      "range": {
+        "startLine": 104,
+        "startChar": 33,
+        "endLine": 104,
+        "endChar": 40
+      },
+      "revId": "866ea6831bd32360f7a7f5ce54e5d121e705a81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9a1f30_44888806",
+        "filename": "milo/frontend/resultui/src/libs/search_query.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-30T03:36:07Z",
+      "side": 1,
+      "message": "not that important: Is there any way to look for results that don\u0027t have a duration set?",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 27
+      },
+      "revId": "866ea6831bd32360f7a7f5ce54e5d121e705a81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5eab1c_157db794",
+        "filename": "milo/frontend/resultui/src/libs/search_query.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-30T03:36:07Z",
+      "side": 1,
+      "message": "Can we at least mention that durations are ISO8601 durations?",
+      "range": {
+        "startLine": 255,
+        "startChar": 89,
+        "endLine": 255,
+        "endChar": 94
+      },
+      "revId": "866ea6831bd32360f7a7f5ce54e5d121e705a81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
