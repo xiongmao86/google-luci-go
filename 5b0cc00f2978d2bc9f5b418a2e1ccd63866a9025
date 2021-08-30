@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7986e0fe_88b38b22",
+        "filename": "milo/frontend/resultui/src/libs/search_query.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-30T03:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35489bfc_3004c38e",
+      "range": {
+        "startLine": 87,
+        "startChar": 14,
+        "endLine": 87,
+        "endChar": 32
+      },
+      "revId": "5b0cc00f2978d2bc9f5b418a2e1ccd63866a9025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "298af275_0d175f39",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "079b2484_888ec1ea",
+        "filename": "milo/frontend/resultui/src/libs/search_query.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-30T03:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "298af275_0d175f39",
+      "range": {
+        "startLine": 88,
+        "startChar": 15,
+        "endLine": 92,
+        "endChar": 112
+      },
+      "revId": "5b0cc00f2978d2bc9f5b418a2e1ccd63866a9025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae47ccef_97b638a9",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-30T02:54:09Z",
       "side": 1,
       "message": "tag",
+      "range": {
+        "startLine": 138,
+        "startChar": 63,
+        "endLine": 138,
+        "endChar": 70
+      },
+      "revId": "5b0cc00f2978d2bc9f5b418a2e1ccd63866a9025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc6a1d08_1447d761",
+        "filename": "milo/frontend/resultui/src/libs/search_query.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-30T03:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae47ccef_97b638a9",
       "range": {
         "startLine": 138,
         "startChar": 63,
