@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35489bfc_3004c38e",
+        "filename": "milo/frontend/resultui/src/libs/search_query.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-30T02:54:09Z",
+      "side": 1,
+      "message": "nit: use non-capturing groups in the regex instead?",
+      "range": {
+        "startLine": 87,
+        "startChar": 14,
+        "endLine": 87,
+        "endChar": 32
+      },
+      "revId": "5b0cc00f2978d2bc9f5b418a2e1ccd63866a9025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "298af275_0d175f39",
+        "filename": "milo/frontend/resultui/src/libs/search_query.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-30T02:54:09Z",
+      "side": 1,
+      "message": "This code is pretty hard to read.  Can you at least break the ternary into an if/else?",
+      "range": {
+        "startLine": 88,
+        "startChar": 15,
+        "endLine": 92,
+        "endChar": 112
+      },
+      "revId": "5b0cc00f2978d2bc9f5b418a2e1ccd63866a9025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae47ccef_97b638a9",
+        "filename": "milo/frontend/resultui/src/libs/search_query.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-30T02:54:09Z",
+      "side": 1,
+      "message": "tag",
+      "range": {
+        "startLine": 138,
+        "startChar": 63,
+        "endLine": 138,
+        "endChar": 70
+      },
+      "revId": "5b0cc00f2978d2bc9f5b418a2e1ccd63866a9025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
