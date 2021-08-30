@@ -69,6 +69,24 @@
       "message": "LGTM % a recommendation",
       "revId": "e7f77275f46bc5e1396c03217d95e5c745205ac6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf89416_7ae3c3d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-30T23:53:53Z",
+      "side": 1,
+      "message": "whether individual *package* has imported it doesn\u0027t matter, only in its tests, and it\u0027s clear based on whether warning is emitted or not (though only in -verbose mode or on failure)\n\nThe crbugXXXX in package name is meant to explain the intent.\n\nAdded description.",
+      "parentUuid": "297656a7_111a68bc",
+      "revId": "e7f77275f46bc5e1396c03217d95e5c745205ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
