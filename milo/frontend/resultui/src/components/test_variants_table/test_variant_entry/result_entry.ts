@@ -136,19 +136,23 @@ export class ResultEntryElement extends MobxLitElement {
     };
   }
 
-  private renderSummaryHtml() {
-    if (!this.testResult.summaryHtml) {
-      return html``;
-    }
+  private renderSummary() {
+    const errMsg = this.testResult.failureReason?.primaryErrorMessage;
+    const summaryHtml = this.testResult.summaryHtml;
 
     return html`
-      <div id="summary-html">
-        <milo-artifact-provider
-          .artifacts=${this.artifactsMapping}
-          .finalized=${this.invArtifacts$.state !== PENDING && this.resultArtifacts$.state !== PENDING}
-        >
-          ${sanitizeHTML(this.testResult.summaryHtml)}
-        </milo-artifact-provider>
+      <div id="summary">
+        ${errMsg ? html`<pre>${errMsg}</pre>` : ''}${errMsg && summaryHtml ? html`<hr />` : ''}
+        ${summaryHtml
+          ? html`
+              <milo-artifact-provider
+                .artifacts=${this.artifactsMapping}
+                .finalized=${this.invArtifacts$.state !== PENDING && this.resultArtifacts$.state !== PENDING}
+              >
+                ${sanitizeHTML(summaryHtml)}
+              </milo-artifact-provider>
+            `
+          : ''}
       </div>
     `;
   }
@@ -240,8 +244,9 @@ export class ResultEntryElement extends MobxLitElement {
     if (!this.shouldRenderContent) {
       return html``;
     }
+
     return html`
-      ${this.renderSummaryHtml()}
+      ${this.renderSummary()}
       ${this.textDiffArtifact &&
       html` <milo-text-diff-artifact .artifact=${this.textDiffArtifact}> </milo-text-diff-artifact> `}
       ${this.imageDiffArtifactGroup.diff &&
@@ -310,15 +315,31 @@ export class ResultEntryElement extends MobxLitElement {
         overflow: hidden;
       }
 
-      #summary-html {
+      #failure-reason {
         background-color: var(--block-background-color);
         padding: 5px;
       }
-      #summary-html pre {
+
+      #summary {
+        background-color: var(--block-background-color);
+        padding: 5px;
+      }
+      #summary pre {
         margin: 0;
         font-size: 12px;
         white-space: pre-wrap;
         overflow-wrap: break-word;
+      }
+      #summary hr {
+        height: 1px;
+        border: 0;
+        border-top: 1px solid var(--divider-color);
+      }
+      #summary p:first-child {
+        margin-top: 0;
+      }
+      #summary p:last-child {
+        margin-bottom: 0;
       }
 
       .kv-key::after {
