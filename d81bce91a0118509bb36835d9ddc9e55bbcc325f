@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f800e07d_a673e9cb",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-31T21:35:57Z",
+      "side": 1,
+      "message": "ListGroupsResponse",
+      "range": {
+        "startLine": 27,
+        "startChar": 48,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f2c57f_814b60bb",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-31T21:35:57Z",
+      "side": 1,
+      "message": "ListGroups, see https://google.aip.dev/132 (and other AIPs under \"Standard methods\" group). We don\u0027t need to follow them zealously, but we try to adhere to recommendations that are easy to implement (and naming methods correctly are easy to implement).",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c103f6_9e7861a2",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-31T21:35:57Z",
+      "side": 1,
+      "message": "\"user:*@example.com\"",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 75
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55dec105_ace0cf40",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-31T21:35:57Z",
+      "side": 1,
+      "message": "\"another-group-0\", \"another-group-1\"\n\nmdb/* is very specific",
+      "range": {
+        "startLine": 41,
+        "startChar": 52,
+        "endLine": 41,
+        "endChar": 74
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a97560_eb63423f",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-31T21:35:57Z",
+      "side": 1,
+      "message": "IMO just `nested`, there\u0027s no good reason to have different field names in protos and in the model. It will just cause confusion.",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99b66c3_acbdf0f0",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-31T21:35:57Z",
+      "side": 1,
+      "message": "please separate third party imports into its own import group, after stdlib imports, before go.chromium.org imports.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 53
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390ddcd4_462bfff8",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-31T21:35:57Z",
+      "side": 1,
+      "message": "Errors must never be ignored like that. Unlike other languages, Go has no exceptions. So if an error is ignored, and some random shit happens (e.g. timeout when calling the datastore), the user would get a successful response, but with an empty list of groups \n\nIn that case codes.Internal is appropriate:\n\n  groups, err :\u003d ...\n  if err !\u003d nil {\n    return nil, status.Errorf(codes.Internal, \"failed to fetch groups: %s\", err)\n  }\n  ...",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf128f5_eb0972ab",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-31T21:35:57Z",
+      "side": 1,
+      "message": "You know the size of the array in advance, it is more efficient to preallocate it:\n\n  groupList :\u003d make([]*rpcpb.AuthGroup, len(groups))\n  for idx, entity :\u003d range groups {\n    groupList[idx] \u003d entity.ToProto()\n  }",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d14aee95_6d00e2e5",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-31T21:35:57Z",
+      "side": 1,
+      "message": "this should be a ToProto() method in the model.AuthGroup struct. It will be needed in other RPCs too.",
+      "range": {
+        "startLine": 38,
+        "startChar": 40,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

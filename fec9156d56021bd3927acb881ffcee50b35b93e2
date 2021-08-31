@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c675384_d7ad4cd8",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-31T21:35:57Z",
+      "side": 0,
+      "message": "any particular reason you are deleting new lines in random places? They were put there for better readability. In particular a new line between top-level function is *very* common in Go.",
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
