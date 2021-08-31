@@ -48,6 +48,14 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st commonpb.Ru
 
 	rs.Run.Status = st
 	rs.Run.EndTime = clock.Now(ctx).UTC()
+	rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+		Kind: &run.LogEntry_RunEnded_{
+			RunEnded: &run.LogEntry_RunEnded{
+				Failed:  st != commonpb.Run_SUCCEEDED,
+				Message: st.String(),
+			},
+		},
+	})
 	rid := rs.Run.ID
 
 	return eventbox.Chain(
