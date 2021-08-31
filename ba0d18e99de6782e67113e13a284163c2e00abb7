@@ -106,6 +106,24 @@
       "parentUuid": "01bc75b1_b8f5020b",
       "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b15289_ff453794",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-31T02:31:20Z",
+      "side": 1,
+      "message": "How about this?\nhttps://screenshot.googleplex.com/3qKEy2ijr7VuYj4.png\n\n\u003e the failure reasons for the test in your screenshot does not line up with the logs. I wonder what is going on there\n\nthat\u0027s just mock data I used to get the screenshot. I haven\u0027t sent the CL to make QueryTestVariants RPC return failure reason yet.",
+      "parentUuid": "74adcf12_de2ed4c5",
+      "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
