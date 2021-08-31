@@ -22,6 +22,30 @@
       },
       "revId": "26811ab8ed5b01d4f6947016bac87a3ad18f6539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00486d3b_e7cf205d",
+        "filename": "common/tsmon/monitor/serialize.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1433084
+      },
+      "writtenOn": "2021-08-31T01:09:22Z",
+      "side": 1,
+      "message": "No, no until cproto can compile google.protobuf.Timestamp.\n\nts_mon_proto.Timestamp !\u003d google.protobuf.Timestamp\n\nI\u0027m planning to move us to google.protobuf.Timestamp eventually, but want to get this change out first.",
+      "parentUuid": "f5b8a351_3bdbaa07",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 1
+      },
+      "revId": "26811ab8ed5b01d4f6947016bac87a3ad18f6539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
