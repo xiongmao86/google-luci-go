@@ -46,6 +46,30 @@
       },
       "revId": "26811ab8ed5b01d4f6947016bac87a3ad18f6539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "829653fc_c36cafd1",
+        "filename": "common/tsmon/monitor/serialize.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-31T02:18:00Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t realize pb.Timestamp was tsmon\u0027s own. Thanks for that clarification",
+      "parentUuid": "00486d3b_e7cf205d",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 1
+      },
+      "revId": "26811ab8ed5b01d4f6947016bac87a3ad18f6539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
