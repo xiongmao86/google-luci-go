@@ -142,6 +142,12 @@ message LogEntry {
     Waitlisted waitlisted = 9;
     // The run is current on the queue.
     AcquiredSubmitQueue acquired_submit_queue = 10;
+    ReleasedSubmitQueue released_submit_queue = 11;
+    // CL(s) (failed/succeeded) submission.
+    CLSubmitted cl_submitted = 12;
+    // Submission failed transiently and will be retried.
+    SubmissionFailure submission_failure = 13;
+    RunEnded run_ended = 14;
   }
 
   message Created {
@@ -171,6 +177,20 @@ message LogEntry {
   message Waitlisted{
   }
   message AcquiredSubmitQueue{
+  }
+  message ReleasedSubmitQueue{
+  }
+  message CLSubmitted{
+    bool failed = 1;
+    string message = 2;
+  }
+  message SubmissionFailure{
+    bool transient = 1;
+    string message = 2;
+  }
+  message RunEnded{
+    bool failed = 1;
+    string message = 2;
   }
 }
 

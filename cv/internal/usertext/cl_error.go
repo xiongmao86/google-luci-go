@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/cv/internal/run/eventpb"
 )
 
 // SFormatCLErrors is the same as FormatCLErrors but returns a string.
@@ -60,6 +61,28 @@ func SFormatCLError(ctx context.Context, reason *changelist.CLError, cl *changel
 		return "", err
 	}
 	return sb.String(), nil
+}
+
+// SFormatCLSubmissionFailures returns a string with the messages for cl submission failures.
+func SFormatCLSubmissionFailures(ctx context.Context, fs *eventpb.SubmissionCompleted_CLSubmissionFailures) (string, error) {
+	var sb strings.Builder
+	for i, f := range fs.GetFailures() {
+		if i > 0 {
+			sb.WriteRune('\n')
+		}
+		if err := FormatCLSubmissionFailure(ctx, f, &sb); err != nil {
+			return "", err
+		}
+	}
+	return sb.String(), nil
+}
+
+// FormatCLSubmissionFailure
+func FormatCLSubmissionFailure(ctx context.Context, f *eventpb.SubmissionCompleted_CLSubmissionFailure, sb *strings.Builder) error {
+	return tmplCLSubmissionFailed.Execute(sb, map[string]interface{}{
+		"CLId":    f.GetClid(),
+		"Message": f.GetMessage(),
+	})
 }
 
 // FormatCLError formats 1 CL error by writing it into strings.Builder.
@@ -264,4 +287,8 @@ var tmplReusedTrigger = tmplMust(`
 This may happens in rare circumstances such as moving a Gerrit Change to a new branch, abandoning & restoring the CL during an ongoing CQ Run, or when different users vote differently on a CQ label.
 
 Please re-trigger the CQ if neccessary.
+`)
+
+var tmplCLSubmissionFailed = tmplMust(`
+CL {{.CLId}} failed due to "{{.Message}}
 `)
