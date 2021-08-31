@@ -124,6 +124,24 @@
       "parentUuid": "74adcf12_de2ed4c5",
       "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2940a3dc_eea5cff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-31T04:04:02Z",
+      "side": 1,
+      "message": "Screenshot looks great to me!\n\n\u003e that\u0027s just mock data I used to get the screenshot.\nGreat, nothing for us to look into then.",
+      "parentUuid": "29b15289_ff453794",
+      "revId": "ba0d18e99de6782e67113e13a284163c2e00abb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
