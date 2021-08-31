@@ -39,6 +39,69 @@
       },
       "revId": "67700d504c7c9efa6bf51d0967f16c3bbb120f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d252420e_e0b289ad",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-31T05:05:39Z",
+      "side": 1,
+      "message": "This doesn\u0027t exist today and probably won\u0027t come into existence before long. I would just remove this in the public proto and only keeps `This is the timestamp of the last vote on a Gerrit CL that triggers this Run.`\n\nAlso, I realized that this doc is confusing, it should be the latest triggering timestamp of all involved CLs. Can you also change the doc for Run Entity?",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 66
+      },
+      "revId": "67700d504c7c9efa6bf51d0967f16c3bbb120f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ec4256_ba8a32e5",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-31T05:05:39Z",
+      "side": 1,
+      "message": "This key is actually internal to CV because it is in the format of `hash/name`[1]. The hash computation is scoped to CV and we have customized way to name a config group if name is missing. With that saying, it\u0027s not possible to use this key to reference a ConfigGroup stored in LUCI Config.\n\nIf we really need this info in the API, I propose to break it down to two fields, `config_revision` and `config_group_index` so that the config group is reachable in LUCI Config without those info. `config_revision` is the git_revision [2] and `config_group_index` is the index of this config group in the Project config (probably till we make config group name a mandate). \n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/configs/prjcfg/store.go;l\u003d133-141;drc\u003d098e85acfec8c924b57cd72b7cede4e56d5d8a36\n[2]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/configs/prjcfg/store.go;l\u003d117-118;drc\u003d098e85acfec8c924b57cd72b7cede4e56d5d8a36",
+      "revId": "67700d504c7c9efa6bf51d0967f16c3bbb120f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "567257e0_8c4b5270",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-31T05:05:39Z",
+      "side": 1,
+      "message": "For the same reason above, this should be repeated string and each string is external ID of a CL. I don\u0027t think we ever want to leak internal CLID to public.",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 26
+      },
+      "revId": "67700d504c7c9efa6bf51d0967f16c3bbb120f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
