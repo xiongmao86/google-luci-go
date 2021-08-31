@@ -1368,6 +1368,15 @@ For the full syntax of the ensure file, see:
 			c.registerBaseFlags()
 			c.clientOptions.registerFlags(&c.Flags, params, withRootDir, withMaxThreads)
 			c.ensureFileOptions.registerFlags(&c.Flags, withEnsureOutFlag, withLegacyListFlag)
+
+			c.Flags.BoolVar(&c.untracked, "untracked", false,
+				"If specified, will remove the CIPD metadata directory at the conclusion of the "+
+					"operation. Must be specified in conjunction with install-mode=copy. "+
+					"The resulting folder cannot be used for additional ensure calls.")
+
+			c.Flags.Var(&c.installMode, "install-mode",
+				"Overrides how all packages should be installed: \"copy\" or \"symlink\".")
+
 			return c
 		},
 	}
@@ -1377,6 +1386,9 @@ type ensureRun struct {
 	cipdSubcommand
 	clientOptions
 	ensureFileOptions
+
+	untracked   bool
+	installMode pkg.InstallMode
 }
 
 func (c *ensureRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -1390,11 +1402,54 @@ func (c *ensureRun) Run(a subcommands.Application, args []string, env subcommand
 		return c.done(nil, err)
 	}
 
-	pins, _, err := ensurePackages(ctx, ef, c.ensureFileOut, false, c.clientOptions)
+	if c.untracked {
+		if c.installMode != pkg.InstallModeCopy {
+			logging.Errorf(ctx, "untracked requires install-mode=copy")
+			return 1
+		}
+
+		defer func() {
+			logging.Infof(ctx, "Removing cipd metadata")
+			fsystem := fs.NewFileSystem(c.rootDir, "")
+			ssd, err := fsystem.RootRelToAbs(fs.SiteServiceDir)
+			if err != nil {
+				logging.Errorf(ctx, "unable to resolve service dir: %s", err)
+			} else {
+				if err := fsystem.EnsureDirectoryGone(ctx, ssd); err != nil {
+					logging.Errorf(ctx, "unable to purge service dir: %s", err)
+				}
+			}
+		}()
+	}
+
+	pins, _, err := ensurePackages(ctx, ef, c.ensureFileOut, c.clientOptions, cipd.EnsureOptions{
+		OverrideInstallMode: c.installMode,
+	})
 	return c.done(pins, err)
 }
 
-func ensurePackages(ctx context.Context, ef *ensure.File, ensureFileOut string, dryRun bool, clientOpts clientOptions) (common.PinSliceBySubdir, cipd.ActionMap, error) {
+func isEmptyOrDNE(path string) (bool, error) {
+	path, err := filepath.Abs(path)
+	if err != nil {
+		return false, err
+	}
+
+	file, err := os.Open(path)
+	switch {
+	case os.IsNotExist(err):
+		return true, nil
+	case err != nil:
+		return false, err
+	}
+
+	names, err := file.Readdirnames(1)
+	if err != nil {
+		return false, err
+	}
+	return len(names) == 0, nil
+}
+
+func ensurePackages(ctx context.Context, ef *ensure.File, ensureFileOut string, clientOpts clientOptions, eopt cipd.EnsureOptions) (common.PinSliceBySubdir, cipd.ActionMap, error) {
 	client, err := clientOpts.makeCIPDClient(ctx)
 	if err != nil {
 		return nil, nil, err
@@ -1410,10 +1465,12 @@ func ensurePackages(ctx context.Context, ef *ensure.File, ensureFileOut string, 
 		return nil, nil, err
 	}
 
-	actions, err := client.EnsurePackages(ctx, resolved.PackagesBySubdir, &cipd.EnsureOptions{
-		Paranoia: resolved.ParanoidMode,
-		DryRun:   dryRun,
-	})
+	eopt.Paranoia = resolved.ParanoidMode
+	if eopt.Paranoia == cipd.NotParanoid && eopt.OverrideInstallMode != "" {
+		eopt.Paranoia = cipd.CheckPresence
+	}
+
+	actions, err := client.EnsurePackages(ctx, resolved.PackagesBySubdir, &eopt)
 	if err != nil {
 		return nil, actions, err
 	}
@@ -1588,7 +1645,9 @@ func (c *checkUpdatesRun) Run(a subcommands.Application, args []string, env subc
 		return 0 // on fatal errors ask puppet to run 'ensure' for real
 	}
 
-	_, actions, err := ensurePackages(ctx, ef, "", true, c.clientOptions)
+	_, actions, err := ensurePackages(ctx, ef, "", c.clientOptions, cipd.EnsureOptions{
+		DryRun: true,
+	})
 	if err != nil {
 		ret := c.done(actions, err)
 		if transient.Tag.In(err) {
@@ -2625,7 +2684,7 @@ func deployInstanceFile(ctx context.Context, root, instanceFile string, hashAlgo
 
 	// TODO(iannucci): add subdir arg to deployRun
 
-	return d.DeployInstance(ctx, "", inst, maxThreads)
+	return d.DeployInstance(ctx, "", inst, "", maxThreads)
 }
 
 ////////////////////////////////////////////////////////////////////////////////
