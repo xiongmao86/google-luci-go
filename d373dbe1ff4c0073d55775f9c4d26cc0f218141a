@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "705a0033_d687ef14",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-31T16:34:08Z",
+      "side": 1,
+      "message": "I thought our conclusion from discussion in chat was to avoid adding *mode* to v1 api. Instead, we\u0027d offer v0/ (experimental) API for flakiness service.\n\nThis code modifies v1.Run \u003d\u003d something we\u0027ll commit to. Why add experimental field here? Personally, I\u0027d rather have a copy-pasta of this entire .proto into v0/ folder.",
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c22654c_0bf07e95",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-31T16:34:08Z",
+      "side": 1,
+      "message": "was",
+      "range": {
+        "startLine": 106,
+        "startChar": 26,
+        "endLine": 106,
+        "endChar": 27
+      },
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bab6798_7b868272",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-31T16:34:08Z",
+      "side": 1,
+      "message": "s/that the Run/when the Run/",
+      "range": {
+        "startLine": 108,
+        "startChar": 14,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843bd8fa_8ffb4e13",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-31T16:34:08Z",
+      "side": 1,
+      "message": "last",
+      "range": {
+        "startLine": 108,
+        "startChar": 30,
+        "endLine": 108,
+        "endChar": 31
+      },
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9d7142_bdd18326",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-31T16:34:08Z",
+      "side": 1,
+      "message": "was",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 27
+      },
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e5c1fc_f13f46f0",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-31T16:34:08Z",
+      "side": 1,
+      "message": "unlike run/model.go, this is a public doc, so we should explain what \"owner of the CL\" means. How about:\n\n\u003d\u003d\u003d\nOwner of the Run.\n\nFor a single-CL Run, this is the preferred email of the owner of the Gerrit CL (whoever authenticated to Gerrit to upload the first patchset of the CL).\nNote that Gerrit CL owner may differ from author and committer encoded in the Git commit. Also, depending on Gerrit configuration, later patchsets could be uploaded by different accounts to that of the CL owner.\n\nFor a multi-CL Run, this is the owner of the Gerrit CL which has the latest triggering timestamp (e.g. latest CQ+2 vote).\n\u003d\u003d\u003d",
+      "range": {
+        "startLine": 115,
+        "startChar": 34,
+        "endLine": 115,
+        "endChar": 50
+      },
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea01d1f8_d5425e04",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-31T16:34:08Z",
+      "side": 1,
+      "message": "meta: this probably deserves a doc if we are talking about *v1* level API. For *v0*, I don\u0027t care if you just make them all in BBv1-like format (see below).\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n0. To preserve our generality (I still think Github integration is a reasonable project), I think the resource-like string is a quite nice for us.\n1. But, CLs aren\u0027t the resource of the CV.  The \"projects/...\" prefix doesn\u0027t apply here.\n2. Our customers actually need to understand which Gerrit CL(s) CV worked with here. Also, they usually want patchset number (see Buildbucket\u0027s GerritChange)\n\n\n\nOverall, I can\u0027t decide between two diff approaches, essentially the BB V1 vs V2:\n\nBB V1-like (see \"buildset\" in BB v1 docs and in CQDaemon):\n\"changelists/$kind/$host/\u003c$kind specific format\u003e\",\nand when $kind\u003d\"gerrit\":\n\"changelists/gerrit/$host/$number/$patchset\"\nFor example,\n\"changelists/gerrit/chromium-review.googlesource.com/3132162/2\" for this CL/PS.\n\n\nBB V2-like (see GerritChanges in BB V2 protos)\nmessage RunCL {\n  kind oneof {\n     GerritChange {\n       host\n       number\n       patchset\n       // and can be extended to also emit \n       //   project\n       //   earliest_equivalent_patchset\n       // and maybe other fields.\n     }\n  }\n}\n\n\n\u003d\u003d\u003d\n\nBBV2-like:\n  ++ nicer when working with data in BQ.\n  +  no manual parsing required\n  -  cumbersome oneof + Go protos\n  -- need to worry about visibility of some fields (e.g. \"project\")\nBBV1-like:\n  ++ less likely to leak anything\n  +  easy to construct\n  -  requires manual parsing.\n  -- ditto, but cumbersome in BQ\n  ?? suggests CLs are CV resources\n     in my go/luci-cv-acls doc I\u0027m considering actually declaring this... and then expecting project to set up consistent read ACLs on their actual Gerrit CLs and CV CLs.",
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
