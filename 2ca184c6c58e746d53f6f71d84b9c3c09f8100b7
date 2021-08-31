@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ce2f0a_faec0c5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-31T03:06:26Z",
+      "side": 1,
+      "message": "PTAL. I broke my brain a little bit writing this. I have a feeling I\u0027m doing something wrong, since it should be simpler.",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4aa1164_0bbc41e2",
+        "filename": "common/proto/structmask/structmask_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-31T03:06:26Z",
+      "side": 1,
+      "message": "please verify test cases carefully, maybe I misunderstanding some basics...",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
