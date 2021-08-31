@@ -18,6 +18,8 @@ package cv.common.v1;
 
 option go_package = "go.chromium.org/luci/cv/api/common/v1;commonpb";
 
+import "google/protobuf/timestamp.proto";
+
 // Run includes the high-level information about a CV Run.
 message Run {
   // Next tag: 4.
@@ -68,7 +70,7 @@ message Run {
     CANCELLED = 67;
   }
 
-  // The unqiue ID of the Run.
+  // ID of the Run.
   //
   // The format of an ID is "projects/$luci-project/runs/$id", where
   // - luci-project is the name of the LUCI project the Run belongs to
@@ -78,4 +80,49 @@ message Run {
   Status status = 2;
   // eversion is the entity version, which is monotonically increasing.
   int64 eversion = 3;
+
+  // Mode dictates the behavior of the Run.
+  //
+  // WARNING: this field is an experimental and the format or valid
+  // sets of values in this field may change in the future w/o a notice.
+  // Use this field at your own risk.
+  //
+  // As of Aug 27, 2021, the possible values include
+  // - FULL_RUN
+  // - DRY_RUN
+  // - QUICK_DRY_RUN
+  //
+  // If the mode is FULL_RUN, the Run triggers TryJobs and then submits the CL
+  // if they succeeded.
+  // If the mode is DRY_RUN, the Run trigger TryJobs w/o submission.
+  // If the mode is QUICK_DRY_RUN, the Run triggers a different, usually
+  // smaller/faster, set of TryJobs.
+  string mode = 4;
+
+  // Time that the Run was created.
+  //
+  // For API triggered Run, this is when CV processes the request.
+  // For non-API triggered Run, this is the timestamp of the last vote on
+  // a Gerrit CL that triggers this Run.
+  google.protobuf.Timestamp create_time = 5;
+  // The time that the Run started.
+  google.protobuf.Timestamp start_time = 6;
+  // The time that the Run was updated.
+  google.protobuf.Timestamp update_time = 7;
+  // The time that the Run ended.
+  google.protobuf.Timestamp end_time = 8;
+
+  // Owner of the Run.
+  //
+  // By default, it is the same as owner of the CL. If `combine_cls` is
+  // enabled for the ConfigGroup used by this Run, the owner is the CL which
+  // has the latest triggering timestamp.
+  string owner = 9;
+  // ID of the ConfigGroup used by the Run.
+  //
+  // It's possible that the ConfigGroup gets updated in the middle of the Run,
+  // if a new version of Config arrives in CV.
+  string config_group_id = 10;
+  // IDs of the CLs involved in the Run.
+  repeated int64 cls = 11;
 }
