@@ -29,8 +29,10 @@ import (
 	"go.chromium.org/luci/common/tsmon/monitor"
 	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/common/tsmon/types"
+	"google.golang.org/protobuf/proto"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 	pb "go.chromium.org/luci/common/tsmon/ts_mon_proto"
 )
 
@@ -322,13 +324,32 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					So(len(all), ShouldEqual, 2)
 
 					coll := monitor.SerializeCells(all, testclock.TestRecentTimeUTC)
-					s0 := coll[0].TargetSchema.(*pb.MetricsCollection_Task).Task.GetServiceName()
-					s1 := coll[1].TargetSchema.(*pb.MetricsCollection_Task).Task.GetServiceName()
+
+					// TargetSchema is deprecated.
+					So(coll[0].TargetSchema, ShouldBeNil)
+					So(coll[1].TargetSchema, ShouldBeNil)
+
+					s0 := coll[0].RootLabels[0]
+					s1 := coll[1].RootLabels[0]
+
+					serviceName := &pb.MetricsCollection_RootLabels{
+						Key: proto.String("service_name"),
+						Value: &pb.MetricsCollection_RootLabels_StringValue{
+							StringValue: foo.ServiceName,
+						},
+					}
+					defaultServiceName := &pb.MetricsCollection_RootLabels{
+						Key: proto.String("service_name"),
+						Value: &pb.MetricsCollection_RootLabels_StringValue{
+							StringValue: s.DefaultTarget().(*target.Task).ServiceName,
+						},
+					}
+
 					switch {
-					case s0 == foo.ServiceName:
-						So(s1, ShouldEqual, s.DefaultTarget().(*target.Task).ServiceName)
-					case s1 == foo.ServiceName:
-						So(s0, ShouldEqual, s.DefaultTarget().(*target.Task).ServiceName)
+					case s0 == serviceName:
+						So(s1, ShouldResembleProto, defaultServiceName)
+					case s1 == serviceName:
+						So(s0, ShouldResembleProto, defaultServiceName)
 					default:
 						t.Fail()
 					}
@@ -530,13 +551,32 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					So(len(all), ShouldEqual, 2)
 
 					coll := monitor.SerializeCells(all, testclock.TestRecentTimeUTC)
-					s0 := coll[0].TargetSchema.(*pb.MetricsCollection_Task).Task.GetServiceName()
-					s1 := coll[1].TargetSchema.(*pb.MetricsCollection_Task).Task.GetServiceName()
+
+					// TargetSchema is deprecated.
+					So(coll[0].TargetSchema, ShouldBeNil)
+					So(coll[1].TargetSchema, ShouldBeNil)
+
+					s0 := coll[0].RootLabels[0]
+					s1 := coll[1].RootLabels[0]
+
+					serviceName := &pb.MetricsCollection_RootLabels{
+						Key: proto.String("service_name"),
+						Value: &pb.MetricsCollection_RootLabels_StringValue{
+							StringValue: foo.ServiceName,
+						},
+					}
+					defaultServiceName := &pb.MetricsCollection_RootLabels{
+						Key: proto.String("service_name"),
+						Value: &pb.MetricsCollection_RootLabels_StringValue{
+							StringValue: s.DefaultTarget().(*target.Task).ServiceName,
+						},
+					}
+
 					switch {
-					case s0 == foo.ServiceName:
-						So(s1, ShouldEqual, s.DefaultTarget().(*target.Task).ServiceName)
-					case s1 == foo.ServiceName:
-						So(s0, ShouldEqual, s.DefaultTarget().(*target.Task).ServiceName)
+					case s0 == serviceName:
+						So(s1, ShouldResembleProto, defaultServiceName)
+					case s1 == serviceName:
+						So(s0, ShouldResembleProto, defaultServiceName)
 					default:
 						t.Fail()
 					}
