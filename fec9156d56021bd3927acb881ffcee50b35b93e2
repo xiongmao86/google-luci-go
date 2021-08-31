@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e08f91_e341d90b",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e627032e_062d9356",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 25
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "478f9d0a_16ef9ec1",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-31T21:21:57Z",
       "side": 1,
       "message": "it is not a token, see https://www.oauth.com/oauth2-servers/client-registration/client-id-secret/ Just copy the comment from Python code.",
+      "range": {
+        "startLine": 55,
+        "startChar": 21,
+        "endLine": 55,
+        "endChar": 36
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7507d3c_9ac19460",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "478f9d0a_16ef9ec1",
       "range": {
         "startLine": 55,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b6b90d_be659390",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e61ec4b_a767f1a8",
+      "range": {
+        "startLine": 64,
+        "startChar": 18,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38c1af48_efc0ed61",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-31T21:21:57Z",
       "side": 1,
       "message": ",noindex\n\nunlike Python datastore library, Go library indexes []byte fields by default too",
+      "range": {
+        "startLine": 67,
+        "startChar": 29,
+        "endLine": 67,
+        "endChar": 44
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0948493_64eb3ce8",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38c1af48_efc0ed61",
       "range": {
         "startLine": 67,
         "startChar": 29,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30fe505d_c0aaeea4",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d536430_bc7a4d62",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "415b9726_194b290e",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-08-31T21:21:57Z",
       "side": 1,
       "message": "Using ByteProperty there in Python version was a mistake, we should just use `string`. It should be compatible, since we don\u0027t store non-ASCII data in these fields.",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36187910_e14a0621",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "415b9726_194b290e",
       "range": {
         "startLine": 83,
         "startChar": 11,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e547a94_3e5f4ec9",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc686c97_b50d75e2",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d536b62_ccd1a5b5",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-08-31T21:21:57Z",
       "side": 1,
       "message": ",noindex\n\nTextProperty is not indexed by default, see https://cloud.google.com/appengine/docs/standard/python/ndb/entity-property-reference#properties_and_value_types",
+      "range": {
+        "startLine": 94,
+        "startChar": 26,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c90387_5bb676f0",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d536b62_ccd1a5b5",
       "range": {
         "startLine": 94,
         "startChar": 26,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c9bec5_35d0b5b6",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdab7f89_4b34dd9f",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 17
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c905f401_4fea8301",
@@ -221,6 +437,30 @@
       "writtenOn": "2021-08-31T21:21:57Z",
       "side": 1,
       "message": "nit: authGlobalConfigKey(...) (it\u0027s not like we are going to use any other verbs with it)\n\nalso datastore.NewKey(ctx, \"AuthGlobalConfig\", \"root\", 0, nil) will be slightly faster.",
+      "range": {
+        "startLine": 107,
+        "startChar": 5,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b5c1d9_8c45489d",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c905f401_4fea8301",
       "range": {
         "startLine": 107,
         "startChar": 5,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "737f57a0_f2bd2c17",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a7bfc6_dfd255e8",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f20abfe_2753f141",
@@ -267,6 +531,30 @@
       "writtenOn": "2021-08-31T21:21:57Z",
       "side": 1,
       "message": "This should be an ancestor query (fetching all AuthGroup entities under a given parent entity). Ancestor queries are strongly consistent in datastore, see https://cloud.google.com/datastore/docs/concepts/structuring_for_strong_consistency#consistency_guarantees.\n\n  query :\u003d datastore.NewQuery(\"AuthGroup\").Ancestor(authGlobalConfigKey(ctx))",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 50
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9995162_3147c813",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f20abfe_2753f141",
       "range": {
         "startLine": 135,
         "startChar": 1,
@@ -294,6 +582,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b854a9d_b9431bdd",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7043300_13f73cb6",
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "161e49a2_2532de9a",
@@ -307,6 +613,30 @@
       "writtenOn": "2021-08-31T21:21:57Z",
       "side": 1,
       "message": "please use `ctx` for context objects",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca9adf6_f209d17b",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "161e49a2_2532de9a",
       "range": {
         "startLine": 17,
         "startChar": 2,
@@ -340,6 +670,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4784ce_98931bee",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aff0f163_dbbd6d00",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3596fbc7_9b9bbda1",
@@ -357,6 +711,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5cc393f_7dde068b",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3596fbc7_9b9bbda1",
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31d5b991_b2d185ec",
@@ -370,6 +742,30 @@
       "writtenOn": "2021-08-31T21:21:57Z",
       "side": 1,
       "message": "when you switch to ancestor queries this won\u0027t be needed",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41593f0f_5adaa7c0",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31d5b991_b2d185ec",
       "range": {
         "startLine": 55,
         "startChar": 2,
@@ -403,6 +799,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6ab33a_6216dc57",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aef8969_ee2a0882",
+      "range": {
+        "startLine": 145,
+        "startChar": 10,
+        "endLine": 145,
+        "endChar": 33
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4aaaaaa_8c950404",
@@ -416,6 +836,30 @@
       "writtenOn": "2021-08-31T21:21:57Z",
       "side": 1,
       "message": "I believe So(actual, ShouldResemble, authGroups) should also work. ShouldResemble is recursive.",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 3
+      },
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0ef2ef_bc878986",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-08-31T23:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4aaaaaa_8c950404",
       "range": {
         "startLine": 150,
         "startChar": 2,
