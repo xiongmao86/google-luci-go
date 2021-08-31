@@ -24,6 +24,7 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
@@ -37,6 +38,7 @@ import (
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl"
 	"go.chromium.org/luci/auth_service/impl/servers/accounts"
+	"go.chromium.org/luci/auth_service/impl/servers/groups"
 
 	// Store auth sessions in the datastore.
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
@@ -53,6 +55,9 @@ func main() {
 		if !srv.Options.Prod {
 			srv.Routes.Static("/static", nil, http.Dir("./static"))
 		}
+
+		// https://crbug.com/1242998
+		datastore.EnableSafeGet()
 
 		// Cookie auth and pRPC have some rough edges, see prpcCookieAuth comment.
 		prpcAuth := &prpcCookieAuth{cookieAuth: srv.CookieAuth}
@@ -84,6 +89,7 @@ func main() {
 
 		// Register all pRPC servers.
 		rpcpb.RegisterAccountsServer(srv.PRPC, &accounts.Server{})
+		rpcpb.RegisterGroupsServer(srv.PRPC, &groups.Server{})
 
 		// The middleware chain applied to all plain HTTP routes.
 		mw := router.MiddlewareChain{
