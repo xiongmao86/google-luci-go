@@ -135,7 +135,7 @@ type Deployer interface {
 	// Due to a historical bug, if inst contains any files which are intended to
 	// be deployed to `.cipd/*`, they will not be extracted and you'll see
 	// warnings logged.
-	DeployInstance(ctx context.Context, subdir string, inst pkg.Instance, maxThreads int) (common.Pin, error)
+	DeployInstance(ctx context.Context, subdir string, inst pkg.Instance, overrideInstallMode pkg.InstallMode, maxThreads int) (common.Pin, error)
 
 	// CheckDeployed checks whether a given package is deployed at the given
 	// subdir.
@@ -171,7 +171,7 @@ type Deployer interface {
 	// 'pin' indicates an instances that is supposed to be installed in the given
 	// subdir. If there's no such package there or its version is different from
 	// the one specified in the pin, returns an error.
-	RepairDeployed(ctx context.Context, subdir string, pin common.Pin, maxThreads int, params RepairParams) error
+	RepairDeployed(ctx context.Context, subdir string, pin common.Pin, overrideInstallMode pkg.InstallMode, maxThreads int, params RepairParams) error
 
 	// FS returns an fs.FileSystem rooted at the deployer root dir.
 	FS() fs.FileSystem
@@ -197,7 +197,7 @@ func New(root string) Deployer {
 
 type errDeployer struct{ err error }
 
-func (d errDeployer) DeployInstance(context.Context, string, pkg.Instance, int) (common.Pin, error) {
+func (d errDeployer) DeployInstance(context.Context, string, pkg.Instance, pkg.InstallMode, int) (common.Pin, error) {
 	return common.Pin{}, d.err
 }
 
@@ -211,7 +211,7 @@ func (d errDeployer) FindDeployed(context.Context) (out common.PinSliceBySubdir,
 
 func (d errDeployer) RemoveDeployed(context.Context, string, string) error { return d.err }
 
-func (d errDeployer) RepairDeployed(context.Context, string, common.Pin, int, RepairParams) error {
+func (d errDeployer) RepairDeployed(context.Context, string, common.Pin, pkg.InstallMode, int, RepairParams) error {
 	return d.err
 }
 
@@ -283,7 +283,7 @@ type deployerImpl struct {
 	fs fs.FileSystem
 }
 
-func (d *deployerImpl) DeployInstance(ctx context.Context, subdir string, inst pkg.Instance, maxThreads int) (pin common.Pin, err error) {
+func (d *deployerImpl) DeployInstance(ctx context.Context, subdir string, inst pkg.Instance, overrideInstallMode pkg.InstallMode, maxThreads int) (pin common.Pin, err error) {
 	if err = common.ValidateSubdir(subdir); err != nil {
 		return common.Pin{}, err
 	}
@@ -333,9 +333,16 @@ func (d *deployerImpl) DeployInstance(ctx context.Context, subdir string, inst p
 		}
 	}
 
+	// normalize the overrideInstallMode if it's specified.
+	if overrideInstallMode != "" {
+		if overrideInstallMode, err = pkg.PickInstallMode(overrideInstallMode); err != nil {
+			return common.Pin{}, err
+		}
+	}
+
 	// Unzip the package into the final destination inside .cipd/* guts.
 	destPath := filepath.Join(pkgPath, pin.InstanceID)
-	if _, err := reader.ExtractFilesTxn(ctx, files, fs.NewDestination(destPath, d.fs), maxThreads, pkg.WithManifest); err != nil {
+	if _, err := reader.ExtractFilesTxn(ctx, files, fs.NewDestination(destPath, d.fs), maxThreads, pkg.WithManifest, overrideInstallMode); err != nil {
 		return common.Pin{}, err
 	}
 
@@ -353,8 +360,11 @@ func (d *deployerImpl) DeployInstance(ctx context.Context, subdir string, inst p
 	if err != nil {
 		return common.Pin{}, err
 	}
-	installMode, err := pkg.PickInstallMode(newManifest.InstallMode)
-	if err != nil {
+
+	var installMode pkg.InstallMode
+	if overrideInstallMode != "" {
+		installMode = overrideInstallMode
+	} else if installMode, err = pkg.PickInstallMode(newManifest.InstallMode); err != nil {
 		return common.Pin{}, err
 	}
 
@@ -572,7 +582,7 @@ func (d *deployerImpl) RemoveDeployed(ctx context.Context, subdir, packageName s
 	return d.fs.EnsureDirectoryGone(ctx, deployed.packagePath)
 }
 
-func (d *deployerImpl) RepairDeployed(ctx context.Context, subdir string, pin common.Pin, maxThreads int, params RepairParams) error {
+func (d *deployerImpl) RepairDeployed(ctx context.Context, subdir string, pin common.Pin, overrideInstallMode pkg.InstallMode, maxThreads int, params RepairParams) error {
 	switch {
 	case len(params.ToRedeploy) != 0 && params.Instance == nil:
 		panic("if ToRedeploy is not empty, Instance must be given too")
@@ -601,6 +611,14 @@ func (d *deployerImpl) RepairDeployed(ctx context.Context, subdir string, pin co
 		panic("impossible, packagePath cannot be empty for deployed pkg")
 	case p.instancePath == "":
 		panic("impossible, instancePath cannot be empty for deployed pkg")
+	}
+
+	installMode := p.InstallMode
+	if overrideInstallMode != "" {
+		installMode = overrideInstallMode
+	}
+	if installMode, err = pkg.PickInstallMode(installMode); err != nil {
+		return err
 	}
 
 	// See the comment about locking in DeployInstance.
@@ -667,7 +685,7 @@ func (d *deployerImpl) RepairDeployed(ctx context.Context, subdir string, pin co
 	if len(repair) != 0 {
 		logging.Infof(ctx, "Repairing %d files...", len(repair))
 		dest := fs.ExistingDestination(p.instancePath, d.fs)
-		if _, err := reader.ExtractFiles(ctx, repair, dest, maxThreads, pkg.WithoutManifest); err != nil {
+		if _, err := reader.ExtractFiles(ctx, repair, dest, maxThreads, pkg.WithoutManifest, installMode); err != nil {
 			return err
 		}
 	}
@@ -689,13 +707,13 @@ func (d *deployerImpl) RepairDeployed(ctx context.Context, subdir string, pin co
 		add(name)
 	}
 	logging.Infof(ctx, "Relinking %d files...", len(infos))
-	if _, err := d.addToSiteRoot(ctx, p.Subdir, infos, p.InstallMode, p.packagePath, p.instancePath); err != nil {
+	if _, err := d.addToSiteRoot(ctx, p.Subdir, infos, installMode, p.packagePath, p.instancePath); err != nil {
 		return err
 	}
 
 	// Cleanup empty directories left in the guts after files have been moved
 	// away, just like DeployInstance does. Best effort.
-	if p.InstallMode == pkg.InstallModeCopy {
+	if installMode == pkg.InstallModeCopy {
 		removeEmptyTree(p.instancePath, func(string) bool { return true })
 	}
 
