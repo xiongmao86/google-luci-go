@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a99f1c4_d965bae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-31T02:47:52Z",
+      "side": 1,
+      "message": "Here are a list of the fields that were NOT added into this proto.\n\n\u003e\u003e CreationOperationID\n\u003e\u003e LatestCLsRefresh\nRPC clients shouldn\u0027t need these info.\n\n\u003e\u003e Options\n\u003e\u003e Submission *Submission\n\u003e\u003e Tryjobs\nI believe that these include information that RPC clients would be interested in. They will be added in the next CLs.\n\n\u003e\u003e CQDAttemptKey\n\u003e\u003e FinalizedByCQD\nthese will be deprecated in crbug.com/1227523. Hence, skipped.\n\nLet me know if I missed something.",
+      "revId": "67700d504c7c9efa6bf51d0967f16c3bbb120f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af4ed1cc_7a6f05d8",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-31T02:47:52Z",
+      "side": 1,
+      "message": "Alternatively, I could define an enum with a copy of internal/run/mode.go, so that RPC clients don\u0027t need to maintain a copy of these magic strings.\n\nThat said, I didn\u0027t because we are going to deprecate this field and add a replacement.",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 36
+      },
+      "revId": "67700d504c7c9efa6bf51d0967f16c3bbb120f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
