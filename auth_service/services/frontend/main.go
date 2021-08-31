@@ -1,19 +1,3 @@
-// Copyright 2021 The LUCI Authors.
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//      http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-// Package main is the main point of entry for the frontend module.
-//
 // It exposes the main API and Web UI of the service.
 package main
 
@@ -23,6 +7,10 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/auth_service/api/rpcpb"
+	"go.chromium.org/luci/auth_service/impl"
+	"go.chromium.org/luci/auth_service/impl/servers/accounts"
+	"go.chromium.org/luci/auth_service/impl/servers/groups"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
@@ -35,10 +23,6 @@ import (
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 
-	"go.chromium.org/luci/auth_service/api/rpcpb"
-	"go.chromium.org/luci/auth_service/impl"
-	"go.chromium.org/luci/auth_service/impl/servers/accounts"
-
 	// Store auth sessions in the datastore.
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 )
@@ -47,7 +31,6 @@ func main() {
 	modules := []module.Module{
 		encryptedcookies.NewModuleFromFlags(), // for authenticating web UI calls
 	}
-
 	impl.Main(modules, func(srv *server.Server) error {
 		// On GAE '/static' is served by GAE itself (see app.yaml). When running
 		// locally in dev mode we need to do it ourselves.
@@ -60,7 +43,6 @@ func main() {
 
 		// Cookie auth and pRPC have some rough edges, see prpcCookieAuth comment.
 		prpcAuth := &prpcCookieAuth{cookieAuth: srv.CookieAuth}
-
 		// Authentication methods for pRPC APIs.
 		srv.PRPC.Authenticator = &auth.Authenticator{
 			Methods: []auth.Method{
@@ -79,15 +61,14 @@ func main() {
 				prpcAuth,
 			},
 		}
-
 		// Interceptors applying to all pRPC APIs.
 		srv.PRPC.UnaryServerInterceptor = grpcutil.ChainUnaryServerInterceptors(
 			xsrf.Interceptor(prpcAuth),
 			// TODO: add "auth-service-access" ACL check for restricted APIs.
 		)
-
 		// Register all pRPC servers.
 		rpcpb.RegisterAccountsServer(srv.PRPC, &accounts.Server{})
+		rpcpb.RegisterGroupsServer(srv.PRPC, &groups.Server{})
 
 		// The middleware chain applied to all plain HTTP routes.
 		mw := router.MiddlewareChain{
@@ -96,7 +77,6 @@ func main() {
 			requireLogin,
 			authorizeUIAccess,
 		}
-
 		srv.Routes.GET("/", mw, func(ctx *router.Context) {
 			templates.MustRender(ctx.Context, ctx.Writer, "pages/index.html", nil)
 		})
@@ -128,7 +108,6 @@ func (m *prpcCookieAuth) Authenticate(ctx context.Context, req *http.Request) (*
 	}
 	return nil, nil, nil // skip this method
 }
-
 func prepareTemplates(opts *server.Options) *templates.Bundle {
 	versionID := "unknown"
 	if idx := strings.LastIndex(opts.ContainerImageID, ":"); idx != -1 {
@@ -163,13 +142,11 @@ func requireLogin(ctx *router.Context, next router.Handler) {
 		next(ctx) // already logged in
 		return
 	}
-
 	loginURL, err := auth.LoginURL(ctx.Context, ctx.Request.URL.RequestURI())
 	if err != nil {
 		replyError(ctx, err, "Failed to generate the login URL", http.StatusInternalServerError)
 		return
 	}
-
 	http.Redirect(ctx.Writer, ctx.Request, loginURL, http.StatusFound)
 }
 
