@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5783f39_e966a2d8",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-31T23:50:30Z",
+      "side": 1,
+      "message": "this is not needed anymore, ShouldResemble below compares length as well",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 65
+      },
+      "revId": "0592a6ec2314fe019e42940ebd71a142ad4bc5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
