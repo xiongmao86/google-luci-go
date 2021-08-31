@@ -52,6 +52,24 @@
       "parentUuid": "85d87e66_db2d7ef7",
       "revId": "889e8bcfb6cb1ffe7b0714969a2e3e775789d22c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d975563_b5f4afce",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-31T00:20:40Z",
+      "side": 1,
+      "message": "I think we have a file a bug link in the template already.",
+      "parentUuid": "6a92d30f_6797e47f",
+      "revId": "889e8bcfb6cb1ffe7b0714969a2e3e775789d22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
