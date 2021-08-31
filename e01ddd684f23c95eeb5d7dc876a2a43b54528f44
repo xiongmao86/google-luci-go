@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e68e9084_f075879b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-08-31T06:35:57Z",
+      "side": 1,
+      "message": "I\u0027m not sure about new feature, what message do you want generator shows for that?",
+      "parentUuid": "3b0b1649_27ac3081",
+      "revId": "e01ddd684f23c95eeb5d7dc876a2a43b54528f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "19a577fd_b2287d70",
         "filename": "gae/tools/proto-gae/proto_gae.go",
         "patchSetId": 6
@@ -31,6 +49,30 @@
       "writtenOn": "2021-08-30T12:26:38Z",
       "side": 1,
       "message": "nit: `gae/tools/proto-gae/proto_gae.go` to be clear.",
+      "range": {
+        "startLine": 106,
+        "startChar": 28,
+        "endLine": 106,
+        "endChar": 37
+      },
+      "revId": "e01ddd684f23c95eeb5d7dc876a2a43b54528f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fafcad1_f5bdaecf",
+        "filename": "gae/tools/proto-gae/proto_gae.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-08-31T06:35:57Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "19a577fd_b2287d70",
       "range": {
         "startLine": 106,
         "startChar": 28,
