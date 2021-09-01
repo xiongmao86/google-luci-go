@@ -43,7 +43,7 @@ func (af *testAuthFlags) Register(_ *flag.FlagSet) {}
 
 func (af *testAuthFlags) Parse() error { return nil }
 
-func (af *testAuthFlags) NewClient(ctx context.Context, instance string, _ bool) (*cas.Client, error) {
+func (af *testAuthFlags) NewCASClient(ctx context.Context, instance string, _ bool) (*cas.Client, error) {
 	conn, err := af.testEnv.Server.NewClientConn(ctx)
 	if err != nil {
 		return nil, err
@@ -53,7 +53,7 @@ func (af *testAuthFlags) NewClient(ctx context.Context, instance string, _ bool)
 
 // TODO(crbug.com/1225524): remove this function.
 
-func (af *testAuthFlags) NewClientLegacy(ctx context.Context, _ string, _ bool) (*client.Client, error) {
+func (af *testAuthFlags) NewRBEClient(ctx context.Context, _ string, _ bool) (*client.Client, error) {
 	return af.testEnv.Server.NewTestClient(ctx)
 }
 

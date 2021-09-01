@@ -61,14 +61,14 @@ func (af *authFlags) Parse() error {
 	return nil
 }
 
-func (af *authFlags) NewClient(ctx context.Context, instance string, readOnly bool) (*cas.Client, error) {
+func (af *authFlags) NewCASClient(ctx context.Context, instance string, readOnly bool) (*cas.Client, error) {
 	if af.parsedOpts == nil {
 		return nil, errors.Reason("AuthFlags.Parse() must be called").Err()
 	}
 	return casclient.New(ctx, instance, *af.parsedOpts, readOnly)
 }
 
-func (af *authFlags) NewClientLegacy(ctx context.Context, instance string, readOnly bool) (*client.Client, error) {
+func (af *authFlags) NewRBEClient(ctx context.Context, instance string, readOnly bool) (*client.Client, error) {
 	if af.parsedOpts == nil {
 		return nil, errors.Reason("AuthFlags.Parse() must be called").Err()
 	}
