@@ -43,6 +43,86 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7fdb0070_3dcdf64f",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-01T19:27:49Z",
+      "side": 1,
+      "message": "Del, done already on L105. ShallowCopy only needs to be done once when first modified.",
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51bf1939_509f74db",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-01T19:27:49Z",
+      "side": 1,
+      "message": "Actually, I would just put this into `releaseSubmitQueue` func itself so that you don\u0027t need the append at the callers callsite. You make `releaseSubmitQueue` to take RunState as one of the input args.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 5
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9788597e_4562e116",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-01T19:27:49Z",
+      "side": 1,
+      "message": "just return the error here.",
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979b1073_d108083d",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-01T19:27:49Z",
+      "side": 1,
+      "message": "Assuming you\u0027ll change the semantic of ClSubmitted message to be CL that are successfully submitted. Imo, I think this log entry should contain the CLID that is successfully submitted reported by this event and the time. It may also contain the remaining CLIDs that are yet-to-be submitted (basically, sub.GetCls() - sub.GetSubmittedCls())\n\nMotivation, \n   * easier to digest the progress made by the submitter. Otherwise, in the current way, user will need to compare this log entry and the previous log entry to figure out which is the CL that just gets submitted.\n   * easier for you to load the CL information when rendering the UI, for example if the UI need to display the commit message of the CL in the future.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 17
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b50faa47_64b4aca9",
         "filename": "cv/internal/run/impl/handler/submit.go",
         "patchSetId": 3
@@ -66,6 +146,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ba19e8b_ea619e2c",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-01T19:27:49Z",
+      "side": 1,
+      "message": "This is just print a string version of eventpb.SubmissionResult_FAILED_TRANSIENT which I don\u0027t think is adding any value. If you do want a message here, I think you can stringify sc.GetFailureReason() to show the detailed failure reason.",
+      "range": {
+        "startLine": 236,
+        "startChar": 16,
+        "endLine": 236,
+        "endChar": 39
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7e1c268_2439c6f3",
         "filename": "cv/internal/run/impl/handler/submit.go",
         "patchSetId": 3
@@ -82,6 +185,52 @@
         "startChar": 71,
         "endLine": 250,
         "endChar": 79
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "225acb05_2574a8cb",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-01T19:27:49Z",
+      "side": 1,
+      "message": "same comment as L236, you may want to print the failure reason here.",
+      "range": {
+        "startLine": 263,
+        "startChar": 18,
+        "endLine": 263,
+        "endChar": 42
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33136635_f2c03d08",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-01T19:27:49Z",
+      "side": 1,
+      "message": "You\u0027ll return released as true even if `releaseSubmitQueue` actually returns error. Consider:\n\n```\nif err :\u003d releaseSubmitQueue(ctx, runID, rm); err !\u003dnil {\n  return false, err\n}\nreturn true, nil\n```\n\nSame for L456",
+      "range": {
+        "startLine": 452,
+        "startChar": 2,
+        "endLine": 452,
+        "endChar": 49
       },
       "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -123,6 +272,30 @@
       "writtenOn": "2021-09-01T16:35:54Z",
       "side": 1,
       "message": "1. Afais in code, you are setting it to just Run\u0027s final status as string.\nWhy have it then?\nI believe the reason for ending the Run should be fairly clear from preceding RunLog entities.\n\n2. Why \"bool failed\"?\nFor instance, is CANCELLED status a FAILURE? I\u0027d let the readers decide based on final status and preceding  messages instead.\n\n\u003d\u003e IMO, leave the RunEnded{} empty, and render it just as \"Run ended\" or better yet \"CV stopped working on the Run\".",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 23
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b39ef50_1fa775c2",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-01T19:27:49Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "e20fbdf8_8a6044a5",
       "range": {
         "startLine": 192,
         "startChar": 2,
