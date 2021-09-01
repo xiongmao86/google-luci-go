@@ -16,6 +16,24 @@
       "message": "any particular reason you are deleting new lines in random places? They were put there for better readability. In particular a new line between top-level function is *very* common in Go.",
       "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c20754_849b9048",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T21:12:07Z",
+      "side": 0,
+      "message": "Fixed the random new lines that were deleted. \n\nThe reason was because I had messed up the commits so I grabbed the code from my previous commit and I guess when I copied it over and saved it, it must\u0027ve been removed. I didn\u0027t intentionally remove them.",
+      "parentUuid": "0c675384_d7ad4cd8",
+      "revId": "fec9156d56021bd3927acb881ffcee50b35b93e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

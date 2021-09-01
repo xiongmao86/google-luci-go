@@ -46,6 +46,30 @@
       },
       "revId": "0378d196e222e0849848f54f0982bc6127e8cf37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df256e1f_f0ecc5b5",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T21:12:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4937882b_26ec1874",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "0378d196e222e0849848f54f0982bc6127e8cf37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

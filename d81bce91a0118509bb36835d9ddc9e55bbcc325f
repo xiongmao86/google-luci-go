@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed74871_892d401f",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T21:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f800e07d_a673e9cb",
+      "range": {
+        "startLine": 27,
+        "startChar": 48,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f63ddaf_cdc6fcef",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T21:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7f2c57f_814b60bb",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7c103f6_9e7861a2",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-31T21:35:57Z",
       "side": 1,
       "message": "\"user:*@example.com\"",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 75
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a644f1bc_565f9135",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T21:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7c103f6_9e7861a2",
       "range": {
         "startLine": 40,
         "startChar": 41,
@@ -116,6 +188,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc192d7_d48ec6c2",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T21:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8a97560_eb63423f",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9519c3_babc04bb",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T21:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55dec105_ace0cf40",
+      "range": {
+        "startLine": 41,
+        "startChar": 52,
+        "endLine": 41,
+        "endChar": 74
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f99b66c3_acbdf0f0",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-08-31T21:35:57Z",
       "side": 1,
       "message": "please separate third party imports into its own import group, after stdlib imports, before go.chromium.org imports.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 53
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd4cb9f_398eb4e9",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T21:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f99b66c3_acbdf0f0",
       "range": {
         "startLine": 24,
         "startChar": 1,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4fc2c67_a121fdfe",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T21:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "390ddcd4_462bfff8",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbf128f5_eb0972ab",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c5abee_79818352",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T21:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf128f5_eb0972ab",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d14aee95_6d00e2e5",
@@ -198,6 +390,54 @@
       "writtenOn": "2021-08-31T21:35:57Z",
       "side": 1,
       "message": "this should be a ToProto() method in the model.AuthGroup struct. It will be needed in other RPCs too.",
+      "range": {
+        "startLine": 38,
+        "startChar": 40,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b470cad_5f8e775b",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T21:12:07Z",
+      "side": 1,
+      "message": "Done. I think I did this correctly but PTAL. I wasn\u0027t sure if you were suggesting some embedding such that all other entities that we write also *have* to include a ToProto() function.",
+      "parentUuid": "d14aee95_6d00e2e5",
+      "range": {
+        "startLine": 38,
+        "startChar": 40,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "d81bce91a0118509bb36835d9ddc9e55bbcc325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "433e140f_935b26df",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T21:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d14aee95_6d00e2e5",
       "range": {
         "startLine": 38,
         "startChar": 40,
