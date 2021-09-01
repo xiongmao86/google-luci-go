@@ -19,8 +19,10 @@ import (
 	"context"
 	"time"
 
+	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 // AuthVersionedEntityMixin is for AuthDB entities that
@@ -104,7 +106,9 @@ type AuthGroup struct {
 	CreatedBy string `gae:"created_by"`
 }
 
-func authGlobalConfigKey(ctx context.Context) *datastore.Key {
+// AuthGlobalConfigKey gets the key for AuthGlobalConfig. This
+// key is used as a parent for entity ancestor queries.
+func AuthGlobalConfigKey(ctx context.Context) *datastore.Key {
 	return datastore.NewKey(ctx, "AuthGlobalConfig", "root", 0, nil)
 }
 
@@ -115,7 +119,7 @@ func authGlobalConfigKey(ctx context.Context) *datastore.Key {
 func GetAuthGroup(ctx context.Context, groupName string) (*AuthGroup, error) {
 	authGroup := &AuthGroup{
 		ID:     groupName,
-		Parent: authGlobalConfigKey(ctx),
+		Parent: AuthGlobalConfigKey(ctx),
 	}
 
 	switch err := datastore.Get(ctx, authGroup); {
@@ -132,11 +136,24 @@ func GetAuthGroup(ctx context.Context, groupName string) (*AuthGroup, error) {
 //
 // Returns an annotated error.
 func GetAllAuthGroups(ctx context.Context) ([]*AuthGroup, error) {
-	query := datastore.NewQuery("AuthGroup").Ancestor(authGlobalConfigKey(ctx))
+	query := datastore.NewQuery("AuthGroup").Ancestor(AuthGlobalConfigKey(ctx))
 	var authGroups []*AuthGroup
 	err := datastore.GetAll(ctx, query, &authGroups)
 	if err != nil {
 		return nil, errors.Annotate(err, "error getting all AuthGroup entities").Err()
 	}
 	return authGroups, nil
+}
+
+func (group *AuthGroup) ToProto() *rpcpb.AuthGroup {
+	return &rpcpb.AuthGroup{
+		Name:        group.ID,
+		Members:     group.Members,
+		Globs:       group.Globs,
+		Nested:      group.Nested,
+		Description: group.Description,
+		Owners:      group.Owners,
+		CreatedTs:   &timestamppb.Timestamp{Seconds: int64(group.CreatedTS.Second()), Nanos: int32(group.CreatedTS.Nanosecond())},
+		CreatedBy:   group.CreatedBy,
+	}
 }
