@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec1aad75_3c95399b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:55:45Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4b84dae3de504e8f7ee36ee2fc7fcb5177c7ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41afc2b_72783ef1",
+        "filename": "common/proto/structmask/structmask.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:55:45Z",
+      "side": 1,
+      "message": "I would emphasize here that `*` ONLY matches dicts/lists with the example:\n\n   Filter: a.*\n   Input:  {\"a\": 100}\n   Output: {\"a\": null}\n   \n(assuming this is desirable behavior)",
+      "revId": "4b84dae3de504e8f7ee36ee2fc7fcb5177c7ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7fd2ef6_b6d88223",
+        "filename": "common/proto/structmask/structmask.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:55:45Z",
+      "side": 1,
+      "message": "would also document the behavior with lists (i.e. they will be filled with `null` to keep the correct indexes of any included sub-elements)",
+      "revId": "4b84dae3de504e8f7ee36ee2fc7fcb5177c7ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55466150_96c6cc4c",
+        "filename": "common/proto/structmask/structmask_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:55:45Z",
+      "side": 1,
+      "message": "out of curiosity... how is this different than `a`? Do they parse to the same tree? Should we trim off trailing `*`s from the input?\n\nedit: ah... * means \"must be a dict or list at this position\"... though I kind of feel like it should match scalars, too? i.e. \u0027*\u0027 doesn\u0027t imply dict-or-list, but \u0027*.foo\u0027 SHOULD imply that the top level thing was a dict-or-list.",
+      "revId": "4b84dae3de504e8f7ee36ee2fc7fcb5177c7ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2a7a6f6_18ac8e40",
+        "filename": "common/proto/structmask/structmask_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:55:45Z",
+      "side": 1,
+      "message": "right; this seems surprising to me, but maybe it\u0027s more rational this way (i.e. \"if you just wanted all b fields, then you should have specified `*.b`)",
+      "revId": "4b84dae3de504e8f7ee36ee2fc7fcb5177c7ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b05291d8_6fd77763",
+        "filename": "common/proto/structmask/structmask_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:55:45Z",
+      "side": 1,
+      "message": "worth having a test which shows that this parses to just `a.b`?",
+      "revId": "4b84dae3de504e8f7ee36ee2fc7fcb5177c7ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
