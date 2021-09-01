@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b210ae_5ace7755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-09-01T07:18:15Z",
+      "side": 1,
+      "message": "You may also want to rename this to be consistent.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/client/cmd/isolate/lib/common.go;l\u003d63-64;drc\u003db9fbbca170fdf7990c22aabe4b05fd3790c02639",
+      "revId": "c1def1b7852b8f928dd29d1db453f05656484d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d894da22_1bc091f7",
+        "filename": "client/cmd/cas/lib/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-09-01T07:18:15Z",
+      "side": 1,
+      "message": "nit: RBE/CAS Client",
+      "range": {
+        "startLine": 39,
+        "startChar": 39,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "c1def1b7852b8f928dd29d1db453f05656484d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

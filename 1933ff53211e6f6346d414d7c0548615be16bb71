@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd58ccc_9a8b1615",
+        "filename": "client/cmd/cas/lib/archive.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-09-01T07:18:15Z",
+      "side": 0,
+      "message": "Discussed in other threads.",
+      "parentUuid": "5f8b0853_c882df4d",
+      "range": {
+        "startLine": 127,
+        "startChar": 28,
+        "endLine": 127,
+        "endChar": 43
+      },
+      "revId": "1933ff53211e6f6346d414d7c0548615be16bb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3c6f947_f41cf477",
@@ -204,6 +228,30 @@
       "side": 0,
       "message": "\u003e I\u0027m confused.\n\u003e \n\u003e Are we going to use both clients like NewCASClient for upload, and NewRBEClient for download?\n\u003e \n\nYes, at least when upload is supported in cas client.",
       "parentUuid": "cba217b8_16a8eeba",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 22
+      },
+      "revId": "1933ff53211e6f6346d414d7c0548615be16bb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0baada1e_a94f070e",
+        "filename": "client/cmd/cas/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-09-01T07:18:15Z",
+      "side": 0,
+      "message": "Oh, we will use both.\n\nI still think NewClient/NewClientLegacy are better naming to indicate our willingness to migrate to cas.Client.\n\nBut there is no conclusion for naming preference...\nSo let me mark this as resolved.",
+      "parentUuid": "9959385e_cca23aec",
       "range": {
         "startLine": 68,
         "startChar": 8,
