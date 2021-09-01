@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b693f056_d13e0991",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-01T23:07:13Z",
+      "side": 1,
+      "message": "the formal name of the service is LUCI Auth service, please don\u0027t use CrIA in source code. chrome-infra-auth is a particular deployment of this services.",
+      "range": {
+        "startLine": 26,
+        "startChar": 59,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "c00db667cac216aa39487ec55736a35a7ad9992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a857a7c4_29c21711",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-01T23:07:13Z",
+      "side": 1,
+      "message": "timestamppb.New(group.CreatedTS)",
+      "range": {
+        "startLine": 158,
+        "startChar": 15,
+        "endLine": 158,
+        "endChar": 123
+      },
+      "revId": "c00db667cac216aa39487ec55736a35a7ad9992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5f08d2_e0cecaf6",
+        "filename": "auth_service/impl/servers/groups/server_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-01T23:07:13Z",
+      "side": 1,
+      "message": "What?",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 94,
+        "endChar": 9
+      },
+      "revId": "c00db667cac216aa39487ec55736a35a7ad9992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce7efb3_6ceb0b1f",
+        "filename": "auth_service/impl/servers/groups/server_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-01T23:07:13Z",
+      "side": 1,
+      "message": "This test also tests the group are returned in a specific order. Looks like they are ordered alphabetically based on their IDs? If so, this should be documented in *.proto. Also to clarify this is not a coincidence, rename \"test-group\" to \"z-test-group\" (but still Put it first). It should be last in the respose.",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 61
+      },
+      "revId": "c00db667cac216aa39487ec55736a35a7ad9992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
