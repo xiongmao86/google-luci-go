@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "17f27fc2_c4cdea06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-01T08:33:51Z",
+      "side": 1,
+      "message": "legacy is not used there, removed.",
+      "parentUuid": "f2b210ae_5ace7755",
+      "revId": "c1def1b7852b8f928dd29d1db453f05656484d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d894da22_1bc091f7",
         "filename": "client/cmd/cas/lib/common.go",
         "patchSetId": 5
