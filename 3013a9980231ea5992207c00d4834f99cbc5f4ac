@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5463c890_3ccd6036",
+        "filename": "auth_service/impl/acl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-01T20:41:38Z",
+      "side": 1,
+      "message": "Panics like this are like asserts in other languages https://en.wikipedia.org/wiki/Assertion_(software_development)\n\nIt isn\u0027t supposed to happen under any normal circumstances unless the dependency of the code (in this case pRPC library) is buggy. Such assertions aren\u0027t usually tested by tests.",
+      "parentUuid": "5dd77ab1_cf3e6adc",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "3013a9980231ea5992207c00d4834f99cbc5f4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a1d4a57_b21bd6f4",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-01T18:16:33Z",
       "side": 1,
       "message": "Can we test this? Or not at the moment?",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 83
+      },
+      "revId": "3013a9980231ea5992207c00d4834f99cbc5f4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b5743d_f7fd16a1",
+        "filename": "auth_service/impl/acl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-01T20:41:38Z",
+      "side": 1,
+      "message": "Mocking errors from IsMember is relatively hard and the complexity of such test is not justified, considering the code being tested is a trivial `if` check.",
+      "parentUuid": "0a1d4a57_b21bd6f4",
       "range": {
         "startLine": 86,
         "startChar": 2,
