@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cba217b8_16a8eeba",
+        "filename": "client/cmd/cas/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-09-01T06:40:14Z",
+      "side": 0,
+      "message": "I\u0027m confused.\n\nAre we going to use both clients like NewCASClient for upload, and NewRBEClient for download?\n\nIf not, keeping 2 interfaces isn\u0027t a good idea, IMO.\nWe need to care about naming just because there are 2 similar interfaces.\nI propose to keep one interface for client.Client with renaming it.\ne.g. NewClient(...) (client.Client, error)",
+      "parentUuid": "26278aa9_28164b3a",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 22
+      },
+      "revId": "1933ff53211e6f6346d414d7c0548615be16bb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba6dfb6c_0510a080",
         "filename": "client/cmd/cas/main.go",
         "patchSetId": 3
