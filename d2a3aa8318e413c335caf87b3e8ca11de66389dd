@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cceb44ea_bbea987c",
+        "filename": "client/cmd/swarming/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-09-01T05:57:29Z",
+      "side": 1,
+      "message": "I think NewCASClient is better since we don\u0027t access to RBE...",
+      "range": {
+        "startLine": 70,
+        "startChar": 21,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "d2a3aa8318e413c335caf87b3e8ca11de66389dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

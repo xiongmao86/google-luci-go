@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f8b0853_c882df4d",
+        "filename": "client/cmd/cas/lib/archive.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-09-01T05:57:29Z",
+      "side": 0,
+      "message": "This should be NewClient.",
+      "range": {
+        "startLine": 127,
+        "startChar": 28,
+        "endLine": 127,
+        "endChar": 43
+      },
+      "revId": "1933ff53211e6f6346d414d7c0548615be16bb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3c6f947_f41cf477",
         "filename": "client/cmd/cas/lib/common.go",
         "patchSetId": 3
@@ -42,6 +65,76 @@
         "startLine": 43,
         "startChar": 0,
         "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "1933ff53211e6f6346d414d7c0548615be16bb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ccf3dc_34c2e1c3",
+        "filename": "client/cmd/cas/lib/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-09-01T05:57:29Z",
+      "side": 0,
+      "message": "I realized that adding NewClientLegacy interface wasn\u0027t necessary.",
+      "parentUuid": "e3c6f947_f41cf477",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "1933ff53211e6f6346d414d7c0548615be16bb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a296f67_eb764964",
+        "filename": "client/cmd/cas/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-09-01T05:57:29Z",
+      "side": 0,
+      "message": "If we want to keep using the legacy client, it should change this to casclient.NewLegacy rather than adding NewClientLegacy to the interface.\nI missed that when I reviewed.",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 22
+      },
+      "revId": "1933ff53211e6f6346d414d7c0548615be16bb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba6dfb6c_0510a080",
+        "filename": "client/cmd/cas/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-09-01T05:57:29Z",
+      "side": 0,
+      "message": "Remove this.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 77,
         "endChar": 0
       },
       "revId": "1933ff53211e6f6346d414d7c0548615be16bb71",
