@@ -16,6 +16,23 @@
       "message": "Thanks Weiwei!",
       "revId": "818a0ad3eb2317e89395e077233173aea3bfcf1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b34408_d284cc2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-01T05:40:36Z",
+      "side": 1,
+      "message": "The page renders all the console config and the Milo config.\nIt\u0027s only useful for debugging purpose.\nIf there\u0027s a need for that in the future, we can re-implement it as a pRPC endpoint, which would give us JSON object so it\u0027s easier to extract info programatically.\n\nAlternatively, we can fix it and migrate to use the new Auth mechanism \n\nLink to log: https://pantheon.corp.google.com/logs/query;query\u003dresource.type%3D%22gae_app%22%0Aresource.labels.module_id%3D%22default%22%0AprotoPayload.resource%3D%22%2Fadmin%2Fconfigs%22;timeRange\u003d2021-06-01T00:47:27.218Z%2F2021-09-01T01:47:27.218Z;summaryFields\u003d:false:32:beginning;cursorTimestamp\u003d2021-09-01T01:38:07.519572Z?orgonly\u003dtrue\u0026supportedpurview\u003dorganizationId\u0026organizationId\u003d433637338589\u0026project\u003dluci-milo\n\nThe 4 visits there were my testing.",
+      "revId": "818a0ad3eb2317e89395e077233173aea3bfcf1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
