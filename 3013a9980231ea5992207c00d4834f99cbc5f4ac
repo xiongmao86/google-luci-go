@@ -16,6 +16,52 @@
       "message": "PTAL. This roughly a replacement for https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/components/components/auth/ui/acl.py except without historical cruft.",
       "revId": "3013a9980231ea5992207c00d4834f99cbc5f4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd77ab1_cf3e6adc",
+        "filename": "auth_service/impl/acl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T18:16:33Z",
+      "side": 1,
+      "message": "Should we have a test for this?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "3013a9980231ea5992207c00d4834f99cbc5f4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a1d4a57_b21bd6f4",
+        "filename": "auth_service/impl/acl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-01T18:16:33Z",
+      "side": 1,
+      "message": "Can we test this? Or not at the moment?",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 83
+      },
+      "revId": "3013a9980231ea5992207c00d4834f99cbc5f4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
