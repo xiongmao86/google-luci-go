@@ -18,6 +18,286 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "775de25c_efcded35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "reviewing test cases next",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f13ad0_6254c8f6",
+        "filename": "common/proto/structmask/parse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "panic on err?",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f96dcab_dcf0e643",
+        "filename": "common/proto/structmask/parse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "is it worth reserving /regex/ at this point too? (i.e. force slash-surrounded strings to be quoted?) Even if we don\u0027t allow the full cosmic force of regexes, it could still be useful for simple patterns.",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a74a2d_4c9bf3c2",
+        "filename": "common/proto/structmask/parse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "why have leafNode instead of nil?\n\nedit: can you document that we need to distinguish between\n\n   star *node \u003d nil       // no star filter set\n   star *node \u003d leafNode  // grab all the things\n   \n?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 17
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95c22d1_d5a6982e",
+        "filename": "common/proto/structmask/parse_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "weird",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a982ec_de0bb939",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "that",
+      "range": {
+        "startLine": 39,
+        "startChar": 30,
+        "endLine": 39,
+        "endChar": 34
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9dd4666_d3271372",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "maybe document the \u0027return nil/fillNulls/merge\u0027 saga here? It was a bit tricky to follow from the code below.\n\nAlso... would it work to defer filterNulls here and then make filterNulls non-recursive? IIUC once you go back up in the node tree, the filtered child values are now immutable? Actually wouldn\u0027t we only need to do this on the ListValue half?",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835f1454_caa9a10c",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "?\n\nmaybe \"with an additional node\"?",
+      "range": {
+        "startLine": 90,
+        "startChar": 24,
+        "endLine": 90,
+        "endChar": 25
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d1ee3af_8b7cd559",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "IIUC this means that if you had\n\n  {\"something\": {}}\n  \nAnd the filter\n\n  \"something\", \"*\"\n  \nThen it would drop the something field?",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 54
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b9d76d5_01785e23",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "Isn\u0027t this the same as b.GetStructValue()?",
+      "range": {
+        "startLine": 187,
+        "startChar": 60,
+        "endLine": 187,
+        "endChar": 108
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef9440a_1c971d86",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "do you need to check ok here? IIUC bval would be nil, and `merge(aval, nil)` should return aval?",
+      "range": {
+        "startLine": 206,
+        "startChar": 11,
+        "endLine": 206,
+        "endChar": 13
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67360be4_f8084469",
+        "filename": "common/proto/structmask/structmask.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "aren\u0027t backtick quotes also allowed by the parser?",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d99c1da_e7319be9",
+        "filename": "common/proto/structmask/structmask.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "I think your parser doesn\u0027t look for \u003c \u003e",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e57a9341_aea30285",
+        "filename": "common/proto/structmask/structmask.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-01T23:31:15Z",
+      "side": 1,
+      "message": "not implemented",
+      "range": {
+        "startLine": 38,
+        "startChar": 35,
+        "endLine": 38,
+        "endChar": 58
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4aa1164_0bbc41e2",
