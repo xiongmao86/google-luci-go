@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b637003_136ebd72",
+        "filename": "client/cmd/cas/lib/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-01T06:14:13Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d6ccf3dc_34c2e1c3",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "1933ff53211e6f6346d414d7c0548615be16bb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a296f67_eb764964",
@@ -120,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26278aa9_28164b3a",
+        "filename": "client/cmd/cas/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-01T06:14:13Z",
+      "side": 0,
+      "message": "I\u0027m not so sure we really deprecate client.Client now as cas.Client doesn\u0027t support download yet. So better to use name representing its functionality?",
+      "parentUuid": "7a296f67_eb764964",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 22
+      },
+      "revId": "1933ff53211e6f6346d414d7c0548615be16bb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba6dfb6c_0510a080",
         "filename": "client/cmd/cas/main.go",
         "patchSetId": 3
@@ -131,6 +179,30 @@
       "writtenOn": "2021-09-01T05:57:29Z",
       "side": 0,
       "message": "Remove this.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "1933ff53211e6f6346d414d7c0548615be16bb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c06dc69_bd1700bb",
+        "filename": "client/cmd/cas/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-01T06:14:13Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ba6dfb6c_0510a080",
       "range": {
         "startLine": 71,
         "startChar": 0,

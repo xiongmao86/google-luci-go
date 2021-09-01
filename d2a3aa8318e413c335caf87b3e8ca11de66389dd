@@ -22,6 +22,30 @@
       },
       "revId": "d2a3aa8318e413c335caf87b3e8ca11de66389dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb2b5de_622f5a85",
+        "filename": "client/cmd/swarming/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-01T06:14:13Z",
+      "side": 1,
+      "message": "I prefer to use RBE here as client.Client itself supports other RBE api than RBE-CAS.",
+      "parentUuid": "cceb44ea_bbea987c",
+      "range": {
+        "startLine": 70,
+        "startChar": 21,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "d2a3aa8318e413c335caf87b3e8ca11de66389dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
