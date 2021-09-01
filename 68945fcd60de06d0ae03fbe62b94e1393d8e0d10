@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40eb99a6_574ec25e",
+        "filename": "resultdb/internal/integrationtests/invocation_finalization_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-01T18:07:21Z",
+      "side": 1,
+      "message": "IIRC The test takes too long and the purpose was to validate the design, as the moving parts are themselves unit-tested elsewhere. I remember I was looking for an option to tell `go test` to allow long-running tests via a flag or something similar, but I couldn\u0027t find a way.",
+      "parentUuid": "3fbe0525_7753ca43",
+      "revId": "68945fcd60de06d0ae03fbe62b94e1393d8e0d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c9d9048_d13b4250",
         "filename": "resultdb/internal/services/deadlineenforcer/deadline_enforcer.go",
         "patchSetId": 4
