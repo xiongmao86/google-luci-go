@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "042faeb9_1049c2f9",
+        "filename": "cv/api/migration/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T01:46:59Z",
+      "side": 1,
+      "message": "IIUC, no matching in api_hosts is requires, if any of the hosts is set with prod\u003dtrue.\n\nMaybe, the meaning of \"OR with prod\u003dtrue\" can be more explict.\n\n```\nproject matches exactly one host in api_hosts, OR api_hosts has at least one host with prod\u003dtrue.\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 24,
+        "endLine": 64,
+        "endChar": 51
+      },
+      "revId": "3a5099b6c4dee41f0063097dd3286e9f38145c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
