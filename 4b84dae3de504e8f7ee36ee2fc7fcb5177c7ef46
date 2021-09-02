@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a752e1bd_59305ab9",
+        "filename": "common/proto/structmask/structmask.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d41afc2b_72783ef1",
+      "revId": "4b84dae3de504e8f7ee36ee2fc7fcb5177c7ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7fd2ef6_b6d88223",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-09-01T23:55:45Z",
       "side": 1,
       "message": "would also document the behavior with lists (i.e. they will be filled with `null` to keep the correct indexes of any included sub-elements)",
+      "revId": "4b84dae3de504e8f7ee36ee2fc7fcb5177c7ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb35e630_1bfc607e",
+        "filename": "common/proto/structmask/structmask.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "Isn\u0027t it already documented? Tried to clarify.",
+      "parentUuid": "a7fd2ef6_b6d88223",
       "revId": "4b84dae3de504e8f7ee36ee2fc7fcb5177c7ef46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "952e5836_e69356c3",
+        "filename": "common/proto/structmask/structmask_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "I think \"dot\" operation should apply only to objects that have inner structure (lists and dicts), thus \"a\" and \"a.*\" are different - you invoke the dot, and thus require `a` to have inner structure.\n\nFrom a user perspective, if you want to match **anything** (be it a struct or a list or a number), just don\u0027t put \".*\" in the end. Doesn\u0027t seem so hard to do.",
+      "parentUuid": "55466150_96c6cc4c",
+      "revId": "4b84dae3de504e8f7ee36ee2fc7fcb5177c7ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2a7a6f6_18ac8e40",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b0bcf4_2856e79a",
+        "filename": "common/proto/structmask/structmask_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c2a7a6f6_18ac8e40",
+      "revId": "4b84dae3de504e8f7ee36ee2fc7fcb5177c7ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b05291d8_6fd77763",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-09-01T23:55:45Z",
       "side": 1,
       "message": "worth having a test which shows that this parses to just `a.b`?",
+      "revId": "4b84dae3de504e8f7ee36ee2fc7fcb5177c7ef46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c434b0f1_f8fbf54d",
+        "filename": "common/proto/structmask/structmask_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "I decided to not add tests for parseMask specifically, since comparing resulting *node trees is laborious (they are recursive thingies). I assumed testing the final observable behavior would be enough.\n\nMaybe it was a bad decision, since your comment prompted me to look closely at what happens in this case and I discovered a horrible bug. It didn\u0027t affect the observable behavior, but it caused a memory leak (updateNode was modifying global `leafNode` struct adding shit to it, oops... it isn\u0027t observable due to `if n \u003d\u003d leafNode` shortcuts).\n\nAnyhow, there should be no bugs there anymore!..",
+      "parentUuid": "b05291d8_6fd77763",
       "revId": "4b84dae3de504e8f7ee36ee2fc7fcb5177c7ef46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

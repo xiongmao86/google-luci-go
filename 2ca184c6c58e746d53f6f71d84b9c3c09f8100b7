@@ -52,6 +52,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a3e6eb_f346b1f0",
+        "filename": "common/proto/structmask/parse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2f13ad0_6254c8f6",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8608032e_b9f3904a",
+        "filename": "common/proto/structmask/parse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "Done, though JSON-marshalling a list of strings will likely never error.",
+      "parentUuid": "f2f13ad0_6254c8f6",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f96dcab_dcf0e643",
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7093e09f_5e67a01d",
+        "filename": "common/proto/structmask/parse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "Done, but I\u0027m generally pretty strongly against regexps here.",
+      "parentUuid": "7f96dcab_dcf0e643",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81a74a2d_4c9bf3c2",
@@ -82,6 +136,30 @@
       "writtenOn": "2021-09-01T23:31:15Z",
       "side": 1,
       "message": "why have leafNode instead of nil?\n\nedit: can you document that we need to distinguish between\n\n   star *node \u003d nil       // no star filter set\n   star *node \u003d leafNode  // grab all the things\n   \n?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 17
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b162602_2a962269",
+        "filename": "common/proto/structmask/parse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "This is documented in `leafNode` alread. Also added to `node` doc. It applies not only to `star`, but do any place where *node can appear (e.g. in `fields`).",
+      "parentUuid": "81a74a2d_4c9bf3c2",
       "range": {
         "startLine": 99,
         "startChar": 9,
@@ -132,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42fb65f8_b31bc209",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9a982ec_de0bb939",
+      "range": {
+        "startLine": 39,
+        "startChar": 30,
+        "endLine": 39,
+        "endChar": 34
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9dd4666_d3271372",
@@ -149,6 +251,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f87935_e88eabc6",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "Added some comments.\n\nFilling in nulls eagerly won\u0027t work because \"merging\" generally needs to apply across many layers of the tree.\n\nConsider a filter [\"*.*.*.b\", \"x.*.a.c\"]. Applied to \n\n  {\n    \"x\": [\n      {\"a\": {\"c\": 1}},\n      {\"y\": {\"b\": 1}}\n    ]\n  }\n    \nIt should returns the exact same dict in the end. While doing so, this first mask (kind of) would result in something like:\n\n  {\n    \"x\": [\n      \u003cgap\u003e,  # `a` has no `b`\n      {\"y\": {\"b\": 1}}\n    ]\n  }\n  \nAnd the second mask in:\n\n  {\n    \"x\": [\n      {\"a\": {\"c\": 1}},\n      \u003cgap\u003e, # `y` has no `c`\n    ]\n  }\n  \nAnd then gaps are filled in correctly during merging.\n\nNote that `*.` vs `x.` are important for that example. It ensures these masks result in \"distant\" nodes in the filtering tree:\n\n      \u003croot\u003e\n    /       \\\n   *         x\n   *         *\n   *         a\n   b         c\n\nWe produce gaps closer to the bottom, but need to merge them closer to the top. If they are replaced by eagerly nulls, things gets confusing (is it a null from the original structure or a null from a gap)? There\u0027s probably a way to understand different kinds of nulls, but I feel it will be more complicated than the current code. But not sure, this thing melts my brain for some reason. It should not be so complicated :(",
+      "parentUuid": "a9dd4666_d3271372",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "835f1454_caa9a10c",
@@ -162,6 +282,30 @@
       "writtenOn": "2021-09-01T23:31:15Z",
       "side": 1,
       "message": "?\n\nmaybe \"with an additional node\"?",
+      "range": {
+        "startLine": 90,
+        "startChar": 24,
+        "endLine": 90,
+        "endChar": 25
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "789487c1_40358205",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "Tried to clarify.",
+      "parentUuid": "835f1454_caa9a10c",
       "range": {
         "startLine": 90,
         "startChar": 24,
@@ -195,6 +339,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a05e6c_a03816bd",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "No because of early exits on \n\n  if n.star \u003d\u003d leafNode {\n    return val\n  }\n  \nI actually could not come up with a test case that omits empty dicts. I tried to convey that by \"somewhat negated by the early return\" comment. \"Somewhat\" because I\u0027m not 100% sure it negates all cases :) Plausible deniability.",
+      "parentUuid": "0d1ee3af_8b7cd559",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 54
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b9d76d5_01785e23",
@@ -208,6 +376,30 @@
       "writtenOn": "2021-09-01T23:31:15Z",
       "side": 1,
       "message": "Isn\u0027t this the same as b.GetStructValue()?",
+      "range": {
+        "startLine": 187,
+        "startChar": 60,
+        "endLine": 187,
+        "endChar": 108
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf1a354_b9af75c8",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "no, unlike GetStructValue() it panics loudly on type mismatch, which I prefer in this case (getting a non-struct here means there\u0027s a bug in the structmask package code)",
+      "parentUuid": "8b9d76d5_01785e23",
       "range": {
         "startLine": 187,
         "startChar": 60,
@@ -241,6 +433,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63fd538e_42ce961b",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "Done, though it is kind of accidental (`nil` as representing empty match happens to coincide with `nil` as representing \"no dict element\"). In my mind they were different nils, so I wrote explicit \"if\" :)",
+      "parentUuid": "6ef9440a_1c971d86",
+      "range": {
+        "startLine": 206,
+        "startChar": 11,
+        "endLine": 206,
+        "endChar": 13
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e412949_7b2aa064",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ef9440a_1c971d86",
+      "range": {
+        "startLine": 206,
+        "startChar": 11,
+        "endLine": 206,
+        "endChar": 13
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67360be4_f8084469",
@@ -258,6 +498,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ecf20d5_351d8a3e",
+        "filename": "common/proto/structmask/structmask.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "Right. Forgot to change the comment. I added them after discovering they are supported by existing Buildbucket\u0027s fancy FieldMask.",
+      "parentUuid": "67360be4_f8084469",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d99c1da_e7319be9",
@@ -271,6 +529,24 @@
       "writtenOn": "2021-09-01T23:31:15Z",
       "side": 1,
       "message": "I think your parser doesn\u0027t look for \u003c \u003e",
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba11b07_79e72697",
+        "filename": "common/proto/structmask/structmask.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "\u003cnumber\u003e is used here as a substitute for a number. Added clarification.",
+      "parentUuid": "0d99c1da_e7319be9",
       "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -298,6 +574,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe2e550_076ce812",
+        "filename": "common/proto/structmask/structmask.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "e57a9341_aea30285",
+      "range": {
+        "startLine": 38,
+        "startChar": 35,
+        "endLine": 38,
+        "endChar": 58
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4aa1164_0bbc41e2",
@@ -311,6 +611,30 @@
       "writtenOn": "2021-08-31T03:06:26Z",
       "side": 1,
       "message": "please verify test cases carefully, maybe I misunderstanding some basics...",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894229cb_8390f554",
+        "filename": "common/proto/structmask/structmask_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4aa1164_0bbc41e2",
       "range": {
         "startLine": 29,
         "startChar": 1,
