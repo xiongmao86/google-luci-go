@@ -458,6 +458,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f7a0ba5_dc9be24c",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T20:39:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f803921b_6215d367",
+      "range": {
+        "startLine": 187,
+        "startChar": 60,
+        "endLine": 187,
+        "endChar": 108
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ef9440a_1c971d86",

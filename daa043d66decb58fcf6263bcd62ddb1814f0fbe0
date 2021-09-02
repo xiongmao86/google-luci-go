@@ -98,6 +98,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7d3cc6_db98e430",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T20:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc71726a_b344836b",
+      "range": {
+        "startLine": 119,
+        "startChar": 26,
+        "endLine": 119,
+        "endChar": 27
+      },
+      "revId": "daa043d66decb58fcf6263bcd62ddb1814f0fbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d659738e_d3b29688",
@@ -111,6 +135,30 @@
       "writtenOn": "2021-09-02T18:22:01Z",
       "side": 1,
       "message": "to",
+      "range": {
+        "startLine": 189,
+        "startChar": 69,
+        "endLine": 189,
+        "endChar": 70
+      },
+      "revId": "daa043d66decb58fcf6263bcd62ddb1814f0fbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e508027_1b8f2775",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T20:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d659738e_d3b29688",
       "range": {
         "startLine": 189,
         "startChar": 69,
