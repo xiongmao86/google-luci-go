@@ -22,6 +22,30 @@
       },
       "revId": "3a5099b6c4dee41f0063097dd3286e9f38145c44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37dc0358_365be161",
+        "filename": "cv/api/migration/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-02T01:55:23Z",
+      "side": 1,
+      "message": "you got it almost right, so i agree it\u0027s confusing, and so I used your suggestion + made it correct.",
+      "parentUuid": "042faeb9_1049c2f9",
+      "range": {
+        "startLine": 64,
+        "startChar": 24,
+        "endLine": 64,
+        "endChar": 51
+      },
+      "revId": "3a5099b6c4dee41f0063097dd3286e9f38145c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
