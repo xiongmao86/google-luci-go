@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96ec55f_39f8be9d",
+        "filename": "cv/api/migration/migration.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T04:31:42Z",
+      "side": 1,
+      "message": "hmm... not a big deal but the version is going backwards?",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "b11f5dceb8d5da8f79cc431da60898fc85fde761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
