@@ -33,6 +33,24 @@
       "message": "I would note that this mask applies to EACH build element (not the whole response, as the previous thing did)",
       "revId": "c9cebdd7022595ec4c65f9bbaa939c84008cc3f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c45c6a27_88067823",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T03:20:01Z",
+      "side": 1,
+      "message": "I think it is clear already (especially considering the BuildMask message doc which says \"a subset of Build fields\"). There\u0027ll be no confusion when `google.protobuf.FieldMask fields` is removed.",
+      "parentUuid": "69a642ef_91554f2f",
+      "revId": "c9cebdd7022595ec4c65f9bbaa939c84008cc3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
