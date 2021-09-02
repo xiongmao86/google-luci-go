@@ -1,6 +1,30 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a7ffbf_c4ed4d96",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T15:59:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67e7ecd6_e9d2b963",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 66
+      },
+      "revId": "b7cc6210c2547d7e75d33bafc3c720595e908884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b2003bc_2182d6af",
@@ -24,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a680622c_562b8916",
+        "filename": "cv/api/rpc/v0/runs.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T15:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b2003bc_2182d6af",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "revId": "b7cc6210c2547d7e75d33bafc3c720595e908884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eed65711_d9af59e0",
@@ -37,6 +85,30 @@
       "writtenOn": "2021-09-02T14:40:39Z",
       "side": 1,
       "message": "nit-nit; conventionally `service ` definitions are first, as they are usually what folks look at",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 14
+      },
+      "revId": "b7cc6210c2547d7e75d33bafc3c720595e908884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d7f6a1_116a9c6a",
+        "filename": "cv/api/rpc/v0/runs.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T15:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed65711_d9af59e0",
       "range": {
         "startLine": 102,
         "startChar": 0,
