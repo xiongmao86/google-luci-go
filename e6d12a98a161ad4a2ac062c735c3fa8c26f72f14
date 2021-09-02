@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4682810_ddb14e4c",
+        "filename": "common/tsmon/target/populate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T00:47:18Z",
+      "side": 1,
+      "message": "yes, solving it in a separate CL sgtm.",
+      "parentUuid": "fc2c9cf9_92e156c2",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "e6d12a98a161ad4a2ac062c735c3fa8c26f72f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d4fa332_84334ca5",
@@ -61,6 +85,30 @@
       "writtenOn": "2021-09-01T23:47:12Z",
       "side": 1,
       "message": "same, missing RootLabel(\"proxy_zone\")",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "e6d12a98a161ad4a2ac062c735c3fa8c26f72f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac73288d_7e7ca1f2",
+        "filename": "common/tsmon/target/populate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T00:47:18Z",
+      "side": 1,
+      "message": "marking as resolved, as this will be solved in a separate CL",
+      "parentUuid": "2d4fa332_84334ca5",
       "range": {
         "startLine": 39,
         "startChar": 1,
