@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab43262_ac13968b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-02T18:53:53Z",
+      "side": 1,
+      "message": "my key comment is https://crrev.com/c/3133933/6/cv/internal/run/impl/handler/submit.go#152",
+      "revId": "70d0313609d76abdd2ce8ba7462f71c6a11bb350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5aef57_af552ae7",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-02T18:53:53Z",
+      "side": 1,
+      "message": "nit: please move in its own block on L22.",
+      "revId": "70d0313609d76abdd2ce8ba7462f71c6a11bb350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "770bbe10_75d2e91f",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-02T18:53:53Z",
+      "side": 1,
+      "message": "Why format *now* instead of when rendering later?\n\nI think here we should just record that\n * list of most recently submitted CLs\n * (maybe) number of submitted CLs overall\n\nthis way concerns are better separated, and code is less complicated.\n\nAnother reason is that formatted list of ints is useless to all users. Each CL must be meaningful to the user. It\u0027s better to do this consistently in rendering code, not here.",
+      "revId": "70d0313609d76abdd2ce8ba7462f71c6a11bb350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "febea1a6_5e5a0df7",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-02T18:53:53Z",
+      "side": 1,
+      "message": "same as my above suggestion: don\u0027t do any formatting.\nInstead, store whatever you need inside `\u0026run.LogEntry_SubmissionFailure_{...}` and format for viewing at a later time.",
+      "range": {
+        "startLine": 200,
+        "startChar": 25,
+        "endLine": 200,
+        "endChar": 57
+      },
+      "revId": "70d0313609d76abdd2ce8ba7462f71c6a11bb350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6997763_5f707816",
+        "filename": "cv/internal/usertext/cl_error.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-02T18:53:53Z",
+      "side": 1,
+      "message": "this is really bad -- if there were 5 CLs, this will result in 5 *sequential* DS gets. Hence, my suggestion to avoid doing this formatting until the rendering time,\nat which point you have RunCLs already loaded.",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 33
+      },
+      "revId": "70d0313609d76abdd2ce8ba7462f71c6a11bb350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ea3458_dc44b5fc",
+        "filename": "cv/internal/usertext/cl_submission.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-02T18:53:53Z",
+      "side": 1,
+      "message": "err",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "70d0313609d76abdd2ce8ba7462f71c6a11bb350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

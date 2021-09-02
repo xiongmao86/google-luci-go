@@ -184,6 +184,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d61ffa6_d0349d9c",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-02T18:53:53Z",
+      "side": 1,
+      "message": "good point \u0026 thinking about failing every time, Roberto!\n\nThat said, that code isn\u0027t supposed to ever fail except due to OOM, so might as well panic there and keep signature clean. That said, this is moot if you agree with my above comment.",
+      "parentUuid": "b6cc75c3_db51951d",
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "979b1073_d108083d",
         "filename": "cv/internal/run/impl/handler/submit.go",
         "patchSetId": 3
