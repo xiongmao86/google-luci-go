@@ -363,6 +363,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02db4c4c_971b19ab",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-02T18:31:19Z",
+      "side": 1,
+      "message": "ha, got it 😄",
+      "parentUuid": "21a05e6c_a03816bd",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 54
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b9d76d5_01785e23",
@@ -400,6 +424,30 @@
       "side": 1,
       "message": "no, unlike GetStructValue() it panics loudly on type mismatch, which I prefer in this case (getting a non-struct here means there\u0027s a bug in the structmask package code)",
       "parentUuid": "8b9d76d5_01785e23",
+      "range": {
+        "startLine": 187,
+        "startChar": 60,
+        "endLine": 187,
+        "endChar": 108
+      },
+      "revId": "2ca184c6c58e746d53f6f71d84b9c3c09f8100b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f803921b_6215d367",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-02T18:31:19Z",
+      "side": 1,
+      "message": "In that case, can you add a comment here that you\u0027re doing this specifically for the potential panic-on-bug side effect?",
+      "parentUuid": "aaf1a354_b9af75c8",
       "range": {
         "startLine": 187,
         "startChar": 60,

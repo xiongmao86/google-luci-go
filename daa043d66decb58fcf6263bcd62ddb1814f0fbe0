@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c28b5b7_761c2860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-02T18:31:19Z",
+      "side": 1,
+      "message": "lgtm, thanks :) \n\nGiven how often we use Struct for stuff, I think this\u0027ll be really useful...",
+      "revId": "daa043d66decb58fcf6263bcd62ddb1814f0fbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69cd7c4d_bd546a7d",
+        "filename": "common/proto/structmask/structmask.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-02T18:31:19Z",
+      "side": 1,
+      "message": "got it, thanks for pointing this out explicitly 😊",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 32
+      },
+      "revId": "daa043d66decb58fcf6263bcd62ddb1814f0fbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc71726a_b344836b",
