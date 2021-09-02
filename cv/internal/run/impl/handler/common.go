@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/filter/txndefer"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	commonpb "go.chromium.org/luci/cv/api/common/v1"
 	"go.chromium.org/luci/cv/internal/changelist"
@@ -47,7 +48,14 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st commonpb.Ru
 	}
 
 	rs.Run.Status = st
-	rs.Run.EndTime = clock.Now(ctx).UTC()
+	now := clock.Now(ctx)
+	rs.Run.EndTime = now.UTC()
+	rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+		Time: timestamppb.New(now),
+		Kind: &run.LogEntry_RunEnded_{
+			RunEnded: &run.LogEntry_RunEnded{},
+		},
+	})
 	rid := rs.Run.ID
 
 	return eventbox.Chain(
