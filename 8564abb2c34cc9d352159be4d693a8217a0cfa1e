@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b50b868_f96666f5",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T23:41:06Z",
+      "side": 1,
+      "message": "Just AuthGroup, see https://google.aip.dev/131:  \"The response message must be the resource itself. (There is no GetBookResponse.)\"",
+      "range": {
+        "startLine": 32,
+        "startChar": 41,
+        "endLine": 32,
+        "endChar": 57
+      },
+      "revId": "8564abb2c34cc9d352159be4d693a8217a0cfa1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daccb97a_b8987edc",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T23:41:06Z",
+      "side": 1,
+      "message": "this should handle datastore.ErrNoSuchEntity and return codes.NotFound in this case\n(use `switch group, err :\u003d ... {  }`).",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 11
+      },
+      "revId": "8564abb2c34cc9d352159be4d693a8217a0cfa1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51cd06f1_c7f3c983",
         "filename": "auth_service/impl/servers/groups/server.go",
         "patchSetId": 3
@@ -14,6 +60,30 @@
       "writtenOn": "2021-09-02T23:28:14Z",
       "side": 1,
       "message": "I figured it may be useful to include the name that was trying to fetch in the error message. Let me know what you think.",
+      "range": {
+        "startLine": 57,
+        "startChar": 45,
+        "endLine": 57,
+        "endChar": 79
+      },
+      "revId": "8564abb2c34cc9d352159be4d693a8217a0cfa1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b05af7d_4077eb40",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T23:41:06Z",
+      "side": 1,
+      "message": "nit: \"failed to fetch group %q: %s\"",
+      "parentUuid": "51cd06f1_c7f3c983",
       "range": {
         "startLine": 57,
         "startChar": 45,
@@ -60,6 +130,30 @@
       "writtenOn": "2021-09-02T23:32:20Z",
       "side": 1,
       "message": "This seemed similar to the situation here: https://crrev.com/c/3133934/2/auth_service/impl/acl.go#86\n\nSo I just checked if there was an error returned but not which one. If this is unnecessary, I can remove it. Let me know what you think.",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "8564abb2c34cc9d352159be4d693a8217a0cfa1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc4ecb0_ddff2f7c",
+        "filename": "auth_service/impl/servers/groups/server_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-02T23:41:06Z",
+      "side": 1,
+      "message": "No, this is different, since the error is known in advance here.\n\nThis should be \n  So(err, ShouldHaveGRPCStatus, codes.NotFound)",
+      "parentUuid": "f615d86b_bc0b1af6",
       "range": {
         "startLine": 142,
         "startChar": 2,
