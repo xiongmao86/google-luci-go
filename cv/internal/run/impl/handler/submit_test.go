@@ -145,8 +145,14 @@ func TestOnReadyForSubmission(t *testing.T) {
 				}, nil), ShouldBeNil)
 				rs.Run.Status = status
 				res, err := h.OnReadyForSubmission(ctx, rs)
+				rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+					Time: timestamppb.New(clock.Now(ctx)),
+					Kind: &run.LogEntry_ReleasedSubmitQueue_{
+						ReleasedSubmitQueue: &run.LogEntry_ReleasedSubmitQueue{},
+					},
+				})
 				So(err, ShouldBeNil)
-				So(res.State, ShouldEqual, rs)
+				So(res.State, ShouldResemble, rs)
 				So(res.SideEffectFn, ShouldBeNil)
 				So(res.PreserveEvents, ShouldBeFalse)
 				So(res.PostProcessFn, ShouldBeNil)
@@ -192,6 +198,7 @@ func TestOnReadyForSubmission(t *testing.T) {
 					So(res.State.LogEntries, ShouldHaveLength, 2)
 					So(res.State.LogEntries[0].Kind, ShouldHaveSameTypeAs, &run.LogEntry_AcquiredSubmitQueue_{})
 					So(res.State.LogEntries[1].Kind.(*run.LogEntry_TreeChecked_).TreeChecked.Open, ShouldBeTrue)
+					// SubmitQueue not yet released.
 				})
 
 				Convey("Add Run to waitlist when Submit Queue is occupied", func() {
@@ -231,9 +238,10 @@ func TestOnReadyForSubmission(t *testing.T) {
 					runtest.AssertReceivedPoke(ctx, rid, now.Add(1*time.Minute))
 					// Must not occupy the Submit Queue
 					So(submit.MustCurrentRun(ctx, lProject), ShouldNotEqual, rid)
-					So(res.State.LogEntries, ShouldHaveLength, 2)
+					So(res.State.LogEntries, ShouldHaveLength, 3)
 					So(res.State.LogEntries[0].Kind, ShouldHaveSameTypeAs, &run.LogEntry_AcquiredSubmitQueue_{})
 					So(res.State.LogEntries[1].Kind, ShouldHaveSameTypeAs, &run.LogEntry_TreeChecked_{})
+					So(res.State.LogEntries[2].Kind, ShouldHaveSameTypeAs, &run.LogEntry_ReleasedSubmitQueue_{})
 					So(res.State.LogEntries[1].Kind.(*run.LogEntry_TreeChecked_).TreeChecked.Open, ShouldBeFalse)
 				})
 			})
@@ -360,8 +368,14 @@ func TestOnSubmissionCompleted(t *testing.T) {
 				}, nil), ShouldBeNil)
 				rs.Run.Status = status
 				res, err := h.OnSubmissionCompleted(ctx, rs, nil)
+				rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+					Time: timestamppb.New(clock.Now(ctx)),
+					Kind: &run.LogEntry_ReleasedSubmitQueue_{
+						ReleasedSubmitQueue: &run.LogEntry_ReleasedSubmitQueue{},
+					},
+				})
 				So(err, ShouldBeNil)
-				So(res.State, ShouldEqual, rs)
+				So(res.State, ShouldResemble, rs)
 				So(res.SideEffectFn, ShouldBeNil)
 				So(res.PreserveEvents, ShouldBeFalse)
 				So(res.PostProcessFn, ShouldBeNil)
@@ -414,8 +428,16 @@ func TestOnSubmissionCompleted(t *testing.T) {
 					ctx, rmDispatcher := runtest.MockDispatch(ctx)
 					rs.Run.Submission.TaskId = "another-task"
 					res, err := h.OnSubmissionCompleted(ctx, rs, sc)
+					rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+						Time: timestamppb.New(clock.Now(ctx)),
+						Kind: &run.LogEntry_SubmissionFailure_{
+							SubmissionFailure: &run.LogEntry_SubmissionFailure{
+								Transient: true,
+							},
+						},
+					})
 					So(err, ShouldBeNil)
-					So(res.State, ShouldEqual, rs)
+					So(res.State, ShouldResemble, rs)
 					So(res.SideEffectFn, ShouldBeNil)
 					So(res.PreserveEvents, ShouldBeTrue)
 					So(res.PostProcessFn, ShouldBeNil)
