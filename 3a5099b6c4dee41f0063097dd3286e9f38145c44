@@ -46,6 +46,30 @@
       },
       "revId": "3a5099b6c4dee41f0063097dd3286e9f38145c44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffbf0ee1_829587a5",
+        "filename": "cv/api/migration/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T02:11:52Z",
+      "side": 1,
+      "message": "It\u0027s read to me that\n- the project matches exactly one ApiHost, or\n- the project may matches with 1+ ApiHost(s), but there must be exactly one ApiHost with prod\u003dtrue among the matched ApiHost(s).\n\nDid I understand it correctly?",
+      "parentUuid": "37dc0358_365be161",
+      "range": {
+        "startLine": 64,
+        "startChar": 24,
+        "endLine": 64,
+        "endChar": 51
+      },
+      "revId": "3a5099b6c4dee41f0063097dd3286e9f38145c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
