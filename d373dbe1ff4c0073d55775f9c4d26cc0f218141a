@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df51c883_7be3919f",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T09:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "705a0033_d687ef14",
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c22654c_0bf07e95",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-08-31T16:34:08Z",
       "side": 1,
       "message": "was",
+      "range": {
+        "startLine": 106,
+        "startChar": 26,
+        "endLine": 106,
+        "endChar": 27
+      },
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "034c68cc_6859bd41",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T09:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c22654c_0bf07e95",
       "range": {
         "startLine": 106,
         "startChar": 26,
@@ -87,6 +129,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab2e1be5_f2b02ab3",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T09:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "843bd8fa_8ffb4e13",
+      "range": {
+        "startLine": 108,
+        "startChar": 30,
+        "endLine": 108,
+        "endChar": 31
+      },
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a354ff9f_caef2f6b",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T09:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bab6798_7b868272",
+      "range": {
+        "startLine": 108,
+        "startChar": 14,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c9d7142_bdd18326",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-08-31T16:34:08Z",
       "side": 1,
       "message": "was",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 27
+      },
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b9bb80_69122cfa",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T09:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c9d7142_bdd18326",
       "range": {
         "startLine": 110,
         "startChar": 26,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e099ff7_5f3a42bb",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T09:10:20Z",
+      "side": 1,
+      "message": "Done. Thanks for the suggested message.",
+      "parentUuid": "86e5c1fc_f13f46f0",
+      "range": {
+        "startLine": 115,
+        "startChar": 34,
+        "endLine": 115,
+        "endChar": 50
+      },
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea01d1f8_d5425e04",
@@ -146,6 +284,24 @@
       "writtenOn": "2021-08-31T16:34:08Z",
       "side": 1,
       "message": "meta: this probably deserves a doc if we are talking about *v1* level API. For *v0*, I don\u0027t care if you just make them all in BBv1-like format (see below).\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n0. To preserve our generality (I still think Github integration is a reasonable project), I think the resource-like string is a quite nice for us.\n1. But, CLs aren\u0027t the resource of the CV.  The \"projects/...\" prefix doesn\u0027t apply here.\n2. Our customers actually need to understand which Gerrit CL(s) CV worked with here. Also, they usually want patchset number (see Buildbucket\u0027s GerritChange)\n\n\n\nOverall, I can\u0027t decide between two diff approaches, essentially the BB V1 vs V2:\n\nBB V1-like (see \"buildset\" in BB v1 docs and in CQDaemon):\n\"changelists/$kind/$host/\u003c$kind specific format\u003e\",\nand when $kind\u003d\"gerrit\":\n\"changelists/gerrit/$host/$number/$patchset\"\nFor example,\n\"changelists/gerrit/chromium-review.googlesource.com/3132162/2\" for this CL/PS.\n\n\nBB V2-like (see GerritChanges in BB V2 protos)\nmessage RunCL {\n  kind oneof {\n     GerritChange {\n       host\n       number\n       patchset\n       // and can be extended to also emit \n       //   project\n       //   earliest_equivalent_patchset\n       // and maybe other fields.\n     }\n  }\n}\n\n\n\u003d\u003d\u003d\n\nBBV2-like:\n  ++ nicer when working with data in BQ.\n  +  no manual parsing required\n  -  cumbersome oneof + Go protos\n  -- need to worry about visibility of some fields (e.g. \"project\")\nBBV1-like:\n  ++ less likely to leak anything\n  +  easy to construct\n  -  requires manual parsing.\n  -- ditto, but cumbersome in BQ\n  ?? suggests CLs are CV resources\n     in my go/luci-cv-acls doc I\u0027m considering actually declaring this... and then expecting project to set up consistent read ACLs on their actual Gerrit CLs and CV CLs.",
+      "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e05983_2ab4fa34",
+        "filename": "cv/api/common/v1/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-02T09:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea01d1f8_d5425e04",
       "revId": "d373dbe1ff4c0073d55775f9c4d26cc0f218141a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
