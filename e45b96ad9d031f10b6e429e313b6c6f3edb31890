@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bb2af76_4ff9079c",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "!!. Done.",
+      "parentUuid": "a316a3f0_1f9575b8",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 20
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fdb0070_3dcdf64f",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e232bf_3d696b08",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "Thanks, I have missed that.",
+      "parentUuid": "7fdb0070_3dcdf64f",
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51bf1939_509f74db",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-09-01T19:27:49Z",
       "side": 1,
       "message": "Actually, I would just put this into `releaseSubmitQueue` func itself so that you don\u0027t need the append at the callers callsite. You make `releaseSubmitQueue` to take RunState as one of the input args.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 5
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3197a1d_4bd4cc53",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "Good point. I didn\u0027t even think about changing the func\u0027s args.",
+      "parentUuid": "51bf1939_509f74db",
       "range": {
         "startLine": 128,
         "startChar": 0,
@@ -100,6 +166,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6cc75c3_db51951d",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "If we just return the error the OnCLSubmitted will fail every time.\nThe possible error here is \u0027unable to render a []int64 as a string\u0027\nI think it\u0027s better to add a log entry with the correct type, but mis-formatted message instead of failing the handler.",
+      "parentUuid": "9788597e_4562e116",
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "979b1073_d108083d",
         "filename": "cv/internal/run/impl/handler/submit.go",
         "patchSetId": 3
@@ -111,6 +195,30 @@
       "writtenOn": "2021-09-01T19:27:49Z",
       "side": 1,
       "message": "Assuming you\u0027ll change the semantic of ClSubmitted message to be CL that are successfully submitted. Imo, I think this log entry should contain the CLID that is successfully submitted reported by this event and the time. It may also contain the remaining CLIDs that are yet-to-be submitted (basically, sub.GetCls() - sub.GetSubmittedCls())\n\nMotivation, \n   * easier to digest the progress made by the submitter. Otherwise, in the current way, user will need to compare this log entry and the previous log entry to figure out which is the CL that just gets submitted.\n   * easier for you to load the CL information when rendering the UI, for example if the UI need to display the commit message of the CL in the future.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 17
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5911b4_95a6f904",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "979b1073_d108083d",
       "range": {
         "startLine": 178,
         "startChar": 0,
@@ -144,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52e8690_8796e7fa",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b50faa47_64b4aca9",
+      "range": {
+        "startLine": 217,
+        "startChar": 45,
+        "endLine": 217,
+        "endChar": 53
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ba19e8b_ea619e2c",
@@ -157,6 +289,30 @@
       "writtenOn": "2021-09-01T19:27:49Z",
       "side": 1,
       "message": "This is just print a string version of eventpb.SubmissionResult_FAILED_TRANSIENT which I don\u0027t think is adding any value. If you do want a message here, I think you can stringify sc.GetFailureReason() to show the detailed failure reason.",
+      "range": {
+        "startLine": 236,
+        "startChar": 16,
+        "endLine": 236,
+        "endChar": 39
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af1a797_4a406bc3",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "I got a little confused, I originally did a type switch on the failure reason, but kept getting a warning about deprecation. After your comment I realized that CLFailure is deprecated, but not CLFailures.\n\nI moved the stringification to usertext, PTAL",
+      "parentUuid": "1ba19e8b_ea619e2c",
       "range": {
         "startLine": 236,
         "startChar": 16,
@@ -190,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79784e8_e6f32aff",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7e1c268_2439c6f3",
+      "range": {
+        "startLine": 250,
+        "startChar": 71,
+        "endLine": 250,
+        "endChar": 79
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "225acb05_2574a8cb",
@@ -203,6 +383,30 @@
       "writtenOn": "2021-09-01T19:27:49Z",
       "side": 1,
       "message": "same comment as L236, you may want to print the failure reason here.",
+      "range": {
+        "startLine": 263,
+        "startChar": 18,
+        "endLine": 263,
+        "endChar": 42
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c970dd2f_5bfc8227",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "225acb05_2574a8cb",
       "range": {
         "startLine": 263,
         "startChar": 18,
@@ -236,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a59f84_0bce6066",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "No longer applies.",
+      "parentUuid": "33136635_f2c03d08",
+      "range": {
+        "startLine": 452,
+        "startChar": 2,
+        "endLine": 452,
+        "endChar": 49
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "423ce660_69261c08",
@@ -249,6 +477,30 @@
       "writtenOn": "2021-09-01T16:35:54Z",
       "side": 1,
       "message": "i prefer what Yiwei suggested in chat:\n\n    // CL that submitted successfully\n    CLSubmitted cl_submitted\u003d12;\n    // Submission failed, probably has two field, one indicate whether it\u0027s transient and the other one is failure reason.\n    SubmissionFailure submission_failure \u003d 13;\n    \n\nwhat you have so far is quite confusing to me because it appears to duplicate failures in 2 places.",
+      "range": {
+        "startLine": 146,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 34
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3ddc53_ceeb228a",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "423ce660_69261c08",
       "range": {
         "startLine": 146,
         "startChar": 3,
@@ -306,6 +558,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab94d5a8_2a061f81",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b39ef50_1fa775c2",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 23
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4471eca0_3fb88151",
@@ -319,6 +595,30 @@
       "writtenOn": "2021-09-01T16:35:54Z",
       "side": 1,
       "message": "Clid is meaningless to users.\n\nIt should be a URL to the CL instead.",
+      "range": {
+        "startLine": 293,
+        "startChar": 6,
+        "endLine": 293,
+        "endChar": 10
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c630884_1ea62fe9",
+        "filename": "cv/internal/usertext/cl_error.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4471eca0_3fb88151",
       "range": {
         "startLine": 293,
         "startChar": 6,
@@ -352,6 +652,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9604592_af399773",
+        "filename": "cv/internal/usertext/cl_submission.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8f9a072_17e166f9",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ec91379_60b5584d",
@@ -365,6 +689,30 @@
       "writtenOn": "2021-09-01T16:35:54Z",
       "side": 1,
       "message": "fmt.FPrintf(\u0026sb, \"%d\", v)",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 38
+      },
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c35dd9_5daa9d3d",
+        "filename": "cv/internal/usertext/cl_submission.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-02T00:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ec91379_60b5584d",
       "range": {
         "startLine": 52,
         "startChar": 2,
