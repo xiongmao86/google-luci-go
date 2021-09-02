@@ -202,6 +202,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dcdbebda_e6192b5d",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T19:23:45Z",
+      "side": 1,
+      "message": "correct, I would do probably do that in some other places but for `SFormatSubmissionSuccesses` it\u0027s just way too simple to err out. I would just rewrite the to get rid of the stringBuilder we don\u0027t have very complex string to build. i.e.\n\n``` \nfunc SFormatSubmissionSuccesses(currentlySubmitted common.CLIDs, allSubmitted, all []int64) string {\n\tvar msg string\n\tswitch len(currentlySubmitted) {\n\tcase 0:\n\t\tmsg \u003d \"No CLs were submitted successfully\"\n\tcase 1:\n\t\tmsg \u003d fmt.Sprintf(\"CL %d was submitted successfully\", currentlySubmitted[0])\n\tdefault:\n\t\tmsg \u003d fmt.Sprintf(\"CLs %s were submitted successfully\", listify(currentlySubmitted))\n\t}\n\treturn fmt.SPrintf(\"%s\\n%d out of %d pending\", msg, len(all)-len(allSubmitted), len(all))\n}\n```",
+      "parentUuid": "b6cc75c3_db51951d",
+      "revId": "e45b96ad9d031f10b6e429e313b6c6f3edb31890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "979b1073_d108083d",
         "filename": "cv/internal/run/impl/handler/submit.go",
         "patchSetId": 3
