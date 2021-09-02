@@ -135,7 +135,7 @@ type Run struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// The unqiue ID of the Run.
+	// ID of the Run.
 	//
 	// The format of an ID is "projects/$luci-project/runs/$id", where
 	// - luci-project is the name of the LUCI project the Run belongs to
