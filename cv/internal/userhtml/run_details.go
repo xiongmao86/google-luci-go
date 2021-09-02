@@ -128,8 +128,19 @@ func logTypeString(rle *run.LogEntry) string {
 		return v.Info.Label
 	case *run.LogEntry_AcquiredSubmitQueue_:
 		return "Acquired Submit Queue"
+	case *run.LogEntry_ReleasedSubmitQueue_:
+		return "Released Submit Queue"
 	case *run.LogEntry_Waitlisted_:
 		return "Waitlisted for Submit Queue"
+	case *run.LogEntry_SubmissionFailure_:
+		if v.SubmissionFailure.Transient {
+			return "Transient Submission Failure"
+		}
+		return "Final Submission Failure"
+	case *run.LogEntry_ClSubmitted:
+		return "CL Submission"
+	case *run.LogEntry_RunEnded_:
+		return "CV Stopped Working on this Run"
 	default:
 		return fmt.Sprintf("FIXME: Unknown Kind of LogEntry %T", v)
 	}
@@ -139,6 +150,10 @@ func logMessage(rle *run.LogEntry) string {
 	switch v := rle.GetKind().(type) {
 	case *run.LogEntry_Info_:
 		return v.Info.Message
+	case *run.LogEntry_ClSubmitted:
+		return v.ClSubmitted.Message
+	case *run.LogEntry_SubmissionFailure_:
+		return v.SubmissionFailure.Message
 	default:
 		return ""
 	}
