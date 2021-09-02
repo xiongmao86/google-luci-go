@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51cd06f1_c7f3c983",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-02T23:28:14Z",
+      "side": 1,
+      "message": "I figured it may be useful to include the name that was trying to fetch in the error message. Let me know what you think.",
+      "range": {
+        "startLine": 57,
+        "startChar": 45,
+        "endLine": 57,
+        "endChar": 79
+      },
+      "revId": "8564abb2c34cc9d352159be4d693a8217a0cfa1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f5503c_3e757843",
+        "filename": "auth_service/impl/servers/groups/server_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-02T23:28:14Z",
+      "side": 1,
+      "message": "Just added this as I caught it from last time.",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "8564abb2c34cc9d352159be4d693a8217a0cfa1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
