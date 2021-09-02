@@ -45,6 +45,29 @@
       },
       "revId": "8564abb2c34cc9d352159be4d693a8217a0cfa1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f615d86b_bc0b1af6",
+        "filename": "auth_service/impl/servers/groups/server_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-02T23:32:20Z",
+      "side": 1,
+      "message": "This seemed similar to the situation here: https://crrev.com/c/3133934/2/auth_service/impl/acl.go#86\n\nSo I just checked if there was an error returned but not which one. If this is unnecessary, I can remove it. Let me know what you think.",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "8564abb2c34cc9d352159be4d693a8217a0cfa1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
