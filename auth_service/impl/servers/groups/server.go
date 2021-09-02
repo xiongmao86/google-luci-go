@@ -48,3 +48,16 @@ func (*Server) ListGroups(ctx context.Context, _ *emptypb.Empty) (*rpcpb.ListGro
 		Groups: groupList,
 	}, nil
 }
+
+// GetGroup implements the corresponding RPC method.
+func (*Server) GetGroup(ctx context.Context, request *rpcpb.GetGroupRequest) (*rpcpb.GetGroupResponse, error) {
+	// Get group from datastore.
+	group, err := model.GetAuthGroup(ctx, request.Name)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to fetch group: %s\nerr: %s", request.Name, err)
+	}
+
+	return &rpcpb.GetGroupResponse{
+		Group: group.ToProto(),
+	}, nil
+}
