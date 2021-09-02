@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc2c9cf9_92e156c2",
+        "filename": "common/tsmon/target/populate.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1433084
+      },
+      "writtenOn": "2021-09-02T00:38:32Z",
+      "side": 1,
+      "message": "\u003e this is missing RootLabel(\"proxy_zone\")\n\nLabel `proxy_zone` is not required for non-WBL endpoints. We can have this unset for the time being.\n\n\u003e AFAIK, none of the existing luci-go apps set proxy_zone. I expect t.ProdxyZone is \"\" here.\n\nCan we split solving `proxy_zone` from root labels for the time being? I feel like I need bit more time to think about this.",
+      "parentUuid": "6058183f_43fa93d9",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "e6d12a98a161ad4a2ac062c735c3fa8c26f72f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d4fa332_84334ca5",
