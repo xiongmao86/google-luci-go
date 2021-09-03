@@ -51,6 +51,24 @@
       "parentUuid": "69a642ef_91554f2f",
       "revId": "c9cebdd7022595ec4c65f9bbaa939c84008cc3f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff1de83_537d10aa",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T23:45:24Z",
+      "side": 1,
+      "message": "\u003e There\u0027ll be no confusion when `google.protobuf.FieldMask fields` is removed.\n\nNever-ish 😞 I actually +1 Robbie\u0027s comment.",
+      "parentUuid": "c45c6a27_88067823",
+      "revId": "c9cebdd7022595ec4c65f9bbaa939c84008cc3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
