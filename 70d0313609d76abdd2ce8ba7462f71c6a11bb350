@@ -464,6 +464,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c6998a_f83e2c14",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T03:45:48Z",
+      "side": 1,
+      "message": "oh, scratch that, I saw \"on this\" both start with lowercase so..",
+      "parentUuid": "0c797dd5_c1956ae9",
+      "range": {
+        "startLine": 143,
+        "startChar": 21,
+        "endLine": 143,
+        "endChar": 22
+      },
+      "revId": "70d0313609d76abdd2ce8ba7462f71c6a11bb350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4b8e49c_11b92cff",

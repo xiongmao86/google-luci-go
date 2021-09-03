@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc7f463e_affaaf1f",
+        "filename": "cv/internal/run/impl/handler/submit_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T03:45:48Z",
+      "side": 1,
+      "message": "`ShouldResemble` doesn\u0027t work well struct that contains proto property. It may just hang forever. Consider just comparing the LogEntries here instead using ShouldResembleProto.",
+      "range": {
+        "startLine": 155,
+        "startChar": 18,
+        "endLine": 155,
+        "endChar": 32
+      },
+      "revId": "a94383cd784101c0677fe6e35967061b74941e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2d17e91_af24dd64",
         "filename": "cv/internal/run/storage.proto",
         "patchSetId": 7
@@ -89,6 +112,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57377845_b9773a5b",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T03:45:48Z",
+      "side": 1,
+      "message": "This can be removed, transiency can be told from event.",
+      "revId": "a94383cd784101c0677fe6e35967061b74941e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a1cf280_0d45463d",
         "filename": "cv/internal/run/storage.proto",
         "patchSetId": 7
@@ -100,6 +140,23 @@
       "writtenOn": "2021-09-03T01:22:48Z",
       "side": 1,
       "message": "please the same TODO as on L24 here.",
+      "revId": "a94383cd784101c0677fe6e35967061b74941e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c78cdc_179add8f",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T03:45:48Z",
+      "side": 1,
+      "message": "nit: I would move all those functions into this package (i.e. userhtml) instead of defining it in usertext. Reason:\n  * usertext currently only computes the message that we will post to Gerrit to notify CL owners/reviewers.\n  * Once we move these[1] to usertext, it\u0027s very likely we will conflict with the the current function name you have in this CL.\n  \nAlternatively, you can namespace your function name with UI like `SFormatUISubmissionSuccesses`, but I feel that\u0027s uglier.\n  \n  \n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/submit.go;l\u003d782-816;drc\u003dfed80cfb4f137ceb899579a1cf7f0f98e2dae562",
       "revId": "a94383cd784101c0677fe6e35967061b74941e78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
