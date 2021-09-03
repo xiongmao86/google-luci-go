@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05237d5_88a80cdc",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T03:38:10Z",
+      "side": 0,
+      "message": "why removing the transient tag?",
+      "range": {
+        "startLine": 57,
+        "startChar": 57,
+        "endLine": 57,
+        "endChar": 76
+      },
+      "revId": "ed194676d55f4c0c28942a9868ebb37f3ff7bb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "50fa0c96_fe3c2dcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T03:38:10Z",
+      "side": 1,
+      "message": "nice work!",
+      "revId": "3a49b00723b88fcfa687db93d8a252020a3dc8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "37d90112_57b92851",
         "filename": "cv/api/rpc/v0/runs.proto",
         "patchSetId": 3
@@ -19,6 +36,122 @@
         "startChar": 2,
         "endLine": 111,
         "endChar": 7
+      },
+      "revId": "3a49b00723b88fcfa687db93d8a252020a3dc8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34cdef12_8ad42d0d",
+        "filename": "cv/api/rpc/v0/runs.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T03:38:10Z",
+      "side": 1,
+      "message": "👍 on poking into the gerrit proto",
+      "parentUuid": "37d90112_57b92851",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "revId": "3a49b00723b88fcfa687db93d8a252020a3dc8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b37a6a4a_7a312328",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T03:38:10Z",
+      "side": 1,
+      "message": "nit: it\u0027s already well annotated: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/util.go;l\u003d44-55;drc\u003ddce0e66e9ff45f73f5f010c2d0a0a17063f9ed76 so we can save one annotation here :)",
+      "range": {
+        "startLine": 63,
+        "startChar": 13,
+        "endLine": 63,
+        "endChar": 66
+      },
+      "revId": "3a49b00723b88fcfa687db93d8a252020a3dc8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4f8944_682a2536",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T03:38:10Z",
+      "side": 1,
+      "message": "I would just fail loudly, we have couple of place having very similar logic (i.e. fail for non Gob Id. I think in the future, if we do want to support other code review site, it\u0027s better to fail so that we know where to fix instead of poking into the log and search for relevant log message (also, this is debug level, makes it even harder to search)",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 11
+      },
+      "revId": "3a49b00723b88fcfa687db93d8a252020a3dc8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e31ef34f_4b0a700c",
+        "filename": "cv/internal/rpc/v0/runs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T03:38:10Z",
+      "side": 1,
+      "message": "How about adding Detail field with PatchSet sepcified?",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "3a49b00723b88fcfa687db93d8a252020a3dc8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8a11b3_4f3d846f",
+        "filename": "cv/internal/rpc/v0/runs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T03:38:10Z",
+      "side": 1,
+      "message": "nit-nit: is this necessary? I thinks the cls in the response will be in the same order as the CLs field in Run.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 5
       },
       "revId": "3a49b00723b88fcfa687db93d8a252020a3dc8c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
