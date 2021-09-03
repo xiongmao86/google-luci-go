@@ -16,6 +16,42 @@
       "message": "why deleted? I think endRun will modify rs.",
       "revId": "9e970082731e44c393f8e63d2861fb49c510223a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00c3814_bc4ac697",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-03T00:49:23Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "960755ae_405bdac0",
+      "revId": "9e970082731e44c393f8e63d2861fb49c510223a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5958fd90_eca706c6",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-03T00:49:23Z",
+      "side": 0,
+      "message": "Done. I don\u0027t remember why I had done this, but it doesn\u0027t make any sense now.",
+      "parentUuid": "960755ae_405bdac0",
+      "revId": "9e970082731e44c393f8e63d2861fb49c510223a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
