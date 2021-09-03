@@ -87,6 +87,24 @@
       "parentUuid": "aff1de83_537d10aa",
       "revId": "c9cebdd7022595ec4c65f9bbaa939c84008cc3f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "015cab26_3613ce56",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T23:58:08Z",
+      "side": 1,
+      "message": "i don\u0027t believe you :P\n\nI believe we\u0027ll stop supporting fancy-ass field syntax we currently support, but i sorta doubt we can truly remove it as easily. But 🤞",
+      "parentUuid": "69b1dcd1_b70edfa9",
+      "revId": "c9cebdd7022595ec4c65f9bbaa939c84008cc3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
