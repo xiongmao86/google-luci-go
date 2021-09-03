@@ -12,5 +12,5 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package rpcv0 implements CV V0 pRPC API.
-package rpcv0
+// Package rpc implements CV V0 pRPC APIs.
+package rpc
