@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d298f3_23382087",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T22:31:17Z",
+      "side": 1,
+      "message": "👍 but TODO ought to have a bug, and probably the very same bug you are working on since we shouldn\u0027t mark it complete until a new group is created.",
+      "parentUuid": "459ee127_16e5d555",
+      "revId": "8dc839788d5822f6421f9bbb75e70637f1096353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "244cf126_f67599b8",
@@ -306,6 +324,24 @@
       "writtenOn": "2021-09-03T11:06:00Z",
       "side": 1,
       "message": "👍",
+      "revId": "8dc839788d5822f6421f9bbb75e70637f1096353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c4b1b5_105de9ed",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T22:31:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c90d623f_e9052acd",
       "revId": "8dc839788d5822f6421f9bbb75e70637f1096353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
