@@ -57,10 +57,11 @@ func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *state.RunState) 
 		//  * is sent by OnCQDVerificationCompleted handler as a fail-safe and
 		//    Run submission has already completed.
 		logging.Debugf(ctx, "received ReadyForSubmission event when Run is %s", status)
+		rs = rs.ShallowCopy()
 		// Under certain race conditions, this Run may still occupy the submit
 		// queue. So, check first without a transaction and then initiate a
 		// transaction to release if this Run currently occupies the submit queue.
-		if err := releaseSubmitQueueIfTaken(ctx, rs.Run.ID, impl.RM); err != nil {
+		if err := releaseSubmitQueueIfTaken(ctx, rs, impl.RM); err != nil {
 			return nil, err
 		}
 		return &Result{State: rs}, nil
@@ -107,7 +108,7 @@ func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *state.RunState) 
 				}
 				work <- func() error {
 					// Give up the Submit Queue while waiting for tree to open.
-					return releaseSubmitQueue(ctx, rs.Run.ID, impl.RM)
+					return releaseSubmitQueue(ctx, rs, impl.RM)
 				}
 			})
 			if err != nil {
@@ -148,6 +149,16 @@ func (*Impl) OnCLSubmitted(ctx context.Context, rs *state.RunState, clids common
 			delete(submitted, clid)
 		}
 	}
+	rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+		Time: timestamppb.New(clock.Now(ctx)),
+		Kind: &run.LogEntry_ClSubmitted{
+			ClSubmitted: &run.LogEntry_CLSubmitted{
+				CurrentSubmittedCls:       common.CLIDsAsInt64s(clids),
+				NumberOfCls:               int64(len(sub.Cls)),
+				NumberOfSubmittedClsSoFar: int64(len(sub.SubmittedCls)),
+			},
+		},
+	})
 	if len(submitted) > 0 {
 		unexpected := make(sort.IntSlice, 0, len(submitted))
 		for clid := range submitted {
@@ -164,7 +175,8 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 	switch status := rs.Run.Status; {
 	case run.IsEnded(status):
 		logging.Warningf(ctx, "received SubmissionCompleted event when Run is %s", status)
-		if err := releaseSubmitQueueIfTaken(ctx, rs.Run.ID, impl.RM); err != nil {
+		rs = rs.ShallowCopy()
+		if err := releaseSubmitQueueIfTaken(ctx, rs, impl.RM); err != nil {
 			return nil, err
 		}
 		return &Result{State: rs}, nil
@@ -178,6 +190,16 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 			SideEffectFn: se,
 		}, nil
 	case sc.GetResult() == eventpb.SubmissionResult_FAILED_TRANSIENT:
+		rs = rs.ShallowCopy()
+		rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+			Time: timestamppb.New(clock.Now(ctx)),
+			Kind: &run.LogEntry_SubmissionFailure_{
+				SubmissionFailure: &run.LogEntry_SubmissionFailure{
+					Transient: true,
+					Event:     sc,
+				},
+			},
+		})
 		return impl.tryResumeSubmission(ctx, rs, sc)
 	case sc.GetResult() == eventpb.SubmissionResult_FAILED_PERMANENT:
 		rs = rs.ShallowCopy()
@@ -187,6 +209,15 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 				failedCLs[i] = f.GetClid()
 			}
 			rs.Run.Submission.FailedCls = failedCLs
+			rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+				Time: timestamppb.New(clock.Now(ctx)),
+				Kind: &run.LogEntry_SubmissionFailure_{
+					SubmissionFailure: &run.LogEntry_SubmissionFailure{
+						Transient: false,
+						Event:     sc,
+					},
+				},
+			})
 		}
 		cg, err := rs.LoadConfigGroup(ctx)
 		if err != nil {
@@ -271,7 +302,7 @@ func (impl *Impl) tryResumeSubmission(ctx context.Context, rs *state.RunState, s
 				return nil, err
 			}
 		}
-		if err := releaseSubmitQueueIfTaken(ctx, rs.Run.ID, impl.RM); err != nil {
+		if err := releaseSubmitQueueIfTaken(ctx, rs, impl.RM); err != nil {
 			return nil, err
 		}
 		se := impl.endRun(ctx, rs, status)
@@ -356,26 +387,26 @@ func acquireSubmitQueue(ctx context.Context, rs *state.RunState, rm RM) (waitlis
 
 // releaseSubmitQueueIfTaken checks if submit queue is occupied by the given
 // Run before trying to release.
-func releaseSubmitQueueIfTaken(ctx context.Context, runID common.RunID, rm RM) error {
-	switch current, waitlist, err := submit.LoadCurrentAndWaitlist(ctx, runID); {
+func releaseSubmitQueueIfTaken(ctx context.Context, rs *state.RunState, rm RM) error {
+	switch current, waitlist, err := submit.LoadCurrentAndWaitlist(ctx, rs.Run.ID); {
 	case err != nil:
 		return err
-	case current == runID:
-		return releaseSubmitQueue(ctx, runID, rm)
+	case current == rs.Run.ID:
+		return releaseSubmitQueue(ctx, rs, rm)
 	default:
 		for _, w := range waitlist {
-			if w == runID {
-				return releaseSubmitQueue(ctx, runID, rm)
+			if w == rs.Run.ID {
+				return releaseSubmitQueue(ctx, rs, rm)
 			}
 		}
 	}
 	return nil
 }
 
-func releaseSubmitQueue(ctx context.Context, runID common.RunID, rm RM) error {
+func releaseSubmitQueue(ctx context.Context, rs *state.RunState, rm RM) error {
 	var innerErr error
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		innerErr = submit.Release(ctx, rm.NotifyReadyForSubmission, runID)
+		innerErr = submit.Release(ctx, rm.NotifyReadyForSubmission, rs.Run.ID)
 		return innerErr
 	}, nil)
 	switch {
@@ -384,6 +415,12 @@ func releaseSubmitQueue(ctx context.Context, runID common.RunID, rm RM) error {
 	case err != nil:
 		return errors.Annotate(err, "failed to release submit queue").Tag(transient.Tag).Err()
 	}
+	rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+		Time: timestamppb.New(clock.Now(ctx)),
+		Kind: &run.LogEntry_ReleasedSubmitQueue_{
+			ReleasedSubmitQueue: &run.LogEntry_ReleasedSubmitQueue{},
+		},
+	})
 	logging.Debugf(ctx, "Released Submit Queue")
 	return nil
 }

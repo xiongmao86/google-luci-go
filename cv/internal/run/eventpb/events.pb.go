@@ -719,7 +719,7 @@ type SubmissionCompleted_ClFailure struct {
 }
 
 type SubmissionCompleted_Timeout struct {
-	// Submission deadline is exceeded. Must be permanet failure.
+	// Submission deadline is exceeded. Must be permanent failure.
 	Timeout bool `protobuf:"varint,3,opt,name=timeout,proto3,oneof"`
 }
 

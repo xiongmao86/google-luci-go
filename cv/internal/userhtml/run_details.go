@@ -15,6 +15,7 @@
 package userhtml
 
 import (
+	"context"
 	"fmt"
 	"strings"
 	"time"
@@ -28,6 +29,7 @@ import (
 	adminpb "go.chromium.org/luci/cv/internal/rpc/admin/api"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
+	"go.chromium.org/luci/cv/internal/usertext"
 )
 
 func runDetails(c *router.Context) {
@@ -62,6 +64,7 @@ func runDetails(c *router.Context) {
 		"RelTime": func(ts time.Time) string {
 			return humanize.RelTime(ts, startTime(c.Context), "ago", "from now")
 		},
+		"LogMessage": makeLogger(c.Context),
 		"AllTryjobs": r.Tryjobs.GetTryjobs(),
 	})
 }
@@ -128,19 +131,41 @@ func logTypeString(rle *run.LogEntry) string {
 		return v.Info.Label
 	case *run.LogEntry_AcquiredSubmitQueue_:
 		return "Acquired Submit Queue"
+	case *run.LogEntry_ReleasedSubmitQueue_:
+		return "Released Submit Queue"
 	case *run.LogEntry_Waitlisted_:
 		return "Waitlisted for Submit Queue"
+	case *run.LogEntry_SubmissionFailure_:
+		if v.SubmissionFailure.Transient {
+			return "Transient Submission Failure"
+		}
+		return "Final Submission Failure"
+	case *run.LogEntry_ClSubmitted:
+		return "CL Submission"
+	case *run.LogEntry_RunEnded_:
+		return "CV Finished Work on this Run"
 	default:
 		return fmt.Sprintf("FIXME: Unknown Kind of LogEntry %T", v)
 	}
 }
 
-func logMessage(rle *run.LogEntry) string {
-	switch v := rle.GetKind().(type) {
-	case *run.LogEntry_Info_:
-		return v.Info.Message
-	default:
-		return ""
+func makeLogger(ctx context.Context) func(rle *run.LogEntry) string {
+	return func(rle *run.LogEntry) string {
+		switch v := rle.GetKind().(type) {
+		case *run.LogEntry_Info_:
+			return v.Info.Message
+		case *run.LogEntry_ClSubmitted:
+			msg, err := usertext.SFormatSubmissionSuccesses(common.MakeCLIDs(v.ClSubmitted.CurrentSubmittedCls...),
+				v.ClSubmitted.NumberOfSubmittedClsSoFar, v.ClSubmitted.NumberOfCls)
+			if err != nil {
+				return fmt.Sprintf("FIXME: '%s'", err)
+			}
+			return msg
+		case *run.LogEntry_SubmissionFailure_:
+			return usertext.StringifySubmissionFailureReason(ctx, v.SubmissionFailure.Event)
+		default:
+			return ""
+		}
 	}
 }
 
