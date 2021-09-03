@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d17e91_af24dd64",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T01:22:48Z",
+      "side": 1,
+      "message": "I feel uneasy about this dependency, because \"events.proto\" specifically  was previously scoped to communication events to the Run Manager.\n\nSo, I\u0027d like to refactor shared messages into a separate proto file referenced by this and events.proto. However, I don\u0027t want to block your CL. Can you file go/cv-m2-bug + add a TODO here?",
+      "revId": "a94383cd784101c0677fe6e35967061b74941e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b187042_e7751000",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T01:22:48Z",
+      "side": 1,
+      "message": "suggestion: \"newly_submitted_clids\"?\n\n\"current\", as Quinten taught me, is almost always redundant.",
+      "range": {
+        "startLine": 186,
+        "startChar": 19,
+        "endLine": 186,
+        "endChar": 27
+      },
+      "revId": "a94383cd784101c0677fe6e35967061b74941e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b32608c_d1e164a4",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T01:22:48Z",
+      "side": 1,
+      "message": "del. It\u0027s an immutable property of the Run entity itself, can be read from there any time.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 28
+      },
+      "revId": "a94383cd784101c0677fe6e35967061b74941e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9451e5_a001a8d5",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T01:22:48Z",
+      "side": 1,
+      "message": "suggestion: how about \"total_submitted\"",
+      "range": {
+        "startLine": 190,
+        "startChar": 10,
+        "endLine": 190,
+        "endChar": 40
+      },
+      "revId": "a94383cd784101c0677fe6e35967061b74941e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1cf280_0d45463d",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T01:22:48Z",
+      "side": 1,
+      "message": "please the same TODO as on L24 here.",
+      "revId": "a94383cd784101c0677fe6e35967061b74941e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7794f7af_a0931862",
+        "filename": "cv/internal/usertext/cl_error.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T01:22:48Z",
+      "side": 1,
+      "message": "very inefficient. run_details.go already loads RunCLs (though indirectly via admin.Admin API today, but whatever), so it already knows their ExternalIDs, which are convertable to a URL().\n\nSo, I think a clean \u0026 efficient way is:\n\n\u003cin this file\u003e\n\n1. Inline FormatCLSubmissionFailure into the SFormatCLSubmissionFailures,\nor at least make it private.\n\n2. Define \n   type clURLMaker func(clid common.CLID) (string, error)\n   \n3. Change signature of SFormatCLSubmissionFailures to:\n  func SFormatCLSubmissionFailures(fs *eventpb.SubmissionCompleted_CLSubmissionFailures, urlOf clURLMaker) (string, error)\n\n\u003c  in run_details.go \u003e\n\n4. After Run info has been loaded, define \n  \n  // somewhere after\n  //     cls, err :\u003d run.LoadRunCLs(...)\n  \n  clidToIndex :\u003d make(map[common.CLID]int, len(cls))\n  // ... compute it ...\n  \n  clURLmaker :\u003d func(clid common.CLID) (string, error){\n    i, ok :\u003d clidToIndex[i]\n    if !ok {return \"\", fmt.Errorf(\"CLID %d doesn\u0027t exist in Run %q\", ...)}\n    return cls[i].ExternalID.URL()\n  }",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "a94383cd784101c0677fe6e35967061b74941e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c312d52_e3df5a4d",
+        "filename": "cv/internal/usertext/cl_error.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T01:22:48Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "a94383cd784101c0677fe6e35967061b74941e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c163fb_6b6f1034",
+        "filename": "cv/internal/usertext/cl_submission.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T01:22:48Z",
+      "side": 1,
+      "message": "i\u0027ve already written this before -- please don\u0027t emit raw CLIDs! They aren\u0027t useful to the user. Emit URLs instead. The same approach I described above with clURLMaker should work here, too.",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 94
+      },
+      "revId": "a94383cd784101c0677fe6e35967061b74941e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
