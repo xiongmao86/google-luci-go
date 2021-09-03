@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "459ee127_16e5d555",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T21:59:54Z",
+      "side": 1,
+      "message": "It was to make it referencable in unit tests, That said, I agreed with the potential need of maintaining separate admin groups for each version.\n\nTODO added.",
+      "parentUuid": "73e78415_3887f224",
+      "revId": "8dc839788d5822f6421f9bbb75e70637f1096353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "244cf126_f67599b8",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-09-03T11:06:00Z",
       "side": 1,
       "message": "nit-nit: correct, but cryptic. How about:\n\n\"CV works only with Gerrit (GoB) CLs\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 25,
+        "endLine": 70,
+        "endChar": 72
+      },
+      "revId": "8dc839788d5822f6421f9bbb75e70637f1096353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a41300b6_ca0ccae6",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T21:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "244cf126_f67599b8",
       "range": {
         "startLine": 70,
         "startChar": 25,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea4d3a1_6c2e6cd2",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T21:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39e4140a_ea352805",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "revId": "8dc839788d5822f6421f9bbb75e70637f1096353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad0b683b_6fdb420c",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-09-03T11:06:00Z",
       "side": 1,
       "message": "1. prefer fmt.Errorf, in general.\nThis matters, if panic is recovered from, because string isn\u0027t an error, and that leads to extra noise in logs.\n  \n2. specifically here, panic(err) will do because ParseGobID is annotating errors really well (and intentionally so 😎) https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/external_id.go;l\u003d52?q\u003dParseGobID\u0026ss\u003dchromium)",
+      "range": {
+        "startLine": 73,
+        "startChar": 13,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "8dc839788d5822f6421f9bbb75e70637f1096353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "707d5e60_ef88a4b8",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T21:59:54Z",
+      "side": 1,
+      "message": "TIL. I didn\u0027t know panic() can be given an error.",
+      "parentUuid": "ad0b683b_6fdb420c",
       "range": {
         "startLine": 73,
         "startChar": 13,
@@ -138,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dccabf8e_7a055a54",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T21:59:54Z",
+      "side": 1,
+      "message": "oops...added 😂",
+      "parentUuid": "7faf46f0_81f1ce34",
+      "revId": "8dc839788d5822f6421f9bbb75e70637f1096353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c68500f9_f9ec8f0a",
@@ -151,6 +259,30 @@
       "writtenOn": "2021-09-03T11:06:00Z",
       "side": 1,
       "message": "see admin API impl -- EndTime might be .Zero(), in which case it\u0027s much to have it st as nil rather than protobuf equivalent of 0000-01-01 00:00:00 😊",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 41
+      },
+      "revId": "8dc839788d5822f6421f9bbb75e70637f1096353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "726119a0_4c72ec02",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T21:59:54Z",
+      "side": 1,
+      "message": "good point. done",
+      "parentUuid": "c68500f9_f9ec8f0a",
       "range": {
         "startLine": 91,
         "startChar": 0,
@@ -201,6 +333,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9547d86f_2ffd6784",
+        "filename": "cv/internal/rpc/v0/runs_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T21:59:54Z",
+      "side": 1,
+      "message": "Good catch! I didn\u0027t realize ct was already used above.",
+      "parentUuid": "92a411e2_fb38076b",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 5
+      },
+      "revId": "8dc839788d5822f6421f9bbb75e70637f1096353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d6f0b09_d7dda422",
@@ -214,6 +370,30 @@
       "writtenOn": "2021-09-03T11:06:00Z",
       "side": 1,
       "message": "nit: better use correct format: \"user:foo@example.com\"",
+      "range": {
+        "startLine": 85,
+        "startChar": 17,
+        "endLine": 85,
+        "endChar": 27
+      },
+      "revId": "8dc839788d5822f6421f9bbb75e70637f1096353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe4f8fd_fe4e400f",
+        "filename": "cv/internal/rpc/v0/runs_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T21:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d6f0b09_d7dda422",
       "range": {
         "startLine": 85,
         "startChar": 17,
@@ -260,6 +440,30 @@
       "writtenOn": "2021-09-03T11:06:00Z",
       "side": 1,
       "message": "why? Every CL must have a patchset.",
+      "range": {
+        "startLine": 113,
+        "startChar": 28,
+        "endLine": 113,
+        "endChar": 30
+      },
+      "revId": "8dc839788d5822f6421f9bbb75e70637f1096353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c964fc36_b8b70001",
+        "filename": "cv/internal/rpc/v0/runs_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T21:59:54Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "96c387b9_aa7a0c89",
       "range": {
         "startLine": 113,
         "startChar": 28,
