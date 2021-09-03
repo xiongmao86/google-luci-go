@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd0eb4b_11efbea7",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T04:57:06Z",
+      "side": 1,
+      "message": "Good point. thanks",
+      "parentUuid": "b37a6a4a_7a312328",
+      "range": {
+        "startLine": 63,
+        "startChar": 13,
+        "endLine": 63,
+        "endChar": 66
+      },
+      "revId": "3a49b00723b88fcfa687db93d8a252020a3dc8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae4f8944_682a2536",
@@ -101,6 +125,30 @@
       "writtenOn": "2021-09-03T03:38:10Z",
       "side": 1,
       "message": "I would just fail loudly, we have couple of place having very similar logic (i.e. fail for non Gob Id. I think in the future, if we do want to support other code review site, it\u0027s better to fail so that we know where to fix instead of poking into the log and search for relevant log message (also, this is debug level, makes it even harder to search)",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 11
+      },
+      "revId": "3a49b00723b88fcfa687db93d8a252020a3dc8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c54419_6bb9fd20",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T04:57:06Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ae4f8944_682a2536",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -134,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c860492b_68f66296",
+        "filename": "cv/internal/rpc/v0/runs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T04:57:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e31ef34f_4b0a700c",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "3a49b00723b88fcfa687db93d8a252020a3dc8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d8a11b3_4f3d846f",
@@ -147,6 +219,30 @@
       "writtenOn": "2021-09-03T03:38:10Z",
       "side": 1,
       "message": "nit-nit: is this necessary? I thinks the cls in the response will be in the same order as the CLs field in Run.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 5
+      },
+      "revId": "3a49b00723b88fcfa687db93d8a252020a3dc8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d25f7b_dec7309f",
+        "filename": "cv/internal/rpc/v0/runs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T04:57:06Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "9d8a11b3_4f3d846f",
       "range": {
         "startLine": 103,
         "startChar": 0,
