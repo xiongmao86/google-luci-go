@@ -46,6 +46,30 @@
       },
       "revId": "ed194676d55f4c0c28942a9868ebb37f3ff7bb37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "915d5b59_39ad5025",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T06:04:25Z",
+      "side": 0,
+      "message": "correct, practically speaking, removing it makes no difference. But, my take is that in CV, we generally tag transient error with transient tag and I think it\u0027s good to have consistency in a code base. Alternatively, we can just stop adding transient tag in rpc code.\n\nAndrii, do you have opinions here?",
+      "parentUuid": "b30d985a_bfe0ecb2",
+      "range": {
+        "startLine": 57,
+        "startChar": 57,
+        "endLine": 57,
+        "endChar": 76
+      },
+      "revId": "ed194676d55f4c0c28942a9868ebb37f3ff7bb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
