@@ -70,6 +70,30 @@
       },
       "revId": "ed194676d55f4c0c28942a9868ebb37f3ff7bb37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1422760_44c9f3ff",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T11:06:00Z",
+      "side": 0,
+      "message": "I vote for consistency, meaning keep transient.Tag. This code can be copied / refactored into smaller funcitons later on, which is when transient.Tag will be really useful.\n\nFurthermore, we may eventually choose to change `appstatus.GRPCifyAndLog`  to our custom GRPCifyAndLog and log transient errors with different severity, to keep high signal-to-noise ratio in CV logs (e.g. see common.LogError https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/common/errors.go;l\u003d177;drc\u003def0d88396f288664a574d058023441cf768cc90f)",
+      "parentUuid": "915d5b59_39ad5025",
+      "range": {
+        "startLine": 57,
+        "startChar": 57,
+        "endLine": 57,
+        "endChar": 76
+      },
+      "revId": "ed194676d55f4c0c28942a9868ebb37f3ff7bb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
