@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea6df81_ab0b23a6",
+        "filename": "cv/internal/prjmanager/state/handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-03T21:12:07Z",
+      "side": 1,
+      "message": "this is the only new code. Everything else is copy-pasta, but Gerrit doesn\u0027t seem to want to diff it 😞",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "1bd2a23e020abf0d189bc01627a10bae415ebc75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
