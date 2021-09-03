@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca498573_f8c27cab",
+        "filename": "auth_service/impl/servers/groups/server_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-03T00:23:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8f5503c_3e757843",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "8564abb2c34cc9d352159be4d693a8217a0cfa1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f615d86b_bc0b1af6",
