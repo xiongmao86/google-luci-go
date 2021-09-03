@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d90112_57b92851",
+        "filename": "cv/api/rpc/v0/runs.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-03T03:22:42Z",
+      "side": 1,
+      "message": "This type was originally copied from BB [1], but it\u0027s actually int32 in gerrit [2], and internal/changelist typed it as int32 [3]\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/buildbucket/proto/common.proto;l\u003d148\n[2]: http://shortn/_CCQyPoH4po\n[3]: https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/cv/internal/changelist/storage.proto;l\u003d43-44",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "revId": "3a49b00723b88fcfa687db93d8a252020a3dc8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
