@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0967c3c_535b7f0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-03T22:47:25Z",
+      "side": 1,
+      "message": "PTAL. There\u0027s no new code under protoc/, it just moved and slightly adjusted to be more generic.",
+      "revId": "16f13ee2ee90915af7bdb6abf9ac7f62fe0e97ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
