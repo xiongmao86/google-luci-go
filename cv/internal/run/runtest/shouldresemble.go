@@ -17,13 +17,19 @@ package runtest
 
 import (
 	"fmt"
+	"reflect"
 	"strings"
+
+	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/cv/internal/run"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
+
+var protoMessageType = reflect.TypeOf((*proto.Message)(nil)).Elem()
+var reflectNil = reflect.ValueOf(nil)
 
 // ShouldResembleRun compares 2 Runs.
 func ShouldResembleRun(actual interface{}, expected ...interface{}) string {
@@ -40,22 +46,38 @@ func ShouldResembleRun(actual interface{}, expected ...interface{}) string {
 	}
 	b := exp.(*run.Run)
 
-	copyA := *a
-	copyB := *b
-	copyA.Options = nil
-	copyB.Options = nil
-
-	errs := []string{
-		ShouldResembleProto(a.Options, b.Options),
-		ShouldResemble(copyA, copyB),
-	}
-
 	buf := strings.Builder{}
-	for _, err := range errs {
-		if err != "" {
-			buf.WriteRune(' ')
-			buf.WriteString(err)
+	addDiff := func(parts ...string) {
+		if buf.Len() != 0 {
+			buf.WriteRune('\n')
+		}
+		for _, part := range parts {
+			buf.WriteString(part)
 		}
 	}
+
+	// Because ShouldResemble may hang when comparing protos,
+	// first compare proto fields with ShouldResembleProto,
+	// then compare the remaining fields with ShouldResemble.
+	// Copy the *values* s.t. resetting proto fields to `nil` doesn't modify the
+	// passed arguments.
+	copyA, copyB := *a, *b
+	vA, vB := reflect.ValueOf(&copyA).Elem(), reflect.ValueOf(&copyB).Elem()
+	runType := reflect.TypeOf(copyA)
+	for i := 0; i < runType.NumField(); i++ {
+		ft := runType.Field(i).Type
+		if ft.Implements(protoMessageType) {
+			if diff := ShouldResembleProto(vA.Field(i).Interface(), vB.Field(i).Interface()); diff != "" {
+				addDiff(runType.Field(i).Name, ": ", diff)
+			}
+			vA.Field(i).Set(reflect.Zero(ft))
+			vB.Field(i).Set(reflect.Zero(ft))
+		}
+	}
+	// All proto fields are now set to nil.
+	if diff := ShouldResemble(copyA, copyB); diff != "" {
+		addDiff(diff)
+	}
+
 	return strings.TrimSuffix(buf.String(), " ")
 }
