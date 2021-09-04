@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2758f360_c62cf4c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-04T00:18:20Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "08bda3d9cbbf437705e91a0c5cdf3631e7063d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae15812d_cdc90995",
+        "filename": "cv/internal/run/commonpb/submission.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-04T00:18:20Z",
+      "side": 1,
+      "message": "del 1 line",
+      "revId": "08bda3d9cbbf437705e91a0c5cdf3631e7063d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48218f5d_951a68c9",
+        "filename": "cv/internal/run/commonpb/submission.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-04T00:18:20Z",
+      "side": 1,
+      "message": "dedent",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "08bda3d9cbbf437705e91a0c5cdf3631e7063d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db98dea_9c022dc5",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-04T00:18:20Z",
+      "side": 1,
+      "message": "lol, too many commons :P",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 9
+      },
+      "revId": "08bda3d9cbbf437705e91a0c5cdf3631e7063d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a78fb731_117687db",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-04T00:18:20Z",
+      "side": 1,
+      "message": "nit: 1 more space",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 2
+      },
+      "revId": "08bda3d9cbbf437705e91a0c5cdf3631e7063d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a065f48b_44069d19",
+        "filename": "cv/internal/userhtml/cl_submission.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-04T00:18:20Z",
+      "side": 1,
+      "message": "oh yeah, nice, way simpler!",
+      "range": {
+        "startLine": 28,
+        "startChar": 34,
+        "endLine": 28,
+        "endChar": 66
+      },
+      "revId": "08bda3d9cbbf437705e91a0c5cdf3631e7063d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
