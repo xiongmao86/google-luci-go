@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe8a8b5_98d9260d",
+        "filename": "cv/internal/run/commonpb/submission.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-04T00:56:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae15812d_cdc90995",
+      "revId": "08bda3d9cbbf437705e91a0c5cdf3631e7063d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48218f5d_951a68c9",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-09-04T00:18:20Z",
       "side": 1,
       "message": "dedent",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "08bda3d9cbbf437705e91a0c5cdf3631e7063d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82371c23_efc03c66",
+        "filename": "cv/internal/run/commonpb/submission.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-04T00:56:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48218f5d_951a68c9",
       "range": {
         "startLine": 24,
         "startChar": 1,
@@ -94,6 +136,30 @@
       "writtenOn": "2021-09-04T00:18:20Z",
       "side": 1,
       "message": "nit: 1 more space",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 2
+      },
+      "revId": "08bda3d9cbbf437705e91a0c5cdf3631e7063d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "111d73c4_48f53b77",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-04T00:56:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a78fb731_117687db",
       "range": {
         "startLine": 187,
         "startChar": 1,
