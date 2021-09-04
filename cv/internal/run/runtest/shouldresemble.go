@@ -16,8 +16,12 @@
 package runtest
 
 import (
+	"encoding/json"
 	"fmt"
+	"reflect"
 	"strings"
+
+	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/cv/internal/run"
 
@@ -39,22 +43,52 @@ func ShouldResembleRun(actual interface{}, expected ...interface{}) string {
 		return err
 	}
 	b := exp.(*run.Run)
-
-	copyA := *a
-	copyB := *b
-	copyA.Options = nil
-	copyB.Options = nil
-
-	errs := []string{
-		ShouldResembleProto(a.Options, b.Options),
-		ShouldResemble(copyA, copyB),
+	switch {
+	case a == nil && b == nil:
+		return ""
+	case a == nil && b != nil:
+		return fmt.Sprintf("actual is nil, but not nil expected")
+	case a != nil && b == nil:
+		return fmt.Sprintf("actual is not nil, but nil expected")
 	}
 
 	buf := strings.Builder{}
-	for _, err := range errs {
-		if err != "" {
-			buf.WriteRune(' ')
-			buf.WriteString(err)
+	addDiff := func(parts ...string) {
+		if buf.Len() != 0 {
+			buf.WriteRune('\n')
+		}
+		for _, part := range parts {
+			buf.WriteString(part)
+		}
+	}
+
+	// Because ShouldResemble may hang when comparing protos,
+	// first compare proto fields with ShouldResembleProto,
+	// then compare the remaining fields with ShouldResemble.
+	// Copy the *values* s.t. resetting proto fields to `nil` doesn't modify the
+	// passed arguments.
+	copyA, copyB := *a, *b
+	vA, vB := reflect.ValueOf(&copyA).Elem(), reflect.ValueOf(&copyB).Elem()
+	runType := reflect.TypeOf(copyA)
+	protoMessageType := reflect.TypeOf((*proto.Message)(nil)).Elem()
+	for i := 0; i < runType.NumField(); i++ {
+		So(vA.Field(i).CanInterface(), ShouldEqual, vB.Field(i).CanInterface())
+		if !vA.Field(i).CanInterface() {
+			// Skip private fields.
+			continue
+		}
+		comparator := ShouldResemble
+		if runType.Field(i).Type.Implements(protoMessageType) {
+			comparator = ShouldResembleProto
+		}
+		if diff := comparator(vA.Field(i).Interface(), vB.Field(i).Interface()); diff != "" {
+			// ShouldResemble may encode its response as JSON with "Message", "Actual",
+			// "Expected", from which we want just "Message".
+			out := map[string]interface{}{}
+			if err := json.Unmarshal([]byte(diff), &out); err == nil {
+				diff = out["Message"].(string)
+			}
+			addDiff(runType.Field(i).Name, ":\n", diff)
 		}
 	}
 	return strings.TrimSuffix(buf.String(), " ")
