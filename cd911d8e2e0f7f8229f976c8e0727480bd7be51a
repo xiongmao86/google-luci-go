@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "82fb68f1_c21049e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-06T06:29:27Z",
+      "side": 1,
+      "message": "Only question is whether this is significantly slower needing to make a new client for each request? Is the QueryBlamelist RPC important to overall performance?\n",
+      "revId": "cd911d8e2e0f7f8229f976c8e0727480bd7be51a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e3561cea_db807558",
         "filename": "milo/frontend/routes.go",
         "patchSetId": 3
