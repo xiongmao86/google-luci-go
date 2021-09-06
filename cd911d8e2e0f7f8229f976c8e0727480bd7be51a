@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3561cea_db807558",
+        "filename": "milo/frontend/routes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-06T06:19:34Z",
+      "side": 1,
+      "message": "we are still getting the setting from the ctx here.\nthis may not work after migrating to server.Main.\nBut this CL should at least be a step in the right direction.",
+      "range": {
+        "startLine": 187,
+        "startChar": 38,
+        "endLine": 187,
+        "endChar": 59
+      },
+      "revId": "cd911d8e2e0f7f8229f976c8e0727480bd7be51a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
