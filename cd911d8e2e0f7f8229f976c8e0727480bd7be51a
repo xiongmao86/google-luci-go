@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "01407028_27a48da5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-06T06:48:09Z",
+      "side": 1,
+      "message": "If I understand correctly, before this CL, we were also initialising a new client for each request. So this CL should have no meaningful impact on the performance. If anything, this CL allows other pRPC endpoints to avoid initialising an git client.\n\nWe kind of need to create a new client for each request because the config can change. But since the config itself is cached (for several minutes IIRC) so it shouldn\u0027t negatively impact the performance too much.\n\nOn the new build page, the blamelist doesn\u0027t block anything else from rendering. So its performance is less critical.",
+      "parentUuid": "82fb68f1_c21049e1",
+      "revId": "cd911d8e2e0f7f8229f976c8e0727480bd7be51a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e3561cea_db807558",
         "filename": "milo/frontend/routes.go",
         "patchSetId": 3
