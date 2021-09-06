@@ -16,6 +16,54 @@
       "message": "@vadimsh could you take a look and help me spot errors if there are any?\nAlso, do I need to call `global.WithGlobalCache` somewhere?",
       "revId": "38e194bc4e2fc3e84f12db9e6261e7e0aaf344da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d06cc36c_73c535f0",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-06T08:50:02Z",
+      "side": 1,
+      "message": "\u003e File is not `gci`-ed with -local go.chromium.org/luci\n\nI don\u0027t have gci installed. Do I just install it via homebrew (MacOS) and run it locally?",
+      "parentUuid": "d0173e54_bdf77ded",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "38e194bc4e2fc3e84f12db9e6261e7e0aaf344da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1edc4c56_e60b7a2b",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-06T08:50:02Z",
+      "side": 1,
+      "message": "\u003e File is not `gci`-ed with -local go.chromium.org/luci\n\nPlease fix.",
+      "parentUuid": "d0173e54_bdf77ded",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "38e194bc4e2fc3e84f12db9e6261e7e0aaf344da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
