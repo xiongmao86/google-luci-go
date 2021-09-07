@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d8599b_725824f8",
+        "filename": "auth_service/services/frontend/static/js/handlebars/README.swarming",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-09-07T23:57:43Z",
+      "side": 1,
+      "message": "filename should just be README.chrome maybe? Here and below.",
+      "revId": "2cfd079c89a13d54fc3660e0031996adf8685e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "781612c6_379eee3c",
       "revId": "9b4715cc5bc8dac6a8be2e4e2f2a92c03885260e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3441c5fc_2be5a1fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2021-09-07T23:57:43Z",
+      "side": 1,
+      "message": "A single LICENSE file usually contains the copyright declaration at the top and a copy of whichever license is associated with the software.\n\nHandlebars is an example of that but the jquery LICENSE file seems off in that regard. The others seem to have copyright declarations in other parts of the files. As long as it is obvious that the copyright is still declared, that\u0027s fine. Just check each one for clarity.",
+      "parentUuid": "94f25ad3_3189b03f",
+      "revId": "9b4715cc5bc8dac6a8be2e4e2f2a92c03885260e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
