@@ -34,6 +34,24 @@
       "parentUuid": "2d7373f5_e57beef1",
       "revId": "9b4715cc5bc8dac6a8be2e4e2f2a92c03885260e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f25ad3_3189b03f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-07T20:24:59Z",
+      "side": 1,
+      "message": "Are the copyright and license file two separate files? Or does the license cover copyright?",
+      "parentUuid": "781612c6_379eee3c",
+      "revId": "9b4715cc5bc8dac6a8be2e4e2f2a92c03885260e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
