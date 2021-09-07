@@ -16,6 +16,24 @@
       "message": "Third party code needs the copyright and license files checked in at the same time.",
       "revId": "9b4715cc5bc8dac6a8be2e4e2f2a92c03885260e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "781612c6_379eee3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-07T20:23:37Z",
+      "side": 1,
+      "message": "I\u0027ve added the licenses. I\u0027m not sure if I did it correctly, PTAL. \n\nThree Questions:\n1. The jquery slim scroll did not have a LICENSE listed in the repo: https://github.com/rochal/jQuery-slimScroll. It just mentions that it\u0027s licensed under MIT and GPL. What would you recommend for that case? \n\n2. The handlebars license only goes till 2019, https://github.com/handlebars-lang/handlebars.js/blob/master/LICENSE What would you recommend for this case?\n\n3. Does the bootstrap.css need a license since I have the one in the js/bootstrap directory? Should I put another copy alongside the css/bootstrap-3.1.0.min.css file?",
+      "parentUuid": "2d7373f5_e57beef1",
+      "revId": "9b4715cc5bc8dac6a8be2e4e2f2a92c03885260e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
