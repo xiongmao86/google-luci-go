@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-var api = (function() {
+var api = (function () {
   'use strict';
 
   var exports = {};
@@ -47,7 +47,7 @@ var api = (function() {
         return key;
       }
     }
-    return 'CODE_'+code;
+    return 'CODE_' + code;
   };
 
   // CallError is thrown by `call` on unsuccessful responses.
@@ -75,7 +75,7 @@ var api = (function() {
   //
   // Throws:
   //   CallError (both on network issues and non-OK responses).
-  exports.call = async function(service, method, request) {
+  exports.call = async function (service, method, request) {
     try {
       // See https://pkg.go.dev/go.chromium.org/luci/grpc/prpc for definition of
       // the pRPC protocol (in particular its JSON encoding).
@@ -141,14 +141,20 @@ var api = (function() {
   var xsrf_token = null;
 
   // Sets the XSRF token.
-  exports.setXSRFToken = function(token) {
+  exports.setXSRFToken = function (token) {
     xsrf_token = token;
   };
 
   // Enables the XSRF token refresh timer.
-  exports.setXSRFTokenAutoupdate = function(autoUpdate) {
+  exports.setXSRFTokenAutoupdate = function (autoUpdate) {
     // TODO: implement.
   };
+
+  // API Calls.
+  exports.groups = function (excludeExternal) {
+    var opt = excludeExternal ? '1' : '0';
+    return this.call('auth.service.Groups', 'ListGroups');
+  }
 
   return exports;
 }());
