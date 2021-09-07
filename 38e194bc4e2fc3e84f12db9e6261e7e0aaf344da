@@ -64,6 +64,30 @@
       },
       "revId": "38e194bc4e2fc3e84f12db9e6261e7e0aaf344da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebfc72ea_a96b6063",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-07T19:17:48Z",
+      "side": 1,
+      "message": "I just ignore these lints. I disagree with gci opinion on how to order imports 🤷‍♂️",
+      "parentUuid": "d06cc36c_73c535f0",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "38e194bc4e2fc3e84f12db9e6261e7e0aaf344da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
