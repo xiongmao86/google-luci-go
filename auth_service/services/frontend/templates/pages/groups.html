@@ -1,0 +1,62 @@
+{{define "title"}}CrIA v2{{end}}
+
+{{define "content"}}
+<style>
+.list-group-item {
+  position: relative;
+}
+</style>
+<script src="/static/js/groups.js"></script>
+
+<script id="group-chooser-item-template" type="text/x-handlebars-template">
+    <a href="#" class="list-group-item">
+      <h5 class="list-group-item-heading"></h5>
+        <!-- Add if checks here -->
+    </a>
+</script>
+ 
+<div class="row">
+  <!-- Group chooser + 'Create new group' button. -->
+  <div class="col-md-4">
+    <div class="row">
+      <!-- Group search button. -->
+      <div class="input-group" id="search-box-group">
+        <input id="search-box" type="text"
+               class="form-control" placeholder="Search" autofocus />
+        <span class="input-group-addon">
+          <i class="glyphicon glyphicon-search"></i>
+        </span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="checkbox" id="show-external-groups-box">
+        <label>
+          <input type="checkbox" id="show-external-groups">
+          <small>Show external groups</small>
+        </label>
+      </div>
+    </div>
+    <div class="row">
+      <!-- Populated by js. -->
+      <div id="group-chooser-outter">
+        <div id="group-chooser">
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Details of some single group. -->
+  <div class="col-md-8">
+    <!-- Populated by js. -->
+    <div id="main-content-pane">
+    </div>
+  </div>
+</div>
+{{end}}
+{{define "script"}}
+<script type="text/javascript">
+(function() {
+  'use strict';
+    groups.onContentLoaded();
+})();
+</script>
+{{end}}

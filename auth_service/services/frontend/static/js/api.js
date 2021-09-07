@@ -150,5 +150,10 @@ var api = (function() {
     // TODO: implement.
   };
 
+  // API Calls.
+  exports.groups = function() {
+    return this.call('auth.service.Groups', 'ListGroups');
+  }
+
   return exports;
 }());
