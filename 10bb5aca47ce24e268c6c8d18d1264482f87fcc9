@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c3cbf5_03cf9532",
+        "filename": "cv/internal/prjmanager/manager/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-07T19:40:58Z",
+      "side": 1,
+      "message": "why moving it to knowRetry? does contention means other tasks is handling the events already?",
+      "range": {
+        "startLine": 92,
+        "startChar": 65,
+        "endLine": 92,
+        "endChar": 87
+      },
+      "revId": "10bb5aca47ce24e268c6c8d18d1264482f87fcc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
