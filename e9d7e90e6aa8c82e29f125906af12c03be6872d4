@@ -46,6 +46,30 @@
       },
       "revId": "e9d7e90e6aa8c82e29f125906af12c03be6872d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f85d31_53970bf7",
+        "filename": "cv/internal/gerrit/gerritfake/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-07T19:40:51Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3144180",
+      "parentUuid": "76e078d6_43152dcc",
+      "range": {
+        "startLine": 313,
+        "startChar": 4,
+        "endLine": 313,
+        "endChar": 14
+      },
+      "revId": "e9d7e90e6aa8c82e29f125906af12c03be6872d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
