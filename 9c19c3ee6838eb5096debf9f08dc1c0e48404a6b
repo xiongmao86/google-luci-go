@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73422ee3_03d97921",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-07T18:53:29Z",
+      "side": 1,
+      "message": "yup, 100% agree.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "9c19c3ee6838eb5096debf9f08dc1c0e48404a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0c3f99_64b1e987",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-07T18:53:29Z",
+      "side": 1,
+      "message": "GetQue...()\n\n(we adopted this in CV in anticipation of proto +Go evolution)",
+      "range": {
+        "startLine": 177,
+        "startChar": 12,
+        "endLine": 177,
+        "endChar": 33
+      },
+      "revId": "9c19c3ee6838eb5096debf9f08dc1c0e48404a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "013b5fb2_10f91492",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-07T18:53:29Z",
+      "side": 1,
+      "message": "should happen only if Run\u0027s status is Submitting.\n\nMy take is split the giant switch  below into 2 switches:\n\nFirst, covers 2 existing cases.\nThen, add your code to shallow copy the rs + add queue release.\nSecond, the remaining of the switch cases. And I think you can get rid of ShallowCopy inside each one of them.",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 2
+      },
+      "revId": "9c19c3ee6838eb5096debf9f08dc1c0e48404a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
