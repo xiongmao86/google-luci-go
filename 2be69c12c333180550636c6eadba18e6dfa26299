@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158ba33e_23d966c3",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-07T17:13:29Z",
+      "side": 1,
+      "message": "Unless I\u0027m missing it, I don\u0027t think this is actually used anywhere.",
+      "range": {
+        "startLine": 1431,
+        "startChar": 0,
+        "endLine": 1450,
+        "endChar": 1
+      },
+      "revId": "2be69c12c333180550636c6eadba18e6dfa26299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
