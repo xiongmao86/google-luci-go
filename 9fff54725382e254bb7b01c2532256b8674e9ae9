@@ -45,6 +45,54 @@
       },
       "revId": "9fff54725382e254bb7b01c2532256b8674e9ae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b6e11f8_757bf545",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-07T18:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4e4557a_328d3cfb",
+      "range": {
+        "startLine": 195,
+        "startChar": 66,
+        "endLine": 195,
+        "endChar": 67
+      },
+      "revId": "9fff54725382e254bb7b01c2532256b8674e9ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df153e3_d290ed18",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-07T18:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6bf159f_3b28e3ff",
+      "range": {
+        "startLine": 195,
+        "startChar": 40,
+        "endLine": 195,
+        "endChar": 42
+      },
+      "revId": "9fff54725382e254bb7b01c2532256b8674e9ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
