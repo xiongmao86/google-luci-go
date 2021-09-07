@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50cdc25_be60b715",
+        "filename": "cv/internal/gerrit/gerritfake/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-07T18:41:52Z",
+      "side": 1,
+      "message": "nit; remove L285?\n\ndfs :\u003d func(ch *Change) error {\n  ...\n}",
+      "range": {
+        "startLine": 285,
+        "startChar": 1,
+        "endLine": 286,
+        "endChar": 28
+      },
+      "revId": "9deb9bc639765d103e382b73cc2069826ab7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27bf0e36_3401cb9d",
+        "filename": "cv/internal/gerrit/gerritfake/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-07T18:41:52Z",
+      "side": 1,
+      "message": "Out of curiosity, I glanced the implementation of resolvePSKeyLocked() to see what and why it locks something, but I still have no idea. Would you mind give me a short answer?",
+      "range": {
+        "startLine": 311,
+        "startChar": 47,
+        "endLine": 311,
+        "endChar": 53
+      },
+      "revId": "9deb9bc639765d103e382b73cc2069826ab7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
