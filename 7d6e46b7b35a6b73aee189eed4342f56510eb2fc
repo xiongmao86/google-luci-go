@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e851d2_3a21420e",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-07T20:32:09Z",
+      "side": 1,
+      "message": "This is different than the luci-py implementation because the handlebar {{ }} loading conflicted with the go template package loading and figured it could be done this way.",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 105
+      },
+      "revId": "7d6e46b7b35a6b73aee189eed4342f56510eb2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
