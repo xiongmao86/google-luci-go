@@ -147,6 +147,113 @@ func (x *KickManageRunTask) GetEta() *timestamppb.Timestamp {
 	return nil
 }
 
+// DoLongOpTask performs potentially slow work on behalf a Run.
+//
+// A task of this kind is always created transactionally with the Run entity
+// modification recording the operation and bounding the task's lifetime by a
+// deadline.
+//
+// A task of this kind does not modify the Run entity directly, but communicates
+// back with Run Manager by sending a completion event.
+//
+// TODO(tandrii): figure out if these tasks need a separate queue.
+// Queue: "manage-run".
+type DoLongOpTask struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	RunId string `protobuf:"bytes,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	// OperationID uniquely identifies this task within the scope of the Run.
+	OperationId string `protobuf:"bytes,2,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	// Deadline best-effort limits the lifetime of this task.
+	//
+	// Run Manager expects to receive an appropriate completion event by this
+	// deadline.
+	Deadline *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=deadline,proto3" json:"deadline,omitempty"`
+	// Types that are assignable to Work:
+	//	*DoLongOpTask_PostStartMessage
+	Work isDoLongOpTask_Work `protobuf_oneof:"work"`
+}
+
+func (x *DoLongOpTask) Reset() {
+	*x = DoLongOpTask{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_msgTypes[2]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *DoLongOpTask) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DoLongOpTask) ProtoMessage() {}
+
+func (x *DoLongOpTask) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_msgTypes[2]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DoLongOpTask.ProtoReflect.Descriptor instead.
+func (*DoLongOpTask) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *DoLongOpTask) GetRunId() string {
+	if x != nil {
+		return x.RunId
+	}
+	return ""
+}
+
+func (x *DoLongOpTask) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *DoLongOpTask) GetDeadline() *timestamppb.Timestamp {
+	if x != nil {
+		return x.Deadline
+	}
+	return nil
+}
+
+func (m *DoLongOpTask) GetWork() isDoLongOpTask_Work {
+	if m != nil {
+		return m.Work
+	}
+	return nil
+}
+
+func (x *DoLongOpTask) GetPostStartMessage() bool {
+	if x, ok := x.GetWork().(*DoLongOpTask_PostStartMessage); ok {
+		return x.PostStartMessage
+	}
+	return false
+}
+
+type isDoLongOpTask_Work interface {
+	isDoLongOpTask_Work()
+}
+
+type DoLongOpTask_PostStartMessage struct {
+	// If true, posts a start message.
+	PostStartMessage bool `protobuf:"varint,4,opt,name=post_start_message,json=postStartMessage,proto3,oneof"`
+}
+
+func (*DoLongOpTask_PostStartMessage) isDoLongOpTask_Work() {}
+
 var File_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto protoreflect.FileDescriptor
 
 var file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_rawDesc = []byte{
@@ -165,11 +272,23 @@ var file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_rawDesc = []by
 	0x09, 0x52, 0x05, 0x72, 0x75, 0x6e, 0x49, 0x64, 0x12, 0x2c, 0x0a, 0x03, 0x65, 0x74, 0x61, 0x18,
 	0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1a, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70,
 	0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x54, 0x69, 0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d,
-	0x70, 0x52, 0x03, 0x65, 0x74, 0x61, 0x42, 0x36, 0x5a, 0x34, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72,
-	0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x63,
-	0x76, 0x2f, 0x69, 0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c, 0x2f, 0x72, 0x75, 0x6e, 0x2f, 0x65,
-	0x76, 0x65, 0x6e, 0x74, 0x70, 0x62, 0x3b, 0x65, 0x76, 0x65, 0x6e, 0x74, 0x70, 0x62, 0x62, 0x06,
-	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x70, 0x52, 0x03, 0x65, 0x74, 0x61, 0x22, 0xb8, 0x01, 0x0a, 0x0c, 0x44, 0x6f, 0x4c, 0x6f, 0x6e,
+	0x67, 0x4f, 0x70, 0x54, 0x61, 0x73, 0x6b, 0x12, 0x15, 0x0a, 0x06, 0x72, 0x75, 0x6e, 0x5f, 0x69,
+	0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x72, 0x75, 0x6e, 0x49, 0x64, 0x12, 0x21,
+	0x0a, 0x0c, 0x6f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x02,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x0b, 0x6f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x49,
+	0x64, 0x12, 0x36, 0x0a, 0x08, 0x64, 0x65, 0x61, 0x64, 0x6c, 0x69, 0x6e, 0x65, 0x18, 0x03, 0x20,
+	0x01, 0x28, 0x0b, 0x32, 0x1a, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f,
+	0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x54, 0x69, 0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d, 0x70, 0x52,
+	0x08, 0x64, 0x65, 0x61, 0x64, 0x6c, 0x69, 0x6e, 0x65, 0x12, 0x2e, 0x0a, 0x12, 0x70, 0x6f, 0x73,
+	0x74, 0x5f, 0x73, 0x74, 0x61, 0x72, 0x74, 0x5f, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x18,
+	0x04, 0x20, 0x01, 0x28, 0x08, 0x48, 0x00, 0x52, 0x10, 0x70, 0x6f, 0x73, 0x74, 0x53, 0x74, 0x61,
+	0x72, 0x74, 0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x42, 0x06, 0x0a, 0x04, 0x77, 0x6f, 0x72,
+	0x6b, 0x42, 0x36, 0x5a, 0x34, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d,
+	0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x63, 0x76, 0x2f, 0x69, 0x6e, 0x74,
+	0x65, 0x72, 0x6e, 0x61, 0x6c, 0x2f, 0x72, 0x75, 0x6e, 0x2f, 0x65, 0x76, 0x65, 0x6e, 0x74, 0x70,
+	0x62, 0x3b, 0x65, 0x76, 0x65, 0x6e, 0x74, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f,
+	0x33,
 }
 
 var (
@@ -184,19 +303,21 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_rawDescGZIP()
 	return file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_goTypes = []interface{}{
 	(*ManageRunTask)(nil),         // 0: cv.internal.run.eventpb.ManageRunTask
 	(*KickManageRunTask)(nil),     // 1: cv.internal.run.eventpb.KickManageRunTask
-	(*timestamppb.Timestamp)(nil), // 2: google.protobuf.Timestamp
+	(*DoLongOpTask)(nil),          // 2: cv.internal.run.eventpb.DoLongOpTask
+	(*timestamppb.Timestamp)(nil), // 3: google.protobuf.Timestamp
 }
 var file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_depIdxs = []int32{
-	2, // 0: cv.internal.run.eventpb.KickManageRunTask.eta:type_name -> google.protobuf.Timestamp
-	1, // [1:1] is the sub-list for method output_type
-	1, // [1:1] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	3, // 0: cv.internal.run.eventpb.KickManageRunTask.eta:type_name -> google.protobuf.Timestamp
+	3, // 1: cv.internal.run.eventpb.DoLongOpTask.deadline:type_name -> google.protobuf.Timestamp
+	2, // [2:2] is the sub-list for method output_type
+	2, // [2:2] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_init() }
@@ -229,6 +350,21 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_init() {
 				return nil
 			}
 		}
+		file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*DoLongOpTask); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+	}
+	file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_msgTypes[2].OneofWrappers = []interface{}{
+		(*DoLongOpTask_PostStartMessage)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -236,7 +372,7 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_cv_internal_run_eventpb_tasks_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

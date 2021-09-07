@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -99,6 +100,17 @@ func New(
 					ignoreErrTag,
 				},
 			}.Error(ctx, err)
+		},
+	)
+	n.TasksBinding.DoLongOp.AttachHandler(
+		func(ctx context.Context, payload proto.Message) error {
+			task := payload.(*eventpb.DoLongOpTask)
+			ctx = logging.SetFields(ctx, logging.Fields{
+				"run":       task.GetRunId(),
+				"operation": task.GetOperationId(),
+			})
+			err := rm.doLongOperation(ctx, task)
+			return common.TQifyError(ctx, err)
 		},
 	)
 	return rm
@@ -445,4 +457,35 @@ func (rp *runProcessor) enqueueNextPoke(ctx context.Context, startingStatus run.
 	default:
 		return rp.runNotifier.PokeAfter(ctx, rp.runID, pokeInterval)
 	}
+}
+
+func (rm *RunManager) enqueuLongOperation(ctx context.Context, task *eventpb.DoLongOpTask) error {
+	return rm.runNotifier.TasksBinding.TQDispatcher.AddTask(ctx, &tq.Task{
+		Title:   fmt.Sprintf("%s/%s", task.GetRunId(), task.GetOperationId()),
+		Payload: task,
+	})
+}
+
+func (rm *RunManager) doLongOperation(ctx context.Context, task *eventpb.DoLongOpTask) error {
+	now := clock.Now(ctx)
+	if task.GetDeadline() == nil {
+		panic(fmt.Errorf("deadline is required"))
+	}
+	switch d := task.GetDeadline().AsTime(); {
+	case d.Before(now):
+		logging.Errorf(ctx, "DoLongRunOperationTask arrived too late (deadline: %s, now %s)", d, now)
+	default:
+		dctx, cancel := clock.WithDeadline(ctx, d)
+		defer cancel()
+		if err := rm.doLongOperationWithDeadline(dctx, task); err != nil {
+			return err
+		}
+	}
+	return rm.runNotifier.NotifyLongOpCompleted(ctx, common.RunID(task.GetRunId()), task.GetOperationId())
+}
+
+func (rm *RunManager) doLongOperationWithDeadline(ctx context.Context, task *eventpb.DoLongOpTask) error {
+	logging.Debugf(ctx, "Skipping %T %s", task, task)
+	// TODO(tandrii): implement.
+	return nil
 }

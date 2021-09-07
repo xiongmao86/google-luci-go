@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/luci/cv/internal/common/tree"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/cv/internal/run/eventpb"
 )
 
 // RunState represents the current state of a Run.
@@ -34,6 +35,9 @@ type RunState struct {
 
 	// Helper fields used during state mutations.
 
+	// LongOpScheduled can be set to request transactional enqueing of the long
+	// operation.
+	LongOpScheduled *eventpb.DoLongOpTask
 	// SubmissionScheduled is true if a submission will be attempted after state
 	// transition completes.
 	SubmissionScheduled bool

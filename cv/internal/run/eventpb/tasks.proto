@@ -39,3 +39,34 @@ message KickManageRunTask {
   string run_id = 1;
   google.protobuf.Timestamp eta = 2;
 }
+
+// DoLongOpTask performs potentially slow work on behalf a Run.
+//
+// A task of this kind is always created transactionally with the Run entity
+// modification recording the operation and bounding the task's lifetime by a
+// deadline.
+//
+// A task of this kind does not modify the Run entity directly, but communicates
+// back with Run Manager by sending a completion event.
+//
+// TODO(tandrii): figure out if these tasks need a separate queue.
+// Queue: "manage-run".
+message DoLongOpTask {
+  string run_id = 1;
+  // OperationID uniquely identifies this task within the scope of the Run.
+  string operation_id = 2;
+  // Deadline best-effort limits the lifetime of this task.
+  //
+  // Run Manager expects to receive an appropriate completion event by this
+  // deadline.
+  google.protobuf.Timestamp deadline = 3;
+
+  Work work = 4;
+
+  message Work {
+    oneof work {
+      // If true, posts a start message.
+      bool post_start_message = 1;
+    }
+  }
+}
