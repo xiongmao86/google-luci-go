@@ -12,50 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package runtest implements tests for working with Run Manager.
 package runtest
 
 import (
-	"fmt"
-	"strings"
-
-	"go.chromium.org/luci/cv/internal/run"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/cv/internal/cvtesting"
 )
 
 // ShouldResembleRun compares 2 Runs.
+//
+// Deprecated. Use cvtesting.SafeShouldResemble directly.
 func ShouldResembleRun(actual interface{}, expected ...interface{}) string {
-	if len(expected) != 1 {
-		return fmt.Sprintf("expected 1 value, got %d", len(expected))
-	}
-	exp := expected[0] // this may be nil
-	a, ok := actual.(*run.Run)
-	if !ok {
-		return fmt.Sprintf("Wrong actual type %T, must be %T", actual, a)
-	}
-	if err := ShouldHaveSameTypeAs(actual, exp); err != "" {
-		return err
-	}
-	b := exp.(*run.Run)
-
-	copyA := *a
-	copyB := *b
-	copyA.Options = nil
-	copyB.Options = nil
-
-	errs := []string{
-		ShouldResembleProto(a.Options, b.Options),
-		ShouldResemble(copyA, copyB),
-	}
-
-	buf := strings.Builder{}
-	for _, err := range errs {
-		if err != "" {
-			buf.WriteRune(' ')
-			buf.WriteString(err)
-		}
-	}
-	return strings.TrimSuffix(buf.String(), " ")
+	return cvtesting.SafeShouldResemble(actual, expected...)
 }
