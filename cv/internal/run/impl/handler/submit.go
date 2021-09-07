@@ -171,6 +171,15 @@ func (*Impl) OnCLSubmitted(ctx context.Context, rs *state.RunState, clids common
 
 // OnSubmissionCompleted implements Handler interface.
 func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState, sc *submitpb.SubmissionCompleted) (*Result, error) {
+	if sc.GetQueueReleaseTimestamp() != nil {
+		rs = rs.ShallowCopy()
+		rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+			Time: sc.QueueReleaseTimestamp,
+			Kind: &run.LogEntry_ReleasedSubmitQueue_{
+				ReleasedSubmitQueue: &run.LogEntry_ReleasedSubmitQueue{},
+			},
+		})
+	}
 	switch status := rs.Run.Status; {
 	case run.IsEnded(status):
 		logging.Warningf(ctx, "received SubmissionCompleted event when Run is %s", status)
@@ -690,6 +699,7 @@ func (s submitter) endSubmission(ctx context.Context, sc *submitpb.SubmissionCom
 				return innerErr
 			}
 		}
+		sc.QueueReleaseTimestamp = timestamppb.New(now)
 		if innerErr = s.rm.NotifySubmissionCompleted(ctx, s.runID, sc, false); innerErr != nil {
 			return innerErr
 		}
