@@ -9,7 +9,7 @@ that can be found in the LICENSE file. -->
     <meta charset="utf-8">
     <title>{{ template "title" .}}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="/static/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/bootstrap-3.1.0.min.css" rel="stylesheet" type="text/css">
     <style>
       body {
         padding-top: 10px;
@@ -22,7 +22,14 @@ that can be found in the LICENSE file. -->
         color: #cccccc;
       }
     </style>
+    <script src="/static/js/jquery/jquery-1.11.0.min.js"></script>
+    <script src="/static/js/jquery.validate/jquery.validate-1.11.1.min.js"></script>
+    <script src="/static/js/jquery.slimscroll/jquery.slimscroll-1.3.8.min.js"></script>
+    <script src="/static/js/bootstrap/bootstrap-3.1.0.min.js"></script>
+    <script src="/static/js/underscore/underscore-1.5.2.min.js"></script>
+    <script src="/static/js/handlebars/handlebars-v1.3.0.js"></script>
     <script src="/static/js/api.js"></script>
+    <script src="/static/js/common.js"></script>
     <script type="text/javascript">
       api.setXSRFToken("{{.XSRFToken}}");
       api.setXSRFTokenAutoupdate(true);
@@ -55,7 +62,7 @@ that can be found in the LICENSE file. -->
           <div class="navbar-collapse collapse">
             <div class="navbar-inner">
               <ul class="nav navbar-nav">
-                <li class="active"><a href="#">Groups</a></li>
+                <li class="active"><a href="auth/groups">Groups</a></li>
                 <li><a href="#">Changes</a></li>
                 <li><a href="#">Lookup</a></li>
                 <li><a href="#">Services</a></li>

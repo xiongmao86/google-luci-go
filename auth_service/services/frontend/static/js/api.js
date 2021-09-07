@@ -150,5 +150,11 @@ var api = (function() {
     // TODO: implement.
   };
 
+  // API Calls.
+  exports.groups = function(excludeExternal) {
+    var opt = excludeExternal ? '1' : '0';
+    return this.call('auth.service.Groups', 'ListGroups');
+  }
+
   return exports;
 }());
