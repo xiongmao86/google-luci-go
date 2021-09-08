@@ -34,6 +34,24 @@
       "parentUuid": "564f7f90_34066558",
       "revId": "bc89a4f04fe717602b45331547a383c45597a87c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2514ee_444aee2e",
+        "filename": "auth_service/services/frontend/static/fonts/glyphicons-halflings-regular.eot",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-08T22:55:01Z",
+      "side": 0,
+      "message": "Yes, that sounds good to me. I\u0027ll have to look into bootstrap v5.1.1 resubmit these CL\u0027s then.",
+      "parentUuid": "17efdfc9_5c09ccee",
+      "revId": "bc89a4f04fe717602b45331547a383c45597a87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
