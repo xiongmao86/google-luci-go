@@ -134,7 +134,7 @@ func (t *Testing) Iterate(c context.Context) int {
 		req.Header.Set("X-AppEngine-QueueName", baseName)
 
 		// Determine our parameters.
-		params, ok := r.GetParams("POST", req.URL.Path)
+		params, ok := r.Params("POST", req.URL.Path)
 		if !ok {
 			panic(fmt.Errorf("failed to lookup path: %s", req.URL.Path))
 		}
