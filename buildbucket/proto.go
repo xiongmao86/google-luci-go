@@ -37,10 +37,10 @@ const (
 	ExperimentBBCanarySoftware = "luci.buildbucket.canary_software"
 	ExperimentNonProduction    = "luci.non_production"
 
-	ExperimentBBAgent   = "luci.buildbucket.use_bbagent"
+	ExperimentBBAgent         = "luci.buildbucket.use_bbagent"
 	ExperimentBBAgentGetBuild = "luci.buildbucket.bbagent_getbuild"
-	ExperimentRecipePY3 = "luci.recipes.use_python3"
-	ExperimentUseRealms = "luci.use_realms"
+	ExperimentRecipePY3       = "luci.recipes.use_python3"
+	ExperimentUseRealms       = "luci.use_realms"
 )
 
 // WellKnownExperiments is the list of all well-known experiments.
@@ -60,24 +60,25 @@ var (
 	DisallowedAppendTagKeys = stringset.NewFromSlice("build_address", "buildset", "builder")
 )
 
-// StripDisallowedTagKeys modifies `tags` in-place to remove tags with
-// DisallowedAppendTagKeys keys.
+// WithoutDisallowedTagKeys returns tags without tag keys in
+// `DisallowedAppendTagKeys`.
 //
-// This does not preserve the order of `tags`.
-func StripDisallowedTagKeys(tags *[]*pb.StringPair) {
-	if tags == nil {
-		return
+// Returns the input tags if none of the tag key is disallowed.
+func WithoutDisallowedTagKeys(tags []*pb.StringPair) []*pb.StringPair {
+	if len(tags) == 0 {
+		return tags
 	}
-
-	ts := *tags
-
-	for i := len(ts) - 1; i >= 0; i-- {
-		if DisallowedAppendTagKeys.Has(ts[i].Key) {
-			ts[i] = ts[len(ts)-1]
-			ts[len(ts)-1] = nil // allow pruned StringPair to be gc'd.
-			ts = ts[:len(ts)-1]
+	ret := tags
+	copied := false
+	for i, tag := range tags {
+		switch disallowed := DisallowedAppendTagKeys.Has(tags[i].Key); {
+		case !copied && disallowed:
+			copied = true
+			ret = make([]*pb.StringPair, i)
+			copy(ret, tags[:i])
+		case copied && !disallowed:
+			ret = append(ret, tag)
 		}
 	}
-
-	*tags = ts
+	return ret
 }
