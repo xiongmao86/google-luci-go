@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b39c56a_cbde5f2f",
+        "filename": "cipd/client/cipd/storage.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-08T19:27:25Z",
+      "side": 0,
+      "message": "it was 429, which is StatusTooManyRequests",
+      "range": {
+        "startLine": 68,
+        "startChar": 113,
+        "endLine": 68,
+        "endChar": 134
+      },
+      "revId": "8a4616a0c123f3555920494bc65fe9abfdd52596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
