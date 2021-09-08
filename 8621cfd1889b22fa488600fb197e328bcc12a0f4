@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344f1ad1_815ac3cc",
+        "filename": "buildbucket/appengine/frontend/service-default-go.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-08T23:19:55Z",
+      "side": 1,
+      "message": "this tells we trust only the production deployment of Gerrit (not the staging or dev one, which use another accounts)",
+      "range": {
+        "startLine": 27,
+        "startChar": 30,
+        "endLine": 27,
+        "endChar": 73
+      },
+      "revId": "8621cfd1889b22fa488600fb197e328bcc12a0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23d0456_236255e8",
+        "filename": "buildbucket/appengine/frontend/service-default-go.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-08T23:19:55Z",
+      "side": 1,
+      "message": "This can be arbitrary URL (or any string really), but I picked something that indicates \"the production LUCI deployment\" (rather than just \"https://cr-buildbucket.appspot.com\"), since I expect we\u0027ll send these tokens to some other services too (at least CV).",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "8621cfd1889b22fa488600fb197e328bcc12a0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
