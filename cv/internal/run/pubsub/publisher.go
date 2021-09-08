@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/server/tq"
 
 	cvpb "go.chromium.org/luci/cv/api/v1"
+	"go.chromium.org/luci/cv/internal/rpc/versioning"
 	"go.chromium.org/luci/cv/internal/run"
 )
 
@@ -50,7 +51,7 @@ func NewPublisher(tqd *tq.Dispatcher) *Publisher {
 			t := m.(*PublishRunEndedTask)
 			blob, err := (protojson.MarshalOptions{Indent: "\t"}).Marshal(&cvpb.PubSubRun{
 				Id:       t.PublicId,
-				Status:   cvpb.Run_Status(t.Status),
+				Status:   versioning.RunStatusV1(r.Status),
 				Eversion: t.Eversion,
 			})
 			if err != nil {
