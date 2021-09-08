@@ -16,6 +16,24 @@
       "message": "These files appear to be covered by https://www.glyphicons.com/license/ which isn\u0027t compatible with our needs. Let\u0027s see if we can use https://www.google.com/get/noto/help/emoji/ for icons? Or is this more for B\u0026W errors and symbols? In that case, the regular Roboto or Noto fonts might work.",
       "revId": "bc89a4f04fe717602b45331547a383c45597a87c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17efdfc9_5c09ccee",
+        "filename": "auth_service/services/frontend/static/fonts/glyphicons-halflings-regular.eot",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-08T22:25:27Z",
+      "side": 0,
+      "message": "Glyphicons is a dependency of the (old) bootstrap version used by CrIA code. The newer version appear to be using its own icon set https://icons.getbootstrap.com/ which are under MIT license (just like bootstrap itself). So I think we should just upgrade to bootstrap v5.1.1. Unfortunately, it is not trivial. There was a lot of changes since 3.1.0.\n\nSo since we\u0027ll have to reexamine all HTML/CSS/JS code anyway, maybe we should also upgrade/drop other JS dependencies too (e.g. drop jquery if possible in favor of native Javascript).\n\nCam, what do you think?",
+      "parentUuid": "564f7f90_34066558",
+      "revId": "bc89a4f04fe717602b45331547a383c45597a87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
