@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d25a90_2425e8a0",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-08T22:27:14Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "1d8266722e6305f69ff80cb412304509be313549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "153cfe4e_5a6f79c9",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-08T22:27:14Z",
+      "side": 1,
+      "message": "nit-nit: please comment that this is for local development only,ie copy0pasta vadim\u0027s:\n\n// When running locally, serve static files ourself as well.",
+      "revId": "1d8266722e6305f69ff80cb412304509be313549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
