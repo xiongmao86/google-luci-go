@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a72c93_775310ba",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-08T06:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21ed25df_f8dc237e",
+      "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7260e7e_80c05cec",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-08T06:28:52Z",
       "side": 1,
       "message": "return res, err",
+      "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34de089b_34402dd1",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-08T06:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7260e7e_80c05cec",
       "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b41b3c7_fb4de310",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-08T06:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ac21617_385f8ecc",
+      "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feab2f7d_a9bafdea",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-09-08T06:28:52Z",
       "side": 1,
       "message": "return res, err",
+      "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a15881_682c8024",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-08T06:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feab2f7d_a9bafdea",
       "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3052cc_d752f2a8",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-08T06:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26b6cbbb_70c0453a",
+      "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dff2b88_7acadc94",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-09-08T06:28:52Z",
       "side": 1,
       "message": "return res, err",
+      "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfad63b7_aaa1a3fb",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-08T06:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dff2b88_7acadc94",
       "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
