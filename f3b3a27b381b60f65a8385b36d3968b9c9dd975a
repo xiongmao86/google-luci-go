@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde3da19_a893bd89",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-08T01:32:17Z",
+      "side": 1,
+      "message": "nit: I think this is implying all internal status can be one-to-one mapped to the public status using the name. I\u0027m not sure how long this assumption will be held true. I think it will be more future-proof if we can encapsulate the mapping logic in a function, like cvpb.StatusFromInternalStatus(t.Status). WDYT?",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "f3b3a27b381b60f65a8385b36d3968b9c9dd975a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
