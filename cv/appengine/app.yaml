@@ -28,9 +28,14 @@ vpc_access_connector:
   name: ${VPC_CONNECTOR}
 
 handlers:
-- url: /.*
+  - url: /static/
+  static_dir: static/
+  secure: always
+
+  - url: /.*
   script: auto
   secure: always
+
 
 entrypoint: >
   main
