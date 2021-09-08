@@ -22,6 +22,30 @@
       },
       "revId": "f3b3a27b381b60f65a8385b36d3968b9c9dd975a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ffce5ec_6fdb0275",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-08T22:29:18Z",
+      "side": 1,
+      "message": "I thought of that too, but forgot to act. Will send a follow up.",
+      "parentUuid": "cde3da19_a893bd89",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "f3b3a27b381b60f65a8385b36d3968b9c9dd975a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
