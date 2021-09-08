@@ -131,6 +131,9 @@ func main() {
 		})
 
 		userhtml.InstallHandlers(srv)
+		if !srv.Options.Prod {
+			srv.Routes.Static("/static", nil, http.Dir("./static"))
+		}
 
 		return nil
 	})
