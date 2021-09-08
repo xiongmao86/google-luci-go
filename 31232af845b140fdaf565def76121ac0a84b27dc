@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ed25df_f8dc237e",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-09-08T06:28:52Z",
+      "side": 1,
+      "message": "return ierr",
+      "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7260e7e_80c05cec",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-09-08T06:28:52Z",
+      "side": 1,
+      "message": "return res, err",
+      "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac21617_385f8ecc",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-09-08T06:28:52Z",
+      "side": 1,
+      "message": "return ierr",
+      "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feab2f7d_a9bafdea",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-09-08T06:28:52Z",
+      "side": 1,
+      "message": "return res, err",
+      "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b6cbbb_70c0453a",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-09-08T06:28:52Z",
+      "side": 1,
+      "message": "return ierr",
+      "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dff2b88_7acadc94",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-09-08T06:28:52Z",
+      "side": 1,
+      "message": "return res, err",
+      "revId": "31232af845b140fdaf565def76121ac0a84b27dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
