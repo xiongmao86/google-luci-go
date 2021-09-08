@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743a184b_67594931",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-08T22:02:59Z",
+      "side": 1,
+      "message": "sgtm % no need for static service.",
+      "revId": "320c6a2d886b86350d84b1ae415b595805870f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc4e451_5ea02d9f",
+        "filename": "cv/appengine/static/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-08T22:02:59Z",
+      "side": 1,
+      "message": "1. This is GAEv1.\n2. We don\u0027t need separate static service. Our `default` one can handle static requests, too.",
+      "revId": "320c6a2d886b86350d84b1ae415b595805870f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d89e125_b08d349d",
+        "filename": "cv/appengine/static/service-static.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-08T22:02:59Z",
+      "side": 1,
+      "message": "legacy gae",
+      "range": {
+        "startLine": 2,
+        "startChar": 9,
+        "endLine": 2,
+        "endChar": 14
+      },
+      "revId": "320c6a2d886b86350d84b1ae415b595805870f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b6ee5c_57205ab6",
+        "filename": "cv/appengine/static/service-static.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-08T22:02:59Z",
+      "side": 1,
+      "message": "so, just move this into our appengine/app.yaml.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "320c6a2d886b86350d84b1ae415b595805870f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
