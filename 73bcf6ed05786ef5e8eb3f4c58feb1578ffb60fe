@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab775e49_463a0b68",
+        "filename": "common/data/caching/cache/cache_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-08T09:20:01Z",
+      "side": 1,
+      "message": "Yes, but luci-go historically does that.\nAnd I think we don\u0027t have time for effort to align with internal style guide.",
+      "parentUuid": "8c0d3c98_1ce91a2c",
+      "revId": "73bcf6ed05786ef5e8eb3f4c58feb1578ffb60fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c84f29a8_f3908d41",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a00c12b0_b6799830",
+        "filename": "tumble/tumbletest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-08T09:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c84f29a8_f3908d41",
+      "revId": "73bcf6ed05786ef5e8eb3f4c58feb1578ffb60fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aa24bbe_8f1ca1bc",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-09-08T09:03:28Z",
       "side": 1,
       "message": "use t.Logf ?",
+      "revId": "73bcf6ed05786ef5e8eb3f4c58feb1578ffb60fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43715a83_3970f921",
+        "filename": "tumble/tumbletest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-09-08T09:20:01Z",
+      "side": 1,
+      "message": "testing.T is not visible from this scope, let me leave as-is.",
+      "parentUuid": "2aa24bbe_8f1ca1bc",
       "revId": "73bcf6ed05786ef5e8eb3f4c58feb1578ffb60fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
