@@ -52,6 +52,24 @@
       "parentUuid": "17efdfc9_5c09ccee",
       "revId": "bc89a4f04fe717602b45331547a383c45597a87c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8550c2d_fb7c0ee5",
+        "filename": "auth_service/services/frontend/static/fonts/glyphicons-halflings-regular.eot",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-08T22:55:20Z",
+      "side": 0,
+      "message": "^and*",
+      "parentUuid": "0b2514ee_444aee2e",
+      "revId": "bc89a4f04fe717602b45331547a383c45597a87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
