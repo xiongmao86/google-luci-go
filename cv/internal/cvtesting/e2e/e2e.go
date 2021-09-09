@@ -463,6 +463,7 @@ func (t *Test) LastMessage(gHost string, gChange int64) *gerritpb.ChangeMessageI
 
 // ExportedBQAttemptsCount returns number of exported CQ Attempts.
 func (t *Test) ExportedBQAttemptsCount() int {
+	t.TQ.Tasks()
 	return t.BQFake.RowsCount("", runbq.CVDataset, runbq.CVTable)
 }
 
