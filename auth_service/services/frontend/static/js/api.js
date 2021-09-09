@@ -145,9 +145,14 @@ var api = (function() {
     xsrf_token = token;
   };
 
-  // Enables the XSRF token refresh timer.
-  exports.setXSRFTokenAutoupdate = function(autoUpdate) {
-    // TODO: implement.
+  // Enables the XSRF token refresh timer (firing once an hour).
+  exports.startXSRFTokenAutoupdate = function() {
+    setInterval(() => {
+      let resp = this.call('auth.internals.Internals', 'RefreshXSRFToken', {
+        'xsrfToken': xsrf_token,
+      });
+      this.xsrf_token = resp.xsrfToken;
+    }, 3600*1000);
   };
 
   return exports;
