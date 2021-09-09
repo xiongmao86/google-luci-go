@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb36d732_a61ede5a",
+        "filename": "cv/api/v0/run.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-09T19:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b7ea197_7d282775",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "5bc4919300e0f3f150530a84e1e9cf4e139fc40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56de98cd_11d3de1a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9163f283_a549034d",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-09T19:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56de98cd_11d3de1a",
+      "range": {
+        "startLine": 135,
+        "startChar": 11,
+        "endLine": 135,
+        "endChar": 17
+      },
+      "revId": "5bc4919300e0f3f150530a84e1e9cf4e139fc40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0004f354_aa39f171",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-09-09T18:25:51Z",
       "side": 1,
       "message": "See comment below for External ID -- i believe all references to it should be deleted.",
+      "range": {
+        "startLine": 52,
+        "startChar": 29,
+        "endLine": 52,
+        "endChar": 41
+      },
+      "revId": "5bc4919300e0f3f150530a84e1e9cf4e139fc40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9e876f_06ac53b8",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-09T19:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0004f354_aa39f171",
       "range": {
         "startLine": 52,
         "startChar": 29,
@@ -117,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c7e8d9_fa63e890",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-09T19:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3da269f_7e5aebd0",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 46
+      },
+      "revId": "5bc4919300e0f3f150530a84e1e9cf4e139fc40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5685f06c_6ce68fc1",
@@ -130,6 +226,30 @@
       "writtenOn": "2021-09-09T18:25:51Z",
       "side": 1,
       "message": "delete. If folks have access to the build, they can fetch it themselves.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 32
+      },
+      "revId": "5bc4919300e0f3f150530a84e1e9cf4e139fc40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e30e55c_65f76f02",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-09T19:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5685f06c_6ce68fc1",
       "range": {
         "startLine": 104,
         "startChar": 0,
@@ -176,6 +296,30 @@
       "writtenOn": "2021-09-09T19:13:39Z",
       "side": 1,
       "message": "+1",
+      "parentUuid": "50a82481_7dddf3e6",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 25
+      },
+      "revId": "5bc4919300e0f3f150530a84e1e9cf4e139fc40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9c3830_49a2a70c",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-09T19:27:36Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "50a82481_7dddf3e6",
       "range": {
         "startLine": 123,
