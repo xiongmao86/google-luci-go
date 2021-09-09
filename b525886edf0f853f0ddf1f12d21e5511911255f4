@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "b525886edf0f853f0ddf1f12d21e5511911255f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26b3521_5d4c9900",
+        "filename": "auth_service/impl/servers/internals/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-09T18:52:05Z",
+      "side": 1,
+      "message": "What would be a case where this would happen?",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "b525886edf0f853f0ddf1f12d21e5511911255f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
