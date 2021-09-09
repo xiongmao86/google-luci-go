@@ -22,6 +22,30 @@
       },
       "revId": "23831d1971d42419fce89149b9e0428712a571e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2180b34e_d6066ede",
+        "filename": "server/tq/testing.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-09T19:01:28Z",
+      "side": 1,
+      "message": "How about executor keeping a list of executed task? I think that will be more reliable than asserting log message in test.",
+      "parentUuid": "3c0b7f3d_ec27ac7c",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "23831d1971d42419fce89149b9e0428712a571e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
