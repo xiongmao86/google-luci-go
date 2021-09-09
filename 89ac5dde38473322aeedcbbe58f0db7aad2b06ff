@@ -45,6 +45,30 @@
       },
       "revId": "89ac5dde38473322aeedcbbe58f0db7aad2b06ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4f78b7_4d298a44",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T12:20:39Z",
+      "side": 1,
+      "message": "after more thought: I think this is still OK given the current DS implementation, but very dangerous.\n\nFor example, suppose future refactoring that moves checks for allowedBucketSet outside of the datastore.Run(). Now, the cursor may point to the last *read* record, to which the user has no access, which may leak project/bucket/builder name. Then, the requesting user can vary page_size and page_token to extract almost all builders registered in LUCI.\n\nSo, if we keep this query, I think we should invest into encrypting cursor and/or returning opaque handle (see \"Caution\" in https://cloud.google.com/datastore/docs/concepts/queries#cursors_limits_and_offsets)",
+      "parentUuid": "c9ae3017_a288fa6b",
+      "range": {
+        "startLine": 129,
+        "startChar": 24,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "89ac5dde38473322aeedcbbe58f0db7aad2b06ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
