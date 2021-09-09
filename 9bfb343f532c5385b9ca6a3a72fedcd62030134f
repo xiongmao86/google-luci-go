@@ -22,6 +22,30 @@
       },
       "revId": "9bfb343f532c5385b9ca6a3a72fedcd62030134f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "350ea295_cf952cee",
+        "filename": "milo/common/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-09T03:36:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bea2f9ab_a96d5b47",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 35
+      },
+      "revId": "9bfb343f532c5385b9ca6a3a72fedcd62030134f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
