@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c4b6a5a_ca7002e8",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-09T19:01:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a266b11_d188eaba",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 11
+      },
+      "revId": "77910db15697d0306393c7338a8e1da7411ba945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68b8cf2a_99749e53",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-09T18:26:17Z",
       "side": 1,
       "message": "del (consistency with later in the line + easier to codesearch for)",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "77910db15697d0306393c7338a8e1da7411ba945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d465d15f_5942ef81",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-09T19:01:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68b8cf2a_99749e53",
       "range": {
         "startLine": 77,
         "startChar": 11,
@@ -101,6 +149,30 @@
       "side": 1,
       "message": "nvm, i see now that eventbox code I wrote executes side effects first. LGTM % we still need a e2e pubsub test which should ensure we don\u0027t get regression.",
       "parentUuid": "e4465d5a_971a39f5",
+      "range": {
+        "startLine": 79,
+        "startChar": 59,
+        "endLine": 79,
+        "endChar": 76
+      },
+      "revId": "77910db15697d0306393c7338a8e1da7411ba945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "555ad2c3_51b8b752",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-09T19:01:48Z",
+      "side": 1,
+      "message": "yep ture. I can do that after https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3152111/comments/3c0b7f3d_ec27ac7c is done.",
+      "parentUuid": "1868dc61_9c3d0a28",
       "range": {
         "startLine": 79,
         "startChar": 59,
