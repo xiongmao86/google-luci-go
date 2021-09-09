@@ -51,8 +51,12 @@ func (e *directExecutor) Execute(ctx context.Context, t *tqtesting.Task, done fu
 	retry := false
 	defer func() { done(retry) }()
 
+	// Resolves it immediately if it was a PubsubMessage
 	if t.Message != nil {
-		panic("Executing PubSub tasks is not supported yet") // break tests loudly
+		if t.Task != nil {
+			panic("Both Task and Message are set") // break tests loudly
+		}
+		return
 	}
 
 	var body []byte
