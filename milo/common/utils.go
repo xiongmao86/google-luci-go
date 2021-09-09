@@ -21,6 +21,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"html/template"
+	"io/ioutil"
 	"net/url"
 	"sort"
 	"strconv"
@@ -114,12 +115,19 @@ func LegacyBuilderIDString(bid *buildbucketpb.BuilderID) string {
 
 // JSONMarshalCompressed converts a message into compressed JSON form, suitable for storing in memcache.
 func JSONMarshalCompressed(message interface{}) ([]byte, error) {
+	// Convert to JSON.
+	data, err := json.Marshal(message)
+	if err != nil {
+		return nil, err
+	}
+
 	// Compress using zlib.
 	b := bytes.Buffer{}
 	w := zlib.NewWriter(&b)
-	enc := json.NewEncoder(w)
-
-	if err := enc.Encode(message); err != nil {
+	if _, err := w.Write(data); err != nil {
+		return nil, err
+	}
+	if err := w.Close(); err != nil {
 		return nil, err
 	}
 
@@ -133,7 +141,14 @@ func JSONUnmarshalCompressed(serialized []byte, out interface{}) error {
 	if err != nil {
 		return err
 	}
+	var jsonMessage []byte
+	if jsonMessage, err = ioutil.ReadAll(r); err != nil {
+		return err
+	}
+	if err := r.Close(); err != nil {
+		return err
+	}
 
-	dec := json.NewDecoder(r)
-	return dec.Decode(out)
+	// Convert from JSON.
+	return json.Unmarshal(jsonMessage, out)
 }
