@@ -85,6 +85,30 @@
       },
       "revId": "77910db15697d0306393c7338a8e1da7411ba945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1868dc61_9c3d0a28",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T18:35:54Z",
+      "side": 1,
+      "message": "nvm, i see now that eventbox code I wrote executes side effects first. LGTM % we still need a e2e pubsub test which should ensure we don\u0027t get regression.",
+      "parentUuid": "e4465d5a_971a39f5",
+      "range": {
+        "startLine": 79,
+        "startChar": 59,
+        "endLine": 79,
+        "endChar": 76
+      },
+      "revId": "77910db15697d0306393c7338a8e1da7411ba945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
