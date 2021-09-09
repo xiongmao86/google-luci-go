@@ -320,6 +320,7 @@ func GetCurrentServiceConfig(c context.Context) (*ServiceConfig, error) {
 	// This maker function is used to do the actual fetch of the ServiceConfig
 	// from datastore.  It is called if the ServiceConfig is not in proc cache.
 	item, err := serviceCfgCache.Fetch(c, func(interface{}) (interface{}, time.Duration, error) {
+		logging.Infof(c, "loading service config from datastore")
 		msg := ServiceConfig{ID: ServiceConfigID}
 		err := datastore.Get(c, &msg)
 		if err != nil {
