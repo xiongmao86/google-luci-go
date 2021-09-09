@@ -16,6 +16,69 @@
       "message": "PTAL. Details will probably change, but this works with how Gerrit implements tokens right now.",
       "revId": "1d511c2d1a3e514e14bfe487bcb2f9859c50a306",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79bd9be7_b714d526",
+        "filename": "server/gerritauth/method.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T00:47:47Z",
+      "side": 1,
+      "message": "is there by any chance a separate preferred email? It\u0027d be useful to avoid doing an extra call to Gerrit in CV",
+      "revId": "1d511c2d1a3e514e14bfe487bcb2f9859c50a306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d68f2e_663ee974",
+        "filename": "server/gerritauth/method.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T00:47:47Z",
+      "side": 1,
+      "message": "(follow up in earlier q) is this documented by Gerrit?",
+      "range": {
+        "startLine": 147,
+        "startChar": 32,
+        "endLine": 147,
+        "endChar": 79
+      },
+      "revId": "1d511c2d1a3e514e14bfe487bcb2f9859c50a306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aed6dd7_8abbd810",
+        "filename": "server/gerritauth/method_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T00:47:47Z",
+      "side": 1,
+      "message": "ha! I bet a beer this will happen in prod at some point :P",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 0
+      },
+      "revId": "1d511c2d1a3e514e14bfe487bcb2f9859c50a306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
