@@ -16,6 +16,75 @@
       "message": "ptal",
       "revId": "77910db15697d0306393c7338a8e1da7411ba945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a266b11_d188eaba",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T18:26:17Z",
+      "side": 1,
+      "message": "nit: s",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 11
+      },
+      "revId": "77910db15697d0306393c7338a8e1da7411ba945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b8cf2a_99749e53",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T18:26:17Z",
+      "side": 1,
+      "message": "del (consistency with later in the line + easier to codesearch for)",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "77910db15697d0306393c7338a8e1da7411ba945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4465d5a_971a39f5",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T18:26:17Z",
+      "side": 1,
+      "message": "hm, i have second thoughts. See CQ chat room.",
+      "range": {
+        "startLine": 79,
+        "startChar": 59,
+        "endLine": 79,
+        "endChar": 76
+      },
+      "revId": "77910db15697d0306393c7338a8e1da7411ba945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
