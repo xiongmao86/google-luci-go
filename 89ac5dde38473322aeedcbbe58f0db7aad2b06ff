@@ -93,6 +93,30 @@
       },
       "revId": "89ac5dde38473322aeedcbbe58f0db7aad2b06ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c9a05e_f2f7f7ea",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T12:38:37Z",
+      "side": 1,
+      "message": "Btw, there is safe alternative, which will work well even across LUCI projects:\n\n1. Compute set of visible buckets given the request (same as now)\n2. for (project, bucket) in sorted(visible_project_bucket_tuples):\n3.    results +\u003d ds.Query(ancestor\u003d(project,bucket))\n\nTo support paging, the next_page_token \u003d last returned (project,bucket,builder), which we know for sure is visible to the user, so there is no leakage. And it\u0027s easy to obey request.page_token is set in each of (1, 2, 3).\n\nThe main downside of the solution above is the need to handle cursors manually.\nThe second downside is that in case is higher cumulative latency when listing builders of 1 project with many buckets each with small number of builders.",
+      "parentUuid": "71231815_52967b35",
+      "range": {
+        "startLine": 129,
+        "startChar": 24,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "89ac5dde38473322aeedcbbe58f0db7aad2b06ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
