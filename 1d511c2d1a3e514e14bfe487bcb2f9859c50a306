@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcdd3e9c_20637a72",
+        "filename": "server/gerritauth/method.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-09T00:51:29Z",
+      "side": 1,
+      "message": "No, but I asked about it: https://b.corp.google.com/issues/193393218#comment9",
+      "parentUuid": "79bd9be7_b714d526",
+      "revId": "1d511c2d1a3e514e14bfe487bcb2f9859c50a306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7d68f2e_663ee974",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-09-09T00:47:47Z",
       "side": 1,
       "message": "(follow up in earlier q) is this documented by Gerrit?",
+      "range": {
+        "startLine": 147,
+        "startChar": 32,
+        "endLine": 147,
+        "endChar": 79
+      },
+      "revId": "1d511c2d1a3e514e14bfe487bcb2f9859c50a306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23830ca_8e7d3157",
+        "filename": "server/gerritauth/method.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-09T00:51:29Z",
+      "side": 1,
+      "message": "No, it isn\u0027t. See https://b.corp.google.com/issues/193393218#comment9.",
+      "parentUuid": "f7d68f2e_663ee974",
       "range": {
         "startLine": 147,
         "startChar": 32,
