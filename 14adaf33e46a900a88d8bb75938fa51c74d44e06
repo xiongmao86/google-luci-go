@@ -16,6 +16,29 @@
       "message": "Sending this unfinished version to get initial feedback. I\u0027m still not 100% satisfied with current idea, but I also can\u0027t think of a better way to accomplish it. My aim is to minimize the chance of unnecessary copy (e.g. setting status shouldn\u0027t cause a deep copy of tryjob or submission) and eliminate the need to manually copy in handler code(by moving the complication to the manager code) because it\u0027s error prone and more likely to be changed by other contributors.",
       "revId": "14adaf33e46a900a88d8bb75938fa51c74d44e06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a3b4d2_aeacd536",
+        "filename": "cv/internal/run/impl/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-09T03:55:52Z",
+      "side": 1,
+      "message": "ShallowCopy already does the reset so this can be removed.",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 24
+      },
+      "revId": "14adaf33e46a900a88d8bb75938fa51c74d44e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
