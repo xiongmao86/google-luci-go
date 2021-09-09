@@ -27,11 +27,14 @@ import (
 
 	cvbqpb "go.chromium.org/luci/cv/api/bigquery/v1"
 	migrationpb "go.chromium.org/luci/cv/api/migration"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/cv/internal/run/pubsub"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 // TODO(tandrii): this is a slow test (~0.6s on my laptop),
@@ -136,6 +139,7 @@ func TestConcurentRunsSingular(t *testing.T) {
 
 		// Now iterate in increasing finishAt, checking state of Gerrit CL.
 		var actualSubmitted, actualFinished, actualFailed, actualWeird []int
+		var runID common.RunID
 		for _, i := range indexesByFinishTime {
 			a := actions[i]
 			ct.LogPhase(ctx, fmt.Sprintf("Checking state of #%d %s expected state %s", a.gChange, a.mode, a.finalStatus))
@@ -149,6 +153,7 @@ func TestConcurentRunsSingular(t *testing.T) {
 			})
 			So(runs, ShouldHaveLength, 1)
 			r := runs[0]
+			runID = r.ID
 			ct.RunUntil(ctx, func() bool {
 				r = ct.LoadRun(ctx, runs[0].ID)
 				return run.IsEnded(r.Status)
@@ -182,5 +187,14 @@ func TestConcurentRunsSingular(t *testing.T) {
 
 		ct.LogPhase(ctx, "Wait for all BQ exports to complete")
 		ct.RunUntil(ctx, func() bool { return ct.ExportedBQAttemptsCount() == len(actions) })
+
+		ptasks := ct.RunEndedPubSubTasks()
+		So(ptasks, ShouldHaveLength, 1) // # of Run(s)
+		So(ptasks[0], ShouldResembleProto, &pubsub.PublishRunEndedTask{
+			PublicId:    runID.PublicID(),
+			LuciProject: lProject,
+			Status:      run.Status_SUCCEEDED,
+			Eversion:    int64(ct.LoadRun(ctx, runID).EVersion),
+		})
 	})
 }
