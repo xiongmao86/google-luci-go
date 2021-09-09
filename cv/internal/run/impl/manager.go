@@ -209,11 +209,11 @@ func (rp *runProcessor) SaveState(ctx context.Context, st eventbox.State, ev eve
 	if err := datastore.Put(ctx, &(rs.Run)); err != nil {
 		return errors.Annotate(err, "failed to put Run %q", rs.Run.ID).Tag(transient.Tag).Err()
 	}
-	if len(rs.LogEntries) > 0 {
+	if len(rs.LogEntries()) > 0 {
 		l := run.RunLog{
 			ID:      int64(ev),
 			Run:     datastore.MakeKey(ctx, run.RunKind, string(rs.Run.ID)),
-			Entries: &run.LogEntries{Entries: rs.LogEntries},
+			Entries: &run.LogEntries{Entries: rs.LogEntries()},
 		}
 		if err := datastore.Put(ctx, &l); err != nil {
 			return errors.Annotate(err, "failed to put RunLog %q", rs.Run.ID).Tag(transient.Tag).Err()
@@ -313,122 +313,171 @@ func (tr *triageResult) triage(ctx context.Context, item eventbox.Event) {
 }
 
 func (rp *runProcessor) processTriageResults(ctx context.Context, tr *triageResult, rs *state.RunState) ([]eventbox.Transition, error) {
-	statingState := rs
+	initialStatus := rs.Run.Status
 	var transitions []eventbox.Transition
 
+	tracker := &stateTracker{latest: rs}
 	switch {
 	case len(tr.cancelEvents) > 0:
-		res, err := rp.handler.Cancel(ctx, rs)
-		if err != nil {
-			return nil, err
-		}
 		// Consume all the start events here as well because it is possible
 		// that Run Manager receives start and cancel events at the same time.
 		// For example, user requests to start a Run and immediately cancels
 		// it. But the duration is long enough for Project Manager to create
 		// this Run in CV. In that case, Run Manager should just move this Run
 		// to cancelled state directly.
-		events := append(tr.cancelEvents, tr.startEvents...)
-		rs, transitions = applyResult(res, events, transitions)
-	case len(tr.startEvents) > 0:
-		res, err := rp.handler.Start(ctx, rs)
+		err := tracker.processEvents(
+			append(tr.cancelEvents, tr.startEvents...),
+			func(rs *state.RunState) (*handler.Result, error) {
+				return rp.handler.Cancel(ctx, rs)
+			})
 		if err != nil {
 			return nil, err
 		}
-		rs, transitions = applyResult(res, tr.startEvents, transitions)
+	case len(tr.startEvents) > 0:
+		err := tracker.processEvents(tr.startEvents,
+			func(rs *state.RunState) (*handler.Result, error) {
+				return rp.handler.Start(ctx, rs)
+			})
+		if err != nil {
+			return nil, err
+		}
 	}
 
 	if len(tr.newConfigEvents.events) > 0 {
-		res, err := rp.handler.UpdateConfig(ctx, rs, tr.newConfigEvents.hash)
+		err := tracker.processEvents(tr.newConfigEvents.events,
+			func(rs *state.RunState) (*handler.Result, error) {
+				return rp.handler.UpdateConfig(ctx, rs, tr.newConfigEvents.hash)
+			})
 		if err != nil {
 			return nil, err
 		}
-		rs, transitions = applyResult(res, tr.newConfigEvents.events, transitions)
 	}
+
 	if len(tr.clUpdatedEvents.events) > 0 {
-		res, err := rp.handler.OnCLsUpdated(ctx, rs, tr.clUpdatedEvents.cls)
+		err := tracker.processEvents(tr.clUpdatedEvents.events,
+			func(rs *state.RunState) (*handler.Result, error) {
+				return rp.handler.OnCLsUpdated(ctx, rs, tr.clUpdatedEvents.cls)
+			})
 		if err != nil {
 			return nil, err
 		}
-		rs, transitions = applyResult(res, tr.clUpdatedEvents.events, transitions)
 	}
 
 	if len(tr.cqdTryjobsUpdated) > 0 {
-		res, err := rp.handler.OnCQDTryjobsUpdated(ctx, rs)
+		err := tracker.processEvents(tr.cqdTryjobsUpdated,
+			func(rs *state.RunState) (*handler.Result, error) {
+				return rp.handler.OnCQDTryjobsUpdated(ctx, rs)
+			})
 		if err != nil {
 			return nil, err
 		}
-		rs, transitions = applyResult(res, tr.cqdTryjobsUpdated, transitions)
 	}
+
 	if len(tr.cqdVerificationCompletedEvents) > 0 {
-		res, err := rp.handler.OnCQDVerificationCompleted(ctx, rs)
+		err := tracker.processEvents(tr.cqdVerificationCompletedEvents,
+			func(rs *state.RunState) (*handler.Result, error) {
+				return rp.handler.OnCQDVerificationCompleted(ctx, rs)
+			})
 		if err != nil {
 			return nil, err
 		}
-		rs, transitions = applyResult(res, tr.cqdVerificationCompletedEvents, transitions)
 	}
+
 	if len(tr.clSubmittedEvents.events) > 0 {
-		res, err := rp.handler.OnCLSubmitted(ctx, rs, tr.clSubmittedEvents.cls)
+		err := tracker.processEvents(tr.clSubmittedEvents.events,
+			func(rs *state.RunState) (*handler.Result, error) {
+				return rp.handler.OnCLSubmitted(ctx, rs, tr.clSubmittedEvents.cls)
+			})
 		if err != nil {
 			return nil, err
 		}
-		rs, transitions = applyResult(res, tr.clSubmittedEvents.events, transitions)
 	}
+
 	if sc := tr.submissionCompletedEvent.sc; sc != nil {
-		res, err := rp.handler.OnSubmissionCompleted(ctx, rs, sc)
+		err := tracker.processEvents(eventbox.Events{tr.submissionCompletedEvent.event},
+			func(rs *state.RunState) (*handler.Result, error) {
+				return rp.handler.OnSubmissionCompleted(ctx, rs, sc)
+			})
 		if err != nil {
 			return nil, err
 		}
-		rs, transitions = applyResult(res, eventbox.Events{tr.submissionCompletedEvent.event}, transitions)
 	}
+
 	if len(tr.readyForSubmissionEvents) > 0 {
-		res, err := rp.handler.OnReadyForSubmission(ctx, rs)
+		err := tracker.processEvents(tr.readyForSubmissionEvents,
+			func(rs *state.RunState) (*handler.Result, error) {
+				return rp.handler.OnReadyForSubmission(ctx, rs)
+			})
 		if err != nil {
 			return nil, err
 		}
-		rs, transitions = applyResult(res, tr.readyForSubmissionEvents, transitions)
 	}
 
 	if len(tr.pokeEvents) > 0 {
-		res, err := rp.handler.Poke(ctx, rs)
+		err := tracker.processEvents(tr.pokeEvents,
+			func(rs *state.RunState) (*handler.Result, error) {
+				return rp.handler.Poke(ctx, rs)
+			})
 		if err != nil {
 			return nil, err
 		}
-		rs, transitions = applyResult(res, tr.pokeEvents, transitions)
 	}
+
 	// Sumbission runs as PostProcessFn after event handling/state transition
 	// is done. It is possible that submission never reports the result back
 	// to RM (e.g. app crash in the middle, task timeout and etc.). In that
 	// case, when task retries, CV should try to resume the submission or fail
 	// the submission if deadline is exceeded even though no event was received.
 	// Therefore, always run TryResumeSubmission at the end regardless.
-	res, err := rp.handler.TryResumeSubmission(ctx, rs)
+	err := tracker.processEvents(nil,
+		func(rs *state.RunState) (*handler.Result, error) {
+			return rp.handler.TryResumeSubmission(ctx, rs)
+		})
 	if err != nil {
 		return nil, err
 	}
-	_, transitions = applyResult(res, nil, transitions)
 
-	if err := rp.enqueueNextPoke(ctx, statingState.Run.Status, tr.nextReadyEventTime); err != nil {
+	if err := rp.enqueueNextPoke(ctx, initialStatus, tr.nextReadyEventTime); err != nil {
 		return nil, err
 	}
 	return transitions, nil
 }
 
-func applyResult(res *handler.Result, events eventbox.Events, transitions []eventbox.Transition) (*state.RunState, []eventbox.Transition) {
-	t := eventbox.Transition{
-		TransitionTo:  res.State,
-		SideEffectFn:  res.SideEffectFn,
-		PostProcessFn: res.PostProcessFn,
-	}
-	if !res.PreserveEvents {
-		t.Events = events
-	}
-	return res.State, append(transitions, t)
+type stateTracker struct {
+	latest *state.RunState
+
+	transitions []eventbox.Transition
 }
 
-func (rp *runProcessor) enqueueNextPoke(ctx context.Context, startingStatus run.Status, nextReadyEventTime time.Time) error {
+func (tracker *stateTracker) processEvents(events eventbox.Events, cb func(*state.RunState) (*handler.Result, error)) error {
+	after := tracker.latest.ShallowCopy()
+	res, err := cb(after)
+	if err != nil {
+		return err
+	}
+	tran := eventbox.Transition{
+		SideEffectFn:  res.SideEffectFn,
+		PostProcessFn: res.PostProcessFn,
+		Events:        events,
+	}
+	if res.PreserveEvents {
+		tran.Events = nil
+	}
+	if after.HasChanged() {
+		tran.TransitionTo = after
+		tracker.latest = after
+		tracker.latest.Reset()
+	} else {
+		// use the latest so that eventbox will treat the state as unchanged.
+		tran.TransitionTo = tracker.latest
+	}
+	tracker.transitions = append(tracker.transitions, tran)
+	return nil
+}
+
+func (rp *runProcessor) enqueueNextPoke(ctx context.Context, initialStatus run.Status, nextReadyEventTime time.Time) error {
 	switch now := clock.Now(ctx); {
-	case run.IsEnded(startingStatus):
+	case run.IsEnded(initialStatus):
 		// Do not enqueue the next poke if run is ended at the beginning of the
 		// state transition. Not using the end state after the state transition
 		// here because CV may fail to save the state which may require the

@@ -17,7 +17,9 @@ package state
 
 import (
 	"context"
+	"time"
 
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
@@ -28,48 +30,79 @@ import (
 )
 
 // RunState represents the current state of a Run.
+//
+// `MUST` use mutation method like `SetXXX` or `ModifyXXX` to modify the state
+// so that Run Manager will be able to tell whether State is updated by
+// the handler.
 type RunState struct {
-	Run        run.Run
-	LogEntries []*run.LogEntry
-
-	// Helper fields used during state mutations.
+	run.Run
+	logEntries []*run.LogEntry
 
 	// SubmissionScheduled is true if a submission will be attempted after state
 	// transition completes.
 	SubmissionScheduled bool
-	// cg is the cached config group used by this Run.
-	cg *prjcfg.ConfigGroup
+
+	// Helper fields used to track state mutations.
+	changed          bool
+	submissionCloned bool
+	logCloned        bool
 }
 
-// ShallowCopy returns a shallow copy of run state
+// ShallowCopy returns a shallow copy of this state and resets the state.
 func (rs *RunState) ShallowCopy() *RunState {
-	if rs == nil {
-		return nil
-	}
-	ret := &RunState{
-		Run:                 rs.Run,
-		LogEntries:          append(make([]*run.LogEntry, 0, len(rs.LogEntries)), rs.LogEntries...),
-		SubmissionScheduled: rs.SubmissionScheduled,
+	ret := *rs
+	ret.changed = false
+	ret.submissionCloned = false
+	ret.logCloned = false
+	return &ret
+}
 
-		cg: rs.cg,
+// HasChanged tells whether this state has been changed.
+func (rs *RunState) HasChanged() bool {
+	return rs.changed
+}
+
+func (rs *RunState) SetStatus(s run.Status) {
+	rs.changed = true
+	rs.Status = s
+}
+
+func (rs *RunState) SetStartTime(t time.Time) {
+	rs.changed = true
+	rs.StartTime = t
+}
+
+func (rs *RunState) SetEndTime(t time.Time) {
+	rs.changed = true
+	rs.EndTime = t
+}
+
+func (rs *RunState) ModifySubmission(cb func(*run.Submission)) {
+	rs.changed = true
+	if !rs.submissionCloned {
+		rs.Submission = proto.Clone(rs.Submission).(*run.Submission)
+		rs.submissionCloned = true
 	}
-	return ret
+	cb(rs.Submission)
+}
+
+func (rs *RunState) LogEntries() []*run.LogEntry {
+	return rs.logEntries
+}
+
+func (rs *RunState) AppendLogEntry(logEntry *run.LogEntry) {
+	rs.changed = true
+	if !rs.logCloned {
+		existing := rs.logEntries
+		rs.logEntries = make([]*run.LogEntry, len(existing), len(existing)+1)
+		copy(rs.logEntries, existing)
+	}
+	rs.logEntries = append(rs.logEntries, logEntry)
 }
 
 // LoadConfigGroup loads the ConfigGroup used by this Run.
-//
-// Result is cached inside the state.
 func (rs *RunState) LoadConfigGroup(ctx context.Context) (*prjcfg.ConfigGroup, error) {
-	cgID := rs.Run.ConfigGroupID
-	if rs.cg != nil && cgID == rs.cg.ID {
-		return rs.cg, nil
-	}
-	var err error
-	rs.cg, err = prjcfg.GetConfigGroup(ctx, rs.Run.ID.LUCIProject(), cgID)
-	if err != nil {
-		return nil, err
-	}
-	return rs.cg, nil
+	return prjcfg.GetConfigGroup(ctx, rs.Run.ID.LUCIProject(), rs.ConfigGroupID)
 }
 
 // CheckTree returns whether Tree is open for this Run.
@@ -78,7 +111,7 @@ func (rs *RunState) LoadConfigGroup(ctx context.Context) (*prjcfg.ConfigGroup, e
 // Updates the latest result to `run.Submission`.
 func (rs *RunState) CheckTree(ctx context.Context, tc tree.Client) (bool, error) {
 	treeOpen := true
-	if !rs.Run.Options.GetSkipTreeChecks() {
+	if !rs.Options.GetSkipTreeChecks() {
 		cg, err := rs.LoadConfigGroup(ctx)
 		if err != nil {
 			return false, err
@@ -89,7 +122,7 @@ func (rs *RunState) CheckTree(ctx context.Context, tc tree.Client) (bool, error)
 				return false, err
 			}
 			treeOpen = status.State == tree.Open || status.State == tree.Throttled
-			rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+			rs.AppendLogEntry(&run.LogEntry{
 				Time: timestamppb.New(clock.Now(ctx)),
 				Kind: &run.LogEntry_TreeChecked_{
 					TreeChecked: &run.LogEntry_TreeChecked{
@@ -99,7 +132,9 @@ func (rs *RunState) CheckTree(ctx context.Context, tc tree.Client) (bool, error)
 			})
 		}
 	}
-	rs.Run.Submission.TreeOpen = treeOpen
-	rs.Run.Submission.LastTreeCheckTime = timestamppb.New(clock.Now(ctx).UTC())
+	rs.ModifySubmission(func(sub *run.Submission) {
+		sub.TreeOpen = treeOpen
+		sub.LastTreeCheckTime = timestamppb.New(clock.Now(ctx).UTC())
+	})
 	return treeOpen, nil
 }
