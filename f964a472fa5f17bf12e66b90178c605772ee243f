@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edd9efed_9c8364e3",
+        "filename": "server/tq/testing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-09T18:41:18Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "f3d44570_c4267ecf",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "f964a472fa5f17bf12e66b90178c605772ee243f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0623f369_592d3c88",
         "filename": "server/tq/testing.go",
         "patchSetId": 1
@@ -71,6 +95,24 @@
       "writtenOn": "2021-09-09T18:32:49Z",
       "side": 1,
       "message": "nit: i think it\u0027s worth logging.Debugf that the PubSub message \"was sent\" (to assist folks debugging tests, though they\u0027d need to remember to configure logging first)",
+      "revId": "f964a472fa5f17bf12e66b90178c605772ee243f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "913e77e7_ec9ad6cb",
+        "filename": "server/tq/testing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-09T18:41:18Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "0623f369_592d3c88",
       "revId": "f964a472fa5f17bf12e66b90178c605772ee243f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
