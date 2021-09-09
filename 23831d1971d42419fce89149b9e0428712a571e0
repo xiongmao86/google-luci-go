@@ -46,6 +46,30 @@
       },
       "revId": "23831d1971d42419fce89149b9e0428712a571e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c52275_ca1b7bdb",
+        "filename": "server/tq/testing.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-09T19:06:01Z",
+      "side": 1,
+      "message": "It keeps it already (see TaskSucceeded in https://pkg.go.dev/go.chromium.org/luci/server/tq/tqtesting#Scheduler). I believe it should be collecting PubSub tasks too.",
+      "parentUuid": "2180b34e_d6066ede",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "23831d1971d42419fce89149b9e0428712a571e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
