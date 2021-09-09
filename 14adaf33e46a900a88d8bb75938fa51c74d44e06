@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed0aa32_788ff603",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T13:27:25Z",
+      "side": 1,
+      "message": "Tbh, I think this is worse than before.\n\n\nI believe we both agree on the following, right?\n\u003d\u003d\u003d\nIf you could hide State.Run begind a C++ `const Run*` and thus require all mutations to happen via SetXYZ(), then that\u0027d be great.\nHowever, in Go, everything is mutable, so you\u0027d need to write a lot of boilerplaty getters and even then a \n  func (rs *State) GetRunSubmission()  *run.Submission { return rs.run.Submission }\nis strictly speaking not safe, as this would work:\n\n  s :\u003d rs.GetRunSubmission()\n  return doStuff(ctx, s)\n  ...\n  \n  func doStuff(ctx, s *Submission){\n    s.Foo \u003d \"Bar\" // oops, s was meant to be read-only\n  }\nSo, you\u0027d need to deep-clone the s.run.Submission, which seems wasteful, esp. for tryjobs.\n\u003d\u003d\u003d\n\n\n\nOTOH, the current shallowClone() is a cheap operation. And doing extra shallowClone isn\u0027t harmful -- worst case we\u0027ll have a redundant datastore.Put of a Run entity. Thus, so long as:\n * each handler.XYZ() method does shallowClone() before a **possible** modification.\n * each modification always does copy-on-write of inner proto fields (e.g. Submission struct). Again, it\u0027s fine to do a deep clone here before calling into a function that may need to modify the inner proto.\n\n \n\nI think actually asserting in tests that *input* State wasn\u0027t actually modified is preferable to having to remember to always use SetXYZ(). This is what I did prjmanager tests[1], e.g.:\n\nbackup0 :\u003d backupRun(rs0)\nhandler.DoStuff(ctx, rs0)\nassertNotChanged(rs0, backup0)\n\nwhere backupRun(rs *State) can probably \"cheat\":\n\nfunc backupRun(rs *State) *State{\n  b :\u003d \u0026State{}\n  rid :\u003d rs.Run.ID\n  rs.Run.ID \u003d \"backup\" + rid\n  \n  ds.Put(ctx, rs)\n  ds.Get(ctx, \u0026b.Run)\n  ds.Delete(ctx, rs)\n  rs.Run.ID \u003d rid // restore\n \n  b.RunLogs \u003d proto.Clone(rs.RunLogs)\n  return b\n}\n\n\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/state/state_test.go;l\u003d285",
+      "revId": "14adaf33e46a900a88d8bb75938fa51c74d44e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a4dd392d_92f16f0c",
