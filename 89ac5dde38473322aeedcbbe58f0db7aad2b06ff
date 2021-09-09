@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb144ed9_a5be37e4",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T10:48:29Z",
+      "side": 1,
+      "message": "...Set :\u003d stringset.NewFromSlice(allowedBuckets)\n\nand then you can use on L121:\n\nif !allowedBucketsSet.Has(...){\n  return nil\n}",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 2
+      },
+      "revId": "89ac5dde38473322aeedcbbe58f0db7aad2b06ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ae3017_a288fa6b",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T10:48:29Z",
+      "side": 1,
+      "message": "ouch. This is bad. I\u0027ll start an email thread.",
+      "range": {
+        "startLine": 129,
+        "startChar": 24,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "89ac5dde38473322aeedcbbe58f0db7aad2b06ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

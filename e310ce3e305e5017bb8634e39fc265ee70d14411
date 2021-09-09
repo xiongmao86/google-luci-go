@@ -22,6 +22,30 @@
       },
       "revId": "e310ce3e305e5017bb8634e39fc265ee70d14411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "985ca0ef_ed3e0374",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T10:48:29Z",
+      "side": 1,
+      "message": "this is fine, but please add empty // between first and second line of the doc.",
+      "parentUuid": "66906003_224a33d2",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 62
+      },
+      "revId": "e310ce3e305e5017bb8634e39fc265ee70d14411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
