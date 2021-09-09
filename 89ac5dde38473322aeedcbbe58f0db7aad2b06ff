@@ -69,6 +69,30 @@
       },
       "revId": "89ac5dde38473322aeedcbbe58f0db7aad2b06ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71231815_52967b35",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T12:23:19Z",
+      "side": 1,
+      "message": "did more digging: it appears the query is still scoped to specific project[1,2], so leaks would be limited to the project. Still not good and the future relaxation to allow project-less ListBuilders doesn\u0027t seem unreasonable. So, I still stand by the need to ensure no leakage today.\n\n[1] validateListBuilders https://source.chromium.org/chromium/_/chromium/infra/luci/luci-go/+/7fbe4c185b3270167d219de9302dd92c960ae878:buildbucket/appengine/rpc/list_builders.go;l\u003d33;drc\u003d85629364b999c3b1a5ded8c9f264dd82c0a6f5ef\n[2] ValidateBuilderID https://source.chromium.org/chromium/_/chromium/infra/luci/luci-go/+/7fbe4c185b3270167d219de9302dd92c960ae878:buildbucket/protoutil/builder.go;l\u003d34;drc\u003d0d60e7df69fdb62e16a1436ff0c48c94461100d7",
+      "parentUuid": "da4f78b7_4d298a44",
+      "range": {
+        "startLine": 129,
+        "startChar": 24,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "89ac5dde38473322aeedcbbe58f0db7aad2b06ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
