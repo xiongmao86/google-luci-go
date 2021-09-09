@@ -16,6 +16,24 @@
       "message": "let\u0027s pull out LICENSE file explicitly and also reorganize static/... to be grouped by library:\n\n  static/bootstrap/LICENSE  \u003c-- copy of the MIT license from the bootstrap repo\n  static/bootstrap/README.md  \u003c-- describe the version number used and where it was taken from and how to update it\n  static/bootstrap/css/... \u003c--- actual files\n  ",
       "revId": "4d1e1ef29c9a497f8f5d4e7d554608c090813cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b779b6_4fd649ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-09T20:43:59Z",
+      "side": 1,
+      "message": "Done, but PTAL. Not sure if the updating section is sufficient.",
+      "parentUuid": "c2a91929_70a85d51",
+      "revId": "4d1e1ef29c9a497f8f5d4e7d554608c090813cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
