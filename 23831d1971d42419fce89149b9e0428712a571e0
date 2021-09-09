@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0b7f3d_ec27ac7c",
+        "filename": "server/tq/testing.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-09T18:53:17Z",
+      "side": 1,
+      "message": "I don\u0027t think we should log this. We want to log PubSub, because otherwise effect of its \"handling\" is completely undetectable. But regular TQ tasks already have observable side effects (execution of registered handlers). Logging more would just spam.",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "23831d1971d42419fce89149b9e0428712a571e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
