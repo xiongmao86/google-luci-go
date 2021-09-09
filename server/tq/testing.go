@@ -49,10 +49,21 @@ type directExecutor struct {
 
 func (e *directExecutor) Execute(ctx context.Context, t *tqtesting.Task, done func(retry bool)) {
 	retry := false
-	defer func() { done(retry) }()
+	defer func() {
+		msg := "sent a Pubsub message"
+		if t.Task != nil {
+			msg = "executed a TQ task"
+		}
+		logging.Debugf(ctx, "server/tq: %s with retry=%t", msg, retry)
+		done(retry)
+	}()
 
-	if t.Message != nil {
-		panic("Executing PubSub tasks is not supported yet") // break tests loudly
+	switch {
+	case t.Message != nil && t.Task != nil:
+		panic("Both Task and Message are set") // break tests loudly
+	case t.Message != nil:
+		// Execute PubSub message by marking it done immediately.
+		return
 	}
 
 	var body []byte
