@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccfc400f_6ab66a2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-09T19:06:12Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b525886edf0f853f0ddf1f12d21e5511911255f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c26b3521_5d4c9900",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "`xsrf` package uses a secret to generate XSRF tokens. It loads this secret from https://pkg.go.dev/go.chromium.org/luci/server/secrets#Store. Depending on secrets.Store implementation, this operation may fail transiently (e.g. a timeout while loading the secret from Google Secret Manager).\n\n`transient.Tag` is a common way in luci-go to communicate a transient status of an error. You may see following patterns:\n\n  return transient.Tag.Apply(err)\n  return errors.Annotate(err, \"transient error\").Tag(transient.Tag).Err()\n  return errors.New(\"transient error\", transient.Tag)\n  \nIt is important to communicate this status to RPC callers. They will need to retry on transient errors (like Internal), but not on fatal ones (e.g. retrying PermissionDenied code won\u0027t help).",
       "parentUuid": "c26b3521_5d4c9900",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "b525886edf0f853f0ddf1f12d21e5511911255f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49024f07_e66ff6e4",
+        "filename": "auth_service/impl/servers/internals/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-09T19:06:12Z",
+      "side": 1,
+      "message": "Okay, thank you.",
+      "parentUuid": "e2126b3f_af86be4b",
       "range": {
         "startLine": 38,
         "startChar": 6,
