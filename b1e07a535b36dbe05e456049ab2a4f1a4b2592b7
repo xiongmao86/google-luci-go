@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20dc7f90_fab578ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-09T16:45:09Z",
+      "side": 1,
+      "message": "I believe the license is included in the bootstrap.min.css but PTAL and LMK if we need another license file.",
+      "revId": "b1e07a535b36dbe05e456049ab2a4f1a4b2592b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
