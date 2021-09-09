@@ -24,6 +24,7 @@ import (
 
 	commonpb "go.chromium.org/luci/cv/api/common/v1"
 	pubsubpb "go.chromium.org/luci/cv/api/pubsub/v1"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/run"
 )
 
@@ -70,13 +71,13 @@ func NewPublisher(tqd *tq.Dispatcher) *Publisher {
 }
 
 // RunEnded schedules a task to publish a RunEnded message.
-func (s *Publisher) RunEnded(ctx context.Context, run *run.Run) error {
+func (s *Publisher) RunEnded(ctx context.Context, rid common.RunID, status run.Status, eVersion int) error {
 	return s.tqd.AddTask(ctx, &tq.Task{
 		Payload: &PublishRunEndedTask{
-			PublicId:    run.ID.PublicID(),
-			LuciProject: run.ID.LUCIProject(),
-			Status:      commonpb.Run_Status(run.Status),
-			Eversion:    int64(run.EVersion),
+			PublicId:    rid.PublicID(),
+			LuciProject: rid.LUCIProject(),
+			Status:      commonpb.Run_Status(status),
+			Eversion:    int64(eVersion),
 		},
 	})
 }
