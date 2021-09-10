@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6973d1a6_05aeb694",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T22:33:31Z",
+      "side": 1,
+      "message": "nit: I would rename it to `submitted_cl_indices` and `failed_cl_indices` to emphasize the value is index rather than any other ID representing a CL.",
+      "range": {
+        "startLine": 142,
+        "startChar": 19,
+        "endLine": 142,
+        "endChar": 32
+      },
+      "revId": "9e68f7179317bd69ff75db74076cc3af793f160e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2e3c1c_7ad9b85a",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T22:33:31Z",
+      "side": 1,
+      "message": "I think the expectation for this field is that if the CL is neither in this list nor in the `submitted_cls` list, then it *should* be treated never attempted. What you mentioned here is possible but extremely unlikely, It would require the infrastructure to fail permanently right after an attempt to submit a CL. Therefore, I\u0027d rather not mentioning this unless this becomes common and annoying to us or users.",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 79
+      },
+      "revId": "9e68f7179317bd69ff75db74076cc3af793f160e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9553e6c2_283cec9a",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T22:33:31Z",
+      "side": 1,
+      "message": "I think this should also be int32",
+      "range": {
+        "startLine": 148,
+        "startChar": 13,
+        "endLine": 148,
+        "endChar": 19
+      },
+      "revId": "9e68f7179317bd69ff75db74076cc3af793f160e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
