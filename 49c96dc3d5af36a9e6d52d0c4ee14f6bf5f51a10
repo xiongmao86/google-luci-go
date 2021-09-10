@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f774b9b_c5dcfa80",
+        "filename": "cv/internal/cvtesting/e2e/concurrent_runs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-10T07:02:47Z",
+      "side": 1,
+      "message": "marking as resolved.",
+      "parentUuid": "d402c35b_b83c5114",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 66
+      },
+      "revId": "49c96dc3d5af36a9e6d52d0c4ee14f6bf5f51a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6ebc5b1_386fefdd",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I think `t.TQ.Tasks()` in RunEndedPubSubTasks will gives you back not-yet-executed task. However, by this time, the publisher task should have completed already. \n\nUnfortunately, the publisher task doesn\u0027t produce any side effect like BQ did since Pubsub task is skipped, so it\u0027s hard to assert the side effect. \n\nHowever, I think you can add a RunUntil before L664 and stop when you first observe the task that is of Publisher TaskClass. You may need to change the RunUntil function signature to make `stopIf` take *tqtesting.Task as input to achieve that.",
       "parentUuid": "a6ebc5b1_386fefdd",
+      "range": {
+        "startLine": 667,
+        "startChar": 31,
+        "endLine": 667,
+        "endChar": 33
+      },
+      "revId": "49c96dc3d5af36a9e6d52d0c4ee14f6bf5f51a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0b2675_9b72238b",
+        "filename": "cv/internal/cvtesting/e2e/runs_without_verifiers_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-10T07:02:47Z",
+      "side": 1,
+      "message": "marking as resolved.",
+      "parentUuid": "6efe4776_dbe4f4eb",
       "range": {
         "startLine": 667,
         "startChar": 31,
