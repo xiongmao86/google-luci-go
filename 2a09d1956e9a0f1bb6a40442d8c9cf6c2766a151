@@ -16,6 +16,201 @@
       "message": "http://shortn/_o1gkYE5rD4",
       "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77c4cc0_71a52298",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T17:34:53Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3bc1c6_47a5aac7",
+        "filename": "cv/internal/changelist/external_id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T17:34:53Z",
+      "side": 1,
+      "message": "Is this necessary? ExternalID itself is a string already.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "099fa332_21e0e906",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T17:34:53Z",
+      "side": 1,
+      "message": "nit: clAndNeighborRuns",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812995f5_72bd1c46",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T17:34:53Z",
+      "side": 1,
+      "message": "nit-nit: just wg.Add(len(cls)) after this line instead of wg.Add(1) in each loop",
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7754d538_029f9704",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T17:34:53Z",
+      "side": 1,
+      "message": "goroutine",
+      "range": {
+        "startLine": 87,
+        "startChar": 32,
+        "endLine": 87,
+        "endChar": 42
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893af5a7_b2e5d5c1",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T17:34:53Z",
+      "side": 1,
+      "message": "nit: can be private",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 14
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da11375_49979729",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T17:34:53Z",
+      "side": 1,
+      "message": "nit: this else block is not necessary because the `if err!\u003dnil` block has already returned. So you can dedent everything in the else block.",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 10
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80bc073_f2c88bf4",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T17:34:53Z",
+      "side": 1,
+      "message": "Should Log the error here as well.",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 21
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f63342_596d4699",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T17:34:53Z",
+      "side": 1,
+      "message": "👍handling on boundary condition.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 34
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
