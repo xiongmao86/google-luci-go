@@ -85,3 +85,7 @@ func (e ExternalID) MustURL() string {
 	}
 	return ret
 }
+
+func (e ExternalID) String() string {
+	return string(e)
+}

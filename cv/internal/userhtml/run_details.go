@@ -15,11 +15,15 @@
 package userhtml
 
 import (
+	"context"
 	"fmt"
+	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/dustin/go-humanize"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 
@@ -30,6 +34,11 @@ import (
 	"go.chromium.org/luci/cv/internal/run/commonpb"
 	"go.chromium.org/luci/cv/internal/tryjob"
 )
+
+type clAndNeighbors struct {
+	Prev, Next common.RunID
+	CL         *run.RunCL
+}
 
 func runDetails(c *router.Context) {
 	rID := fmt.Sprintf("%s/%s", c.Params.ByName("Project"), c.Params.ByName("Run"))
@@ -55,15 +64,34 @@ func runDetails(c *router.Context) {
 		errPage(c, err)
 		return
 	}
+
+	// Sort a stack of CLs by external ID.
+	sort.Slice(cls, func(i, j int) bool { return cls[i].ExternalID < cls[j].ExternalID })
+
+	// Compute next and previous runs for all cls in parallel.
 	clidToURL := make(map[common.CLID]string, len(cls))
-	for _, cl := range cls {
+	clsAndLinks := make([]*clAndNeighbors, len(cls))
+	var wg sync.WaitGroup
+	for i, cl := range cls {
+		i, cl := i, cl
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			newer, older := getNeighborsByCL(c.Context, adminServer, cls[i], common.RunID(r.Id))
+			clsAndLinks[i] = &clAndNeighbors{
+				Prev: older,
+				Next: newer,
+				CL:   cl,
+			}
+		}()
+		// Writing to map outside the go routine on purpose.
 		clidToURL[cl.ID] = cl.ExternalID.MustURL()
 	}
-
+	wg.Wait()
 	templates.MustRender(c.Context, c.Writer, "pages/run_details.html", templates.Args{
 		"Run":  r,
 		"Logs": logEntries,
-		"Cls":  cls,
+		"Cls":  clsAndLinks,
 		"RelTime": func(ts time.Time) string {
 			return humanize.RelTime(ts, startTime(c.Context), "ago", "from now")
 		},
@@ -86,6 +114,64 @@ func runDetails(c *router.Context) {
 // uiTryjob is fed to the template to draw tryjob chips.
 type uiTryjob struct {
 	Link, Class, Display string
+}
+
+// UnknownRun is used to communicate that it is not known whether the run has a
+// next or previous run for the given CL rather than empty, which would imply
+// that there is no next or no previous.
+var UnknownRun = common.RunID("UNKNOWN")
+
+func getNeighborsByCL(ctx context.Context, srv *admin.AdminServer, cl *run.RunCL, rID common.RunID) (common.RunID, common.RunID) {
+	var newer, older, last common.RunID
+	req := &adminpb.SearchRunsRequest{
+		Project: rID.LUCIProject(),
+		Cl:      &adminpb.GetCLRequest{Id: int64(cl.ID)},
+	}
+	for {
+		// Note that SearchRuns are returned in reverse chronological order
+		// i.e. Most recent first.
+		resp, err := srv.SearchRuns(ctx, req)
+		if err != nil {
+			logging.Errorf(ctx, "unable to get previous and next runs for cl %s, %s", cl.ExternalID, err)
+			return UnknownRun, UnknownRun
+		} else {
+			for i, r := range resp.Runs {
+				if common.RunID(r.Id) == rID {
+					if i > 0 {
+						newer = common.RunID(resp.Runs[i-1].Id)
+					} else if last != common.RunID("") {
+						// This is not the first page, but the run of interest
+						// is the first in the page. Use the last run of the
+						// previous page.
+						newer = last
+					}
+					if i < len(resp.Runs)-1 {
+						older = common.RunID(resp.Runs[i+1].Id)
+					} else if resp.GetNextPageToken() != "" {
+						// The last run in the page is the one of interest,
+						// then the first run in the next page will be the next.
+						req.PageToken = resp.GetNextPageToken()
+						resp, err = srv.SearchRuns(ctx, req)
+						if err != nil {
+							return newer, UnknownRun
+						}
+						if len(resp.Runs) > 0 {
+							older = common.RunID(resp.Runs[0].Id)
+						}
+					}
+					return newer, older
+				}
+			}
+			if resp.GetNextPageToken() == "" {
+				return newer, older
+			}
+			// There are more pages and we haven't found the run of interest.
+			// Save the last run of this page in case the first run in the next
+			// page is the one of interest.
+			last = common.RunID(resp.Runs[len(resp.Runs)-1].Id)
+			req.PageToken = resp.GetNextPageToken()
+		}
+	}
 }
 
 func makeUITryjob(t *run.Tryjob) *uiTryjob {

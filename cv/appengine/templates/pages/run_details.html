@@ -6,10 +6,7 @@ Run {{index (SplitSlash .Run.Id) 1}}
 
 {{define "head"}}
 <style type="text/css">
-table {
-  table-layout: fixed;
-  border-collapse: collapse;
-}
+
 table td{
   padding: 2px 8px;
 }
@@ -26,7 +23,7 @@ table td.long {
   background-color: #f1f1f1;
 }
 
-.active, .clickable:hover {
+.clickable:hover {
   background-color: #ccc;
 }
 
@@ -40,7 +37,6 @@ div.clickable {
 #full-details-panel{
   margin-left: 50px;
 }
-
 
 .tryjob-chips ul li{
   padding: 2px 4px;
@@ -80,20 +76,12 @@ div.clickable {
   background: #e88;
 }
 
-
 .message {
   overflow: auto;
   max-height: 250px;
   background-color: white;
   padding: 10px 50px;
 }
-
-.cl-list {
-  padding-right: 50px;
-  max-height: 600px;
-  overflow-y: auto;
-}
-
 </style>
 
 {{end}}
@@ -110,25 +98,66 @@ div.clickable {
         {{$Created := .Run.CreateTime.AsTime}}
   </div>
 
-  <div style="width: fit-content;">
+  <div>
     <h3>CLs</h3>
-  <div class="cl-list">
-    <ul>
-    {{range .Cls}}
-      {{if .Detail.GetGerrit}}
-        <li>
-          ({{- .Detail.GetGerrit.Host -}}/{{- .Detail.GetGerrit.Info.Number -}}/{{- .Detail.Patchset -}})
-          <a href="{{.ExternalID.URL}}">
-            <!-- Use the first line of the commit message as link text. -->
-            {{with .Detail.GetGerrit}}
-              {{(index (Split (index .Info.Revisions .Info.CurrentRevision).Commit.Message) 0)}}
-            {{end}}
-          </a>
-        </li>
-      {{end}}
-    {{end}}
-    </ul>
-  </div>
+    <div class="container">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th style="width: 1%; white-space: nowrap;">
+              Previous CV Run
+            </th>
+            <th style="width: 1%; white-space: nowrap;">
+              CL
+            </th>
+            <th>
+              Description
+            </th>
+            <th style="width: 1%; white-space: nowrap;">
+              Next CV Run
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Cls}}
+            <tr>
+              <td style="white-space: nowrap;">
+                {{with .Prev}}
+                  {{if (eq . "UNKNOWN")}}
+                    <span style="color: #ccc;"> UNKNOWN </span>
+                  {{else}}
+                    <a href="/ui/run/{{.}}">&lt; Previous</a>
+                  {{end}}
+                {{else}}
+                  <span style="color: #ccc;"> &mdash; </span>
+                {{end}}
+              </td>
+              <td style="white-space: nowrap;">
+                {{with .CL.ExternalID}}
+                  <a href="{{.URL}}">{{DisplayExternalID .String}}</a>
+                {{end}}
+              </td>
+              <td>
+                {{with .CL.Detail.GetGerrit}}
+                  {{(index (Split (index .Info.Revisions .Info.CurrentRevision).Commit.Message) 0)}}
+                {{end}}
+              </td>
+              <td style="white-space: nowrap;">
+                {{with .Next}}
+                  {{if (eq . "UNKNOWN")}}
+                    <span style="color: #ccc;"> UNKNOWN </span>
+                  {{else}}
+                    <a href="/ui/run/{{.}}">Next &gt;</a>
+                  {{end}}
+                {{else}}
+                  <span style="color: #ccc;"> &mdash; </span>
+                {{end}}
+              </td>
+            </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
   </div>
 
 
@@ -163,8 +192,8 @@ div.clickable {
           {{range .Logs}}
             <tr class="log-entry{{if .GetTryjobsUpdated}}-top{{end}}">
               <td><em>{{LogTypeString .}}</em></td>
-              <td>{{FmTime .GetTime.AsTime}} </td>
-              <td>{{call $RelTime .GetTime.AsTime}} </td>
+              <td style="white-space: nowrap;">{{FmTime .GetTime.AsTime}} </td>
+              <td style="white-space: nowrap;">{{call $RelTime .GetTime.AsTime}} </td>
               <td>
                 {{if (call $LogMessage .)}}
                   <div class="message"><pre>{{call $LogMessage .}}</pre></div>
