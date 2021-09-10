@@ -47,20 +47,19 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status)
 		panic(fmt.Errorf("can't end run with non-final status %s", st))
 	}
 
-	rs.Run.Status = st
-	now := clock.Now(ctx)
-	rs.Run.EndTime = now.UTC()
-	rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+	rs.SetStatus(st)
+	now := clock.Now(ctx).UTC()
+	rs.SetEndTime(now)
+	rs.AppendLogEntry(&run.LogEntry{
 		Time: timestamppb.New(now),
 		Kind: &run.LogEntry_RunEnded_{
 			RunEnded: &run.LogEntry_RunEnded{},
 		},
 	})
-	rid := rs.Run.ID
-
+	rid := rs.ID
 	return eventbox.Chain(
 		func(ctx context.Context) error {
-			return impl.removeRunFromCLs(ctx, rid, rs.Run.CLs)
+			return impl.removeRunFromCLs(ctx, rid, rs.CLs)
 		},
 		func(ctx context.Context) error {
 			txndefer.Defer(ctx, func(postTransCtx context.Context) {
