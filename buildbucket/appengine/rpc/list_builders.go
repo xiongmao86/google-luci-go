@@ -18,8 +18,8 @@ import (
 	"context"
 
 	"go.chromium.org/luci/gae/service/datastore"
-	"google.golang.org/grpc/codes"
 
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
 
@@ -43,20 +43,28 @@ func (*Builders) ListBuilders(ctx context.Context, req *pb.ListBuildersRequest) 
 	if err := validateListBuilders(req); err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
-	// TODO(crbug.com/1091489): add support for project-wide search.
-	if req.Bucket == "" {
-		return nil, appstatus.Errorf(codes.Unimplemented, "request without bucket is not supported yet")
-	}
 
-	// Check permissions.
-	if err := perm.HasInBucket(ctx, perm.BuildersList, req.Project, req.Bucket); err != nil {
-		return nil, err
+	var key *datastore.Key
+	var allowedBuckets []string
+	if req.Bucket == "" {
+		key = model.ProjectKey(ctx, req.Project)
+
+		var err error
+		if allowedBuckets, err = perm.BucketsByPerm(ctx, perm.BuildersList, req.Project); err != nil {
+			return nil, err
+		}
+	} else {
+		key = model.BucketKey(ctx, req.Project, req.Bucket)
+
+		if err := perm.HasInBucket(ctx, perm.BuildersList, req.Project, req.Bucket); err != nil {
+			return nil, err
+		}
+		allowedBuckets = []string{protoutil.FormatBucketID(req.Project, req.Bucket)}
 	}
 
 	// Fetch the builders.
-	q := datastore.NewQuery(model.BuilderKind).
-		Ancestor(model.BucketKey(ctx, req.Project, req.Bucket))
-	builders, nextPageToken, err := fetchBuilders(ctx, q, req.PageToken, req.PageSize)
+	q := datastore.NewQuery(model.BuilderKind).Ancestor(key)
+	builders, nextPageToken, err := fetchBuilders(ctx, q, allowedBuckets, req.PageToken, req.PageSize)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to fetch builders").Err()
 	}
@@ -69,8 +77,8 @@ func (*Builders) ListBuilders(ctx context.Context, req *pb.ListBuildersRequest) 
 	for i, b := range builders {
 		res.Builders[i] = &pb.BuilderItem{
 			Id: &pb.BuilderID{
-				Project: req.Project,
-				Bucket:  req.Bucket,
+				Project: b.Parent.Parent().StringID(),
+				Bucket:  b.Parent.StringID(),
 				Builder: b.ID,
 			},
 			Config: &b.Config,
@@ -80,7 +88,8 @@ func (*Builders) ListBuilders(ctx context.Context, req *pb.ListBuildersRequest) 
 }
 
 // fetchBuilders fetches a page of builders together with a cursor.
-func fetchBuilders(ctx context.Context, q *datastore.Query, pageToken string, pageSize int32) (builders []*model.Builder, nextPageToken string, err error) {
+// buckets in allowedBuckets should use project/bucket format.
+func fetchBuilders(ctx context.Context, q *datastore.Query, allowedBuckets []string, pageToken string, pageSize int32) (builders []*model.Builder, nextPageToken string, err error) {
 	// Note: this function is fairly generic, but the only reason it is currently
 	// Builder-specific is because datastore.Run does not accept callback
 	// signature func(interface{}, CursorCB).
@@ -92,21 +101,31 @@ func fetchBuilders(ctx context.Context, q *datastore.Query, pageToken string, pa
 	}
 	q = q.Start(cur)
 
-	// Respect the page size.
 	if pageSize <= 0 {
 		pageSize = 100
 	}
-	q = q.Limit(pageSize)
+
+	// Convert allowedBuckets to a set for faster lookup.
+	allowedBucketSet := stringset.NewFromSlice(allowedBuckets...)
 
 	// Fetch entities and the cursor if needed.
 	var nextCursor datastore.Cursor
 	err = datastore.Run(ctx, q, func(builder *model.Builder, getCursor datastore.CursorCB) error {
+		// Check if the bucket is allowed. Use the fully qualified bucket ID
+		// instead of the bucket name so we don't have to assume that the query
+		// only returns builders from a single project.
+		bucketId := protoutil.FormatBucketID(builder.Parent.Parent().StringID(), builder.Parent.StringID())
+		if !allowedBucketSet.Has(bucketId) {
+			return nil
+		}
+
 		builders = append(builders, builder)
 		if len(builders) == int(pageSize) {
 			var err error
 			if nextCursor, err = getCursor(); err != nil {
 				return err
 			}
+			return datastore.Stop
 		}
 
 		return nil
