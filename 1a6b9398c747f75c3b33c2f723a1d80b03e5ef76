@@ -126,6 +126,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab2e7571_c18062c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-10T22:54:07Z",
+      "side": 1,
+      "message": "I\u0027ll need to know how this works. For example, will there be separated try builds for each CL in one CV run? I assume yes, otherwise we couldn\u0027t do partial submission (i.e. we cannot tell which CL is responsible for failures).\n\nIf my assumption is correct, I need a clear mapping of cls to build ids in this message, and I don\u0027t care about the cls alone.",
+      "parentUuid": "1fed0499_e9adf6b6",
+      "revId": "1a6b9398c747f75c3b33c2f723a1d80b03e5ef76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f9e7c28_44da5aed",
