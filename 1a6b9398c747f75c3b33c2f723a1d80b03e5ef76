@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1130ea_399062b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-10T19:41:43Z",
+      "side": 1,
+      "message": "I can keep this as it is w/o submission.\n\nWDYT, Yiwei?",
+      "parentUuid": "78004bfb_753058bf",
+      "revId": "1a6b9398c747f75c3b33c2f723a1d80b03e5ef76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f9e7c28_44da5aed",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19549894_f3cccf37",
+        "filename": "cv/api/v0/submission.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-10T19:41:43Z",
+      "side": 1,
+      "message": "Agreed, and removed.",
+      "parentUuid": "2f9e7c28_44da5aed",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "1a6b9398c747f75c3b33c2f723a1d80b03e5ef76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4da9fdc_82254b22",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-09-10T18:04:40Z",
       "side": 1,
       "message": "I would add in submission order.",
+      "range": {
+        "startLine": 32,
+        "startChar": 57,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "1a6b9398c747f75c3b33c2f723a1d80b03e5ef76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ae118d_774afc37",
+        "filename": "cv/api/v0/submission.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-10T19:41:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4da9fdc_82254b22",
       "range": {
         "startLine": 32,
         "startChar": 57,
