@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba30e9f4_a1d116a6",
+        "filename": "auth_service/services/frontend/static/bootstrap-icons/bootstrap-icons.css",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-10T21:22:04Z",
+      "side": 1,
+      "message": "I did not put this file in it\u0027s own css/ directory because it had to find the fonts directory and this was how it was structured in the zip.",
+      "revId": "78af54bdec14f2dcdf853b8a0a9ca11f11e99754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
