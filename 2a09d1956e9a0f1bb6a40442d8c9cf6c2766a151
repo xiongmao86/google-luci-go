@@ -84,6 +84,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f19391bb_11c4ec41",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T20:17:02Z",
+      "side": 1,
+      "message": "please 1 empty line after github and before ../luci/ ones.",
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "099fa332_21e0e906",
         "filename": "cv/internal/userhtml/run_details.go",
         "patchSetId": 1
@@ -166,6 +183,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e0f0e24_09b04780",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T20:17:02Z",
+      "side": 1,
+      "message": "This should return err, and you should bail if it does return an error.\nAnd thus, even better than workgroup is to use errgroup.WithContext, as it\u0027ll bail all requests if any one request fails.",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 87
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7754d538_029f9704",
         "filename": "cv/internal/userhtml/run_details.go",
         "patchSetId": 1
@@ -206,6 +246,29 @@
         "startChar": 32,
         "endLine": 87,
         "endChar": 42
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaff828d_26e09e91",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T20:17:02Z",
+      "side": 1,
+      "message": "you wouldn\u0027t need a comment, if you compute these in a separate loop. You can even make a helper func.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 44
       },
       "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -258,6 +321,52 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6c77e3_ed90a684",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T20:17:02Z",
+      "side": 1,
+      "message": "this will actually bail due to lacking ACLs -- need to add hack there for `infra` Runs, too: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3154662",
+      "range": {
+        "startLine": 133,
+        "startChar": 19,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dbe080e_199d4042",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T20:17:02Z",
+      "side": 1,
+      "message": "why not bail entirely?\n * Datastore is fairly reliable, this should be rare\n * we are more likely to notice \u0026 fix the error if we get HTTP 500 vs rare one-off logging.Errorf statements.",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 32
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3da11375_49979729",
@@ -300,6 +409,29 @@
         "startChar": 4,
         "endLine": 137,
         "endChar": 10
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5deec428_c523416b",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T20:17:02Z",
+      "side": 1,
+      "message": "consider:\n  if common.RunID(r.Id) \u003d\u003d rID {\n    continue\n  }\n  // deindent the rest\n  \n  \nand I personally prefer a helper func `indexOfRun` s.t. body of this func becomes shorter:\n\ni :\u003d indexOfRun(resp.Runs, rID)\nif i \u003d\u003d -1 {\n  // There are more pages and we haven\u0027t found the run of interest.\n  // Save the last run of this page in case the first run in the next\n  // page is the one of interest.\n  last \u003d common.RunID(resp.Runs[len(resp.Runs)-1].Id)\n  req.PageToken \u003d resp.GetNextPageToken()\n  continue\n}\n\n// and now the rest of the code as you wrote",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 34
       },
       "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -365,6 +497,30 @@
       "writtenOn": "2021-09-10T17:34:53Z",
       "side": 1,
       "message": "👍handling on boundary condition.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 34
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce548742_b77b46fd",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T20:17:02Z",
+      "side": 1,
+      "message": "+1!",
+      "parentUuid": "04f63342_596d4699",
       "range": {
         "startLine": 168,
         "startChar": 0,
