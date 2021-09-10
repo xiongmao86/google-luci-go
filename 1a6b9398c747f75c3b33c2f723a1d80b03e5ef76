@@ -144,6 +144,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1316fa_8313eaf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T23:05:35Z",
+      "side": 1,
+      "message": "no, there will not be separated try builds. For the CL stack example I gave above, namely CL stack of A + B + C, here is what already happens in Chrome browser:\n\n\nuser uploads A\nuser uploads B\nuser uploads C\nuser CQ+1s A\n  CV triggers tryjob T1 with input A\n     T1 runs bot_update, which applies patch A\nuser CQ+1s B\n  CV triggers tryjob T2 with input B\n     T2 runs bot_update, which applies patch A+B\nuser CQ+1s C\n  CV triggers tryjob T3 with input C\n     T3 runs bot_update, which applies patch A+B+C\nuser CQ+2 A\n  CV re-uses tryjob T1 and submits A\nuser CQ+2 B\n  CV re-uses tryjob T2 and submits B\nuser CQ+2 C\n  CV re-uses tryjob T2 and submits C\n  \n  \nSo, there is already no such tryjob that applies *just* C or just B.\nHence, if you want to correctly identify which \"CL is to blame\", you should be caring about which CLs tryjobs actually apply.\n\nAnd, I think, it\u0027ll be easier iff CV honestly gives input {A,B} to T2 and {A,B,C} to T3, and the same for CV\u0027s Run.CLs.",
+      "parentUuid": "ab2e7571_c18062c2",
+      "revId": "1a6b9398c747f75c3b33c2f723a1d80b03e5ef76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f9e7c28_44da5aed",
