@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db9593ac_361e89b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-10T23:04:29Z",
+      "side": 1,
+      "message": "PTAL.\n\nI\u0027m also considering adding `-primary-aead-key` flag to `secrets` module and DefaultTinkAEAD(ctx) function, so libraries that just need to encrypt stuff aren\u0027t forced to expose any extra flags or require users to setup extra keys. I kind of planned to do that when I named existing secrets \"sm://tink-aead-primary\".",
+      "revId": "f546b0f17084fb5f96dc4d937c5f1bf36a47da73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
