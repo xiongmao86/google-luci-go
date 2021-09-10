@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb23d410_292d4ae0",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-10T23:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f05bf29_4f47d650",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 35
+      },
+      "revId": "9e68f7179317bd69ff75db74076cc3af793f160e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6973d1a6_05aeb694",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "6973d1a6_05aeb694",
+      "range": {
+        "startLine": 142,
+        "startChar": 19,
+        "endLine": 142,
+        "endChar": 32
+      },
+      "revId": "9e68f7179317bd69ff75db74076cc3af793f160e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40b8b35_253b4838",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-10T23:13:48Z",
+      "side": 1,
+      "message": "Done with indexes, not indices.\n\nIn LUCI repo, \"indexes\" is used more often than \"indices\", and it may be because GAE\u0027s index.yaml has a keyword, \"indexes\".\nhttps://cloud.google.com/appengine/docs/standard/python/config/indexref",
+      "parentUuid": "f2b86504_1ac0d811",
       "range": {
         "startLine": 142,
         "startChar": 19,
@@ -142,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ec9c51_1f87ebde",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-10T23:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eda78e5e_e51631bf",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 79
+      },
+      "revId": "9e68f7179317bd69ff75db74076cc3af793f160e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9553e6c2_283cec9a",
@@ -189,6 +261,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3b1c9a_24016f5d",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-10T23:13:48Z",
+      "side": 1,
+      "message": "oops. 😂",
+      "parentUuid": "4db64c8b_47274306",
+      "range": {
+        "startLine": 148,
+        "startChar": 13,
+        "endLine": 148,
+        "endChar": 19
+      },
+      "revId": "9e68f7179317bd69ff75db74076cc3af793f160e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ec6f4fe_86f11518",
@@ -202,6 +298,30 @@
       "writtenOn": "2021-09-10T22:34:46Z",
       "side": 1,
       "message": "I think that\u0027s more confusing. How about:\n\nIf set and Run\u0027s status isn\u0027t terminal, then represents the ongoing submission, which may still change.",
+      "range": {
+        "startLine": 152,
+        "startChar": 42,
+        "endLine": 153,
+        "endChar": 9
+      },
+      "revId": "9e68f7179317bd69ff75db74076cc3af793f160e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5da41b3_44aa4e41",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-10T23:13:48Z",
+      "side": 1,
+      "message": "how about \"Unset if Submission hasn\u0027t started\".",
+      "parentUuid": "5ec6f4fe_86f11518",
       "range": {
         "startLine": 152,
         "startChar": 42,
