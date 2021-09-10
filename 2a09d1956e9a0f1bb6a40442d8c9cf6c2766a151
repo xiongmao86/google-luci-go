@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6653d1d4_052650ad",
+        "filename": "cv/internal/changelist/external_id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T22:37:54Z",
+      "side": 1,
+      "message": "ah sorry, forget to discard this comment. I reviewed this file before I saw the usage in template file. type switch lgtm, the previous String method also lgtm.",
+      "parentUuid": "d3ec0e7a_158fecb2",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "2a09d1956e9a0f1bb6a40442d8c9cf6c2766a151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f19391bb_11c4ec41",
