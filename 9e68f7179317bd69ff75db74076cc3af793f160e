@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f05bf29_4f47d650",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T22:55:31Z",
+      "side": 1,
+      "message": "1. Make sense\n2. True though we could record the submission time from CV\u0027s POV if needed.\n\nOverall, I think getting rid of this guarantee sgtm.",
+      "parentUuid": "ae533e20_83cf6a02",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 35
+      },
+      "revId": "9e68f7179317bd69ff75db74076cc3af793f160e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6973d1a6_05aeb694",
         "filename": "cv/api/v0/run.proto",
         "patchSetId": 7
