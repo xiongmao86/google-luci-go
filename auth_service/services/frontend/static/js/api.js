@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-var api = (function() {
+var api = (function () {
   'use strict';
 
   var exports = {};
@@ -47,7 +47,7 @@ var api = (function() {
         return key;
       }
     }
-    return 'CODE_'+code;
+    return 'CODE_' + code;
   };
 
   // CallError is thrown by `call` on unsuccessful responses.
@@ -135,6 +135,12 @@ var api = (function() {
   exports.call = call;
 
 
+  //// API calls.
+
+  exports.groups = function () {
+    return call('auth.service.Groups', 'ListGroups');
+  };
+
   //// XSRF token utilities.
 
 
@@ -142,19 +148,19 @@ var api = (function() {
   var xsrf_token = null;
 
   // Sets the XSRF token.
-  exports.setXSRFToken = function(token) {
+  exports.setXSRFToken = function (token) {
     xsrf_token = token;
   };
 
   // Enables the XSRF token refresh timer (firing once an hour).
-  exports.startXSRFTokenAutoupdate = function() {
+  exports.startXSRFTokenAutoupdate = function () {
     setInterval(() => {
       call('auth.internals.Internals', 'RefreshXSRFToken', {
         'xsrfToken': xsrf_token,
       }).then(resp => {
         xsrf_token = resp.xsrfToken;
       });
-    }, 3600*1000);
+    }, 3600 * 1000);
   };
 
   return exports;
