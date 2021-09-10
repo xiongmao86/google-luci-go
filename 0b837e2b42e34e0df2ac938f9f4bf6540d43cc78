@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22978f0_12ccd3f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T20:43:02Z",
+      "side": 1,
+      "message": "all right, Yiwei convinced me 😊",
+      "revId": "0b837e2b42e34e0df2ac938f9f4bf6540d43cc78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d266aad_3733405e",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T20:43:02Z",
+      "side": 1,
+      "message": "i\u0027d emphasize here that it can complete with failures:\n\n\"or has completed, possibly unsuccessfully.\"",
+      "range": {
+        "startLine": 140,
+        "startChar": 42,
+        "endLine": 140,
+        "endChar": 55
+      },
+      "revId": "0b837e2b42e34e0df2ac938f9f4bf6540d43cc78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e9b9a2_41f411ff",
+        "filename": "cv/api/v0/submission.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T20:43:02Z",
+      "side": 1,
+      "message": "the format of CLs is inconsistent from the Run CLs. Either use the same GerritChange struct OR (my preference) use *indexes* here, e.g.:\n\n// Indexes of CLs in Run.CLs which ...\nrepeated int32 submitted_cls \u003d 1;\n\nIf you adopt index, then I\u0027d move Submission *inside* the Run message. TBH, I don\u0027t see a good reason to keep it outside, it\u0027s not a very useful standalone message, unlike a tryjob.",
+      "revId": "0b837e2b42e34e0df2ac938f9f4bf6540d43cc78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
