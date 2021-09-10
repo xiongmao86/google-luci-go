@@ -16,6 +16,29 @@
       "message": "lgtm % securing cursor. I\u0027m OK if you file a bug + add a TODO to this CL and work on it as a follow up.",
       "revId": "d869d1a40a4989b082f6b324a25c9c6236a561cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b3252c_be47564e",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-10T20:44:59Z",
+      "side": 1,
+      "message": "Was this a bug?",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 24
+      },
+      "revId": "d869d1a40a4989b082f6b324a25c9c6236a561cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
