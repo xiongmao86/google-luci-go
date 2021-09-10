@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ecf23a6_d882e78f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-10T18:13:13Z",
+      "side": 1,
+      "message": "Loads groups into group-chooser element to scroll over them. Groups are currently not clickable but can be scrolled over. Minimal implementation.",
+      "revId": "ca73500b4f7f3011289d3c206f132cddb6a26395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
