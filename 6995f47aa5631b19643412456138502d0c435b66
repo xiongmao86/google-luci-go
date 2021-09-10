@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef6f3e6_57b05a3e",
+        "filename": "auth_service/services/frontend/static/bootstrap/icons/calendar3.svg",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-10T20:31:56Z",
+      "side": 1,
+      "message": "Let\u0027s use the icon font instead of including SVGs individually. Download the official release, unzip it and remove all *.svg files. It will leave only \"bootstrap-icons.css\" and \"fonts\" directory. Include \"bootstrap-icons.css\" into the page and use e.g. \"\u003ci class\u003d\"bi-alarm\"\u003e\u003c/i\u003e\". See \"Icon font\" in https://icons.getbootstrap.com/#usage.\n\nPlease also copy LICENSE from https://github.com/twbs/icons/blob/main/LICENSE.md and retain instructions of how files were obtained (just like we did for bootstrap itself).\n\nUsing a font has advantages:\n- We get all icons at once, less work to add new icons.\n- Less HTTP requests to the server. All icons are loaded in a single 200Kb font file.\n- HTML code is more concise and readable.",
+      "revId": "6995f47aa5631b19643412456138502d0c435b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a17b8f86_00f7d100",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-10T20:31:56Z",
+      "side": 1,
+      "message": "please be consistent with formatting\n\nthe other file used 2 space identation",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 4
+      },
+      "revId": "6995f47aa5631b19643412456138502d0c435b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
