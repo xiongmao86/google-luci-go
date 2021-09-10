@@ -20,6 +20,7 @@ option go_package = "go.chromium.org/luci/cv/api/v0;cvpb";
 
 import "google/protobuf/timestamp.proto";
 
+import "go.chromium.org/luci/cv/api/v0/submission.proto";
 import "go.chromium.org/luci/cv/api/v0/tryjob.proto";
 
 // Run includes the high-level information about a CV Run.
@@ -133,6 +134,11 @@ message Run {
   //
   // This may contain Tryjobs that are no longer required.
   repeated Tryjob tryjobs = 11;
+
+  // The state of Run Submission.
+  //
+  // If set, Submission is in progress or has completed.
+  Submission submission = 12;
 }
 
 // A Gerrit patchset.
