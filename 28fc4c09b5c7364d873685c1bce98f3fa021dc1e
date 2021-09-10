@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60cb7aff_910c7dfc",
+        "filename": "cv/internal/userhtml/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T22:42:29Z",
+      "side": 1,
+      "message": "I like the above!",
+      "revId": "28fc4c09b5c7364d873685c1bce98f3fa021dc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
