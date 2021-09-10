@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a40ee20_d19e50ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T20:09:03Z",
+      "side": 1,
+      "message": "From the description of https://crbug.com/1217300, I think this info is actually critical to get things right. Because flakiness may need to factor in the partial submission possibility, if run status is failed, that doesn\u0027t mean not a single CL in this Run is submitted. Without this submission message, it will be hard to tell such use case.\n\nHowever, I think that resultdb has not launched for ChromeOS (the only project that multi-CL is possible), so maybe this change can wait in that regard. But I\u0027m leaning towards landing this change so that flakiness can get things right from the very beginning.",
+      "parentUuid": "df1130ea_399062b3",
+      "revId": "1a6b9398c747f75c3b33c2f723a1d80b03e5ef76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f9e7c28_44da5aed",
