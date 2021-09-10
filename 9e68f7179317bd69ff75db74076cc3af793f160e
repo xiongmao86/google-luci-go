@@ -68,6 +68,29 @@
       },
       "revId": "9e68f7179317bd69ff75db74076cc3af793f160e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec6f4fe_86f11518",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T22:34:46Z",
+      "side": 1,
+      "message": "I think that\u0027s more confusing. How about:\n\nIf set and Run\u0027s status isn\u0027t terminal, then represents the ongoing submission, which may still change.",
+      "range": {
+        "startLine": 152,
+        "startChar": 42,
+        "endLine": 153,
+        "endChar": 9
+      },
+      "revId": "9e68f7179317bd69ff75db74076cc3af793f160e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
