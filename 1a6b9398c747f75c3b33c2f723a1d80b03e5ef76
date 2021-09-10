@@ -162,6 +162,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8995d62_003be549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-10T23:19:34Z",
+      "side": 1,
+      "message": "Maybe I understand partial submission wrong. I thought it means user could directly CQ+2 C without CQ+2 A and B first, and A, B, C will be submitted altogether. But this example seems to mean that user still has to CQ+2 A and B before they CQ+2 C? If so at the time user CQ+2 C, A and B should have been submitted already, and the run of CQ+2 C only cares if it could submit C, right?",
+      "parentUuid": "dd1316fa_8313eaf6",
+      "revId": "1a6b9398c747f75c3b33c2f723a1d80b03e5ef76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f9e7c28_44da5aed",
