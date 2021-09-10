@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fed0499_e9adf6b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T22:31:19Z",
+      "side": 1,
+      "message": "Chan, i think it\u0027s important to take care of \u003e1 CL in CV for non-CrOS, too. I expect Chromium browser and others to also adopt \u003e1 CL as well in the next 2-3 quarters. In fact, it\u0027s also possible to upload a stack of A\u003c-B\u003c-C CLs then vote CQ+1 on `C`:\n * for CrOS, CV will list {A,B,C} as CLs in a resulting Dry Run\n * for non-CrOS, CV *currently* lists just {C}, even though in practice tryjob typically applies {A,B,C}.",
+      "parentUuid": "838bdcd3_f324747a",
+      "revId": "1a6b9398c747f75c3b33c2f723a1d80b03e5ef76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f9e7c28_44da5aed",
