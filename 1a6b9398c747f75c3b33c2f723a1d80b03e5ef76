@@ -180,6 +180,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a4cde1_862f69da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-10T23:26:14Z",
+      "side": 1,
+      "message": "You grasped it correctly! But...\n\n...see https://source.chromium.org/chromium/_/chromium/infra/luci/luci-go/+/28fb13c8d31919ce25c0b2b18e68b25d9c1a0187:cv/api/config/v2/cq.proto;l\u003d328;drc\u003dfc5a881c98ac81359269ddfa81181d5bce199354\nIf true, it allows to CQ+2 on C, after which A+B+C are submitted together.\n\nThis opt is currently used by very few LUCI projects, but I think this will spread.",
+      "parentUuid": "a8995d62_003be549",
+      "revId": "1a6b9398c747f75c3b33c2f723a1d80b03e5ef76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f9e7c28_44da5aed",
