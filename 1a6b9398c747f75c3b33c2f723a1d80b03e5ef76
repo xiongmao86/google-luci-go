@@ -198,6 +198,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f6ec9c0_dd20e378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-10T23:45:18Z",
+      "side": 1,
+      "message": "Thanks for the link! I\u0027ll add a section to my flakiness doc for this and continue the discussion there if we need to.",
+      "parentUuid": "50a4cde1_862f69da",
+      "revId": "1a6b9398c747f75c3b33c2f723a1d80b03e5ef76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f9e7c28_44da5aed",
