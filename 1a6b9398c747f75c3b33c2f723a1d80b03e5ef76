@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9e7c28_44da5aed",
+        "filename": "cv/api/v0/submission.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T18:04:40Z",
+      "side": 1,
+      "message": "I\u0027m a little hesitate to add this field because this is will a partial duplicate of Run.cls. The extra information this field provides is the submission order which I don\u0027t know how much user will care about it.\n\nI would initially remove this from the API and see later if there is a request from user for this infromation.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "1a6b9398c747f75c3b33c2f723a1d80b03e5ef76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4da9fdc_82254b22",
+        "filename": "cv/api/v0/submission.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T18:04:40Z",
+      "side": 1,
+      "message": "I would add in submission order.",
+      "range": {
+        "startLine": 32,
+        "startChar": 57,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "1a6b9398c747f75c3b33c2f723a1d80b03e5ef76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
