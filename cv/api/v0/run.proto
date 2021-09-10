@@ -133,6 +133,11 @@ message Run {
   //
   // This may contain Tryjobs that are no longer required.
   repeated Tryjob tryjobs = 11;
+
+  // The state of Run Submission.
+  //
+  // If set, Submission is in progress or has completed.
+  Submission submission = 12;
 }
 
 // A Gerrit patchset.
