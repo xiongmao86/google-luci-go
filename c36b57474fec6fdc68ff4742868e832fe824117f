@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5b7a8d_d366401c",
+        "filename": "cv/internal/cvtesting/e2e/e2e.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T17:42:39Z",
+      "side": 1,
+      "message": "move to next line.",
+      "range": {
+        "startLine": 629,
+        "startChar": 79,
+        "endLine": 629,
+        "endChar": 86
+      },
+      "revId": "c36b57474fec6fdc68ff4742868e832fe824117f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50fdcb3b_ab1cd539",
+        "filename": "cv/internal/cvtesting/e2e/runs_without_verifiers_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-10T17:42:39Z",
+      "side": 1,
+      "message": "maybe just finalRun?",
+      "range": {
+        "startLine": 207,
+        "startChar": 22,
+        "endLine": 207,
+        "endChar": 43
+      },
+      "revId": "c36b57474fec6fdc68ff4742868e832fe824117f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
