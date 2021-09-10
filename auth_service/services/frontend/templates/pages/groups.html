@@ -2,9 +2,11 @@
 
 {{define "content"}}
 
+<script src="/static/js/groups.js"></script>
+
 <div class="container" id="content-box">
     <div class="row mb-4 mt-2">
-        <div class="col px-0 py-0 me-2 border rounded">
+        <div class="col px-0 py-0 me-2 border rounded w-25">
                 <div class="row mb-2">
                     <form class="d-flex">
                         <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
@@ -77,4 +79,20 @@
 </div>
 
 
+<<<<<<< HEAD
 {{end}}
+=======
+{{end}}
+
+{{define "script"}}
+<script type="text/javascript">
+(function() {
+  'use strict';
+
+  console.log("I do nothing yet!");
+  groups.onContentLoaded();
+
+})();
+</script>
+{{end}}
+>>>>>>> 0af295b40 ([auth-service]: Groups scrolling functionality.)
