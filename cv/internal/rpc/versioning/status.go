@@ -18,7 +18,45 @@ import (
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
 	apiv1pb "go.chromium.org/luci/cv/api/v1"
 	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/cv/internal/tryjob"
 )
+
+var (
+	// TryjobStatusV0 maps the status code between internal tryjob and V0 tryjob.
+	// and V0 tryjob status.
+	TryjobStatusV0 = map[tryjob.Status]apiv0pb.Tryjob_Status{
+		tryjob.Status_STATUS_UNSPECIFIED: apiv0pb.Tryjob_STATUS_UNSPECIFIED,
+		tryjob.Status_PENDING:            apiv0pb.Tryjob_PENDING,
+		tryjob.Status_TRIGGERED:          apiv0pb.Tryjob_TRIGGERED,
+		tryjob.Status_ENDED:              apiv0pb.Tryjob_ENDED,
+		tryjob.Status_CANCELLED:          apiv0pb.Tryjob_CANCELLED,
+		tryjob.Status_UNTRIGGERED:        apiv0pb.Tryjob_UNTRIGGERED,
+	}
+
+	// TryjobResultStatusV0 maps the status code between internal tryjob result
+	// and V0 tryjob result.
+	TryjobResultStatusV0 = map[tryjob.Result_Status]apiv0pb.Tryjob_Result_Status{
+		tryjob.Result_RESULT_STATUS_UNSPECIFIED: apiv0pb.Tryjob_Result_RESULT_STATUS_UNSPECIFIED,
+		tryjob.Result_UNKNOWN:                   apiv0pb.Tryjob_Result_UNKNOWN,
+		tryjob.Result_SUCCEEDED:                 apiv0pb.Tryjob_Result_SUCCEEDED,
+		tryjob.Result_FAILED_PERMANENTLY:        apiv0pb.Tryjob_Result_FAILED_PERMANENTLY,
+		tryjob.Result_FAILED_TRANSIENTLY:        apiv0pb.Tryjob_Result_FAILED_TRANSIENTLY,
+	}
+)
+
+func init() {
+	// Ensure that TryjobStatusV0 is up to date.
+	//
+	// Even if an internal status is not applicable in a given API version,
+	// add the status, but with STATUS_UNSPECIFIED. Non-applicable statuses
+	// should be handled explicitly in the API handler.
+	if len(TryjobStatusV0) != len(tryjob.Status_value) {
+		panic("TryjobStatusV0 is outdated")
+	}
+	if len(TryjobResultStatusV0) != len(tryjob.Result_Status_value) {
+		panic("TryjobResultStatusV0 is outdated")
+	}
+}
 
 // RunStatusV0 converts internal CV status to public V0 status.
 func RunStatusV0(s run.Status) apiv0pb.Run_Status {
