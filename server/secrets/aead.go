@@ -36,6 +36,9 @@ import (
 // synchronization around item instantiation.
 var handles = caching.RegisterLRUCache(0)
 
+// primaryAEADCtxKey is used to construct context key for PrimaryTinkAEAD.
+var primaryAEADCtxKey = "go.chromium.org/luci/secrets.PrimaryTinkAEAD"
+
 // AEADHandle implements tink.AEAD by delegating to an atomically updated
 // tink.AEAD primitive stored inside.
 //
@@ -66,6 +69,36 @@ func (h *AEADHandle) Encrypt(plaintext, additionalData []byte) ([]byte, error) {
 // Decrypt is part of tink.AEAD interface.
 func (h *AEADHandle) Decrypt(ciphertext, additionalData []byte) ([]byte, error) {
 	return h.Unwrap().Decrypt(ciphertext, additionalData)
+}
+
+// PrimaryTinkAEAD returns a handle pointing to an AEAD primitive to use by
+// default in the process.
+//
+// Make sure to append a context string to `additionalData` when calling
+// Encrypt/Decrypt to guarantee that a cipher text generated in one context
+// isn't unexpectedly reused in another context. Failure to do so can lead to
+// compromises.
+//
+// In production the keyset behind PrimaryTinkAEAD is specified via
+// the `-primary-tink-aead-key` flag. This flag is optional. PrimaryTinkAEAD
+// will return nil if the `-primary-tink-aead-key` flag was omitted. Code that
+// depends on a presence of an AEAD implementation must check that the return
+// value of PrimaryTinkAEAD is not nil during startup.
+//
+// Tests can use SetPrimaryTinkAEADForTest to mock the return value of
+// PrimaryTinkAEAD.
+func PrimaryTinkAEAD(ctx context.Context) *AEADHandle {
+	val, _ := ctx.Value(&primaryAEADCtxKey).(*AEADHandle)
+	return val
+}
+
+// SetPrimaryTinkAEADForTest mocks the value returned by PrimaryTinkAEAD.
+//
+// Must be used only in tests.
+func SetPrimaryTinkAEADForTest(ctx context.Context, aead tink.AEAD) context.Context {
+	handle := &AEADHandle{}
+	handle.val.Store(aead)
+	return setPrimaryTinkAEAD(ctx, handle)
 }
 
 // LoadTinkAEAD loads a tink AEAD key from the given secret, subscribing to
@@ -104,6 +137,10 @@ func LoadTinkAEAD(ctx context.Context, secretName string) (*AEADHandle, error) {
 		return nil, err
 	}
 	return handle.(*AEADHandle), nil
+}
+
+func setPrimaryTinkAEAD(ctx context.Context, val *AEADHandle) context.Context {
+	return context.WithValue(ctx, &primaryAEADCtxKey, val)
 }
 
 func loadTinkAEADLocked(ctx context.Context, secretName string, subscribe bool) (*AEADHandle, error) {
