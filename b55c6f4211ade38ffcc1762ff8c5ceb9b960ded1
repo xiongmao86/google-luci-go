@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4929c26c_9027b227",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-11T00:33:22Z",
+      "side": 1,
+      "message": "I found that this may be better than conversion func()s because\n\n1) no need to write test cases.\nWe just need to have a test go file that imports status.go.\n2) can fail loudly when we forgot to update the mapping for a new status.\n\nWDYT?",
+      "revId": "b55c6f4211ade38ffcc1762ff8c5ceb9b960ded1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfa57124_1b1054cb",
+        "filename": "cv/internal/rpc/versioning/status.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-11T00:33:22Z",
+      "side": 1,
+      "message": "these panic()s don\u0027t occur at compile-time, but as long as we have a test that imports this status. They occur loudly.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "b55c6f4211ade38ffcc1762ff8c5ceb9b960ded1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
