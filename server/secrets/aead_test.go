@@ -66,6 +66,12 @@ func TestAEAD(t *testing.T) {
 				// Got different objects.
 				So(k1, ShouldNotEqual, k2)
 				So(k1.Unwrap(), ShouldNotEqual, k2.Unwrap())
+
+				Convey("PrimaryTinkAEADKey works", func() {
+					So(PrimaryTinkAEAD(ctx), ShouldBeNil)
+					ctx = SetPrimaryTinkAEADForTest(ctx, k1)
+					So(PrimaryTinkAEAD(ctx).Unwrap(), ShouldEqual, k1)
+				})
 			})
 
 			Convey("Bad keyset", func() {
