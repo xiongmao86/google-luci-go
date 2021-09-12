@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce8c08d_69411b80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-12T21:36:23Z",
+      "side": 1,
+      "message": "nit: I prefer function (like func RunStatusV0) to exporting a map because of better encapsulation.\n\n* function will easily allow us to gain extra complexity in the future. For example, the internal status and api status is no longer one-to-one mapped.\n* We no longer need to export this mapping outside of this package which theoretically is mutable.\n\nHowever, this doesn\u0027t mean we will lose the benefits you\u0027ve mentioned. We could still keep the map and hide it behind a function.",
+      "parentUuid": "4929c26c_9027b227",
+      "revId": "b55c6f4211ade38ffcc1762ff8c5ceb9b960ded1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfa57124_1b1054cb",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-11T00:33:22Z",
       "side": 1,
       "message": "these panic()s don\u0027t occur at compile-time, but as long as we have a test that imports this status. They occur loudly.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "b55c6f4211ade38ffcc1762ff8c5ceb9b960ded1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec320442_14da0f33",
+        "filename": "cv/internal/rpc/versioning/status.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-12T21:36:23Z",
+      "side": 1,
+      "message": "Since it won\u0027t fail at compile time, why not making this a test itself, like `TestAllTryJobStatusHasMapping`. I think it\u0027s better than relying on this code is imported by some other code in the application (even though this package would always be imported).",
+      "parentUuid": "cfa57124_1b1054cb",
       "range": {
         "startLine": 56,
         "startChar": 1,
