@@ -16,6 +16,23 @@
       "message": "These are cached test responses and may actually be testing the deprecated functionality continues to work until it is removed completely (ie people can still view results of historical test runs stored in isolate).\n\nDefer to Weiwei on whether this can be removed before the functionality is removed.",
       "revId": "25ed5d04bf3739295a51a4467596912b75767d95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3011de_8dda1098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-13T02:21:19Z",
+      "side": 1,
+      "message": "LGTM. Milo don\u0027t actually rely on that property. They just happen to be cached in the file.",
+      "revId": "25ed5d04bf3739295a51a4467596912b75767d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
