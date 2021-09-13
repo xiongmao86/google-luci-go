@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ef3986_88be9784",
+        "filename": "milo/common/acl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-13T02:51:55Z",
+      "side": 1,
+      "message": "Ack. It seems like we need to set up redis regardless.",
+      "parentUuid": "a106b904_486e2ee2",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "ab8affa676efdbfe4267b1b5791ba3493107811a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2af4bf16_7f799971",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-07T19:28:56Z",
       "side": 1,
       "message": "This replaces one memcache `multiget` with N sequential `get`. Depending on a latency between GAE and the cache server and number of N, it can result in a significant slowdown.\n\nIt is probably an OK solution in a interim, but once Milo is on GAEv2 and uses Redis, it should switch to using \n\n  conn, err :\u003d redisconn.Get(ctx)\n  ...\n  defer conn.Close()\n  blobs, err :\u003d redis.Bytes(conn.Do(\"MGET\", keys...))\n  ...",
+      "range": {
+        "startLine": 143,
+        "startChar": 15,
+        "endLine": 143,
+        "endChar": 24
+      },
+      "revId": "ab8affa676efdbfe4267b1b5791ba3493107811a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b00458d_b9524174",
+        "filename": "milo/common/acl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-13T02:51:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2af4bf16_7f799971",
       "range": {
         "startLine": 143,
         "startChar": 15,
