@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e780eb75_b197ad39",
+        "filename": "server/secrets/aead.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-13T23:29:11Z",
+      "side": 1,
+      "message": "oh, that\u0027s true, it\u0027s indeed complicated.",
+      "parentUuid": "c287df71_e9ee7efe",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "08ca0d41d3836b51b9ecfaf803d4a49f3e2534fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "152cca1a_616b3607",
