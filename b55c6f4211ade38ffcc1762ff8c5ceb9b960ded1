@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b76dffd2_23411d34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-13T10:52:57Z",
+      "side": 1,
+      "message": "I agree with Yiwei\u0027s reasoning + i\u0027d generalize mutability argument to:\na RunStatusV0 has smaller API surface than a map, so fewer assumptions on the user\u0027s side. This is actually why I chose the func in my original versioning/ CL, but admittedly I didn\u0027t document my thoughts 😞",
+      "parentUuid": "8ce8c08d_69411b80",
+      "revId": "b55c6f4211ade38ffcc1762ff8c5ceb9b960ded1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfa57124_1b1054cb",
         "filename": "cv/internal/rpc/versioning/status.go",
         "patchSetId": 5
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Since it won\u0027t fail at compile time, why not making this a test itself, like `TestAllTryJobStatusHasMapping`. I think it\u0027s better than relying on this code is imported by some other code in the application (even though this package would always be imported).",
       "parentUuid": "cfa57124_1b1054cb",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "b55c6f4211ade38ffcc1762ff8c5ceb9b960ded1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4670a960_172c3310",
+        "filename": "cv/internal/rpc/versioning/status.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-13T10:52:57Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "ec320442_14da0f33",
       "range": {
         "startLine": 56,
         "startChar": 1,
