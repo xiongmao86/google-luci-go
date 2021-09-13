@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39f8919c_771736b4",
+        "filename": "cv/internal/rpc/versioning/status_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-13T19:12:18Z",
+      "side": 0,
+      "message": "Actually, I realized that the new tests validate that a given helper function returns one of the valid enum values defined in API, but it doesn\u0027t validate that it returns a correct enum value.\ni.e., as long as there is an enum defined with the same int32 value, it will pass.\n\nThat\u0027s why the tests succeeded in the previous patch, even though the helper was actually returning apipbv0.Run_Status, not Tryjob_Status.\n\nI can add an additional check to ensure that the stringtified forms of the returned (API-level) enum and the internal enum are the same. It will remain true until we manage the mapping between the internal and API versions exactly the same.\n\nMy original thought to add unit tests for each of the non-trivial convert cases, like\nStatus_Fancy_Pending -\u003e apipbv0.Pending\n\nWDYT?",
+      "parentUuid": "5f19ebe3_52b20cd6",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "5fe357123f72552a0f197f93af7c6873573d1b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af671da0_7a50acec",
         "filename": "cv/internal/rpc/versioning/status_test.go",
         "patchSetId": 8
