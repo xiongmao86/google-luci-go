@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3a363f_ccc7dbd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-13T03:49:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I want to land it now. After all, this introduces a new security issue. Before this CL, the page token won\u0027t leak info because the hidden buckets are filtered out in the query. I don\u0027t need this CL to land immediately anyway.",
+      "parentUuid": "e814db5f_e2fe4af6",
+      "revId": "d869d1a40a4989b082f6b324a25c9c6236a561cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30b3252c_be47564e",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "pretty sure 😊",
       "parentUuid": "30b3252c_be47564e",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 24
+      },
+      "revId": "d869d1a40a4989b082f6b324a25c9c6236a561cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6aad9e2_2c07e675",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-13T03:49:59Z",
+      "side": 1,
+      "message": "previously, the query was limited to return pageLimit items.\nNow we don\u0027t have that limit anymore, since we need to filter the items in the callback function.",
+      "parentUuid": "c7a0f3cc_0c36c581",
       "range": {
         "startLine": 129,
         "startChar": 3,
