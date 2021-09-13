@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7c7f5b8_13dcb153",
+        "filename": "cv/internal/rpc/versioning/status_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-13T20:55:51Z",
+      "side": 0,
+      "message": "\u003e I can add an additional check to ensure that the stringtified forms of the returned (API-level) enum and the internal enum are the same. It will remain true until we manage the mapping between the internal and API versions exactly the same.\n\ncorrect, but OTOH, it will just break once it starts to diverge which is the exact problem you are trying to avoid with new test.\n\nWDYT of adding a type check first like `So(eq.Descriptor().FullName(), ShouldEqual, Status_STATUS_UNSPECIFIED.Descriptor().FullName())` to ensure it is returning the correct enum type before converting to the int value.",
+      "parentUuid": "39f8919c_771736b4",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "5fe357123f72552a0f197f93af7c6873573d1b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af671da0_7a50acec",
         "filename": "cv/internal/rpc/versioning/status_test.go",
         "patchSetId": 8
