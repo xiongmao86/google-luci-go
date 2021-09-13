@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7106199d_8b7e8b2a",
+        "filename": "server/secrets/aead.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-13T22:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7f48da2_2f8364f2",
+      "range": {
+        "startLine": 75,
+        "startChar": 27,
+        "endLine": 75,
+        "endChar": 33
+      },
+      "revId": "7b28d2c3d2011f642218187c129a0e09b87e64ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bbdbc1a_ef91dfc0",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-13T17:22:13Z",
       "side": 1,
       "message": "latter",
+      "range": {
+        "startLine": 78,
+        "startChar": 58,
+        "endLine": 78,
+        "endChar": 63
+      },
+      "revId": "7b28d2c3d2011f642218187c129a0e09b87e64ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa43643_59001d2c",
+        "filename": "server/secrets/aead.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-13T22:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbdbc1a_ef91dfc0",
       "range": {
         "startLine": 78,
         "startChar": 58,
