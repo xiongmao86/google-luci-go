@@ -46,6 +46,29 @@
       },
       "revId": "5fe357123f72552a0f197f93af7c6873573d1b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af671da0_7a50acec",
+        "filename": "cv/internal/rpc/versioning/status_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-13T18:53:01Z",
+      "side": 0,
+      "message": "I\u0027m wondering if this is still needed so that `val` in the anonymous function is correctly binded.",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "5fe357123f72552a0f197f93af7c6873573d1b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
