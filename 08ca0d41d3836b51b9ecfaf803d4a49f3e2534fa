@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e33188_5658c3e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-13T17:40:25Z",
+      "side": 1,
+      "message": "LGTM % doc/test thoughts \n\nalso, thank you 👍",
+      "revId": "08ca0d41d3836b51b9ecfaf803d4a49f3e2534fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1e91e6_889369af",
+        "filename": "server/secrets/aead.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-13T17:40:25Z",
+      "side": 1,
+      "message": "how about linking to https://pkg.go.dev/github.com/google/tink/go/tink#AEAD here for more details?\n\neven though I read it before, I had to refresh in my brain, and having a quick refernece to above, from which I can go to RFC, was super useful.\n\n\nAlso, maybe we should recommend here encryptedcookies as an example of use? (as in better than nothing).",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "08ca0d41d3836b51b9ecfaf803d4a49f3e2534fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152cca1a_616b3607",
+        "filename": "server/secrets/aead_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-13T17:40:25Z",
+      "side": 1,
+      "message": "meta-nit: wdyt about giving here realistic secrets and realistic additional data to make shooting one\u0027s own foot less likely? \n\nsmth like \n  s/blah/top-secret-to-be-encrypted/g\n  s/data/$TBD\n  \nwhere I can\u0027t think of a concise $TBD, but perhaps you can?",
+      "revId": "08ca0d41d3836b51b9ecfaf803d4a49f3e2534fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
