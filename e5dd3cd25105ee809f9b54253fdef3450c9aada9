@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c829ba38_ab9dac28",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-13T12:49:43Z",
+      "side": 1,
+      "message": "derp. This is a mistake: https://crrev.com/c/3157908",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 8
+      },
+      "revId": "e5dd3cd25105ee809f9b54253fdef3450c9aada9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
