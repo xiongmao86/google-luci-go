@@ -201,7 +201,7 @@ until old and new configs match:
 [Starlark]: https://github.com/google/starlark-go
 [depot_tools]: https://chromium.googlesource.com/chromium/tools/depot_tools/
 [infra/tools/luci/lucicfg/${platform}]: https://chrome-infra-packages.appspot.com/p/infra/tools/luci/lucicfg
-[CIPD manifest]: https://chromium.googlesource.com/chromium/tools/depot_tools/+/refs/heads/master/cipd_manifest.txt
+[CIPD manifest]: https://chromium.googlesource.com/chromium/tools/depot_tools/+/refs/heads/main/cipd_manifest.txt
 [canned check]: https://chromium.googlesource.com/chromium/tools/depot_tools/+/39b0b8e32a4ed0675a38d97799e8a219cc549910/presubmit_canned_checks.py#1437
 
 
@@ -491,7 +491,7 @@ There are two ways to run lint checks:
 Checking that files are properly formatted is a special kind of a lint check
 called `formatting`.
 
-[buildifier]: https://github.com/bazelbuild/buildtools/tree/master/buildifier
+[buildifier]: https://github.com/bazelbuild/buildtools/tree/main/buildifier
 
 
 ### Specifying a set of linter checks to apply
@@ -519,7 +519,7 @@ verify formatting of Starlark files. It is part of the `default` set. Note that
 it is not a built-in buildifier check and thus it's not listed in the buildifier
 docs nor can it be disabled via `buildifier: disable=...`.
 
-[buildifier warnings list]: https://github.com/bazelbuild/buildtools/blob/master/WARNINGS.md
+[buildifier warnings list]: https://github.com/bazelbuild/buildtools/blob/main/WARNINGS.md
 
 
 ### Examples {#linter_config}
@@ -635,7 +635,7 @@ Similarly some roles can be assigned to individual users, other only to groups.
 Refer to the list of [built-in constants and functions][starlark-builtins]
 exposed in the global namespace by Starlark itself.
 
-[starlark-builtins]: https://github.com/google/starlark-go/blob/master/doc/spec.md#built-in-constants-and-functions
+[starlark-builtins]: https://github.com/google/starlark-go/blob/main/doc/spec.md#built-in-constants-and-functions
 
 In addition, `lucicfg` exposes the following functions.
 
