@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b45ca1d_e2e4832b",
+        "filename": "milo/common/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-14T03:48:54Z",
+      "side": 1,
+      "message": "If the client is misconfigured to not follow redirection and you get a redirection response, this will give a confusing json decoder error instead of a http status response.\n\nPerhaps \u003c200 || \u003e\u003d 300 is better?",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 60
+      },
+      "revId": "02053c876d36537e32f8be6918e4b5d00a738fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
