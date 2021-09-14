@@ -16,6 +16,47 @@
       "message": "😞 assuming that no was is using this API yet.",
       "revId": "3b217e3a781535443e8bab210c4228b339e27743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525b863e_3f79b8b5",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-14T21:14:32Z",
+      "side": 1,
+      "message": "that\u0027s fine.",
+      "parentUuid": "4b7b8885_922bcefb",
+      "revId": "3b217e3a781535443e8bab210c4228b339e27743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a474f3_0b986ce1",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-14T21:14:32Z",
+      "side": 1,
+      "message": "definition, right? \n(oh just delete this comment 😊)",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 12
+      },
+      "revId": "3b217e3a781535443e8bab210c4228b339e27743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
