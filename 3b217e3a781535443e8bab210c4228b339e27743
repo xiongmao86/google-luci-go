@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b7b8885_922bcefb",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-14T20:30:28Z",
+      "side": 1,
+      "message": "😞 assuming that no was is using this API yet.",
+      "revId": "3b217e3a781535443e8bab210c4228b339e27743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
