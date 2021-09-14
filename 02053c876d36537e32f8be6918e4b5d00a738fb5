@@ -22,6 +22,30 @@
       },
       "revId": "02053c876d36537e32f8be6918e4b5d00a738fb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8613a1_af7e6505",
+        "filename": "milo/common/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-14T03:53:31Z",
+      "side": 1,
+      "message": "http.Client is not a generic interface but a concrete implementation. clinet.Get will always follow redirection. (unless golang decided to change the semantic of the method, which is extremely unlikely)",
+      "parentUuid": "0b45ca1d_e2e4832b",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 60
+      },
+      "revId": "02053c876d36537e32f8be6918e4b5d00a738fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
