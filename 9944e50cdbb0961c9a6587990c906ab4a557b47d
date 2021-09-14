@@ -16,6 +16,24 @@
       "message": "Does this or https://crrev.com/c/3155686 cause\nhttps://ci.chromium.org/ui/p/infra/builders/ci/infra-continuous-bionic-64/9783/overview\n?",
       "revId": "9944e50cdbb0961c9a6587990c906ab4a557b47d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9acfdb4_990d7012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-14T01:33:11Z",
+      "side": 1,
+      "message": "Yes, see https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3158860",
+      "parentUuid": "bbc7a487_ef127873",
+      "revId": "9944e50cdbb0961c9a6587990c906ab4a557b47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
