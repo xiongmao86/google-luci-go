@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e12157_3765be7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-14T21:49:21Z",
+      "side": 1,
+      "message": "Basic selection for a group that has been clicked on. Tried to keep it minimal as possible for now. Will add more in following CL\u0027s.",
+      "revId": "089bbbf416a8b78f5f9b4eb64c9bd3b0a19a2650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
