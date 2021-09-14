@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "291d07f6_7e326926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-14T18:17:34Z",
+      "side": 1,
+      "message": "lgtm % comments confused me",
+      "revId": "06a51c0e840adcef868005eeb5bd3913e98ec330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58216755_7321ec34",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-14T18:17:34Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 147,
+        "startChar": 30,
+        "endLine": 147,
+        "endChar": 32
+      },
+      "revId": "06a51c0e840adcef868005eeb5bd3913e98ec330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "747d2e6c_e5ea6fe7",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-14T18:17:34Z",
+      "side": 1,
+      "message": "i actually don\u0027t grasp what this long sentence means 😞\nwhat\u0027s UI and what\u0027s backend?\n(tbh, i though UI is what happens in browser, and backend is *this* code)",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 65
+      },
+      "revId": "06a51c0e840adcef868005eeb5bd3913e98ec330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

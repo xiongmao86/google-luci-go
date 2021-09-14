@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85d2c28_f83df0c1",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-14T18:17:34Z",
+      "side": 1,
+      "message": "no need; you aren\u0027t passing random types inside. The interface{} input is only to write generic Go code. So, just:\n\n  return []byte(item.(string)), nil",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "765ccc8531e507681681d1ce5b0c6035392be771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba10accb_69d6f663",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-14T18:17:34Z",
+      "side": 1,
+      "message": "T",
+      "range": {
+        "startLine": 129,
+        "startChar": 60,
+        "endLine": 129,
+        "endChar": 61
+      },
+      "revId": "765ccc8531e507681681d1ce5b0c6035392be771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b74745d_215c5784",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-14T18:17:34Z",
+      "side": 1,
+      "message": "nit: g",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 10
+      },
+      "revId": "765ccc8531e507681681d1ce5b0c6035392be771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
