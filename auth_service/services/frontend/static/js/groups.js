@@ -55,6 +55,7 @@ var groups = (function () {
         var addElement = function (group) {
             var item = document.createElement('li');
             item.classList.add('list-group-item');
+            item.setAttribute('data-group-name', group.name);
 
             // Group name element.
             var name = document.createElement('p');
@@ -72,6 +73,10 @@ var groups = (function () {
             item.appendChild(name);
             item.appendChild(desc);
 
+            item.addEventListener('click', function() {
+                self.setSelection(group.name, null);
+            });
+
             self.element.appendChild(item);
             return item;
         };
@@ -80,6 +85,20 @@ var groups = (function () {
             addElement(group);
         });
     }
+
+    // Adds the active class the selected element, highlighting the clicked on item.
+    GroupChooser.prototype.setSelection = function (name) {
+        var groupElements = Array.from(document.getElementsByClassName('list-group-item'));
+
+        groupElements.forEach(function(element) {
+            if (element.dataset.groupName === name) {
+                element.classList.add('active');
+            } else {
+                element.classList.remove('active');
+            }
+        });
+    };
+
 
     exports.onContentLoaded = function () {
         // Setup global UI elements.
