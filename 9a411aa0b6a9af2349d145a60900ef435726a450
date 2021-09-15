@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8384bd_8a22ffdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-15T01:56:54Z",
+      "side": 1,
+      "message": "Before reviewing this, what happens if the user shares the URL with someone else and what happens if the URL is visited again after a long time (e.g. bookmarked or pasted into a bug)?\n\nPerhaps cookies are better suited to this use case?",
+      "revId": "9a411aa0b6a9af2349d145a60900ef435726a450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
