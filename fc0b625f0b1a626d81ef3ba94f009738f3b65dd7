@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32476d2_5d0e96a9",
+        "filename": "cv/internal/rpc/v0/runs_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-15T22:49:38Z",
+      "side": 1,
+      "message": "oh yeah, this is very good, as technically the CLID isn\u0027t guaratneed to be 1,2,3 (it just happens to be the case when in-memory datastore fake is used)",
+      "revId": "fc0b625f0b1a626d81ef3ba94f009738f3b65dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
