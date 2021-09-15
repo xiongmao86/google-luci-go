@@ -29,14 +29,14 @@ var groups = (function () {
         return firstLine;
     }
 
-    var GroupChooser = function (element) {
+    var GroupChooser = function(element) {
         // Root DOM element.
         this.element = document.getElementById(element);
     };
 
     // Loads list of groups from a server. Updates group chooser UI.
     // Returns deferred.
-    GroupChooser.prototype.refetchGroups = function () {
+    GroupChooser.prototype.refetchGroups = function() {
         var self = this;
         var defer = api.groups();
         defer
@@ -48,11 +48,11 @@ var groups = (function () {
     };
 
     // Sets groupList (group-chooser) element.
-    GroupChooser.prototype.setGroupList = function (groups) {
+    GroupChooser.prototype.setGroupList = function(groups) {
         var self = this;
 
         // Adds list item to group-chooser.
-        var addElement = function (group) {
+        var addElement = function(group) {
             var item = document.createElement('li');
             item.classList.add('list-group-item');
             item.setAttribute('data-group-name', group.name);
@@ -87,8 +87,15 @@ var groups = (function () {
     }
 
     // Adds the active class the selected element, highlighting the clicked on item.
-    GroupChooser.prototype.setSelection = function (name) {
+    GroupChooser.prototype.setSelection = function(name) {
+        var selectionMade = false;
         var groupElements = Array.from(document.getElementsByClassName('list-group-item'));
+        const selectionChangedEvent = new CustomEvent('selectionChanged', {
+            bubble: true,
+            detail: {
+                group: name,
+            }
+        });
 
         groupElements.forEach(function(element) {
             if (element.dataset.groupName === name) {
@@ -97,11 +104,98 @@ var groups = (function () {
                 element.classList.remove('active');
             }
         });
+        this.element.dispatchEvent(selectionChangedEvent);
     };
 
-    exports.onContentLoaded = function () {
+    ////////////////////////////////////////////////////////////////////////////////
+    // Common code for 'New group' and 'Edit group' forms.
+
+    var GroupForm = function(element, groupName) {
+        this.element = document.getElementById(element);
+        this.groupName = groupName;
+    };
+
+    GroupForm.prototype.show = function(parent) {
+        if (this.groupName) {
+            setCurrentGroupInURL(this.groupName);
+        }
+    };
+
+    ////////////////////////////////////////////////////////////////////////////////
+    // Form to view\edit existing group.
+
+    var EditGroupForm = function(groupName) {
+        // Call parent constructor.
+        GroupForm.call(this, 'edit-group-form', groupName);
+        // Reset the form before doing anything with it.
+        this.element.reset();
+        // Name of the group this form operates on.
+        this.groupName = groupName;
+    };
+
+    // Inherit from GroupForm.
+    EditGroupForm.prototype = Object.create(GroupForm.prototype);
+
+    // Loads contents of this from the server.
+    EditGroupForm.prototype.load = function() {
+        var self = this;
+        var defer = api.groupRead(this.groupName);
+        defer.then((response) => {
+            self.buildForm(response);
+        });
+        return defer;
+    };
+
+    // Builds the form from the response.
+    EditGroupForm.prototype.buildForm = function(group) {
+        // Clone to not manipulate original response.
+        const groupClone = { ...group };
+        // TODO (cjacomet): Add other environment specifics.
+
+        var members = (groupClone.members ? groupClone.members.map((member) => common.stripPrefix('user', member)) : []);
+        var globs = (groupClone.globs ? groupClone.globs.map((glob) => common.stripPrefix('user', glob)) : []);
+        var membersAndGlobs = [].concat(members, globs);
+
+        // TODO (cjacomet): Assert that we can split membersAndGlobs.
+
+        // Converts lists to single text blob.
+        groupClone.membersAndGlobs = membersAndGlobs.join('\n') + '\n';
+        groupClone.nested = (groupClone.nested || []).join('\n') + '\n';
+
+        // TODO (cjacomet): Set up external group handling.
+        // TODO (cjacomet): Set up form submission and deletion.
+
+        this.populateForm(groupClone);
+    };
+
+    // Populates the form with the text lists of the group.
+    EditGroupForm.prototype.populateForm = function(group) {
+        var heading = document.getElementById('group-heading');
+        var textnode = document.createTextNode(group.name);
+        var children = heading.childNodes;
+        heading.replaceChild(textnode, children[0]);
+        document.getElementById('description-box').value = group.description || '';
+        document.getElementById('owners-box').value = group.owners;
+        document.getElementById('membersAndGlobs').value = group.membersAndGlobs;
+        document.getElementById('nested').value = group.nested;
+    }
+    exports.onContentLoaded = function() {
         // Setup global UI elements.
         var groupChooser = new GroupChooser('group-chooser');
+
+        var startEditGroupFlow = function(groupName) {
+            var form = new EditGroupForm(groupName);
+            form.load();
+        };
+
+        groupChooser.element.addEventListener('selectionChanged', function(e) {
+            if (e.detail.group === null) {
+                console.log('new group flow');
+            } else {
+                startEditGroupFlow(e.detail.group);
+            }
+        }, false);
+
         groupChooser.refetchGroups();
     };
 
