@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ee3f0e_5b4f8cef",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-15T20:01:23Z",
+      "side": 1,
+      "message": "please use two spaces, like in other files",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 4
+      },
+      "revId": "39db789448a8d3a036fdf32bf17d21277f5a9a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3046f1e8_e0d6b07c",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-15T20:01:23Z",
+      "side": 1,
+      "message": "Can we use this thing https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template or some other form of templates? Constructing DOM completely by hand is not very readable nor maintainable.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 43
+      },
+      "revId": "39db789448a8d3a036fdf32bf17d21277f5a9a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
