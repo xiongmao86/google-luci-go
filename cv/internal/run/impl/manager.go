@@ -100,6 +100,17 @@ func New(
 			}.Error(ctx, err)
 		},
 	)
+	n.TasksBinding.DoLongOp.AttachHandler(
+		func(ctx context.Context, payload proto.Message) error {
+			task := payload.(*eventpb.DoLongOpTask)
+			ctx = logging.SetFields(ctx, logging.Fields{
+				"run":       task.GetRunId(),
+				"operation": task.GetOperationId(),
+			})
+			err := rm.doLongOperation(ctx, task)
+			return common.TQifyError(ctx, err)
+		},
+	)
 	return rm
 }
 
@@ -205,6 +216,9 @@ func (rp *runProcessor) SaveState(ctx context.Context, st eventbox.State, ev eve
 	rs := st.(*state.RunState)
 	rs.Run.EVersion = int(ev)
 	rs.Run.UpdateTime = datastore.RoundTime(clock.Now(ctx).UTC())
+	if rs.LongOpRequest != nil {
+		rp.enqueueLongOp(ctx, &rs.Run, rs.LongOpRequest)
+	}
 	if err := datastore.Put(ctx, &(rs.Run)); err != nil {
 		return errors.Annotate(err, "failed to put Run %q", rs.Run.ID).Tag(transient.Tag).Err()
 	}
