@@ -144,7 +144,7 @@ var api = (function() {
 
   // Get individual group.
   exports.groupRead = function(request) {
-    return call('auth.service.Groups', 'GetGroup', {"name": request});
+    return call('auth.service.Groups', 'GetGroup', {'name': request});
   };
 
   //// XSRF token utilities.
