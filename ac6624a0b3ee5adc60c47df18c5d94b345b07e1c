@@ -22,6 +22,30 @@
       },
       "revId": "ac6624a0b3ee5adc60c47df18c5d94b345b07e1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594c16c1_6e99cd76",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-15T23:59:33Z",
+      "side": 1,
+      "message": "Also, with 1, we will break all existing page tokens once the project decided to turn on this feature. We can either accept this or add a fallback plan when decoding the cursor.",
+      "parentUuid": "2acc98db_cf18dd68",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 78
+      },
+      "revId": "ac6624a0b3ee5adc60c47df18c5d94b345b07e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
