@@ -45,6 +45,30 @@
       },
       "revId": "39db789448a8d3a036fdf32bf17d21277f5a9a46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74982b8b_dc52d305",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-15T20:14:06Z",
+      "side": 1,
+      "message": "Yep, I\u0027ll look at that and clean it up.",
+      "parentUuid": "3046f1e8_e0d6b07c",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 43
+      },
+      "revId": "39db789448a8d3a036fdf32bf17d21277f5a9a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
