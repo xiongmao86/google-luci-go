@@ -16,21 +16,17 @@ package buildbucket
 
 import (
 	"context"
-	"crypto/sha1"
-	"encoding/base64"
+	"errors"
 	"fmt"
 	"sort"
-	"time"
 
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/gae/service/memcache"
 	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/milo/common"
@@ -54,39 +50,6 @@ var builderPageBuildFields = &field_mask.FieldMask{
 		"builds.*.summary_markdown",
 		"next_page_token",
 	},
-}
-
-// backPageToken implements bidirectional page tokens with forward-only
-// buildbucket page tokens by storing a map for pageToken -> prevPageToken in
-// memcache.
-// backPageToken returns a previous page token given thisPageToken, and caches
-// thisPageToken as the previous pageToken of nextPageToken.
-func backPageToken(c context.Context, bid *buildbucketpb.BuilderID, pageSize int, thisPageToken, nextPageToken string) string {
-	memcacheKey := func(pageToken string) string {
-		key := fmt.Sprintf("%s:%d:%s", protoutil.FormatBuilderID(bid), pageSize, pageToken)
-		blob := sha1.Sum([]byte(key))
-		encoded := base64.StdEncoding.EncodeToString(blob[:])
-		return "pageTokens:buildbucket_builders:" + encoded
-	}
-
-	prevPageToken := ""
-	if thisPageToken != "" {
-		if item, err := memcache.GetKey(c, memcacheKey(thisPageToken)); err == nil {
-			prevPageToken = string(item.Value())
-		}
-	}
-	if nextPageToken != "" {
-		item := memcache.NewItem(c, memcacheKey(nextPageToken))
-		if thisPageToken == "" {
-			// TODO(iannucci): remove the magic.
-			item.SetValue([]byte("EMPTY"))
-		} else {
-			item.SetValue([]byte(thisPageToken))
-		}
-		item.SetExpiration(24 * time.Hour)
-		memcache.Set(c, item)
-	}
-	return prevPageToken
 }
 
 // viewsForBuilder returns a list of links to views that reference the builder.
@@ -113,6 +76,11 @@ func viewsForBuilder(c context.Context, bid *buildbucketpb.BuilderID) ([]*ui.Lin
 func GetBuilderPage(c context.Context, bid *buildbucketpb.BuilderID, pageSize int, pageToken string) (*ui.BuilderPage, error) {
 	nowTS := timestamppb.New(clock.Now(c))
 
+	chainedPageToken, err := common.ChainedPageTokenFromStr(pageToken)
+	if err != nil {
+		return nil, errors.New("invalid page token")
+	}
+
 	host, err := getHost(c)
 	if err != nil {
 		return nil, err
@@ -133,15 +101,15 @@ func GetBuilderPage(c context.Context, bid *buildbucketpb.BuilderID, pageSize in
 		return nil, err
 	}
 
-	fetch := func(status buildbucketpb.Status, pageSize int, pageToken string) (builds []*ui.Build, nextPageToken string, complete bool, err error) {
+	fetch := func(status buildbucketpb.Status, bbPageSize int, bbPageToken string) (builds []*ui.Build, nextBBPageToken string, complete bool, err error) {
 		req := &buildbucketpb.SearchBuildsRequest{
 			Predicate: &buildbucketpb.BuildPredicate{
 				Builder:             bid,
 				Status:              status,
 				IncludeExperimental: true,
 			},
-			PageToken: pageToken,
-			PageSize:  int32(pageSize),
+			PageToken: bbPageToken,
+			PageSize:  int32(bbPageSize),
 			Fields:    builderPageBuildFields,
 		}
 
@@ -154,8 +122,8 @@ func GetBuilderPage(c context.Context, bid *buildbucketpb.BuilderID, pageSize in
 
 		logging.Infof(c, "Fetched %d %s builds in %s", len(res.Builds), status, clock.Since(c, start))
 
-		nextPageToken = res.NextPageToken
-		complete = nextPageToken == ""
+		nextBBPageToken = res.NextPageToken
+		complete = nextBBPageToken == ""
 
 		builds = make([]*ui.Build, len(res.Builds))
 		for i, b := range res.Builds {
@@ -187,8 +155,19 @@ func GetBuilderPage(c context.Context, bid *buildbucketpb.BuilderID, pageSize in
 			return
 		}
 		work <- func() (err error) {
-			result.EndedBuilds, result.NextPageToken, _, err = fetch(buildbucketpb.Status_ENDED_MASK, pageSize, pageToken)
-			result.PrevPageToken = backPageToken(c, bid, pageSize, pageToken, result.NextPageToken) // Safe to do even with error.
+			prevChainedToken, err := chainedPageToken.PrevChainedToken()
+			if err != nil {
+				logging.Warningf(c, "failed to compute the previous page token:\n%s", err.Error())
+			} else {
+				result.PrevPageToken = prevChainedToken.EncodeToString()
+			}
+
+			var nextBBPageToken string
+			result.EndedBuilds, nextBBPageToken, _, err = fetch(buildbucketpb.Status_ENDED_MASK, pageSize, chainedPageToken.GetCurrentToken())
+			if err != nil {
+				nextChainedToken := chainedPageToken.Extend(nextBBPageToken)
+				result.NextPageToken = nextChainedToken.EncodeToString()
+			}
 			return
 		}
 		work <- func() (err error) {
