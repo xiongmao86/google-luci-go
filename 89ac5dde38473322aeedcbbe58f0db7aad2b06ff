@@ -189,6 +189,30 @@
       },
       "revId": "89ac5dde38473322aeedcbbe58f0db7aad2b06ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5857f6_21ec5da8",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-15T23:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20db8073_bbfea069",
+      "range": {
+        "startLine": 129,
+        "startChar": 24,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "89ac5dde38473322aeedcbbe58f0db7aad2b06ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
