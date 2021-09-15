@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef745beb_22303e4f",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-15T23:22:16Z",
+      "side": 1,
+      "message": "(disclaimer: i know almost nothing about Google Analytics)\n\n1. Do we really have to support both? Can we start with one kind and add another kind only when needed?\n\n2. If you think we have both use cases already or will have soon, I strongly prefer to have a dedicated cmd flag for each option followed by exact validation and no error handling when actually rendering pages. And it\u0027d be great to document at least roughly which one you recommend to use in a new app (link to a page with trade off explained is also fine)",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 94
+      },
+      "revId": "87a3b4f1fd72413f0920a32eb1b0583962532228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

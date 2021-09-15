@@ -1,0 +1,185 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe2fd53_25044489",
+        "filename": "server/analytics/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-15T23:22:16Z",
+      "side": 1,
+      "message": "btw, consider also adding it into https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/examples/appengine/helloworld_v2/main.go",
+      "revId": "8f149bfb15f900dca456b639850acffcca23aeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e949a46_adecdf91",
+        "filename": "server/analytics/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-15T23:22:16Z",
+      "side": 1,
+      "message": "does this actually work given that it returns an error?",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 58
+      },
+      "revId": "8f149bfb15f900dca456b639850acffcca23aeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ebe5fa_75ac64de",
+        "filename": "server/analytics/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-15T23:22:16Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "a7211ac1_f3c93834",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "8f149bfb15f900dca456b639850acffcca23aeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5142f000_265d7715",
+        "filename": "server/analytics/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-15T23:22:16Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix. I believe removing empty line L44",
+      "parentUuid": "a7211ac1_f3c93834",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "8f149bfb15f900dca456b639850acffcca23aeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cca38f0_0288b908",
+        "filename": "server/analytics/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-15T23:22:16Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "a7211ac1_f3c93834",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "8f149bfb15f900dca456b639850acffcca23aeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9ff02f_b2a12314",
+        "filename": "server/analytics/gtag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-15T23:22:16Z",
+      "side": 1,
+      "message": "this should be done at the time of insertion into the context, not every time it\u0027s used. And you won\u0027t need error handling on caller\u0027s side.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "8f149bfb15f900dca456b639850acffcca23aeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1c28f8_8d8f81c5",
+        "filename": "server/analytics/gtag.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-15T23:22:16Z",
+      "side": 1,
+      "message": "it\u0027d be cool to cache this. Assuming we\u0027ll have just 1 measurementID per process lifetime, I\u0027d compute this template at the time it\u0027s set into the context, too.",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 22
+      },
+      "revId": "8f149bfb15f900dca456b639850acffcca23aeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deaa5e67_cb7c2692",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-15T23:22:16Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 28,
+        "startChar": 46,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "8f149bfb15f900dca456b639850acffcca23aeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
