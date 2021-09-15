@@ -22,6 +22,7 @@ import "google/protobuf/timestamp.proto";
 
 import "go.chromium.org/luci/cv/internal/tryjob/storage.proto";
 import "go.chromium.org/luci/cv/internal/run/eventpb/submission.proto";
+import "go.chromium.org/luci/cv/internal/run/eventpb/longop.proto";
 
 // Status describes the status of a CV Run.
 enum Status {
@@ -308,4 +309,16 @@ message Tryjob {
   //
   // TODO(crbug/1227523): delete after CQDaemon migration.
   bool cqd_derived = 8;
+}
+
+// OngoingLongOps tracks ongoing long operation.
+message OngoingLongOps {
+  message Op {
+    // What and by when is being done.
+    cv.internal.run.eventpb.LongOpWork work = 1;
+    // If true, signals to Long Op that it should stop as soon possible.
+    bool cancel_requested = 2;
+  }
+  // Ops map operation ID to details.
+  map<string, Op> ops = 1;
 }

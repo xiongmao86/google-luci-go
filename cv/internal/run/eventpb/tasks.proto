@@ -20,6 +20,7 @@ option go_package = "go.chromium.org/luci/cv/internal/run/eventpb;eventpb";
 
 import "google/protobuf/timestamp.proto";
 
+import "go.chromium.org/luci/cv/internal/run/eventpb/longop.proto";
 
 // ManageRunTask sends a signal to RunManager to process events.
 //
@@ -38,4 +39,21 @@ message ManageRunTask {
 message KickManageRunTask {
   string run_id = 1;
   google.protobuf.Timestamp eta = 2;
+}
+
+// DoLongOpTask performs potentially slow work on behalf a Run.
+//
+// A task of this kind is always created transactionally with the Run entity
+// modification recording the operation and bounding the task's lifetime by a
+// deadline.
+//
+// A task of this kind does not modify the Run entity directly, but communicates
+// back with Run Manager by sending a completion event, and possibly others.
+//
+// TODO(tandrii): figure out if these tasks need a separate queue.
+// Queue: "manage-run".
+message DoLongOpTask {
+  string run_id = 1;
+  string operation_id = 2;
+  LongOpWork work = 3;
 }

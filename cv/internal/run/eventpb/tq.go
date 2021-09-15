@@ -45,6 +45,7 @@ const (
 type TasksBinding struct {
 	ManageRun    tq.TaskClassRef
 	KickManage   tq.TaskClassRef
+	DoLongOp     tq.TaskClassRef
 	TQDispatcher *tq.Dispatcher
 }
 
@@ -66,6 +67,16 @@ func Register(tqd *tq.Dispatcher) TasksBinding {
 			Kind:         tq.Transactional,
 			QuietOnError: true,
 			Quiet:        true,
+		}),
+		DoLongOp: tqd.RegisterTaskClass(tq.TaskClass{
+			ID:        "do-long-op-run",
+			Prototype: &DoLongOpTask{},
+			// TODO(tandrii): figure out if these tasks need a separate queue.
+			Queue: "manage-run",
+			Kind:  tq.Transactional,
+			// TODO(tandrii): switch to quiet once stable.
+			QuietOnError: false,
+			Quiet:        false,
 		}),
 		TQDispatcher: tqd,
 	}
