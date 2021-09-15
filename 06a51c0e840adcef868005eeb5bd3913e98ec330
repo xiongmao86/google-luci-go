@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff412520_4276b006",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-15T21:07:45Z",
+      "side": 1,
+      "message": "nit, make this a global private var.",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "revId": "06a51c0e840adcef868005eeb5bd3913e98ec330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58216755_7321ec34",
         "filename": "cv/internal/userhtml/recent_runs.go",
         "patchSetId": 2
