@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bcfdf78_adc96efb",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-16T16:57:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4ee3f0e_5b4f8cef",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 4
+      },
+      "revId": "39db789448a8d3a036fdf32bf17d21277f5a9a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3046f1e8_e0d6b07c",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Yep, I\u0027ll look at that and clean it up.",
       "parentUuid": "3046f1e8_e0d6b07c",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 43
+      },
+      "revId": "39db789448a8d3a036fdf32bf17d21277f5a9a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4fce6d5_e44987a9",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-16T16:57:57Z",
+      "side": 1,
+      "message": "I\u0027ve used the HTML template element listed there. PTAL at this file as it has changed a lot from old js to newer patterns.",
+      "parentUuid": "74982b8b_dc52d305",
       "range": {
         "startLine": 56,
         "startChar": 1,
