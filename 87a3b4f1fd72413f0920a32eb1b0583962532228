@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4b3cbc_f7670754",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-16T23:53:34Z",
+      "side": 1,
+      "message": "Nice. I didn\u0027t know that using a pointer could bypass this static-check:\n`should not use built-in type string as key for value; define your own type to avoid collisions (SA1029)`",
+      "parentUuid": "200b44fc_52e4ce45",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 76
+      },
+      "revId": "87a3b4f1fd72413f0920a32eb1b0583962532228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef745beb_22303e4f",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feccc391_2e8e6455",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-16T23:53:34Z",
+      "side": 1,
+      "message": "Doing (1)\n\nI suffer from YAGNI blindness. :)",
+      "parentUuid": "36d490f1_92e0ad9d",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 94
+      },
+      "revId": "87a3b4f1fd72413f0920a32eb1b0583962532228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10db1426_b7a92cf4",
@@ -108,6 +156,30 @@
       "writtenOn": "2021-09-16T21:34:05Z",
       "side": 1,
       "message": "nit:\n\n```\ntrackingID, ok :\u003d ctx.Value(theAnalyticsIDKey).(string)\nif !ok || trackingID \u003d\u003d \"\" {\n return \"\", nil\n}\n// rest of the stuff\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "87a3b4f1fd72413f0920a32eb1b0583962532228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba393d95_6ab649a2",
+        "filename": "server/analytics/universal.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-16T23:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10db1426_b7a92cf4",
       "range": {
         "startLine": 33,
         "startChar": 0,
