@@ -18,6 +18,7 @@ import (
 	"context"
 	"crypto/sha1"
 	"encoding/base64"
+	"errors"
 	"fmt"
 	"sort"
 	"time"
@@ -30,8 +31,9 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/gae/service/memcache"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/caching"
+	"go.chromium.org/luci/server/caching/layered"
 
 	"go.chromium.org/luci/milo/common"
 	"go.chromium.org/luci/milo/frontend/ui"
@@ -56,35 +58,56 @@ var builderPageBuildFields = &field_mask.FieldMask{
 	},
 }
 
+var builderPageTokenCache = layered.Cache{
+	ProcessLRUCache: caching.RegisterLRUCache(8192),
+	GlobalNamespace: "builder-page-tokens",
+	Marshal: func(item interface{}) ([]byte, error) {
+		return []byte(item.(string)), nil
+	},
+	Unmarshal: func(blob []byte) (interface{}, error) {
+		return string(blob), nil
+	},
+}
+
+var errPrevPageNotFound = errors.New("previous page token not found")
+
 // backPageToken implements bidirectional page tokens with forward-only
 // buildbucket page tokens by storing a map for pageToken -> prevPageToken in
 // memcache.
 // backPageToken returns a previous page token given thisPageToken, and caches
 // thisPageToken as the previous pageToken of nextPageToken.
 func backPageToken(c context.Context, bid *buildbucketpb.BuilderID, pageSize int, thisPageToken, nextPageToken string) string {
-	memcacheKey := func(pageToken string) string {
+	cacheKey := func(pageToken string) string {
 		key := fmt.Sprintf("%s:%d:%s", protoutil.FormatBuilderID(bid), pageSize, pageToken)
 		blob := sha1.Sum([]byte(key))
 		encoded := base64.StdEncoding.EncodeToString(blob[:])
-		return "pageTokens:buildbucket_builders:" + encoded
+		return encoded
 	}
 
 	prevPageToken := ""
 	if thisPageToken != "" {
-		if item, err := memcache.GetKey(c, memcacheKey(thisPageToken)); err == nil {
-			prevPageToken = string(item.Value())
+		item, err := builderPageTokenCache.GetOrCreate(c, cacheKey(thisPageToken), func() (v interface{}, exp time.Duration, err error) {
+			return nil, 0, errPrevPageNotFound
+		})
+		if err == nil {
+			prevPageToken = item.(string)
+		} else if err != errPrevPageNotFound {
+			logging.Errorf(c, "failed to reterive the previous page token: %s", err)
 		}
 	}
 	if nextPageToken != "" {
-		item := memcache.NewItem(c, memcacheKey(nextPageToken))
-		if thisPageToken == "" {
-			// TODO(iannucci): remove the magic.
-			item.SetValue([]byte("EMPTY"))
-		} else {
-			item.SetValue([]byte(thisPageToken))
-		}
-		item.SetExpiration(24 * time.Hour)
-		memcache.Set(c, item)
+		_, err := builderPageTokenCache.GetOrCreate(c, cacheKey(nextPageToken), func() (v interface{}, exp time.Duration, err error) {
+			// TODO(weiweilin): this is required to let the page know there's
+			// a previous page token (with value ""). We can remove the magic
+			// once we switch to the chained page token implementation.
+			cacheValue := thisPageToken
+			if cacheValue == "" {
+				cacheValue = "EMPTY"
+			}
+			return cacheValue, 24 * time.Hour, nil
+		})
+		logging.Errorf(c, "failed to cache the page token: %s", err)
+
 	}
 	return prevPageToken
 }
