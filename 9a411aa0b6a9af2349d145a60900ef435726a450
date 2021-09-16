@@ -52,6 +52,82 @@
       "parentUuid": "ab18d242_352ca586",
       "revId": "9a411aa0b6a9af2349d145a60900ef435726a450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17669ab5_a6472e14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-16T04:14:42Z",
+      "side": 1,
+      "message": "So the page token is not secure, does not expose implementation details, and definitely won\u0027t change in the future?  You are effectively making it part of the API here that will need to remain backwards compatible in the future.",
+      "parentUuid": "ab18d242_352ca586",
+      "revId": "9a411aa0b6a9af2349d145a60900ef435726a450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b3116f2_7e256c2c",
+        "filename": "milo/common/chained_page_token.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-16T04:14:42Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "bcd405d1_6d54ba1c",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "9a411aa0b6a9af2349d145a60900ef435726a450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa3ffe7_7a6be862",
+        "filename": "milo/common/chained_page_token.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-16T04:14:42Z",
+      "side": 1,
+      "message": "Why panics instead of errors?",
+      "revId": "9a411aa0b6a9af2349d145a60900ef435726a450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abec11cf_9269562a",
+        "filename": "milo/common/chained_page_token.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-16T04:14:42Z",
+      "side": 1,
+      "message": "Are buildbucket tokens secure? We are allowing the user to pass any token they desire directly to the buildbucket using MILO\u0027s permissions.  Perhaps you should sign/verify the tokens?",
+      "revId": "9a411aa0b6a9af2349d145a60900ef435726a450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
