@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb0a530a_2f43829c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-16T08:08:32Z",
+      "side": 1,
+      "message": "Do you mean it\u0027s better to make it expire if we don\u0027t want to commit to maintain the API?\nPersonally I think have the possibility (that the link will break in the future is still better than having it expire every 24 hours.",
+      "parentUuid": "17669ab5_a6472e14",
+      "revId": "9a411aa0b6a9af2349d145a60900ef435726a450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b3116f2_7e256c2c",
         "filename": "milo/common/chained_page_token.go",
         "patchSetId": 8
@@ -86,6 +104,30 @@
       "side": 1,
       "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
       "parentUuid": "bcd405d1_6d54ba1c",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "9a411aa0b6a9af2349d145a60900ef435726a450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0ac0359_c7ba3fcd",
+        "filename": "milo/common/chained_page_token.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-16T08:08:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b3116f2_7e256c2c",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -126,6 +168,24 @@
       "writtenOn": "2021-09-16T04:14:42Z",
       "side": 1,
       "message": "Are buildbucket tokens secure? We are allowing the user to pass any token they desire directly to the buildbucket using MILO\u0027s permissions.  Perhaps you should sign/verify the tokens?",
+      "revId": "9a411aa0b6a9af2349d145a60900ef435726a450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c537b3_b02b2132",
+        "filename": "milo/common/chained_page_token.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-16T08:08:32Z",
+      "side": 1,
+      "message": "bb tokens are secure. it\u0027s just a build ID filter (e.g. id\u003e8836138805387066481). However, it\u0027s better not to assume this given that we are querying with milo\u0027s permission.\nthere\u0027s a mechanism to encrypt the token, but that would require migrating to GAEv2. I\u0027ll archive this CL and just replace memcache with layered cache for now.",
+      "parentUuid": "abec11cf_9269562a",
       "revId": "9a411aa0b6a9af2349d145a60900ef435726a450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
