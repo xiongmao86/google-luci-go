@@ -157,6 +157,30 @@
       },
       "revId": "06a51c0e840adcef868005eeb5bd3913e98ec330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "950672dd_a1cb2059",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-16T19:24:46Z",
+      "side": 1,
+      "message": "very good thought, at least this didn\u0027t occur to me at all but it makes perfect sense. Thanks for thinking about this use-case!👍",
+      "parentUuid": "892f9074_da454c5a",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 65
+      },
+      "revId": "06a51c0e840adcef868005eeb5bd3913e98ec330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
