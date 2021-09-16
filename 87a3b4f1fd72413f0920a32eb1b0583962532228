@@ -69,6 +69,53 @@
       },
       "revId": "87a3b4f1fd72413f0920a32eb1b0583962532228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8f116d_fb1aaf44",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-16T21:34:05Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "36d490f1_92e0ad9d",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 94
+      },
+      "revId": "87a3b4f1fd72413f0920a32eb1b0583962532228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10db1426_b7a92cf4",
+        "filename": "server/analytics/universal.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-16T21:34:05Z",
+      "side": 1,
+      "message": "nit:\n\n```\ntrackingID, ok :\u003d ctx.Value(theAnalyticsIDKey).(string)\nif !ok || trackingID \u003d\u003d \"\" {\n return \"\", nil\n}\n// rest of the stuff\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "87a3b4f1fd72413f0920a32eb1b0583962532228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
