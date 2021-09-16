@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2afbf6f9_efea50a8",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-16T00:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff412520_4276b006",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "revId": "06a51c0e840adcef868005eeb5bd3913e98ec330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58216755_7321ec34",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff5ce8f_d82901f3",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-16T00:12:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "58216755_7321ec34",
+      "range": {
+        "startLine": 147,
+        "startChar": 30,
+        "endLine": 147,
+        "endChar": 32
+      },
+      "revId": "06a51c0e840adcef868005eeb5bd3913e98ec330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "747d2e6c_e5ea6fe7",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-09-14T18:17:34Z",
       "side": 1,
       "message": "i actually don\u0027t grasp what this long sentence means 😞\nwhat\u0027s UI and what\u0027s backend?\n(tbh, i though UI is what happens in browser, and backend is *this* code)",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 65
+      },
+      "revId": "06a51c0e840adcef868005eeb5bd3913e98ec330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "892f9074_da454c5a",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-16T00:12:55Z",
+      "side": 1,
+      "message": "Removed for clarity.\n\nThe meaning was something like... say you are typing the url to the recents page and your browser helpfully suggests an autocompleted url that has a page token from a few days ago, and you click it without realizing.\n\nThis token may still make sense to datastore. But recent_runs.go does not know what its previous page is.\nrecent_runs has a choice to either\n  - not show you a previous page link (which may mislead you into thinking there are no runs more recent than these.\n  - Show you a link to a previous page with no token, which may mislead you into thinking that only one page of runs has occurred since the the runs you were shown with the autocompleted url.\n  \n This thought is what led me to the TODO below.",
+      "parentUuid": "747d2e6c_e5ea6fe7",
       "range": {
         "startLine": 148,
         "startChar": 0,
