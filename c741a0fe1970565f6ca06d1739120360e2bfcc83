@@ -46,6 +46,30 @@
       },
       "revId": "c741a0fe1970565f6ca06d1739120360e2bfcc83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa76fd2_45a5b3a0",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-17T19:36:52Z",
+      "side": 1,
+      "message": "eh, I totally misread the code; my brain was not waken up fully when I wrote this. 😞",
+      "parentUuid": "7b297fa1_863d5d18",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 17
+      },
+      "revId": "c741a0fe1970565f6ca06d1739120360e2bfcc83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
