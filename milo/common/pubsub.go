@@ -17,8 +17,8 @@ package common
 import (
 	"context"
 	"encoding/base64"
-	"fmt"
 	"net/url"
+	"os"
 	"strings"
 	"time"
 
@@ -167,10 +167,7 @@ func ensureBuildbucketSubscribed(c context.Context, projectID string) error {
 	default:
 		if strings.Contains(err.Error(), "PermissionDenied") {
 			URL := "https://console.cloud.google.com/iam-admin/iam/project?project=" + projectID
-			acct, serr := info.ServiceAccount(c)
-			if serr != nil {
-				acct = fmt.Sprintf("Unknown: %s", serr.Error())
-			}
+			acct := os.Getenv("GAE_SERVICE")
 			// The documentation is incorrect.  We need Editor permission because
 			// the Subscriber permission does NOT permit attaching subscriptions to
 			// topics or to view topics.

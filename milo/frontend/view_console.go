@@ -32,7 +32,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/gae/service/urlfetch"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/caching/layered"
@@ -298,7 +297,7 @@ func getTreeStatus(c context.Context, host string) *ui.TreeStatus {
 		RawQuery: q.Encode(),
 	}).String()
 	status, err := treeStatusCache.GetOrCreate(c, url, func() (v interface{}, exp time.Duration, err error) {
-		client := &http.Client{Transport: urlfetch.Get(c)}
+		client := &http.Client{Transport: http.DefaultTransport}
 		out := &ui.TreeStatus{}
 		if err := common.GetJSONData(client, url, out); err != nil {
 			return nil, 0, err
@@ -332,7 +331,7 @@ var oncallDataCache = layered.Cache{
 // getOncallData fetches oncall data and caches it for 10 minutes.
 func getOncallData(c context.Context, config *config.Oncall) (*ui.OncallSummary, error) {
 	oncall, err := oncallDataCache.GetOrCreate(c, config.Url, func() (v interface{}, exp time.Duration, err error) {
-		client := &http.Client{Transport: urlfetch.Get(c)}
+		client := &http.Client{Transport: http.DefaultTransport}
 		out := &ui.Oncall{}
 		if err := common.GetJSONData(client, config.Url, out); err != nil {
 			return nil, 0, err
