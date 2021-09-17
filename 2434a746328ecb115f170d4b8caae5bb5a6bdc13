@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe977ad7_ccfa948e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-17T21:15:08Z",
+      "side": 1,
+      "message": "\u003e I agree it\u0027s prettier, but I don\u0027t like the change:\n\u003e \n\u003e on abbrev: This makes it harder to search for Runs and copy-pasta run IDs from this page.\n\nI second this point as well, unlike the abbreviation on gerrit cl id, we can not recover the full run ID from the abbreviated RunID. It\u0027ll requires extra click to go into the run details page.\n\n\u003e on humanized time: again, makes it hard to copy-paste it and debug.\n\nI don\u0027t have strong opinion on this one. I slightly prefer absolute time better because it\u0027s easier to search. However, if you can show a box to display relative time on hover, that\u0027d also be cool. I think the builder page also use the same technique: https://ci.chromium.org/p/infra-internal/builders/ci/owners-updates",
+      "parentUuid": "0d8664bc_9e67cf3d",
+      "revId": "2434a746328ecb115f170d4b8caae5bb5a6bdc13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "419d4b28_91d6a1b9",
