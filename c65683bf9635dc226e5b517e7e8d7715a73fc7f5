@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6353a70_8c2f31d8",
+        "filename": "milo/buildsource/buildbucket/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-17T00:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97267d90_6839f701",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 16
+      },
+      "revId": "c65683bf9635dc226e5b517e7e8d7715a73fc7f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bc16eeb_e4195f1b",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e92e92a_ad7d8b26",
+        "filename": "milo/buildsource/buildbucket/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-17T00:50:44Z",
+      "side": 1,
+      "message": "I used panic because this signals that the server doesn\u0027t have the correct setup. I think it\u0027s fine to panic in this case. returning an error doesn\u0027t add a lot of value here.\n\nBut I changed it to logging the error and returning an empty string. Users won\u0027t be able to go back to previous page (unless they use the browser back button). but the page won\u0027t be broken completely.",
+      "parentUuid": "7bc16eeb_e4195f1b",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 7
+      },
+      "revId": "c65683bf9635dc226e5b517e7e8d7715a73fc7f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db649650_0c18dc53",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-09-16T23:38:28Z",
       "side": 1,
       "message": "Is there a bug to track this?",
+      "range": {
+        "startLine": 88,
+        "startChar": 13,
+        "endLine": 88,
+        "endChar": 60
+      },
+      "revId": "c65683bf9635dc226e5b517e7e8d7715a73fc7f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d53ffb1_d4b4d0ba",
+        "filename": "milo/buildsource/buildbucket/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-17T00:50:44Z",
+      "side": 1,
+      "message": "No. I can create one if needed. This is referring to an alternative implementation for this.\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3159872",
+      "parentUuid": "db649650_0c18dc53",
       "range": {
         "startLine": 88,
         "startChar": 13,
