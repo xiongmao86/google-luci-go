@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddd7f49_ee9eb6d6",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-17T19:56:28Z",
+      "side": 1,
+      "message": "Unnecessary, TestVariantStatus_ANY_UNEXPECTED_OR_EXONERATED means we want everything from the testVariantsWithUnexpectedResultsSQL.\n\nSo it should be \n\nstatus :\u003d int(q.Predicate.GetStatus())\nif q.Predicate.GetStatus() \u003d\u003d pb.TestVariantStatus_ANY_UNEXPECTED_OR_EXONERATED {\n status \u003d 0\n}",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 2
+      },
+      "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1529845_6593500c",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-17T19:56:28Z",
+      "side": 1,
+      "message": "Nit: I think ANY_UNEXPECTED_OR_EXONERATED should have a value between EXONERATED and expected. like what end_mask has.",
+      "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4c6968_5ab9afb3",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-17T19:56:28Z",
+      "side": 1,
+      "message": "Naming nit: I think ANY_UNEXPECTED or UNEXPECTED_MASK should be fine.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 30
+      },
+      "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
