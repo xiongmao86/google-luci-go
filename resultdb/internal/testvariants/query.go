@@ -292,6 +292,17 @@ func (q *Query) Fetch(ctx context.Context) (tvs []*pb.TestVariant, nextPageToken
 		panic("PageSize <= 0")
 	}
 
+	var statuses []int
+	if q.Predicate.GetStatus() == pb.TestVariantStatus_ANY_UNEXPECTED_OR_EXONERATED {
+		statuses = []int{
+			int(pb.TestVariantStatus_UNEXPECTED),
+			int(pb.TestVariantStatus_FLAKY),
+			int(pb.TestVariantStatus_EXONERATED),
+		}
+	} else {
+		statuses = []int{int(q.Predicate.GetStatus())}
+	}
+
 	q.params = map[string]interface{}{
 		"invIDs":              q.InvocationIDs,
 		"testIDs":             q.TestIDs,
@@ -301,7 +312,7 @@ func (q *Query) Fetch(ctx context.Context) (tvs []*pb.TestVariant, nextPageToken
 		"flaky":               int(pb.TestVariantStatus_FLAKY),
 		"exonerated":          int(pb.TestVariantStatus_EXONERATED),
 		"expected":            int(pb.TestVariantStatus_EXPECTED),
-		"status":              int(q.Predicate.GetStatus()),
+		"statuses":            statuses,
 	}
 
 	var expected bool
@@ -343,7 +354,8 @@ func (q *Query) Fetch(ctx context.Context) (tvs []*pb.TestVariant, nextPageToken
 	switch {
 	case err != nil:
 		tvs = nil
-	case len(tvs) < q.PageSize && q.Predicate.GetStatus() != 0:
+	case len(tvs) < q.PageSize && q.Predicate.GetStatus() != 0 &&
+		q.Predicate.GetStatus() != pb.TestVariantStatus_ANY_UNEXPECTED_OR_EXONERATED:
 		// The query is for test variants with specific status, so the query reaches
 		// to its last results already.
 	case len(tvs) < q.PageSize:
@@ -442,8 +454,8 @@ var testVariantsWithUnexpectedResultsSQLTmpl = template.Must(template.New("testV
 		TestId in UNNEST(@testIDs) AND
 	{{end}}
 	{{if .StatusFilter}}
-		(TvStatus = @status AND TestId > @afterTestId) OR
-		(TvStatus = @status AND TestId = @afterTestId AND VariantHash > @afterVariantHash)
+		(TvStatus in UNNEST(@statuses) AND TestId > @afterTestId) OR
+		(TvStatus in UNNEST(@statuses) AND TestId = @afterTestId AND VariantHash > @afterVariantHash)
 	{{else}}
 		(TvStatus > @afterTvStatus) OR
 		(TvStatus = @afterTvStatus AND TestId > @afterTestId) OR
