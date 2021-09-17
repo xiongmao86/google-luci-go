@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6692f0_c9826c46",
+        "filename": "auth_service/services/frontend/static/js/common.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-17T20:17:41Z",
+      "side": 1,
+      "message": "Changed to be consistent.",
+      "range": {
+        "startLine": 11,
+        "startChar": 24,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "7730e68f5f3fc29e5bbe4e62271f92b0e2ea0ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7fdc08c_c6fb6d0d",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-17T20:17:41Z",
+      "side": 1,
+      "message": "Moved this up here to clean up and following utility functions that will come.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 80
+      },
+      "revId": "7730e68f5f3fc29e5bbe4e62271f92b0e2ea0ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
