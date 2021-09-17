@@ -77,6 +77,9 @@ enum TestVariantStatus {
   EXONERATED = 40;
   // The test variant has no exonerations, and all results are expected.
   EXPECTED = 50;
+  // A special value that matches a test variant with any unexpected results, or
+  // any exonerations. Equivalent to UNEXPECTED || FLAKY || EXONERATED.
+  ANY_UNEXPECTED_OR_EXONERATED = 60;
 }
 
 // Represents a function TestVariant -> bool.
