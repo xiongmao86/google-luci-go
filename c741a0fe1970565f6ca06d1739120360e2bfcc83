@@ -22,6 +22,30 @@
       },
       "revId": "c741a0fe1970565f6ca06d1739120360e2bfcc83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b297fa1_863d5d18",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-17T19:34:41Z",
+      "side": 1,
+      "message": "The motivation is to perform the check as early as possible.\nIndeed L79 does ds.Get and thus can be avoided if user has no access.\n\nI don\u0027t grasp advantage of defer either.",
+      "parentUuid": "d7013871_17243d41",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 17
+      },
+      "revId": "c741a0fe1970565f6ca06d1739120360e2bfcc83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
