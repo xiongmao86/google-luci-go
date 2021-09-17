@@ -16,6 +16,24 @@
       "message": "Do you want not to panic here, just like the other CL?",
       "revId": "7a0650ca220963d0f78a597351defe37f6bdc670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a7a85c_8806faf6",
+        "filename": "milo/buildsource/swarming/buildLog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-17T02:06:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee9f7b8a_0f3c2f7d",
+      "revId": "7a0650ca220963d0f78a597351defe37f6bdc670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
