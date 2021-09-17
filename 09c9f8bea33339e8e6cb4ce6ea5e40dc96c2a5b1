@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacad4e8_6414efc1",
+        "filename": "cv/internal/configs/prjcfg/store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-17T19:42:12Z",
+      "side": 1,
+      "message": "👍 SchemaVersion it is.",
+      "parentUuid": "38b6ecdf_d63a7ac5",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 7
+      },
+      "revId": "09c9f8bea33339e8e6cb4ce6ea5e40dc96c2a5b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6880e570_cfde66f6",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-17T19:06:11Z",
       "side": 1,
       "message": "!\u003d, otherwise, I don\u0027t think rollback will work.",
+      "range": {
+        "startLine": 259,
+        "startChar": 18,
+        "endLine": 259,
+        "endChar": 19
+      },
+      "revId": "09c9f8bea33339e8e6cb4ce6ea5e40dc96c2a5b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f2117b_f75a9496",
+        "filename": "cv/internal/configs/prjcfg/store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-17T19:42:12Z",
+      "side": 1,
+      "message": "oh, yeah, that said there is some trade off. Fixed \u0026 documented.",
+      "parentUuid": "6880e570_cfde66f6",
       "range": {
         "startLine": 259,
         "startChar": 18,
