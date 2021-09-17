@@ -70,6 +70,30 @@
       },
       "revId": "c741a0fe1970565f6ca06d1739120360e2bfcc83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0afb16ca_bdbf5dd0",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-17T19:51:20Z",
+      "side": 1,
+      "message": "NP! Better be wrong on review than miss important bug.",
+      "parentUuid": "afa76fd2_45a5b3a0",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 17
+      },
+      "revId": "c741a0fe1970565f6ca06d1739120360e2bfcc83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
