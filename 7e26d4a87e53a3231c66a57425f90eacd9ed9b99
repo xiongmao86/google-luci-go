@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b0f72e_428daecd",
+        "filename": "server/analytics/gtag.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-17T18:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bc3da47_e6e4dbe6",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "7e26d4a87e53a3231c66a57425f90eacd9ed9b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2e9da90_3cd50d87",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-17T13:40:45Z",
       "side": 1,
       "message": "I\u0027d document support limitations here, too:\n\n\n// Google Analytics measurement ID to use like \"G-XXXXXX\".\n//\n// Default is empty, meaning Google analytics integration is disabled.",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "7e26d4a87e53a3231c66a57425f90eacd9ed9b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca48431_18fd7200",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-17T18:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e9da90_3cd50d87",
       "range": {
         "startLine": 30,
         "startChar": 19,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "786f8ad7_5d07b27c",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-17T18:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e19caad_e9e2bbc2",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 90
+      },
+      "revId": "7e26d4a87e53a3231c66a57425f90eacd9ed9b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8e9ebd2_83b79973",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-09-17T13:40:45Z",
       "side": 1,
       "message": "\"given --analytics-id %q is not a measurement ID (should be like G-XXXXXX)\"",
+      "range": {
+        "startLine": 76,
+        "startChar": 27,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "7e26d4a87e53a3231c66a57425f90eacd9ed9b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aabf89f_3d770ecc",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-17T18:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8e9ebd2_83b79973",
       "range": {
         "startLine": 76,
         "startChar": 27,
