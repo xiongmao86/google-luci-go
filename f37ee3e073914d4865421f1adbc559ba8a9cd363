@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d7d58f_5d1f191f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-17T19:12:30Z",
+      "side": 1,
+      "message": "Please add it to this list https://chromium.googlesource.com/infra/luci/luci-go/+/9b134c9f1fff/server/server.go#84.",
+      "revId": "f37ee3e073914d4865421f1adbc559ba8a9cd363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7ae544_67d67173",
+        "filename": "server/analytics/gtag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-17T19:12:30Z",
+      "side": 1,
+      "message": "This is not correct, this first string is used as part of an URL inside a HTML attribute, not in Javascript.\n\nConsidering `measurementID` has already passed validation I think it\u0027s fine to remove template.JSEscapeString calls completely.",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "f37ee3e073914d4865421f1adbc559ba8a9cd363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8212c4b_f7f9bef0",
+        "filename": "server/analytics/gtag.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-17T19:12:30Z",
+      "side": 1,
+      "message": "nit: \n\n  v, _ :\u003d ctx.Value(\u0026ctxKey).(template.HTML)\n  return v",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 10
+      },
+      "revId": "f37ee3e073914d4865421f1adbc559ba8a9cd363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307bba16_e4b05137",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-17T19:12:30Z",
+      "side": 1,
+      "message": "nit:\n\n  errors.Reason(\"...\", m.opts.AnalyticsID).Err()\n  \nIt would capture the stack trace.\n\nAlso micro-nit:\n\n  if !Match() {\n    return nil, \u003cerror\u003e\n  }\n  return context.WithValue(...)\n  \n(in Go errors are usually checked first)",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 25
+      },
+      "revId": "f37ee3e073914d4865421f1adbc559ba8a9cd363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
