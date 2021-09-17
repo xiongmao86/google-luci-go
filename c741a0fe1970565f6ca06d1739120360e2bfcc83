@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7013871_17243d41",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-17T18:53:01Z",
+      "side": 1,
+      "message": "if the intention was to sure that the user hold the membership until the end of processing procedure for the request, then couldn\u0027t this be moved to L146, or defer?\n\nL79 also performs ds.Get()",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 17
+      },
+      "revId": "c741a0fe1970565f6ca06d1739120360e2bfcc83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
