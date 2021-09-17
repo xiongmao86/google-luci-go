@@ -12,6 +12,26 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+////////////////////////////////////////////////////////////////////////////////
+// Utility functions.
+
+// Root URL of this page.
+const GROUPS_ROOT_URL = '/auth/groups/';
+
+// Trims group description to fit single line.
+const trimGroupDescription = (desc) => {
+  'use strict';
+  if (desc == null) {
+    return '';
+  }
+  var firstLine = desc.split('\n')[0];
+  if (firstLine.length > 55) {
+    firstLine = firstLine.slice(0, 55) + '...';
+  }
+  return firstLine;
+}
+
+////////////////////////////////////////////////////////////////////////////////
 // GroupChooser is a scrollable list containing the auth service groups.
 class GroupChooser {
 
@@ -90,9 +110,16 @@ class GroupChooser {
     this.element.dispatchEvent(selectionChangedEvent);
   }
 
+  selectDefault() {
+    let elements = document.getElementsByClassName('list-group-item');
+    if (elements.length) {
+      this.setSelection(elements[0].dataset.groupName);
+    }
+  }
+
 }
 
-////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////
 // Common code for 'New group' and 'Edit group' forms.
 class GroupForm {
 
@@ -107,7 +134,7 @@ class GroupForm {
 
 }
 
-////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////
 // Form to view/edit existing groups.
 class EditGroupForm extends GroupForm {
 
@@ -123,6 +150,7 @@ class EditGroupForm extends GroupForm {
     var defer = api.groupRead(this.groupName);
     defer.then((response) => {
       this.buildForm(response);
+      setCurrentGroupInURL(this.groupName);
     });
     return defer;
   }
@@ -176,17 +204,35 @@ class EditGroupForm extends GroupForm {
 
 }
 
-// Trims group description to fit single line.
-const trimGroupDescription = (desc) => {
-  'use strict';
-  if (desc == null) {
-    return '';
+////////////////////////////////////////////////////////////////////////////////
+// Address bar manipulation (to put the currently selected group in URL).
+const initializeGroupInURL = () => {
+  let groupName = getCurrentGroupInURL() || common.getAnchor();
+  if (groupName) {
+    window.history.replaceState(
+      { 'group': groupName }, null, GROUPS_ROOT_URL + groupName);
   }
-  var firstLine = desc.split('\n')[0];
-  if (firstLine.length > 55) {
-    firstLine = firstLine.slice(0, 55) + '...';
+}
+
+const getCurrentGroupInURL = () => {
+  let p = window.location.pathname;
+  console.log(p);
+  if (p.startsWith(GROUPS_ROOT_URL)) {
+    return p.slice(GROUPS_ROOT_URL.length);
   }
-  return firstLine;
+  return '';
+}
+
+const setCurrentGroupInURL = (groupName) => {
+  if (getCurrentGroupInURL() !== groupName) {
+    console.log('Pushing to history', groupName);
+    window.history.pushState(
+      { 'group': groupName }, null, GROUPS_ROOT_URL + groupName);
+  }
+}
+
+const onCurrentGroupInURLChange = () => {
+
 }
 
 window.onload = () => {
@@ -206,5 +252,18 @@ window.onload = () => {
     }
   });
 
-  groupChooser.refetchGroups();
+  // Converts ".../groups#groupName" to ".../groups/groupName", to make sure
+  // old-style URLs still work.
+  initializeGroupInURL();
+
+  const jumpToCurrentGroup = (selectDefault) => {
+    let current = getCurrentGroupInURL();
+    if (selectDefault) {
+      groupChooser.selectDefault();
+    }
+  };
+
+  groupChooser.refetchGroups().then(() => {
+    jumpToCurrentGroup(true);
+  });
 };

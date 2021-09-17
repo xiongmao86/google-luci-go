@@ -8,7 +8,7 @@ var common = (function () {
   var exports = {};
 
   // Strips '<prefix>:' from a string if it starts with it.
-  exports.stripPrefix = function (prefix, str) {
+  exports.stripPrefix = (prefix, str) => {
     if (!str) {
       return '';
     }
@@ -17,6 +17,11 @@ var common = (function () {
     } else {
       return str;
     }
+  };
+
+  // Returns #anchor part of the current location.
+  exports.getAnchor = () => {
+    return window.location.hash.substring(1);
   };
 
   return exports;
