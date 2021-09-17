@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8664bc_9e67cf3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-17T20:33:28Z",
+      "side": 1,
+      "message": "I agree it\u0027s prettier, but I don\u0027t like the change:\n\non abbrev: This makes it harder to search for Runs and copy-pasta run IDs from this page.\non humanized time: again, makes it hard to copy-paste it and debug.\n\nPersonally, I\u0027d rather decrease font size of Run ID and add another column for relative (humanized) time, even though it\u0027d be clunkier overall.",
+      "revId": "2434a746328ecb115f170d4b8caae5bb5a6bdc13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "419d4b28_91d6a1b9",
