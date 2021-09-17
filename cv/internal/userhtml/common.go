@@ -22,6 +22,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/dustin/go-humanize"
+
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
@@ -73,6 +75,9 @@ func prepareTemplates(opts *server.Options, templatesPath string) *templates.Bun
 			"FmTime": func(ts time.Time) string {
 				return ts.UTC().Format("Mon Jan 2 15:04:05.000 MST 2006")
 			},
+			"FmTimeHuman": func(ts, now time.Time) string {
+				return humanize.RelTime(ts, now, "ago", "from now")
+			},
 			"Split": func(s string) []string {
 				return strings.Split(s, "\n")
 			},
@@ -106,6 +111,11 @@ func prepareTemplates(opts *server.Options, templatesPath string) *templates.Bun
 					return ""
 				}
 				return displayCLExternalID(changelist.ExternalID(eid))
+			},
+			"DisplayRunID": func(rID string) string {
+				parts := strings.Split(rID, "-")
+				beginning, end := parts[0], parts[2]
+				return fmt.Sprintf("%s-%s", beginning[5:10], end[0:4])
 			},
 			// Runlog specific, see run_details.go.
 			"LogTypeString": logTypeString,
