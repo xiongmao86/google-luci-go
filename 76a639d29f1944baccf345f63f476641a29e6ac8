@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8c21cef_c8637398",
+        "filename": "cv/internal/acls/legacystatus.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-19T16:09:56Z",
+      "side": 1,
+      "message": "Yes, they are chops-specicifc constants,\nbut no, they don\u0027t belong there, as this impl. detail of CV service during migration of cq status app. ie I expect to not see them here after 8 weeks.",
+      "parentUuid": "9d72f313_b8572ca6",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 61
+      },
+      "revId": "76a639d29f1944baccf345f63f476641a29e6ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83f6a23a_890494f7",
         "filename": "cv/internal/acls/legacystatus_test.go",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-17T23:14:38Z",
       "side": 1,
       "message": "what\u0027s the difference between the test cases?\n- without configured CQ Status\n- with misconfigured CQ status\n\nBoth tests set cfg.CqStatusHost \u003d \"\", but the rest are the same, except that the project names are different. Do the magic project names (\"misconfigured\" and \"no-legacy\") have special meaning?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 4
+      },
+      "revId": "76a639d29f1944baccf345f63f476641a29e6ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "003aa172_b060a028",
+        "filename": "cv/internal/acls/legacystatus_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-19T16:09:56Z",
+      "side": 1,
+      "message": "thanks! I forgot modify the host on L71. Done now.",
+      "parentUuid": "83f6a23a_890494f7",
       "range": {
         "startLine": 62,
         "startChar": 2,
