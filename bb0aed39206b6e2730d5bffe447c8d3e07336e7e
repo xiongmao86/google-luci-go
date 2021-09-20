@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "883520ad_93f1ded6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-20T02:42:57Z",
+      "side": 1,
+      "message": "Overall LGTM.\n\nBut I\u0027m not sure how I feel about dealing with page size here.\nThis is convenient, for sure. But it also significantly complicates the function\u0027s signature \u0026 implementation, and limits the usage of it.\n\nFrom the caller side, I feel something like\n```\n// Just by looking at the function calls, I can tell\n// 1. this is just encrypting/decrypting the page token\n// 2. there can\u0027t be any other side effect on res or req.\nres.NextPageToken \u003d EncryptString(ctx, kind, nextPageToken)\npageToken, err :\u003d DecryptString(ctx, kind, req.PageToken)\npageSize, err :\u003d GetPageSize(ctx, req.PageSize, defaultSize, maxSize)\n```\nwould be more straightforward than\n```\n// 1. It\u0027s unclear the res.NextPageToken is modified until I see the documentation or implementation\n// 2. Not strictly type checked at compile time.\n// 3. It\u0027s unclear whether there are other side effects on res/req when looking at the function calls (e.g. does it modify req.PageSize)?\npagination.EncryptString(ctx, kind, res, nextPageToken)\npageToken, pageSize, err :\u003d DecryptString(ctx, kind, req, defaultPageSize, maxPageSize)\n```",
+      "revId": "bb0aed39206b6e2730d5bffe447c8d3e07336e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b18420_18f89fae",
+        "filename": "common/proto/pagination/pagination.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-20T02:42:57Z",
+      "side": 1,
+      "message": "why do we need this case?\nwouldn\u0027t string(rawToken) return \"\" anyway when len(rawToken) \u003d\u003d\u003d 0?",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "bb0aed39206b6e2730d5bffe447c8d3e07336e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
