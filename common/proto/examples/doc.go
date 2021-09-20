@@ -15,5 +15,5 @@
 // Package examples shows how to design protos which adhere to the Google Cloud
 // API design guide.
 //
-// https://cloud.google.com/apis/design/
+// For more information, see AIP-158 https://google.aip.dev/158.
 package examples
