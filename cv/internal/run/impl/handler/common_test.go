@@ -37,10 +37,12 @@ import (
 	"go.chromium.org/luci/cv/internal/prjmanager/pmtest"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/bq"
+	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/pubsub"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/errors"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
@@ -185,11 +187,137 @@ type dependencies struct {
 	rm        *run.Notifier
 	clUpdater *clUpdaterMock
 }
+type testHandler struct {
+	inner Handler
+}
+
+func validateState(passed, initialCopy, result *state.RunState) {
+	switch {
+	case cvtesting.SafeShouldResemble(result, initialCopy) == "":
+		// no state change, doesn't matter whether shallow copy is created or not.
+		return
+	case passed == result:
+		So(errors.New("handler mutated the input state but doesn't create a shallow copy before mutation, diff:"+cvtesting.SafeShouldResemble(result, initialCopy)), ShouldBeNil)
+	case cvtesting.SafeShouldResemble(initialCopy, passed) != "":
+		So(errors.New("handler created a shallow copy but modifed addressable property in place; forgot to clone a proto? diff:"+cvtesting.SafeShouldResemble(initialCopy, passed)), ShouldBeNil)
+	}
+}
+
+func (t *testHandler) Start(ctx context.Context, rs *state.RunState) (*Result, error) {
+	initial := rs.DeepCopy()
+	res, err := t.inner.Start(ctx, rs)
+	if err != nil {
+		return nil, err
+	}
+	validateState(rs, initial, res.State)
+	return res, err
+}
+
+func (t *testHandler) Cancel(ctx context.Context, rs *state.RunState) (*Result, error) {
+	initial := rs.DeepCopy()
+	res, err := t.inner.Cancel(ctx, rs)
+	if err != nil {
+		return nil, err
+	}
+	validateState(rs, initial, res.State)
+	return res, err
+}
+
+func (t *testHandler) OnCLsUpdated(ctx context.Context, rs *state.RunState, cls common.CLIDs) (*Result, error) {
+	initial := rs.DeepCopy()
+	res, err := t.inner.OnCLsUpdated(ctx, rs, cls)
+	if err != nil {
+		return nil, err
+	}
+	validateState(rs, initial, res.State)
+	return res, err
+
+}
+
+func (t *testHandler) UpdateConfig(ctx context.Context, rs *state.RunState, ver string) (*Result, error) {
+	initial := rs.DeepCopy()
+	res, err := t.inner.UpdateConfig(ctx, rs, ver)
+	if err != nil {
+		return nil, err
+	}
+	validateState(rs, initial, res.State)
+	return res, err
+}
+
+func (t *testHandler) OnCQDTryjobsUpdated(ctx context.Context, rs *state.RunState) (*Result, error) {
+	initial := rs.DeepCopy()
+	res, err := t.inner.OnCQDTryjobsUpdated(ctx, rs)
+	if err != nil {
+		return nil, err
+	}
+	validateState(rs, initial, res.State)
+	return res, err
+}
+
+func (t *testHandler) OnCQDVerificationCompleted(ctx context.Context, rs *state.RunState) (*Result, error) {
+	initial := rs.DeepCopy()
+	res, err := t.inner.OnCQDVerificationCompleted(ctx, rs)
+	if err != nil {
+		return nil, err
+	}
+	validateState(rs, initial, res.State)
+	return res, err
+
+}
+
+func (t *testHandler) OnReadyForSubmission(ctx context.Context, rs *state.RunState) (*Result, error) {
+	initial := rs.DeepCopy()
+	res, err := t.inner.OnReadyForSubmission(ctx, rs)
+	if err != nil {
+		return nil, err
+	}
+	validateState(rs, initial, res.State)
+	return res, err
+}
+
+func (t *testHandler) OnCLSubmitted(ctx context.Context, rs *state.RunState, cls common.CLIDs) (*Result, error) {
+	initial := rs.DeepCopy()
+	res, err := t.inner.OnCLSubmitted(ctx, rs, cls)
+	if err != nil {
+		return nil, err
+	}
+	validateState(rs, initial, res.State)
+	return res, err
+}
+
+func (t *testHandler) OnSubmissionCompleted(ctx context.Context, rs *state.RunState, sc *eventpb.SubmissionCompleted) (*Result, error) {
+	initial := rs.DeepCopy()
+	res, err := t.inner.OnSubmissionCompleted(ctx, rs, sc)
+	if err != nil {
+		return nil, err
+	}
+	validateState(rs, initial, res.State)
+	return res, err
+}
+
+func (t *testHandler) TryResumeSubmission(ctx context.Context, rs *state.RunState) (*Result, error) {
+	initial := rs.DeepCopy()
+	res, err := t.inner.TryResumeSubmission(ctx, rs)
+	if err != nil {
+		return nil, err
+	}
+	validateState(rs, initial, res.State)
+	return res, err
+}
+
+func (t *testHandler) Poke(ctx context.Context, rs *state.RunState) (*Result, error) {
+	initial := rs.DeepCopy()
+	res, err := t.inner.Poke(ctx, rs)
+	if err != nil {
+		return nil, err
+	}
+	validateState(rs, initial, res.State)
+	return res, err
+}
 
 func makeTestHandler(ct *cvtesting.Test) (Handler, dependencies) {
-	// TODO(yiwzhang): add a wrapper around handler to ensure runState is not
-	// accidentally modified in place.
-	return makeImpl(ct)
+	handler, dependencies := makeImpl(ct)
+	return &testHandler{inner: handler}, dependencies
 }
 
 // makeImpl should only be used to test common functions. For testing handler,
