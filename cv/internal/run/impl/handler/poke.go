@@ -20,6 +20,7 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/run"
@@ -35,6 +36,7 @@ const (
 func (impl *Impl) Poke(ctx context.Context, rs *state.RunState) (*Result, error) {
 	if shouldCheckTree(ctx, rs.Status, rs.Submission) {
 		rs = rs.ShallowCopy()
+		rs.Submission = proto.Clone(rs.Submission).(*run.Submission)
 		switch open, err := rs.CheckTree(ctx, impl.TreeClient); {
 		case err != nil:
 			return nil, err
