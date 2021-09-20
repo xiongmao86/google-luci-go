@@ -22,6 +22,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/dustin/go-humanize"
+
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
@@ -71,7 +73,13 @@ func prepareTemplates(opts *server.Options, templatesPath string) *templates.Bun
 		DefaultTemplate: "base",
 		FuncMap: template.FuncMap{
 			"FmTime": func(ts time.Time) string {
-				return ts.UTC().Format("Mon Jan 2 15:04:05.000 MST 2006")
+				return ts.UTC().Format("2006-01-02 03:04:05 PM (MST)")
+			},
+			"FmTimeHuman": func(ts, now time.Time) template.HTML {
+				// Format the timestamp like above, but make it show relative time on hover.
+				displayTime := ts.UTC().Format("2006-01-02 03:04:05 PM (MST)")
+				hoverTime := humanize.RelTime(ts, now, "ago", "from now")
+				return template.HTML(fmt.Sprintf(`<span title="%s">%s</span>`, hoverTime, displayTime))
 			},
 			"Split": func(s string) []string {
 				return strings.Split(s, "\n")
@@ -106,6 +114,13 @@ func prepareTemplates(opts *server.Options, templatesPath string) *templates.Bun
 					return ""
 				}
 				return displayCLExternalID(changelist.ExternalID(eid))
+			},
+			"DisplayRunID": func(rID string) template.HTML {
+				// Highlight the human-distinguishable part of the runID
+				// without affecting the ability to copy the full ID.
+				beginning, middle, end := rID[:5], rID[5:10], rID[10:]
+				return template.HTML(
+					fmt.Sprintf(`<span style="font-weight:lighter;">%s<span style="font-weight:normal;">%s</span>%s</span>`, beginning, middle, end))
 			},
 			// Runlog specific, see run_details.go.
 			"LogTypeString": logTypeString,

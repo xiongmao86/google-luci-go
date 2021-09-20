@@ -232,7 +232,7 @@ div.clickable {
     <thead>
       <tr>
         <th style="width: 10%;">PROJECT</th>
-        <th style="width: 25%;">ID</th>
+        <th style="width: 10%;">ID (abbr.)</th>
         <th style="width: 10%;">MODE</th>
         <th style="width: 10%;">STATUS</th>
         <th>&nbsp;</th>
@@ -243,7 +243,7 @@ div.clickable {
       <td><a href="/ui/recents/{{index (SplitSlash .Id) 0}}">
         {{index (SplitSlash .Id) 0}}
       </a></td>
-      <td><b>{{index (SplitSlash .Id) 1}}</b></td>
+      <td><b>{{DisplayRunID (index (SplitSlash .Id) 1)}}</b></td>
       <td>{{.Mode}}</td>
       <td>{{.Status}}</td>
       <td>
