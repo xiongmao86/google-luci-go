@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c30bc15_eb62b1c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-20T17:48:42Z",
+      "side": 1,
+      "message": "This is a great feedback, thank you!\n\nOverall, I agree with your assessment: my API is less boilerplaty, but more magical s.t. requires consulting documentation. The only thing I disagree is with\n\n \u003e  2. Not strictly type checked at compile time.\n\nbecause proto.Message + GetNextPageToken is actually a compile time check, which pretty much guarantees that .NextPageToken exists.\n\n\n\nAll this said, my final vision was to provide datastore-specific code to generalize what smut@ made in common/proto/pager but which decrypts/encrypts on the fly. \n\nSimilarly, for CV, I have a need to have protos as cursors, for which I can provide via dedicated EncodeProto and DecodeProto API.\n\nSo, my take away so far is that I can provide two separate APIs for validating page size and separate page tokens, and then very high level magic API similar to smut@\u0027s common/proto/pager which does everything except construct DS query.\n\n(fwiw, separate APis is actually what I currently have in CV https://pkg.go.dev/go.chromium.org/luci/cv/internal/rpc/pagination, it\u0027s only missing encryption)\n\nI\u0027ll wait for hear what others think.",
+      "parentUuid": "883520ad_93f1ded6",
+      "revId": "bb0aed39206b6e2730d5bffe447c8d3e07336e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90b18420_18f89fae",
         "filename": "common/proto/pagination/pagination.go",
         "patchSetId": 3
