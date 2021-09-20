@@ -52,6 +52,24 @@
       "parentUuid": "6a6c1fa1_9796cade",
       "revId": "cf62fb32ca807957939f09dd9170b6f4ac2aa6aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a70fa234_2476d471",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-09-20T01:33:10Z",
+      "side": 1,
+      "message": "Runtime info is used to verify the cached env (which use hashed binary + path as hash key) matching the env required (see: https://source.chromium.org/chromium/_/chromium/infra/luci/luci-go/+/1b24f3ea083f9191b3a5a23c60b48a100da6c3e5:vpython/venv/venv.go;l\u003d457;drc\u003da4ac53e8dd44d6491b8b9d1fe042462ec6576cd5). If we use hashed binary + path to cache runtime info, the verification will pass in any case and doesn\u0027t check anything.",
+      "parentUuid": "cf7ff190_8b2e9baa",
+      "revId": "cf62fb32ca807957939f09dd9170b6f4ac2aa6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
