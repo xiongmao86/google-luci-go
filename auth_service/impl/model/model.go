@@ -200,3 +200,15 @@ func (group *AuthGroup) ToProto() *rpcpb.AuthGroup {
 		CreatedBy:   group.CreatedBy,
 	}
 }
+
+// ToProto converts the AuthIPAllowlist entity to the protobuffer
+// equivalent.
+func (allowlist *AuthIPAllowlist) ToProto() *rpcpb.AuthIPAllowlist {
+	return &rpcpb.AuthIPAllowlist{
+		Name:        allowlist.ID,
+		Subnets:     allowlist.Subnets,
+		Description: allowlist.Description,
+		CreatedTs:   timestamppb.New(allowlist.CreatedTS),
+		CreatedBy:   allowlist.CreatedBy,
+	}
+}
