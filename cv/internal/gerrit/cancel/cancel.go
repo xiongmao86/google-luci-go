@@ -74,13 +74,6 @@ const (
 	VOTERS Notify = 4
 )
 
-func (notify Notify) validate() error {
-	if (notify&VOTERS == VOTERS || notify&REVIEWERS == REVIEWERS) && notify&OWNER != OWNER {
-		return errors.New("must notify OWNER when notifying REVIEWERS or VOTERS")
-	}
-	return nil
-}
-
 func (notify Notify) toGerritNotify(voterAccounts []int64) (n gerritpb.Notify, nd *gerritpb.NotifyDetails) {
 	n = gerritpb.Notify_NOTIFY_NONE
 	if len(voterAccounts) > 0 && notify&VOTERS == VOTERS {
@@ -104,6 +97,78 @@ func (notify Notify) toGerritNotify(voterAccounts []int64) (n gerritpb.Notify, n
 	return
 }
 
+// NotifyWithAttention defines whom to notify, and whom to add in and remove from
+// the attention set.
+type NotifyWithAttention struct {
+	Notify              Notify
+	AddToAttention      Notify
+	RemoveFromAttention Notify
+}
+
+func (na NotifyWithAttention) validate() error {
+	switch {
+	// OWNER is always added to the attention set when someone replies
+	// on the change, including the message posted by CV.
+	//
+	// Currently, there is no use case where the owner should be removed
+	// from the attention set. Therefore, this simply disallows OWNER
+	// to be set in RemoveFromAttention. If such a need is added, toGerritPBs()
+	// needs to be rewritten, and `ignore_automatic_attention_set_rules` should
+	// be set in the SetReview request.
+	case na.RemoveFromAttention&OWNER != 0:
+		return errors.New("owner cannot be removed from the attention set")
+
+	// SetReview allows a user to be specified in both add_to_attention_set,
+	// and remove_from_attention_set. If so, the user is added to the attention
+	// set.
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#set-review
+	//
+	// That said, To avoid confusion, this returns an error.
+	case na.AddToAttention == NONE, na.RemoveFromAttention == NONE:
+		return nil
+	case na.AddToAttention&na.RemoveFromAttention != 0:
+		return errors.New("duplicates in AddToAttention(%d) and RemoveFromAttention(%d)")
+	}
+	return nil
+}
+
+func (na NotifyWithAttention) toGerritPBs(reviewers []int64, voters []int64) (n gerritpb.Notify, nd *gerritpb.NotifyDetails, add, remove []*gerritpb.AttentionSetInput) {
+	n, nd = na.Notify.toGerritNotify(voters)
+
+	// There is no reason for checcking OWNER in the attention sets, as
+	// owner is always added in and cannot be removed from the attention set.
+	// Find the comment in `NotifyWithAttention.validate` for more details.
+
+	// Reviewers already include voters. Therefore, voters are added
+	// only if VOTERS is set w/o REVIEWERS.
+	if na.AddToAttention&REVIEWERS != 0 {
+		add = make([]*gerritpb.AttentionSetInput, len(reviewers))
+		for i, r := range reviewers {
+			// The accountID supports various formats, including
+			// a bare account ID, email, full-name, and others.
+			add[i].User = fmt.Sprintf("%d", r)
+		}
+	} else if na.AddToAttention&VOTERS != 0 {
+		add = make([]*gerritpb.AttentionSetInput, len(voters))
+		for i, v := range voters {
+			add[i].User = fmt.Sprintf("%d", v)
+		}
+	}
+
+	if na.RemoveFromAttention&REVIEWERS != 0 {
+		remove = make([]*gerritpb.AttentionSetInput, len(reviewers))
+		for i, r := range reviewers {
+			remove[i].User = fmt.Sprintf("%d", r)
+		}
+	} else if na.RemoveFromAttention&VOTERS != 0 {
+		remove = make([]*gerritpb.AttentionSetInput, len(voters))
+		for i, v := range voters {
+			remove[i].User = fmt.Sprintf("%d", v)
+		}
+	}
+	return
+}
+
 // Input contains info to cancel triggers of Run on a CL.
 type Input struct {
 	// CL is a Gerrit CL entity.
@@ -123,10 +188,13 @@ type Input struct {
 	Message string
 	// Requester describes the caller (e.g. Project Manager, Run Manager).
 	Requester string
-	// Notify describes whom to notify regarding the cancellation.
+	// Notify describes whom to notify, and whom to add/remove in/from
+	// the attention set for the cancellation.
 	//
-	// Example: OWNER|REVIEWERS|VOTERS
-	Notify Notify
+	// Example:
+	// Notify: OWNER
+	// AddToAttention: REVIEWERS
+	Notify NotifyWithAttention
 	// LeaseDuration is how long a lease will be held for this cancellation.
 	//
 	// If the passed context has a closer deadline, uses that deadline as lease
@@ -358,7 +426,7 @@ func (c *change) recordVotesToRemove(label string, ci *gerritpb.ChangeInfo) {
 	}
 }
 
-func (c *change) sortedAccountIDs() []int64 {
+func (c *change) sortedVoterAccountIDs() []int64 {
 	ids := make([]int64, 0, len(c.votesToRemove))
 	for id := range c.votesToRemove {
 		ids = append(ids, id)
@@ -367,16 +435,38 @@ func (c *change) sortedAccountIDs() []int64 {
 	return ids
 }
 
-func (c *change) removeVotesAndPostMsg(ctx context.Context, ci *gerritpb.ChangeInfo, t *run.Trigger, msg string, notify Notify) error {
-	accounts := c.sortedAccountIDs()
+func (c *change) sortedReviewerAccountIDs(ci *gerritpb.ChangeInfo) []int64 {
+	rsm := ci.GetReviewers()
+	if rsm == nil {
+		return nil
+	}
+	// In gerritpb.ReviewerStatusMap,
+	// - the reviewer(s) are who have voted, and
+	// - cc(s) are who have not voted yet.
+	//
+	// However, both are considered as Notify.REVIEWERS.
+	ids := make([]int64, 0, len(rsm.Reviewers)+len(rsm.Ccs))
+	for _, acc := range rsm.Reviewers {
+		ids = append(ids, acc.GetAccountId())
+	}
+	for _, acc := range rsm.Ccs {
+		ids = append(ids, acc.GetAccountId())
+	}
+	sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
+	return ids
+}
+
+func (c *change) removeVotesAndPostMsg(ctx context.Context, ci *gerritpb.ChangeInfo, t *run.Trigger, msg string, na NotifyWithAttention) error {
+	voters := c.sortedVoterAccountIDs()
+	reviewers := c.sortedReviewerAccountIDs(ci)
 	var nonTriggeringVotesRemovalErrs errors.MultiError
 	needRemoveTriggerVote := false
-	for _, accountID := range accounts {
-		if accountID == t.GetGerritAccountId() {
+	for _, voter := range voters {
+		if voter == t.GetGerritAccountId() {
 			needRemoveTriggerVote = true
 			continue
 		}
-		if err := c.removeVote(ctx, accountID, "", gerritpb.Notify_NOTIFY_NONE, nil); err != nil {
+		if err := c.removeVote(ctx, voter, "", gerritpb.Notify_NOTIFY_NONE, nil, nil, nil); err != nil {
 			nonTriggeringVotesRemovalErrs = append(nonTriggeringVotesRemovalErrs, err)
 		}
 	}
@@ -389,16 +479,16 @@ func (c *change) removeVotesAndPostMsg(ctx context.Context, ci *gerritpb.ChangeI
 
 	if needRemoveTriggerVote {
 		// Remove the triggering vote last.
-		if err := c.removeVote(ctx, t.GetGerritAccountId(), "", gerritpb.Notify_NOTIFY_NONE, nil); err != nil {
+		if err := c.removeVote(ctx, t.GetGerritAccountId(), "", gerritpb.Notify_NOTIFY_NONE, nil, nil, nil); err != nil {
 			return err
 		}
 	}
 
-	n, nd := notify.toGerritNotify(accounts)
-	return c.postGerritMsg(ctx, ci, msg, t, n, nd)
+	n, nd, addAtt, rmAtt := na.toGerritPBs(reviewers, voters)
+	return c.postGerritMsg(ctx, ci, msg, t, n, nd, addAtt, rmAtt)
 }
 
-func (c *change) removeVote(ctx context.Context, accountID int64, msg string, n gerritpb.Notify, nd *gerritpb.NotifyDetails) error {
+func (c *change) removeVote(ctx context.Context, accountID int64, msg string, n gerritpb.Notify, nd *gerritpb.NotifyDetails, addAtt, rmAtt []*gerritpb.AttentionSetInput) error {
 	_, err := c.gc.SetReview(ctx, &gerritpb.SetReviewRequest{
 		Number:     c.Number,
 		Project:    c.Project,
@@ -408,15 +498,17 @@ func (c *change) removeVote(ctx context.Context, accountID int64, msg string, n 
 		// TODO(yiwzhang): implement subtag like "autogenerated:cv~dry-run" if
 		// we want to display more than one message from CV in Gerrit UI.
 		// Gerrit will show the latest message for each unique tag.
-		Tag:           "autogenerated:cv",
-		Notify:        n,
-		NotifyDetails: nd,
-		OnBehalfOf:    accountID,
+		Tag:                    "autogenerated:cv",
+		Notify:                 n,
+		NotifyDetails:          nd,
+		OnBehalfOf:             accountID,
+		AddToAttentionSet:      addAtt,
+		RemoveFromAttentionSet: rmAtt,
 	})
 	return c.annotateGerritErr(ctx, err, "remove vote")
 }
 
-func (c *change) postCancelMessage(ctx context.Context, ci *gerritpb.ChangeInfo, msg string, t *run.Trigger, runCLExternalIDs []changelist.ExternalID, notify Notify) (err error) {
+func (c *change) postCancelMessage(ctx context.Context, ci *gerritpb.ChangeInfo, msg string, t *run.Trigger, runCLExternalIDs []changelist.ExternalID, na NotifyWithAttention) (err error) {
 	bd := botdata.BotData{
 		Action:      botdata.Cancel,
 		TriggeredAt: t.GetTime().AsTime(),
@@ -432,14 +524,14 @@ func (c *change) postCancelMessage(ctx context.Context, ci *gerritpb.ChangeInfo,
 	if msg, err = botdata.Append(msg, bd); err != nil {
 		return err
 	}
-	n, nd := notify.toGerritNotify(c.sortedAccountIDs())
-	return c.postGerritMsg(ctx, ci, msg, t, n, nd)
+	n, nd, addAtt, rmAtt := na.toGerritPBs(c.sortedReviewerAccountIDs(ci), c.sortedVoterAccountIDs())
+	return c.postGerritMsg(ctx, ci, msg, t, n, nd, addAtt, rmAtt)
 }
 
 // postGerritMsg posts the given message to Gerrit.
 //
 // Skips if duplicate message is found after triggering time.
-func (c *change) postGerritMsg(ctx context.Context, ci *gerritpb.ChangeInfo, msg string, t *run.Trigger, n gerritpb.Notify, nd *gerritpb.NotifyDetails) (err error) {
+func (c *change) postGerritMsg(ctx context.Context, ci *gerritpb.ChangeInfo, msg string, t *run.Trigger, n gerritpb.Notify, nd *gerritpb.NotifyDetails, addAtt, rmAtt []*gerritpb.AttentionSetInput) (err error) {
 	for _, m := range ci.GetMessages() {
 		switch {
 		case m.GetDate().AsTime().Before(t.GetTime().AsTime()):
@@ -449,13 +541,15 @@ func (c *change) postGerritMsg(ctx context.Context, ci *gerritpb.ChangeInfo, msg
 	}
 
 	_, err = c.gc.SetReview(ctx, &gerritpb.SetReviewRequest{
-		Number:        c.Number,
-		Project:       c.Project,
-		RevisionId:    ci.GetCurrentRevision(),
-		Message:       gerrit.TruncateMessage(msg),
-		Tag:           "autogenerated:cv",
-		Notify:        n,
-		NotifyDetails: nd,
+		Number:                 c.Number,
+		Project:                c.Project,
+		RevisionId:             ci.GetCurrentRevision(),
+		Message:                gerrit.TruncateMessage(msg),
+		Tag:                    "autogenerated:cv",
+		Notify:                 n,
+		NotifyDetails:          nd,
+		AddToAttentionSet:      addAtt,
+		RemoveFromAttentionSet: rmAtt,
 	})
 	return c.annotateGerritErr(ctx, err, "post message")
 }
