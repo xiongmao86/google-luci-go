@@ -16,6 +16,23 @@
       "message": "i love this, esp. Noop, Default, Hardcoded",
       "revId": "882b74b295a78a3662289ea60062f1b500640f96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6d300d_42c76b93",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-21T23:18:57Z",
+      "side": 1,
+      "message": "should this error if `buildMask` is supplied in the meantime?",
+      "revId": "882b74b295a78a3662289ea60062f1b500640f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
