@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0567ebb2_f14f9d98",
+        "filename": "auth_service/api/rpcpb/allowlists.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-21T19:55:31Z",
+      "side": 1,
+      "message": "just Allowlist",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "c9347c8aa1087648a8e263989722a64f2d141e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2406225_42dd9548",
+        "filename": "auth_service/impl/acl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-21T19:55:31Z",
+      "side": 1,
+      "message": "nit: move it right after auth.service.Groups, since they are logically related",
+      "revId": "c9347c8aa1087648a8e263989722a64f2d141e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
