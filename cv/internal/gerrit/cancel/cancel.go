@@ -58,9 +58,6 @@ var ErrPermanentTag = errors.BoolTag{
 }
 
 // Notify defines whom to notify for the cancellation.
-//
-// Note: REVIEWERS or VOTERS must be used together with OWNERS.
-// TODO(yiwzhang): Remove this restriction if necessary.
 type Notify int32
 
 const (
@@ -75,9 +72,7 @@ const (
 )
 
 func (notify Notify) validate() error {
-	if (notify&VOTERS == VOTERS || notify&REVIEWERS == REVIEWERS) && notify&OWNER != OWNER {
-		return errors.New("must notify OWNER when notifying REVIEWERS or VOTERS")
-	}
+	// TODO(ddoman): remove this function
 	return nil
 }
 
@@ -100,6 +95,78 @@ func (notify Notify) toGerritNotify(voterAccounts []int64) (n gerritpb.Notify, n
 		n = gerritpb.Notify_NOTIFY_OWNER_REVIEWERS
 	case notify&OWNER == OWNER:
 		n = gerritpb.Notify_NOTIFY_OWNER
+	}
+	return
+}
+
+// NotifyWithAttention defines whom to notify, and whom to add in and remove from
+// the attention set.
+type NotifyWithAttention struct {
+	Notify              Notify
+	AddToAttention      Notify
+	RemoveFromAttention Notify
+}
+
+func (na NotifyWithAttention) validate() error {
+	switch {
+	// OWNER is always added to the attention set when someone replies
+	// on the change, including the message posted by CV.
+	//
+	// Currently, there is no use case where the owner should be removed
+	// from the attention set. Therefore, this simply disallows OWNER
+	// to be set in RemoveFromAttention. If such a need is added, toGerritPBs()
+	// needs to be rewritten, and `ignore_automatic_attention_set_rules` should
+	// be set in the SetReview request.
+	case na.RemoveFromAttention&OWNER != 0:
+		return errors.New("owner cannot be removed from the attention set")
+
+	// SetReview allows a user to be specified in both add_to_attention_set,
+	// and remove_from_attention_set. If so, the user is added to the attention
+	// set.
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#set-review
+	//
+	// That said, To avoid confusion, this returns an error.
+	case na.AddToAttention == NONE, na.RemoveFromAttention == NONE:
+		return nil
+	case na.AddToAttention&na.RemoveFromAttention != 0:
+		return errors.New("duplicates in AddToAttention(%d) and RemoveFromAttention(%d)")
+	}
+	return nil
+}
+
+func (na NotifyWithAttention) toGerritPBs(reviewers []int64, voters []int64) (n gerritpb.Notify, nd *gerritpb.NotifyDetails, add, remove []*gerritpb.AttentionSetInput) {
+	n, nd = na.Notify.toGerritNotify(voters)
+
+	// There is no reason for checcking OWNER in the attention sets, as
+	// owner is always added in and cannot be removed from the attention set.
+	// Find the comment in `NotifyWithAttention.validate` for more details.
+
+	// Reviewers already include voters. Therefore, voters are added
+	// only if VOTERS is set w/o REVIEWERS.
+	if na.AddToAttention&REVIEWERS != 0 {
+		add = make([]*gerritpb.AttentionSetInput, len(reviewers))
+		for i, r := range reviewers {
+			// The accountID supports various formats, including
+			// a bare account ID, email, full-name, and others.
+			add[i].User = fmt.Sprintf("%d", r)
+		}
+	} else if na.AddToAttention&VOTERS != 0 {
+		add = make([]*gerritpb.AttentionSetInput, len(voters))
+		for i, v := range voters {
+			add[i].User = fmt.Sprintf("%d", v)
+		}
+	}
+
+	if na.RemoveFromAttention&REVIEWERS != 0 {
+		remove = make([]*gerritpb.AttentionSetInput, len(reviewers))
+		for i, r := range reviewers {
+			remove[i].User = fmt.Sprintf("%d", r)
+		}
+	} else if na.RemoveFromAttention&VOTERS != 0 {
+		remove = make([]*gerritpb.AttentionSetInput, len(voters))
+		for i, v := range voters {
+			remove[i].User = fmt.Sprintf("%d", v)
+		}
 	}
 	return
 }
@@ -358,7 +425,7 @@ func (c *change) recordVotesToRemove(label string, ci *gerritpb.ChangeInfo) {
 	}
 }
 
-func (c *change) sortedAccountIDs() []int64 {
+func (c *change) sortedVoterAccountIDs() []int64 {
 	ids := make([]int64, 0, len(c.votesToRemove))
 	for id := range c.votesToRemove {
 		ids = append(ids, id)
@@ -367,8 +434,26 @@ func (c *change) sortedAccountIDs() []int64 {
 	return ids
 }
 
+func (c *change) sortedReviewerAccountIDs(ci *gerritpb.ChangeInfo) []int64 {
+	rsm := ci.GetReviewers()
+	// In gerritpb.ReviewerStatusMap,
+	// - the reviewer(s) are who have voted, and
+	// - cc(s) are who have not voted yet.
+	//
+	// However, both are considered as Notify.REVIEWERS.
+	ids := make([]int64, 0, len(rsm.Reviewers)+len(rsm.Ccs))
+	for _, acc := range rsm.Reviewers {
+		ids = append(ids, acc.GetAccountId())
+	}
+	for _, acc := range rsm.Ccs {
+		ids = append(ids, acc.GetAccountId())
+	}
+	sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
+	return ids
+}
+
 func (c *change) removeVotesAndPostMsg(ctx context.Context, ci *gerritpb.ChangeInfo, t *run.Trigger, msg string, notify Notify) error {
-	accounts := c.sortedAccountIDs()
+	accounts := c.sortedVoterAccountIDs()
 	var nonTriggeringVotesRemovalErrs errors.MultiError
 	needRemoveTriggerVote := false
 	for _, accountID := range accounts {
@@ -432,7 +517,7 @@ func (c *change) postCancelMessage(ctx context.Context, ci *gerritpb.ChangeInfo,
 	if msg, err = botdata.Append(msg, bd); err != nil {
 		return err
 	}
-	n, nd := notify.toGerritNotify(c.sortedAccountIDs())
+	n, nd := notify.toGerritNotify(c.sortedVoterAccountIDs())
 	return c.postGerritMsg(ctx, ci, msg, t, n, nd)
 }
 
