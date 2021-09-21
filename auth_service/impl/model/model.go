@@ -112,11 +112,11 @@ type AuthIPAllowlist struct {
 	// to include modification details related to this entity.
 	AuthVersionedEntityMixin
 
-	Kind string `gae:"$kind,AuthIPWhitelist"`
-	ID   string `gae:"$id"`
-
 	// Parent is AuthGlobalConfig.
 	Parent *datastore.Key `gae:"$parent"`
+
+	Kind string `gae:"$kind,AuthIPWhitelist"`
+	ID   string `gae:"$id"`
 
 	// Subnets is the list of subnets for this allowlist.
 	Subnets []string `gae:"subnets"`
@@ -170,9 +170,6 @@ func GetAllAuthGroups(ctx context.Context) ([]*AuthGroup, error) {
 }
 
 // GetAuthIPAllowlist gets the AuthIPAllowlist with the given allowlist name.
-//
-// Returns datastore.ErrNoSuchEntity if the allowlist given is not present.
-// Returns an annotated error for other errors.
 func GetAuthIPAllowlist(ctx context.Context, allowlistName string) (*AuthIPAllowlist, error) {
 	authIPAllowlist := &AuthIPAllowlist{
 		ID:     allowlistName,
@@ -201,5 +198,17 @@ func (group *AuthGroup) ToProto() *rpcpb.AuthGroup {
 		Owners:      group.Owners,
 		CreatedTs:   timestamppb.New(group.CreatedTS),
 		CreatedBy:   group.CreatedBy,
+	}
+}
+
+// ToProto converts the AuthIPAllowlist entity to the protobuffer
+// equivalent.
+func (allowlist *AuthIPAllowlist) ToProto() *rpcpb.AuthIPAllowlist {
+	return &rpcpb.AuthIPAllowlist{
+		Name:        allowlist.ID,
+		Subnets:     allowlist.Subnets,
+		Description: allowlist.Description,
+		CreatedTs:   timestamppb.New(allowlist.CreatedTS),
+		CreatedBy:   allowlist.CreatedBy,
 	}
 }
