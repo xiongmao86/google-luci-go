@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b91e3a83_d148b5e3",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-21T23:12:36Z",
+      "side": 1,
+      "message": "i love this, esp. Noop, Default, Hardcoded",
+      "revId": "882b74b295a78a3662289ea60062f1b500640f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
