@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd127c5_085cbda1",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-21T17:01:47Z",
+      "side": 1,
+      "message": "I put AuthIPWhitelist instead of AuthIPAllowlist here since that\u0027s how it\u0027s stored in datastore. Thoughts?",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "046701274d8b075c9825a6592240c2748cc51a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
