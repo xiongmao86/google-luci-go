@@ -89,12 +89,15 @@ func TestCancel(t *testing.T) {
 		})
 
 		input := Input{
-			CL:            cl,
-			ConfigGroups:  []*prjcfg.ConfigGroup{{}},
-			LUCIProject:   lProject,
-			Message:       "Full Run has passed",
-			Requester:     "test",
-			Notify:        OWNER | VOTERS,
+			CL:           cl,
+			ConfigGroups: []*prjcfg.ConfigGroup{{}},
+			LUCIProject:  lProject,
+			Message:      "Full Run has passed",
+			Requester:    "test",
+			Notify: NotifyWithAttention{
+				Notify:         OWNER | VOTERS,
+				AddToAttention: REVIEWERS,
+			},
 			LeaseDuration: 30 * time.Second,
 			RunCLExternalIDs: []changelist.ExternalID{
 				changelist.MustGobID(gHost, int64(10002)),
