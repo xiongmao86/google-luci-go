@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a9d1aa6_3037ff84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-09-21T22:12:44Z",
+      "side": 1,
+      "message": "In case they change it again, I don\u0027t know. Might as well add it. This is the actual name of the quota, it\u0027s given in quotes in the error message like this:\n\u0027Queries per user per 100 seconds\u0027\nSo I added it (but without the single quotes since they could also double quote it or whatever in the future).",
+      "revId": "6b7f50945fbb874053a8a63db92911a6693e1c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
