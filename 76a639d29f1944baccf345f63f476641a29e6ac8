@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ca7176_9f7e4172",
+        "filename": "cv/internal/acls/legacystatus.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-21T23:38:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a8c21cef_c8637398",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 61
+      },
+      "revId": "76a639d29f1944baccf345f63f476641a29e6ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83f6a23a_890494f7",

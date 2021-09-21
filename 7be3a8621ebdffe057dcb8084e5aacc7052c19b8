@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03aab207_bf921d84",
+        "filename": "cv/internal/acls/legacystatus.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-21T23:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e7bd32b_0161ec05",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "7be3a8621ebdffe057dcb8084e5aacc7052c19b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8078f16_39f39ef7",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-21T00:57:40Z",
       "side": 1,
       "message": "Why do we need a run, shouldn\u0027t the project be enough?\n\nIf it\u0027s a matter of having the signature unaltered once full acls are implemented, then the function name wouldn\u0027t make sense.",
+      "range": {
+        "startLine": 46,
+        "startChar": 51,
+        "endLine": 46,
+        "endChar": 62
+      },
+      "revId": "7be3a8621ebdffe057dcb8084e5aacc7052c19b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6887838f_da487c86",
+        "filename": "cv/internal/acls/legacystatus.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-21T23:38:52Z",
+      "side": 1,
+      "message": "Good question, and yes you got the entire nuance right.\nI agree the func name won\u0027t make sense, but I thought that\u0027s more correct to keep ACLs per Run. If possible, we\u0027d perhaps rename func in the future, and if not, this signature is easier to copy-pasta.\n\nI can follow up on just taking project if you feel strongly about it.",
+      "parentUuid": "e8078f16_39f39ef7",
       "range": {
         "startLine": 46,
         "startChar": 51,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e3779d_a5192739",
+        "filename": "cv/internal/acls/legacystatus.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-21T23:38:52Z",
+      "side": 1,
+      "message": "Oh, yes, you are exactly right!\n\nFYI Roberto\u0026Scott: thanks to cloud error reporting, Most logging.Error in CV result in an email sent to chrome-infra-cq-alerts@",
+      "parentUuid": "9a3ab0ae_84846559",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "7be3a8621ebdffe057dcb8084e5aacc7052c19b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dbf04da_4f4bc8f6",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-21T00:01:56Z",
       "side": 1,
       "message": "separate block",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "7be3a8621ebdffe057dcb8084e5aacc7052c19b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bf9409_83c1098d",
+        "filename": "cv/internal/acls/legacystatus_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-21T23:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dbf04da_4f4bc8f6",
       "range": {
         "startLine": 21,
         "startChar": 0,
