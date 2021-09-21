@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "2ed82b728b0449243349032706e2d349861bea79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42abfdd7_872e3bb8",
+        "filename": "cv/internal/run/impl/handler/common_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-21T20:09:16Z",
+      "side": 1,
+      "message": "move up",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "2ed82b728b0449243349032706e2d349861bea79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a219a32_5b65dd88",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-21T20:09:16Z",
+      "side": 1,
+      "message": "This doesn\u0027t use anything private to this package, why can\u0027t it be implemented privately in the handler package, or even the test file itself?",
+      "range": {
+        "startLine": 63,
+        "startChar": 35,
+        "endLine": 63,
+        "endChar": 68
+      },
+      "revId": "2ed82b728b0449243349032706e2d349861bea79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
