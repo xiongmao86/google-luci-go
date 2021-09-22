@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64bd185_71424fcf",
+        "filename": "cv/internal/run/impl/handler/common_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T20:48:46Z",
+      "side": 1,
+      "message": "I really like this. I should do the same for prjmanager!",
+      "parentUuid": "ece74abd_a5e32f1e",
+      "revId": "2ed82b728b0449243349032706e2d349861bea79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42abfdd7_872e3bb8",
