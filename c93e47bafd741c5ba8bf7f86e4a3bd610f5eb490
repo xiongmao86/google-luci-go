@@ -49,6 +49,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1cfd274b_ea76f7ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-22T22:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c72add39_f13d519b",
+      "range": {
+        "startLine": 15,
+        "startChar": 51,
+        "endLine": 15,
+        "endChar": 58
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "76c776de_3f45ea7e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -100,6 +124,30 @@
       "writtenOn": "2021-09-22T21:05:09Z",
       "side": 1,
       "message": "wdyt about:\n\ns/Notify/NotifyKind/g\ns/NotifyWithAttention/Notify/g\n\n? I think that\u0027d make using this easier.",
+      "range": {
+        "startLine": 103,
+        "startChar": 21,
+        "endLine": 103,
+        "endChar": 27
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f9829c_c6692a8d",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-22T22:45:05Z",
+      "side": 1,
+      "message": "First of all, I\u0027d name the enums w/o \"Notify\" prefix. i.e., \"Kind\".\nEven if it\u0027s named with the prefix, it will be quite rare to find the type from function-header or struct out of this modules, as the enum will likely be used with NotifyWithAttention{} always.\ne.g.,\nNotifyWithAttention{Kind: cancel.OWNER}\n\nTherefore, adding the prefix to the enums will unlikely increase intuitivity of the enums. If necessary, I\u0027d add \"Notify\" prefix into each of the enum, like cancel.NOTIFY_OWNER\n\nSecondly, I\u0027m not sure if they are *kind*. Notify.Kind sounds like Kind would describe the kind of the Notification.\n\n----------------------\nWhat about the following?\ns/Notify/Whom/g\ns/NotifyWithAttention/Notify/g\n\nNotify{Whom: cancel.OWNER}",
+      "parentUuid": "0707a9b5_08341c25",
       "range": {
         "startLine": 103,
         "startChar": 21,
@@ -204,6 +252,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3f1caa1_6a6508e2",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-22T22:45:05Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of a single enum of these combos? If we want to keep using the bitwise operations, then the single enums would look like below?\n\nNONE Notify \u003d 0\nNOTIFY_OWNER Notify \u003d 1\nNOTIFY_REVIEWERS Notify \u003d 2\nNOTIFY_VOTERS Notify \u003d 4\nADD_ATTENTION_OWNER \u003d 8\nADD_ATTENTION_REVIEWERS \u003d 16\n....\n\n\nAlso, the code in the business logic would look like\ncancel.Cancel(...., cancel.NOTIFY_OWNER\u0026cancel.NOTIFY_VOTERS\u0026cancel.ADD_ATTENTION_OWNER\u0026cancel.ADD_ATTENTION_VOTER, ...)\n\nI don\u0027t think it\u0027s simpler than a struct with separate fields.",
+      "parentUuid": "4e308db4_d929ef7d",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 29
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83108cc0_126f4ce5",
         "filename": "cv/internal/gerrit/cancel/cancel.go",
         "patchSetId": 6
@@ -215,6 +287,30 @@
       "writtenOn": "2021-09-22T21:05:09Z",
       "side": 1,
       "message": "do you mean by *Gerrit*?\n\n(if by CV, then I don\u0027t grasp why would CV do this)",
+      "range": {
+        "startLine": 446,
+        "startChar": 13,
+        "endLine": 446,
+        "endChar": 53
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba51521_b3f5b132",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-22T22:45:05Z",
+      "side": 1,
+      "message": "I was clarifying that the definition of Reviewer is different between CV and Gerrit.\n\nIn Gerrit,\n- REVIEWER: Users with at least one non-zero vote on the change.\n- CC: Users that were added to the change, but have not voted.\n\n\nIn CV, however, Reviewer actually means Gerrit.REVIEWER + Gerrit.CC.\n\nFrom go/luci-cv-attention-set\n\"whoever Gerrit designates as Reviewer. Typically, anyone added to CL directly + anyone who votes on any label,\"",
+      "parentUuid": "83108cc0_126f4ce5",
       "range": {
         "startLine": 446,
         "startChar": 13,
