@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70254a03_fb910e0a",
+        "filename": "auth_service/api/rpcpb/allowlists.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-22T00:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0567ebb2_f14f9d98",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "c9347c8aa1087648a8e263989722a64f2d141e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2406225_42dd9548",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-09-21T19:55:31Z",
       "side": 1,
       "message": "nit: move it right after auth.service.Groups, since they are logically related",
+      "revId": "c9347c8aa1087648a8e263989722a64f2d141e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7337e918_d43490e8",
+        "filename": "auth_service/impl/acl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-22T00:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2406225_42dd9548",
       "revId": "c9347c8aa1087648a8e263989722a64f2d141e49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
