@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b8e4f86_7cf84b2e",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-22T22:32:04Z",
+      "side": 1,
+      "message": "Need to format with Args",
+      "range": {
+        "startLine": 129,
+        "startChar": 50,
+        "endLine": 129,
+        "endChar": 52
+      },
+      "revId": "703c36d8b66d66748538be756acbdfeb19723598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935be5ff_74171984",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-22T22:32:04Z",
+      "side": 1,
+      "message": "nit-nit: I think this is okay. but imo, I\u0027d not relying on an assumption if the cost of implementing something to get rid of this assumption is small. For example in this case, I think if we switch to something like.\n\ntoAdd :\u003d stringset.New()\nif na.AddToAttention\u0026REVIEWERS !\u003d 0 {\n  for _, r :\u003d range reviewers {\n    toAdd.Add(strconv.Itoa(r))\n  }\n}\nif na.AddToAttention\u0026VOTERS !\u003d 0 {\n  for _, v :\u003d range voters {\n    toAdd.Add(strconv.Itoa(v))\n  }\n}\n\nadd \u003d toAdd.SliceStable()\n``\n\nIt won\u0027t harm the performance or readability too much but decouple us with this assumption.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 40
+      },
+      "revId": "703c36d8b66d66748538be756acbdfeb19723598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf563f4_9d21f3d0",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-22T22:32:04Z",
+      "side": 1,
+      "message": "I don\u0027t follow why we encapsulate Notify and Attensionset into one struct. IMO, it\u0027s very reasonable to have 2 top-level input in this struct, one for notify and the other for attensionset change. Note that the current `Notify` type maybe a bad name in this case like Andrii pointed out in the other comment. Maybe we can change it to something like targetKind. then, this struct will become.\n\n```\ntype Input struct {\n  // ...\n  Notify TargetKind\n  AttensionSetChange struct {\n    Add TargetKind\n    Remove TargetKind\n  }\n  // Doesn\u0027t have to be anonymous.\n  // Maybe even promote both of them to top level like\n  // AddToAttensionSet TargetKind\n  // RemoveFromAttensionSet TargetKind\n}\n```",
+      "revId": "703c36d8b66d66748538be756acbdfeb19723598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ba9e46_5a47fa4c",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-22T22:32:04Z",
+      "side": 1,
+      "message": "Is this true? None of me and Andrii has voted and if I query now[1], the reviewer contains me and Andrii while the cc contains Roberto which are exactly what shows up in the UI. I guess the doc is either stale or totally wrong.\n\n[1]: https://chromium-review.googlesource.com/changes/I77c6e0474846f25f7ce77b634f4649cde122bbc7?o\u003dALL_REVISIONS\u0026o\u003dCURRENT_COMMIT\u0026o\u003dCURRENT_FILES\u0026o\u003dDETAILED_ACCOUNTS\u0026o\u003dDETAILED_LABELS\u0026o\u003dMESSAGES\u0026o\u003dSUBMITTABLE\u0026o\u003dSKIP_MERGEABLE",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 39
+      },
+      "revId": "703c36d8b66d66748538be756acbdfeb19723598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

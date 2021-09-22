@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4a6708_d446eed9",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-22T22:32:04Z",
+      "side": 0,
+      "message": "I don\u0027t think this validate can be removed now. If you look at the implementation of toGerritNotify. There\u0027s no way to notify the REVIEWERS *ONLY* without notifying OWNERS because we are using a special enum provided in Gerrit API. If you need to remove this validate, I would refactor `toGerritNotify` to take in `owner, reviewers, voters` and return gerritpb.NotifyDetails only containing the computed accoundIDs based on the value of notify.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 0
+      },
+      "revId": "971076445d44d8c55e64efd5cf866f49602a179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
