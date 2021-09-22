@@ -16,6 +16,63 @@
       "message": "PTAL",
       "revId": "dc5211ce1fc74e257478c598894a3026e9a82839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8789b544_7afda34f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T18:42:33Z",
+      "side": 1,
+      "message": "--boilerplate 👍",
+      "revId": "dc5211ce1fc74e257478c598894a3026e9a82839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8217e2a8_1de4dd4e",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T18:42:33Z",
+      "side": 1,
+      "message": "len(rs.CLs) !\u003d 0",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "dc5211ce1fc74e257478c598894a3026e9a82839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892f7f8d_220bb072",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T18:42:33Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "dc5211ce1fc74e257478c598894a3026e9a82839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
