@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "de1a75a6_93340707",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T20:40:51Z",
+      "side": 1,
+      "message": "very cool!\nMaybe it\u0027s time to promote this to \"go.chromium.org/luci/common/testing/assertions\" as a follow up?\n\nupdate: not yet ready, left a comment inside the code instead.",
+      "revId": "a162a05f17c8c54a46b3ab6367ed696282d22a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "56cd31b2_569a7376",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -14,6 +31,92 @@
       "writtenOn": "2021-09-21T01:13:18Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "a162a05f17c8c54a46b3ab6367ed696282d22a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eadd7dd_5baae629",
+        "filename": "cv/internal/cvtesting/saferesemble.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T20:40:51Z",
+      "side": 1,
+      "message": "not very important, as this code is already very slow, but still:\n\nwhy not pass buf as an argument to avoid re-creating such buffers in every recursive call?\n\nI thought of one reason, namely returning the string, which if \"\" implies Equal.\nHowever, we can still add to buf directly AND return boolean whether any diff was found (but I don\u0027t actually see where this bool value is useful)\n\nAlso, FWIW, I\u0027m fine with a follow up CL on top of the stack.",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 25
+      },
+      "revId": "a162a05f17c8c54a46b3ab6367ed696282d22a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f725414b_fc49a3e7",
+        "filename": "cv/internal/cvtesting/saferesemble.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T20:40:51Z",
+      "side": 1,
+      "message": "qq: doesn\u0027t this need an extra \\n?",
+      "revId": "a162a05f17c8c54a46b3ab6367ed696282d22a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4921fa5d_27057184",
+        "filename": "cv/internal/cvtesting/saferesemble.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T20:40:51Z",
+      "side": 1,
+      "message": "i think detecting and panicking would be required before making it generally available in \t\"go.chromium.org/luci/common/testing/assertions\"",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 3
+      },
+      "revId": "a162a05f17c8c54a46b3ab6367ed696282d22a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2dfbbf_6e99fd57",
+        "filename": "cv/internal/cvtesting/saferesembletest/types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T20:40:51Z",
+      "side": 1,
+      "message": "any reason you need it vs re-using WithPrivateProto?\n\n(fwiw, i consider private to be harder test to pass than public ones)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 1
+      },
       "revId": "a162a05f17c8c54a46b3ab6367ed696282d22a1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
