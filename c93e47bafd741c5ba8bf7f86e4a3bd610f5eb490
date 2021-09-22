@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d96802b_066008e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T21:05:09Z",
+      "side": 1,
+      "message": "is this actually ever required in CV?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72add39_f13d519b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T21:05:09Z",
+      "side": 1,
+      "message": "triggerer",
+      "range": {
+        "startLine": 15,
+        "startChar": 51,
+        "endLine": 15,
+        "endChar": 58
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c776de_3f45ea7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T21:05:09Z",
+      "side": 1,
+      "message": "Approach LGTM. Code mostly LGTM % suggestions. But I don\u0027t grasp a few things, so left questions.",
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61368e57_151b6721",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T21:05:09Z",
+      "side": 1,
+      "message": "time to remove this?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 56
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0707a9b5_08341c25",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T21:05:09Z",
+      "side": 1,
+      "message": "wdyt about:\n\ns/Notify/NotifyKind/g\ns/NotifyWithAttention/Notify/g\n\n? I think that\u0027d make using this easier.",
+      "range": {
+        "startLine": 103,
+        "startChar": 21,
+        "endLine": 103,
+        "endChar": 27
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec92ce0a_fb238b71",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T21:05:09Z",
+      "side": 1,
+      "message": "wow",
+      "range": {
+        "startLine": 120,
+        "startChar": 52,
+        "endLine": 122,
+        "endChar": 8
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5f1be4_a47676ce",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T21:05:09Z",
+      "side": 1,
+      "message": "t",
+      "range": {
+        "startLine": 125,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40274c64_9c223876",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T21:05:09Z",
+      "side": 1,
+      "message": "nit: See",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 8
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e308db4_d929ef7d",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T21:05:09Z",
+      "side": 1,
+      "message": "this API right now is very flexible. But do we actually need the flexibility?\n\n(I didn\u0027t give a thought, but i expect you have a sense of which combinations will be used, and if it\u0027s # of combos is limited, maybe we can have a single enum of these combos?)",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 29
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83108cc0_126f4ce5",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T21:05:09Z",
+      "side": 1,
+      "message": "do you mean by *Gerrit*?\n\n(if by CV, then I don\u0027t grasp why would CV do this)",
+      "range": {
+        "startLine": 446,
+        "startChar": 13,
+        "endLine": 446,
+        "endChar": 53
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "565acafe_793fe654",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T21:05:09Z",
+      "side": 1,
+      "message": "yikes. How about returning a named struct instead of a tuple,\nand making removeVote consume such a struct? (for readability)",
+      "range": {
+        "startLine": 486,
+        "startChar": 1,
+        "endLine": 486,
+        "endChar": 22
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
