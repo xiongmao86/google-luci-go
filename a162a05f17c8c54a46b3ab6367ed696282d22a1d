@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aafe67c_f37c53fe",
+        "filename": "cv/internal/run/impl/handler/common_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-22T20:48:17Z",
+      "side": 0,
+      "message": "I see your really like density 😊",
+      "revId": "a162a05f17c8c54a46b3ab6367ed696282d22a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
