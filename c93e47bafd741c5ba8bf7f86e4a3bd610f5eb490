@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "259d490a_60bc3e4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-23T23:02:45Z",
+      "side": 1,
+      "message": "It depends on whether we\u0027d like to implement the feature of sending a notification to the triggerer only in case triggerer !\u003d OWNER.\n\nFor example, if the triggerer !\u003d owner and only the triggerer has to receive a notification, then CV needs to set ignore_default_attention_set_rules with True in the gerrit SetReview request, which we may have to review the implication carefully.\n\nAs I responded in Yiwei\u0027s comment, it\u0027s not worth to implement the logic handling the case. I can remove Input.RemoveFromAttentionSet, but users of this module doesn\u0027t need to set it anyways. Thus, keeping the field `Input.RemoveFromAttentionSet` may not be harmful.\n\nWDYT?",
+      "parentUuid": "4d96802b_066008e6",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c72add39_f13d519b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -111,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53dd0775_3b7b3f88",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-23T23:02:45Z",
+      "side": 1,
+      "message": "I kept it. Find Yiwei\u0027s comment for details.",
+      "parentUuid": "61368e57_151b6721",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 56
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0707a9b5_08341c25",
@@ -148,6 +196,30 @@
       "side": 1,
       "message": "First of all, I\u0027d name the enums w/o \"Notify\" prefix. i.e., \"Kind\".\nEven if it\u0027s named with the prefix, it will be quite rare to find the type from function-header or struct out of this modules, as the enum will likely be used with NotifyWithAttention{} always.\ne.g.,\nNotifyWithAttention{Kind: cancel.OWNER}\n\nTherefore, adding the prefix to the enums will unlikely increase intuitivity of the enums. If necessary, I\u0027d add \"Notify\" prefix into each of the enum, like cancel.NOTIFY_OWNER\n\nSecondly, I\u0027m not sure if they are *kind*. Notify.Kind sounds like Kind would describe the kind of the Notification.\n\n----------------------\nWhat about the following?\ns/Notify/Whom/g\ns/NotifyWithAttention/Notify/g\n\nNotify{Whom: cancel.OWNER}",
       "parentUuid": "0707a9b5_08341c25",
+      "range": {
+        "startLine": 103,
+        "startChar": 21,
+        "endLine": 103,
+        "endChar": 27
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ae76cf6_9ee1b762",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-23T23:02:45Z",
+      "side": 1,
+      "message": "Done with Whom. PTAL",
+      "parentUuid": "03f9829c_c6692a8d",
       "range": {
         "startLine": 103,
         "startChar": 21,
@@ -204,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a621e7aa_42b52aed",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-23T23:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5f1be4_a47676ce",
+      "range": {
+        "startLine": 125,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40274c64_9c223876",
@@ -217,6 +313,30 @@
       "writtenOn": "2021-09-22T21:05:09Z",
       "side": 1,
       "message": "nit: See",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 8
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dea25bc_8ba0caec",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-23T23:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40274c64_9c223876",
       "range": {
         "startLine": 139,
         "startChar": 4,
@@ -274,6 +394,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "426f7030_2ee7ad6f",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-23T23:02:45Z",
+      "side": 1,
+      "message": "marking as resolved. let me know if you have different opinions.",
+      "parentUuid": "d3f1caa1_6a6508e2",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 29
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83108cc0_126f4ce5",
@@ -321,6 +465,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ddf098_fa6bc0b8",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-23T23:02:45Z",
+      "side": 1,
+      "message": "Never mind. Gerrit\u0027s doc was incorrect. I updated this comment.",
+      "parentUuid": "eba51521_b3f5b132",
+      "range": {
+        "startLine": 446,
+        "startChar": 13,
+        "endLine": 446,
+        "endChar": 53
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "565acafe_793fe654",
@@ -334,6 +502,54 @@
       "writtenOn": "2021-09-22T21:05:09Z",
       "side": 1,
       "message": "yikes. How about returning a named struct instead of a tuple,\nand making removeVote consume such a struct? (for readability)",
+      "range": {
+        "startLine": 486,
+        "startChar": 1,
+        "endLine": 486,
+        "endChar": 22
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad50cee2_bb5c64b0",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-23T23:02:45Z",
+      "side": 1,
+      "message": "kinda done. PTAL",
+      "parentUuid": "565acafe_793fe654",
+      "range": {
+        "startLine": 486,
+        "startChar": 1,
+        "endLine": 486,
+        "endChar": 22
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e28ef4_2dd361a6",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-23T23:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "565acafe_793fe654",
       "range": {
         "startLine": 486,
         "startChar": 1,

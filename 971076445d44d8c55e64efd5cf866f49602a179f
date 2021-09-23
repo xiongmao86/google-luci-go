@@ -22,6 +22,30 @@
       },
       "revId": "971076445d44d8c55e64efd5cf866f49602a179f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a945c3e2_c0af7eaa",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-23T23:02:45Z",
+      "side": 0,
+      "message": "I put the verification back.\n\nFirst of all, we have only one use case to exclude the OWNER from the notification targets. That is, \"if a quick dry run finishes, notify the trigggerer\". I\u0027m not sure if including the owner will ever be harmful or painful. triggerer is likly the owner at a high chance. Even if not, it may not be harmful, either, to notify the owner for the quick-dry-run finish.\n\nSecondly, by default, OWNER will be automatically added into the attention set and receive a notification whenever a response is posted in the CL. To prevent it from happening, we need to set ReviewInput.ignore_automatic_attention_set_rules \u003d True. However, we may have to review carefully for the implication of the flag.\n\nIn short, I don\u0027t see value of implementing excluding the owner from the notification target. It will require careful verification, but the value doesn\u0027t seem to be high enough.",
+      "parentUuid": "9e4a6708_d446eed9",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 0
+      },
+      "revId": "971076445d44d8c55e64efd5cf866f49602a179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
