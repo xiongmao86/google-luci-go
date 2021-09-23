@@ -105,7 +105,7 @@ func (impl *Impl) removeRunFromCLs(ctx context.Context, runID common.RunID, clid
 	return impl.CLUpdater.ScheduleBatch(ctx, runID.LUCIProject(), cls)
 }
 
-func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCancel []*run.RunCL, runCLExternalIDs []changelist.ExternalID, message string, cg *prjcfg.ConfigGroup) error {
+func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCancel []*run.RunCL, runCLExternalIDs []changelist.ExternalID, message string, cg *prjcfg.ConfigGroup, notify cancel.Whom) error {
 	clids := make(common.CLIDs, len(toCancel))
 	for i, runCL := range toCancel {
 		clids[i] = runCL.ID
@@ -128,7 +128,7 @@ func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCa
 					LUCIProject:      luciProject,
 					Message:          message,
 					Requester:        "Run Manager",
-					Notify:           cancel.OWNER | cancel.VOTERS,
+					Notify:           notify,
 					LeaseDuration:    time.Minute,
 					ConfigGroups:     []*prjcfg.ConfigGroup{cg},
 					RunCLExternalIDs: runCLExternalIDs,
