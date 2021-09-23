@@ -39,6 +39,30 @@
       },
       "revId": "37e12285203fdb9f237133b6582061e39f795d56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45dee6fc_bd87ec7d",
+        "filename": "lucicfg/testdata/misc/test_presentation.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-23T23:36:42Z",
+      "side": 1,
+      "message": "Done.\nI did not run `lucicfg fmt` because somehow it breaks the tests. Also, it doesn\u0027t split the line either.",
+      "parentUuid": "d56ad77c_d202adad",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 140
+      },
+      "revId": "37e12285203fdb9f237133b6582061e39f795d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
