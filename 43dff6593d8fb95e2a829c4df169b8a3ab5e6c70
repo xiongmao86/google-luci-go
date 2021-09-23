@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3fff15_2ff61e55",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-09-23T21:54:36Z",
+      "side": 1,
+      "message": "Backend doc has this as a JSON string, but should we use google.protobuf.Struct?",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 10
+      },
+      "revId": "43dff6593d8fb95e2a829c4df169b8a3ab5e6c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
