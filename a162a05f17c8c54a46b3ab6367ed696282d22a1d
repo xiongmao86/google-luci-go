@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0558cb0a_4d445706",
+        "filename": "cv/internal/cvtesting/saferesemble.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-23T02:12:40Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "2eadd7dd_5baae629",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 25
+      },
+      "revId": "a162a05f17c8c54a46b3ab6367ed696282d22a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f725414b_fc49a3e7",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-09-22T20:40:51Z",
       "side": 1,
       "message": "qq: doesn\u0027t this need an extra \\n?",
+      "revId": "a162a05f17c8c54a46b3ab6367ed696282d22a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "884334da_9116c7b4",
+        "filename": "cv/internal/cvtesting/saferesemble.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-23T02:12:40Z",
+      "side": 1,
+      "message": "yes, you are right. But the new PS pass the buf through so it is no longer applicable.",
+      "parentUuid": "f725414b_fc49a3e7",
       "revId": "a162a05f17c8c54a46b3ab6367ed696282d22a1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d2c2dd_cda45fc4",
+        "filename": "cv/internal/cvtesting/saferesemble.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-23T02:12:40Z",
+      "side": 1,
+      "message": "exactly",
+      "parentUuid": "4921fa5d_27057184",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 3
+      },
+      "revId": "a162a05f17c8c54a46b3ab6367ed696282d22a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec2dfbbf_6e99fd57",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-09-22T20:40:51Z",
       "side": 1,
       "message": "any reason you need it vs re-using WithPrivateProto?\n\n(fwiw, i consider private to be harder test to pass than public ones)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 1
+      },
+      "revId": "a162a05f17c8c54a46b3ab6367ed696282d22a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "689c0b8b_d7eddafa",
+        "filename": "cv/internal/cvtesting/saferesembletest/types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-23T02:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec2dfbbf_6e99fd57",
       "range": {
         "startLine": 42,
         "startChar": 0,
