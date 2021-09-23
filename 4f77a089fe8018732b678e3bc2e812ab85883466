@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b99afb91_b77fbf27",
+        "filename": "cv/internal/configs/validation/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-23T21:52:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8eb6ac8_2645450e",
+      "range": {
+        "startLine": 45,
+        "startChar": 34,
+        "endLine": 45,
+        "endChar": 39
+      },
+      "revId": "4f77a089fe8018732b678e3bc2e812ab85883466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3c86951f_c3ffab69",
         "filename": "cv/internal/configs/validation/rules_test.go",
         "patchSetId": 1
