@@ -50,6 +50,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c827c7e_047df5b9",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-23T04:42:36Z",
+      "side": 1,
+      "message": "Ah, thank you for point it out, I totally forgot about it...\n\nAdmittedly for my use case I don\u0027t need it. But for the simplicity of the RPC, I\u0027d suggest to include test variants with this status as well.",
+      "parentUuid": "889a65fd_a281ac38",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 2
+      },
+      "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2cd0d1c_2b486246",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-23T04:42:36Z",
+      "side": 1,
+      "message": "comment nit: I think maybe we should also mention that this status is used in requests, the returned test variants should never have this status?",
+      "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1529845_6593500c",
         "filename": "resultdb/proto/v1/test_variant.proto",
         "patchSetId": 1
@@ -102,6 +143,30 @@
       "side": 1,
       "message": "Personally I find ANY_UNEXPECTED somewhat confusing considering we also have UNEXPECTED. I guess the difference would be clearer if UNEXPECTED was called ALL_UNEXPECTED, but as is it\u0027s a little confusing.\n\nHappy to change it, just giving my perspective. WDYT?",
       "parentUuid": "db4c6968_5ab9afb3",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 30
+      },
+      "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3126d9d_51bb534a",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-23T04:42:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure... Now I\u0027m leaning towards to UNEXPECTED_MASK, because that\u0027s similar to the END_MASK status in buildbucket, WDYT?",
+      "parentUuid": "bc65be6d_3e112920",
       "range": {
         "startLine": 82,
         "startChar": 2,
