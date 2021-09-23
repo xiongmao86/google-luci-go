@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d85c901_a54a80a0",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-09-23T07:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c827c7e_047df5b9",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 2
+      },
+      "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2cd0d1c_2b486246",
@@ -85,6 +109,24 @@
       "writtenOn": "2021-09-23T04:42:36Z",
       "side": 1,
       "message": "comment nit: I think maybe we should also mention that this status is used in requests, the returned test variants should never have this status?",
+      "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3bc14c4_a9311608",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-09-23T07:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2cd0d1c_2b486246",
       "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +215,48 @@
         "endLine": 82,
         "endChar": 30
       },
+      "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380aacad_546b963f",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-09-23T07:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3126d9d_51bb534a",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 30
+      },
+      "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f6c225_fd429750",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-09-23T07:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1529845_6593500c",
       "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
