@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "889a65fd_a281ac38",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-09-23T02:06:12Z",
+      "side": 1,
+      "message": "What about UNEXPECTEDLY_SKIPPED? That SQL query will return variants with that status, but as per the bug this predicate shouldn\u0027t match them.",
+      "parentUuid": "fddd7f49_ee9eb6d6",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 2
+      },
+      "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1529845_6593500c",
         "filename": "resultdb/proto/v1/test_variant.proto",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-17T19:56:28Z",
       "side": 1,
       "message": "Naming nit: I think ANY_UNEXPECTED or UNEXPECTED_MASK should be fine.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 30
+      },
+      "revId": "6648ad21af0f56eef819d542cbea0807b1066589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc65be6d_3e112920",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-09-23T02:06:12Z",
+      "side": 1,
+      "message": "Personally I find ANY_UNEXPECTED somewhat confusing considering we also have UNEXPECTED. I guess the difference would be clearer if UNEXPECTED was called ALL_UNEXPECTED, but as is it\u0027s a little confusing.\n\nHappy to change it, just giving my perspective. WDYT?",
+      "parentUuid": "db4c6968_5ab9afb3",
       "range": {
         "startLine": 82,
         "startChar": 2,
