@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc5e213_855d1f31",
+        "filename": "cv/internal/configs/validation/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-23T18:42:09Z",
+      "side": 0,
+      "message": "This a verbatim copy % package name, and perhaps import block arrangement.",
+      "revId": "03fddc512aef69d129befb0b81698f8ff4c7887d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8f2628_1ac5d059",
+        "filename": "cv/internal/configs/validation/rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-23T18:42:09Z",
+      "side": 0,
+      "message": "This a verbatim copy % package name, and perhaps import block arrangement.",
+      "revId": "03fddc512aef69d129befb0b81698f8ff4c7887d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
