@@ -1,6 +1,74 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4def47_4a713ebe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-23T23:54:35Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "43dff6593d8fb95e2a829c4df169b8a3ab5e6c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e45ca9_669b3b37",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-23T23:54:35Z",
+      "side": 1,
+      "message": "starting to think there should be an easier way to add well known experiments",
+      "revId": "43dff6593d8fb95e2a829c4df169b8a3ab5e6c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ba0d40_4858d819",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-23T23:54:35Z",
+      "side": 1,
+      "message": "I would elaborate:\n\nThis is a static reflection of the Builder.backend.config_json at the time the Build was created.",
+      "revId": "43dff6593d8fb95e2a829c4df169b8a3ab5e6c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b6a133_ed25897b",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-23T23:54:35Z",
+      "side": 1,
+      "message": "I would specify \"Current\" backend task status (since this field will change on subsequent GetBuild operations).",
+      "revId": "43dff6593d8fb95e2a829c4df169b8a3ab5e6c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f3fff15_2ff61e55",
@@ -20,6 +88,47 @@
         "endLine": 211,
         "endChar": 10
       },
+      "revId": "43dff6593d8fb95e2a829c4df169b8a3ab5e6c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8152d7c4_b6c8dc0e",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-23T23:54:35Z",
+      "side": 1,
+      "message": "The problem is that lucicfg still outputs textpb, and Struct encoded in textpb is terrifically ugly (and would likely bloat the size of these config blobs by 2-3x).",
+      "parentUuid": "3f3fff15_2ff61e55",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 10
+      },
+      "revId": "43dff6593d8fb95e2a829c4df169b8a3ab5e6c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2450d1d_5279859f",
+        "filename": "buildbucket/proto/task.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-23T23:54:35Z",
+      "side": 1,
+      "message": "Either:\n* Call this ID, since it\u0027s inside Task\n* Pull this to top level\n\n(note that other messages will refer to it, so Task.TaskID probably isn\u0027t the best option).",
       "revId": "43dff6593d8fb95e2a829c4df169b8a3ab5e6c70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
