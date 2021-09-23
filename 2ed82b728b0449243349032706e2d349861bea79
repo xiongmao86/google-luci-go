@@ -76,6 +76,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf7a1fa6_f0c98ded",
+        "filename": "cv/internal/run/impl/handler/common_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-23T02:59:12Z",
+      "side": 1,
+      "message": "Oops, I think I messed up with the import.",
+      "parentUuid": "42abfdd7_872e3bb8",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "2ed82b728b0449243349032706e2d349861bea79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "557b46b2_3ced76d9",
+        "filename": "cv/internal/run/impl/handler/common_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-23T02:59:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42abfdd7_872e3bb8",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "2ed82b728b0449243349032706e2d349861bea79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a219a32_5b65dd88",
@@ -123,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93024e12_ef60869f",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-23T02:59:12Z",
+      "side": 1,
+      "message": "\u003e This doesn\u0027t use anything private to this package, why can\u0027t it be implemented privately in the handler package, or even the test file itself?\n\n1. This may have private thing in the future so doing it here is more future proof.\n2. I may merge this package into handler package because there\u0027s no additional value to make it a separate package. Therefore, we can keep this function private after that.\n\n\u003e What\u0027d I consider instead is whether the the ShallowCopy and DeepCopy can be defined on the Run itself, and then re-used here. That way, it\u0027s more likely to stay up-to-date whenever we add a new field to Run.\n\nI think of that as well. I\u0027ll have a follow up CL for merging package and move DeepCopy Run functionality closer to Run Entity.",
+      "parentUuid": "1e849932_67573ffc",
+      "range": {
+        "startLine": 63,
+        "startChar": 35,
+        "endLine": 63,
+        "endChar": 68
+      },
+      "revId": "2ed82b728b0449243349032706e2d349861bea79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9882c993_4dd25611",
@@ -148,6 +220,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "85240ced_3a1d1eaf",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-23T02:59:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9882c993_4dd25611",
+      "range": {
+        "startLine": 69,
+        "startChar": 49,
+        "endLine": 69,
+        "endChar": 50
+      },
+      "revId": "2ed82b728b0449243349032706e2d349861bea79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d0e923ee_d6548548",
         "filename": "cv/internal/run/impl/state/state.go",
         "patchSetId": 2
@@ -159,6 +255,30 @@
       "writtenOn": "2021-09-22T20:48:17Z",
       "side": 1,
       "message": "btw, one-liner:\n  ret.CLs \u003d append([]common.CLIDs(nil), rs.CLs...)\n\n(I think it should have the same number of allocations, namely 1)",
+      "range": {
+        "startLine": 93,
+        "startChar": 12,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "2ed82b728b0449243349032706e2d349861bea79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd04260_f778cb1b",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-23T02:59:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d0e923ee_d6548548",
       "range": {
         "startLine": 93,
         "startChar": 12,
