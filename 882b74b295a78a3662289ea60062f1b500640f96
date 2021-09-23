@@ -33,6 +33,24 @@
       "message": "should this error if `buildMask` is supplied in the meantime?",
       "revId": "882b74b295a78a3662289ea60062f1b500640f96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff20826b_77a69117",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-23T20:22:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa6d300d_42c76b93",
+      "revId": "882b74b295a78a3662289ea60062f1b500640f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
