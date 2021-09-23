@@ -123,12 +123,14 @@ func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCa
 			i := i
 			work <- func() error {
 				err := cancel.Cancel(ctx, impl.GFactory, cancel.Input{
-					CL:               cls[i],
-					Trigger:          toCancel[i].Trigger,
-					LUCIProject:      luciProject,
-					Message:          message,
-					Requester:        "Run Manager",
-					Notify:           cancel.OWNER | cancel.VOTERS,
+					CL:          cls[i],
+					Trigger:     toCancel[i].Trigger,
+					LUCIProject: luciProject,
+					Message:     message,
+					Requester:   "Run Manager",
+					Notify: cancel.NotifyWithAttention{
+						Notify: cancel.OWNER | cancel.VOTERS,
+					},
 					LeaseDuration:    time.Minute,
 					ConfigGroups:     []*prjcfg.ConfigGroup{cg},
 					RunCLExternalIDs: runCLExternalIDs,
