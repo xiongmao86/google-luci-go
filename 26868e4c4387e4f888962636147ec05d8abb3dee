@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f9565e6_eb3d3f92",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-24T00:15:18Z",
+      "side": 1,
+      "message": "There\u0027s no standard library in protobuf package to apply FieldMask :( At most it can (crappily with boolean flag) validate them.\n\nThe plan I have in my head is:\n1. Migrate all users to BuildMask (and thus onto this check).\n2. Remove extended syntax support from go.chromium.org/luci/common/proto/mask.\n3. Remove field mask serialization hacks (since now all field masks are standard) and switch to the protojson library in pRPC.\n\nI also discovered https://github.com/golang/protobuf/issues/1315 during the investigation which implies there\u0027s a chance \"standard\" field masks MAY support structs in the future (in which case this CL and the whole BuildMask idea is kind of a waste of time). But there isn\u0027t much activity there and I personally don\u0027t think we should wait for it.",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 32
+      },
+      "revId": "26868e4c4387e4f888962636147ec05d8abb3dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
