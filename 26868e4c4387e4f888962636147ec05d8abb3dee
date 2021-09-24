@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3896aead_44c84b31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-24T22:32:11Z",
+      "side": 1,
+      "message": "very good tests, but it sorta discouraged me from imagining what additional tests to write.",
+      "revId": "26868e4c4387e4f888962636147ec05d8abb3dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f9565e6_eb3d3f92",
@@ -19,6 +36,53 @@
         "startChar": 5,
         "endLine": 141,
         "endChar": 32
+      },
+      "revId": "26868e4c4387e4f888962636147ec05d8abb3dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2673ac0_9531168c",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-24T22:32:11Z",
+      "side": 1,
+      "message": "Your plan LGTM. I agree we don\u0027t need to wait.",
+      "parentUuid": "4f9565e6_eb3d3f92",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 32
+      },
+      "revId": "26868e4c4387e4f888962636147ec05d8abb3dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf3da61_f1f8646d",
+        "filename": "buildbucket/appengine/model/mask_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-24T22:32:11Z",
+      "side": 1,
+      "message": "Do not allow\n\n(else I read it as \"no legacy\")",
+      "range": {
+        "startLine": 335,
+        "startChar": 9,
+        "endLine": 335,
+        "endChar": 11
       },
       "revId": "26868e4c4387e4f888962636147ec05d8abb3dee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
