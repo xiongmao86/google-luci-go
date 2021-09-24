@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7493ee10_44d63ae1",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-09-24T01:33:44Z",
+      "side": 1,
+      "message": "Never mind, I misread the explanation. Since this isn\u0027t represented as textpb anywhere it\u0027s fine to be Struct.",
+      "parentUuid": "9d87c08b_3543f590",
+      "revId": "43dff6593d8fb95e2a829c4df169b8a3ab5e6c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97b6a133_ed25897b",
