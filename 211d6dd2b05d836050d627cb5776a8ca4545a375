@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f13ea24_978269eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-24T21:03:28Z",
+      "side": 1,
+      "message": "LGTM\n\nWhen this lands in infra.git (or ideally in the roll CL itself), please also remove https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/gae/luci-go/cq.yaml.",
+      "revId": "211d6dd2b05d836050d627cb5776a8ca4545a375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
