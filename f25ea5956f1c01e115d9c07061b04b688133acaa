@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "f25ea5956f1c01e115d9c07061b04b688133acaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71b2b49_d78de7ec",
+        "filename": "cv/internal/run/impl/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-24T23:56:11Z",
+      "side": 1,
+      "message": "I think you need to move it into L185 instead, this way L183 line will be separated from L186 output, too.",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 26
+      },
+      "revId": "f25ea5956f1c01e115d9c07061b04b688133acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
