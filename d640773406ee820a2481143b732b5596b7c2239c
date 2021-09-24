@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37263dc2_0fa4be0d",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-24T22:50:15Z",
+      "side": 1,
+      "message": "ah I see. makes sense.",
+      "parentUuid": "0046a6fd_e9c4e84b",
+      "range": {
+        "startLine": 105,
+        "startChar": 23,
+        "endLine": 105,
+        "endChar": 37
+      },
+      "revId": "d640773406ee820a2481143b732b5596b7c2239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce304663_7e2f4cf5",
