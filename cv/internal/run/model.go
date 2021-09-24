@@ -15,12 +15,11 @@
 package run
 
 import (
-	"context"
 	"time"
 
 	"go.chromium.org/luci/auth/identity"
-	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -124,19 +123,53 @@ type Run struct {
 	FinalizedByCQD bool `gae:",noindex"`
 }
 
-// Mutate mutates the Run by executing `mut`.
-//
-// It ensures EVersion and UpdateTime are correctly updated if `mut` has
-// changed the Run.
-func (r *Run) Mutate(ctx context.Context, mut func(*Run) (updated bool)) (updated bool) {
-	prevEV := r.EVersion
-	updated = mut(r)
-	if !updated {
-		return false
+// ShallowCopy returns a shallow copy of this Run.
+func (r Run) ShallowCopy() Run {
+	ret := r
+	// Intentionally use nil check instead of checking len(slice), because
+	// otherwise, the copy will always have nil slice even if the `rs` has
+	// zero-length slice which will fail the equality check in test.
+	if r.CLs != nil {
+		ret.CLs = append(common.CLIDs(nil), r.CLs...)
 	}
-	r.EVersion = prevEV + 1
-	r.UpdateTime = datastore.RoundTime(clock.Now(ctx).UTC())
-	return true
+	return ret
+}
+
+// DeepCopy returns a deep copy of this Run.
+//
+// This is an expensive operation. It is supposed to be used in test only.
+func (r Run) DeepCopy() Run {
+	// Explicitly copy by hand instead of creating a shallow copy first like
+	// `ShallowCopy` to ensure all newly added fields will be *deep* copied.
+	// TODO(yiwzhang): Make a generic recursive deep copy (similar to
+	// cvtesting.SafeShouldResemble) which recognizes proto and uses `Clone`
+	// to DeepCopy instead.
+	ret := Run{
+		ID:                  r.ID,
+		CreationOperationID: r.CreationOperationID,
+		Mode:                r.Mode,
+		Status:              r.Status,
+		EVersion:            r.EVersion,
+		CreateTime:          r.CreateTime,
+		StartTime:           r.StartTime,
+		UpdateTime:          r.UpdateTime,
+		EndTime:             r.EndTime,
+		Owner:               r.Owner,
+		ConfigGroupID:       r.ConfigGroupID,
+		Options:             proto.Clone(r.Options).(*Options),
+		Submission:          proto.Clone(r.Submission).(*Submission),
+		Tryjobs:             proto.Clone(r.Tryjobs).(*Tryjobs),
+		LatestCLsRefresh:    r.LatestCLsRefresh,
+		CQDAttemptKey:       r.CQDAttemptKey,
+		FinalizedByCQD:      r.FinalizedByCQD,
+	}
+	// Intentionally use nil check instead of checking len(slice), because
+	// otherwise, the copy will always have nil slice even if the `rs` has
+	// zero-length slice which will fail the equality check in test.
+	if r.CLs != nil {
+		ret.CLs = append(common.CLIDs(nil), r.CLs...)
+	}
+	return ret
 }
 
 // RunOwner keeps tracks of all open (active or pending) Runs for a user.

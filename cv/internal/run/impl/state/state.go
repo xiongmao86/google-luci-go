@@ -23,7 +23,6 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 
-	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/tree"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
@@ -46,16 +45,15 @@ func (rs *RunState) ShallowCopy() *RunState {
 	if rs == nil {
 		return nil
 	}
-	ret := *rs
+	ret := RunState{
+		Run:                 rs.Run.ShallowCopy(),
+		SubmissionScheduled: rs.SubmissionScheduled,
+	}
 	// Intentionally use nil check instead of checking len(slice), because
 	// otherwise, the copy will always have nil slice even if the `rs` has
 	// zero-length slice which will fail the equality check in test.
-	if rs.CLs != nil {
-		ret.CLs = append(common.CLIDs(nil), rs.CLs...)
-	}
 	if rs.LogEntries != nil {
-		ret.LogEntries = make([]*run.LogEntry, len(rs.LogEntries))
-		copy(ret.LogEntries, rs.LogEntries)
+		ret.LogEntries = append([]*run.LogEntry(nil), rs.LogEntries...)
 	}
 	return &ret
 }
@@ -67,39 +65,13 @@ func (rs *RunState) DeepCopy() *RunState {
 	if rs == nil {
 		return nil
 	}
-	// Explicitly copy by hand instead of creating a shallow copy first like
-	// `ShallowCopy` to ensure all newly added fields will be *deep* copied.
-	// TODO(yiwzhang): Make a generic recursive deep copy (similar to
-	// cvtesting.SafeShouldResemble) which recognizes proto and uses `Clone`
-	// to DeepCopy instead.
 	ret := &RunState{
-		Run: run.Run{
-			ID:                  rs.ID,
-			CreationOperationID: rs.CreationOperationID,
-			Mode:                rs.Mode,
-			Status:              rs.Status,
-			EVersion:            rs.EVersion,
-			CreateTime:          rs.CreateTime,
-			StartTime:           rs.StartTime,
-			UpdateTime:          rs.UpdateTime,
-			EndTime:             rs.EndTime,
-			Owner:               rs.Owner,
-			ConfigGroupID:       rs.ConfigGroupID,
-			Options:             proto.Clone(rs.Options).(*run.Options),
-			Submission:          proto.Clone(rs.Submission).(*run.Submission),
-			Tryjobs:             proto.Clone(rs.Tryjobs).(*run.Tryjobs),
-			LatestCLsRefresh:    rs.LatestCLsRefresh,
-			CQDAttemptKey:       rs.CQDAttemptKey,
-			FinalizedByCQD:      rs.FinalizedByCQD,
-		},
+		Run:                 rs.Run.DeepCopy(),
 		SubmissionScheduled: rs.SubmissionScheduled,
 	}
 	// Intentionally use nil check instead of checking len(slice), because
 	// otherwise, the copy will always have nil slice even if the `rs` has
 	// zero-length slice which will fail the equality check in test.
-	if rs.CLs != nil {
-		ret.CLs = append(common.CLIDs(nil), rs.CLs...)
-	}
 	if rs.LogEntries != nil {
 		ret.LogEntries = make([]*run.LogEntry, len(rs.LogEntries))
 		for i, entry := range rs.LogEntries {
