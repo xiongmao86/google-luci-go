@@ -50,6 +50,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "412f3356_27da5031",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-24T22:20:35Z",
+      "side": 1,
+      "message": "Del. `validate` is no longer here.",
+      "range": {
+        "startLine": 104,
+        "startChar": 9,
+        "endLine": 104,
+        "endChar": 56
+      },
+      "revId": "d640773406ee820a2481143b732b5596b7c2239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e0f4fc_984cd99a",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-24T22:20:35Z",
+      "side": 1,
+      "message": "nit-nit: len(reviewers)+len(voters)",
+      "range": {
+        "startLine": 105,
+        "startChar": 23,
+        "endLine": 105,
+        "endChar": 37
+      },
+      "revId": "d640773406ee820a2481143b732b5596b7c2239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce304663_7e2f4cf5",
         "filename": "cv/internal/gerrit/cancel/cancel.go",
         "patchSetId": 14
@@ -91,6 +137,86 @@
         "endLine": 128,
         "endChar": 40
       },
+      "revId": "d640773406ee820a2481143b732b5596b7c2239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d48d3e4_dffd9a36",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-24T22:20:35Z",
+      "side": 1,
+      "message": "it\u0027s panicking so there\u0027s no point returning error here.",
+      "range": {
+        "startLine": 128,
+        "startChar": 51,
+        "endLine": 128,
+        "endChar": 56
+      },
+      "revId": "d640773406ee820a2481143b732b5596b7c2239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec67fe1_faf96073",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-24T22:20:35Z",
+      "side": 1,
+      "message": "doesn\u0027t have to be a receiver function.",
+      "range": {
+        "startLine": 401,
+        "startChar": 4,
+        "endLine": 401,
+        "endChar": 16
+      },
+      "revId": "d640773406ee820a2481143b732b5596b7c2239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1081cb_196f3866",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-24T22:20:35Z",
+      "side": 1,
+      "message": "good refactoring!",
+      "revId": "d640773406ee820a2481143b732b5596b7c2239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a552e0bf_762e03a9",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-24T22:20:35Z",
+      "side": 1,
+      "message": "unlike e2e test which assert the side effect of Gerrit call, this test actually just check the underlying request message to Gerrit. Therefore, you should be able to assert the AttentionSetInput in the request payload.",
       "revId": "d640773406ee820a2481143b732b5596b7c2239c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
