@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47315e0e_60a1fc8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-24T21:36:02Z",
+      "side": 1,
+      "message": "I agree with Yiwei, and I\u0027d get rid of extra fields \u0026 comments.",
+      "parentUuid": "259d490a_60bc3e4f",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c72add39_f13d519b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -408,6 +432,30 @@
       "side": 1,
       "message": "marking as resolved. let me know if you have different opinions.",
       "parentUuid": "d3f1caa1_6a6508e2",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 29
+      },
+      "revId": "c93e47bafd741c5ba8bf7f86e4a3bd610f5eb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e157a569_3396da1f",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-24T21:36:02Z",
+      "side": 1,
+      "message": "thanks for looking in details, looks good as is.\n\nIn general, the advantage can be in reducing the total number of combinations. \ne.g. with enum A (4 values) and enum B (3 values) we get 12 combos. If in practice only 5 combos are actually used, combined enum with 5 values may be simpler to document and to use. Of course, it requires good names for each of the value, which may be hard.",
+      "parentUuid": "426f7030_2ee7ad6f",
       "range": {
         "startLine": 193,
         "startChar": 0,
