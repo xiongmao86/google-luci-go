@@ -22,11 +22,10 @@ import (
 
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/run"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 )
 
 // Cancel implements Handler interface.
-func (impl *Impl) Cancel(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (impl *Impl) Cancel(ctx context.Context, rs *RunState) (*Result, error) {
 	// TODO(crbug/1215612): record the cause of cancellation inside Run.
 	switch status := rs.Status; {
 	case status == run.Status_STATUS_UNSPECIFIED:

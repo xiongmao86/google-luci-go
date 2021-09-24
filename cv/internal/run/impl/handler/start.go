@@ -29,12 +29,11 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit/botdata"
 	"go.chromium.org/luci/cv/internal/run"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/usertext"
 )
 
 // Start implements Handler interface.
-func (*Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (*Impl) Start(ctx context.Context, rs *RunState) (*Result, error) {
 	switch status := rs.Status; {
 	case status == run.Status_STATUS_UNSPECIFIED:
 		err := errors.Reason("CRITICAL: can't start a Run %q with unspecified status", rs.ID).Err()

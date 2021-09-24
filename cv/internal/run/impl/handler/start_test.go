@@ -34,7 +34,6 @@ import (
 	"go.chromium.org/luci/cv/internal/gerrit/botdata"
 	"go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -60,7 +59,7 @@ func TestStart(t *testing.T) {
 			},
 		}}})
 
-		rs := &state.RunState{
+		rs := &RunState{
 			Run: run.Run{
 				ID:            lProject + "/1111111111111-deadbeef",
 				Status:        run.Status_PENDING,

@@ -41,7 +41,6 @@ import (
 	runbq "go.chromium.org/luci/cv/internal/run/bq"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/handler"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/pubsub"
 )
 
@@ -166,7 +165,7 @@ func (rp *runProcessor) LoadState(ctx context.Context) (eventbox.State, eventbox
 	case err != nil:
 		return nil, 0, errors.Annotate(err, "failed to get Run %q", rp.runID).Tag(transient.Tag).Err()
 	}
-	rs := &state.RunState{Run: r}
+	rs := &handler.RunState{Run: r}
 	return rs, eventbox.EVersion(r.EVersion), nil
 }
 
@@ -180,7 +179,7 @@ func (rp *runProcessor) PrepareMutation(ctx context.Context, events eventbox.Eve
 	for _, e := range events {
 		tr.triage(ctx, e)
 	}
-	ts, err := rp.processTriageResults(ctx, tr, s.(*state.RunState))
+	ts, err := rp.processTriageResults(ctx, tr, s.(*handler.RunState))
 	return ts, tr.garbage, err
 }
 
@@ -202,7 +201,7 @@ func (rp *runProcessor) FetchEVersion(ctx context.Context) (eventbox.EVersion, e
 // The passed eversion is incremented value of eversion of what GetState
 // returned before.
 func (rp *runProcessor) SaveState(ctx context.Context, st eventbox.State, ev eventbox.EVersion) error {
-	rs := st.(*state.RunState)
+	rs := st.(*handler.RunState)
 	r := rs.Run
 	r.EVersion = int(ev)
 	r.UpdateTime = datastore.RoundTime(clock.Now(ctx).UTC())
@@ -312,7 +311,7 @@ func (tr *triageResult) triage(ctx context.Context, item eventbox.Event) {
 	}
 }
 
-func (rp *runProcessor) processTriageResults(ctx context.Context, tr *triageResult, rs *state.RunState) ([]eventbox.Transition, error) {
+func (rp *runProcessor) processTriageResults(ctx context.Context, tr *triageResult, rs *handler.RunState) ([]eventbox.Transition, error) {
 	statingState := rs
 	var transitions []eventbox.Transition
 
@@ -414,7 +413,7 @@ func (rp *runProcessor) processTriageResults(ctx context.Context, tr *triageResu
 	return transitions, nil
 }
 
-func applyResult(res *handler.Result, events eventbox.Events, transitions []eventbox.Transition) (*state.RunState, []eventbox.Transition) {
+func applyResult(res *handler.Result, events eventbox.Events, transitions []eventbox.Transition) (*handler.RunState, []eventbox.Transition) {
 	t := eventbox.Transition{
 		TransitionTo:  res.State,
 		SideEffectFn:  res.SideEffectFn,

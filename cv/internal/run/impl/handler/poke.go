@@ -25,7 +25,6 @@ import (
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/run"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 )
 
 const (
@@ -34,11 +33,11 @@ const (
 )
 
 // Poke implements Handler interface.
-func (impl *Impl) Poke(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (impl *Impl) Poke(ctx context.Context, rs *RunState) (*Result, error) {
 	if shouldCheckTree(ctx, rs.Status, rs.Submission) {
 		rs = rs.ShallowCopy()
 		rs.Submission = proto.Clone(rs.Submission).(*run.Submission)
-		switch open, err := rs.CheckTree(ctx, impl.TreeClient); {
+		switch open, err := checkTree(ctx, rs, impl.TreeClient); {
 		case err != nil:
 			return nil, err
 		case !open:
@@ -73,7 +72,7 @@ func shouldCheckTree(ctx context.Context, st run.Status, sub *run.Submission) bo
 		clock.Now(ctx).Sub(sub.GetLastTreeCheckTime().AsTime()) >= treeCheckInterval
 }
 
-func shouldRefreshCLs(ctx context.Context, rs *state.RunState) bool {
+func shouldRefreshCLs(ctx context.Context, rs *RunState) bool {
 	if run.IsEnded(rs.Status) {
 		return false
 	}

@@ -30,12 +30,11 @@ import (
 	migrationpb "go.chromium.org/luci/cv/api/migration"
 	"go.chromium.org/luci/cv/internal/migration"
 	"go.chromium.org/luci/cv/internal/run"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/tryjob"
 )
 
 // OnCQDTryjobsUpdated implements Handler interface.
-func (impl *Impl) OnCQDTryjobsUpdated(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (impl *Impl) OnCQDTryjobsUpdated(ctx context.Context, rs *RunState) (*Result, error) {
 	switch status := rs.Status; {
 	case run.IsEnded(status):
 		logging.Debugf(ctx, "Ignoring CQDTryjobsUpdated event because Run is %s", status)
@@ -77,7 +76,7 @@ func (impl *Impl) OnCQDTryjobsUpdated(ctx context.Context, rs *state.RunState) (
 	}
 }
 
-func updateTryjobsFromCQD(ctx context.Context, rs *state.RunState, rep *migration.ReportedTryjobs) {
+func updateTryjobsFromCQD(ctx context.Context, rs *RunState, rep *migration.ReportedTryjobs) {
 	before := rs.Tryjobs.GetTryjobs()
 	after := make([]*run.Tryjob, 0, len(rep.Payload.GetTryjobs()))
 	for _, cqd := range rep.Payload.GetTryjobs() {

@@ -44,12 +44,11 @@ import (
 	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/impl/submit"
 )
 
 // OnReadyForSubmission implements Handler interface.
-func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *RunState) (*Result, error) {
 	switch status := rs.Status; {
 	case run.IsEnded(status):
 		// It is safe to discard this event because this event either:
@@ -99,7 +98,7 @@ func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *state.RunState) 
 			rs.Submission = proto.Clone(rs.Submission).(*run.Submission)
 		}
 
-		switch treeOpen, err := rs.CheckTree(ctx, impl.TreeClient); {
+		switch treeOpen, err := checkTree(ctx, rs, impl.TreeClient); {
 		case err != nil:
 			return nil, err
 		case !treeOpen:
@@ -134,7 +133,7 @@ func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *state.RunState) 
 }
 
 // OnCLSubmitted implements Handler interface.
-func (*Impl) OnCLSubmitted(ctx context.Context, rs *state.RunState, clids common.CLIDs) (*Result, error) {
+func (*Impl) OnCLSubmitted(ctx context.Context, rs *RunState, clids common.CLIDs) (*Result, error) {
 	rs = rs.ShallowCopy()
 	rs.Submission = proto.Clone(rs.Submission).(*run.Submission)
 	submitted := clids.Set()
@@ -171,7 +170,7 @@ func (*Impl) OnCLSubmitted(ctx context.Context, rs *state.RunState, clids common
 }
 
 // OnSubmissionCompleted implements Handler interface.
-func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState, sc *eventpb.SubmissionCompleted) (*Result, error) {
+func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *RunState, sc *eventpb.SubmissionCompleted) (*Result, error) {
 	switch status := rs.Status; {
 	case run.IsEnded(status):
 		logging.Warningf(ctx, "received SubmissionCompleted event when Run is %s", status)
@@ -245,11 +244,11 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 }
 
 // TryResumeSubmission implements Handler interface.
-func (impl *Impl) TryResumeSubmission(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (impl *Impl) TryResumeSubmission(ctx context.Context, rs *RunState) (*Result, error) {
 	return impl.tryResumeSubmission(ctx, rs, nil)
 }
 
-func (impl *Impl) tryResumeSubmission(ctx context.Context, rs *state.RunState, sc *eventpb.SubmissionCompleted) (*Result, error) {
+func (impl *Impl) tryResumeSubmission(ctx context.Context, rs *RunState, sc *eventpb.SubmissionCompleted) (*Result, error) {
 	switch {
 	case rs.Status != run.Status_SUBMITTING || rs.SubmissionScheduled:
 		return &Result{State: rs}, nil
@@ -346,7 +345,7 @@ func (impl *Impl) tryResumeSubmission(ctx context.Context, rs *state.RunState, s
 	}
 }
 
-func acquireSubmitQueue(ctx context.Context, rs *state.RunState, rm RM) (waitlisted bool, err error) {
+func acquireSubmitQueue(ctx context.Context, rs *RunState, rm RM) (waitlisted bool, err error) {
 	cg, err := prjcfg.GetConfigGroup(ctx, rs.ID.LUCIProject(), rs.ConfigGroupID)
 	if err != nil {
 		return false, err
@@ -396,7 +395,7 @@ func acquireSubmitQueue(ctx context.Context, rs *state.RunState, rm RM) (waitlis
 
 // releaseSubmitQueueIfTaken checks if submit queue is occupied by the given
 // Run before trying to release.
-func releaseSubmitQueueIfTaken(ctx context.Context, rs *state.RunState, rm RM) error {
+func releaseSubmitQueueIfTaken(ctx context.Context, rs *RunState, rm RM) error {
 	switch current, waitlist, err := submit.LoadCurrentAndWaitlist(ctx, rs.ID); {
 	case err != nil:
 		return err
@@ -412,7 +411,7 @@ func releaseSubmitQueueIfTaken(ctx context.Context, rs *state.RunState, rm RM) e
 	return nil
 }
 
-func releaseSubmitQueue(ctx context.Context, rs *state.RunState, rm RM) error {
+func releaseSubmitQueue(ctx context.Context, rs *RunState, rm RM) error {
 	var innerErr error
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		innerErr = submit.Release(ctx, rm.NotifyReadyForSubmission, rs.ID)
@@ -436,7 +435,7 @@ func releaseSubmitQueue(ctx context.Context, rs *state.RunState, rm RM) error {
 
 const submissionDuration = 20 * time.Minute
 
-func markSubmitting(ctx context.Context, rs *state.RunState) error {
+func markSubmitting(ctx context.Context, rs *RunState) error {
 	rs.Status = run.Status_SUBMITTING
 	var err error
 	if rs.Submission.Cls, err = orderCLIDsInSubmissionOrder(ctx, rs.CLs, rs.ID, rs.Submission); err != nil {

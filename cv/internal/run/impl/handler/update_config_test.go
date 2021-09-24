@@ -33,7 +33,6 @@ import (
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/run"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -120,7 +119,7 @@ func TestUpdateConfig(t *testing.T) {
 			// Quick+1 has no effect as AdditionalModes above is misconfigured.
 			gf.Vote("Quick", +1, triggerTime, gf.U("user-1")),
 		), cgMain)
-		rs := &state.RunState{
+		rs := &RunState{
 			Run: run.Run{
 				ID:            runID,
 				CLs:           common.MakeCLIDs(1, 2),

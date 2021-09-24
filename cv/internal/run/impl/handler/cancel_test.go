@@ -27,7 +27,6 @@ import (
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/prjmanager/pmtest"
 	"go.chromium.org/luci/cv/internal/run"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -44,7 +43,7 @@ func TestCancel(t *testing.T) {
 		const lProject = "chromium"
 		runID := common.MakeRunID(lProject, ct.Clock.Now(), 1, []byte("deadbeef"))
 		clid := common.CLID(11)
-		rs := &state.RunState{
+		rs := &RunState{
 			Run: run.Run{
 				ID:         runID,
 				CreateTime: clock.Now(ctx).UTC().Add(-2 * time.Minute),

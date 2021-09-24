@@ -31,11 +31,10 @@ import (
 	"go.chromium.org/luci/cv/internal/gerrit/cfgmatcher"
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/run"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 )
 
 // UpdateConfig implements Handler interface.
-func (impl *Impl) UpdateConfig(ctx context.Context, rs *state.RunState, hash string) (*Result, error) {
+func (impl *Impl) UpdateConfig(ctx context.Context, rs *RunState, hash string) (*Result, error) {
 	// First, check if config update is feasible given Run Status.
 	switch status := rs.Status; {
 	case status == run.Status_STATUS_UNSPECIFIED:

@@ -31,10 +31,10 @@ import (
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
+	"go.chromium.org/luci/cv/internal/common/tree"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit/cancel"
 	"go.chromium.org/luci/cv/internal/run"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 )
 
 // endRun sets Run to the provided status and populates `EndTime`.
@@ -42,7 +42,7 @@ import (
 // Returns the side effect when Run is ended.
 //
 // Panics if the provided status is not ended status.
-func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status) eventbox.SideEffectFn {
+func (impl *Impl) endRun(ctx context.Context, rs *RunState, st run.Status) eventbox.SideEffectFn {
 	if !run.IsEnded(st) {
 		panic(fmt.Errorf("can't end run with non-final status %s", st))
 	}
@@ -168,4 +168,37 @@ func min(i, j int) int {
 		return i
 	}
 	return j
+}
+
+// checkTree returns whether Tree is open for this Run.
+//
+// Returns true if no Tree or Options.SkipTreeChecks is configured for this Run.
+// Updates the latest result to `rs.Submission`.
+// Records a new LogEntry.
+func checkTree(ctx context.Context, rs *RunState, tc tree.Client) (bool, error) {
+	treeOpen := true
+	if !rs.Options.GetSkipTreeChecks() {
+		cg, err := prjcfg.GetConfigGroup(ctx, rs.ID.LUCIProject(), rs.ConfigGroupID)
+		if err != nil {
+			return false, err
+		}
+		if treeURL := cg.Content.GetVerifiers().GetTreeStatus().GetUrl(); treeURL != "" {
+			status, err := tc.FetchLatest(ctx, treeURL)
+			if err != nil {
+				return false, err
+			}
+			treeOpen = status.State == tree.Open || status.State == tree.Throttled
+			rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
+				Time: timestamppb.New(clock.Now(ctx)),
+				Kind: &run.LogEntry_TreeChecked_{
+					TreeChecked: &run.LogEntry_TreeChecked{
+						Open: treeOpen,
+					},
+				},
+			})
+		}
+	}
+	rs.Submission.TreeOpen = treeOpen
+	rs.Submission.LastTreeCheckTime = timestamppb.New(clock.Now(ctx).UTC())
+	return treeOpen, nil
 }

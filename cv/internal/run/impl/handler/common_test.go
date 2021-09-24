@@ -30,6 +30,8 @@ import (
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/common/tree"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	gcancel "go.chromium.org/luci/cv/internal/gerrit/cancel"
@@ -40,7 +42,6 @@ import (
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/bq"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/pubsub"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -57,7 +58,7 @@ func TestEndRun(t *testing.T) {
 
 		const clid = 1
 		rid := common.MakeRunID("infra", ct.Clock.Now(), 1, []byte("deadbeef"))
-		rs := &state.RunState{
+		rs := &RunState{
 			Run: run.Run{
 				ID:         rid,
 				Status:     run.Status_RUNNING,
@@ -178,6 +179,87 @@ func TestCancelTriggers(t *testing.T) {
 	})
 }
 
+func TestCheckTree(t *testing.T) {
+	t.Parallel()
+
+	Convey("CheckTree", t, func() {
+		ct := cvtesting.Test{}
+		ctx, cancel := ct.SetUp()
+		defer cancel()
+		const lProject = "chromium"
+		rs := &RunState{
+			Run: run.Run{
+				ID:         common.MakeRunID(lProject, ct.Clock.Now().Add(-2*time.Minute), 1, []byte("deadbeef")),
+				Submission: &run.Submission{},
+			},
+		}
+		prjcfgtest.Create(ctx, lProject, &cfgpb.Config{
+			ConfigGroups: []*cfgpb.ConfigGroup{
+				{
+					Name: "main",
+					Verifiers: &cfgpb.Verifiers{
+						TreeStatus: &cfgpb.Verifiers_TreeStatus{
+							Url: "tree.example.com",
+						},
+					},
+				},
+			},
+		})
+		meta, err := prjcfg.GetLatestMeta(ctx, lProject)
+		So(err, ShouldBeNil)
+		So(meta.ConfigGroupIDs, ShouldHaveLength, 1)
+		rs.Run.ConfigGroupID = meta.ConfigGroupIDs[0]
+		client := ct.TreeFake.Client()
+
+		Convey("Open", func() {
+			ct.TreeFake.ModifyState(ctx, tree.Open)
+			open, err := checkTree(ctx, rs, client)
+			So(err, ShouldBeNil)
+			So(open, ShouldBeTrue)
+			So(rs.Submission.TreeOpen, ShouldBeTrue)
+			So(rs.Submission.LastTreeCheckTime, ShouldResembleProto, timestamppb.New(ct.Clock.Now().UTC()))
+		})
+
+		Convey("Closed", func() {
+			ct.TreeFake.ModifyState(ctx, tree.Closed)
+			open, err := checkTree(ctx, rs, client)
+			So(err, ShouldBeNil)
+			So(open, ShouldBeFalse)
+			So(rs.Submission.TreeOpen, ShouldBeFalse)
+			So(rs.Submission.LastTreeCheckTime, ShouldResembleProto, timestamppb.New(ct.Clock.Now().UTC()))
+		})
+
+		Convey("Closed but ignored", func() {
+			ct.TreeFake.ModifyState(ctx, tree.Closed)
+			rs.Options = &run.Options{SkipTreeChecks: true}
+			open, err := checkTree(ctx, rs, client)
+			So(err, ShouldBeNil)
+			So(open, ShouldBeTrue)
+			So(rs.Submission.TreeOpen, ShouldBeTrue)
+			So(rs.Submission.LastTreeCheckTime, ShouldResembleProto, timestamppb.New(ct.Clock.Now().UTC()))
+		})
+
+		Convey("Tree not defined", func() {
+			ct.TreeFake.ModifyState(ctx, tree.Closed)
+			prjcfgtest.Update(ctx, lProject, &cfgpb.Config{
+				ConfigGroups: []*cfgpb.ConfigGroup{
+					{Name: "main"},
+					// No Tree defined
+				},
+			})
+			meta, err := prjcfg.GetLatestMeta(ctx, lProject)
+			So(err, ShouldBeNil)
+			So(meta.ConfigGroupIDs, ShouldHaveLength, 1)
+			rs.ConfigGroupID = meta.ConfigGroupIDs[0]
+			open, err := checkTree(ctx, rs, client)
+			So(err, ShouldBeNil)
+			So(open, ShouldBeTrue)
+			So(rs.Submission.TreeOpen, ShouldBeTrue)
+			So(rs.Submission.LastTreeCheckTime, ShouldResembleProto, timestamppb.New(ct.Clock.Now().UTC()))
+		})
+	})
+}
+
 type dependencies struct {
 	pm        *prjmanager.Notifier
 	rm        *run.Notifier
@@ -188,7 +270,7 @@ type testHandler struct {
 	inner Handler
 }
 
-func validateStateMutation(passed, initialCopy, result *state.RunState) {
+func validateStateMutation(passed, initialCopy, result *RunState) {
 	switch {
 	case cvtesting.SafeShouldResemble(result, initialCopy) == "":
 		// no state change, doesn't matter whether shallow copy is created or not.
@@ -200,7 +282,7 @@ func validateStateMutation(passed, initialCopy, result *state.RunState) {
 	}
 }
 
-func (t *testHandler) Start(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (t *testHandler) Start(ctx context.Context, rs *RunState) (*Result, error) {
 	initialCopy := rs.DeepCopy()
 	res, err := t.inner.Start(ctx, rs)
 	if err != nil {
@@ -210,7 +292,7 @@ func (t *testHandler) Start(ctx context.Context, rs *state.RunState) (*Result, e
 	return res, err
 }
 
-func (t *testHandler) Cancel(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (t *testHandler) Cancel(ctx context.Context, rs *RunState) (*Result, error) {
 	initialCopy := rs.DeepCopy()
 	res, err := t.inner.Cancel(ctx, rs)
 	if err != nil {
@@ -220,7 +302,7 @@ func (t *testHandler) Cancel(ctx context.Context, rs *state.RunState) (*Result, 
 	return res, err
 }
 
-func (t *testHandler) OnCLsUpdated(ctx context.Context, rs *state.RunState, cls common.CLIDs) (*Result, error) {
+func (t *testHandler) OnCLsUpdated(ctx context.Context, rs *RunState, cls common.CLIDs) (*Result, error) {
 	initialCopy := rs.DeepCopy()
 	res, err := t.inner.OnCLsUpdated(ctx, rs, cls)
 	if err != nil {
@@ -230,7 +312,7 @@ func (t *testHandler) OnCLsUpdated(ctx context.Context, rs *state.RunState, cls 
 	return res, err
 }
 
-func (t *testHandler) UpdateConfig(ctx context.Context, rs *state.RunState, ver string) (*Result, error) {
+func (t *testHandler) UpdateConfig(ctx context.Context, rs *RunState, ver string) (*Result, error) {
 	initialCopy := rs.DeepCopy()
 	res, err := t.inner.UpdateConfig(ctx, rs, ver)
 	if err != nil {
@@ -240,7 +322,7 @@ func (t *testHandler) UpdateConfig(ctx context.Context, rs *state.RunState, ver 
 	return res, err
 }
 
-func (t *testHandler) OnCQDTryjobsUpdated(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (t *testHandler) OnCQDTryjobsUpdated(ctx context.Context, rs *RunState) (*Result, error) {
 	initialCopy := rs.DeepCopy()
 	res, err := t.inner.OnCQDTryjobsUpdated(ctx, rs)
 	if err != nil {
@@ -250,7 +332,7 @@ func (t *testHandler) OnCQDTryjobsUpdated(ctx context.Context, rs *state.RunStat
 	return res, err
 }
 
-func (t *testHandler) OnCQDVerificationCompleted(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (t *testHandler) OnCQDVerificationCompleted(ctx context.Context, rs *RunState) (*Result, error) {
 	initialCopy := rs.DeepCopy()
 	res, err := t.inner.OnCQDVerificationCompleted(ctx, rs)
 	if err != nil {
@@ -260,7 +342,7 @@ func (t *testHandler) OnCQDVerificationCompleted(ctx context.Context, rs *state.
 	return res, err
 }
 
-func (t *testHandler) OnReadyForSubmission(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (t *testHandler) OnReadyForSubmission(ctx context.Context, rs *RunState) (*Result, error) {
 	initialCopy := rs.DeepCopy()
 	res, err := t.inner.OnReadyForSubmission(ctx, rs)
 	if err != nil {
@@ -270,7 +352,7 @@ func (t *testHandler) OnReadyForSubmission(ctx context.Context, rs *state.RunSta
 	return res, err
 }
 
-func (t *testHandler) OnCLSubmitted(ctx context.Context, rs *state.RunState, cls common.CLIDs) (*Result, error) {
+func (t *testHandler) OnCLSubmitted(ctx context.Context, rs *RunState, cls common.CLIDs) (*Result, error) {
 	initialCopy := rs.DeepCopy()
 	res, err := t.inner.OnCLSubmitted(ctx, rs, cls)
 	if err != nil {
@@ -280,7 +362,7 @@ func (t *testHandler) OnCLSubmitted(ctx context.Context, rs *state.RunState, cls
 	return res, err
 }
 
-func (t *testHandler) OnSubmissionCompleted(ctx context.Context, rs *state.RunState, sc *eventpb.SubmissionCompleted) (*Result, error) {
+func (t *testHandler) OnSubmissionCompleted(ctx context.Context, rs *RunState, sc *eventpb.SubmissionCompleted) (*Result, error) {
 	initialCopy := rs.DeepCopy()
 	res, err := t.inner.OnSubmissionCompleted(ctx, rs, sc)
 	if err != nil {
@@ -290,7 +372,7 @@ func (t *testHandler) OnSubmissionCompleted(ctx context.Context, rs *state.RunSt
 	return res, err
 }
 
-func (t *testHandler) TryResumeSubmission(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (t *testHandler) TryResumeSubmission(ctx context.Context, rs *RunState) (*Result, error) {
 	initialCopy := rs.DeepCopy()
 	res, err := t.inner.TryResumeSubmission(ctx, rs)
 	if err != nil {
@@ -300,7 +382,7 @@ func (t *testHandler) TryResumeSubmission(ctx context.Context, rs *state.RunStat
 	return res, err
 }
 
-func (t *testHandler) Poke(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (t *testHandler) Poke(ctx context.Context, rs *RunState) (*Result, error) {
 	initialCopy := rs.DeepCopy()
 	res, err := t.inner.Poke(ctx, rs)
 	if err != nil {

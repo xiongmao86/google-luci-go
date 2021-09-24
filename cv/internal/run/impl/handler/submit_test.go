@@ -40,7 +40,6 @@ import (
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/impl/submit"
 	"go.chromium.org/luci/cv/internal/run/runtest"
 
@@ -126,7 +125,7 @@ func TestOnReadyForSubmission(t *testing.T) {
 			},
 		), ShouldBeNil)
 
-		rs := &state.RunState{Run: r}
+		rs := &RunState{Run: r}
 
 		h, deps := makeTestHandler(&ct)
 
@@ -145,7 +144,7 @@ func TestOnReadyForSubmission(t *testing.T) {
 				rs.Status = status
 				res, err := h.OnReadyForSubmission(ctx, rs)
 				So(err, ShouldBeNil)
-				expectedState := &state.RunState{
+				expectedState := &RunState{
 					Run: rs.Run,
 					LogEntries: []*run.LogEntry{
 						{
@@ -355,7 +354,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 		})
 		ct.GFake.SetDependsOn(gHost, ci1, ci2)
 
-		rs := &state.RunState{Run: r}
+		rs := &RunState{Run: r}
 		h, deps := makeTestHandler(&ct)
 
 		statuses := []run.Status{
@@ -373,7 +372,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 				rs.Status = status
 				res, err := h.OnSubmissionCompleted(ctx, rs, nil)
 				So(err, ShouldBeNil)
-				expectedState := &state.RunState{
+				expectedState := &RunState{
 					Run: rs.Run,
 					LogEntries: []*run.LogEntry{
 						{
@@ -438,7 +437,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 					rs.Submission.TaskId = "another-task"
 					res, err := h.OnSubmissionCompleted(ctx, rs, sc)
 					So(err, ShouldBeNil)
-					expectedState := &state.RunState{
+					expectedState := &RunState{
 						Run: rs.Run,
 						LogEntries: []*run.LogEntry{
 							{
@@ -986,7 +985,7 @@ func TestOnCLSubmitted(t *testing.T) {
 		ctx, cancel := ct.SetUp()
 		defer cancel()
 		rid := common.MakeRunID("infra", ct.Clock.Now(), 1, []byte("deadbeef"))
-		rs := &state.RunState{Run: run.Run{
+		rs := &RunState{Run: run.Run{
 			ID:         rid,
 			Status:     run.Status_SUBMITTING,
 			CreateTime: ct.Clock.Now().UTC().Add(-2 * time.Minute),

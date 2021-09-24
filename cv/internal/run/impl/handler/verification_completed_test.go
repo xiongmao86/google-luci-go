@@ -37,7 +37,6 @@ import (
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/migration"
 	"go.chromium.org/luci/cv/internal/run"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/impl/submit"
 	"go.chromium.org/luci/cv/internal/run/runtest"
 
@@ -58,7 +57,7 @@ func TestOnVerificationCompleted(t *testing.T) {
 		const gChange = 123
 		const quickLabel = "quick"
 		rid := common.MakeRunID(lProject, ct.Clock.Now(), 1, []byte("deadbeef"))
-		rs := &state.RunState{
+		rs := &RunState{
 			Run: run.Run{
 				ID:         rid,
 				Status:     run.Status_RUNNING,

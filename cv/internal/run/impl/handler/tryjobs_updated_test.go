@@ -33,7 +33,6 @@ import (
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/migration"
 	"go.chromium.org/luci/cv/internal/run"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/tryjob"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -72,7 +71,7 @@ func TestOnCQDTryjobsUpdated(t *testing.T) {
 		}
 
 		rid := common.MakeRunID(lProject, ct.Clock.Now(), 1, []byte("deadbeef"))
-		rs := &state.RunState{
+		rs := &RunState{
 			Run: run.Run{
 				ID:         rid,
 				Status:     run.Status_RUNNING,
@@ -180,7 +179,7 @@ func TestOnCQDTryjobsUpdated(t *testing.T) {
 			reported1001.Status = migrationpb.TryjobStatus_FAILED
 			reported1002.Status = migrationpb.TryjobStatus_SUCCEEDED
 			report(reported1001, reported1002)
-			res, err = h.OnCQDTryjobsUpdated(ctx, &state.RunState{Run: priorState.Run})
+			res, err = h.OnCQDTryjobsUpdated(ctx, &RunState{Run: priorState.Run})
 			So(err, ShouldBeNil)
 			// Prior state must not be mutated by accident.
 			So(priorState.Tryjobs, ShouldResembleProto, backup)
@@ -197,7 +196,7 @@ func TestOnCQDTryjobsUpdated(t *testing.T) {
 			// entry.
 			ct.Clock.Add(time.Minute)
 			report(reported1001, reported1002)
-			res, err = h.OnCQDTryjobsUpdated(ctx, &state.RunState{Run: res.State.Run})
+			res, err = h.OnCQDTryjobsUpdated(ctx, &RunState{Run: res.State.Run})
 			So(err, ShouldBeNil)
 			So(res.State.LogEntries, ShouldBeEmpty)
 
@@ -206,7 +205,7 @@ func TestOnCQDTryjobsUpdated(t *testing.T) {
 			// failed, at which point CQDaemon would stop tracking it.
 			ct.Clock.Add(time.Minute)
 			report(reported1002)
-			res, err = h.OnCQDTryjobsUpdated(ctx, &state.RunState{Run: res.State.Run})
+			res, err = h.OnCQDTryjobsUpdated(ctx, &RunState{Run: res.State.Run})
 			So(err, ShouldBeNil)
 			So(res.State.Tryjobs.GetTryjobs(), ShouldHaveLength, 1)
 			So(res.State.Tryjobs.GetTryjobs()[0].GetExternalId(), ShouldResemble, expected1002.GetExternalId())

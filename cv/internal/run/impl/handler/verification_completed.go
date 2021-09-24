@@ -29,7 +29,6 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/migration"
 	"go.chromium.org/luci/cv/internal/run"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/usertext"
 )
 
@@ -39,7 +38,7 @@ const (
 )
 
 // OnCQDVerificationCompleted implements Handler interface.
-func (impl *Impl) OnCQDVerificationCompleted(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (impl *Impl) OnCQDVerificationCompleted(ctx context.Context, rs *RunState) (*Result, error) {
 	switch status := rs.Status; {
 	case run.IsEnded(status):
 		logging.Debugf(ctx, "Ignoring CQDVerificationCompleted event because Run is %s", status)
@@ -111,7 +110,7 @@ func (impl *Impl) OnCQDVerificationCompleted(ctx context.Context, rs *state.RunS
 	}
 }
 
-func (impl *Impl) cancelTriggers(ctx context.Context, rs *state.RunState, msg string) error {
+func (impl *Impl) cancelTriggers(ctx context.Context, rs *RunState, msg string) error {
 	runCLs, err := run.LoadRunCLs(ctx, rs.ID, rs.CLs)
 	if err != nil {
 		return err

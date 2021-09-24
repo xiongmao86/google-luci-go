@@ -35,7 +35,6 @@ import (
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -59,7 +58,7 @@ func TestOnCLsUpdated(t *testing.T) {
 
 		// initial state
 		triggerTime := clock.Now(ctx).UTC()
-		rs := &state.RunState{
+		rs := &RunState{
 			Run: run.Run{
 				ID:            common.MakeRunID(lProject, ct.Clock.Now(), 1, []byte("deadbeef")),
 				StartTime:     triggerTime.Add(1 * time.Minute),

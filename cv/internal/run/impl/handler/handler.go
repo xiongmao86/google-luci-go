@@ -18,21 +18,23 @@ import (
 	"context"
 	"time"
 
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/eventbox"
 	"go.chromium.org/luci/cv/internal/common/tree"
 	"go.chromium.org/luci/cv/internal/gerrit"
+	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/bq"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/pubsub"
 )
 
 // Result is the result of handling the events.
 type Result struct {
 	// State is the new RunState after handling the events.
-	State *state.RunState
+	State *RunState
 	// SideEffectFn is called in a transaction to atomically transition the
 	// RunState to the new state and perform side effect.
 	SideEffectFn eventbox.SideEffectFn
@@ -47,47 +49,47 @@ type Result struct {
 // Handler is an interface that handles events that RunManager receives.
 type Handler interface {
 	// Start starts a Run.
-	Start(context.Context, *state.RunState) (*Result, error)
+	Start(context.Context, *RunState) (*Result, error)
 
 	// Cancel cancels a Run.
-	Cancel(context.Context, *state.RunState) (*Result, error)
+	Cancel(context.Context, *RunState) (*Result, error)
 
 	// OnCLsUpdated decides whether to cancel a Run based on changes to the CLs.
-	OnCLsUpdated(context.Context, *state.RunState, common.CLIDs) (*Result, error)
+	OnCLsUpdated(context.Context, *RunState, common.CLIDs) (*Result, error)
 
 	// UpdateConfig updates Run's config if possible.
 	// If Run is no longer viable, cancels the Run.
-	UpdateConfig(context.Context, *state.RunState, string) (*Result, error)
+	UpdateConfig(context.Context, *RunState, string) (*Result, error)
 
 	// OnCQDTryjobsUpdated incorporates CQD's tryjob state into CV's Run state.
-	OnCQDTryjobsUpdated(context.Context, *state.RunState) (*Result, error)
+	OnCQDTryjobsUpdated(context.Context, *RunState) (*Result, error)
 
 	// OnCQDVerificationCompleted finalizes the Run according to the verified
 	// Run reported by CQDaemon.
-	OnCQDVerificationCompleted(context.Context, *state.RunState) (*Result, error)
+	OnCQDVerificationCompleted(context.Context, *RunState) (*Result, error)
 
 	// OnReadyForSubmission acquires a slot in Submit Queue and makes sure this
 	// Run is not currently being submitted by another RM task. If all succeeded,
 	// returns a PostProcessFn for submission.
-	OnReadyForSubmission(context.Context, *state.RunState) (*Result, error)
+	OnReadyForSubmission(context.Context, *RunState) (*Result, error)
 
 	// OnCLSubmitted records provided CLs have been submitted.
-	OnCLSubmitted(context.Context, *state.RunState, common.CLIDs) (*Result, error)
+	OnCLSubmitted(context.Context, *RunState, common.CLIDs) (*Result, error)
 
 	// OnSubmissionCompleted acts on the submission result.
 	//
 	// If submission succeeds, mark run as `SUCCEEDED`. Otherwise, decides whether
 	// to retry submission or fail the run depending on the submission result.
-	OnSubmissionCompleted(ctx context.Context, rs *state.RunState, sc *eventpb.SubmissionCompleted) (*Result, error)
+	OnSubmissionCompleted(ctx context.Context, rs *RunState, sc *eventpb.SubmissionCompleted) (*Result, error)
 
 	// TryResumeSubmission resumes not-yet-expired submission if the current task
 	// is a retry of the submission task.
 	//
 	// Fail the Run if the submission deadline has been exceeded.
-	TryResumeSubmission(context.Context, *state.RunState) (*Result, error)
+	TryResumeSubmission(context.Context, *RunState) (*Result, error)
 
 	// Poke checks current Run state and takes actions to progress the Run.
-	Poke(context.Context, *state.RunState) (*Result, error)
+	Poke(context.Context, *RunState) (*Result, error)
 }
 
 // PM encapsulates interaction with Project Manager by the Run events handler.
@@ -123,3 +125,56 @@ type Impl struct {
 }
 
 var _ Handler = (*Impl)(nil)
+
+// RunState represents the current state of a Run.
+type RunState struct {
+	run.Run
+	LogEntries []*run.LogEntry
+
+	// Helper fields used during state mutations.
+
+	// SubmissionScheduled is true if a submission will be attempted after state
+	// transition completes.
+	SubmissionScheduled bool
+}
+
+// ShallowCopy returns a shallow copy of this RunState.
+func (rs *RunState) ShallowCopy() *RunState {
+	if rs == nil {
+		return nil
+	}
+	ret := RunState{
+		Run:                 rs.Run.ShallowCopy(),
+		SubmissionScheduled: rs.SubmissionScheduled,
+	}
+	// Intentionally use nil check instead of checking len(slice), because
+	// otherwise, the copy will always have nil slice even if the `rs` has
+	// zero-length slice which will fail the equality check in test.
+	if rs.LogEntries != nil {
+		ret.LogEntries = append([]*run.LogEntry(nil), rs.LogEntries...)
+	}
+	return &ret
+}
+
+// DeepCopy returns a deep copy of this RunState.
+//
+// This is an expensive operation. It should only be called in test.
+func (rs *RunState) DeepCopy() *RunState {
+	if rs == nil {
+		return nil
+	}
+	ret := &RunState{
+		Run:                 rs.Run.DeepCopy(),
+		SubmissionScheduled: rs.SubmissionScheduled,
+	}
+	// Intentionally use nil check instead of checking len(slice), because
+	// otherwise, the copy will always have nil slice even if the `rs` has
+	// zero-length slice which will fail the equality check in test.
+	if rs.LogEntries != nil {
+		ret.LogEntries = make([]*run.LogEntry, len(rs.LogEntries))
+		for i, entry := range rs.LogEntries {
+			ret.LogEntries[i] = proto.Clone(entry).(*run.LogEntry)
+		}
+	}
+	return ret
+}

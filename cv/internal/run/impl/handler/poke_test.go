@@ -32,7 +32,6 @@ import (
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/runtest"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -49,7 +48,7 @@ func TestPokeRecheckTree(t *testing.T) {
 
 		const lProject = "infra"
 		rid := common.MakeRunID(lProject, ct.Clock.Now(), 1, []byte("deadbeef"))
-		rs := &state.RunState{
+		rs := &RunState{
 			Run: run.Run{
 				ID:         rid,
 				CreateTime: ct.Clock.Now().UTC().Add(-2 * time.Minute),

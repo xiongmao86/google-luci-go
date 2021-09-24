@@ -37,7 +37,6 @@ import (
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	submitpb "go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/handler"
-	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/runtest"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -414,7 +413,7 @@ type fakeHandler struct {
 
 var _ handler.Handler = &fakeHandler{}
 
-func (fh *fakeHandler) Start(ctx context.Context, rs *state.RunState) (*handler.Result, error) {
+func (fh *fakeHandler) Start(ctx context.Context, rs *handler.RunState) (*handler.Result, error) {
 	fh.addInvocation("Start")
 	rs = rs.ShallowCopy()
 	if len(fh.startAddsLogEntries) > 0 {
@@ -427,7 +426,7 @@ func (fh *fakeHandler) Start(ctx context.Context, rs *state.RunState) (*handler.
 	}, nil
 }
 
-func (fh *fakeHandler) Cancel(ctx context.Context, rs *state.RunState) (*handler.Result, error) {
+func (fh *fakeHandler) Cancel(ctx context.Context, rs *handler.RunState) (*handler.Result, error) {
 	fh.addInvocation("Cancel")
 	return &handler.Result{
 		State:          rs.ShallowCopy(),
@@ -436,7 +435,7 @@ func (fh *fakeHandler) Cancel(ctx context.Context, rs *state.RunState) (*handler
 	}, nil
 }
 
-func (fh *fakeHandler) OnCLsUpdated(ctx context.Context, rs *state.RunState, _ common.CLIDs) (*handler.Result, error) {
+func (fh *fakeHandler) OnCLsUpdated(ctx context.Context, rs *handler.RunState, _ common.CLIDs) (*handler.Result, error) {
 	fh.addInvocation("OnCLsUpdated")
 	return &handler.Result{
 		State:          rs.ShallowCopy(),
@@ -445,7 +444,7 @@ func (fh *fakeHandler) OnCLsUpdated(ctx context.Context, rs *state.RunState, _ c
 	}, nil
 }
 
-func (fh *fakeHandler) OnReadyForSubmission(ctx context.Context, rs *state.RunState) (*handler.Result, error) {
+func (fh *fakeHandler) OnReadyForSubmission(ctx context.Context, rs *handler.RunState) (*handler.Result, error) {
 	fh.addInvocation("OnReadyForSubmission")
 	return &handler.Result{
 		State:          rs.ShallowCopy(),
@@ -455,7 +454,7 @@ func (fh *fakeHandler) OnReadyForSubmission(ctx context.Context, rs *state.RunSt
 }
 
 // OnCLSubmitted records provided CLs have been submitted.
-func (fh *fakeHandler) OnCLSubmitted(ctx context.Context, rs *state.RunState, clids common.CLIDs) (*handler.Result, error) {
+func (fh *fakeHandler) OnCLSubmitted(ctx context.Context, rs *handler.RunState, clids common.CLIDs) (*handler.Result, error) {
 	fh.addInvocation("OnCLSubmitted")
 	return &handler.Result{
 		State:          rs.ShallowCopy(),
@@ -464,7 +463,7 @@ func (fh *fakeHandler) OnCLSubmitted(ctx context.Context, rs *state.RunState, cl
 	}, nil
 }
 
-func (fh *fakeHandler) OnSubmissionCompleted(ctx context.Context, rs *state.RunState, sc *submitpb.SubmissionCompleted) (*handler.Result, error) {
+func (fh *fakeHandler) OnSubmissionCompleted(ctx context.Context, rs *handler.RunState, sc *submitpb.SubmissionCompleted) (*handler.Result, error) {
 	fh.addInvocation("OnSubmissionCompleted")
 	return &handler.Result{
 		State:          rs.ShallowCopy(),
@@ -473,7 +472,7 @@ func (fh *fakeHandler) OnSubmissionCompleted(ctx context.Context, rs *state.RunS
 	}, nil
 }
 
-func (fh *fakeHandler) TryResumeSubmission(ctx context.Context, rs *state.RunState) (*handler.Result, error) {
+func (fh *fakeHandler) TryResumeSubmission(ctx context.Context, rs *handler.RunState) (*handler.Result, error) {
 	fh.addInvocation("TryResumeSubmission")
 	return &handler.Result{
 		State:          rs.ShallowCopy(),
@@ -482,7 +481,7 @@ func (fh *fakeHandler) TryResumeSubmission(ctx context.Context, rs *state.RunSta
 	}, nil
 }
 
-func (fh *fakeHandler) OnCQDTryjobsUpdated(ctx context.Context, rs *state.RunState) (*handler.Result, error) {
+func (fh *fakeHandler) OnCQDTryjobsUpdated(ctx context.Context, rs *handler.RunState) (*handler.Result, error) {
 	fh.addInvocation("OnCQDTryjobsUpdated")
 	return &handler.Result{
 		State:          rs.ShallowCopy(),
@@ -491,7 +490,7 @@ func (fh *fakeHandler) OnCQDTryjobsUpdated(ctx context.Context, rs *state.RunSta
 	}, nil
 }
 
-func (fh *fakeHandler) OnCQDVerificationCompleted(ctx context.Context, rs *state.RunState) (*handler.Result, error) {
+func (fh *fakeHandler) OnCQDVerificationCompleted(ctx context.Context, rs *handler.RunState) (*handler.Result, error) {
 	fh.addInvocation("OnCQDVerificationCompleted")
 	return &handler.Result{
 		State:          rs.ShallowCopy(),
@@ -500,7 +499,7 @@ func (fh *fakeHandler) OnCQDVerificationCompleted(ctx context.Context, rs *state
 	}, nil
 }
 
-func (fh *fakeHandler) Poke(ctx context.Context, rs *state.RunState) (*handler.Result, error) {
+func (fh *fakeHandler) Poke(ctx context.Context, rs *handler.RunState) (*handler.Result, error) {
 	fh.addInvocation("Poke")
 	return &handler.Result{
 		State:          rs.ShallowCopy(),
@@ -509,7 +508,7 @@ func (fh *fakeHandler) Poke(ctx context.Context, rs *state.RunState) (*handler.R
 	}, nil
 }
 
-func (fh *fakeHandler) UpdateConfig(ctx context.Context, rs *state.RunState, hash string) (*handler.Result, error) {
+func (fh *fakeHandler) UpdateConfig(ctx context.Context, rs *handler.RunState, hash string) (*handler.Result, error) {
 	fh.addInvocation("UpdateConfig")
 	return &handler.Result{
 		State:          rs.ShallowCopy(),
