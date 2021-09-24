@@ -56,6 +56,30 @@
       },
       "revId": "b14558b90333597bea1951344bf5b522cbf0894e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa8a0fa_e668e735",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-24T21:55:35Z",
+      "side": 1,
+      "message": "Thanks for a good point! Done.",
+      "parentUuid": "d0965dd3_c174aaa7",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 107
+      },
+      "revId": "b14558b90333597bea1951344bf5b522cbf0894e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
