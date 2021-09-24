@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4dda5f_3a2a646a",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-24T23:36:15Z",
+      "side": 1,
+      "message": "It\u0027s always good to have tests! :D",
+      "range": {
+        "startLine": 123,
+        "startChar": 12,
+        "endLine": 123,
+        "endChar": 50
+      },
+      "revId": "8918ac501797b6e5d4a8b0cd14d7aebc72744497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

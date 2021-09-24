@@ -339,6 +339,24 @@
       "message": "unlike e2e test which assert the side effect of Gerrit call, this test actually just check the underlying request message to Gerrit. Therefore, you should be able to assert the AttentionSetInput in the request payload.",
       "revId": "d640773406ee820a2481143b732b5596b7c2239c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a649bb_43052abe",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-24T23:36:15Z",
+      "side": 1,
+      "message": "Done, and I actually found a silly bug!",
+      "parentUuid": "a552e0bf_762e03a9",
+      "revId": "d640773406ee820a2481143b732b5596b7c2239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
