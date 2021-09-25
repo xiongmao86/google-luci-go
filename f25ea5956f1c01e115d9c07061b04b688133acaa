@@ -39,6 +39,30 @@
       },
       "revId": "f25ea5956f1c01e115d9c07061b04b688133acaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98ff80d_6c39da03",
+        "filename": "cv/internal/run/impl/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-25T00:11:40Z",
+      "side": 1,
+      "message": "ah right, not sure how this end up here 😞",
+      "parentUuid": "d71b2b49_d78de7ec",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 26
+      },
+      "revId": "f25ea5956f1c01e115d9c07061b04b688133acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
