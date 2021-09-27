@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45340fa_74429433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-27T18:12:09Z",
+      "side": 1,
+      "message": "very nice",
+      "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab61909_3258b268",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-27T18:12:09Z",
+      "side": 1,
+      "message": "separate block",
+      "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a94f7ded_cd052f90",
@@ -19,6 +53,69 @@
         "startChar": 0,
         "endLine": 55,
         "endChar": 17
+      },
+      "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519720cd_149ff315",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-27T18:12:09Z",
+      "side": 1,
+      "message": "Doc is missing for this property",
+      "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f964b238_06f40309",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-27T18:12:09Z",
+      "side": 1,
+      "message": "nit: move to next line",
+      "range": {
+        "startLine": 75,
+        "startChar": 73,
+        "endLine": 75,
+        "endChar": 82
+      },
+      "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d7a19b_bbe0d4a5",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-27T18:12:09Z",
+      "side": 1,
+      "message": "This looks counter-intuitive. I think we can either rename the method to `BuildKeyOnly` or just return the original query here and call `KeysOnly` at the callsite.",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 32
       },
       "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
