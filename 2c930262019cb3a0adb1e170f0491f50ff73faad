@@ -115,6 +115,30 @@
       },
       "revId": "2c930262019cb3a0adb1e170f0491f50ff73faad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293b9f2b_92d6e0d5",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-27T22:15:06Z",
+      "side": 1,
+      "message": "oh, you are absolutely right. Good job, reviewers!\n\nI need an inverse query. Let\u0027s see if I can achieve with this Order(), else I\u0027d need to fetch *everyhting* 😞",
+      "parentUuid": "79c30f4f_eecfe583",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 3
+      },
+      "revId": "2c930262019cb3a0adb1e170f0491f50ff73faad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
