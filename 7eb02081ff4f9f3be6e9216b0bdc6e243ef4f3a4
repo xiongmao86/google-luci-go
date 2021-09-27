@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e01fd31b_cec6cee3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-27T22:05:11Z",
+      "side": 1,
+      "message": "my brain\u0027s too sleepy right now, I\u0027ll respond tomorrow. I take it that you are OK with me addressing this as a follow u0?",
+      "parentUuid": "28d9ce6f_adfeedd2",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "7eb02081ff4f9f3be6e9216b0bdc6e243ef4f3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27456010_156cbfbb",
         "filename": "cv/internal/acls/runs.go",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "ah, that makes sense, I think the only part matters in RunID is the projectID if we don\u0027t want to leak any internal project ID.",
       "parentUuid": "33d0a213_4785df3e",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "7eb02081ff4f9f3be6e9216b0bdc6e243ef4f3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6c2bc5_2d15d46f",
+        "filename": "cv/internal/acls/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-27T22:05:11Z",
+      "side": 1,
+      "message": "Roberto\u0027s exactly right. Any suggestion for comment to make it clearer?",
+      "parentUuid": "fa19319b_c1141e59",
       "range": {
         "startLine": 52,
         "startChar": 35,
