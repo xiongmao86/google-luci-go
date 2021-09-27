@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff221ca_91615bfb",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-27T18:14:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c2673ac0_9531168c",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 32
+      },
+      "revId": "26868e4c4387e4f888962636147ec05d8abb3dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdf3da61_f1f8646d",
@@ -95,6 +119,30 @@
       "writtenOn": "2021-09-24T22:32:11Z",
       "side": 1,
       "message": "Do not allow\n\n(else I read it as \"no legacy\")",
+      "range": {
+        "startLine": 335,
+        "startChar": 9,
+        "endLine": 335,
+        "endChar": 11
+      },
+      "revId": "26868e4c4387e4f888962636147ec05d8abb3dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b40bf1_911eb77d",
+        "filename": "buildbucket/appengine/model/mask_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-27T18:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdf3da61_f1f8646d",
       "range": {
         "startLine": 335,
         "startChar": 9,
