@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b1bac5c_b5b8b77c",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-27T23:32:29Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "6e507b1b_3a12072a",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5172e042_fed2fac0",
         "filename": "cv/internal/run/query.go",
         "patchSetId": 1
