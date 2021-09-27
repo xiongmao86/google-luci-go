@@ -45,6 +45,30 @@
       },
       "revId": "7eb02081ff4f9f3be6e9216b0bdc6e243ef4f3a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d0a213_4785df3e",
+        "filename": "cv/internal/acls/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-27T18:51:41Z",
+      "side": 1,
+      "message": "I think it\u0027s just common practice to protect sensitive ID\u0027s. Basically an unauthorized call can be used to confirm the existence of a given record.\ne.g. If I called a service to get the criminal record of \u0027robertocn\u0027 and it said 403, and then I called it to get yiwzhang\u0027s and it gave 404, some information has been leaked. (though I am not sure it applies to runIDs)",
+      "parentUuid": "27456010_156cbfbb",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "7eb02081ff4f9f3be6e9216b0bdc6e243ef4f3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
