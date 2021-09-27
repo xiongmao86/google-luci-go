@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0313e191_308a2a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-27T20:40:34Z",
+      "side": 1,
+      "message": "all addToAttnSets are set to None. I expect there\u0027ll be another change to set them to intended value, right?",
+      "revId": "3e8958bfd8c4eac7cadd9d81b85434fc81a26544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b3746e2_38ef5037",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-27T20:40:34Z",
+      "side": 1,
+      "message": "wow.. the input of this function has grown longer and longer. I think it\u0027s time to create a struct instead. WDYT?\n\nI\u0027d also just put gerrit.Factory and CLUpdater as part of the input.\n\nOkay to land this CL first and have a follow up CL.",
+      "revId": "3e8958bfd8c4eac7cadd9d81b85434fc81a26544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
