@@ -26,6 +26,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08cc172c_e1dedcaf",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-27T19:18:29Z",
+      "side": 1,
+      "message": "prev. and below.",
+      "range": {
+        "startLine": 147,
+        "startChar": 24,
+        "endLine": 147,
+        "endChar": 28
+      },
+      "revId": "2c930262019cb3a0adb1e170f0491f50ff73faad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54cc503_4d7b2303",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-27T19:18:29Z",
+      "side": 1,
+      "message": "Before",
+      "range": {
+        "startLine": 151,
+        "startChar": 37,
+        "endLine": 151,
+        "endChar": 42
+      },
+      "revId": "2c930262019cb3a0adb1e170f0491f50ff73faad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "925e898c_27447ea7",
         "filename": "cv/internal/userhtml/run_details.go",
         "patchSetId": 1
@@ -37,6 +83,30 @@
       "writtenOn": "2021-09-27T18:48:39Z",
       "side": 1,
       "message": "Hmmm.. I assume datastore query will return in ascending order then this doesn\u0027t look right.\n\nFor example, say in DS we have\n* run1: project/InverseTS1\n* run2: project/InverseTS2\n* run3: project/InverseTS3\n* run4: project/InverseTS4\n* run5: project/InverseTS5\nwhere InverseTS1 \u003c InverseTS2 \u003c InverseTS3 \u003c InverseTS4 \u003c InverseTS5, suppose the provided run is run3. I suspect prev is correctly set to run4, however, next will become run1 instead of run2 because runs a listed in ascending order and we provide limit \u003d1 here.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 3
+      },
+      "revId": "2c930262019cb3a0adb1e170f0491f50ff73faad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c30f4f_eecfe583",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-27T19:18:29Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "925e898c_27447ea7",
       "range": {
         "startLine": 156,
         "startChar": 0,
