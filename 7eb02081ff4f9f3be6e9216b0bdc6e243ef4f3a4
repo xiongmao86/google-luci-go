@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44af21c_8bfdca2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-27T23:14:47Z",
+      "side": 1,
+      "message": "yes, follow-up CL is okay with me.",
+      "parentUuid": "e01fd31b_cec6cee3",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "7eb02081ff4f9f3be6e9216b0bdc6e243ef4f3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27456010_156cbfbb",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Roberto\u0027s exactly right. Any suggestion for comment to make it clearer?",
       "parentUuid": "fa19319b_c1141e59",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "7eb02081ff4f9f3be6e9216b0bdc6e243ef4f3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61621f4_337daece",
+        "filename": "cv/internal/acls/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-27T23:14:47Z",
+      "side": 1,
+      "message": "No, it makes perfect sense to me now. Maybe add `because it may leak the existence of the Run` at the end of the comment.",
+      "parentUuid": "4f6c2bc5_2d15d46f",
       "range": {
         "startLine": 52,
         "startChar": 35,
