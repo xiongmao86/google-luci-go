@@ -33,6 +33,24 @@
       "message": "wow.. the input of this function has grown longer and longer. I think it\u0027s time to create a struct instead. WDYT?\n\nI\u0027d also just put gerrit.Factory and CLUpdater as part of the input.\n\nOkay to land this CL first and have a follow up CL.",
       "revId": "3e8958bfd8c4eac7cadd9d81b85434fc81a26544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01339db1_7b0624b1",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-27T21:02:20Z",
+      "side": 1,
+      "message": "will do in a separate CL",
+      "parentUuid": "6b3746e2_38ef5037",
+      "revId": "3e8958bfd8c4eac7cadd9d81b85434fc81a26544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
