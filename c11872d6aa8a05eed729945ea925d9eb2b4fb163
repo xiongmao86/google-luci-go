@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e507b1b_3a12072a",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-27T22:09:24Z",
+      "side": 1,
+      "message": "Will rename. Btw, I can also just make it internal, as it\u0027s not yet used anywhere outside the package.\n\nIn practice, I don\u0027t think non-keys-only query is ever needed. First, keysonly is cheaper. Second, in practice, we usually want all RunCLs of a Run, not just the matching CL. \n\nAnd in any case, I think calling .KeysOnly(false) allows caller to undo this.",
+      "parentUuid": "54d7a19b_bbe0d4a5",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5172e042_fed2fac0",
         "filename": "cv/internal/run/query.go",
         "patchSetId": 1
