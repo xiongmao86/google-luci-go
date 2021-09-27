@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0fbfdb3_0a9f7c8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-27T21:04:55Z",
+      "side": 1,
+      "message": "Yes. This CL is expected to be a noop CL but change the function proto such that the follow up CLs can only contain changes for attention set changes.",
+      "parentUuid": "0313e191_308a2a9d",
+      "revId": "3e8958bfd8c4eac7cadd9d81b85434fc81a26544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b3746e2_38ef5037",
