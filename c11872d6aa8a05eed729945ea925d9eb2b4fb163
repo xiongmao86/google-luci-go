@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a94f7ded_cd052f90",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-27T18:07:23Z",
+      "side": 1,
+      "message": "max and min, instead of Max and Min, if they are meant to be set by After() and Before() only?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5172e042_fed2fac0",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-27T18:07:23Z",
+      "side": 1,
+      "message": "what if b.{Max,Min}.LUCIProject() !\u003d b.Project?\nShouldn\u0027t this also panic like After() and Before() do?",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
