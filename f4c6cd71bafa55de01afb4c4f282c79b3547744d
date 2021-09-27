@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be884da_6265564b",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-27T17:42:15Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "f4c6cd71bafa55de01afb4c4f282c79b3547744d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
