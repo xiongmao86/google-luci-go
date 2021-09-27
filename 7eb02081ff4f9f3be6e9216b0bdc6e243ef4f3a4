@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d9ce6f_adfeedd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-27T17:32:53Z",
+      "side": 1,
+      "message": "I agree that `acl.LoadRun` looks clear but doesn\u0027t seem to be the right place to live.\n\nRe: a good name\n\nWDYT instead of coming up with a good function name, we can embed it into function signature. e.g.\n\n```\ntype LoadOption interface {\n  before(context.Context, common.RunID) error\n  after(context.Context, *run.Run) error\n}\n\nfunc LoadRun(ctx context.Context, id common.RunID, opts LoadOption...) *run.Run\n```\nand acl package can supply a LoadOption implementation to check access.\n\n\nAlternatively, we can also have a struct which save those configuration like\n\n```\n\ntype RunLoader struct{\n  checkAccess bool\n}\n\nfunc(rl RunLoader) Load(ctx context.Context, id common.RunID) *run.Run\n```",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "7eb02081ff4f9f3be6e9216b0bdc6e243ef4f3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27456010_156cbfbb",
+        "filename": "cv/internal/acls/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-27T17:32:53Z",
+      "side": 1,
+      "message": "why? what would be the problem of letting callers know that they don\u0027t have permission?",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "7eb02081ff4f9f3be6e9216b0bdc6e243ef4f3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
