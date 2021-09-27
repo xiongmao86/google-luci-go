@@ -77,6 +77,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4f2b5c8_02f20171",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-27T19:10:35Z",
+      "side": 1,
+      "message": "nit: constrains (if from the verb \u0027to constrain\u0027)",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f964b238_06f40309",
         "filename": "cv/internal/run/query.go",
         "patchSetId": 1
@@ -93,6 +116,29 @@
         "startChar": 73,
         "endLine": 75,
         "endChar": 82
+      },
+      "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "116c0990_f4a43403",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-27T19:10:35Z",
+      "side": 1,
+      "message": "nit: same as above",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 21
       },
       "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -134,6 +180,30 @@
       "writtenOn": "2021-09-27T18:07:23Z",
       "side": 1,
       "message": "what if b.{Max,Min}.LUCIProject() !\u003d b.Project?\nShouldn\u0027t this also panic like After() and Before() do?",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "c11872d6aa8a05eed729945ea925d9eb2b4fb163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afcae26a_f3dd492e",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-09-27T19:10:35Z",
+      "side": 1,
+      "message": "this. I think this is a reason for making min and max private to the query builder. that way if the only setters are .After and .Before, then min\u0027 and max\u0027s project will always be valid here.",
+      "parentUuid": "5172e042_fed2fac0",
       "range": {
         "startLine": 102,
         "startChar": 2,
