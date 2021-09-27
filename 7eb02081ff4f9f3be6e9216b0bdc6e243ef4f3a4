@@ -22,6 +22,30 @@
       },
       "revId": "7eb02081ff4f9f3be6e9216b0bdc6e243ef4f3a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4373afb5_a0a3fc56",
+        "filename": "cv/appengine/templates/pages/run_details.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-27T22:06:50Z",
+      "side": 0,
+      "message": "Oh, I didn\u0027t realize this was feasible, will do!",
+      "parentUuid": "e1d6dc14_de1b8c28",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "7eb02081ff4f9f3be6e9216b0bdc6e243ef4f3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

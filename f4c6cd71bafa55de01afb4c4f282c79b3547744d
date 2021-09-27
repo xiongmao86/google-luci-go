@@ -62,6 +62,30 @@
       },
       "revId": "f4c6cd71bafa55de01afb4c4f282c79b3547744d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527baf7b_836bb42d",
+        "filename": "cv/appengine/templates/pages/run_details.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-27T22:06:50Z",
+      "side": 1,
+      "message": "This used to be a proto of admin.api.Run.\nNow Run is run.Run, a datastore entity. So,each timestamp is time.Time, and naming uses proper camel case, not auto-generated.",
+      "parentUuid": "64be0184_b791ae0c",
+      "range": {
+        "startLine": 268,
+        "startChar": 44,
+        "endLine": 268,
+        "endChar": 45
+      },
+      "revId": "f4c6cd71bafa55de01afb4c4f282c79b3547744d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
