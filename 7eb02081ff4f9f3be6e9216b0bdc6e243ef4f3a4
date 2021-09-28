@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "add5c2a7_2ed2c8f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-28T15:43:05Z",
+      "side": 1,
+      "message": "unresolving, to keep my attention on this.",
+      "parentUuid": "d44af21c_8bfdca2d",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "7eb02081ff4f9f3be6e9216b0bdc6e243ef4f3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27456010_156cbfbb",
         "filename": "cv/internal/acls/runs.go",
         "patchSetId": 1
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "No, it makes perfect sense to me now. Maybe add `because it may leak the existence of the Run` at the end of the comment.",
       "parentUuid": "4f6c2bc5_2d15d46f",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "7eb02081ff4f9f3be6e9216b0bdc6e243ef4f3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e92d04d_e96257d4",
+        "filename": "cv/internal/acls/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-28T15:43:05Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e61621f4_337daece",
       "range": {
         "startLine": 52,
         "startChar": 35,
