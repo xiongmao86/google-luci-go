@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "754b4b56_f0070c01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-28T20:50:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed0aca9c_7241835c",
+      "revId": "df7f3804a77c838f2f5dc4e04bd9d07e076d286c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d07aa904_881f38a4",
@@ -113,6 +131,30 @@
       "side": 1,
       "message": "removed.",
       "parentUuid": "615248d1_b5373845",
+      "revId": "df7f3804a77c838f2f5dc4e04bd9d07e076d286c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47e2555_60491abf",
+        "filename": "cv/internal/run/impl/handler/submit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-28T20:50:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff4ee355_c9c51eed",
+      "range": {
+        "startLine": 556,
+        "startChar": 59,
+        "endLine": 556,
+        "endChar": 68
+      },
       "revId": "df7f3804a77c838f2f5dc4e04bd9d07e076d286c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
