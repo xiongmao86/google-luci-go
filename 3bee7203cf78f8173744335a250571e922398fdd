@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da83fef6_32642d96",
+        "filename": "cv/internal/run/impl/handler/submit_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-28T20:10:23Z",
+      "side": 1,
+      "message": "JFYI,\n- 99 is the owner\u0027s account ID.\n- The current implementation does not add the owner\u0027s account ID into the NotifyDetails. Therefore, this details contain only the voters\u0027 IDs, which are 100 and 101.\n- L557, the account set includes all the owner and voters\u0027 account ID, which are 99, 100, and 101.",
+      "range": {
+        "startLine": 556,
+        "startChar": 59,
+        "endLine": 556,
+        "endChar": 68
+      },
+      "revId": "3bee7203cf78f8173744335a250571e922398fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

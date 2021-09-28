@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf3e0dc_ca05e0df",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-28T20:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d07aa904_881f38a4",
+      "range": {
+        "startLine": 462,
+        "startChar": 1,
+        "endLine": 462,
+        "endChar": 5
+      },
+      "revId": "df7f3804a77c838f2f5dc4e04bd9d07e076d286c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "615248d1_b5373845",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-09-27T23:22:23Z",
       "side": 1,
       "message": "why define again with same value?",
+      "revId": "df7f3804a77c838f2f5dc4e04bd9d07e076d286c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "717b149d_d9ab1488",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-28T20:10:23Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "615248d1_b5373845",
       "revId": "df7f3804a77c838f2f5dc4e04bd9d07e076d286c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
