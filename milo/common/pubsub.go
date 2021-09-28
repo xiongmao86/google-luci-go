@@ -17,8 +17,8 @@ package common
 import (
 	"context"
 	"encoding/base64"
-	"fmt"
 	"net/url"
+	"os"
 	"strings"
 	"time"
 
@@ -26,7 +26,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/milo/api/config"
 )
 
@@ -167,10 +166,7 @@ func ensureBuildbucketSubscribed(c context.Context, projectID string) error {
 	default:
 		if strings.Contains(err.Error(), "PermissionDenied") {
 			URL := "https://console.cloud.google.com/iam-admin/iam/project?project=" + projectID
-			acct, serr := info.ServiceAccount(c)
-			if serr != nil {
-				acct = fmt.Sprintf("Unknown: %s", serr.Error())
-			}
+			acct := os.Getenv("GAE_SERVICE")
 			// The documentation is incorrect.  We need Editor permission because
 			// the Subscriber permission does NOT permit attaching subscriptions to
 			// topics or to view topics.
@@ -183,43 +179,53 @@ func ensureBuildbucketSubscribed(c context.Context, projectID string) error {
 	}
 
 	// Now check to see if the subscription already exists.
-	miloClient, err := newPubSubClient(c, info.AppID(c))
+	appID := strings.Split(os.Getenv("GAE_APPLICATION"), "~")[1]
+	miloClient, err := newPubSubClient(c, appID)
 	if err != nil {
 		return err
 	}
 	defer miloClient.close(c)
 
-	sub, err := miloClient.getSubscription(c, "buildbucket")
-	switch err {
-	case errNotExist:
-		// continue
-	case nil:
-		logging.Infof(c, "subscription %#v exists, no need to update", sub)
-		return nil
-	default:
-		logging.WithError(err).Errorf(c, "could not check subscription %#v", sub)
-		return err
-	}
 	// Get the pubsub module of our app.  We do not want to use info.ModuleHostname()
 	// because it returns a version pinned hostname instead of the default route.
-	pubsubModuleHost := "pubsub." + info.DefaultVersionHostname(c)
+	pubsubModuleHost := "pubsub." + appID + ".appspot.com"
 
 	// No subscription exists, attach a new subscription to the existing topic.
 	endpointURL := url.URL{
 		Scheme: "https",
 		Host:   pubsubModuleHost,
-		Path:   "/_ah/push-handlers/buildbucket",
+		Path:   "/push-handlers/buildbucket",
 	}
 	subConfig := pubsub.SubscriptionConfig{
-		Topic:       topic,
-		PushConfig:  pubsub.PushConfig{Endpoint: endpointURL.String()},
+		Topic: topic,
+		PushConfig: pubsub.PushConfig{
+			Endpoint: endpointURL.String(),
+			AuthenticationMethod: &pubsub.OIDCToken{
+				ServiceAccountEmail: "buildbucket-pubsub@luci-milo-dev.iam.gserviceaccount.com",
+			},
+		},
 		AckDeadline: time.Minute * 10,
 	}
-	newSub, err := miloClient.createSubscription(c, "buildbucket", subConfig)
-	if err != nil {
-		return errors.Annotate(err, "could not create subscription %#v", sub).Err()
+
+	sub, err := miloClient.getSubscription(c, "buildbucket")
+	switch err {
+	case errNotExist:
+		newSub, err := miloClient.createSubscription(c, "buildbucket", subConfig)
+		if err != nil {
+			return errors.Annotate(err, "could not create subscription %#v", sub).Err()
+		}
+		logging.Infof(c, "successfully created subscription %#v", newSub)
+	case nil:
+		logging.Infof(c, "subscription %#v exists, no need to update", sub)
+		_, err := sub.Update(c, pubsub.SubscriptionConfigToUpdate{
+			PushConfig: &subConfig.PushConfig,
+		})
+		if err != nil {
+			return errors.Annotate(err, "could not update subscription %#v", sub).Err()
+		}
+	default:
+		logging.WithError(err).Errorf(c, "could not check subscription %#v", sub)
+		return err
 	}
-	// Success!
-	logging.Infof(c, "successfully created subscription %#v", newSub)
 	return nil
 }
