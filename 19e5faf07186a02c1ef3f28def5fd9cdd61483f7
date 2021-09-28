@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcff3849_6747a3da",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-28T23:31:59Z",
+      "side": 1,
+      "message": "Actually, while reading the code in https://crrev.com/c/3182966, I find `Reversed` is pretty confusing as it will require users to know what default order is. What about rename it to `Descending`?",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 9
+      },
+      "revId": "19e5faf07186a02c1ef3f28def5fd9cdd61483f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
