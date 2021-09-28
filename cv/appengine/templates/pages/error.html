@@ -1,7 +1,33 @@
-{{define "title"}}An error has occurred{{end}}
+{{define "title"}}
+  {{if .IsAnonymous}}
+    Sign-in Required
+  {{else}}
+    An error has occurred
+  {{end}}
+{{end}}
 
 {{define "content"}}
+  {{if .IsAnonymous}}
+    {{template "login" .}}
+  {{else}}
+    {{template "error" .}}
+  {{end}}
+{{end}}
+
+{{define "error"}}
   <h1> {{.Code}} - An error has occurred &#x1F61F;</h1>
   <p>{{.Error}}</p>
   <a href="https://bugs.chromium.org/p/chromium/issues/entry?summary=CV%20Status%20Code%20{{.Code}}&description={{.Error}}&components=Infra%3EPlatform%3ECQ&labels=Type-Bug,Pri-2">File a bug</a>
+{{end}}
+
+{{define "login"}}
+<div class="container">
+  <div>
+
+      <div class="center-block">
+      <p class="lead">Sign-in Required</p>
+      <p> Please sign in by clicking <a href="{{.LoginURL}}">this link.</a></p>
+      </div>
+  </div>
+</div>
 {{end}}
