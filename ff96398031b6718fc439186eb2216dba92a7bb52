@@ -16,6 +16,29 @@
       "message": "https://screenshot.googleplex.com/J75kYyB82fbiocB",
       "revId": "ff96398031b6718fc439186eb2216dba92a7bb52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d683045a_1cc21e1b",
+        "filename": "cv/appengine/templates/pages/error.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-28T08:49:32Z",
+      "side": 1,
+      "message": "not all errors in the future will be due to HTTP 403.\nSo, how about always showing the error and when anonymous, offer to sign in\n?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 25
+      },
+      "revId": "ff96398031b6718fc439186eb2216dba92a7bb52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
