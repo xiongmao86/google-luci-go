@@ -59,6 +59,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "116f8704_d518961d",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-28T20:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c5d0bae_80fada7d",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 6
+      },
+      "revId": "2c930262019cb3a0adb1e170f0491f50ff73faad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb51010_f41c78b0",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-28T20:54:15Z",
+      "side": 1,
+      "message": "eh, no, used on L125.",
+      "parentUuid": "7c5d0bae_80fada7d",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 6
+      },
+      "revId": "2c930262019cb3a0adb1e170f0491f50ff73faad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08cc172c_e1dedcaf",
@@ -82,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "025badd1_f0cde093",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-28T20:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08cc172c_e1dedcaf",
+      "range": {
+        "startLine": 147,
+        "startChar": 24,
+        "endLine": 147,
+        "endChar": 28
+      },
+      "revId": "2c930262019cb3a0adb1e170f0491f50ff73faad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a54cc503_4d7b2303",
@@ -95,6 +167,30 @@
       "writtenOn": "2021-09-27T19:18:29Z",
       "side": 1,
       "message": "Before",
+      "range": {
+        "startLine": 151,
+        "startChar": 37,
+        "endLine": 151,
+        "endChar": 42
+      },
+      "revId": "2c930262019cb3a0adb1e170f0491f50ff73faad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6960cf0d_2534567f",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-28T20:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a54cc503_4d7b2303",
       "range": {
         "startLine": 151,
         "startChar": 37,
@@ -166,6 +262,30 @@
       "side": 1,
       "message": "oh, you are absolutely right. Good job, reviewers!\n\nI need an inverse query. Let\u0027s see if I can achieve with this Order(), else I\u0027d need to fetch *everyhting* 😞",
       "parentUuid": "79c30f4f_eecfe583",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 3
+      },
+      "revId": "2c930262019cb3a0adb1e170f0491f50ff73faad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4376f1_c95b3d7e",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-28T20:54:15Z",
+      "side": 1,
+      "message": "Done in https://crrev.com/c/3192050 !",
+      "parentUuid": "293b9f2b_92d6e0d5",
       "range": {
         "startLine": 156,
         "startChar": 0,
