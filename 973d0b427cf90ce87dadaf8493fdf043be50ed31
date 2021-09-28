@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6114ddd9_cfd769c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-28T20:35:52Z",
+      "side": 1,
+      "message": "Sorry, I missed this CL.",
+      "revId": "973d0b427cf90ce87dadaf8493fdf043be50ed31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d49ba86c_70833805",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-28T20:35:52Z",
+      "side": 1,
+      "message": "Please change to:\n\n  dict(props[\"properties\"]) \n\nOr\n  props[\"properties\"].copy()\n\n(_merge_dicts does some filtering which may result in unexpected effects)",
+      "range": {
+        "startLine": 276,
+        "startChar": 30,
+        "endLine": 276,
+        "endChar": 67
+      },
+      "revId": "973d0b427cf90ce87dadaf8493fdf043be50ed31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1da3f45_a8bb3d1a",
+        "filename": "lucicfg/testdata/misc/test_presentation.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-28T20:35:52Z",
+      "side": 1,
+      "message": "nit: make it multiple lines too",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 118
+      },
+      "revId": "973d0b427cf90ce87dadaf8493fdf043be50ed31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
