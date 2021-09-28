@@ -16,6 +16,23 @@
       "message": "👍",
       "revId": "bd47d79be5831377f9fb89f11ec04e441fd00627",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ab5c8d_3f8d2624",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-09-28T23:38:09Z",
+      "side": 1,
+      "message": "Seems to be 1000 for get+search, 200 for cancel+schedule. But I wouldn\u0027t be against trying to get this down to 200.\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/2e963c96a5b377c56b739993898c14fc7eea36bf/buildbucket/appengine/rpc/batch.go#32",
+      "revId": "bd47d79be5831377f9fb89f11ec04e441fd00627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
