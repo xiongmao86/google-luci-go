@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e817c9d_e378ba05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-09-28T20:25:40Z",
+      "side": 1,
+      "message": "isn\u0027t this resultdb specific? should it be in resultdb/README.md?",
+      "revId": "3d87d4c078a35775190222802ff5c1db95b61ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f27b202_46806835",
         "filename": "README.md",
         "patchSetId": 1
