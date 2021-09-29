@@ -445,7 +445,13 @@ func TestOnSubmissionCompleted(t *testing.T) {
 
 			expected := []*gerritpb.AttentionSetInput{}
 			for _, a := range accs {
-				expected = append(expected, &gerritpb.AttentionSetInput{User: strconv.FormatInt(a, 10)})
+				expected = append(
+					expected,
+					&gerritpb.AttentionSetInput{
+						User:   strconv.FormatInt(a, 10),
+						Reason: "CV canceled the run",
+					},
+				)
 			}
 			actual := req.GetAddToAttentionSet()
 			sort.SliceStable(actual, func(i, j int) bool {

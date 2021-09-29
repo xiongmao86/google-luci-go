@@ -56,6 +56,7 @@ func TestCancel(t *testing.T) {
 		const gHost = "x-review.example.com"
 		const lProject = "lProject"
 		const changeNum = 10001
+		const reason = "CV canceled the run"
 		triggerTime := ct.Clock.Now().Add(-2 * time.Minute)
 		ci := gf.CI(
 			10001, gf.PS(2),
@@ -214,7 +215,7 @@ func TestCancel(t *testing.T) {
 					},
 				})
 			So(asSelf[0].GetAddToAttentionSet(), ShouldResembleProto, []*gerritpb.AttentionSetInput{
-				{User: strconv.FormatInt(user.GetAccountId(), 10)},
+				{User: strconv.FormatInt(user.GetAccountId(), 10), Reason: reason},
 			})
 		})
 
@@ -255,7 +256,7 @@ func TestCancel(t *testing.T) {
 						},
 					})
 				So(asSelf[0].GetAddToAttentionSet(), ShouldResembleProto, []*gerritpb.AttentionSetInput{
-					{User: strconv.FormatInt(user.GetAccountId(), 10)},
+					{User: strconv.FormatInt(user.GetAccountId(), 10), Reason: reason},
 				})
 			})
 

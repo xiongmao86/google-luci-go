@@ -285,8 +285,8 @@ func TestOnVerificationCompleted(t *testing.T) {
 					})
 					So(reqs[0].GetAddToAttentionSet(), ShouldResembleProto, []*gerritpb.AttentionSetInput{
 						// The attention set includes the owner and voter(s).
-						{User: "1"},
-						{User: "2"},
+						{User: "1", Reason: "CV canceled the run"},
+						{User: "2", Reason: "CV canceled the run"},
 					})
 				})
 			})
