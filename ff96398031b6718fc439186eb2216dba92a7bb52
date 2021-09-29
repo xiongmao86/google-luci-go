@@ -87,6 +87,30 @@
       },
       "revId": "ff96398031b6718fc439186eb2216dba92a7bb52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e8b6ae_fa09d8f7",
+        "filename": "cv/appengine/templates/pages/error.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-29T20:46:42Z",
+      "side": 1,
+      "message": "lgtm, one nit would be getting rid of the pointless prefix of \"attaching a status ..\" and only keep the message part. But we can follow_up on that later.",
+      "parentUuid": "7400b0c2_05a1cbc6",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 25
+      },
+      "revId": "ff96398031b6718fc439186eb2216dba92a7bb52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
