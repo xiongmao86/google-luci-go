@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaff6daf_e65a6cd6",
+        "filename": "milo/frontend/appengine/app.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-29T23:17:47Z",
+      "side": 1,
+      "message": "This is a stable IP address.\nI\u0027m not sure if we can use something like a DNS, that doesn\u0027t seem to be an option on GCP console. But other projects (e.g. tokenserver, cv) also uses IP addresses directly.\nJust realised that this particular redis instance has a funny name, so I updated the address to point to a new one.",
+      "parentUuid": "b1032a82_76387723",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "79ed17ac70636193d9398e1e196c0f3527e0688d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95ab1926_63512167",
