@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec7f499_9b01fdbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-29T21:29:20Z",
+      "side": 1,
+      "message": "Should it be propagated into lucicfg doc in any way?",
+      "revId": "4a7ea1c43a0ca3914dd309e2ef5bbd0e280032a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
