@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7fe1e32_dac3f43f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-29T00:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d49ba86c_70833805",
+      "range": {
+        "startLine": 276,
+        "startChar": 30,
+        "endLine": 276,
+        "endChar": 67
+      },
+      "revId": "973d0b427cf90ce87dadaf8493fdf043be50ed31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1da3f45_a8bb3d1a",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-28T20:35:52Z",
       "side": 1,
       "message": "nit: make it multiple lines too",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 118
+      },
+      "revId": "973d0b427cf90ce87dadaf8493fdf043be50ed31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25cafc1f_587798db",
+        "filename": "lucicfg/testdata/misc/test_presentation.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-29T00:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1da3f45_a8bb3d1a",
       "range": {
         "startLine": 43,
         "startChar": 24,
