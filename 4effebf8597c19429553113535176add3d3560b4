@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "049e4073_bba0dd56",
+        "filename": "cv/internal/usertext/cancel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-29T23:08:06Z",
+      "side": 1,
+      "message": "The naming is a bit vague . But I assume this will be short lived as this will be changed to something more related to the context (like submission failed).",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "4effebf8597c19429553113535176add3d3560b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
