@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ab1926_63512167",
+        "filename": "milo/git/log.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-29T00:58:10Z",
+      "side": 1,
+      "message": "\u003e Error return value of `conn.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "eee14690_4f1b547a",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 0
+      },
+      "revId": "79ed17ac70636193d9398e1e196c0f3527e0688d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1afeb2_57200c06",
+        "filename": "milo/git/log.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-29T00:58:10Z",
+      "side": 1,
+      "message": "\u003e Error return value of `conn.Close` is not checked\n\nNot sure if I need to log the error here.\nThe official example and other examples in the LUCI codebase also doesn\u0027t check this error.",
+      "parentUuid": "eee14690_4f1b547a",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 0
+      },
+      "revId": "79ed17ac70636193d9398e1e196c0f3527e0688d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f958b07e_fcf0db30",
+        "filename": "milo/git/log.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-29T00:58:10Z",
+      "side": 1,
+      "message": "\u003e Error return value of `conn.Send` is not checked\n\nPlease fix.",
+      "parentUuid": "f38af3d6_f09919ef",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 0
+      },
+      "revId": "79ed17ac70636193d9398e1e196c0f3527e0688d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359860d6_62b7510e",
+        "filename": "milo/git/log.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-29T00:58:10Z",
+      "side": 1,
+      "message": "\u003e Error return value of `conn.Send` is not checked\n\nThe official example and other examples in LUCI doesn\u0027t check this error either.\nAlso, conn.Send doesn\u0027t actually send the command over the network.\nI\u0027m not sure why this return an error to begin with (maybe it\u0027s for buffer overflow)?",
+      "parentUuid": "f38af3d6_f09919ef",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 0
+      },
+      "revId": "79ed17ac70636193d9398e1e196c0f3527e0688d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16c55bb_e5fd1c5e",
+        "filename": "milo/git/log.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-29T00:58:10Z",
+      "side": 1,
+      "message": "\u003e Error return value of `conn.Send` is not checked\n\nPlease fix.",
+      "parentUuid": "cb045b9b_5522e329",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 0
+      },
+      "revId": "79ed17ac70636193d9398e1e196c0f3527e0688d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
