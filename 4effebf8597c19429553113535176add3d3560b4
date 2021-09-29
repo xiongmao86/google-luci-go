@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2bafb5dc_9af47727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-29T23:08:50Z",
+      "side": 1,
+      "message": "code-wise, LGTM. ",
+      "revId": "4effebf8597c19429553113535176add3d3560b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "049e4073_bba0dd56",
         "filename": "cv/internal/usertext/cancel.go",
         "patchSetId": 2
@@ -19,6 +36,52 @@
         "startChar": 3,
         "endLine": 17,
         "endChar": 11
+      },
+      "revId": "4effebf8597c19429553113535176add3d3560b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d874cff1_a84092f9",
+        "filename": "cv/internal/usertext/cancel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-29T23:08:50Z",
+      "side": 1,
+      "message": "the actual message may be a bit misleading, because it\u0027s not always CV which is canceling it, it can be just normal termination like Dry Run succeeding.\n\nI don\u0027t want to dwell too much on it just now, so maybe we should start with \n  StoppedRun \u003d \"CV stopped processing the Run\"\n?\n(it\u0027s not very precise, but at least not misleading)",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "4effebf8597c19429553113535176add3d3560b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8606a48b_68b29aab",
+        "filename": "cv/internal/usertext/cancel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-29T23:08:50Z",
+      "side": 1,
+      "message": "nit: I think we try to make it \"ll\" (\"Cancelled\") throughout CV, but admittedly we did let some single \"l\" slip through.",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 14
       },
       "revId": "4effebf8597c19429553113535176add3d3560b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
