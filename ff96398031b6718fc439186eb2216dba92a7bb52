@@ -63,6 +63,30 @@
       },
       "revId": "ff96398031b6718fc439186eb2216dba92a7bb52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7400b0c2_05a1cbc6",
+        "filename": "cv/appengine/templates/pages/error.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-29T20:45:11Z",
+      "side": 1,
+      "message": "LGTM, go ahead.",
+      "parentUuid": "4dc89d5c_553e21eb",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 25
+      },
+      "revId": "ff96398031b6718fc439186eb2216dba92a7bb52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
