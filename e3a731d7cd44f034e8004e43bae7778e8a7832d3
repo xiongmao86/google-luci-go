@@ -83,6 +83,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fe3b9d3_1293b506",
+        "filename": "buildbucket/proto/log.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T22:32:23Z",
+      "side": 1,
+      "message": "trace.SpanContext(ctx) https://source.chromium.org/search?q\u003dtrace.SpanContext\u0026sq\u003d\u0026ss\u003dchromium",
+      "parentUuid": "fc54156d_c7d795a4",
+      "revId": "e3a731d7cd44f034e8004e43bae7778e8a7832d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac8e8f2c_e7225902",
         "filename": "buildbucket/proto/log.proto",
         "patchSetId": 1
