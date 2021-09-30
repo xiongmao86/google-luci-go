@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27cf2e96_90ca7b21",
+        "filename": "cv/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-30T23:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37744695_6916aa1c",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "fb8652ebf2d76fda2e7a1a0fa03a1c1bd8ce9d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07a2dcb5_d9c64f38",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-30T23:36:06Z",
       "side": 1,
       "message": "maybe, list both?\n\n-------------------------------------\n\necho \"foo\" \u003e touch_to_fail_tryjob\necho \"bar\" \u003e touch_to_infra_fail_tryjob\ngit commit -a -m \"test a single CL dry run with [infra-]failing tryjob\"",
+      "range": {
+        "startLine": 75,
+        "startChar": 12,
+        "endLine": 77,
+        "endChar": 11
+      },
+      "revId": "fb8652ebf2d76fda2e7a1a0fa03a1c1bd8ce9d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c2c772_f9933be4",
+        "filename": "cv/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-30T23:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07a2dcb5_d9c64f38",
       "range": {
         "startLine": 75,
         "startChar": 12,
