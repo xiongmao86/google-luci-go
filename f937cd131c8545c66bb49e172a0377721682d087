@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094cc036_6f07b174",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:16:12Z",
+      "side": 1,
+      "message": "PTAL\n\nSee also https://buganizer.corp.google.com/issues/193393218#comment14",
+      "revId": "f937cd131c8545c66bb49e172a0377721682d087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
