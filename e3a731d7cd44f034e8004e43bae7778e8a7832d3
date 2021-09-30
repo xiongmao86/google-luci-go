@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc54156d_c7d795a4",
+        "filename": "buildbucket/proto/log.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-09-30T22:28:03Z",
+      "side": 1,
+      "message": "GAE info.RequestID is unavailable on v2. Any alternatives?",
+      "revId": "e3a731d7cd44f034e8004e43bae7778e8a7832d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
