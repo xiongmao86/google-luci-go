@@ -16,6 +16,24 @@
       "message": "Should it be propagated into lucicfg doc in any way?",
       "revId": "4a7ea1c43a0ca3914dd309e2ef5bbd0e280032a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0bf1ae0_3870472a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-30T12:40:06Z",
+      "side": 1,
+      "message": "Yes, but I forgot to upload it at this CL, so here you go: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3196411",
+      "parentUuid": "cec7f499_9b01fdbb",
+      "revId": "4a7ea1c43a0ca3914dd309e2ef5bbd0e280032a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
