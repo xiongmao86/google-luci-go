@@ -166,6 +166,30 @@
       },
       "revId": "79ed17ac70636193d9398e1e196c0f3527e0688d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36091c9_d5d8d262",
+        "filename": "milo/git/log.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-30T01:25:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c16c55bb_e5fd1c5e",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 0
+      },
+      "revId": "79ed17ac70636193d9398e1e196c0f3527e0688d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
