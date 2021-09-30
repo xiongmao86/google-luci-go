@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6cc52ed_39425d64",
+        "filename": "milo/git/log.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:52:12Z",
+      "side": 1,
+      "message": "I believe it is never interesting. Close just puts the connection back in the pool. All interesting errors happen when trying to read the responses.",
+      "parentUuid": "fa1afeb2_57200c06",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 0
+      },
+      "revId": "79ed17ac70636193d9398e1e196c0f3527e0688d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f958b07e_fcf0db30",

@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3590b8_d03ad83a",
+        "filename": "milo/common/pubsub.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:52:12Z",
+      "side": 1,
+      "message": "IMO this is a chunk of unnecessary complexity.\n\nJust define/change the subscription via Terraform or even manually: it is a one time setup. Coding it up and running in a cron is a huge overkill.",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 32
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea383ece_92cf58fd",
+        "filename": "milo/common/pubsub.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:52:12Z",
+      "side": 1,
+      "message": "this is not the service account\nit would be just \"default\" or whatever is the name of the GAE module\n\nIMO just remove this detailed error message and log \"permission denied\" and the topic name.",
+      "range": {
+        "startLine": 170,
+        "startChar": 22,
+        "endLine": 170,
+        "endChar": 33
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1964a424_d5596cd8",
+        "filename": "milo/common/pubsub.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:52:12Z",
+      "side": 1,
+      "message": "The canonical way of getting this is via srv.Options.CloudProject in main() and then propagating wherever it is needed. That way the code has less GAE-specific parts, which can be important if we ever migrate to Kubernetes or run big integration tests locally. But as you prefer.",
+      "range": {
+        "startLine": 183,
+        "startChar": 1,
+        "endLine": 183,
+        "endChar": 61
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e799c11_a3fcc7f8",
+        "filename": "milo/common/pubsub.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:52:12Z",
+      "side": 1,
+      "message": "this comment is no longer relevant",
+      "range": {
+        "startLine": 190,
+        "startChar": 39,
+        "endLine": 191,
+        "endChar": 78
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0877ad1d_2166b5f2",
+        "filename": "milo/common/pubsub.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:52:12Z",
+      "side": 1,
+      "message": "This is unidirectional change: once new code is deployed, it will irreversibly change the subscription and thus \"break\" the previous version, making rollbacks hard.\n\nI once again suggest to drop this automatic subscription management and just document in a deployment plan how the subscription should be modified during rollout/rollback and then coordinate the Milo deployment with Buildbucket oncall (or me).",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 67
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0470a74a_b86a853c",
+        "filename": "milo/frontend/middleware.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:52:12Z",
+      "side": 1,
+      "message": "!prod",
+      "range": {
+        "startLine": 478,
+        "startChar": 57,
+        "endLine": 478,
+        "endChar": 61
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4826b7fd_279fa774",
+        "filename": "milo/frontend/middleware.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:52:12Z",
+      "side": 1,
+      "message": "the canonical way of getting this information is from srv.Options.ContainerImageID\n\n  if idx :\u003d strings.LastIndex(opts.ContainerImageID, \":\"); idx !\u003d -1 {\n    versionID \u003d opts.ContainerImageID[idx+1:]\n  }\n  \nBut as you prefer.",
+      "range": {
+        "startLine": 498,
+        "startChar": 19,
+        "endLine": 498,
+        "endChar": 67
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75065482_49838fa8",
+        "filename": "milo/frontend/routes.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:52:12Z",
+      "side": 1,
+      "message": "Please avoid aliasing imports unless necessary, it makes code harder to read.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 11
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4134b182_09bf7aaf",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:52:12Z",
+      "side": 1,
+      "message": "http.DefaultClient",
+      "range": {
+        "startLine": 302,
+        "startChar": 31,
+        "endLine": 302,
+        "endChar": 37
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "184b1692_417e85ff",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:52:12Z",
+      "side": 1,
+      "message": "http.DefaultClient",
+      "range": {
+        "startLine": 334,
+        "startChar": 2,
+        "endLine": 334,
+        "endChar": 58
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c4233d_ca032d6e",
+        "filename": "milo/git/log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:52:12Z",
+      "side": 1,
+      "message": "Another alternative is Lua scripting, we use it in one place already: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/gaeemulation/rediscache.go",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 54
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeaae7ce_e90be1b3",
+        "filename": "milo/git/log_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T19:52:12Z",
+      "side": 1,
+      "message": "cool",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 34
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
