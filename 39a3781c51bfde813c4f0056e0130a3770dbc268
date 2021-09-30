@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e638c80f_acd7c04a",
+        "filename": "cv/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-09-30T21:24:12Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "39a3781c51bfde813c4f0056e0130a3770dbc268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "316d357c_e86753a1",
+        "filename": "cv/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-09-30T21:24:12Z",
+      "side": 1,
+      "message": "(If your code is already landed and you deploy to -dev, then it\u0027s not considered tainted, right?)",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 57
+      },
+      "revId": "39a3781c51bfde813c4f0056e0130a3770dbc268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
