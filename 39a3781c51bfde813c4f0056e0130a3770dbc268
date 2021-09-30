@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2921aa12_7e0af1da",
+        "filename": "cv/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-30T23:17:45Z",
+      "side": 1,
+      "message": "https://crrev.com/c/3198573",
+      "parentUuid": "e638c80f_acd7c04a",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "39a3781c51bfde813c4f0056e0130a3770dbc268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "316d357c_e86753a1",
         "filename": "cv/README.md",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-30T21:24:12Z",
       "side": 1,
       "message": "(If your code is already landed and you deploy to -dev, then it\u0027s not considered tainted, right?)",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 57
+      },
+      "revId": "39a3781c51bfde813c4f0056e0130a3770dbc268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "470095d5_7f624fed",
+        "filename": "cv/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-30T23:17:45Z",
+      "side": 1,
+      "message": "(yes, but there are caveats -- e.g. you must be in a clean state corresponding a commit on origin/main (not 100% sure))",
+      "parentUuid": "316d357c_e86753a1",
       "range": {
         "startLine": 56,
         "startChar": 20,
@@ -60,6 +108,30 @@
       "writtenOn": "2021-09-30T23:04:41Z",
       "side": 1,
       "message": "maybe, we could add\n\n# hack touch_to_fail_tryjob to produce a tryjob failure.",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "revId": "39a3781c51bfde813c4f0056e0130a3770dbc268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebd9928_842bb685",
+        "filename": "cv/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-30T23:17:45Z",
+      "side": 1,
+      "message": "https://crrev.com/c/3198573",
+      "parentUuid": "46f8ba60_2e80515e",
       "range": {
         "startLine": 74,
         "startChar": 12,
