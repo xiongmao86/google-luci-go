@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab4d4f6_cafe7cc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-09-30T19:54:19Z",
+      "side": 1,
+      "message": "Here is what it currently looks like: https://screenshot.googleplex.com/6gpkxXRZdpfxAjA.png",
+      "revId": "eaad7fec46b540cebac15a2b61cfbd944bb3bb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
