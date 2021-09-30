@@ -15,22 +15,16 @@
 package frontend
 
 import (
-	"net/http"
-
-	"google.golang.org/appengine"
+	"context"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/milo/common"
-	"go.chromium.org/luci/server/router"
 )
 
 // UpdateConfigHandler is an HTTP handler that handles configuration update
 // requests.
-func UpdateConfigHandler(ctx *router.Context) {
-	c, h := ctx.Context, ctx.Writer
-	// Needed to access the PubSub API
-	c = appengine.WithContext(c, ctx.Request)
+func UpdateConfigHandler(c context.Context) error {
 	projErr := common.UpdateProjects(c)
 	if projErr != nil {
 		if merr, ok := projErr.(errors.MultiError); ok {
@@ -51,9 +45,6 @@ func UpdateConfigHandler(ctx *router.Context) {
 				c, "pubsub subscriber handler encountered error")
 		}
 	}
-	if projErr != nil || servErr != nil {
-		h.WriteHeader(http.StatusInternalServerError)
-		return
-	}
-	h.WriteHeader(http.StatusOK)
+
+	return errors.Flatten(errors.NewMultiError(projErr, servErr))
 }
