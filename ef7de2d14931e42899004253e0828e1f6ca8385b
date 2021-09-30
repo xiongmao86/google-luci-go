@@ -39,6 +39,30 @@
       },
       "revId": "ef7de2d14931e42899004253e0828e1f6ca8385b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b9c147_2a0a6908",
+        "filename": "cv/internal/configs/validation/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-30T23:52:37Z",
+      "side": 1,
+      "message": "why? I think it still is important, as poll frequency is 10, so anything below 10 can easily result is incorrect CV behavior.",
+      "parentUuid": "261c066a_ccc692a2",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 64
+      },
+      "revId": "ef7de2d14931e42899004253e0828e1f6ca8385b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
