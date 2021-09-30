@@ -1,4 +1,4 @@
-# LUCI Change Verifier
+# Conquer the world
 
 LUCI Change Verifier (CV) is the LUCI microservice that is replacing LUCI
 CQDaemon, while providing the same or better functionality.
