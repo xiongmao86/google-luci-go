@@ -147,6 +147,10 @@ var api = (function() {
     return call('auth.service.Groups', 'GetGroup', {'name': request});
   };
 
+  exports.ip_allowlists = function() {
+    return call('auth.service.Allowlists', 'ListAllowlists');
+  }
+
   //// XSRF token utilities.
 
 
