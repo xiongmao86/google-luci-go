@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cf5735_94416deb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T22:30:06Z",
+      "side": 1,
+      "message": "Is there a script that creates BQ tables that should be updated?",
+      "revId": "e3a731d7cd44f034e8004e43bae7778e8a7832d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e30c80_2c394fcb",
+        "filename": "buildbucket/appengine/frontend/service-default-go.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T22:30:06Z",
+      "side": 1,
+      "message": "will it be named like that even for the prod buildbucket?",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "e3a731d7cd44f034e8004e43bae7778e8a7832d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd006d83_d5d779f1",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T22:30:06Z",
+      "side": 1,
+      "message": "this should actually cover X-Luci-Project stuff already. The user would be \"project:\u003cname\u003e\". It is also impossible for X-Luci-Project header to be populated, but auth.CurrentIdentity(ctx) to return something other than identity.Project. So I think `Project` field is unnecessary.",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "e3a731d7cd44f034e8004e43bae7778e8a7832d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc54156d_c7d795a4",
@@ -14,6 +77,29 @@
       "writtenOn": "2021-09-30T22:28:03Z",
       "side": 1,
       "message": "GAE info.RequestID is unavailable on v2. Any alternatives?",
+      "revId": "e3a731d7cd44f034e8004e43bae7778e8a7832d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8e8f2c_e7225902",
+        "filename": "buildbucket/proto/log.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T22:30:06Z",
+      "side": 1,
+      "message": "in what units?",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 13
+      },
       "revId": "e3a731d7cd44f034e8004e43bae7778e8a7832d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
