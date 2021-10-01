@@ -53,7 +53,7 @@ func TestBQSchemaUpdater(t *testing.T) {
 				TableID:   tableID,
 				Schema:    tc,
 			}
-			err := updateFromTableDef(ctx, true, ts, td)
+			err := updateFromTableDef(ctx, true, false, ts, td)
 			So(err, ShouldBeNil)
 			got, err := ts.getTableMetadata(ctx, datasetID, tableID)
 			So(err, ShouldBeNil)

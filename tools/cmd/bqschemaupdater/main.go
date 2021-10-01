@@ -65,7 +65,7 @@ type tableDef struct {
 	ClusteringFields       []string
 }
 
-func updateFromTableDef(ctx context.Context, force bool, ts tableStore, td tableDef) error {
+func updateFromTableDef(ctx context.Context, force bool, dropColumns bool, ts tableStore, td tableDef) error {
 	tableID := fmt.Sprintf("%s.%s.%s", td.ProjectID, td.DataSetID, td.TableID)
 	shouldContinue := func() bool {
 		if force {
@@ -147,6 +147,7 @@ type flags struct {
 	protoDir    string
 	messageName string
 	force       bool
+	dropColumns bool
 	verbose     bool
 	importPaths stringlistflag.Flag
 	goModules   stringlistflag.Flag
@@ -163,6 +164,7 @@ func parseFlags() (*flags, error) {
 	flag.StringVar(&f.protoDir, "message-dir", ".", "path to directory with the .proto file that defines the schema message.")
 	flag.Var(&f.goModules, "go-module", "make protos in the given module available in proto import path. Can be specified multiple times.")
 	flag.BoolVar(&f.force, "force", false, "proceed without a user confirmation.")
+	flag.BoolVar(&f.dropColumns, "force", false, "drop columns that are in BigQuery but not in the proto.")
 	flag.BoolVar(&f.verbose, "verbose", false, "print more information in the log.")
 	// -I matches protoc's flag and its error message suggesting to pass -I.
 	flag.Var(&f.importPaths, "I", "path to directory with the imported .proto file; can be specified multiple times.")
@@ -237,7 +239,7 @@ func run(ctx context.Context) error {
 	if err != nil {
 		return errors.Annotate(err, "could not create BigQuery client").Err()
 	}
-	return updateFromTableDef(ctx, flags.force, bqTableStore{c}, td)
+	return updateFromTableDef(ctx, flags.force, flags.dropColumns, bqTableStore{c}, td)
 }
 
 func main() {
