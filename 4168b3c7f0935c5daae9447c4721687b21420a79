@@ -70,6 +70,30 @@
       },
       "revId": "4168b3c7f0935c5daae9447c4721687b21420a79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839f99dd_d552531f",
+        "filename": "tools/cmd/bqschemaupdater/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-10-01T22:59:02Z",
+      "side": 1,
+      "message": "Marking as WIP until impl is done, then. I\u0027ve added a rough impl, but am unsure about whether this will work (have not tested locally).",
+      "parentUuid": "e2958fc6_661f9e29",
+      "range": {
+        "startLine": 68,
+        "startChar": 57,
+        "endLine": 68,
+        "endChar": 68
+      },
+      "revId": "4168b3c7f0935c5daae9447c4721687b21420a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
