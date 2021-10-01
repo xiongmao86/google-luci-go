@@ -22,6 +22,30 @@
       },
       "revId": "a7eeee16e5a3ec5816ccf056ff652f2ca81e33c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ef5bb1_e26f3335",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-01T16:12:56Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "f1f74abf_f6f1db1b",
+      "range": {
+        "startLine": 7,
+        "startChar": 47,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "a7eeee16e5a3ec5816ccf056ff652f2ca81e33c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
