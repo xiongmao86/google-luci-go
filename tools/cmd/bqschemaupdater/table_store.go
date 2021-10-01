@@ -16,6 +16,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"cloud.google.com/go/bigquery"
@@ -27,6 +28,7 @@ type tableStore interface {
 	getTableMetadata(ctx context.Context, datasetID, tableID string) (*bigquery.TableMetadata, error)
 	createTable(ctx context.Context, datasetID, tableID string, md *bigquery.TableMetadata) error
 	updateTable(ctx context.Context, datasetID, tableID string, toUpdate bigquery.TableMetadataToUpdate) error
+	dropTableColumn(ctx context.Context, projectID, datasetID, tableID string, columnName string) error
 }
 
 type bqTableStore struct {
@@ -51,5 +53,12 @@ func (ts bqTableStore) createTable(ctx context.Context, datasetID, tableID strin
 func (ts bqTableStore) updateTable(ctx context.Context, datasetID, tableID string, toUpdate bigquery.TableMetadataToUpdate) error {
 	t := ts.c.Dataset(datasetID).Table(tableID)
 	_, err := t.Update(ctx, toUpdate, "")
+	return err
+}
+
+func (ts bqTableStore) dropTableColumn(ctx context.Context, projectID, datasetID, tableID, columnName string) error {
+	query := fmt.Sprintf("ALTER TABLE %s.%s.%s DROP COLUMN IF EXISTS %s", projectID, datasetID, tableID, columnName)
+	q := ts.c.Query(query)
+	_, err := q.Run(ctx)
 	return err
 }

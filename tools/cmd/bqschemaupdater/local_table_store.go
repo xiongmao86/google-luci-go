@@ -65,3 +65,8 @@ func (ts localTableStore) updateTable(ctx context.Context, datasetID, tableID st
 	}
 	return nil
 }
+
+func (ts localTableStore) dropTableColumn(ctx context.Context, projectID, datasetID, tableID, columnName string) error {
+	// TODO(implement)
+	return nil
+}
