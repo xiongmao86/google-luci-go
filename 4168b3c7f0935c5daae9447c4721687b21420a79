@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f53c99_8dcde51b",
+        "filename": "tools/cmd/bqschemaupdater/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-01T21:44:11Z",
+      "side": 1,
+      "message": "not used?",
+      "range": {
+        "startLine": 68,
+        "startChar": 57,
+        "endLine": 68,
+        "endChar": 68
+      },
+      "revId": "4168b3c7f0935c5daae9447c4721687b21420a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
