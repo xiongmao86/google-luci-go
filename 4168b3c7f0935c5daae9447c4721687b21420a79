@@ -22,6 +22,30 @@
       },
       "revId": "4168b3c7f0935c5daae9447c4721687b21420a79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e4293d_8c9f5293",
+        "filename": "tools/cmd/bqschemaupdater/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-10-01T21:50:03Z",
+      "side": 1,
+      "message": "I will use in dependent CLs - this is mostly a double-check to make sure that my understanding of where to change is not way-off before I implement more- I will submit as a stack.",
+      "parentUuid": "e3f53c99_8dcde51b",
+      "range": {
+        "startLine": 68,
+        "startChar": 57,
+        "endLine": 68,
+        "endChar": 68
+      },
+      "revId": "4168b3c7f0935c5daae9447c4721687b21420a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
