@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec2f3e5_bfbe6c24",
+        "filename": "buildbucket/proto/update_tables.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-01T02:22:54Z",
+      "side": 1,
+      "message": "Note: for the final deployment we\u0027ll need to configure partitioning and expiration, it will be a ton of data, given the QPS. E.g. https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cipd/appengine/push_bq_schema.sh#14",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 105
+      },
+      "revId": "ee69d0969fef27bfc8d08c76231d5db424bd947c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
