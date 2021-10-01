@@ -46,6 +46,30 @@
       },
       "revId": "4168b3c7f0935c5daae9447c4721687b21420a79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2958fc6_661f9e29",
+        "filename": "tools/cmd/bqschemaupdater/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-01T22:09:28Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to have a separate CL for this kind of change.\nOr at least it is better to have implementation first. I think that makes it easier to check your understanding than this.",
+      "parentUuid": "49e4293d_8c9f5293",
+      "range": {
+        "startLine": 68,
+        "startChar": 57,
+        "endLine": 68,
+        "endChar": 68
+      },
+      "revId": "4168b3c7f0935c5daae9447c4721687b21420a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
