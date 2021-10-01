@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d53940f_8545b4fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-01T02:05:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86cf5735_94416deb",
+      "revId": "e3a731d7cd44f034e8004e43bae7778e8a7832d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3e30c80_2c394fcb",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e977ea10_ada7e2df",
+        "filename": "buildbucket/appengine/frontend/service-default-go.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-01T02:05:29Z",
+      "side": 1,
+      "message": "Potentially. From the attached bug, this isn\u0027t final. Once we finalize the kind of data we want we can move it to some other dataset.",
+      "parentUuid": "c3e30c80_2c394fcb",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "e3a731d7cd44f034e8004e43bae7778e8a7832d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd006d83_d5d779f1",
         "filename": "buildbucket/appengine/rpc/common.go",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2021-09-30T22:30:06Z",
       "side": 1,
       "message": "this should actually cover X-Luci-Project stuff already. The user would be \"project:\u003cname\u003e\". It is also impossible for X-Luci-Project header to be populated, but auth.CurrentIdentity(ctx) to return something other than identity.Project. So I think `Project` field is unnecessary.",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "e3a731d7cd44f034e8004e43bae7778e8a7832d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf54dbc_3876ede4",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-01T02:05:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd006d83_d5d779f1",
       "range": {
         "startLine": 83,
         "startChar": 1,
@@ -99,6 +165,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ebe688a_17f2cbc9",
+        "filename": "buildbucket/proto/log.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-01T02:05:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fe3b9d3_1293b506",
+      "revId": "e3a731d7cd44f034e8004e43bae7778e8a7832d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac8e8f2c_e7225902",
@@ -112,6 +196,30 @@
       "writtenOn": "2021-09-30T22:30:06Z",
       "side": 1,
       "message": "in what units?",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "e3a731d7cd44f034e8004e43bae7778e8a7832d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f56e8d1_0db20660",
+        "filename": "buildbucket/proto/log.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-01T02:05:29Z",
+      "side": 1,
+      "message": "Haven\u0027t decided yet, maybe microseconds to correspond with creation time (currently unset in common.go).",
+      "parentUuid": "ac8e8f2c_e7225902",
       "range": {
         "startLine": 35,
         "startChar": 5,
