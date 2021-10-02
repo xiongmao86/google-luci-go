@@ -16,6 +16,9 @@ package changelist
 
 import (
 	"context"
+	"net/url"
+	"regexp"
+	"strconv"
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
@@ -178,4 +181,46 @@ func (s *Snapshot) OwnerIdentity() (identity.Identity, error) {
 		).Err()
 	}
 	return identity.MakeIdentity("user:" + email)
+}
+
+var regexCrRevPath = regexp.MustCompile(`/([ci])/(\d+)(/(\d+))?`)
+var regexGoB = regexp.MustCompile(`((\w+-)+review\.googlesource\.com)/(#/)?(c/)?(([^\+]+)/\+/)?(\d+)(/(\d+)?)?`)
+
+// ParseGerritURL converts a URL into an ExternalID.
+func ParseGerritURL(s string) (ExternalID, error) {
+	u, err := url.Parse(s)
+	if err != nil {
+		return "", err
+	}
+	var host string
+	var change int64
+	if u.Host == "crrev.com" {
+		m := regexCrRevPath.FindStringSubmatch(u.Path)
+		if m == nil {
+			return "", errors.New("invalid crrev.com URL")
+		}
+		switch m[1] {
+		case "c":
+			host = "chromium-review.googlesource.com"
+		case "i":
+			host = "chrome-internal-review.googlesource.com"
+		default:
+			panic("impossible")
+		}
+		if change, err = strconv.ParseInt(m[2], 10, 64); err != nil {
+			return "", errors.Reason("invalid crrev.com URL change number /%s/", m[2]).Err()
+		}
+	} else {
+		m := regexGoB.FindStringSubmatch(s)
+		if m == nil {
+			return "", errors.Reason("Gerrit URL didn't match regexp %q", regexGoB.String()).Err()
+		}
+		if host = m[1]; host == "" {
+			return "", errors.New("invalid Gerrit host")
+		}
+		if change, err = strconv.ParseInt(m[7], 10, 64); err != nil {
+			return "", errors.Reason("invalid Gerrit URL change number /%s/", m[7]).Err()
+		}
+	}
+	return GobID(host, change)
 }
