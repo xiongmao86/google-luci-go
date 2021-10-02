@@ -39,6 +39,9 @@ const (
 	// by default.
 	BuildbucketHost = "cr-buildbucket.appspot.com"
 
+	// ChangeVerifierHost is the default host of LUCI CV.
+	ChangeVerifierHost = "luci-change-verifier.appspot.com"
+
 	// CIPDServiceURL is URL of a CIPD backend to connect to by default.
 	CIPDServiceURL = "https://chrome-infra-packages.appspot.com"
 
