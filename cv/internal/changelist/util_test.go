@@ -49,4 +49,39 @@ func TestOwnerIdentity(t *testing.T) {
 			So(err, ShouldErrLike, "CL x-review.example.com/101 owner email of account 1 is unknown")
 		})
 	})
+
+}
+
+func TestParseGerritURL(t *testing.T) {
+	t.Parallel()
+
+	Convey("parseGerritURL works", t, func() {
+		eid, err := ParseGerritURL("https://crrev.com/i/12/34")
+		So(err, ShouldBeNil)
+		So(string(eid), ShouldEqual, "gerrit/chrome-internal-review.googlesource.com/12")
+
+		eid, err = ParseGerritURL("https://crrev.com/c/12")
+		So(err, ShouldBeNil)
+		So(string(eid), ShouldEqual, "gerrit/chromium-review.googlesource.com/12")
+
+		eid, err = ParseGerritURL("https://chromium-review.googlesource.com/1541677")
+		So(err, ShouldBeNil)
+		So(string(eid), ShouldEqual, "gerrit/chromium-review.googlesource.com/1541677")
+
+		eid, err = ParseGerritURL("https://pdfium-review.googlesource.com/c/33")
+		So(err, ShouldBeNil)
+		So(string(eid), ShouldEqual, "gerrit/pdfium-review.googlesource.com/33")
+
+		eid, err = ParseGerritURL("https://chromium-review.googlesource.com/#/c/infra/luci/luci-go/+/1541677/7")
+		So(err, ShouldBeNil)
+		So(string(eid), ShouldEqual, "gerrit/chromium-review.googlesource.com/1541677")
+
+		eid, err = ParseGerritURL("https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/2652967")
+		So(err, ShouldBeNil)
+		So(string(eid), ShouldEqual, "gerrit/chromium-review.googlesource.com/2652967")
+
+		eid, err = ParseGerritURL("chromium-review.googlesource.com/2652967")
+		So(err, ShouldBeNil)
+		So(string(eid), ShouldEqual, "gerrit/chromium-review.googlesource.com/2652967")
+	})
 }
