@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e93920_bd953fcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-10-04T22:40:05Z",
+      "side": 1,
+      "message": "This populates the description and subnet box with the content of a selected list. Default is first list in response from rpc call to all lists (alphabetical). \nhttps://screenshot.googleplex.com/B6zjqMPz4QY2zJU.png\n",
+      "revId": "3c9998e20f6b8fb58823f7625b85e9618da20355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
