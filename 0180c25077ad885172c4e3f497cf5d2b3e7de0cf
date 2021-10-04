@@ -16,6 +16,23 @@
       "message": "Ready for review",
       "revId": "0180c25077ad885172c4e3f497cf5d2b3e7de0cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "260560d5_6d565c40",
+        "filename": "tools/cmd/bqschemaupdater/table_store.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-04T23:46:17Z",
+      "side": 1,
+      "message": "curious: what happen if we pass schema with deleted field to this function without this change?",
+      "revId": "0180c25077ad885172c4e3f497cf5d2b3e7de0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
