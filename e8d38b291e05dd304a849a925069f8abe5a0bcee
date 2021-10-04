@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "315526ea_6574b2f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-04T23:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "107a1f45_7833a534",
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e2be5f41_e8974384",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e84840d_a2d22618",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-04T23:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd1cfe15_d3a162a7",
+      "range": {
+        "startLine": 48,
+        "startChar": 71,
+        "endLine": 48,
+        "endChar": 98
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98915942_982b1bdb",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-10-04T12:41:26Z",
       "side": 1,
       "message": "please validate the config. And for simplicity\u0027s sake, I\u0027d fail on warnings, too.\n(follow up CL is also good)",
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c09288d_5d2b3118",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-04T23:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98915942_982b1bdb",
       "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3077b16_683ce993",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-04T23:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af019548_c2a45316",
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "630319db_41ba12d5",
@@ -105,6 +183,30 @@
       "writtenOn": "2021-10-04T12:41:26Z",
       "side": 1,
       "message": "nit: move right before ParseGobID()",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 49
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d27bc25e_7d3b2d42",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-04T23:34:17Z",
+      "side": 1,
+      "message": "I don\u0027t know how this line ended up here. Done.",
+      "parentUuid": "630319db_41ba12d5",
       "range": {
         "startLine": 98,
         "startChar": 2,
@@ -138,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa900da9_c5eba0b4",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-04T23:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12734e52_e6e9e99e",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65fa5a8f_499ffd27",
@@ -151,6 +277,30 @@
       "writtenOn": "2021-10-04T12:41:26Z",
       "side": 1,
       "message": "Gerrit API is slow, can you make this parallel?\n\nI think it\u0027d be cleanest with \n\n  type matchResult struct{\n    Host, Repo, Ref string\n    Names []string\n    Err error\n  }\n  \n  func match(ctx, lURL) matchResult\n  \n  \nwhich is then run from inside parallel.WorkPool,\nafter which results are spit out for each of the clURL",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3905f2e_2e907671",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-04T23:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65fa5a8f_499ffd27",
       "range": {
         "startLine": 85,
         "startChar": 2,
@@ -201,6 +351,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "597dbc78_e9590ee7",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-04T23:34:17Z",
+      "side": 1,
+      "message": "Used an error tag for this (instead of always passing an int)",
+      "parentUuid": "2092d678_d11b1802",
+      "range": {
+        "startLine": 163,
+        "startChar": 25,
+        "endLine": 163,
+        "endChar": 46
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "076cda7d_586d53db",
@@ -214,6 +388,30 @@
       "writtenOn": "2021-10-04T12:41:26Z",
       "side": 1,
       "message": "1",
+      "range": {
+        "startLine": 166,
+        "startChar": 9,
+        "endLine": 166,
+        "endChar": 12
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6a494f_16b76d4e",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-04T23:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "076cda7d_586d53db",
       "range": {
         "startLine": 166,
         "startChar": 9,
@@ -241,6 +439,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "039ab8f2_79a744f9",
+        "filename": "cv/internal/changelist/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-04T23:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad227117_fd272ffb",
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9571626_245e4034",
@@ -254,6 +470,30 @@
       "writtenOn": "2021-10-04T12:41:26Z",
       "side": 1,
       "message": "(cont. on my comment on CL description)\nI think it should return\n\n  (host string, change int64, err error)\n  \nand not be tied to ExternalID.",
+      "range": {
+        "startLine": 190,
+        "startChar": 31,
+        "endLine": 190,
+        "endChar": 41
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b82a442_520dd245",
+        "filename": "cv/internal/changelist/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-04T23:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9571626_245e4034",
       "range": {
         "startLine": 190,
         "startChar": 31,
