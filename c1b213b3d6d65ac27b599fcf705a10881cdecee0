@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fadacbbf_72278985",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-04T18:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0214ffa2_71f968d9",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 1
+      },
+      "revId": "c1b213b3d6d65ac27b599fcf705a10881cdecee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb14e6e1_3b6589a3",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-01T16:24:56Z",
       "side": 1,
       "message": "ed",
+      "range": {
+        "startLine": 180,
+        "startChar": 58,
+        "endLine": 180,
+        "endChar": 59
+      },
+      "revId": "c1b213b3d6d65ac27b599fcf705a10881cdecee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00aaeae_f016574d",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-04T18:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb14e6e1_3b6589a3",
       "range": {
         "startLine": 180,
         "startChar": 58,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f170d975_1cd03a7c",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-04T18:48:10Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "b9489227_2cd007a2",
+      "range": {
+        "startLine": 184,
+        "startChar": 1,
+        "endLine": 184,
+        "endChar": 60
+      },
+      "revId": "c1b213b3d6d65ac27b599fcf705a10881cdecee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f44faac2_bf0d0e19",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-10-01T16:24:56Z",
       "side": 1,
       "message": "(cont. on my comment above about empty value)\n\nTODO(crbug...): remove this once all gerrit.cancel callers specify specific reason.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "c1b213b3d6d65ac27b599fcf705a10881cdecee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4852475_1b4a09e8",
+        "filename": "cv/internal/usertext/cancel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-04T18:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f44faac2_bf0d0e19",
       "range": {
         "startLine": 20,
         "startChar": 0,
