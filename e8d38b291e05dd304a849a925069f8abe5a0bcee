@@ -1,0 +1,267 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "107a1f45_7833a534",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T12:41:26Z",
+      "side": 1,
+      "message": "reusing ParseGerritURL is LGTM.\n\nBut I don\u0027t think it fits into changelist package. It\u0027s more of a user-friendly function which may be need to evolve in the future, potentially in backwards incompatible way. It shouldn\u0027t be used anywhere in CV guts.\n\nSo, my preference is for a separate package, possibly even outside of cv/internal to discourage its use inside CV core guts. How about \"cv/common\" or maybe even \"luci/common/api/gerrit/utils.go\"?\n\nWhat do others think?",
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2be5f41_e8974384",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T12:41:26Z",
+      "side": 1,
+      "message": "Good stuff!",
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1cfe15_d3a162a7",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T12:41:26Z",
+      "side": 1,
+      "message": "nit: redundant\n\n(else, it\u0027d be s/path/URL)",
+      "range": {
+        "startLine": 48,
+        "startChar": 71,
+        "endLine": 48,
+        "endChar": 98
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98915942_982b1bdb",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T12:41:26Z",
+      "side": 1,
+      "message": "please validate the config. And for simplicity\u0027s sake, I\u0027d fail on warnings, too.\n(follow up CL is also good)",
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af019548_c2a45316",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T12:41:26Z",
+      "side": 1,
+      "message": "plz say why you have to do this, e.g.:\n\n// cfgmatcher works with CV\u0027s storage-layer prjcfg.ConfigGroups,\n// which includes more than just the group name.\n// So, provide cfgmatcher config groups with empty hash as it doesn\u0027t matter\n// for CV CLI use case.",
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "630319db_41ba12d5",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T12:41:26Z",
+      "side": 1,
+      "message": "nit: move right before ParseGobID()",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 49
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12734e52_e6e9e99e",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T12:41:26Z",
+      "side": 1,
+      "message": "we should separate 1 and 2+ matched groups:\n1 is fine\nbut 2+ isn\u0027t (at least until https://crbug.com/966115) and so should result in different output.\n\nBtw, wdyt about adding host repo ref to the output for ease of debugging?\n\ne.g. smth like:\n\n\u003cURL1\u003e:\n  Location: $host $repo $ref\n  Matched: main-cq-group-name\n  \n\u003cURL2\u003e:\n  Error: failed to fetch from Gerrit: permission denied blah blah\n\n\u003cURL3\u003e:\n  Location: $host $repo $ref\n  Error: not matched a single group\n  \n\u003cURL4\u003e:\n  Location: $host $repo $ref\n  Matched: main-cq-group, branch-cq-group\n  Error: 2 config groups matched, CV will refuse working on this CL\n  \n(and this will be easy to make into JSON output iff people start using `luci-cv` as a tool)",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65fa5a8f_499ffd27",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T12:41:26Z",
+      "side": 1,
+      "message": "Gerrit API is slow, can you make this parallel?\n\nI think it\u0027d be cleanest with \n\n  type matchResult struct{\n    Host, Repo, Ref string\n    Names []string\n    Err error\n  }\n  \n  func match(ctx, lURL) matchResult\n  \n  \nwhich is then run from inside parallel.WorkPool,\nafter which results are spit out for each of the clURL",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79cdb962_39e9e86e",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T12:41:26Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2092d678_d11b1802",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T12:41:26Z",
+      "side": 1,
+      "message": "consider:\n  func done(err error, code ...int) int\nand then validateArgs error would result in \n  return r.done(err, 2) \n  \nto provide canonical error codes, see https://stackoverflow.com/a/40484670",
+      "range": {
+        "startLine": 163,
+        "startChar": 25,
+        "endLine": 163,
+        "endChar": 46
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076cda7d_586d53db",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T12:41:26Z",
+      "side": 1,
+      "message": "1",
+      "range": {
+        "startLine": 166,
+        "startChar": 9,
+        "endLine": 166,
+        "endChar": 12
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad227117_fd272ffb",
+        "filename": "cv/internal/changelist/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T12:41:26Z",
+      "side": 1,
+      "message": "(cont. on my comment on CL description)\nplease state here that function is doing fuzzy matching for a nice UX and shouldn\u0027t be relied upon in CV guts.",
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9571626_245e4034",
+        "filename": "cv/internal/changelist/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T12:41:26Z",
+      "side": 1,
+      "message": "(cont. on my comment on CL description)\nI think it should return\n\n  (host string, change int64, err error)\n  \nand not be tied to ExternalID.",
+      "range": {
+        "startLine": 190,
+        "startChar": 31,
+        "endLine": 190,
+        "endChar": 41
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
