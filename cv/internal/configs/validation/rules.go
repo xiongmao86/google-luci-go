@@ -58,12 +58,14 @@ func validateProject(ctx *validation.Context, configSet, path string, content []
 	if err := proto.UnmarshalText(string(content), &cfg); err != nil {
 		ctx.Error(err)
 	} else {
-		validateProjectConfig(ctx, &cfg)
+		ValidateProjectConfig(ctx, &cfg)
 	}
 	return nil
 }
 
-func validateProjectConfig(ctx *validation.Context, cfg *v2.Config) {
+// ValidateProjectConfig validates a project-level CQ config protobuf.
+// Validation result is returned via validation ctx,
+func ValidateProjectConfig(ctx *validation.Context, cfg *v2.Config) {
 	if cfg.ProjectScopedAccount != v2.Toggle_UNSET {
 		ctx.Errorf("project_scoped_account for just CQ isn't supported. " +
 			"Use project-wide config for all LUCI services in luci-config/projects.cfg")
