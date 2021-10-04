@@ -94,6 +94,30 @@
       },
       "revId": "4168b3c7f0935c5daae9447c4721687b21420a79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4a9a90_1eb6e089",
+        "filename": "tools/cmd/bqschemaupdater/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-10-04T21:15:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "839f99dd_d552531f",
+      "range": {
+        "startLine": 68,
+        "startChar": 57,
+        "endLine": 68,
+        "endChar": 68
+      },
+      "revId": "4168b3c7f0935c5daae9447c4721687b21420a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
