@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4a6559_bc468b53",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-10-04T23:21:09Z",
+      "side": 1,
+      "message": "Looking at https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#redirection_messages I wasn\u0027t sure if 302 was the correct one or something else like 301 or 308 since it\u0027s permanent. WDYT?",
+      "range": {
+        "startLine": 108,
+        "startChar": 54,
+        "endLine": 108,
+        "endChar": 69
+      },
+      "revId": "f3af70c3086a91f8836f299aea6a2e7bab67ec96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
