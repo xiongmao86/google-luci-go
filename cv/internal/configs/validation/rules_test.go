@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/config/validation"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
-	"go.chromium.org/luci/cv/internal/acls"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -137,7 +136,7 @@ func TestValidation(t *testing.T) {
 				So(vctx.Finalize(), ShouldErrLike, `https://crbug.com/1208569`)
 			})
 			Convey("CQ status host can be internal", func() {
-				cfg.CqStatusHost = acls.CQStatusHostInternal
+				cfg.CqStatusHost = CQStatusHostInternal
 				validateProjectConfig(vctx, &cfg)
 				So(vctx.Finalize(), ShouldBeNil)
 			})
@@ -147,7 +146,7 @@ func TestValidation(t *testing.T) {
 				So(vctx.Finalize(), ShouldBeNil)
 			})
 			Convey("CQ status host can be public", func() {
-				cfg.CqStatusHost = acls.CQStatusHostPublic
+				cfg.CqStatusHost = CQStatusHostPublic
 				validateProjectConfig(vctx, &cfg)
 				So(vctx.Finalize(), ShouldBeNil)
 			})

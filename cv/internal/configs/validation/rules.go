@@ -32,7 +32,11 @@ import (
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	migrationpb "go.chromium.org/luci/cv/api/migration"
-	"go.chromium.org/luci/cv/internal/acls"
+)
+
+const (
+	CQStatusHostPublic   = "chromium-cq-status.appspot.com"
+	CQStatusHostInternal = "internal-cq-status.appspot.com"
 )
 
 // Config validation rules go here.
@@ -74,11 +78,11 @@ func validateProjectConfig(ctx *validation.Context, cfg *cfgpb.Config) {
 			"Reach out to LUCI team oncall if you need urgent help")
 	}
 	switch cfg.CqStatusHost {
-	case acls.CQStatusHostInternal:
-	case acls.CQStatusHostPublic:
+	case CQStatusHostInternal:
+	case CQStatusHostPublic:
 	case "":
 	default:
-		ctx.Errorf("cq_status_host must be either empty or one of %q or %q", acls.CQStatusHostPublic, acls.CQStatusHostInternal)
+		ctx.Errorf("cq_status_host must be either empty or one of %q or %q", CQStatusHostPublic, CQStatusHostInternal)
 	}
 	if cfg.SubmitOptions != nil {
 		ctx.Enter("submit_options")
