@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1b9b88_87e2e539",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-04T23:57:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0be8db3_521ac605",
+      "range": {
+        "startLine": 9,
+        "startChar": 48,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "d90c8eacd7fb29278c6dc7a8ddb8944cab441144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0180c9cd_6086850c",
@@ -38,6 +62,30 @@
       "side": 1,
       "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
       "parentUuid": "9e0ede82_7cbe57ac",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "d90c8eacd7fb29278c6dc7a8ddb8944cab441144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d5881f_223d7c33",
+        "filename": "cv/cli/app.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-04T23:57:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0180c9cd_6086850c",
       "range": {
         "startLine": 15,
         "startChar": 0,
