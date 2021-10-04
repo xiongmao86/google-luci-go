@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38f34d5_d6580386",
+        "filename": "cv/internal/configs/validation/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-04T22:41:13Z",
+      "side": 1,
+      "message": "I think one day, we will require it in CV for the purpose of ds key. So I guess we should just say `name` is required here without providing any reason.",
+      "range": {
+        "startLine": 125,
+        "startChar": 33,
+        "endLine": 125,
+        "endChar": 61
+      },
+      "revId": "14903fecbf6d13a224d75340d9595d149d361f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
