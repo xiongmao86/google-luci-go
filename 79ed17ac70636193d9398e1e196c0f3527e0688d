@@ -168,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab0d68fb_1b71f22e",
+        "filename": "milo/git/log.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-04T23:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f958b07e_fcf0db30",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 0
+      },
+      "revId": "79ed17ac70636193d9398e1e196c0f3527e0688d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c16c55bb_e5fd1c5e",

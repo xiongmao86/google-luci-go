@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be640be3_aee526c2",
+        "filename": "milo/common/pubsub.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-04T23:41:08Z",
+      "side": 1,
+      "message": "I agree. Removed.",
+      "parentUuid": "8b3590b8_d03ad83a",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 32
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea383ece_92cf58fd",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-30T19:52:12Z",
       "side": 1,
       "message": "this is not the service account\nit would be just \"default\" or whatever is the name of the GAE module\n\nIMO just remove this detailed error message and log \"permission denied\" and the topic name.",
+      "range": {
+        "startLine": 170,
+        "startChar": 22,
+        "endLine": 170,
+        "endChar": 33
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f9a766_c25d235d",
+        "filename": "milo/common/pubsub.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-04T23:41:08Z",
+      "side": 1,
+      "message": "ack. no longer relevant as the code is deleted.",
+      "parentUuid": "ea383ece_92cf58fd",
       "range": {
         "startLine": 170,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fdf2e0_a5d24132",
+        "filename": "milo/common/pubsub.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-04T23:41:08Z",
+      "side": 1,
+      "message": "ack. no longer relevant as the code is deleted.",
+      "parentUuid": "1964a424_d5596cd8",
+      "range": {
+        "startLine": 183,
+        "startChar": 1,
+        "endLine": 183,
+        "endChar": 61
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e799c11_a3fcc7f8",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-30T19:52:12Z",
       "side": 1,
       "message": "this comment is no longer relevant",
+      "range": {
+        "startLine": 190,
+        "startChar": 39,
+        "endLine": 191,
+        "endChar": 78
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b17ea2_b80a85fe",
+        "filename": "milo/common/pubsub.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-04T23:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e799c11_a3fcc7f8",
       "range": {
         "startLine": 190,
         "startChar": 39,
@@ -116,6 +212,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "819117c0_e525b0f4",
+        "filename": "milo/common/pubsub.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-04T23:41:08Z",
+      "side": 1,
+      "message": "Removed.\n\nWhy we need to get BB oncall involved though? I think we only need to configure the subscription via Milo GCP console. We don\u0027t need to change the BB topic.",
+      "parentUuid": "0877ad1d_2166b5f2",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 67
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32109cb7_4c2b8b58",
+        "filename": "milo/common/pubsub.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-04T23:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0877ad1d_2166b5f2",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 67
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0470a74a_b86a853c",
@@ -129,6 +273,30 @@
       "writtenOn": "2021-09-30T19:52:12Z",
       "side": 1,
       "message": "!prod",
+      "range": {
+        "startLine": 478,
+        "startChar": 57,
+        "endLine": 478,
+        "endChar": 61
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dee2ed3_91a384dc",
+        "filename": "milo/frontend/middleware.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-04T23:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0470a74a_b86a853c",
       "range": {
         "startLine": 478,
         "startChar": 57,
@@ -162,6 +330,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aae3c36_a208c901",
+        "filename": "milo/frontend/middleware.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-04T23:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4826b7fd_279fa774",
+      "range": {
+        "startLine": 498,
+        "startChar": 19,
+        "endLine": 498,
+        "endChar": 67
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75065482_49838fa8",
@@ -175,6 +367,30 @@
       "writtenOn": "2021-09-30T19:52:12Z",
       "side": 1,
       "message": "Please avoid aliasing imports unless necessary, it makes code harder to read.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 11
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e4f530_97267cb1",
+        "filename": "milo/frontend/routes.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-04T23:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75065482_49838fa8",
       "range": {
         "startLine": 30,
         "startChar": 1,
@@ -208,6 +424,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb58c8a_99d35962",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-04T23:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4134b182_09bf7aaf",
+      "range": {
+        "startLine": 302,
+        "startChar": 31,
+        "endLine": 302,
+        "endChar": 37
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "184b1692_417e85ff",
@@ -221,6 +461,30 @@
       "writtenOn": "2021-09-30T19:52:12Z",
       "side": 1,
       "message": "http.DefaultClient",
+      "range": {
+        "startLine": 334,
+        "startChar": 2,
+        "endLine": 334,
+        "endChar": 58
+      },
+      "revId": "eeede1886d69ce595f1b7c05c51cea72c29cb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33913f9_ccc1fcd2",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-04T23:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "184b1692_417e85ff",
       "range": {
         "startLine": 334,
         "startChar": 2,
