@@ -375,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2943c508_a61f7c42",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T23:43:16Z",
+      "side": 1,
+      "message": "😊 smart",
+      "parentUuid": "597dbc78_e9590ee7",
+      "range": {
+        "startLine": 163,
+        "startChar": 25,
+        "endLine": 163,
+        "endChar": 46
+      },
+      "revId": "e8d38b291e05dd304a849a925069f8abe5a0bcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "076cda7d_586d53db",
