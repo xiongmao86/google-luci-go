@@ -87,3 +87,42 @@ func TestAddMissingFields(t *testing.T) {
 		})
 	})
 }
+
+func TestMissingColumns(t *testing.T) {
+	Convey("List missing column names", t, func() {
+		before := bigquery.Schema{
+			{
+				Name: "b",
+				Type: bigquery.RecordFieldType,
+				Schema: bigquery.Schema{
+					{
+						Name: "c",
+						Type: bigquery.IntegerFieldType,
+					},
+					{
+						Name: "d",
+						Type: bigquery.IntegerFieldType,
+					},
+				},
+			},
+		}
+		after := bigquery.Schema{
+			{
+				Name: "a",
+				Type: bigquery.IntegerFieldType,
+			},
+			{
+				Name: "b",
+				Type: bigquery.RecordFieldType,
+				Schema: bigquery.Schema{
+					{
+						Name: "c",
+						Type: bigquery.IntegerFieldType,
+					},
+				},
+			},
+		}
+		cols := MissingColumns(before, after)
+		So(cols, ShouldResemble, []string{"a"})
+	})
+}

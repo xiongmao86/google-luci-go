@@ -53,7 +53,7 @@ func TestBQSchemaUpdater(t *testing.T) {
 				TableID:   tableID,
 				Schema:    tc,
 			}
-			err := updateFromTableDef(ctx, true, ts, td)
+			err := updateFromTableDef(ctx, true, false, ts, td)
 			So(err, ShouldBeNil)
 			got, err := ts.getTableMetadata(ctx, datasetID, tableID)
 			So(err, ShouldBeNil)
@@ -64,6 +64,41 @@ func TestBQSchemaUpdater(t *testing.T) {
 			So(got, ShouldResemble, want)
 		}
 	})
+
+	Convey("Update and drop columns", t, func() {
+		ts := localTableStore{}
+		datasetID := "test_dataset"
+		tableID := "test_table"
+
+		field := &bigquery.FieldSchema{
+			Name:        "test_field",
+			Description: "test description",
+			Type:        bigquery.StringFieldType,
+		}
+		anotherField := &bigquery.FieldSchema{
+			Name:        "field_2",
+			Description: "another field",
+			Type:        bigquery.StringFieldType,
+		}
+
+		ts.createTable(ctx, datasetID, tableID, &bigquery.TableMetadata{Schema: []*bigquery.FieldSchema{field, anotherField}})
+
+		tc := bigquery.Schema{field}
+
+		td := tableDef{
+			DataSetID: datasetID,
+			TableID:   tableID,
+			Schema:    tc,
+		}
+
+		err := updateFromTableDef(ctx, true, true, ts, td)
+		So(err, ShouldBeNil)
+		md, err := ts.getTableMetadata(ctx, datasetID, tableID)
+
+		So(md.Schema, ShouldResemble, tc)
+
+	})
+
 	Convey("Schema", t, func() {
 		descBytes, err := ioutil.ReadFile("testdata/event.desc")
 		So(err, ShouldBeNil)
