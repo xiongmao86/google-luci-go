@@ -46,6 +46,30 @@
       },
       "revId": "14903fecbf6d13a224d75340d9595d149d361f5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5c8142_943d5398",
+        "filename": "cv/internal/configs/validation/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T22:55:58Z",
+      "side": 1,
+      "message": "thanks to Yiweii \u0026 Scott for pushing back.\nchanged to \"required\" implying RTFM, just like all other fields in CQ config.",
+      "parentUuid": "3c84da32_91ba2976",
+      "range": {
+        "startLine": 125,
+        "startChar": 33,
+        "endLine": 125,
+        "endChar": 61
+      },
+      "revId": "14903fecbf6d13a224d75340d9595d149d361f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
