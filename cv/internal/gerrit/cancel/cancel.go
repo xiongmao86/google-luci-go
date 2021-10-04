@@ -225,7 +225,7 @@ func Cancel(ctx context.Context, gFactory gerrit.Factory, in Input) error {
 		return errors.New("failed to cancel trigger because CV lost access to this CL", ErrPreconditionFailedTag)
 	}
 	if in.AttentionReason == "" {
-		logging.Warn(ctx, "FIXME Cancel was given empty in AttentionReason.")
+		logging.Warningf(ctx, "FIXME Cancel was given empty in AttentionReason.")
 		in.AttentionReason = usertext.StoppedRun
 	}
 	if err := ensurePSLatestInCV(ctx, in.CL); err != nil {
