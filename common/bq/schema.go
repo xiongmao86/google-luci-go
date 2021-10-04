@@ -284,6 +284,20 @@ func AddMissingFields(dest *bigquery.Schema, src bigquery.Schema) {
 	}
 }
 
+// MissingColumns returns the name(s) of column(s) in after but not in
+// before. Does not work with nested columns inside RECORD fields.
+// See: https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_drop_column_statement
+func MissingColumns(before, after bigquery.Schema) []string {
+	var cols []string
+	beforeFields := indexFields(before)
+	for _, af := range after {
+		if beforeFields[af.Name] == nil {
+			cols = append(cols, af.Name)
+		}
+	}
+	return cols
+}
+
 func indexFields(s bigquery.Schema) map[string]*bigquery.FieldSchema {
 	ret := make(map[string]*bigquery.FieldSchema, len(s))
 	for _, f := range s {

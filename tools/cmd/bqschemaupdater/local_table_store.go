@@ -65,3 +65,18 @@ func (ts localTableStore) updateTable(ctx context.Context, datasetID, tableID st
 	}
 	return nil
 }
+
+func (ts localTableStore) dropTableColumn(ctx context.Context, projectID, datasetID, tableID, columnName string) error {
+	md, ok := ts[tableKey{datasetID, tableID}]
+	if !ok {
+		return &googleapi.Error{Code: http.StatusNotFound}
+	}
+	var newSchema bigquery.Schema
+	for _, f := range md.Schema {
+		if !(f.Name == columnName) {
+			newSchema = append(newSchema, f)
+		}
+	}
+	md.Schema = newSchema
+	return nil
+}
