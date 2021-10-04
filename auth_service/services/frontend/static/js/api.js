@@ -152,6 +152,11 @@ var api = (function() {
     return call('auth.service.Allowlists', 'ListAllowlists');
   };
 
+  // Get information about specific allowlist.
+  exports.ipAllowlistRead = function (request) {
+    return call('auth.service.Allowlists', 'GetAllowlist', {'name': request});
+  };
+
   //// XSRF token utilities.
 
 
