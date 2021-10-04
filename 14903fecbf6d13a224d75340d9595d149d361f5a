@@ -22,6 +22,30 @@
       },
       "revId": "14903fecbf6d13a224d75340d9595d149d361f5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c84da32_91ba2976",
+        "filename": "cv/internal/configs/validation/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-04T22:44:49Z",
+      "side": 1,
+      "message": "people before didn\u0027t know what the name is for. For us, it\u0027s indeed ds.key. But for them, it\u0027s just monitoring and analytics.\n\n(FWIW, if it was just ds.key, then we\u0027d be able to synthesize it (ie what current code does)",
+      "parentUuid": "a38f34d5_d6580386",
+      "range": {
+        "startLine": 125,
+        "startChar": 33,
+        "endLine": 125,
+        "endChar": 61
+      },
+      "revId": "14903fecbf6d13a224d75340d9595d149d361f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
