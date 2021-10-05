@@ -99,6 +99,8 @@ message ReportVerifiedRunRequest {
   Action action = 11;
   // Final message to post to Gerrit in case of ACTION_FAIL.
   string final_message = 12;
+  // Reason for the change of the attention change in case of ACTION_FAIL
+  string attention_reason_for_fail = 13;
 }
 
 // ReportedRun as reported by the CQDaemon to CV.
