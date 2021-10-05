@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b477d9_a2182daa",
+        "filename": "tools/cmd/casfake/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-05T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccee1a3c_f3ca6634",
+      "revId": "0613bf29545e473d80b76d6016151312d8d9ad40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4ed45de_77ef91a9",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7ada53_41479342",
+        "filename": "tools/cmd/casfake/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-05T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9902ebe4_1c934363",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "0613bf29545e473d80b76d6016151312d8d9ad40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b20c0fe_0bfd1290",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-10-05T14:21:15Z",
       "side": 1,
       "message": "check err before defer?",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "0613bf29545e473d80b76d6016151312d8d9ad40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00875b5a_71a793f2",
+        "filename": "tools/cmd/casfake/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-05T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b20c0fe_0bfd1290",
       "range": {
         "startLine": 37,
         "startChar": 1,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c81e78_c0aaf436",
+        "filename": "tools/cmd/casfake/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-05T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c3f9b43_ca92cf1b",
+      "range": {
+        "startLine": 51,
+        "startChar": 45,
+        "endLine": 51,
+        "endChar": 46
+      },
+      "revId": "0613bf29545e473d80b76d6016151312d8d9ad40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "796e76cd_d2f27e78",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-10-05T14:21:15Z",
       "side": 1,
       "message": "This is not necessary?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "0613bf29545e473d80b76d6016151312d8d9ad40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1abfa5_68d1b10e",
+        "filename": "tools/cmd/casfake/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-05T21:02:44Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "796e76cd_d2f27e78",
       "range": {
         "startLine": 58,
         "startChar": 0,
