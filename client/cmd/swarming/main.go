@@ -67,7 +67,10 @@ func (af *authFlags) NewHTTPClient(ctx context.Context) (*http.Client, error) {
 	return auth.NewAuthenticator(ctx, auth.OptionalLogin, *af.parsedOpts).Client()
 }
 
-func (af *authFlags) NewRBEClient(ctx context.Context, instance string) (*client.Client, error) {
+func (af *authFlags) NewRBEClient(ctx context.Context, instance string, useLocal bool) (*client.Client, error) {
+	if useLocal {
+		return casclient.NewLegacyLocal(ctx)
+	}
 	if af.parsedOpts == nil {
 		return nil, errors.Reason("AuthFlags.Parse() must be called").Err()
 	}
