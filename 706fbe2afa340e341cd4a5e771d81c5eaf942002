@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d78332f_ab0883ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-05T18:39:28Z",
+      "side": 1,
+      "message": "Rebased on top of Roberto\u0027s recent CL and undone the renaming of ValidationprojectConfig method. PTAL \u0026 CQ if lgtm.",
+      "revId": "706fbe2afa340e341cd4a5e771d81c5eaf942002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
