@@ -22,6 +22,30 @@
       },
       "revId": "f3af70c3086a91f8836f299aea6a2e7bab67ec96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad1a0db_27d2fd6f",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-05T01:21:05Z",
+      "side": 1,
+      "message": "I think 302 is correct for this case.",
+      "parentUuid": "5e4a6559_bc468b53",
+      "range": {
+        "startLine": 108,
+        "startChar": 54,
+        "endLine": 108,
+        "endChar": 69
+      },
+      "revId": "f3af70c3086a91f8836f299aea6a2e7bab67ec96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
