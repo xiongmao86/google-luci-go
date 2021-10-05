@@ -22,6 +22,30 @@
       },
       "revId": "0bbd30f1c589d778f2a9f82858691fdf9f292267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701a832c_377bf639",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-10-05T23:19:08Z",
+      "side": 1,
+      "message": "Naively, SELECT * except() doesn\u0027t work for nested fields, something like: \n\n```\nbq query \\\n--destination_table testdata.a \\\n--replace \\\n--use_legacy_sql\u003dfalse \\\n\u0027SELECT * EXCEPT(addresses.city) FROM testdata.a\u0027\n```\n\nWill return a syntax error, because it doesn\u0027t expect a dot inside EXPECT.\n\nI\u0027ll spend a bit more time looking at ways to do this, but if there\u0027s not a good/easy generalizable solution for recursively looking through nested fields I think we should create a one-off SQL script that\u0027s code-reviewed in order to do the updates we need.",
+      "parentUuid": "22cc1fbe_2d84e4a3",
+      "range": {
+        "startLine": 288,
+        "startChar": 30,
+        "endLine": 288,
+        "endChar": 44
+      },
+      "revId": "0bbd30f1c589d778f2a9f82858691fdf9f292267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
