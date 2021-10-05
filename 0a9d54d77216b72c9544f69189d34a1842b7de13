@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e0a405b_679ae3aa",
+        "filename": "client/casclient/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-05T14:24:52Z",
+      "side": 1,
+      "message": "better to make service configuable?",
+      "range": {
+        "startLine": 43,
+        "startChar": 22,
+        "endLine": 43,
+        "endChar": 64
+      },
+      "revId": "0a9d54d77216b72c9544f69189d34a1842b7de13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
