@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a2763be_258cb348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-05T13:36:24Z",
+      "side": 1,
+      "message": "lgtm % don\u0027t change protocol",
+      "revId": "7e49fef739226aed82ed98180899b5f8af305eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f92412f_531f0543",
+        "filename": "cv/api/migration/migration.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-05T13:36:24Z",
+      "side": 1,
+      "message": "don\u0027t. this requires changing CQDaemon, and it\u0027s not worth the time. I\u0027d rather stick some generic \"blah blah\" into cv/internal/migration.go PostGerritMessage.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "7e49fef739226aed82ed98180899b5f8af305eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
