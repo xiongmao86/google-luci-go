@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2004761d_2359c68a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-05T19:00:57Z",
+      "side": 1,
+      "message": "See crrev.com/c/3206730",
+      "revId": "0dd2a95cc5e0e1c49166beb8306d15eaf57c63a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bcc9f8b_df78dc88",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-10-05T04:05:58Z",
       "side": 1,
       "message": "I think we should mention config will be validated here.",
+      "range": {
+        "startLine": 49,
+        "startChar": 35,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "0dd2a95cc5e0e1c49166beb8306d15eaf57c63a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6080dc72_1bf98459",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-05T19:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bcc9f8b_df78dc88",
       "range": {
         "startLine": 49,
         "startChar": 35,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b798d37_ebe475a2",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-05T19:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba847548_457a5901",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 9
+      },
+      "revId": "0dd2a95cc5e0e1c49166beb8306d15eaf57c63a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "678f916c_42b12218",
@@ -87,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbb17d9_552dc46c",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-05T19:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "678f916c_42b12218",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 27
+      },
+      "revId": "0dd2a95cc5e0e1c49166beb8306d15eaf57c63a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8e675cb_626357b5",
@@ -100,6 +189,30 @@
       "writtenOn": "2021-10-05T04:05:58Z",
       "side": 1,
       "message": "not necessary",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "0dd2a95cc5e0e1c49166beb8306d15eaf57c63a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0f2dd1_b75e4b84",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-05T19:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e675cb_626357b5",
       "range": {
         "startLine": 185,
         "startChar": 5,
