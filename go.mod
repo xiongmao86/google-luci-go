@@ -93,3 +93,5 @@ require (
 
 // The next version uses errors.Is(...) and no longer works on GAE go113.
 replace golang.org/x/net => golang.org/x/net v0.0.0-20210503060351-7fd8e65b6420
+
+replace github.com/bazelbuild/remote-apis-sdks v0.0.0-20210909182119-af1232ee0d79 => ../../github.com/bazelbuild/remote-apis-sdks
