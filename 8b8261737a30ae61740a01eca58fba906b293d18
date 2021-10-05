@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "293b8b27_2cc35e3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-05T20:47:58Z",
+      "side": 1,
+      "message": "good job!",
+      "revId": "8b8261737a30ae61740a01eca58fba906b293d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "163be1f9_615be025",
+        "filename": "cv/internal/usertext/run.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-05T20:47:58Z",
+      "side": 1,
+      "message": "I\u0027d make the format consistent with OnRunSucceeded. i.e. CQ quick dry run failed.\n\nditto for all other cases here.",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "8b8261737a30ae61740a01eca58fba906b293d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563480f9_265bdf35",
+        "filename": "cv/internal/usertext/run.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-05T20:47:58Z",
+      "side": 1,
+      "message": "I\u0027d make the format consistent with succeeded",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "8b8261737a30ae61740a01eca58fba906b293d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
