@@ -16,6 +16,24 @@
       "message": "So we are not using the \u003eResultUI component anymore?",
       "revId": "0acd3228109695942b5fe5bac0f3d8771a7f1e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2106a700_4d66d297",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-05T03:17:56Z",
+      "side": 1,
+      "message": "That\u0027s my intent. ResultUI isn\u0027t a great name to begin with. And since we converted build page to lit-element. It makes sense to put everything under Milo.",
+      "parentUuid": "e25ddca4_02c75fd4",
+      "revId": "0acd3228109695942b5fe5bac0f3d8771a7f1e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
