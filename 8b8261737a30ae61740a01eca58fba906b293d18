@@ -62,6 +62,54 @@
       },
       "revId": "8b8261737a30ae61740a01eca58fba906b293d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b3c35e_99e33103",
+        "filename": "cv/internal/usertext/run.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-05T23:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "563480f9_265bdf35",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "8b8261737a30ae61740a01eca58fba906b293d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815182a2_5a35e3b7",
+        "filename": "cv/internal/usertext/run.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-05T23:33:48Z",
+      "side": 1,
+      "message": "do you mean that you propose not to add \"[$mode]\"?\nOr, do you mean to propose format the text of OnRunSucceeded() with \"[$mode]\", too?",
+      "parentUuid": "163be1f9_615be025",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "8b8261737a30ae61740a01eca58fba906b293d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
