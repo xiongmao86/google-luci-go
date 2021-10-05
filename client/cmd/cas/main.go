@@ -60,7 +60,10 @@ func (af *authFlags) Parse() error {
 	return nil
 }
 
-func (af *authFlags) NewRBEClient(ctx context.Context, instance string, readOnly bool) (*client.Client, error) {
+func (af *authFlags) NewRBEClient(ctx context.Context, instance string, readOnly bool, useLocal bool) (*client.Client, error) {
+	if useLocal {
+		return casclient.NewLegacyLocal(ctx, instance)
+	}
 	if af.parsedOpts == nil {
 		return nil, errors.Reason("AuthFlags.Parse() must be called").Err()
 	}

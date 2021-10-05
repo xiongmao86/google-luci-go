@@ -96,7 +96,10 @@ func (c *baseCommandRun) ModifyContext(ctx context.Context) context.Context {
 	return c.logConfig.Set(ctx)
 }
 
-func (c *baseCommandRun) newClient(ctx context.Context, instance string, opts auth.Options, readOnly bool) (*cas.Client, error) {
+func (c *baseCommandRun) newClient(ctx context.Context, instance string, opts auth.Options, readOnly bool, useLocal bool) (*cas.Client, error) {
+	if useLocal {
+		return casclient.NewLocal(ctx, instance)
+	}
 	factory := c.clientFactory
 	if factory == nil {
 		factory = casclient.New
@@ -303,7 +306,7 @@ func (r *baseCommandRun) uploadToCAS(ctx context.Context, dumpJSON string, authO
 }
 
 func (r *baseCommandRun) uploadToCASNew(ctx context.Context, authOpts auth.Options, fl *casclient.Flags, al *archiveLogger, opts ...*isolate.ArchiveOptions) ([]digest.Digest, error) {
-	cl, err := r.newClient(ctx, fl.Instance, authOpts, false)
+	cl, err := r.newClient(ctx, fl.Instance, authOpts, false, fl.UseLocal)
 	if err != nil {
 		return nil, err
 	}

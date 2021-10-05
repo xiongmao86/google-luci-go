@@ -24,11 +24,13 @@ import (
 // Flags contains values parsed from command line arguments for RBE-CAS.
 type Flags struct {
 	Instance string
+	UseLocal bool
 }
 
 // Init initializes flag.FlagSet.
 func (c *Flags) Init(f *flag.FlagSet) {
 	f.StringVar(&c.Instance, "cas-instance", "", "CAS instance (GCP). Format is either a project ID, or \"projects/<project_id>/instances/<instance_id>\"")
+	f.BoolVar(&c.UseLocal, "local-cas", false, "Use local CAS server.")
 }
 
 // Parse applies changes specified by command line flags.
