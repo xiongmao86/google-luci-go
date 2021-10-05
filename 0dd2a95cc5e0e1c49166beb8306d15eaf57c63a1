@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b23ef6_07360812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-05T04:05:58Z",
+      "side": 1,
+      "message": "Very good work. Lgtm  % nits.",
+      "revId": "0dd2a95cc5e0e1c49166beb8306d15eaf57c63a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bcc9f8b_df78dc88",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-05T04:05:58Z",
+      "side": 1,
+      "message": "I think we should mention config will be validated here.",
+      "range": {
+        "startLine": 49,
+        "startChar": 35,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "0dd2a95cc5e0e1c49166beb8306d15eaf57c63a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba847548_457a5901",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-05T04:05:58Z",
+      "side": 1,
+      "message": "should we also include a example link for crrev.com?",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 9
+      },
+      "revId": "0dd2a95cc5e0e1c49166beb8306d15eaf57c63a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678f916c_42b12218",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-05T04:05:58Z",
+      "side": 1,
+      "message": "👍\n\nBut why not FanOutIn?",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 27
+      },
+      "revId": "0dd2a95cc5e0e1c49166beb8306d15eaf57c63a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e675cb_626357b5",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-05T04:05:58Z",
+      "side": 1,
+      "message": "not necessary",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "0dd2a95cc5e0e1c49166beb8306d15eaf57c63a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
