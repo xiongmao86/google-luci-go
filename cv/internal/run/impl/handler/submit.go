@@ -239,7 +239,7 @@ func (impl *Impl) OnSubmissionCompleted(ctx context.Context, rs *state.RunState,
 		if err != nil {
 			return nil, err
 		}
-		if err := impl.cancelNotSubmittedCLTriggers(ctx, rs.ID, rs.Submission, sc, cg); err != nil {
+		if err := impl.cancelNotSubmittedCLTriggers(ctx, rs.ID, rs.Submission, rs.Mode, sc, cg); err != nil {
 			return nil, err
 		}
 		se := impl.endRun(ctx, rs, run.Status_FAILED)
@@ -316,7 +316,7 @@ func (impl *Impl) tryResumeSubmission(ctx context.Context, rs *state.RunState, s
 				return nil, err
 			}
 
-			if err := impl.cancelNotSubmittedCLTriggers(ctx, rs.ID, rs.Submission, sc, cg); err != nil {
+			if err := impl.cancelNotSubmittedCLTriggers(ctx, rs.ID, rs.Submission, rs.Mode, sc, cg); err != nil {
 				return nil, err
 			}
 		}
@@ -455,13 +455,14 @@ func markSubmitting(ctx context.Context, rs *state.RunState) error {
 	return nil
 }
 
-func (impl *Impl) cancelNotSubmittedCLTriggers(ctx context.Context, runID common.RunID, submission *run.Submission, sc *eventpb.SubmissionCompleted, cg *prjcfg.ConfigGroup) error {
+func (impl *Impl) cancelNotSubmittedCLTriggers(ctx context.Context, runID common.RunID, submission *run.Submission, mode run.Mode, sc *eventpb.SubmissionCompleted, cg *prjcfg.ConfigGroup) error {
 	allCLIDs := common.MakeCLIDs(submission.GetCls()...)
 	allRunCLs, err := run.LoadRunCLs(ctx, runID, allCLIDs)
 	meta := reviewInputMeta{
 		notify: cancel.OWNER | cancel.VOTERS,
 		// Add the same set of group/people to the attention set.
 		attention: cancel.OWNER | cancel.VOTERS,
+		reason:    submissionFailureAttentionReason,
 	}
 	if err != nil {
 		return err
@@ -872,7 +873,8 @@ const (
 		// to see under what circumstance it may happen and revise this message
 		// so that CV doesn't get blamed for timeout it isn't responsible for.
 		"Please contact LUCI team https://bit.ly/3sMReYs."
-	unexpectedMsgFmt = "CV failed to submit your CL because of unexpected error from Gerrit: %s"
+	unexpectedMsgFmt                 = "CV failed to submit your CL because of unexpected error from Gerrit: %s"
+	submissionFailureAttentionReason = "Submission failed."
 )
 
 // classifyGerritErr returns message to be posted on the CL for the given
