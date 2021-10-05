@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1fe68ef_d252c0ea",
+        "filename": "cv/internal/run/impl/handler/submit_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-05T23:21:50Z",
+      "side": 1,
+      "message": "submissionFailureAttentionReason",
+      "range": {
+        "startLine": 452,
+        "startChar": 14,
+        "endLine": 452,
+        "endChar": 35
+      },
+      "revId": "456d7f4002f261a38ec7e66fc84c5b304de8df31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
