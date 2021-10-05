@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfe13db1_40e8c1d5",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-05T17:02:47Z",
+      "side": 1,
+      "message": "I don\u0027t see any reference in the cpython source to lib64 (at least, not in this code path). Why do we need to special-case this in vpython?",
+      "revId": "66c3673283bd47edbae8de2eb3e56933c1d576c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
