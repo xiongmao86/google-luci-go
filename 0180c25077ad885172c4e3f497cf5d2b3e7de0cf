@@ -69,6 +69,24 @@
       "parentUuid": "33eca0a3_5d864095",
       "revId": "0180c25077ad885172c4e3f497cf5d2b3e7de0cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc167667_b9ac142f",
+        "filename": "tools/cmd/bqschemaupdater/table_store.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-10-05T01:15:50Z",
+      "side": 1,
+      "message": "(please ignore my table naming scheme 😂)\n\nIf I comment out the `bq.AddMissingColumns` (which ensure that missing columns will not get passed to this function), the following happens.\n\n```\nUpdating table \"yulanlin-test.testdata.meow\"\nThe following changes to the schema will be made:\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n--- Current\n+++ New\n@@ -1,6 +1,4 @@\n STRING qtr\n-\n-FLOAT sales\n\n STRING year\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nContinue? [y/N] y\n2021/10/04 18:13:53 googleapi: Error 400: Provided Schema does not match Table yulanlin-test:testdata.meow. Field sales is missing in new schema, invalid\n\n```",
+      "parentUuid": "8933c553_aff06f64",
+      "revId": "0180c25077ad885172c4e3f497cf5d2b3e7de0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
