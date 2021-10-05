@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22cc1fbe_2d84e4a3",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-05T06:06:25Z",
+      "side": 1,
+      "message": "Hmm, if this is true. We cannot use this for some tables having user in record.\nIs it possible to use select instead for this?\nhttps://cloud.google.com/bigquery/docs/manually-changing-schemas#option_1_using_a_query_3",
+      "range": {
+        "startLine": 288,
+        "startChar": 30,
+        "endLine": 288,
+        "endChar": 44
+      },
+      "revId": "0bbd30f1c589d778f2a9f82858691fdf9f292267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
