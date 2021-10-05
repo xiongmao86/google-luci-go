@@ -33,6 +33,24 @@
       "message": "curious: what happen if we pass schema with deleted field to this function without this change?",
       "revId": "0180c25077ad885172c4e3f497cf5d2b3e7de0cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33eca0a3_5d864095",
+        "filename": "tools/cmd/bqschemaupdater/table_store.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-10-05T00:48:51Z",
+      "side": 1,
+      "message": "I haven\u0027t tested how this passes through bqschemaupdater, but the bq CLI error looks something like:\n\n```\nBigQuery error in update operation: Provided Schema does not match Table yulanlin-test:testdata.testTable. Field year is missing in new schema\n```",
+      "parentUuid": "260560d5_6d565c40",
+      "revId": "0180c25077ad885172c4e3f497cf5d2b3e7de0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
