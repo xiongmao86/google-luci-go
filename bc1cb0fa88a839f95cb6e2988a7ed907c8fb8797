@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "814e4bba_79878aa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-06T07:26:06Z",
+      "side": 1,
+      "message": "awesome 😊",
+      "revId": "bc1cb0fa88a839f95cb6e2988a7ed907c8fb8797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97539202_ac2a35d5",
+        "filename": "led/job/jobcreate/testdata/bbagent_iso.job.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-06T07:26:06Z",
+      "side": 1,
+      "message": "this looks wrong... but I can\u0027t tell if it\u0027s due to a bug or due to test data?",
+      "revId": "bc1cb0fa88a839f95cb6e2988a7ed907c8fb8797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
