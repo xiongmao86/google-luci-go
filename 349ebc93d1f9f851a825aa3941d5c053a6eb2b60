@@ -16,6 +16,24 @@
       "message": "add test for this?",
       "revId": "349ebc93d1f9f851a825aa3941d5c053a6eb2b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be88e9c8_9f3a5ff5",
+        "filename": "client/casclient/client.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-06T07:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "011249cb_4eec8554",
+      "revId": "349ebc93d1f9f851a825aa3941d5c053a6eb2b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
