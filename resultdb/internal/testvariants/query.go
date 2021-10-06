@@ -57,6 +57,7 @@ type tvResult struct {
 	StartTime       spanner.NullTime
 	RunDurationUsec spanner.NullInt64
 	SummaryHTML     []byte
+	FailureReason   []byte
 	Tags            []string
 }
 
@@ -69,6 +70,17 @@ func (q *Query) decompressText(src []byte) (string, error) {
 		return "", err
 	}
 	return string(q.decompressBuf), nil
+}
+
+func (q *Query) decompressProto(src []byte, dest proto.Message) error {
+	if len(src) == 0 {
+		return nil
+	}
+	var err error
+	if q.decompressBuf, err = spanutil.Decompress(src, q.decompressBuf); err != nil {
+		return err
+	}
+	return proto.Unmarshal(q.decompressBuf, dest)
 }
 
 func (q *Query) toTestResultProto(r *tvResult, testID string) (*pb.TestResult, error) {
@@ -85,6 +97,10 @@ func (q *Query) toTestResultProto(r *tvResult, testID string) (*pb.TestResult, e
 
 	var err error
 	if tr.SummaryHtml, err = q.decompressText(r.SummaryHTML); err != nil {
+		return nil, err
+	}
+
+	if err := q.decompressProto(r.FailureReason, tr.FailureReason); err != nil {
 		return nil, err
 	}
 
@@ -393,6 +409,7 @@ var testVariantsWithUnexpectedResultsSQLTmpl = template.Must(template.New("testV
 				StartTime,
 				RunDurationUsec,
 				SummaryHTML,
+				FailureReason,
 				Tags
 			)) results,
 		FROM unexpectedTestVariants vur
