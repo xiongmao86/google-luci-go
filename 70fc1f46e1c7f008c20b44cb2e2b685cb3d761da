@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "548e2d81_2a2b1f95",
+        "filename": "resultdb/internal/testvariants/query_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-06T06:24:28Z",
+      "side": 1,
+      "message": "not sure why but `ShouldResemble` times out after adding `FailureReason`.\n`ShouldResembleProto` works however.",
+      "range": {
+        "startLine": 176,
+        "startChar": 22,
+        "endLine": 176,
+        "endChar": 41
+      },
+      "revId": "70fc1f46e1c7f008c20b44cb2e2b685cb3d761da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
