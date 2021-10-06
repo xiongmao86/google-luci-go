@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "793af641_2863d764",
+        "filename": "tools/cmd/fakecas/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-06T01:30:38Z",
+      "side": 1,
+      "message": "I think that\u0027s closed in GracefulStop().\nhttps://github.com/grpc/grpc-go/blob/a671967dfbaab779d37fd7e597d9248f13806087/server.go#L1755",
+      "parentUuid": "e8f6ff30_16519e99",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 4
+      },
+      "revId": "c1f18362e329a7a571d74e11404851197c9f77b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08cf1205_2e86ee66",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-06T01:18:24Z",
       "side": 1,
       "message": "can be private?",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "c1f18362e329a7a571d74e11404851197c9f77b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78bcc8a_d4fc4eaf",
+        "filename": "tools/cmd/fakecas/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-06T01:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08cf1205_2e86ee66",
       "range": {
         "startLine": 58,
         "startChar": 5,
