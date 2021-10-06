@@ -94,6 +94,53 @@
       },
       "revId": "0a9d54d77216b72c9544f69189d34a1842b7de13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65a2609_ba0cef26",
+        "filename": "client/casclient/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-06T02:51:14Z",
+      "side": 1,
+      "message": "I feel giving service as flag and pass that as arg in this function is more appropriate.\nThe way we make client is better to be one function and controlled by option passed to the function instead of choosing factory function in caller.\n\nAlso that allows us to use non-default service (e.g. personal instance of RBE folks) if necessary.",
+      "parentUuid": "c3dbfd78_190bb3f3",
+      "range": {
+        "startLine": 43,
+        "startChar": 22,
+        "endLine": 43,
+        "endChar": 64
+      },
+      "revId": "0a9d54d77216b72c9544f69189d34a1842b7de13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072f5b0a_e3dace84",
+        "filename": "client/casclient/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-06T02:51:14Z",
+      "side": 1,
+      "message": "Does this work if ipv6 is not supported?",
+      "range": {
+        "startLine": 182,
+        "startChar": 15,
+        "endLine": 182,
+        "endChar": 19
+      },
+      "revId": "0a9d54d77216b72c9544f69189d34a1842b7de13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
