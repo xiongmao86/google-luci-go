@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5ba9cdc6_835a97bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "\u003e I\u0027ve added the suggested sequence of files for review (tl;dr protos first, *.go second).\n\nThat really eases my reviews. Thanks a lot!",
+      "parentUuid": "379aede8_a30e8b37",
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "973e8f9f_51e93107",
         "filename": "cv/internal/run/eventpb/events.proto",
         "patchSetId": 4
@@ -48,6 +66,46 @@
       "writtenOn": "2021-10-04T15:40:43Z",
       "side": 1,
       "message": "Review Step #1",
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867a1374_b53e4d64",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "eventpb doesn\u0027t sound like the right package for this message to live. How about put it under run/storage.proto? Would that introduce circular depednecy?",
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec671f79_8a696467",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "cancelled",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 15
+      },
       "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +140,270 @@
       "writtenOn": "2021-10-04T15:40:43Z",
       "side": 1,
       "message": "Review Step #6",
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e384ff56_e8ec1193",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11aa8a77_500ad7dd",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "I think if rp needs TQDispatcher, it should be explicitly passed instead of extracting from runNotifier.",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a4f7eb_25ad8427",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "nit: I would use %s/long-op/%s/%T",
+      "range": {
+        "startLine": 38,
+        "startChar": 23,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f7753e_5714e086",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "failed",
+      "range": {
+        "startLine": 68,
+        "startChar": 31,
+        "endLine": 68,
+        "endChar": 36
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bcd5100_62e6d133",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "why best effort?",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad8c3525_65627dd4",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 22
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded7ae43_7dd80b27",
+        "filename": "cv/internal/run/impl/longop_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63298dc6_59bad716",
+        "filename": "cv/internal/run/impl/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "nit: I\u0027m not sure if the operationID provide much debug value. I think it\u0027d more justified for including operationID as a log field if it includes the type of the work. Otherwise, I think we can just remove it.",
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65573b57_2c1d1592",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "work",
+      "range": {
+        "startLine": 166,
+        "startChar": 20,
+        "endLine": 166,
+        "endChar": 29
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878f1bb9_5488529a",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "Incomplete sentence",
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b15abc_d6520a30",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "nit: Cancel*l*ation for consistency",
+      "range": {
+        "startLine": 200,
+        "startChar": 33,
+        "endLine": 200,
+        "endChar": 44
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9081295_f1de1659",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T06:30:06Z",
+      "side": 1,
+      "message": "Should this be deleted or moved after L218 as rs.OngoingLongOps.GetOps() must at least contains opID at this time?",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 2
+      },
       "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
