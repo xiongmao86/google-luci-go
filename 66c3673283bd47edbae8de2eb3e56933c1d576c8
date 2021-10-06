@@ -52,6 +52,24 @@
       "parentUuid": "35247652_93c05e27",
       "revId": "66c3673283bd47edbae8de2eb3e56933c1d576c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9e5409_1e11cd11",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-06T23:30:53Z",
+      "side": 1,
+      "message": "The code looks similar but on windows the path don\u0027t have \u003cPythonBase\u003e in it (see filepath.Join). To be clear on windows it\u0027s `\u003cPython Install Dir\u003e/Lib` and on Linux it\u0027s `/usr/lib/\u003cPython base\u003e`. The python lib on windows is located in python\u0027s installation directory while on linux it\u0027s located in system libary directory. Adding example paths in the comments may be better for clarifying the difference.",
+      "parentUuid": "64e1044e_cfc0a6de",
+      "revId": "66c3673283bd47edbae8de2eb3e56933c1d576c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
