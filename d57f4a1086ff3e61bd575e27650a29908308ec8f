@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0acf2442_3ddac008",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-06T23:31:24Z",
+      "side": 1,
+      "message": "Oh, actually, now I can!\n\nOriginally, I couldn\u0027t because I had LongOpWork be part of the task input. But since I\u0027m reading it from the Run entity now, I can!",
+      "parentUuid": "867a1374_b53e4d64",
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec671f79_8a696467",
@@ -100,6 +118,30 @@
       "writtenOn": "2021-10-06T06:30:06Z",
       "side": 1,
       "message": "cancelled",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2748a1b4_5ff94ef8",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-06T23:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec671f79_8a696467",
       "range": {
         "startLine": 43,
         "startChar": 7,
