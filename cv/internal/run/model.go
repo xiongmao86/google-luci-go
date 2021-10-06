@@ -99,6 +99,14 @@ type Run struct {
 	CLs common.CLIDs `gae:",noindex"`
 	// Options are Run-specific additions on top of LUCI project config.
 	Options *Options
+	// CancellationReasons is the reasons for cancelling a Run.
+	//
+	// Typically, there will be only one reason. But it's possible that Run
+	// Manager received multiple cancellation requested at the approximately
+	// the same time.
+	//
+	// Reasons should not contain duplication and empty reason.
+	CancellationReasons []string `gae:",noindex"`
 	// Submission is the state of Run Submission.
 	//
 	// If set, Submission is in progress or has completed.

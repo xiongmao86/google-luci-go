@@ -53,9 +53,11 @@ func (rs *RunState) ShallowCopy() *RunState {
 	if rs.CLs != nil {
 		ret.CLs = append(common.CLIDs(nil), rs.CLs...)
 	}
+	if rs.CancellationReasons != nil {
+		rs.CancellationReasons = append([]string(nil), rs.CancellationReasons...)
+	}
 	if rs.LogEntries != nil {
-		ret.LogEntries = make([]*run.LogEntry, len(rs.LogEntries))
-		copy(ret.LogEntries, rs.LogEntries)
+		ret.LogEntries = append([]*run.LogEntry(nil), ret.LogEntries...)
 	}
 	return &ret
 }
@@ -99,6 +101,9 @@ func (rs *RunState) DeepCopy() *RunState {
 	// zero-length slice which will fail the equality check in test.
 	if rs.CLs != nil {
 		ret.CLs = append(common.CLIDs(nil), rs.CLs...)
+	}
+	if rs.CancellationReasons != nil {
+		rs.CancellationReasons = append([]string(nil), rs.CancellationReasons...)
 	}
 	if rs.LogEntries != nil {
 		ret.LogEntries = make([]*run.LogEntry, len(rs.LogEntries))
