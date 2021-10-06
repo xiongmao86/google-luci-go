@@ -34,6 +34,24 @@
       "parentUuid": "dfe13db1_40e8c1d5",
       "revId": "66c3673283bd47edbae8de2eb3e56933c1d576c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e1044e_cfc0a6de",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-06T16:25:45Z",
+      "side": 1,
+      "message": "I see, thanks.\n\nIt might be cleaner to do something like:\n\nsearchDirs :\u003d []string{\"lib\"}\nif runtime.GOOS !\u003d \"windows\" {\n    searchDirs \u003d append(searchDirs, \"lib64\")\n}\nfor _, libDir \u003d range searchDirs {\n....",
+      "parentUuid": "35247652_93c05e27",
+      "revId": "66c3673283bd47edbae8de2eb3e56933c1d576c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
