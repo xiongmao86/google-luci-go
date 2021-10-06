@@ -44,6 +44,15 @@ func New(ctx context.Context, instance string, opts auth.Options, readOnly bool)
 		TransportCredsOnly: true,
 		DialOpts:           []grpc.DialOption{grpc.WithPerRPCCredentials(creds)},
 	}
+	return newWithDialParams(ctx, instance, dialParams)
+}
+
+// NewLocal returns a client for local CAS server.
+func NewLocal(ctx context.Context) (*cas.Client, error) {
+	return newWithDialParams(ctx, "instance", localDialParams())
+}
+
+func newWithDialParams(ctx context.Context, instance string, dialParams client.DialParams) (*cas.Client, error) {
 	conn, err := client.Dial(ctx, dialParams.Service, dialParams)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to dial RBE").Err()
@@ -114,6 +123,16 @@ func NewLegacy(ctx context.Context, instance string, opts auth.Options, readOnly
 	return cl, nil
 }
 
+// NewLegacyLocal returns a legacy client for local CAS server.
+func NewLegacyLocal(ctx context.Context) (*client.Client, error) {
+	cl, err := client.NewClient(ctx, "instance", localDialParams())
+	if err != nil {
+		logging.Errorf(ctx, "failed to create casclient: %+v", err)
+		return nil, errors.Annotate(err, "failed to create client").Err()
+	}
+	return cl, nil
+}
+
 // Options returns CAS client options.
 func Options(creds credentials.PerRPCCredentials) []client.Opt {
 	casConcurrency := runtime.NumCPU() * 2
@@ -156,4 +175,11 @@ func ContextWithMetadata(ctx context.Context, toolName string) (context.Context,
 	logging.Infof(ctx, "context metadata: %#+v", *m)
 
 	return ctx, nil
+}
+
+func localDialParams() client.DialParams {
+	return client.DialParams{
+		Service:    ":9000",
+		NoSecurity: true,
+	}
 }
