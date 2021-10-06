@@ -46,6 +46,30 @@
       },
       "revId": "0bbd30f1c589d778f2a9f82858691fdf9f292267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6db137_9f909f9a",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-06T02:35:18Z",
+      "side": 1,
+      "message": "Hmm, then we need to do that like https://stackoverflow.com/a/41020291 or https://github.com/gcpug/nouhau/issues/91 (sorry Japanese, but code can be still good example)\nYou don\u0027t need to do but I still appreciate if you can auto generate query like above for record.",
+      "parentUuid": "701a832c_377bf639",
+      "range": {
+        "startLine": 288,
+        "startChar": 30,
+        "endLine": 288,
+        "endChar": 44
+      },
+      "revId": "0bbd30f1c589d778f2a9f82858691fdf9f292267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
