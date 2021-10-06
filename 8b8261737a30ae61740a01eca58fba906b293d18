@@ -134,6 +134,30 @@
       },
       "revId": "8b8261737a30ae61740a01eca58fba906b293d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f96b8d12_ea771cd8",
+        "filename": "cv/internal/usertext/run.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-06T22:51:49Z",
+      "side": 1,
+      "message": "Done. there was no particular reason.",
+      "parentUuid": "6e22e0c7_be153585",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "8b8261737a30ae61740a01eca58fba906b293d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
