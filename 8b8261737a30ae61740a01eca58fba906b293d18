@@ -110,6 +110,30 @@
       },
       "revId": "8b8261737a30ae61740a01eca58fba906b293d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e22e0c7_be153585",
+        "filename": "cv/internal/usertext/run.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-06T00:22:41Z",
+      "side": 1,
+      "message": "oh, sorry for not make this clear, I actually meant to change reason here to\n  * CQ quick dry run failed.\n  * CQ dry run failed.\n  * CQ full run failed.\n\nbecause I think it\u0027s more human readable. Is there a reason for using format like \"[$mode] run failed\"? I don\u0027t think the extra bracket is adding much value here.",
+      "parentUuid": "815182a2_5a35e3b7",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "8b8261737a30ae61740a01eca58fba906b293d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
