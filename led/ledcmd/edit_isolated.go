@@ -86,13 +86,13 @@ func PromptIsolatedTransformer() IsolatedTransformer {
 	}
 }
 
-// EditIsolated allows you to edit the isolated (input_ref or cas_input_root)
+// EditIsolated allows you to edit the isolated (cas_input_root)
 // contents of the job.Definition.
 //
 // This implicitly collapses all isolated sources in the job.Definition into
 // a single isolated source.
-// The output job.Definition always has cas_user_payload and no user_payload.
-func EditIsolated(ctx context.Context, authClient *http.Client, authOpts auth.Options, jd *job.Definition, xform IsolatedTransformer) error {
+// The output job.Definition always has cas_user_payload.
+func EditIsolated(ctx context.Context, authOpts auth.Options, jd *job.Definition, xform IsolatedTransformer) error {
 	logging.Infof(ctx, "editing isolated")
 
 	tdir, err := ioutil.TempDir("", "led-edit-isolated")
@@ -105,9 +105,6 @@ func EditIsolated(ctx context.Context, authClient *http.Client, authOpts auth.Op
 		}
 	}()
 
-	if err := ConsolidateIsolateSources(ctx, authClient, jd); err != nil {
-		return err
-	}
 	if err := ConsolidateRbeCasSources(ctx, authOpts, jd); err != nil {
 		return err
 	}
@@ -115,9 +112,6 @@ func EditIsolated(ctx context.Context, authClient *http.Client, authOpts auth.Op
 	current, err := jd.Info().CurrentIsolated()
 	if err != nil {
 		return err
-	}
-	if current.CASTree != nil && current.CASReference != nil {
-		return errors.Reason("job uses isolate and RBE-CAS at the same time - iso: %v\ncas: %v", current.CASTree, current.CASReference).Err()
 	}
 
 	err = jd.Edit(func(je job.Editor) {
@@ -133,9 +127,6 @@ func EditIsolated(ctx context.Context, authClient *http.Client, authOpts auth.Op
 	}
 	defer casClient.Close()
 
-	if err = downloadFromIso(ctx, current.CASTree, authClient, tdir); err != nil {
-		return err
-	}
 	if err = downloadFromCas(ctx, current.CASReference, casClient, tdir); err != nil {
 		return err
 	}
@@ -151,7 +142,6 @@ func EditIsolated(ctx context.Context, authClient *http.Client, authOpts auth.Op
 	}
 	logging.Infof(ctx, "isolated upload: done")
 	jd.CasUserPayload = casRef
-	jd.UserPayload = nil
 	return nil
 }
 
