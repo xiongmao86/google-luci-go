@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68dc63f_5792c070",
+        "filename": "client/casclient/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-06T06:43:25Z",
+      "side": 1,
+      "message": "It fails with empty host like \":9000\".\nI used https://pkg.go.dev/net#ResolveTCPAddr instead.",
+      "parentUuid": "37931526_5bec03a4",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "0fa935415a9976cad554a0f73d67a37fecf96093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe31bd9b_f5bac469",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-06T05:52:57Z",
       "side": 1,
       "message": "fake doesn\u0027t use instance?\nhttps://github.com/bazelbuild/remote-apis-sdks/blob/af1232ee0d79920ab8390fb855f95dca18a69cf0/go/pkg/fakes/cas.go#L371",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "0fa935415a9976cad554a0f73d67a37fecf96093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716be112_bc9e9cea",
+        "filename": "client/casclient/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-06T06:43:25Z",
+      "side": 1,
+      "message": "fake takes instance, but only \"instance\" is allowed.\nSo I hardcoded it at L47.",
+      "parentUuid": "fe31bd9b_f5bac469",
       "range": {
         "startLine": 44,
         "startChar": 0,
