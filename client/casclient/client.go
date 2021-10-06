@@ -32,18 +32,35 @@ import (
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
 
+const localAddr = ":9000"
+
 // New returns luci auth configured Client for RBE-CAS.
-func New(ctx context.Context, instance string, opts auth.Options, readOnly bool) (*cas.Client, error) {
-	creds, err := perRPCCreds(ctx, instance, opts, readOnly)
-	if err != nil {
-		return nil, err
+func New(ctx context.Context, addr string, instance string, opts auth.Options, readOnly bool) (*cas.Client, error) {
+	var dialParams client.DialParams
+	if addr == localAddr {
+		// Connect to local fake CAS server.
+		// See also go.chromium.org/luci/tools/cmd/fakecas
+		if instance != "" {
+			return nil, errors.Reason("do not specify instance with local address").Err()
+		}
+		instance = "instance"
+		dialParams = client.DialParams{
+			Service:    addr,
+			NoSecurity: true,
+		}
+	} else {
+		creds, err := perRPCCreds(ctx, instance, opts, readOnly)
+		if err != nil {
+			return nil, err
+		}
+
+		dialParams = client.DialParams{
+			Service:            addr,
+			TransportCredsOnly: true,
+			DialOpts:           []grpc.DialOption{grpc.WithPerRPCCredentials(creds)},
+		}
 	}
 
-	dialParams := client.DialParams{
-		Service:            "remotebuildexecution.googleapis.com:443",
-		TransportCredsOnly: true,
-		DialOpts:           []grpc.DialOption{grpc.WithPerRPCCredentials(creds)},
-	}
 	conn, err := client.Dial(ctx, dialParams.Service, dialParams)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to dial RBE").Err()
@@ -96,7 +113,24 @@ func perRPCCreds(ctx context.Context, instance string, opts auth.Options, readOn
 // NewLegacy returns luci auth configured legacy Client for RBE.
 // In general, NewClient is preferred.
 // TODO(crbug.com/1225524): remove this.
-func NewLegacy(ctx context.Context, instance string, opts auth.Options, readOnly bool) (*client.Client, error) {
+func NewLegacy(ctx context.Context, addr string, instance string, opts auth.Options, readOnly bool) (*client.Client, error) {
+	if addr == localAddr {
+		// Connect to local fake CAS server.
+		// See also go.chromium.org/luci/tools/cmd/fakecas
+		if instance != "" {
+			return nil, errors.Reason("do not specify instance with local address").Err()
+		}
+		dialParams := client.DialParams{
+			Service:    addr,
+			NoSecurity: true,
+		}
+		cl, err := client.NewClient(ctx, "instance", dialParams)
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to create client").Err()
+		}
+		return cl, nil
+	}
+
 	creds, err := perRPCCreds(ctx, instance, opts, readOnly)
 	if err != nil {
 		return nil, err
@@ -156,4 +190,11 @@ func ContextWithMetadata(ctx context.Context, toolName string) (context.Context,
 	logging.Infof(ctx, "context metadata: %#+v", *m)
 
 	return ctx, nil
+}
+
+func localDialParams() client.DialParams {
+	return client.DialParams{
+		Service:    localAddr,
+		NoSecurity: true,
+	}
 }
