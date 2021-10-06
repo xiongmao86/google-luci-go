@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37931526_5bec03a4",
+        "filename": "client/casclient/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-06T05:52:57Z",
+      "side": 1,
+      "message": "I think we can use https://pkg.go.dev/net#LookupIP and https://pkg.go.dev/net#IP.IsLoopback to check whether this is remote address or not here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "0fa935415a9976cad554a0f73d67a37fecf96093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe31bd9b_f5bac469",
+        "filename": "client/casclient/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-06T05:52:57Z",
+      "side": 1,
+      "message": "fake doesn\u0027t use instance?\nhttps://github.com/bazelbuild/remote-apis-sdks/blob/af1232ee0d79920ab8390fb855f95dca18a69cf0/go/pkg/fakes/cas.go#L371",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "0fa935415a9976cad554a0f73d67a37fecf96093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
