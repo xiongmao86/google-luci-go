@@ -70,6 +70,24 @@
       "parentUuid": "64e1044e_cfc0a6de",
       "revId": "66c3673283bd47edbae8de2eb3e56933c1d576c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "799d4a23_53a209a3",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-06T23:36:27Z",
+      "side": 1,
+      "message": "Ah, I missed that. Thanks!",
+      "parentUuid": "9e9e5409_1e11cd11",
+      "revId": "66c3673283bd47edbae8de2eb3e56933c1d576c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
