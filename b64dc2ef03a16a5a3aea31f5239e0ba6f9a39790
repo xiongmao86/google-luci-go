@@ -16,6 +16,24 @@
       "message": "It is going to be a read-only view (changing IP lists through UI is not a functionality we want to preserve, they can be changes only via config files). Considering this, I think it might be simpler to just use the result of the first ListIpAllowlists method. It contains details of all IP lists already. Can be stored in the Javascript variable and instead instead of the extra Fetch call.\n\nThe problem with fetching is that it is asynchronous and it is far from being instantaneous. The UI should be explicit about that and should handle race conditions gracefully. \n\nIn this case:\n1. After selecting the combo box element, the edit box should *immediately* gray out or otherwise indicate that the fetch has started and is in progress.\n2. If while *during the fetch*, another combo box element is selected, the UI should \"forget\" about the existing running fetch. It is possible the fetch started second will finish first, and the first fetch (we no longer care about) finish last, and thus the UI would end up in inconsistent state (the edit box would show entries not matching the combo box).\n\nFor this particular page it is simpler just to avoid doing any dynamic fetches at all.\n\nSimilar problems are present with Groups page, and we can\u0027t avoid fetches there. The old UI carefully handles all these edge cases. I was planning to make a pass over new JS code when it is ~\u003d finished to make sure it handles asynchronous stuff well too.",
       "revId": "b64dc2ef03a16a5a3aea31f5239e0ba6f9a39790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0cdc579_f1f57be6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-10-06T20:02:37Z",
+      "side": 1,
+      "message": "I\u0027ve switched to using a map to store the allowlists from the first RPC call then I just use the map to receive the information about that list.",
+      "parentUuid": "547ab0e0_df180057",
+      "revId": "b64dc2ef03a16a5a3aea31f5239e0ba6f9a39790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
