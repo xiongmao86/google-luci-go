@@ -16,6 +16,24 @@
       "message": "I don\u0027t see any reference in the cpython source to lib64 (at least, not in this code path). Why do we need to special-case this in vpython?",
       "revId": "66c3673283bd47edbae8de2eb3e56933c1d576c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35247652_93c05e27",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-06T00:01:32Z",
+      "side": 1,
+      "message": "cPython made it configurable to support both lib and lib64 from 3.9 (https://bugs.python.org/issue1294959)",
+      "parentUuid": "dfe13db1_40e8c1d5",
+      "revId": "66c3673283bd47edbae8de2eb3e56933c1d576c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
