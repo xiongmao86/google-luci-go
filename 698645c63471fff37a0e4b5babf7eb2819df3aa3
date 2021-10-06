@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a41618_f13aad1a",
+        "filename": "client/casclient/client_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-06T07:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd72679c_e6385a67",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "698645c63471fff37a0e4b5babf7eb2819df3aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c29c77e6_92e65801",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "754826bc_417c418a",
+        "filename": "client/casclient/client_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-06T07:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c29c77e6_92e65801",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 34
+      },
+      "revId": "698645c63471fff37a0e4b5babf7eb2819df3aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22609265_13306a35",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-06T07:41:11Z",
       "side": 1,
       "message": "ShouldBeNil",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "698645c63471fff37a0e4b5babf7eb2819df3aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ab862b_01ddb8d3",
+        "filename": "client/casclient/client_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-06T07:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22609265_13306a35",
       "range": {
         "startLine": 40,
         "startChar": 11,
