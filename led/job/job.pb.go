@@ -21,13 +21,14 @@
 package job
 
 import (
+	reflect "reflect"
+	sync "sync"
+
 	proto "go.chromium.org/luci/buildbucket/proto"
 	api "go.chromium.org/luci/swarming/proto/api"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
-	reflect "reflect"
-	sync "sync"
 )
 
 const (
@@ -241,16 +242,6 @@ type Definition struct {
 	//	*Definition_Buildbucket
 	//	*Definition_Swarming
 	JobType isDefinition_JobType `protobuf_oneof:"job_type"`
-	// WILL BE DEPRECATED AFTER MIGRATION TO RBE-CAS (crbug.com/1145959).
-	//
-	// If set, this holds the CASTree to use with the build, when launched.
-	//
-	// At the time of launch, this will be merged with
-	// swarming.task_slice[*].properties.inputs_ref, if any.
-	//
-	// The 'server' and 'namespace' fields here are used as the defaults for any
-	// digests specified without server/namespace.
-	UserPayload *api.CASTree `protobuf:"bytes,3,opt,name=user_payload,json=userPayload,proto3" json:"user_payload,omitempty"`
 	// [In Experiment]
 	// If set, this holds the CASReference to use with the job, when launched.
 	//

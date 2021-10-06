@@ -56,7 +56,6 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 	}
 
 	ret = &job.Definition{
-		UserPayload: &swarmingpb.CASTree{},
 		CasUserPayload: &swarmingpb.CASReference{
 			Digest: &swarmingpb.Digest{},
 		},
