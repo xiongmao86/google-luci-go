@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36cea031_1530a70d",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:37:19Z",
+      "side": 1,
+      "message": "consider:\n\nreason \u003d fmt.Sprintf(\"ps#%d: %s\", ci.GetRevisions()[ci.GetCurrentRevision()].GetNumber(), reason)\n\n + save on formatting calls with mulitple people being added to attention set\n + no need to modify toGerritAttentionSet",
+      "revId": "d308b6a3539f5e948e92adb6b06b2489daf07aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33306766_d40b235c",
         "filename": "cv/internal/run/impl/handler/verification_completed_test.go",
         "patchSetId": 3
@@ -14,6 +31,30 @@
       "writtenOn": "2021-10-07T00:26:34Z",
       "side": 1,
       "message": "@yiwzhang,\n\nYou proposed the following format \"CQ full run failed on ps#1\"\nHowever, I\u0027d like to keep the current format, because, the patchset info is not always immediately available in the places where the reason is given.\n\nFor example, at https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/submit.go;l\u003d461, the information will be available after LoadCLs() is called at https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/common.go;l\u003d126.\n\nBy having the the patchset as a header, cancel.Cancel() can just add the patchset number in front of the given reason message, and none of the callsites have to embed the patchset into the text message.\n\nIf the current message format is ok, I\u0027d like to keep the logic simple with the current implementation.",
+      "range": {
+        "startLine": 289,
+        "startChar": 27,
+        "endLine": 289,
+        "endChar": 52
+      },
+      "revId": "d308b6a3539f5e948e92adb6b06b2489daf07aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390c4957_b03e08e6",
+        "filename": "cv/internal/run/impl/handler/verification_completed_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:37:19Z",
+      "side": 1,
+      "message": "i defer to Yiwei, but my $0.01 is that adding \" on ps#1\" is also fine and just as simple.",
+      "parentUuid": "33306766_d40b235c",
       "range": {
         "startLine": 289,
         "startChar": 27,
