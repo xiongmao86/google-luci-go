@@ -17,6 +17,8 @@ package impl
 import (
 	"context"
 	"fmt"
+	"sync/atomic"
+	"time"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
@@ -89,7 +91,7 @@ func (rm *RunManager) doLongOperation(ctx context.Context, task *eventpb.DoLongO
 	opBase := longops.Base{
 		Run:               r,
 		Op:                op,
-		IsCancelRequested: longOpCancellationChecker(dctx, r, task.GetOperationId()),
+		IsCancelRequested: longOpCancellationChecker(dctx, r, task.GetOperationId(), 5*time.Second, nil),
 	}
 
 	f := rm.doLongOperationWithDeadline
@@ -134,10 +136,76 @@ func (rm *RunManager) doLongOperationWithDeadline(ctx context.Context, opBase *l
 	return action.Do(ctx)
 }
 
-func longOpCancellationChecker(ctx context.Context, r *run.Run, opID string) func() bool {
+// longOpCancellationChecker asynchroneously checks whether the given operation
+// was requested to be cancelled by the Run Manager.
+//
+// Spawns a goroutine with lifetime bounded by the given context.
+// testChan, if given, will be closed at exit of the background goroutine.
+func longOpCancellationChecker(ctx context.Context, initial *run.Run, opID string, interval time.Duration, testChan chan struct{}) func() bool {
+	// requested stores 1 if cancellation was requested.
+	requested := int32(0)
+
+	// check will be returned to the caller to quickly check if cancellation was
+	// requested.
 	check := func() bool {
-		// TODO(tandrii): implement.
-		return false
+		return atomic.LoadInt32(&requested) == 1
 	}
+
+	// reevaluate updates `requested` if necessary and returns whether checking
+	// should continue.
+	reevaluate := func(r *run.Run, err error) bool {
+		switch {
+		case err == datastore.ErrNoSuchEntity:
+			atomic.StoreInt32(&requested, 1)
+			logging.Errorf(ctx, "Run was unexpectedly deleted")
+			return false
+		case err != nil && ctx.Err() != nil:
+			// Context was cancelled or expired.
+			return false
+		case err != nil:
+			logging.Warningf(ctx, "Failed to reload Run, will retry: %s", err)
+			return true
+		case r.OngoingLongOps == nil || r.OngoingLongOps.GetOps()[opID] == nil:
+			atomic.StoreInt32(&requested, 1)
+			logging.Warningf(ctx, "Reloaded Run no longer has this operation")
+			return false
+		case r.OngoingLongOps.GetOps()[opID].GetCancelRequested():
+			atomic.StoreInt32(&requested, 1)
+			logging.Warningf(ctx, "Cancelation request detected")
+			return false
+		default:
+			return true
+		}
+	}
+
+	// Perform check on initial Run state immediately.
+	// This is useful if TQ task performing long op is retried s.t. the request
+	// for cancellation is detected immediately as opposed to during the next
+	// reload of the Run.
+	if !reevaluate(initial, nil) {
+		return check
+	}
+
+	// Spawn a background goroutine to poll Run entity in Datastore with the given
+	// interval (lower bound).
+	go func() {
+		if testChan != nil {
+			defer close(testChan)
+		}
+
+		next := clock.Now(ctx)
+		r := initial
+		var err error
+		for reevaluate(r, err) {
+			next = next.Add(interval)
+			left := next.Sub(clock.Now(ctx))
+			if left > 0 {
+				<-clock.After(ctx, left)
+			}
+			r = &run.Run{ID: initial.ID}
+			err = datastore.Get(ctx, r)
+		}
+	}()
+
 	return check
 }
