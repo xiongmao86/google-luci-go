@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98136b3f_7bc1d038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T01:13:44Z",
+      "side": 1,
+      "message": "I believe this may solicit strong opinions, but that\u0027s OK 😊",
+      "revId": "b39d2512d03429f79e59d0a7ea8b747c2b12d72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
