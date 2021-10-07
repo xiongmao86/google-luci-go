@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1812c843_0af7b06d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-07T04:18:25Z",
+      "side": 1,
+      "message": "Demo (hard coded to add self to \"included invocation\"):\nhttps://10370-de13166-weiwei-invocation-details-style-dot-luci-milo-dev.appspot.com/ui/inv/build-8834064753555507057/invocation-details",
+      "revId": "a4aeda15c9bfc587e8a9dd01d7c67e2e29a1a68e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
