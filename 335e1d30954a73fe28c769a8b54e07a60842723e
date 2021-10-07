@@ -39,6 +39,30 @@
       },
       "revId": "335e1d30954a73fe28c769a8b54e07a60842723e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f86704_8cf3fabe",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-07T05:10:02Z",
+      "side": 1,
+      "message": "LitElement.render returns unknown. I\u0027m just using the same type here.",
+      "parentUuid": "ea774bb0_f64ccc8a",
+      "range": {
+        "startLine": 118,
+        "startChar": 91,
+        "endLine": 118,
+        "endChar": 98
+      },
+      "revId": "335e1d30954a73fe28c769a8b54e07a60842723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
