@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f4db3a_e6de9756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:10:00Z",
+      "side": 1,
+      "message": "Yiwei, thanks for review. PTAL again!",
+      "revId": "109d140cf7f47ae30b94d06c2c33fa81abc556de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
