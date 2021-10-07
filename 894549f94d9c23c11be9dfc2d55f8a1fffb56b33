@@ -16,6 +16,52 @@
       "message": "Mostly code moves.",
       "revId": "894549f94d9c23c11be9dfc2d55f8a1fffb56b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1475fc_1048e06d",
+        "filename": "common/proto/textpb/textpb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-07T23:32:50Z",
+      "side": 1,
+      "message": "neat",
+      "range": {
+        "startLine": 51,
+        "startChar": 35,
+        "endLine": 51,
+        "endChar": 49
+      },
+      "revId": "894549f94d9c23c11be9dfc2d55f8a1fffb56b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9400d5_37db5f8b",
+        "filename": "common/proto/textpb/textpb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-07T23:32:50Z",
+      "side": 1,
+      "message": "will this always escape single-quotes, even in a double-quoted string, too?",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 21
+      },
+      "revId": "894549f94d9c23c11be9dfc2d55f8a1fffb56b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
