@@ -153,6 +153,30 @@
       },
       "revId": "d308b6a3539f5e948e92adb6b06b2489daf07aeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b93376d_d75f8de7",
+        "filename": "cv/internal/run/impl/handler/verification_completed_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-07T22:17:39Z",
+      "side": 1,
+      "message": "The current way is fine to me. It\u0027s a nit anyway.\n\nI initially thought the reason will be computed purely at the callsite so it will be easy to construct \"$reason on ps#$ps_number\". But if you annotate in cancel.Cancel, then what you said makes sense.\n\nlgtm and thanks for improving it.",
+      "parentUuid": "6bb91d4d_a1548b70",
+      "range": {
+        "startLine": 289,
+        "startChar": 27,
+        "endLine": 289,
+        "endChar": 52
+      },
+      "revId": "d308b6a3539f5e948e92adb6b06b2489daf07aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
