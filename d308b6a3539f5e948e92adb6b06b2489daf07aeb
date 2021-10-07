@@ -105,6 +105,30 @@
       },
       "revId": "d308b6a3539f5e948e92adb6b06b2489daf07aeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bcdcd05_6598d40f",
+        "filename": "cv/internal/run/impl/handler/verification_completed_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T17:59:40Z",
+      "side": 1,
+      "message": "well, you can rstrip(\u0027.\u0027) 😊\nbut really, bikeshed at this point. I\u0027d rather ship this as is and address Yiwei\u0027s feedback if any afterwards.",
+      "parentUuid": "652ba0e2_be00e2b0",
+      "range": {
+        "startLine": 289,
+        "startChar": 27,
+        "endLine": 289,
+        "endChar": 52
+      },
+      "revId": "d308b6a3539f5e948e92adb6b06b2489daf07aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
