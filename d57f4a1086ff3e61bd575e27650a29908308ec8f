@@ -209,6 +209,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c5a655_5f9e3f14",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e384ff56_e8ec1193",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841ce0d1_32370a6b",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e384ff56_e8ec1193",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11aa8a77_500ad7dd",
@@ -222,6 +270,30 @@
       "writtenOn": "2021-10-06T06:30:06Z",
       "side": 1,
       "message": "I think if rp needs TQDispatcher, it should be explicitly passed instead of extracting from runNotifier.",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f984e5f_f92d65a3",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": "Yeah, done!",
+      "parentUuid": "11aa8a77_500ad7dd",
       "range": {
         "startLine": 37,
         "startChar": 12,
@@ -255,6 +327,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e702508_897a5c8f",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "20a4f7eb_25ad8427",
+      "range": {
+        "startLine": 38,
+        "startChar": 23,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e4711c8_5cdb64f7",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a4f7eb_25ad8427",
+      "range": {
+        "startLine": 38,
+        "startChar": 23,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42f7753e_5714e086",
@@ -278,6 +398,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1274673_3e620655",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42f7753e_5714e086",
+      "range": {
+        "startLine": 68,
+        "startChar": 31,
+        "endLine": 68,
+        "endChar": 36
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bcd5100_62e6d133",
@@ -291,6 +435,30 @@
       "writtenOn": "2021-10-06T06:30:06Z",
       "side": 1,
       "message": "why best effort?",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35760fa1_82923293",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": "hm, i don\u0027t remember what I was thinking... it was 4 weeks ago 😞\nsimplfied.",
+      "parentUuid": "9bcd5100_62e6d133",
       "range": {
         "startLine": 99,
         "startChar": 2,
@@ -347,6 +515,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4d9e8e_9fe14835",
+        "filename": "cv/internal/run/impl/longop_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ded7ae43_7dd80b27",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63298dc6_59bad716",
@@ -360,6 +552,24 @@
       "writtenOn": "2021-10-06T06:30:06Z",
       "side": 1,
       "message": "nit: I\u0027m not sure if the operationID provide much debug value. I think it\u0027d more justified for including operationID as a log field if it includes the type of the work. Otherwise, I think we can just remove it.",
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b87d76_3ae1d700",
+        "filename": "cv/internal/run/impl/manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": "The ID itself doesn\u0027t have much value in itself, but it\u0027s included here for ease of grepping logs + to avoid manually adding it in each logging.xxx(...) call.",
+      "parentUuid": "63298dc6_59bad716",
       "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -387,6 +597,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84d7c78_369b8407",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65573b57_2c1d1592",
+      "range": {
+        "startLine": 166,
+        "startChar": 20,
+        "endLine": 166,
+        "endChar": 29
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "878f1bb9_5488529a",
@@ -400,6 +634,24 @@
       "writtenOn": "2021-10-06T06:30:06Z",
       "side": 1,
       "message": "Incomplete sentence",
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "049d0571_8fe489d9",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "878f1bb9_5488529a",
       "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -427,6 +679,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "960e23fb_43e90e51",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": ":) thanks for vigilance 😊",
+      "parentUuid": "d6b15abc_d6520a30",
+      "range": {
+        "startLine": 200,
+        "startChar": 33,
+        "endLine": 200,
+        "endChar": 44
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd4ccd5_a8db8d97",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6b15abc_d6520a30",
+      "range": {
+        "startLine": 200,
+        "startChar": 33,
+        "endLine": 200,
+        "endChar": 44
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9081295_f1de1659",
@@ -440,6 +740,30 @@
       "writtenOn": "2021-10-06T06:30:06Z",
       "side": 1,
       "message": "Should this be deleted or moved after L218 as rs.OngoingLongOps.GetOps() must at least contains opID at this time?",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 2
+      },
+      "revId": "d57f4a1086ff3e61bd575e27650a29908308ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68cf976_0aa0e871",
+        "filename": "cv/internal/run/impl/state/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-07T00:06:57Z",
+      "side": 1,
+      "message": "derp. It was supposed to \u003d\u003d1, which avoids a proto clone.",
+      "parentUuid": "d9081295_f1de1659",
       "range": {
         "startLine": 213,
         "startChar": 0,
