@@ -62,6 +62,30 @@
       },
       "revId": "894549f94d9c23c11be9dfc2d55f8a1fffb56b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef2f62a_663b9330",
+        "filename": "common/proto/textpb/textpb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-07T23:42:01Z",
+      "side": 1,
+      "message": "I don\u0027t know, I just moved the code written by gbeaty@.",
+      "parentUuid": "2a9400d5_37db5f8b",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 21
+      },
+      "revId": "894549f94d9c23c11be9dfc2d55f8a1fffb56b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
