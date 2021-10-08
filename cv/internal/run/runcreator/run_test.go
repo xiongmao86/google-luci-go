@@ -158,7 +158,7 @@ func TestRunBuilder(t *testing.T) {
 			OperationID:              "this-operation-id",
 			Mode:                     run.DryRun,
 			Owner:                    owner,
-			Options:                  &run.Options{},
+			Options:                  &changelist.Options{},
 			ExpectedIncompleteRunIDs: common.MakeRunIDs("expected/000-run"),
 			InputCLs: []CL{
 				{
@@ -300,7 +300,7 @@ func TestRunBuilder(t *testing.T) {
 				ConfigGroupID:       rb.ConfigGroupID,
 				Mode:                rb.Mode,
 				Owner:               rb.Owner,
-				Options:             &run.Options{},
+				Options:             &changelist.Options{},
 			}
 			So(r, runtest.ShouldResembleRun, expectedRun)
 

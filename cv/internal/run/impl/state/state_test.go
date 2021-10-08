@@ -21,6 +21,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/tree"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
@@ -84,7 +85,7 @@ func TestCheckTree(t *testing.T) {
 
 		Convey("Closed but ignored", func() {
 			ct.TreeFake.ModifyState(ctx, tree.Closed)
-			rs.Run.Options = &run.Options{SkipTreeChecks: true}
+			rs.Run.Options = &changelist.Options{SkipTreeChecks: true}
 			open, err := rs.CheckTree(ctx, client)
 			So(err, ShouldBeNil)
 			So(open, ShouldBeTrue)

@@ -98,7 +98,11 @@ type Run struct {
 	// The index of Runs by CL is provided via RunCL's `IndexedID` field.
 	CLs common.CLIDs `gae:",noindex"`
 	// Options are Run-specific additions on top of LUCI project config.
-	Options *Options
+	//
+	// This is a union of all options sourced from constituent CLs, see
+	// changelist.MergeOptions.
+	// NOTE: not all fields from the changelist.Options are relevant to the Run.
+	Options *changelist.Options
 
 	// OngoingLongOps tracks long operations currently happening.
 	OngoingLongOps *OngoingLongOps

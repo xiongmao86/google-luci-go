@@ -164,7 +164,7 @@ message GetRunResponse {
   string config_group_id = 10;
   repeated int64 cls = 11;
   repeated string external_cls = 15;
-  cv.internal.run.Options options = 16;
+  cv.internal.changelist.Options options = 16;
   cv.internal.run.Tryjobs tryjobs = 17;
   cv.internal.run.OngoingLongOps ongoing_long_ops = 21;
   cv.internal.run.Submission submission = 12;
