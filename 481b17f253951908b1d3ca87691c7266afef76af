@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed75b1d0_3c4de8ff",
+        "filename": "lucicfg/examples_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-08T18:01:23Z",
+      "side": 1,
+      "message": "The comment already says \"so do byte-to-byte comparison (not a semantic one)\"",
+      "parentUuid": "b2e1e2bc_8dd7f429",
+      "range": {
+        "startLine": 72,
+        "startChar": 68,
+        "endLine": 72,
+        "endChar": 74
+      },
+      "revId": "481b17f253951908b1d3ca87691c7266afef76af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "142c23bd_756bef16",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-08T06:15:44Z",
       "side": 1,
       "message": "big nit: wydt about\n\n  Identical\n  SemanticallyEqual\n  Different\n  \n\"Totally\" implies something more than just \"is different\" to me (like a cr-buildbucket.cfg would be \"totally\" different from a cq.cfg).\n\nSimilarly, I would expect Identical to be sufficient; If it has different bytes then it\u0027s not identical.",
+      "revId": "481b17f253951908b1d3ca87691c7266afef76af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd628878_a696c765",
+        "filename": "lucicfg/output.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-08T18:01:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "142c23bd_756bef16",
       "revId": "481b17f253951908b1d3ca87691c7266afef76af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
