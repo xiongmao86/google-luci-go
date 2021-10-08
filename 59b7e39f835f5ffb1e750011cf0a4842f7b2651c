@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42179fe5_7794a52d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-08T21:42:09Z",
+      "side": 1,
+      "message": "LGTM % minor + a question",
+      "revId": "59b7e39f835f5ffb1e750011cf0a4842f7b2651c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d90193_80f5345c",
+        "filename": "cv/internal/run/impl/handler/longop_completed.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-08T21:42:09Z",
+      "side": 1,
+      "message": "unless you are planning to add more in OnLongOpCompleted(), the body of onLongOpCompleted() can be copied\u0026pasted here?",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 72
+      },
+      "revId": "59b7e39f835f5ffb1e750011cf0a4842f7b2651c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5620e13b_263a1ac2",
+        "filename": "cv/internal/run/impl/handler/longop_completed.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-08T21:42:09Z",
+      "side": 1,
+      "message": "Q. Where would the processed operations be removed?",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 39,
+        "endChar": 39
+      },
+      "revId": "59b7e39f835f5ffb1e750011cf0a4842f7b2651c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862ebfc3_6670d346",
+        "filename": "cv/internal/run/impl/handler/longop_completed.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-08T21:42:09Z",
+      "side": 1,
+      "message": "I\u0027d add a log with the opID to indicate that it will attempt to pick the expired one.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 52
+      },
+      "revId": "59b7e39f835f5ffb1e750011cf0a4842f7b2651c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
