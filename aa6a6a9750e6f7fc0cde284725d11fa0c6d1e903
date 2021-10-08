@@ -16,6 +16,155 @@
       "message": "+Quinten as someone who didn\u0027t see our discussion before and hence would be a great second pair of eyes.",
       "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dfbabb3_fb3e92b9",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-08T19:12:02Z",
+      "side": 1,
+      "message": "nit-nit: I\u0027d use \"Pro-tip: there is a command line tool ...\"",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4411793e_8aac093c",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-08T19:12:02Z",
+      "side": 1,
+      "message": "please, add the same comment to lucicfg:\n  https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#luci.cq_group\n(note that actual source of truth is in https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star;l\u003d25;drc\u003da2e204ce950f1cfb5e99be39dbe35ed6329656b0)",
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7139b7_030d0e24",
+        "filename": "cv/cmd/luci-cv/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-08T19:12:02Z",
+      "side": 1,
+      "message": "IMO, this should be added to the top level luci/cv/README.md such that it\u0027s one place. We can still link to specific header, e.g.:\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/e003043583d9a1a1ea73f909e46e33e18a11c090/cv/README.md#developer-guide\n\n\nalternatively, keep it here, but still add a section at luci/cv/README.md",
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c755b5_0af4bd1a",
+        "filename": "cv/cmd/luci-cv/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-08T19:12:02Z",
+      "side": 1,
+      "message": "LUCI integrators",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 14
+      },
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71dfc7d3_2a32135e",
+        "filename": "cv/cmd/luci-cv/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-08T19:12:02Z",
+      "side": 1,
+      "message": "nit: no idea what you meant here",
+      "range": {
+        "startLine": 4,
+        "startChar": 42,
+        "endLine": 4,
+        "endChar": 69
+      },
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ea3bca_e60a034a",
+        "filename": "cv/cmd/luci-cv/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-08T19:12:02Z",
+      "side": 1,
+      "message": "del, folks can just do:\n\n    luci-cv help",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 68
+      },
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef1b74e_e89a010c",
+        "filename": "cv/cmd/luci-cv/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-08T19:12:02Z",
+      "side": 1,
+      "message": "imo, this belongs to the go code itself defining the command, and we want people to read help. Here, I\u0027d focus on quick examples:\n\n\n## Getting the `luci-cv` CLI binary.\n\n...\n\n\n## Examples\n\n### Check if CL is watched by CV and which config group applies\n\n```\nluci-cv infra/config/generated/commit-queue.cfg https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3214613\n# \u003cexample output\u003e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
