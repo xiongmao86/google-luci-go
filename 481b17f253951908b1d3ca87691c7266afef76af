@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e1e2bc_8dd7f429",
+        "filename": "lucicfg/examples_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-08T06:15:44Z",
+      "side": 1,
+      "message": "comment still true? I think for \u0027examples_test\u0027 it should probably be checking for !\u003d Identical?\n\nedit: I see that semantic\u003dfalse, so this can only be identical or different... maybe worth pointing this out in the comment though",
+      "range": {
+        "startLine": 72,
+        "startChar": 68,
+        "endLine": 72,
+        "endChar": 74
+      },
+      "revId": "481b17f253951908b1d3ca87691c7266afef76af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142c23bd_756bef16",
+        "filename": "lucicfg/output.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-08T06:15:44Z",
+      "side": 1,
+      "message": "big nit: wydt about\n\n  Identical\n  SemanticallyEqual\n  Different\n  \n\"Totally\" implies something more than just \"is different\" to me (like a cr-buildbucket.cfg would be \"totally\" different from a cq.cfg).\n\nSimilarly, I would expect Identical to be sufficient; If it has different bytes then it\u0027s not identical.",
+      "revId": "481b17f253951908b1d3ca87691c7266afef76af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
