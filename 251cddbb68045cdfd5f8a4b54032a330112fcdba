@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f69a8f6_2de60021",
+        "filename": "lucicfg/protos.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-08T21:39:25Z",
+      "side": 1,
+      "message": "should this be a separate file to make copy-pasta updates easier? otherwise more things may sneak in between the copypasta\u0027d functions.",
+      "revId": "251cddbb68045cdfd5f8a4b54032a330112fcdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
