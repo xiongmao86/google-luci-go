@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76402fdf_f8885aa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-08T21:47:10Z",
+      "side": 1,
+      "message": "lgtm; please dont forget to add the new queue near http://shortn/_cy7Vsisbd9",
+      "revId": "d8b1a513da7ca3a773449bf4329afab8ef4853d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
