@@ -199,6 +199,10 @@ func (Verifiers_GerritCQAbility_CQAction) EnumDescriptor() ([]byte, []int) {
 //
 // The config file commit-queue.cfg should be stored in the config directory of
 // your project, alongside cr-buildbucket.cfg.
+//
+// Note that a command line tool exists to validate a locally generated .cfg
+// file and verify that it matches arbitrary given CLs as expected.
+// See https://go.chromium.org/luci/cv/cmd/luci-cv
 type Config struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
