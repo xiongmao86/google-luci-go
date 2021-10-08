@@ -46,6 +46,30 @@
       },
       "revId": "975629cbeb962842288387aa8b98cd95176a9a31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73bf12cf_61cd4976",
+        "filename": "lucicfg/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-08T18:55:23Z",
+      "side": 1,
+      "message": "yep, that was exactly my guess.\n\nbtw, since goroutines are scheduled in-process, in practice using higher number here is unlikely to hurt, as it won\u0027t be CPU-contended",
+      "parentUuid": "e0bdff21_8796c6e4",
+      "range": {
+        "startLine": 252,
+        "startChar": 42,
+        "endLine": 252,
+        "endChar": 44
+      },
+      "revId": "975629cbeb962842288387aa8b98cd95176a9a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
