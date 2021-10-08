@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b94424_59c0e2f6",
+        "filename": "lucicfg/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-08T18:47:47Z",
+      "side": 1,
+      "message": "magic, but actually makes sense to me 😄",
+      "range": {
+        "startLine": 252,
+        "startChar": 42,
+        "endLine": 252,
+        "endChar": 44
+      },
+      "revId": "975629cbeb962842288387aa8b98cd95176a9a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
