@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ff05fb_b295b627",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-08T21:12:12Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "b9b9926460c25d2c8fd64b516a7284da437482df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662e629d_6d3c99f9",
+        "filename": "lucicfg/protos.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-08T21:12:12Z",
+      "side": 1,
+      "message": "this is almost straight copy-pasta",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 1
+      },
+      "revId": "b9b9926460c25d2c8fd64b516a7284da437482df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
