@@ -30,9 +30,9 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/srvcfg"
 )
 
-// IsCVInChargeOfStatus returns true if CV is in charge of displaying Run
-// status.
-func IsCVInChargeOfStatus(ctx context.Context, env *common.Env, luciProject string) (bool, error) {
+// IsCVInChargeOfPostingStartMessage returns true if CV is in charge of posting
+// the start message on Gerrit CL.
+func IsCVInChargeOfPostingStartMessage(ctx context.Context, env *common.Env, luciProject string) (bool, error) {
 	cfg, err := srvcfg.GetMigrationConfig(ctx)
 	if err != nil {
 		return false, err

@@ -39,7 +39,7 @@ func TestIsCVInCharge(t *testing.T) {
 
 			So(srvcfg.SetTestMigrationConfig(ctx, settings), ShouldBeNil)
 
-			res, err := IsCVInChargeOfStatus(ctx, ct.Env, project)
+			res, err := IsCVInChargeOfPostingStartMessage(ctx, ct.Env, project)
 			So(err, ShouldBeNil)
 			return res
 		}
