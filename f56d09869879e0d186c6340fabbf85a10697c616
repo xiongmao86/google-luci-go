@@ -39,6 +39,30 @@
       },
       "revId": "f56d09869879e0d186c6340fabbf85a10697c616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "309852c9_b52bae92",
+        "filename": "cv/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T22:03:07Z",
+      "side": 1,
+      "message": "that was the word I was looking for. I just went with the archaic term that `man man` uses. Fixed.",
+      "parentUuid": "b50c734c_e958aa4e",
+      "range": {
+        "startLine": 165,
+        "startChar": 71,
+        "endLine": 165,
+        "endChar": 77
+      },
+      "revId": "f56d09869879e0d186c6340fabbf85a10697c616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
