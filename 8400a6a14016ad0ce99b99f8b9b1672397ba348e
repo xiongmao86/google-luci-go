@@ -136,6 +136,30 @@
       },
       "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d9ae8e_cccf8105",
+        "filename": "cv/api/config/v2/cq.pb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-08T22:19:42Z",
+      "side": 1,
+      "message": "oh, it\u0027s outdated now. Needs regen.",
+      "parentUuid": "a8f9fe27_ee7d2964",
+      "range": {
+        "startLine": 205,
+        "startChar": 7,
+        "endLine": 205,
+        "endChar": 50
+      },
+      "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
