@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52a72db_004bbc50",
+        "filename": "cv/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-08T22:12:09Z",
+      "side": 1,
+      "message": "How do I build it myself? Is it a `go build ...` command?\n\n(This might be a shorter/easier command to type than the one below)",
+      "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac54986_2d035086",
+        "filename": "cv/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-08T22:12:09Z",
+      "side": 1,
+      "message": "Is there anything there currently besides the `match-config` subcommand?",
+      "range": {
+        "startLine": 165,
+        "startChar": 49,
+        "endLine": 165,
+        "endChar": 79
+      },
+      "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f45f5a_c2760389",
+        "filename": "cv/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-08T22:12:09Z",
+      "side": 1,
+      "message": "e.g.",
+      "range": {
+        "startLine": 166,
+        "startChar": 15,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0109818_6a9d4d82",
+        "filename": "cv/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-08T22:12:09Z",
+      "side": 1,
+      "message": "Nit: you could add a blank line after subheading",
+      "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b56ba32_6e7625b5",
+        "filename": "cv/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-08T22:12:09Z",
+      "side": 1,
+      "message": "Nit, you could optinoally remove this line",
+      "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f9fe27_ee7d2964",
+        "filename": "cv/api/config/v2/cq.pb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-08T22:12:09Z",
+      "side": 1,
+      "message": "I\u0027m seeing no documentation at go.chromium.org/luci/cv/cmd/luci-cv yet, will it be here?",
+      "range": {
+        "startLine": 205,
+        "startChar": 7,
+        "endLine": 205,
+        "endChar": 50
+      },
+      "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
