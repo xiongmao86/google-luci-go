@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c62d12f_1e645280",
+        "filename": "cv/internal/run/impl/longops/longop.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-08T15:15:56Z",
+      "side": 1,
+      "message": "Meta: thanks for thinking about it!\n\nNow, I forgot to write in description that I actually considered canceling context because it feels more Go-like.\n\nHowever, after playing with it, I discovered complications. For example, in your code snippet:\n\n  if cctx.Err() !\u003d nil {\n    return \u0026eventpb.LongOpCompleted{Cancelled: true}, nil\n  }\n\nthe condition should probably also check for `ctx.Err() \u003d\u003d nil` and also that the `err` returned is due to context cancelation and not, say, some HTTP 403 error.\n\n\nMore generally, the long op still has to distinguish why the context was cancelled\nWith your proposal, there will be 3 possible reasons:\n  a) long op\u0027s own deadline\n  b) task queue handler, executing long op, hits its own deadline\n  c) Run Manager decided to cancel long op\n\nWith my proposal, only a) and b).\n\nIf a) happens, it means long op may already be considered abandoned by the Run Manager, so LongOp itself can just stop whatever and bail with any error. Even if TQ task is retried, the retry will not execute LongOp, but hard-bail immediately.\n\nIf b) happens, then we expect TQ retry to do its work.\n\nif c) happens, then diff long ops may behave differently.\n - Posting start message can bail immediately.\n - Submit: may need to continue regardless if some CLs were already submitted",
+      "parentUuid": "cd617a7a_84249fcf",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "80e7249ded5e8e49c807acee4a2da1a09bfa2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71e473c3_a0e5b5c0",
         "filename": "cv/internal/run/impl/longops/poststartmessage.go",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2021-10-08T01:25:09Z",
       "side": 1,
       "message": "How does this err populate back to RM? I think see anything in eventpb.LongOpCompleted indicating that.",
+      "range": {
+        "startLine": 81,
+        "startChar": 14,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "80e7249ded5e8e49c807acee4a2da1a09bfa2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eadabf03_a7a99bbc",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-08T15:15:56Z",
+      "side": 1,
+      "message": "Good question, the truth is that I didn\u0027t know what\u0027s best at the time of writing this.\n\nWith hindsight, I think the right approach is to send it inside LongOpCompleted.\nI added a TODO here, will address it in ~3 CLs.",
+      "parentUuid": "71e473c3_a0e5b5c0",
       "range": {
         "startLine": 81,
         "startChar": 14,
