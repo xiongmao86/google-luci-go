@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b494a0_375c1901",
+        "filename": "cv/internal/run/impl/longops/longop.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-08T22:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b647a6dc_82f5b018",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "80e7249ded5e8e49c807acee4a2da1a09bfa2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71e473c3_a0e5b5c0",
