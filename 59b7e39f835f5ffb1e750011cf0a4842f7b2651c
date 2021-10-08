@@ -205,6 +205,30 @@
       },
       "revId": "59b7e39f835f5ffb1e750011cf0a4842f7b2651c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6a8bf3_0212603d",
+        "filename": "cv/internal/run/impl/handler/longop_completed.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-08T22:32:56Z",
+      "side": 1,
+      "message": "so, i was thinking of logging thsi in onLongOpCompleted -- note the \"kind\" below.\nBut you\u0027ve convinced me to just add a log line here to ensure it\u0027s not missed.",
+      "parentUuid": "07daf33b_47f58460",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 52
+      },
+      "revId": "59b7e39f835f5ffb1e750011cf0a4842f7b2651c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
