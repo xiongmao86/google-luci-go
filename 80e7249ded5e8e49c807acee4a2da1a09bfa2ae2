@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67f64de_57ffac51",
+        "filename": "cv/internal/run/impl/longops/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-08T01:25:09Z",
+      "side": 1,
+      "message": "sigh :( we need generic.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 1
+      },
+      "revId": "80e7249ded5e8e49c807acee4a2da1a09bfa2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd617a7a_84249fcf",
+        "filename": "cv/internal/run/impl/longops/longop.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-08T01:25:09Z",
+      "side": 1,
+      "message": "I have a concern on this because it requires the long op implementation to explicitly call this function in the code. The downside is that once the check passed at the beginning and a time consuming operation is launched, then it\u0027s no longer cancellable even if the cancellation request arrives right after. I\u0027m thinking why not make LongOperation obey the context cancel protocol. More specifically, something like.\n\n\n```\ntype Base struct {\n  //...\n  // Cancelled is a channel that will be closed after a cancellation request is\n  // detected.\n  CancelledChan \u003c-chan struct{}\n  //...\n}\n\n\ntype PostStartMessageOp struct {\n  *Base\n  //...\n}\n\n// Do actually posts the start messages.\nfunc (op *PostStartMessageOp) Do(ctx context.Context) (*eventpb.LongOpCompleted, error) {\n  op.assertCalledOnce()\n  cctx, cancel \u003d context.WithCancel(ctx)\n  defer cancel()\n  go func() {\n    select {\n      case \u003c- ctx.Done():\n      case \u003c- op.CancelledChan:\n        cancel()\n     }\n  }\n  loc, err :\u003d op.do(cctx)\n  if cctx.Err() !\u003d nil {\n    return \u0026eventpb.LongOpCompleted{Cancelled: true}, nil\n  }\n  return loc, err\n}\n\nfunc (op *PostStartMessageOp) do(ctx context.Context) (*eventpb.LongOpCompleted, error) {\n  // actual do\n}\n```\n\nI think that would simplify the operation and checker code a bit.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "80e7249ded5e8e49c807acee4a2da1a09bfa2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e473c3_a0e5b5c0",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-08T01:25:09Z",
+      "side": 1,
+      "message": "How does this err populate back to RM? I think see anything in eventpb.LongOpCompleted indicating that.",
+      "range": {
+        "startLine": 81,
+        "startChar": 14,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "80e7249ded5e8e49c807acee4a2da1a09bfa2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
