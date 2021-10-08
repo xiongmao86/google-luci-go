@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b647a6dc_82f5b018",
+        "filename": "cv/internal/run/impl/longops/longop.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-08T22:11:16Z",
+      "side": 1,
+      "message": "Discussed offline, if we need support for \"if c) happens, then diff long ops may behave differently\", then the current approach will work better.",
+      "parentUuid": "5c62d12f_1e645280",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "80e7249ded5e8e49c807acee4a2da1a09bfa2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71e473c3_a0e5b5c0",
         "filename": "cv/internal/run/impl/longops/poststartmessage.go",
         "patchSetId": 1
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "Good question, the truth is that I didn\u0027t know what\u0027s best at the time of writing this.\n\nWith hindsight, I think the right approach is to send it inside LongOpCompleted.\nI added a TODO here, will address it in ~3 CLs.",
       "parentUuid": "71e473c3_a0e5b5c0",
+      "range": {
+        "startLine": 81,
+        "startChar": 14,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "80e7249ded5e8e49c807acee4a2da1a09bfa2ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d03eb9fa_34137139",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-08T22:11:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eadabf03_a7a99bbc",
       "range": {
         "startLine": 81,
         "startChar": 14,
