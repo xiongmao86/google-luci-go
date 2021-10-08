@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/bqlog"
 	"go.chromium.org/luci/server/tq"
 
 	// TODO(crbug/1242998): Remove once safe get becomes datastore default.
@@ -55,6 +56,17 @@ func TestBatch(t *testing.T) {
 		ctx = mathrand.Set(ctx, rand.New(rand.NewSource(0)))
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
+
+		bqlog.Default = bqlog.Bundler{
+			CloudProject: "project",
+			Dataset:      "dataset",
+		}
+		bqlog.Default.RegisterSink(bqlog.Sink{
+			Prototype: &pb.PRPCRequestLog{},
+			Table:     "table",
+		})
+		bqlog.Default.Start(ctx, &bqlog.FakeBigQueryWriter{})
+		defer bqlog.Default.Shutdown(ctx)
 
 		ctx = auth.WithState(ctx, &authtest.FakeState{
 			Identity: "user:caller@example.com",
