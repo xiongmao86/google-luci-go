@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc068c6_7ace6c63",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T21:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dfbabb3_fb3e92b9",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4411793e_8aac093c",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2282e27_33a7a91d",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T21:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4411793e_8aac093c",
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e7139b7_030d0e24",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-10-08T19:12:02Z",
       "side": 1,
       "message": "IMO, this should be added to the top level luci/cv/README.md such that it\u0027s one place. We can still link to specific header, e.g.:\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/e003043583d9a1a1ea73f909e46e33e18a11c090/cv/README.md#developer-guide\n\n\nalternatively, keep it here, but still add a section at luci/cv/README.md",
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08009ee5_5a4c7cb7",
+        "filename": "cv/cmd/luci-cv/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T21:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e7139b7_030d0e24",
       "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +181,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6679956a_04f9a40e",
+        "filename": "cv/cmd/luci-cv/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T21:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3c755b5_0af4bd1a",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 14
+      },
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5bd6e6_12613fef",
+        "filename": "cv/cmd/luci-cv/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T21:02:19Z",
+      "side": 1,
+      "message": "Ha... So I wanted to include both cv devs as well as luci integrators. I.e. we could use the tool to check our changes to cv, as the integrators use it to check their changes to their configs.\n\nI guess I can drop the luci devs part from this paragraph.",
+      "parentUuid": "71dfc7d3_2a32135e",
+      "range": {
+        "startLine": 4,
+        "startChar": 42,
+        "endLine": 4,
+        "endChar": 69
+      },
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2ea3bca_e60a034a",
@@ -144,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daadf5b6_a5b5286e",
+        "filename": "cv/cmd/luci-cv/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T21:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2ea3bca_e60a034a",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 68
+      },
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ef1b74e_e89a010c",
@@ -157,6 +289,30 @@
       "writtenOn": "2021-10-08T19:12:02Z",
       "side": 1,
       "message": "imo, this belongs to the go code itself defining the command, and we want people to read help. Here, I\u0027d focus on quick examples:\n\n\n## Getting the `luci-cv` CLI binary.\n\n...\n\n\n## Examples\n\n### Check if CL is watched by CV and which config group applies\n\n```\nluci-cv infra/config/generated/commit-queue.cfg https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3214613\n# \u003cexample output\u003e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "aa6a6a9750e6f7fc0cde284725d11fa0c6d1e903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1710fb1a_c66f413e",
+        "filename": "cv/cmd/luci-cv/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T21:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef1b74e_e89a010c",
       "range": {
         "startLine": 7,
         "startChar": 0,
