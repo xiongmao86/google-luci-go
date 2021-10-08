@@ -699,10 +699,12 @@ type LongOpCompleted struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
+	// Long Operation ID.
 	OperationId string `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
 	// Cancelled is true if the LongOp detected that it was cancelled by the Run
 	// Manager and thus stopped working.
-	Cancelled bool `protobuf:"varint,2,opt,name=cancelled,proto3" json:"cancelled,omitempty"` // TODO(crbug/1240786): add fields if necessary.
+	Cancelled        bool                              `protobuf:"varint,2,opt,name=cancelled,proto3" json:"cancelled,omitempty"`
+	PostStartMessage *LongOpCompleted_PostStartMessage `protobuf:"bytes,3,opt,name=post_start_message,json=postStartMessage,proto3" json:"post_start_message,omitempty"`
 }
 
 func (x *LongOpCompleted) Reset() {
@@ -749,6 +751,70 @@ func (x *LongOpCompleted) GetCancelled() bool {
 		return x.Cancelled
 	}
 	return false
+}
+
+func (x *LongOpCompleted) GetPostStartMessage() *LongOpCompleted_PostStartMessage {
+	if x != nil {
+		return x.PostStartMessage
+	}
+	return nil
+}
+
+type LongOpCompleted_PostStartMessage struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// CLIDs on which the message was posted.
+	Posted []int64 `protobuf:"varint,1,rep,packed,name=posted,proto3" json:"posted,omitempty"`
+	// Maps CLID to the permenant error.
+	PermanentErrors map[int64]string `protobuf:"bytes,2,rep,name=permanent_errors,json=permanentErrors,proto3" json:"permanent_errors,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
+}
+
+func (x *LongOpCompleted_PostStartMessage) Reset() {
+	*x = LongOpCompleted_PostStartMessage{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[11]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *LongOpCompleted_PostStartMessage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LongOpCompleted_PostStartMessage) ProtoMessage() {}
+
+func (x *LongOpCompleted_PostStartMessage) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[11]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LongOpCompleted_PostStartMessage.ProtoReflect.Descriptor instead.
+func (*LongOpCompleted_PostStartMessage) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_rawDescGZIP(), []int{10, 0}
+}
+
+func (x *LongOpCompleted_PostStartMessage) GetPosted() []int64 {
+	if x != nil {
+		return x.Posted
+	}
+	return nil
+}
+
+func (x *LongOpCompleted_PostStartMessage) GetPermanentErrors() map[int64]string {
+	if x != nil {
+		return x.PermanentErrors
+	}
+	return nil
 }
 
 var File_go_chromium_org_luci_cv_internal_run_eventpb_events_proto protoreflect.FileDescriptor
@@ -851,16 +917,38 @@ var file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_rawDesc = []b
 	0x56, 0x65, 0x72, 0x69, 0x66, 0x69, 0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x43, 0x6f, 0x6d, 0x70,
 	0x6c, 0x65, 0x74, 0x65, 0x64, 0x22, 0x13, 0x0a, 0x11, 0x43, 0x51, 0x44, 0x54, 0x72, 0x79, 0x6a,
 	0x6f, 0x62, 0x73, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x64, 0x22, 0x0d, 0x0a, 0x0b, 0x43, 0x51,
-	0x44, 0x46, 0x69, 0x6e, 0x69, 0x73, 0x68, 0x65, 0x64, 0x22, 0x52, 0x0a, 0x0f, 0x4c, 0x6f, 0x6e,
-	0x67, 0x4f, 0x70, 0x43, 0x6f, 0x6d, 0x70, 0x6c, 0x65, 0x74, 0x65, 0x64, 0x12, 0x21, 0x0a, 0x0c,
-	0x6f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01,
-	0x28, 0x09, 0x52, 0x0b, 0x6f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x49, 0x64, 0x12,
-	0x1c, 0x0a, 0x09, 0x63, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x6c, 0x65, 0x64, 0x18, 0x02, 0x20, 0x01,
-	0x28, 0x08, 0x52, 0x09, 0x63, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x6c, 0x65, 0x64, 0x42, 0x36, 0x5a,
-	0x34, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67,
-	0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x63, 0x76, 0x2f, 0x69, 0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61,
-	0x6c, 0x2f, 0x72, 0x75, 0x6e, 0x2f, 0x65, 0x76, 0x65, 0x6e, 0x74, 0x70, 0x62, 0x3b, 0x65, 0x76,
-	0x65, 0x6e, 0x74, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x44, 0x46, 0x69, 0x6e, 0x69, 0x73, 0x68, 0x65, 0x64, 0x22, 0xa7, 0x03, 0x0a, 0x0f, 0x4c, 0x6f,
+	0x6e, 0x67, 0x4f, 0x70, 0x43, 0x6f, 0x6d, 0x70, 0x6c, 0x65, 0x74, 0x65, 0x64, 0x12, 0x21, 0x0a,
+	0x0c, 0x6f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20,
+	0x01, 0x28, 0x09, 0x52, 0x0b, 0x6f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x49, 0x64,
+	0x12, 0x1c, 0x0a, 0x09, 0x63, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x6c, 0x65, 0x64, 0x18, 0x02, 0x20,
+	0x01, 0x28, 0x08, 0x52, 0x09, 0x63, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x6c, 0x65, 0x64, 0x12, 0x67,
+	0x0a, 0x12, 0x70, 0x6f, 0x73, 0x74, 0x5f, 0x73, 0x74, 0x61, 0x72, 0x74, 0x5f, 0x6d, 0x65, 0x73,
+	0x73, 0x61, 0x67, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x39, 0x2e, 0x63, 0x76, 0x2e,
+	0x69, 0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c, 0x2e, 0x72, 0x75, 0x6e, 0x2e, 0x65, 0x76, 0x65,
+	0x6e, 0x74, 0x70, 0x62, 0x2e, 0x4c, 0x6f, 0x6e, 0x67, 0x4f, 0x70, 0x43, 0x6f, 0x6d, 0x70, 0x6c,
+	0x65, 0x74, 0x65, 0x64, 0x2e, 0x50, 0x6f, 0x73, 0x74, 0x53, 0x74, 0x61, 0x72, 0x74, 0x4d, 0x65,
+	0x73, 0x73, 0x61, 0x67, 0x65, 0x52, 0x10, 0x70, 0x6f, 0x73, 0x74, 0x53, 0x74, 0x61, 0x72, 0x74,
+	0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x1a, 0xe9, 0x01, 0x0a, 0x10, 0x50, 0x6f, 0x73, 0x74,
+	0x53, 0x74, 0x61, 0x72, 0x74, 0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x12, 0x16, 0x0a, 0x06,
+	0x70, 0x6f, 0x73, 0x74, 0x65, 0x64, 0x18, 0x01, 0x20, 0x03, 0x28, 0x03, 0x52, 0x06, 0x70, 0x6f,
+	0x73, 0x74, 0x65, 0x64, 0x12, 0x79, 0x0a, 0x10, 0x70, 0x65, 0x72, 0x6d, 0x61, 0x6e, 0x65, 0x6e,
+	0x74, 0x5f, 0x65, 0x72, 0x72, 0x6f, 0x72, 0x73, 0x18, 0x02, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x4e,
+	0x2e, 0x63, 0x76, 0x2e, 0x69, 0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c, 0x2e, 0x72, 0x75, 0x6e,
+	0x2e, 0x65, 0x76, 0x65, 0x6e, 0x74, 0x70, 0x62, 0x2e, 0x4c, 0x6f, 0x6e, 0x67, 0x4f, 0x70, 0x43,
+	0x6f, 0x6d, 0x70, 0x6c, 0x65, 0x74, 0x65, 0x64, 0x2e, 0x50, 0x6f, 0x73, 0x74, 0x53, 0x74, 0x61,
+	0x72, 0x74, 0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x2e, 0x50, 0x65, 0x72, 0x6d, 0x61, 0x6e,
+	0x65, 0x6e, 0x74, 0x45, 0x72, 0x72, 0x6f, 0x72, 0x73, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x52, 0x0f,
+	0x70, 0x65, 0x72, 0x6d, 0x61, 0x6e, 0x65, 0x6e, 0x74, 0x45, 0x72, 0x72, 0x6f, 0x72, 0x73, 0x1a,
+	0x42, 0x0a, 0x14, 0x50, 0x65, 0x72, 0x6d, 0x61, 0x6e, 0x65, 0x6e, 0x74, 0x45, 0x72, 0x72, 0x6f,
+	0x72, 0x73, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x12, 0x10, 0x0a, 0x03, 0x6b, 0x65, 0x79, 0x18, 0x01,
+	0x20, 0x01, 0x28, 0x03, 0x52, 0x03, 0x6b, 0x65, 0x79, 0x12, 0x14, 0x0a, 0x05, 0x76, 0x61, 0x6c,
+	0x75, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a,
+	0x02, 0x38, 0x01, 0x42, 0x36, 0x5a, 0x34, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69,
+	0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x63, 0x76, 0x2f, 0x69,
+	0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c, 0x2f, 0x72, 0x75, 0x6e, 0x2f, 0x65, 0x76, 0x65, 0x6e,
+	0x74, 0x70, 0x62, 0x3b, 0x65, 0x76, 0x65, 0x6e, 0x74, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f,
+	0x74, 0x6f, 0x33,
 }
 
 var (
@@ -875,44 +963,48 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_rawDescGZIP(
 	return file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_goTypes = []interface{}{
-	(*Event)(nil),                      // 0: cv.internal.run.eventpb.Event
-	(*Start)(nil),                      // 1: cv.internal.run.eventpb.Start
-	(*Cancel)(nil),                     // 2: cv.internal.run.eventpb.Cancel
-	(*Poke)(nil),                       // 3: cv.internal.run.eventpb.Poke
-	(*NewConfig)(nil),                  // 4: cv.internal.run.eventpb.NewConfig
-	(*ReadyForSubmission)(nil),         // 5: cv.internal.run.eventpb.ReadyForSubmission
-	(*CLSubmitted)(nil),                // 6: cv.internal.run.eventpb.CLSubmitted
-	(*CQDVerificationCompleted)(nil),   // 7: cv.internal.run.eventpb.CQDVerificationCompleted
-	(*CQDTryjobsUpdated)(nil),          // 8: cv.internal.run.eventpb.CQDTryjobsUpdated
-	(*CQDFinished)(nil),                // 9: cv.internal.run.eventpb.CQDFinished
-	(*LongOpCompleted)(nil),            // 10: cv.internal.run.eventpb.LongOpCompleted
-	(*changelist.CLUpdatedEvents)(nil), // 11: cv.internal.changelist.CLUpdatedEvents
-	(*SubmissionCompleted)(nil),        // 12: cv.internal.run.eventpb.SubmissionCompleted
-	(*changelist.CLUpdatedEvent)(nil),  // 13: cv.internal.changelist.CLUpdatedEvent
-	(*timestamppb.Timestamp)(nil),      // 14: google.protobuf.Timestamp
+	(*Event)(nil),                            // 0: cv.internal.run.eventpb.Event
+	(*Start)(nil),                            // 1: cv.internal.run.eventpb.Start
+	(*Cancel)(nil),                           // 2: cv.internal.run.eventpb.Cancel
+	(*Poke)(nil),                             // 3: cv.internal.run.eventpb.Poke
+	(*NewConfig)(nil),                        // 4: cv.internal.run.eventpb.NewConfig
+	(*ReadyForSubmission)(nil),               // 5: cv.internal.run.eventpb.ReadyForSubmission
+	(*CLSubmitted)(nil),                      // 6: cv.internal.run.eventpb.CLSubmitted
+	(*CQDVerificationCompleted)(nil),         // 7: cv.internal.run.eventpb.CQDVerificationCompleted
+	(*CQDTryjobsUpdated)(nil),                // 8: cv.internal.run.eventpb.CQDTryjobsUpdated
+	(*CQDFinished)(nil),                      // 9: cv.internal.run.eventpb.CQDFinished
+	(*LongOpCompleted)(nil),                  // 10: cv.internal.run.eventpb.LongOpCompleted
+	(*LongOpCompleted_PostStartMessage)(nil), // 11: cv.internal.run.eventpb.LongOpCompleted.PostStartMessage
+	nil,                                      // 12: cv.internal.run.eventpb.LongOpCompleted.PostStartMessage.PermanentErrorsEntry
+	(*changelist.CLUpdatedEvents)(nil),       // 13: cv.internal.changelist.CLUpdatedEvents
+	(*SubmissionCompleted)(nil),              // 14: cv.internal.run.eventpb.SubmissionCompleted
+	(*changelist.CLUpdatedEvent)(nil),        // 15: cv.internal.changelist.CLUpdatedEvent
+	(*timestamppb.Timestamp)(nil),            // 16: google.protobuf.Timestamp
 }
 var file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_depIdxs = []int32{
 	1,  // 0: cv.internal.run.eventpb.Event.start:type_name -> cv.internal.run.eventpb.Start
 	2,  // 1: cv.internal.run.eventpb.Event.cancel:type_name -> cv.internal.run.eventpb.Cancel
 	3,  // 2: cv.internal.run.eventpb.Event.poke:type_name -> cv.internal.run.eventpb.Poke
 	4,  // 3: cv.internal.run.eventpb.Event.new_config:type_name -> cv.internal.run.eventpb.NewConfig
-	11, // 4: cv.internal.run.eventpb.Event.cls_updated:type_name -> cv.internal.changelist.CLUpdatedEvents
+	13, // 4: cv.internal.run.eventpb.Event.cls_updated:type_name -> cv.internal.changelist.CLUpdatedEvents
 	5,  // 5: cv.internal.run.eventpb.Event.ready_for_submission:type_name -> cv.internal.run.eventpb.ReadyForSubmission
 	6,  // 6: cv.internal.run.eventpb.Event.cl_submitted:type_name -> cv.internal.run.eventpb.CLSubmitted
-	12, // 7: cv.internal.run.eventpb.Event.submission_completed:type_name -> cv.internal.run.eventpb.SubmissionCompleted
+	14, // 7: cv.internal.run.eventpb.Event.submission_completed:type_name -> cv.internal.run.eventpb.SubmissionCompleted
 	10, // 8: cv.internal.run.eventpb.Event.long_op_completed:type_name -> cv.internal.run.eventpb.LongOpCompleted
 	7,  // 9: cv.internal.run.eventpb.Event.cqd_verification_completed:type_name -> cv.internal.run.eventpb.CQDVerificationCompleted
 	8,  // 10: cv.internal.run.eventpb.Event.cqd_tryjobs_updated:type_name -> cv.internal.run.eventpb.CQDTryjobsUpdated
 	9,  // 11: cv.internal.run.eventpb.Event.cqd_finished:type_name -> cv.internal.run.eventpb.CQDFinished
-	13, // 12: cv.internal.run.eventpb.Event.cl_updated:type_name -> cv.internal.changelist.CLUpdatedEvent
-	14, // 13: cv.internal.run.eventpb.Event.process_after:type_name -> google.protobuf.Timestamp
-	14, // [14:14] is the sub-list for method output_type
-	14, // [14:14] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	15, // 12: cv.internal.run.eventpb.Event.cl_updated:type_name -> cv.internal.changelist.CLUpdatedEvent
+	16, // 13: cv.internal.run.eventpb.Event.process_after:type_name -> google.protobuf.Timestamp
+	11, // 14: cv.internal.run.eventpb.LongOpCompleted.post_start_message:type_name -> cv.internal.run.eventpb.LongOpCompleted.PostStartMessage
+	12, // 15: cv.internal.run.eventpb.LongOpCompleted.PostStartMessage.permanent_errors:type_name -> cv.internal.run.eventpb.LongOpCompleted.PostStartMessage.PermanentErrorsEntry
+	16, // [16:16] is the sub-list for method output_type
+	16, // [16:16] is the sub-list for method input_type
+	16, // [16:16] is the sub-list for extension type_name
+	16, // [16:16] is the sub-list for extension extendee
+	0,  // [0:16] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_init() }
@@ -1054,6 +1146,18 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_init() {
 				return nil
 			}
 		}
+		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*LongOpCompleted_PostStartMessage); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[0].OneofWrappers = []interface{}{
 		(*Event_Start)(nil),
@@ -1076,7 +1180,7 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
