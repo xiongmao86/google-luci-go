@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5b6c53_85553a20",
+        "filename": "cv/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T22:22:09Z",
+      "side": 1,
+      "message": "Added example.",
+      "parentUuid": "f52a72db_004bbc50",
+      "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eac54986_2d035086",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-10-08T22:12:09Z",
       "side": 1,
       "message": "Is there anything there currently besides the `match-config` subcommand?",
+      "range": {
+        "startLine": 165,
+        "startChar": 49,
+        "endLine": 165,
+        "endChar": 79
+      },
+      "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ba9e14_3f1d1789",
+        "filename": "cv/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T22:22:09Z",
+      "side": 1,
+      "message": "only auth-related subcommands.",
+      "parentUuid": "eac54986_2d035086",
       "range": {
         "startLine": 165,
         "startChar": 49,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b932e6ec_81536564",
+        "filename": "cv/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T22:22:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e6f45f5a_c2760389",
+      "range": {
+        "startLine": 166,
+        "startChar": 15,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0109818_6a9d4d82",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "246d234f_2399729f",
+        "filename": "cv/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T22:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0109818_6a9d4d82",
+      "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b56ba32_6e7625b5",
@@ -111,6 +195,24 @@
       "writtenOn": "2021-10-08T22:12:09Z",
       "side": 1,
       "message": "Nit, you could optinoally remove this line",
+      "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aab69e4_4c0d7a12",
+        "filename": "cv/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T22:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b56ba32_6e7625b5",
       "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +253,30 @@
       "writtenOn": "2021-10-08T22:19:42Z",
       "side": 1,
       "message": "oh, it\u0027s outdated now. Needs regen.",
+      "parentUuid": "a8f9fe27_ee7d2964",
+      "range": {
+        "startLine": 205,
+        "startChar": 7,
+        "endLine": 205,
+        "endChar": 50
+      },
+      "revId": "8400a6a14016ad0ce99b99f8b9b1672397ba348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd8c2de_e7fea1e7",
+        "filename": "cv/api/config/v2/cq.pb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-08T22:22:09Z",
+      "side": 1,
+      "message": "Fixed. (forgot to regen protos.)",
       "parentUuid": "a8f9fe27_ee7d2964",
       "range": {
         "startLine": 205,
