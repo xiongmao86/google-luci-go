@@ -316,15 +316,20 @@ func (a *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.Con
 		return nil, errors.Annotate(err, "failed to load CLs").Tag(transient.Tag).Err()
 	}
 
-	var opts *run.Options
+	var opts *changelist.Options
 	for i, cl := range cls {
 		exp, act := combo.all[i].pcl.GetEversion(), int64(cl.EVersion)
 		if exp != act {
 			return nil, errors.Annotate(itriager.ErrOutdatedPMState, "CL %d EVersion changed %d => %d", cl.ID, exp, act).Err()
 		}
 		ci := cl.Snapshot.GetGerrit().GetInfo()
-		msg := ci.GetRevisions()[ci.GetCurrentRevision()].GetCommit().GetMessage()
-		opts = run.MergeOptions(opts, run.ExtractOptions(msg))
+		o := cl.Snapshot.GetOptions()
+		if o == nil {
+			// TODO(tandrii): remove this once all CLs have extracted the options.
+			msg := ci.GetRevisions()[ci.GetCurrentRevision()].GetCommit().GetMessage()
+			o = changelist.ExtractOptions(msg)
+		}
+		opts = changelist.MergeOptions(opts, o)
 	}
 
 	// Run's owner is whoever owns the latest triggered CL.

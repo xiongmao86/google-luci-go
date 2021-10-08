@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package run
+package changelist
 
 import (
 	"fmt"
@@ -21,7 +21,7 @@ import (
 	"go.chromium.org/luci/common/git/footer"
 )
 
-// ExtractOptions computes the Run Options from 1 CL description.
+// ExtractOptions computes the Options from a CL description.
 func ExtractOptions(clDescription string) *Options {
 	modern := footer.ParseMessage(clDescription)
 	legacy := footer.ParseLegacyMetadata(clDescription)
@@ -77,7 +77,7 @@ func ExtractOptions(clDescription string) *Options {
 	return o
 }
 
-// MergeOptions merges two Run Options.
+// MergeOptions merges two CL Options.
 //
 // Does not modify the passed object, but may return either of them.
 func MergeOptions(a, b *Options) *Options {

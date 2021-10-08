@@ -24,6 +24,7 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/common/tree"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
@@ -91,7 +92,7 @@ func (rs *RunState) DeepCopy() *RunState {
 			EndTime:             rs.EndTime,
 			Owner:               rs.Owner,
 			ConfigGroupID:       rs.ConfigGroupID,
-			Options:             proto.Clone(rs.Options).(*run.Options),
+			Options:             proto.Clone(rs.Options).(*changelist.Options),
 			Submission:          proto.Clone(rs.Submission).(*run.Submission),
 			Tryjobs:             proto.Clone(rs.Tryjobs).(*run.Tryjobs),
 			OngoingLongOps:      proto.Clone(rs.OngoingLongOps).(*run.OngoingLongOps),
