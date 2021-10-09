@@ -16,6 +16,24 @@
       "message": "We\u0027ll eventually remove both the flag and the code right?",
       "revId": "fe49b77fc41e805f1b9b6799fe787d649cf43e99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d947c4_de02a14c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-09T01:24:05Z",
+      "side": 1,
+      "message": "Yes. This is a horror hack that doesn\u0027t deserve to live long.",
+      "parentUuid": "e74c0069_9cc1cd5a",
+      "revId": "fe49b77fc41e805f1b9b6799fe787d649cf43e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
