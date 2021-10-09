@@ -22,6 +22,30 @@
       },
       "revId": "459fb205e6965010c4933d307fbf5850ae1f79e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec1fb94_5a39cddd",
+        "filename": "cv/internal/run/impl/handler/longop_completed.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-09T15:27:04Z",
+      "side": 1,
+      "message": "Yeah, done: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3214720/\n\nIt\u0027s also easier to document in RunLog.",
+      "parentUuid": "83e497c0_68a42160",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "459fb205e6965010c4933d307fbf5850ae1f79e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
