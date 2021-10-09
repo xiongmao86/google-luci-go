@@ -129,9 +129,20 @@ message CQDFinished {
 }
 
 message LongOpCompleted {
+  // Next tag: 4.
+
+  // Long Operation ID.
   string operation_id = 1;
+
   // Cancelled is true if the LongOp detected that it was cancelled by the Run
   // Manager and thus stopped working.
   bool cancelled = 2;
-  // TODO(crbug/1240786): add fields if necessary.
+
+  message PostStartMessage {
+    // CLIDs on which the message was posted.
+    repeated int64 posted = 1;
+    // Maps CLID to the permenant error.
+    map<int64, string> permanent_errors = 2;
+  }
+  PostStartMessage post_start_message  = 3;
 }
