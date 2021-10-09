@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "414c2036_d926d793",
+        "filename": "cv/internal/run/eventpb/events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-09T15:23:26Z",
+      "side": 1,
+      "message": "Yes! Done in a separate CL: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3214720",
+      "parentUuid": "40e87690_4e40a6a5",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 43
+      },
+      "revId": "32306366a29843b5f806f1dbaca68786ab211846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12c2a958_1743253a",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a669d7_f28632a5",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-09T15:23:26Z",
+      "side": 1,
+      "message": "I was thinking of clock drift + message timestamp potentially being time of request arrival to Gerrit backend, not when request is committed to Git-as-a-database.\n\nHowever, since we are already OK with dups, it\u0027s fine to be exact.",
+      "parentUuid": "12c2a958_1743253a",
+      "revId": "32306366a29843b5f806f1dbaca68786ab211846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c06ebef_0d21f831",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-10-09T03:29:00Z",
       "side": 1,
       "message": "can this be made private now?",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "32306366a29843b5f806f1dbaca68786ab211846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a505bc1b_48b59395",
+        "filename": "cv/internal/usertext/start.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-09T15:23:26Z",
+      "side": 1,
+      "message": "Ha, i also tried that, but it\u0027s also used to emit a message into a RunLog entry.",
+      "parentUuid": "6c06ebef_0d21f831",
       "range": {
         "startLine": 26,
         "startChar": 5,
