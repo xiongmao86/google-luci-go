@@ -16,6 +16,24 @@
       "message": "should this be a separate file to make copy-pasta updates easier? otherwise more things may sneak in between the copypasta\u0027d functions.",
       "revId": "251cddbb68045cdfd5f8a4b54032a330112fcdba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "594d86e7_fd9f4c11",
+        "filename": "lucicfg/protos.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-09T21:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f69a8f6_2de60021",
+      "revId": "251cddbb68045cdfd5f8a4b54032a330112fcdba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
