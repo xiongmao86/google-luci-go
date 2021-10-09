@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e87690_4e40a6a5",
+        "filename": "cv/internal/run/eventpb/events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-09T03:29:00Z",
+      "side": 1,
+      "message": "should the enclose this in a one_of since the request only specify one type of the work.",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 43
+      },
+      "revId": "32306366a29843b5f806f1dbaca68786ab211846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c2a958_1743253a",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-09T03:29:00Z",
+      "side": 1,
+      "message": "why cutoff is before trigger time? isn\u0027t start message strictly posted after trigger time?",
+      "revId": "32306366a29843b5f806f1dbaca68786ab211846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c06ebef_0d21f831",
+        "filename": "cv/internal/usertext/start.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-09T03:29:00Z",
+      "side": 1,
+      "message": "can this be made private now?",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "32306366a29843b5f806f1dbaca68786ab211846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
