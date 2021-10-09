@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e497c0_68a42160",
+        "filename": "cv/internal/run/impl/handler/longop_completed.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-09T03:40:22Z",
+      "side": 1,
+      "message": "Do you think it\u0027ll be better to make expired an explicit property in LongOpCompleted instead of assigning nil a special meaning? It could be a enum as well though i.e.\n\n```\nenum State {\n  cancelled \u003d 1;\n  expired \u003d 2;\n}\n```\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/longop.go;l\u003d82;drc\u003d3c613ac507fbec8d53b909a28627405154ae6ee2",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "459fb205e6965010c4933d307fbf5850ae1f79e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
