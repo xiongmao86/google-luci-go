@@ -34,6 +34,8 @@ message Definition {
     Buildbucket buildbucket = 1;
   }
 
+  repeated Definition children = 2;
+
   message Buildbucket {
     string host = 1;
     buildbucket.v2.BuilderID builder = 2;

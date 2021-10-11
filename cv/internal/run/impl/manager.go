@@ -47,6 +47,7 @@ import (
 	"go.chromium.org/luci/cv/internal/run/impl/longops"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/pubsub"
+	"go.chromium.org/luci/cv/internal/tryjob"
 )
 
 // maxEventsPerBatch limits the number of incoming events the PM will process at
@@ -60,11 +61,12 @@ const maxEventsPerBatch = 10000
 //
 // It decides starting, cancelation, submission etc. for Runs.
 type RunManager struct {
-	runNotifier  *run.Notifier
-	pmNotifier   *prjmanager.Notifier
-	tqDispatcher *tq.Dispatcher
-	gFactory     gerrit.Factory
-	handler      handler.Handler
+	runNotifier           *run.Notifier
+	pmNotifier            *prjmanager.Notifier
+	tqDispatcher          *tq.Dispatcher
+	gFactory              gerrit.Factory
+	handler               handler.Handler
+	tryjobsExecutorRunner *tryjob.ExecutorRunner
 
 	testDoLongOperationWithDeadline func(context.Context, *longops.Base) (*eventpb.LongOpCompleted, error)
 }
@@ -79,12 +81,14 @@ func New(
 	tc tree.Client,
 	bqc bq.Client,
 	env *common.Env,
+	te *tryjob.ExecutorRunner,
 ) *RunManager {
 	rm := &RunManager{
-		runNotifier:  n,
-		pmNotifier:   pm,
-		tqDispatcher: n.TasksBinding.TQDispatcher,
-		gFactory:     g,
+		runNotifier:           n,
+		pmNotifier:            pm,
+		tqDispatcher:          n.TasksBinding.TQDispatcher,
+		gFactory:              g,
+		tryjobsExecutorRunner: te,
 		handler: &handler.Impl{
 			PM:         pm,
 			RM:         n,
