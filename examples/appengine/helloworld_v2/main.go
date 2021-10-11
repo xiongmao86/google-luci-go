@@ -172,7 +172,7 @@ func main() {
 					"User":        auth.CurrentUser(ctx),
 					"LoginURL":    loginURL,
 					"LogoutURL":   logoutURL,
-					"GTagSnippet": analytics.GTagSnippet(ctx),
+					"GTagSnippet": analytics.CachedSnippet(ctx),
 				}, nil
 			},
 		}
