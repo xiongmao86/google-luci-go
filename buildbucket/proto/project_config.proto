@@ -76,7 +76,7 @@ message AclSet {
 // a user that has permissions to schedule a build to the bucket, can override
 // this config.
 //
-// Next tag: 34.
+// Next tag: 35.
 message Builder {
   reserved 8;  // cipd_packages
   reserved 11; // build_numbers of the old format.
@@ -209,6 +209,14 @@ message Builder {
     // backend.
     // TODO(crbug.com/1042991): Move priority, wait_for_capacity, etc. here.
     string config_json = 2;
+  }
+
+  // TreeCloser-sepecifc information for a builder.
+  message TreeCloser {
+    // Name of the tree closer.
+    string name = 1;
+    // Host of the Tree Status app.
+    string host = 2;
   }
 
   // Name of the builder or builder mixin.
@@ -608,6 +616,9 @@ message Builder {
   // Description that helps users understand the purpose of the builder, in
   // HTML.
   string description_html = 30;
+
+  // A list of TreeClosers that will receive notifications from this builder.
+  repeated TreeCloser tree_closers = 34;
 }
 
 // Configuration of buildbucket-swarming integration for one bucket.
