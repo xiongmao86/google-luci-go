@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f9be1ad_718926f6",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-11T22:00:28Z",
+      "side": 1,
+      "message": "GetBuildbucket()? Pointer field \"Proto\" could be nil (in theory).",
+      "range": {
+        "startLine": 105,
+        "startChar": 13,
+        "endLine": 105,
+        "endChar": 24
+      },
+      "revId": "ec0a2657f1ea49104217babbffa5c5a1706ce161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac2a213_4f523f13",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-11T22:00:28Z",
+      "side": 1,
+      "message": "** in comment too. And L322.",
+      "revId": "ec0a2657f1ea49104217babbffa5c5a1706ce161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
