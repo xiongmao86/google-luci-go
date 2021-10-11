@@ -118,6 +118,30 @@
       },
       "revId": "e54182d7aeb55667ff87bd99568da50322330160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f4048e_9aa0249c",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-11T23:02:56Z",
+      "side": 1,
+      "message": "Actually on second thought I do prefer MinExcl and MaxExcl, because this is similar to CLQueryBuilder but in CLQueryBuilder the min and max are actually inclusive",
+      "parentUuid": "916189da_abb0687f",
+      "range": {
+        "startLine": 148,
+        "startChar": 58,
+        "endLine": 148,
+        "endChar": 65
+      },
+      "revId": "e54182d7aeb55667ff87bd99568da50322330160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
