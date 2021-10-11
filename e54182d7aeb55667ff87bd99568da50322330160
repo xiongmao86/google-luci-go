@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d757cf76_ff0dac68",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-11T19:17:47Z",
+      "side": 1,
+      "message": "Nit, I would interpret \"max\" and \"min\" to be inclusive, so Runs with an equal RunID would match.\n\nI think the way that it\u0027s implemented below (with q.Lt, q.Gt) matches the comment, but doesn\u0027t match exactly what I\u0027d expect based on the names \"max\" and \"min\".",
+      "range": {
+        "startLine": 148,
+        "startChar": 58,
+        "endLine": 148,
+        "endChar": 65
+      },
+      "revId": "e54182d7aeb55667ff87bd99568da50322330160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
