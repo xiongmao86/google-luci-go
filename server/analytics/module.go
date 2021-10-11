@@ -17,6 +17,7 @@ package analytics
 import (
 	"context"
 	"flag"
+	"html/template"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/module"
@@ -73,10 +74,22 @@ var ctxKey = "go.chromium.org/luci/server/analytics/ctxKey"
 // Initialize is part of module.Module interface.
 func (m *analyticsModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
 	if m.opts.AnalyticsID != "" {
-		if !rGA4Allowed.MatchString(m.opts.AnalyticsID) {
-			return ctx, errors.Reason("given --analytics-id %q is not a measurement ID (should be like G-XXXXXX)", m.opts.AnalyticsID).Err()
+		if rGA4Allowed.MatchString(m.opts.AnalyticsID) {
+			return context.WithValue(ctx, &ctxKey, makeGTagSnippet(m.opts.AnalyticsID)), nil
+
 		}
-		return context.WithValue(ctx, &ctxKey, makeGTagSnippet(m.opts.AnalyticsID)), nil
+		if rAllowed.MatchString(m.opts.AnalyticsID) {
+			return context.WithValue(ctx, &ctxKey, makeUASnippet(m.opts.AnalyticsID)), nil
+		}
+		return ctx, errors.Reason("given --analytics-id %q is not a measurement ID (like G-XXXXXX) or a tracking ID (like UA-XXXXX)", m.opts.AnalyticsID).Err()
+
 	}
 	return ctx, nil
+}
+
+// CachedSnippet gets the cached analytics.js or gtag.js snippet from ctx,
+// depending on the analytics ID passed in the command line.
+func CachedSnippet(ctx context.Context) template.HTML {
+	v, _ := ctx.Value(&ctxKey).(template.HTML)
+	return v
 }
