@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71968792_e8991b02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-11T23:01:36Z",
+      "side": 1,
+      "message": "LGTM (one minor typo)",
+      "revId": "8364cfef872e2ec5f29a69d10e3681dbbf79b17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a6488c_632cdc7a",
+        "filename": "cv/internal/run/load.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-11T23:01:36Z",
+      "side": 1,
+      "message": "if",
+      "range": {
+        "startLine": 145,
+        "startChar": 18,
+        "endLine": 145,
+        "endChar": 20
+      },
+      "revId": "8364cfef872e2ec5f29a69d10e3681dbbf79b17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04a8dc93_6c1450e0",
