@@ -166,6 +166,30 @@
       },
       "revId": "e54182d7aeb55667ff87bd99568da50322330160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ccc4aa5_8128fffd",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-11T23:11:01Z",
+      "side": 1,
+      "message": "\u003e CLQueryBuilder the min and max are actually inclusive\n\nWait, that\u0027s not true. If it\u0027s true, that\u0027s a bug. Why do you think so?",
+      "parentUuid": "98bcd8b7_7a3ccc22",
+      "range": {
+        "startLine": 148,
+        "startChar": 58,
+        "endLine": 148,
+        "endChar": 65
+      },
+      "revId": "e54182d7aeb55667ff87bd99568da50322330160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
