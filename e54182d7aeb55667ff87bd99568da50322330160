@@ -22,6 +22,30 @@
       },
       "revId": "e54182d7aeb55667ff87bd99568da50322330160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc94e09_1077f62a",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-11T20:45:14Z",
+      "side": 1,
+      "message": "Note, I think min is used as a cursor start value in the next CL.\n\nAnyway if it\u0027s easier to have exclusive bounds, I think it\u0027s OK to keep \"min\" and \"max\" since there are no obviously better names (start and end could be considered, but are basically the same).",
+      "parentUuid": "d757cf76_ff0dac68",
+      "range": {
+        "startLine": 148,
+        "startChar": 58,
+        "endLine": 148,
+        "endChar": 65
+      },
+      "revId": "e54182d7aeb55667ff87bd99568da50322330160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
