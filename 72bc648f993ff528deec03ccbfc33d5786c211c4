@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fd1fd5_895ae066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-11T22:41:52Z",
+      "side": 1,
+      "message": "LGTM % nits.",
+      "revId": "72bc648f993ff528deec03ccbfc33d5786c211c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48f353d_1ccfda70",
+        "filename": "examples/appengine/helloworld_v2/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-11T22:41:52Z",
+      "side": 1,
+      "message": "nit: can you change this s.t. it\u0027s just GoogleAnalyticsSnippet?\n\nsince it\u0027s now agnostic, not just gtag. Also, it should be easier to find via code search.",
+      "range": {
+        "startLine": 175,
+        "startChar": 6,
+        "endLine": 175,
+        "endChar": 17
+      },
+      "revId": "72bc648f993ff528deec03ccbfc33d5786c211c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14bbef03_de9ea4a7",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-11T22:41:52Z",
+      "side": 1,
+      "message": "nit: this feels like it returns a javascript file, but I think it actually returns a the contents of a script to be emebedded in HTML of the generated page.",
+      "range": {
+        "startLine": 88,
+        "startChar": 27,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "72bc648f993ff528deec03ccbfc33d5786c211c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ca1182_55b42e01",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-11T22:41:52Z",
+      "side": 1,
+      "message": "nit: returns",
+      "range": {
+        "startLine": 88,
+        "startChar": 11,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "72bc648f993ff528deec03ccbfc33d5786c211c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

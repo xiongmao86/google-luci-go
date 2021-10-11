@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fb8fac_a49da593",
+        "filename": "server/analytics/deprecated.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-11T22:41:52Z",
+      "side": 1,
+      "message": "please test it also in infra/infra and at least codesearch for infra internal. There are few more Go apps there.",
+      "parentUuid": "930d2d64_a06bd786",
+      "revId": "96fcf59c2b9ed6b6743cfe3cc97dfe14eb383870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b6466b4_d134fcb9",
