@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb3326c_f82b1e2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-11T19:06:21Z",
+      "side": 1,
+      "message": "This change looks great % I don\u0027t know if `analytics-id` needs to be configured other yaml like Andrii did for root-secret.",
+      "revId": "9d3da8b4dfba15755bd10c53bfb0e5e401494279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9718018a_c4225c2e",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-11T19:06:21Z",
+      "side": 1,
+      "message": "nit-nit: switch is probably clearer.\n\n```\nswtich analyticsID:\u003d m.opts.AnalyticsID; {\ncase analyticsID \u003d\u003d \"\":\n  return ctx, nil\ncase rGA4Allowed.MatchString(analyticsID):\n  return ...\ncase rAllowed.MatchString(analyticsID):\n  return ...\ndefault:\n  return ctx, errors.Reason(\"given --analytics-id %q is not a measurement ID (like G-XXXXXX) or a tracking ID (like UA-XXXXX)\", analyticsID).Err() \n}\n\n```",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "9d3da8b4dfba15755bd10c53bfb0e5e401494279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5801f9e5_f9989859",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-11T19:06:21Z",
+      "side": 1,
+      "message": "WDYT of name it just `Snippet` as I don\u0027t think users need to be aware of that this provided Snippet is cached when using this module. The existing Snippet can be deleted because it looks like milo is the only user left.",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 18
+      },
+      "revId": "9d3da8b4dfba15755bd10c53bfb0e5e401494279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
