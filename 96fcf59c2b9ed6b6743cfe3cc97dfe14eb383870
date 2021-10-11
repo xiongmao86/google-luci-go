@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b678a2_0a1d0278",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-11T20:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7991fe9d_a5b74a3a",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "96fcf59c2b9ed6b6743cfe3cc97dfe14eb383870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4619a185_9b4f9c11",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "930d2d64_a06bd786",
+        "filename": "server/analytics/deprecated.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-11T20:00:23Z",
+      "side": 1,
+      "message": "Done. Removed, passes go test go.chromium.org/luci/...",
+      "parentUuid": "4619a185_9b4f9c11",
+      "revId": "96fcf59c2b9ed6b6743cfe3cc97dfe14eb383870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b6466b4_d134fcb9",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-10-11T19:37:15Z",
       "side": 1,
       "message": "\u003d\u003d",
+      "range": {
+        "startLine": 77,
+        "startChar": 25,
+        "endLine": 77,
+        "endChar": 27
+      },
+      "revId": "96fcf59c2b9ed6b6743cfe3cc97dfe14eb383870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4072ba90_0329e876",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-11T20:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b6466b4_d134fcb9",
       "range": {
         "startLine": 77,
         "startChar": 25,
