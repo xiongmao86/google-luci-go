@@ -310,7 +310,8 @@ func (t *Test) LoadRun(ctx context.Context, id common.RunID) *run.Run {
 
 // LoadRunsOf loads all Runs of a project from Datastore.
 func (t *Test) LoadRunsOf(ctx context.Context, lProject string) []*run.Run {
-	runs, err := run.ProjectQueryBuilder{Project: lProject}.LoadRuns(ctx)
+	q := run.ProjectQueryBuilder{Project: lProject}
+	runs, err := run.LoadRunsFromKeysQuery(q).DoIgnoreNotFound(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -323,7 +324,8 @@ func (t *Test) LoadGerritRuns(ctx context.Context, gHost string, gChange int64) 
 	if cl == nil {
 		return nil
 	}
-	runs, err := run.CLQueryBuilder{CLID: cl.ID}.LoadRuns(ctx)
+	q := run.CLQueryBuilder{CLID: cl.ID}
+	runs, err := run.LoadRunsFromKeysQuery(q).DoIgnoreNotFound(ctx)
 	if err != nil {
 		panic(err)
 	}
