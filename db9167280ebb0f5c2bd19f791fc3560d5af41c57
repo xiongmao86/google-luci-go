@@ -16,6 +16,23 @@
       "message": "Hi all,\nI\u0027m proposing the following change so Milo can display tree-closing info on the console page.\nSee https://crbug.com/679234#c24 for details.",
       "revId": "db9167280ebb0f5c2bd19f791fc3560d5af41c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a104f001_8cb96b4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-11T23:58:50Z",
+      "side": 1,
+      "message": "Personally, i\u0027m not convinced BB should be aware of this formally, but it\u0027s the opinion of Chan and Robbie that matters more now.",
+      "revId": "db9167280ebb0f5c2bd19f791fc3560d5af41c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
