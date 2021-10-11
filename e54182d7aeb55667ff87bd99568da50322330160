@@ -190,6 +190,30 @@
       },
       "revId": "e54182d7aeb55667ff87bd99568da50322330160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321549bb_1d28c544",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-11T23:39:55Z",
+      "side": 1,
+      "message": "I\u0027m still eager to know the answer, but wrt renaming Max to MaxExcl: ptal https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3215987",
+      "parentUuid": "1ccc4aa5_8128fffd",
+      "range": {
+        "startLine": 148,
+        "startChar": 58,
+        "endLine": 148,
+        "endChar": 65
+      },
+      "revId": "e54182d7aeb55667ff87bd99568da50322330160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
