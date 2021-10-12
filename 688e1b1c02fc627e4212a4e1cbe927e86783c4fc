@@ -22,6 +22,30 @@
       },
       "revId": "688e1b1c02fc627e4212a4e1cbe927e86783c4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee990018_052525be",
+        "filename": "cv/internal/userhtml/cl_submission.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-12T18:33:12Z",
+      "side": 1,
+      "message": "this is to shut up the various linters, which I presume is why Roberto did \"if .. {panic}\" boilerplate in the first place.\n\nI personally don\u0027t care much.",
+      "parentUuid": "3054d676_7ca3a114",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 9
+      },
+      "revId": "688e1b1c02fc627e4212a4e1cbe927e86783c4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
