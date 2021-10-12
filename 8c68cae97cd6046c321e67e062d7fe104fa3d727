@@ -62,6 +62,54 @@
       },
       "revId": "8c68cae97cd6046c321e67e062d7fe104fa3d727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15993a1_473f68c6",
+        "filename": "cv/appengine/templates/includes/base.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-12T23:53:52Z",
+      "side": 1,
+      "message": "👍\n\nheh, when I started, I had to fight with IE, so I used this from memory...\n\nBtw, here is pretty authoritative source https://mathiasbynens.be/notes/rel-shortcut-icon",
+      "parentUuid": "da26351a_83a62dd3",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "8c68cae97cd6046c321e67e062d7fe104fa3d727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "201f621f_3cb91817",
+        "filename": "cv/appengine/templates/includes/base.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-12T23:53:52Z",
+      "side": 1,
+      "message": "oops, I forgot it. Thanks!",
+      "parentUuid": "bd54f8bc_dfc1a021",
+      "range": {
+        "startLine": 9,
+        "startChar": 52,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "8c68cae97cd6046c321e67e062d7fe104fa3d727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
