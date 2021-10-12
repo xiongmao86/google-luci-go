@@ -42,9 +42,17 @@ func TestCLQueryBuilder(t *testing.T) {
 			}
 
 			// Check that loading Runs returns the same values in the same order.
-			runs, err := qb.LoadRuns(ctx)
+			runs, lastID, err := qb.LoadRuns(ctx)
 			So(err, ShouldBeNil)
 			So(idsOf(runs), ShouldResemble, out)
+
+			// Check that lastID satisfies properties of a page token.
+			if l := len(keys); l == 0 {
+				// Query has been exhausted.
+				So(lastID, ShouldResemble, common.RunID(""))
+			} else {
+				So(lastID, ShouldResemble, common.RunID(keys[l-1].StringID()))
+			}
 
 			return out
 		}
@@ -168,9 +176,17 @@ func TestProjectQueryBuilder(t *testing.T) {
 			}
 
 			// Check that loading Runs returns the same values in the same order.
-			runs, err := qb.LoadRuns(ctx)
+			runs, lastID, err := qb.LoadRuns(ctx)
 			So(err, ShouldBeNil)
 			So(idsOf(runs), ShouldResemble, out)
+
+			// Check that lastID satisfies properties of a page token.
+			if l := len(keys); l == 0 {
+				// Query has been exhausted.
+				So(lastID, ShouldResemble, common.RunID(""))
+			} else {
+				So(lastID, ShouldResemble, common.RunID(keys[l-1].StringID()))
+			}
 
 			return out
 		}

@@ -140,8 +140,14 @@ func (b CLQueryBuilder) GetAllRunKeys(ctx context.Context) ([]*datastore.Key, er
 	return keys, nil
 }
 
-// LoadRuns loads satisfying Runs from Datastore.
-func (b CLQueryBuilder) LoadRuns(ctx context.Context, checkers ...LoadRunChecker) ([]*Run, error) {
+// LoadRuns returns matched Runs and the ID of the last Run returned by
+// the Datastore query.
+//
+// The purpose of the last Run ID is to construct a page token.
+// The last Run ID can be empty if the Datatore query didn't match any Runs.
+// WARNING: the last Run ID may not actually be in the returned list of Runs,
+// possibly due to user lacking ACLs (if LoadRunChecker is given).
+func (b CLQueryBuilder) LoadRuns(ctx context.Context, checkers ...LoadRunChecker) ([]*Run, common.RunID, error) {
 	return loadRunsFromQuery(ctx, b, checkers...)
 }
 
@@ -290,8 +296,14 @@ func (b ProjectQueryBuilder) GetAllRunKeys(ctx context.Context) ([]*datastore.Ke
 	return keys, err
 }
 
-// LoadRuns loads satisfying Runs from Datastore.
-func (b ProjectQueryBuilder) LoadRuns(ctx context.Context, checkers ...LoadRunChecker) ([]*Run, error) {
+// LoadRuns returns matched Runs and the ID of the last Run returned by
+// the Datastore query.
+//
+// The purpose of the last Run ID is to construct a page token.
+// The last Run ID can be empty if the Datatore query didn't match any Runs.
+// WARNING: the last Run ID may not actually be in the returned list of Runs,
+// possibly due to user lacking ACLs (if LoadRunChecker is given).
+func (b ProjectQueryBuilder) LoadRuns(ctx context.Context, checkers ...LoadRunChecker) ([]*Run, common.RunID, error) {
 	return loadRunsFromQuery(ctx, b, checkers...)
 }
 
@@ -311,15 +323,29 @@ type runKeysQuery interface {
 	isSatisfied(r *Run) bool
 }
 
-func loadRunsFromQuery(ctx context.Context, q runKeysQuery, checkers ...LoadRunChecker) ([]*Run, error) {
+// loadRunsFromQuery returns matched Runs and the ID of the last Run returned by
+// the Datastore query.
+//
+// The purpose of the last Run ID is to construct a page token.
+// The last Run ID can be empty if the Datatore query didn't match any Runs.
+// WARNING: the last Run ID may not actually be in the returned list of Runs,
+// possibly due to user lacking ACLs (if LoadRunChecker is given).
+func loadRunsFromQuery(ctx context.Context, q runKeysQuery, checkers ...LoadRunChecker) ([]*Run, common.RunID, error) {
 	if l := len(checkers); l > 1 {
 		panic(fmt.Errorf("at most 1 LoadRunChecker allowed, %d given", l))
 	}
 
 	keys, err := q.GetAllRunKeys(ctx)
-	if err != nil {
-		return nil, err
+	var lastID common.RunID
+	switch {
+	case err != nil:
+		return nil, "", err
+	case len(keys) == 0:
+		return nil, "", nil
+	default:
+		lastID = common.RunID(keys[len(keys)-1].StringID())
 	}
+
 	loader := LoadRunsFromKeys(keys...)
 	if len(checkers) == 1 {
 		loader = loader.Checker(checkers[0])
@@ -328,9 +354,9 @@ func loadRunsFromQuery(ctx context.Context, q runKeysQuery, checkers ...LoadRunC
 	runs, err := loader.DoIgnoreNotFound(ctx)
 	switch {
 	case err != nil:
-		return nil, err
+		return nil, "", err
 	case len(runs) == 0:
-		return nil, nil
+		return nil, lastID, nil
 	}
 
 	// Even for queries which can do everything using native Datastore query,
@@ -344,5 +370,5 @@ func loadRunsFromQuery(ctx context.Context, q runKeysQuery, checkers ...LoadRunC
 			out = append(out, r)
 		}
 	}
-	return out, nil
+	return out, lastID, nil
 }
