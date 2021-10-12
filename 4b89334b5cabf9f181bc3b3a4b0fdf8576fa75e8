@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba378798_1c7e6faf",
+        "filename": "server/analytics/module.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-12T19:59:29Z",
+      "side": 1,
+      "message": "1. `ctx` isn\u0027t relevant. Unfortunately, there is no other way to provide it for now than via ctx, but for practical purposes it\u0027s ~global const throughout process lifetime.\n\n2. Initializae() also not relevant.\n\n3. Module can be configured via cmd but also directly via Golang Options (e.g. inside main.go).\n\n4. nit-nit: prefer to keep the first sentence short in docs.\n\n\nSo, how about:\n\n// Snippet returns the analytics snippet to be inserted into the page\u0027s source as is.\n//\n// Depending on the kind of the AnalyticsID configured (see module\u0027s Options):\n//\n//  * format UA-XXXXX,\n//    documented at ...\n//    will embed loading of \"analytics.js\"\n//  * format G-XXXXXX-YY\n//    documented at \n//    will embed loading of \"gtag.js\"\n//\n// If the AnalyticsID isn\u0027t configured, this will return an empty ...",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 80
+      },
+      "revId": "4b89334b5cabf9f181bc3b3a4b0fdf8576fa75e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
