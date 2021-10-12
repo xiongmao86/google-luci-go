@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec87ff60_b26d589f",
+        "filename": "cv/api/migration/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-12T23:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad8eaa90_02216136",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "b8137df970360eb0a0514427b532312fb4a35e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad21beb4_cac5bec0",
@@ -94,6 +118,30 @@
       "writtenOn": "2021-10-12T23:10:52Z",
       "side": 1,
       "message": "CV status?",
+      "range": {
+        "startLine": 62,
+        "startChar": 29,
+        "endLine": 62,
+        "endChar": 38
+      },
+      "revId": "b8137df970360eb0a0514427b532312fb4a35e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d0028b_d11b4050",
+        "filename": "cv/api/migration/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-12T23:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad21beb4_cac5bec0",
       "range": {
         "startLine": 62,
         "startChar": 29,
