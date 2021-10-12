@@ -265,3 +265,9 @@ This may happen in rare circumstances such as moving a Gerrit Change to a new br
 
 Please re-trigger the CQ if neccessary.
 `)
+
+var tmplReusedTrigger = tmplMust(`
+{{CQ_OR_CV}} won't start a full run for the CL because it has a Commit: false footer.
+
+This CL description footer is used to prevent accidental submission of a CL. You may try a dry run. If you want to actually submit the CL, you will need to remove this footer first.
+`)
