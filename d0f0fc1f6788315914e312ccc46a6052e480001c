@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71221a17_d6b0e978",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-12T16:59:43Z",
+      "side": 1,
+      "message": "should check if it\u0027s a 13 digit number as well.",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 2
+      },
+      "revId": "d0f0fc1f6788315914e312ccc46a6052e480001c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3667fbe_04c8e11a",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-12T16:59:43Z",
+      "side": 1,
+      "message": "check if it\u0027s a integer",
+      "range": {
+        "startLine": 140,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 2
+      },
+      "revId": "d0f0fc1f6788315914e312ccc46a6052e480001c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec80bc3c_5443e5e2",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-12T16:59:43Z",
+      "side": 1,
+      "message": "check if it\u0027s a valid hex digest (within valid character set)?",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 2
+      },
+      "revId": "d0f0fc1f6788315914e312ccc46a6052e480001c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
