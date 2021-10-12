@@ -214,6 +214,30 @@
       },
       "revId": "e54182d7aeb55667ff87bd99568da50322330160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "313431e6_05b5828e",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-12T17:37:32Z",
+      "side": 1,
+      "message": "Oops, I misread it.\n\nI was reading this:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/query.go;l\u003d59?q\u003dCLQueryBuilder\u0026ss\u003dchromium\n\nAnd I saw \u003c\u003d and \u003e\u003d but didn\u0027t realize when I was reading that those are the \"return false\" cases.",
+      "parentUuid": "321549bb_1d28c544",
+      "range": {
+        "startLine": 148,
+        "startChar": 58,
+        "endLine": 148,
+        "endChar": 65
+      },
+      "revId": "e54182d7aeb55667ff87bd99568da50322330160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
