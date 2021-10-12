@@ -58,6 +58,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8055810d_70e57e97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-12T23:45:48Z",
+      "side": 1,
+      "message": "Yeah, https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3217404",
+      "parentUuid": "b14b7a11_12065226",
+      "revId": "b8137df970360eb0a0514427b532312fb4a35e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad8eaa90_02216136",
