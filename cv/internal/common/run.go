@@ -121,6 +121,30 @@ func (id RunID) AttemptKey() string {
 	return string(id[i+1:])
 }
 
+// Validate returns an error if Run ID is not valid.
+func (id RunID) Validate() error {
+	s := string(id)
+	i := strings.IndexRune(s, '/')
+	if i < 1 {
+		return errors.Reason("malformed RunID %q: lacks LUCI project", id).Err()
+	}
+	s = s[i+1:]
+	i = strings.IndexRune(s, '-')
+	if i < 1 {
+		return errors.Reason("malformed RunID %q: lacks InverseTS part", id).Err()
+	}
+	s = s[i+1:]
+	i = strings.IndexRune(s, '-')
+	if i < 1 {
+		return errors.Reason("malformed RunID %q: lacks version", id).Err()
+	}
+	s = s[i+1:]
+	if len(s) == 0 {
+		return errors.Reason("malformed RunID %q: lacks digest", id).Err()
+	}
+	return nil
+}
+
 // RunIDs is a convenience type to facilitate handling of run RunIDs.
 type RunIDs []RunID
 
