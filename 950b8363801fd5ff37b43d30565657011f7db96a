@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "950b8363801fd5ff37b43d30565657011f7db96a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "790a8aa6_d329057a",
+        "filename": "cv/internal/run/impl/handler/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-12T13:00:23Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "950b8363801fd5ff37b43d30565657011f7db96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
