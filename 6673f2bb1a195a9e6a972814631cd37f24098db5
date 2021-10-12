@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "6673f2bb1a195a9e6a972814631cd37f24098db5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bcc4b73_e261120b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-12T14:18:48Z",
+      "side": 1,
+      "message": "👍 superb!",
+      "revId": "6673f2bb1a195a9e6a972814631cd37f24098db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443610f9_28bcf22e",
+        "filename": "cv/internal/run/impl/handler/cl_update_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-12T14:18:48Z",
+      "side": 1,
+      "message": "LUCI",
+      "range": {
+        "startLine": 195,
+        "startChar": 110,
+        "endLine": 195,
+        "endChar": 111
+      },
+      "revId": "6673f2bb1a195a9e6a972814631cd37f24098db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
