@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d3bfff_c405e35c",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-12T19:31:49Z",
+      "side": 1,
+      "message": "added comment instead: validate() purpose is to \"... it means all other methods on RunID will work fine instead of panicking,\"",
+      "parentUuid": "71221a17_d6b0e978",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 2
+      },
+      "revId": "d0f0fc1f6788315914e312ccc46a6052e480001c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3667fbe_04c8e11a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b881a9_340d91d1",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-12T19:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3667fbe_04c8e11a",
+      "range": {
+        "startLine": 140,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 2
+      },
+      "revId": "d0f0fc1f6788315914e312ccc46a6052e480001c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec80bc3c_5443e5e2",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-12T16:59:43Z",
       "side": 1,
       "message": "check if it\u0027s a valid hex digest (within valid character set)?",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 2
+      },
+      "revId": "d0f0fc1f6788315914e312ccc46a6052e480001c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6386267_1812f246",
+        "filename": "cv/internal/common/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-12T19:31:49Z",
+      "side": 1,
+      "message": "not important for the same reason as L135 above.",
+      "parentUuid": "ec80bc3c_5443e5e2",
       "range": {
         "startLine": 144,
         "startChar": 1,
