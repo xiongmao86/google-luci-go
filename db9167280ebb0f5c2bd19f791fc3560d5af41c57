@@ -50,6 +50,23 @@
       "message": "I think I need a lot more context on this... I\u0027ll ping in chat",
       "revId": "db9167280ebb0f5c2bd19f791fc3560d5af41c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dbf3f2b_65212b66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-12T05:40:18Z",
+      "side": 1,
+      "message": "Discussed in chat; Recommended adding fields to luci-milo.cfg and then updating lucicfg to populate those based on the existing luci.tree_closer rule; Will need to consider how to roll this out without causing config mismatching, but vadimsh is working on solving a related problem in lucicfg right now. I suspect if we wait for this for another month or so, there will be a nicely paved path for this.",
+      "revId": "db9167280ebb0f5c2bd19f791fc3560d5af41c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
