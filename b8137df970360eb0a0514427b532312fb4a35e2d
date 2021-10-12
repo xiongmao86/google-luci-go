@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "90aa4060_094bea88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-12T23:10:52Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "b8137df970360eb0a0514427b532312fb4a35e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46039960_f5bcc498",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +37,69 @@
       "writtenOn": "2021-10-12T22:41:23Z",
       "side": 1,
       "message": "+Quinten",
+      "revId": "b8137df970360eb0a0514427b532312fb4a35e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b14b7a11_12065226",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-12T23:10:52Z",
+      "side": 1,
+      "message": "shall we change the validation as well? follow up is okay\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/configs/validation/rules.go;l\u003d672-677;drc\u003d8520866fd565db11b86426d9e33a7363ffa772fa",
+      "revId": "b8137df970360eb0a0514427b532312fb4a35e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8eaa90_02216136",
+        "filename": "cv/api/migration/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-12T23:10:52Z",
+      "side": 1,
+      "message": "[deprecated\u003dtrue];",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "b8137df970360eb0a0514427b532312fb4a35e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad21beb4_cac5bec0",
+        "filename": "cv/api/migration/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-12T23:10:52Z",
+      "side": 1,
+      "message": "CV status?",
+      "range": {
+        "startLine": 62,
+        "startChar": 29,
+        "endLine": 62,
+        "endChar": 38
+      },
       "revId": "b8137df970360eb0a0514427b532312fb4a35e2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
