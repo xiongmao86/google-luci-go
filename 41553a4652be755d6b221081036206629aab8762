@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2312ece8_460d6cb4",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-13T18:05:58Z",
+      "side": 1,
+      "message": "nit: I\u0027d proto clone this in case ppl still hold the reference to the intialMigrationSettings and accidentally changed it.",
+      "range": {
+        "startLine": 194,
+        "startChar": 46,
+        "endLine": 194,
+        "endChar": 72
+      },
+      "revId": "41553a4652be755d6b221081036206629aab8762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
