@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d0ba17_24d30a5a",
+        "filename": "cv/internal/cvtesting/e2e/runs_without_verifiers_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-13T23:02:31Z",
+      "side": 1,
+      "message": "\u003e SA4000: identical expressions on the left and right side of the \u0027\u0026\u0026\u0027 operator\n\nHey, this is awesome!",
+      "parentUuid": "0b807fbe_04f08243",
+      "range": {
+        "startLine": 981,
+        "startChar": 0,
+        "endLine": 981,
+        "endChar": 0
+      },
+      "revId": "7a0e23c27a0a8e3dcd75ca6072ba6bd7a58f01ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
