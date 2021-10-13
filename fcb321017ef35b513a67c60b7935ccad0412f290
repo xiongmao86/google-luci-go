@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cce6261_ab9dd927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-13T23:05:02Z",
+      "side": 1,
+      "message": "Roberto, i\u0027m sitting on this CL because I\u0027m not yet convinced the current design proposal is the right way to go.\n\nMy suggestion is to define a bunch of other interfaces which we\u0027ll definitely need such as Requirement computation given Run \u0026 its config.",
+      "revId": "fcb321017ef35b513a67c60b7935ccad0412f290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
