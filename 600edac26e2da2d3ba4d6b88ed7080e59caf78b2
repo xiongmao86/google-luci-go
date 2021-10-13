@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ade26a_6d6d6d7f",
+        "filename": "common/proto/config/generate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-13T21:09:39Z",
+      "side": 1,
+      "message": "I\u0027ll add it there first once you review this CL. It is needed there for LUCI Config to be able to parse the text proto.\n\nI also vaguely recall something else is reading these protos... Milo maybe?.. Welp, yes: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/common/config.go;l\u003d537?q\u003dparseProjectACL%20lang:go\u0026sq\u003d\u0026ss\u003dchromium\n\nSo will need to deploy Milo too. Damn you, text protos.",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "600edac26e2da2d3ba4d6b88ed7080e59caf78b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
