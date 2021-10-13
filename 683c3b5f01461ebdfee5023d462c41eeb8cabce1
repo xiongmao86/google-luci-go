@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57699e2_b717d7a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-13T06:27:02Z",
+      "side": 1,
+      "message": "This won\u0027t work yet. We still need to update lucicfg and possibly some starlark files (there are only two projects currently using the BuildBugTemplate feature). But it doesn\u0027t hurt to land this either.\n",
+      "revId": "683c3b5f01461ebdfee5023d462c41eeb8cabce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
