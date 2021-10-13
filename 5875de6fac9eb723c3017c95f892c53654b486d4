@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2273aff_2bcf5d63",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-13T18:36:21Z",
+      "side": 1,
+      "message": "right, it\u0027ll be confusing for posting \"Failed to post the starting message\" on CLs that starting message is successfully posted.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "5875de6fac9eb723c3017c95f892c53654b486d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4924cdaa_1a395c00",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-13T18:36:21Z",
+      "side": 1,
+      "message": "nit: within",
+      "range": {
+        "startLine": 102,
+        "startChar": 33,
+        "endLine": 102,
+        "endChar": 39
+      },
+      "revId": "5875de6fac9eb723c3017c95f892c53654b486d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
