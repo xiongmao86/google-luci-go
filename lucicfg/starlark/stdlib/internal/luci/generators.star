@@ -657,6 +657,33 @@ def gen_milo_cfg(ctx):
             components = milo_node.props.monorail_components,
         )
 
+    # Get all the tree closers.
+    notifiables = graph.children(keys.project(), kinds.NOTIFIABLE) or []
+    tree_closers = [n for n in notifiables if n.props.kind == "luci.tree_closer"]
+    tree_closer_pbs = [
+        milo_pb.TreeCloser(
+            name = tc.props.name,
+            tree_status_host = tc.props.tree_status_host,
+            failed_step_regexp = tc.props.failed_step_regexp,
+            failed_step_regexp_exclude = tc.props.failed_step_regexp_exclude,
+        )
+        for tc in tree_closers
+    ]
+
+    # Get the mapping between builders and tree closers.
+    builder_tree_closers_map = {}
+    for n in tree_closers:
+        for ref in graph.children(n.key, kinds.BUILDER_REF):
+            builder = builder_ref.follow(ref, context_node = n)
+            builder_id = "%s/%s" % (builder.props.bucket, builder.props.name)
+            builder_tree_closers_map.setdefault(
+                builder_id,
+                milo_pb.Project.ListOfTreeClosers(
+                    tree_closer_names = [],
+                ),
+            )
+            builder_tree_closers_map[builder_id].tree_closer_names.append(n.props.name)
+
     milo = get_service("milo", "using views or setting Milo config")
     project_name = get_project().props.name
 
@@ -667,6 +694,8 @@ def gen_milo_cfg(ctx):
             _milo_console_pb(view, opts, project_name)
             for view in views
         ],
+        tree_closers = tree_closer_pbs,
+        builder_tree_closers = builder_tree_closers_map,
     ))
 
 def _milo_check_connections():
