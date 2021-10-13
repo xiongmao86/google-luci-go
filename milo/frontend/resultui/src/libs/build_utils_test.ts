@@ -20,6 +20,7 @@ import {
   getSafeUrlFromBuildset,
   getURLPathForBuilder,
   getURLPathForProject,
+  renderBugUrlTemplate,
 } from './build_utils';
 
 describe('Build Utils Tests', () => {
@@ -90,6 +91,29 @@ describe('Build Utils Tests', () => {
   describe('getURLPathForProject', () => {
     it('should encode the project', () => {
       assert.strictEqual(getURLPathForProject('test project'), '/p/test%20project');
+    });
+  });
+
+  describe('renderBugUrlTemplate', () => {
+    it('should render the bug URL correctly', () => {
+      const url = renderBugUrlTemplate(
+        // eslint-disable-next-line max-len
+        'https://bugs.chromium.org/p/chromium/issues/entry?summary=summary&description=project%3A%20{{{build.builder.project}}}%0Abucket%3A%20{{{build.builder.bucket}}}%0Abuilder%3A%20{{{build.builder.builder}}}%0Abuilder%20url%3A%20{{{milo_builder_url}}}%0Abuild%20url%3A%20{{{milo_build_url}}}',
+        {
+          id: '123',
+          builder: {
+            project: 'test project',
+            bucket: 'test bucket',
+            builder: 'test builder',
+          },
+        },
+        'https://luci-milo-dev.appspot.com'
+      );
+      assert.strictEqual(
+        url,
+        // eslint-disable-next-line max-len
+        'https://bugs.chromium.org/p/chromium/issues/entry?summary=summary&description=project%3A%20test%20project%0Abucket%3A%20test%20bucket%0Abuilder%3A%20test%20builder%0Abuilder%20url%3A%20https%3A%2F%2Fluci-milo-dev.appspot.com%2Fp%2Ftest%2520project%2Fbuilders%2Ftest%2520bucket%2Ftest%2520builder%0Abuild%20url%3A%20https%3A%2F%2Fluci-milo-dev.appspot.com%2Fui%2Fb%2F123'
+      );
     });
   });
 });
