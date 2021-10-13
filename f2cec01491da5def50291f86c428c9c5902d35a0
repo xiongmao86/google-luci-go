@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34de03a_97357d00",
+        "filename": "cv/internal/run/impl/handler/longop_completed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-13T21:19:34Z",
+      "side": 1,
+      "message": "maybe GracePeriod instead? as this is the term we use in some of other services/tools like swarming/bbagent.",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "f2cec01491da5def50291f86c428c9c5902d35a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
