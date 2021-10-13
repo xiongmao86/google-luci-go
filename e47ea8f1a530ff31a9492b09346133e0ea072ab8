@@ -74,6 +74,30 @@
       },
       "revId": "e47ea8f1a530ff31a9492b09346133e0ea072ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2391e4_6d627a87",
+        "filename": "lucicfg/testdata/notifiable/tree_closer.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-13T19:16:09Z",
+      "side": 1,
+      "message": "Yeah... ideally these could be more \"digested\" for milo. Weiwei what\u0027s the plan for how milo will actually consume this?\n\nBut even if it\u0027s a clone, I think it\u0027s OK; If we change luci-notify then the milo output here doesn\u0027t have to change (probably).",
+      "parentUuid": "fa5f818d_77cf84c0",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 3
+      },
+      "revId": "e47ea8f1a530ff31a9492b09346133e0ea072ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
