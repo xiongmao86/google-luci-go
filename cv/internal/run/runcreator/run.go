@@ -32,6 +32,7 @@ import (
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/trace"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -39,6 +40,7 @@ import (
 	"go.chromium.org/luci/cv/internal/prjmanager"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/cv/internal/tryjob"
 )
 
 // Creator creates a new Run.
@@ -351,6 +353,17 @@ func (rb *Creator) save(ctx context.Context, clMutator *changelist.Mutator, pm p
 		clMutations[i].CL.IncompleteRuns.InsertSorted(rb.runID)
 	}
 	if _, err := clMutator.FinalizeBatch(ctx, clMutations); err != nil {
+		return err
+	}
+	tjExecTask := &tq.Task{
+		Payload: &tryjob.RunTryjobExecutorTask{
+			RunId:     string(rb.runID),
+			SelfRecur: true,
+		},
+		DeduplicationKey: string(rb.runID),
+		Title:            fmt.Sprintf("Self-recurring tryjobs executor task for run %s", rb.runID),
+	}
+	if err := tq.AddTask(ctx, tjExecTask); err != nil {
 		return err
 	}
 	if err := pm.NotifyRunCreated(ctx, rb.runID); err != nil {

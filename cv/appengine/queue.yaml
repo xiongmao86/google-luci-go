@@ -44,3 +44,5 @@ queue:
   rate: 30/s
 - name: tq-sweep
   rate: 500/s
+- name: run-tryjob-executor
+  rate: 30/s

@@ -60,6 +60,7 @@ import (
 	rpcv0 "go.chromium.org/luci/cv/internal/rpc/v0"
 	"go.chromium.org/luci/cv/internal/run"
 	runimpl "go.chromium.org/luci/cv/internal/run/impl"
+	"go.chromium.org/luci/cv/internal/tryjob"
 	"go.chromium.org/luci/cv/internal/userhtml"
 )
 
@@ -112,6 +113,8 @@ func main() {
 		if err != nil {
 			return err
 		}
+		// Register tryjob executor tq task handlers.
+		tryjob.Register(srv.Context, &tq.Default)
 		_ = runimpl.New(runNotifier, pmNotifier, clMutator, clUpdater, gFactory, tc, bqc, env)
 
 		// Setup pRPC authentication.
