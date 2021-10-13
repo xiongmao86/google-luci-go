@@ -3,6 +3,7 @@ luci.project(
     buildbucket = "cr-buildbucket.appspot.com",
     notify = "luci-notify.appspot.com",
     swarming = "chromium-swarm.appspot.com",
+    milo = "luci-milo.appspot.com",
 )
 luci.notify(tree_closing_enabled = True)
 luci.bucket(name = "bucket")
@@ -36,6 +37,10 @@ luci.tree_closer(
     ),
     notified_by = ["builder 2"],
 )
+luci.milo(
+    monorail_project = "project",
+    monorail_components = ["A"],
+)
 # Expect configs:
 #
 # === cr-buildbucket.cfg
@@ -60,6 +65,31 @@ luci.tree_closer(
 #         cipd_version: "refs/heads/main"
 #       }
 #     }
+#   }
+# }
+# ===
+#
+# === luci-milo.cfg
+# build_bug_template {
+#   monorail_project: "project"
+#   components: "A"
+# }
+# tree_closers {
+#   name: "tree closer"
+#   tree_status_host: "some-tree.example.com"
+#   failed_step_regexp: "failed-step-regexp"
+#   failed_step_regexp_exclude: "regex1|or maybe regex 2"
+# }
+# builder_tree_closers {
+#   key: "bucket/builder 1"
+#   value {
+#     tree_closer_names: "tree closer"
+#   }
+# }
+# builder_tree_closers {
+#   key: "bucket/builder 2"
+#   value {
+#     tree_closer_names: "tree closer"
 #   }
 # }
 # ===
