@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "378525fd_8c505e27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-13T18:34:49Z",
+      "side": 1,
+      "message": "This information is already in luci-notify.cfg. Have you considered either reading luci-notify.cfg from Milo or making Milo ask it from LUCI Notify via an RPC?",
+      "revId": "e47ea8f1a530ff31a9492b09346133e0ea072ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
