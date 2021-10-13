@@ -16,6 +16,24 @@
       "message": "This information is already in luci-notify.cfg. Have you considered either reading luci-notify.cfg from Milo or making Milo ask it from LUCI Notify via an RPC?",
       "revId": "e47ea8f1a530ff31a9492b09346133e0ea072ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9814f1c_6c9a2eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-13T18:41:14Z",
+      "side": 1,
+      "message": "I advised against reading this directly from luci-notify.cfg (to avoid coupling between milo \u0026\u0026 luci-notify due to textproto stuff).\n\nAdding an RPC would be a possibility, but I felt like just emitting some extra fields would be lower overhead all around. The only trick here is the \"lucicfg will suddenly expect extra fields\" problem",
+      "parentUuid": "378525fd_8c505e27",
+      "revId": "e47ea8f1a530ff31a9492b09346133e0ea072ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
