@@ -330,6 +330,8 @@ message CLError {
     bool self_cq_depend = 5;
     string corrupt_gerrit_metadata = 6;
     ReusedTrigger reused_trigger = 7;
+    // Set to true when the footer "Commit: false" is present.
+    bool commit_blocked = 9;
   }
 
 

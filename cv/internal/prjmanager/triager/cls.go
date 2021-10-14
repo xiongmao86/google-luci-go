@@ -202,6 +202,13 @@ func (info *clInfo) triageNew(pm pmState) {
 		return
 	}
 
+	// Maybe not here, but somewhere:
+	// check options in pcl and then:
+
+	info.purgeReasons = append(info.purgeReasons, &changelist.CLError{
+		Kind: &changelist.CLError_CommitBlocked{},
+	})
+
 	cgIndexes := pcl.GetConfigGroupIndexes()
 	switch len(cgIndexes) {
 	case 0:
