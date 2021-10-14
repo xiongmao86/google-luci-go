@@ -16,6 +16,24 @@
       "message": "Roberto, i\u0027m sitting on this CL because I\u0027m not yet convinced the current design proposal is the right way to go.\n\nMy suggestion is to define a bunch of other interfaces which we\u0027ll definitely need such as Requirement computation given Run \u0026 its config.",
       "revId": "fcb321017ef35b513a67c60b7935ccad0412f290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802f9d77_4ae45ad9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-14T01:27:36Z",
+      "side": 1,
+      "message": "That is okay.",
+      "parentUuid": "1cce6261_ab9dd927",
+      "revId": "fcb321017ef35b513a67c60b7935ccad0412f290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
