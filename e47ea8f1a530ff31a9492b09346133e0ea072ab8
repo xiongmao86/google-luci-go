@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9efd6bb_a8049ab5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-14T10:55:37Z",
+      "side": 1,
+      "message": "I looked into exposing the config via an RPC on LUCI Notify.\nIt should be pretty easy. But I\u0027m not sure how to implement ACL. Any ideas?",
+      "parentUuid": "bdc67a76_178e3ff1",
+      "revId": "e47ea8f1a530ff31a9492b09346133e0ea072ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fa5f818d_77cf84c0",
