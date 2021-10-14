@@ -165,12 +165,7 @@ func (t *Test) SetUp() (ctx context.Context, deferme func()) {
 		RunNotifier: t.RunNotifier,
 		GFactory:    gFactory,
 	}
-	t.AdminServer = &admin.AdminServer{
-		TQDispatcher:  t.TQDispatcher,
-		RunNotifier:   t.RunNotifier,
-		PMNotifier:    t.PMNotifier,
-		GerritUpdater: clUpdater,
-	}
+	t.AdminServer = admin.New(t.TQDispatcher, nil, clUpdater, t.PMNotifier, t.RunNotifier)
 	return ctx, deferme
 }
 

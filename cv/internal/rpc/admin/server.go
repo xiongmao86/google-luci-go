@@ -36,6 +36,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/dsmapper"
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/cv/internal/changelist"
@@ -57,12 +58,23 @@ import (
 const allowGroup = "service-luci-change-verifier-admins"
 
 type AdminServer struct {
-	TQDispatcher  *tq.Dispatcher
-	GerritUpdater *updater.Updater
-	PMNotifier    *prjmanager.Notifier
-	RunNotifier   *run.Notifier
+	tqDispatcher  *tq.Dispatcher
+	gerritUpdater *updater.Updater
+	pmNotifier    *prjmanager.Notifier
+	runNotifier   *run.Notifier
+	dsMapper      *dsmapper.Controller
 
 	adminpb.UnimplementedAdminServer
+}
+
+func New(t *tq.Dispatcher, ds *dsmapper.Controller, u *updater.Updater, p *prjmanager.Notifier, r *run.Notifier) *AdminServer {
+	return &AdminServer{
+		tqDispatcher:  t,
+		gerritUpdater: u,
+		pmNotifier:    p,
+		runNotifier:   r,
+		dsMapper:      ds,
+	}
 }
 
 func (d *AdminServer) GetProject(ctx context.Context, req *adminpb.GetProjectRequest) (resp *adminpb.GetProjectResponse, err error) {
@@ -587,7 +599,7 @@ func (d *AdminServer) RefreshProjectCLs(ctx context.Context, req *adminpb.Refres
 					Change:      change,
 					ClidHint:    id,
 				}
-				return d.GerritUpdater.Schedule(ctx, payload)
+				return d.gerritUpdater.Schedule(ctx, payload)
 			}
 		}
 	})
@@ -595,7 +607,7 @@ func (d *AdminServer) RefreshProjectCLs(ctx context.Context, req *adminpb.Refres
 		return nil, err
 	}
 
-	if err := d.PMNotifier.NotifyCLsUpdated(ctx, req.GetProject(), changelist.ToUpdatedEvents(cls...)); err != nil {
+	if err := d.pmNotifier.NotifyCLsUpdated(ctx, req.GetProject(), changelist.ToUpdatedEvents(cls...)); err != nil {
 		return nil, err
 	}
 
@@ -625,7 +637,7 @@ func (d *AdminServer) SendProjectEvent(ctx context.Context, req *adminpb.SendPro
 		return nil, appstatus.Error(codes.NotFound, "project not found")
 	}
 
-	if err := d.PMNotifier.SendNow(ctx, req.GetProject(), req.GetEvent()); err != nil {
+	if err := d.pmNotifier.SendNow(ctx, req.GetProject(), req.GetEvent()); err != nil {
 		return nil, errors.Annotate(err, "failed to send event").Err()
 	}
 	return &emptypb.Empty{}, nil
@@ -650,7 +662,7 @@ func (d *AdminServer) SendRunEvent(ctx context.Context, req *adminpb.SendRunEven
 		return nil, appstatus.Error(codes.NotFound, "Run not found")
 	}
 
-	if err := d.RunNotifier.SendNow(ctx, common.RunID(req.GetRun()), req.GetEvent()); err != nil {
+	if err := d.runNotifier.SendNow(ctx, common.RunID(req.GetRun()), req.GetEvent()); err != nil {
 		return nil, errors.Annotate(err, "failed to send event").Err()
 	}
 	return &emptypb.Empty{}, nil
@@ -707,10 +719,10 @@ func (d *AdminServer) ScheduleTask(ctx context.Context, req *adminpb.ScheduleTas
 
 	if chosen.inTransaction {
 		err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-			return d.TQDispatcher.AddTask(ctx, t)
+			return d.tqDispatcher.AddTask(ctx, t)
 		}, nil)
 	} else {
-		err = d.TQDispatcher.AddTask(ctx, t)
+		err = d.tqDispatcher.AddTask(ctx, t)
 	}
 
 	if err != nil {
