@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9a8795_8a5317a0",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-14T06:24:27Z",
+      "side": 1,
+      "message": "basically len(allRunCLs)",
+      "range": {
+        "startLine": 501,
+        "startChar": 34,
+        "endLine": 501,
+        "endChar": 73
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcaea147_d7c15c14",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-14T06:24:27Z",
+      "side": 1,
+      "message": "this CL",
+      "range": {
+        "startLine": 873,
+        "startChar": 57,
+        "endLine": 873,
+        "endChar": 61
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b55078_b9c8926f",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-14T06:24:27Z",
+      "side": 1,
+      "message": "This method is very customized for posting message under a very specific scenario (posting message on CLs that are successfully submitted in partial submission case). I think adding a comment mentioning that scenario should prevent ppl from misusing this function in the future.",
+      "range": {
+        "startLine": 947,
+        "startChar": 5,
+        "endLine": 947,
+        "endChar": 22
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a34eb3c7_391a3e48",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-14T06:24:27Z",
+      "side": 1,
+      "message": "I think `len(ci.GetLabels()[trigger.CQLabelName].GetAll())` would be a better hint.",
+      "range": {
+        "startLine": 949,
+        "startChar": 27,
+        "endLine": 949,
+        "endChar": 29
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70870817_7d1683a5",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-14T06:24:27Z",
+      "side": 1,
+      "message": "nit: This should just be computed once outside the loop.",
+      "range": {
+        "startLine": 964,
+        "startChar": 11,
+        "endLine": 965,
+        "endChar": 60
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31c6c81_b96cb720",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-14T06:24:27Z",
+      "side": 1,
+      "message": "fwiw, it will post the message against a stale patchset for rebase always strategy. You will see a new patchset will be uploaded when CL is successfully submitted.",
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65517f57_de13965f",
+        "filename": "cv/internal/run/impl/handler/submit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-14T06:24:27Z",
+      "side": 1,
+      "message": "1",
+      "range": {
+        "startLine": 704,
+        "startChar": 31,
+        "endLine": 704,
+        "endChar": 32
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01eb8685_c44fe6cf",
+        "filename": "cv/internal/run/impl/handler/submit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-14T06:24:27Z",
+      "side": 1,
+      "message": "1",
+      "range": {
+        "startLine": 912,
+        "startChar": 30,
+        "endLine": 912,
+        "endChar": 31
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
