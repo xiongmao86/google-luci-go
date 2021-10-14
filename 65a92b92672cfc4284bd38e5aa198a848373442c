@@ -33,6 +33,23 @@
       "message": "LGTM % i\u0027m pretty sure Vadim\u0027s has a similar CL in the works about field masks.",
       "revId": "65a92b92672cfc4284bd38e5aa198a848373442c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d6e163_345c036a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-14T00:40:24Z",
+      "side": 1,
+      "message": "shall this be abandoned?",
+      "revId": "65a92b92672cfc4284bd38e5aa198a848373442c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
