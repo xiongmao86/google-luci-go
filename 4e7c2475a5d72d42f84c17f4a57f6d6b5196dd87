@@ -56,6 +56,46 @@
       "message": "(will review after the meeting)",
       "revId": "4e7c2475a5d72d42f84c17f4a57f6d6b5196dd87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f6f5f6_e4538ae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-14T20:18:53Z",
+      "side": 1,
+      "message": "LGTM % add e2e test, it should be easy, and there is already a file with them in e2e/ folder which tests CL purging.",
+      "revId": "4e7c2475a5d72d42f84c17f4a57f6d6b5196dd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a696110_f553cba9",
+        "filename": "cv/internal/changelist/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-14T20:18:53Z",
+      "side": 1,
+      "message": "10",
+      "range": {
+        "startLine": 322,
+        "startChar": 16,
+        "endLine": 322,
+        "endChar": 19
+      },
+      "revId": "4e7c2475a5d72d42f84c17f4a57f6d6b5196dd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
