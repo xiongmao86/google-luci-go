@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2cf54a2_358abe7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-14T04:46:25Z",
+      "side": 1,
+      "message": "This enables us to support buganizer URLs.\n\ncontext:\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/ee1f0a4d96b1ed901b0d60168c749081b597db2c/milo/api/config/project.proto#70\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3215935\n",
+      "revId": "b607ae54ddec6395b1860558f0dfa78693b3633d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
