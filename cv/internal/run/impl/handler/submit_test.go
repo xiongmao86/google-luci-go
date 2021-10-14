@@ -626,7 +626,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 							runAndVerify(func(changeNum int64, lastMsg string) {
 								switch changeNum {
 								case ci1.GetNumber():
-									So(lastMsg, ShouldContainSubstring, "CV didn't attempt to submit this CL because CV failed to submit its dependent CL(s):\n  https://x-review.example.com/c/2222")
+									So(lastMsg, ShouldContainSubstring, "CV didn't attempt to submit this CL because CV failed to submit the following CL(s) which this depends on:\n  https://x-review.example.com/c/2222")
 								case ci2.GetNumber():
 									So(lastMsg, ShouldContainSubstring, "CL failed to submit because of transient failure: some transient failure. However, CV is running out of time to retry.")
 								default:
@@ -687,7 +687,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 								}
 							})
 							reqs := selfSetReviewRequests()
-							So(reqs, ShouldHaveLength, 1) // not for both, but the failed one.
+							So(reqs, ShouldHaveLength, 2) // for both submitted and failed CLs
 							So(reqs[0].GetNumber(), ShouldEqual, ci1.GetNumber())
 							// The gerrit request is set with NOTIFY_ONWER, and
 							// the NotifyDetails only includes the voters' IDs w/o
@@ -697,6 +697,12 @@ func TestOnSubmissionCompleted(t *testing.T) {
 							// the owner and voters' IDs. i.e., p99, 100, 101]
 							assertNotify(reqs[0], gerritpb.Notify_NOTIFY_OWNER, 100, 101)
 							assertAttentionSet(reqs[0], 99, 100, 101)
+							So(reqs[0].Message, ShouldContainSubstring, "CL failed to submit because of transient failure")
+							// The 2nd Gerrit message should be for the submitted CL to indicate
+							// the submission failure on the dependent CLs.
+							assertNotify(reqs[1], gerritpb.Notify_NOTIFY_OWNER, 100, 101)
+							assertAttentionSet(reqs[0], 99, 100, 101)
+							So(reqs[1].Message, ShouldContainSubstring, "CV submitted this CL, but failed to submit")
 						})
 						Convey("Unclassified failure", func() {
 							runAndVerify(func(changeNum int64, lastMsg string) {
@@ -833,7 +839,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 						runAndVerify(func(changeNum int64, lastMsg string) {
 							switch changeNum {
 							case 1111:
-								So(lastMsg, ShouldContainSubstring, "CV didn't attempt to submit this CL because CV failed to submit its dependent CL(s):\n  https://x-review.example.com/c/2222")
+								So(lastMsg, ShouldContainSubstring, "CV didn't attempt to submit this CL because CV failed to submit the following CL(s) which this depends on:\n  https://x-review.example.com/c/2222")
 							case 2222:
 								So(lastMsg, ShouldContainSubstring, "CV failed to submit this CL because of merge conflict")
 							}
@@ -889,7 +895,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 							}
 						})
 						reqs := selfSetReviewRequests()
-						So(reqs, ShouldHaveLength, 1) // not for both, but the failed one.
+						So(reqs, ShouldHaveLength, 2) // for both submitted and failed CLs
 						So(reqs[0].GetNumber(), ShouldEqual, ci1.GetNumber())
 						// The gerrit request is set with NOTIFY_ONWER, and
 						// the NotifyDetails only includes the voters' IDs w/o
@@ -899,6 +905,12 @@ func TestOnSubmissionCompleted(t *testing.T) {
 						// the owner and voters' IDs. i.e., p99, 100, 101]
 						assertNotify(reqs[0], gerritpb.Notify_NOTIFY_OWNER, 100, 101)
 						assertAttentionSet(reqs[0], 99, 100, 101)
+						So(reqs[0].Message, ShouldContainSubstring, "CV failed to submit this CL")
+						// The 2nd Gerrit message should be for the submitted CL to indicate
+						// the submission failure on the dependent CLs.
+						assertNotify(reqs[1], gerritpb.Notify_NOTIFY_OWNER, 100, 101)
+						assertAttentionSet(reqs[0], 99, 100, 101)
+						So(reqs[1].Message, ShouldContainSubstring, "CV submitted this CL, but failed to submit")
 					})
 
 					Convey("Unclassified failure", func() {
