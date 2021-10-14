@@ -90,6 +90,29 @@ message Project {
   // disable HTML escaping. If the template is not a valid mustache template,
   // the link is not displayed.
   string bug_url_template = 8;
+
+  // TreeClosers is a list of tree closers.
+  //
+  // Note: this only changes how UI displays certain things (e.g. highlight
+  // tree-closing builder on a console page). To define the actual tree closer,
+  // see
+  // https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#luci.tree_closer
+  repeated TreeCloser tree_closers = 9;
+
+  // ListOfTreeClosers contains a list of tree closer names
+  message ListOfTreeClosers {
+    repeated string tree_closer_names = 1;
+  }
+
+  // BuilderTreeClosers is a map between builder IDs and the list of tree
+  // closers that will be notified by the builder.
+  // Builder ID format: <bucket>/<builder>
+  //
+  // Note: this only changes how UI displays certain things (e.g. highlight
+  // tree-closing builder on a console page). To define the actual tree closer,
+  // see
+  // https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#luci.tree_closer
+  map<string, ListOfTreeClosers> builder_tree_closers = 10;
 }
 
 // BugTemplate defines how to make custom bug links to file Monorail
@@ -323,4 +346,22 @@ message Builder {
   // The recommendation is to keep this name as short as reasonable,
   // as longer names take up more horizontal space.
   string short_name = 3;
+}
+
+// TreeCloser defines a rule for closing or openning a tree via a tree status
+// app.
+//
+// Note: this only changes how UI displays certain things (e.g. highlight tree-
+// closing builder on a console page). To define the actual tree closer, see
+// https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#luci.tree_closer
+message TreeCloser {
+  // Name of the tree closer.
+  string name = 1;
+  // TreeStatusHost is the host of the Tree Status app.
+  string tree_status_host = 2;
+  // FailedStepRegexp defines which step could trigger the tree closer.
+  string failed_step_regexp = 3;
+  // FailedStepRegexpExclude defines which step will not trigger the tree
+  // closer.
+  string failed_step_regexp_exclude = 4;
 }
