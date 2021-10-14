@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc67a76_178e3ff1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-14T00:21:24Z",
+      "side": 1,
+      "message": "Making a RPC in LUCI Notify SGTM.\nOriginally I thought Milo would need to ask the tree-status app. Then Milo would need to know which tree-status host it needed to talk to, which means we need to output some of the tree-closing info to milo.cfg anyway.\nBut talking to LUCI Notify seems OK.",
+      "parentUuid": "a9814f1c_6c9a2eb9",
+      "revId": "e47ea8f1a530ff31a9492b09346133e0ea072ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fa5f818d_77cf84c0",
