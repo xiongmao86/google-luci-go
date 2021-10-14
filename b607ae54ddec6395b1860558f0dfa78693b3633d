@@ -16,6 +16,52 @@
       "message": "This enables us to support buganizer URLs.\n\ncontext:\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/ee1f0a4d96b1ed901b0d60168c749081b597db2c/milo/api/config/project.proto#70\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3215935\n",
       "revId": "b607ae54ddec6395b1860558f0dfa78693b3633d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f738bc_5c6f3a88",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/milo.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-14T18:59:58Z",
+      "side": 1,
+      "message": "It would probably be useful to provide generator functions for some common url templates? Otherwise the template strings will get copy-pasta\u0027d everywhere, I think.",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "b607ae54ddec6395b1860558f0dfa78693b3633d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0c44a5_c0ac6686",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/milo.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-14T18:59:58Z",
+      "side": 1,
+      "message": "why both?",
+      "range": {
+        "startLine": 76,
+        "startChar": 12,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "b607ae54ddec6395b1860558f0dfa78693b3633d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
