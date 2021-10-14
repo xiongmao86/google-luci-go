@@ -20,6 +20,7 @@ load("@stdlib//internal/validate.star", "validate")
 load("@stdlib//internal/luci/common.star", "keys")
 
 _ALLOWED_STORAGE_RE = r"https://storage\.googleapis\.com/.+"
+_ALLOWED_BUG_URL_TEMPALTE_RE = r"^https://(bugs\.chromium\.org|(b|buganizer)\.corp\.google\.com)(/.*)?$"
 
 def _milo(
         ctx,
@@ -29,7 +30,8 @@ def _milo(
         monorail_project = None,
         monorail_components = None,
         bug_summary = None,
-        bug_description = None):
+        bug_description = None,
+        bug_url_template = None):
     r"""Defines optional configuration of the Milo service for this project.
 
     Milo service is a public user interface for displaying (among other things)
@@ -65,19 +67,48 @@ def _milo(
         hosted on `storage.googleapis.com`.
       favicon: optional https URL to the project favicon (usually \*.ico), must
         be hosted on `storage.googleapis.com`.
-      monorail_project: optional Monorail project to file bugs in when a user
-        clicks the feedback link on a build page.
-      monorail_components: a list of the Monorail component to assign to a new
-        bug, in the hierarchical `>`-separated format, e.g.
+      bug_url_template: optional string template for making a custom bug link
+        for filing a bug against a build that displays on the build page.
+        The protocal must be `https` and the domain name must be one of the
+        following:
+          * bugs.chromium.org
+          * b.corp.google.com
+          * buganizer.corp.google.com
+        The template is interpreted as a mustache template and the following
+        variables are available:
+          * {{{ build.builder.project }}}
+          * {{{ build.builder.bucket }}}
+          * {{{ build.builder.builder }}}
+          * {{{ milo_build_url }}}
+          * {{{ milo_builder_url }}}
+        All variables are URL component encoded. Additionally, use `{{{ ... }}}`
+        to disable HTML escaping. If the template is not a valid mustache
+        template, the link is not displayed.
+      monorail_project: Deprecated. Please use `bug_url_template` instead.
+        optional Monorail project to file bugs in when a user clicks the
+        feedback link on a build page.
+      monorail_components: Deprecated. Please use `bug_url_template` instead.
+        a list of the Monorail component to assign to a new bug, in th
+         hierarchical `>`-separated format, e.g.
         `Infra>Client>ChromeOS>CI`. Required if `monorail_project` is set,
         otherwise must not be used.
-      bug_summary: string with a text template for generating new bug's summary
-        given a builder on whose page a user clicked the bug link. Must not be
-        used if `monorail_project` is unset.
-      bug_description: string with a text template for generating new bug's
-        description given a builder on whose page a user clicked the bug link.
-        Must not be used if `monorail_project` is unset.
+      bug_summary: Deprecated. Please use `bug_url_template` instead.
+        string with a text template for generating new bug's summary given a
+        builder on whose page a user clicked the bug link. Must not be used if
+        `monorail_project` is unset.
+      bug_description: Deprecated. Please use `bug_url_template` instead.
+        string with a text template for generating new bug's description given a
+        builder on whose page a user clicked the bug link. Must not be used if
+        `monorail_project` is unset.
     """
+
+    bug_url_templ = validate.string(
+        "bug_url_template",
+        bug_url_template,
+        regexp = _ALLOWED_BUG_URL_TEMPALTE_RE,
+        required = False,
+    )
+
     mon_proj = validate.string("monorail_project", monorail_project, required = False)
 
     mon_comps = validate.list("monorail_components", monorail_components, required = bool(mon_proj))
@@ -100,6 +131,7 @@ def _milo(
     graph.add_node(key, props = {
         "logo": validate.string("logo", logo, regexp = _ALLOWED_STORAGE_RE, required = False),
         "favicon": validate.string("favicon", favicon, regexp = _ALLOWED_STORAGE_RE, required = False),
+        "bug_url_template": bug_url_templ,
         "monorail_project": mon_proj,
         "monorail_components": mon_comps,
         "bug_summary": bug_summ,
