@@ -118,6 +118,30 @@
       },
       "revId": "0bbd30f1c589d778f2a9f82858691fdf9f292267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eafe1e4_31073e79",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-10-14T18:00:17Z",
+      "side": 1,
+      "message": "I\u0027m not confident that I can quickly produce a robust solution for potentially arbitrarily nested fields for both repeated record and record types. I can implement for 1-2 level of nesting easily- not sure if that\u0027s going to be general enough for this tool.\n\nI think the best use of time right now is to create the one-off SQL query that someone double-checks and then run it. What do you think?",
+      "parentUuid": "8185b22e_288cbbc0",
+      "range": {
+        "startLine": 288,
+        "startChar": 30,
+        "endLine": 288,
+        "endChar": 44
+      },
+      "revId": "0bbd30f1c589d778f2a9f82858691fdf9f292267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
