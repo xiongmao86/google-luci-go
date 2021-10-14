@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ed68d07_c09de422",
+        "filename": "lucicfg/doc/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1662,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-14T20:18:34Z",
+      "side": 1,
+      "message": "This formatting is all broken. It might be better to move details about the bug template functionality into the main body of luci.milo(...) doc (actually, just update the existing section about Monorail?).",
+      "range": {
+        "startLine": 1662,
+        "startChar": 24,
+        "endLine": 1662,
+        "endChar": 723
+      },
+      "revId": "b607ae54ddec6395b1860558f0dfa78693b3633d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29f738bc_5c6f3a88",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/milo.star",
         "patchSetId": 1
@@ -43,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "262ffe71_4ddce80c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/milo.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-14T20:18:34Z",
+      "side": 1,
+      "message": "why this restriction? What if folks prefer e.g. bugs.fuchsia.dev?",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 17
+      },
+      "revId": "b607ae54ddec6395b1860558f0dfa78693b3633d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff0c44a5_c0ac6686",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/milo.star",
         "patchSetId": 1
@@ -59,6 +105,52 @@
         "startChar": 12,
         "endLine": 76,
         "endChar": 21
+      },
+      "revId": "b607ae54ddec6395b1860558f0dfa78693b3633d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513b5a0b_461c23d9",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/milo.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-14T20:18:34Z",
+      "side": 1,
+      "message": "please add a link to the spec",
+      "range": {
+        "startLine": 77,
+        "startChar": 41,
+        "endLine": 77,
+        "endChar": 49
+      },
+      "revId": "b607ae54ddec6395b1860558f0dfa78693b3633d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d36ed13_467ead15",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/milo.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-14T20:18:34Z",
+      "side": 1,
+      "message": "So... Can this be used to inject Javascript or something into Milo page? I\u0027m not worried about security, more about inventive users inventing how to abuse this.",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 32
       },
       "revId": "b607ae54ddec6395b1860558f0dfa78693b3633d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
