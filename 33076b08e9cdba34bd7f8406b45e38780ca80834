@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4af2666b_fb1732eb",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-14T23:17:41Z",
+      "side": 1,
+      "message": "Done, but for Schedule all requests are batched together so I still need to differentiate them somehow when logging.\n\nWhat happens if span.End is never called (e.g. due to crash)?",
+      "parentUuid": "7d635c94_94a7b3dc",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "33076b08e9cdba34bd7f8406b45e38780ca80834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f58b8048_51727e48",
         "filename": "buildbucket/appengine/rpc/common.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-13T18:27:33Z",
       "side": 1,
       "message": "Note that this is not really correct for large Batch requests. Since we use worker pool of a finite size, some sub-requests can be sitting idle in a queue before they are actually processed. If this timing is used to charge customers, then we\u0027ll be asking them to pay for nothing.",
+      "range": {
+        "startLine": 88,
+        "startChar": 13,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "33076b08e9cdba34bd7f8406b45e38780ca80834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc12aad_fb57d40b",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-14T23:17:41Z",
+      "side": 1,
+      "message": "Currently I\u0027m thinking this information won\u0027t be used to charge customers directly, it\u0027ll just help inform us how much cost we incur.",
+      "parentUuid": "f58b8048_51727e48",
       "range": {
         "startLine": 88,
         "startChar": 13,
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-13T18:27:33Z",
       "side": 1,
       "message": "this test is not safe to run in parallel with any other test that might hit bqlog.Default (e.g. any tests that call RPC handlers), since they all share the global variable. \n\nTo make the test safe change logToBQ to accept a *bqlog.Bundler explicitly:\n\n  func logToBQ(...., bundler *bqlog.Bundler) {\n    if bundler \u003d\u003d nil {\n      bundler \u003d \u0026bqlog.Default\n    }\n    ...\n    bundler.Log(...)\n  }",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 11
+      },
+      "revId": "33076b08e9cdba34bd7f8406b45e38780ca80834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1268ea_b1825061",
+        "filename": "buildbucket/appengine/rpc/common_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-14T23:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d07d41bc_8796e14b",
       "range": {
         "startLine": 46,
         "startChar": 3,
