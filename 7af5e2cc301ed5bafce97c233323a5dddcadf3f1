@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58cf01b4_5fbd9626",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-15T04:33:54Z",
+      "side": 1,
+      "message": "nit: move this to be in the same import group as \"cloud.google.com/go/bigquery\"?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "7af5e2cc301ed5bafce97c233323a5dddcadf3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d7f4ec_a837b92d",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-15T04:33:54Z",
+      "side": 1,
+      "message": "tq should not be used in this package",
+      "range": {
+        "startLine": 99,
+        "startChar": 10,
+        "endLine": 99,
+        "endChar": 12
+      },
+      "revId": "7af5e2cc301ed5bafce97c233323a5dddcadf3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
