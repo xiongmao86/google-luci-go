@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce3dc60_bc731314",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-15T19:50:52Z",
+      "side": 1,
+      "message": "I didn\u0027t see the new temporary boolean, I just saw that in upgradeCLs we check both Snapshot !\u003d nil and Snapshot.GetMetadata() !\u003d nil",
+      "revId": "0c0d973cc99619a88f9e56853db1d54279d24363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

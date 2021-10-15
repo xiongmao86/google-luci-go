@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b036ee_be90eef5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-15T19:50:52Z",
+      "side": 1,
+      "message": "LGTM, DS mapper code to upgrade CLs and test seem to generally make sense.\n\nHow do we set off DS mapper migrations and check progress? Is it something that\u0027s easy to use that\u0027s in cloud console or somewhere else? (I remember long ago appengine had a mapreduce feature in the old appengine console, but it wasn\u0027t always easy to use.)",
+      "revId": "d2e03f5bcdac029198025c9dfd0ae18af81e847d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
