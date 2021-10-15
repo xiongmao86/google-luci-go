@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f3a2f27_5645f954",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-15T18:27:30Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 381,
+        "startChar": 19,
+        "endLine": 381,
+        "endChar": 20
+      },
+      "revId": "b6bb9639094d80f17199f25b1d497deb550bc2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ed88ae9_e99379f3",
         "filename": "cv/internal/gerrit/cancel/cancel.go",
         "patchSetId": 1
@@ -65,6 +88,29 @@
         "startChar": 60,
         "endLine": 384,
         "endChar": 68
+      },
+      "revId": "b6bb9639094d80f17199f25b1d497deb550bc2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc43060b_3c0302ee",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-15T18:27:30Z",
+      "side": 1,
+      "message": "yeah, right \\s\n\nseriously though,  this is wrong:\n  if us1, us2, ap1 replicas performed the deletion,\n  then us3 and eu1 replicas can still return the CL details.",
+      "range": {
+        "startLine": 385,
+        "startChar": 60,
+        "endLine": 386,
+        "endChar": 29
       },
       "revId": "b6bb9639094d80f17199f25b1d497deb550bc2ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
