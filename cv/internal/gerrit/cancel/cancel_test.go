@@ -176,6 +176,13 @@ func TestCancel(t *testing.T) {
 			So(transient.Tag.In(err), ShouldBeTrue)
 		})
 
+		Convey("Consider CL NotFound when fetching changes as stale data", func() {
+			ct.GFake.DeleteChange(gHost, int(ci.GetNumber()))
+			err := Cancel(ctx, gFactory, input)
+			So(err, ShouldErrLike, gerrit.ErrStaleData)
+			So(transient.Tag.In(err), ShouldBeTrue)
+		})
+
 		splitSetReviewRequests := func() (onBehalf, asSelf []*gerritpb.SetReviewRequest) {
 			for _, req := range ct.GFake.Requests() {
 				switch r, ok := req.(*gerritpb.SetReviewRequest); {

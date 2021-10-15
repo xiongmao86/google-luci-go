@@ -377,6 +377,16 @@ func (c *change) getLatest(ctx context.Context, knownUpdatedTime time.Time) (*ge
 			},
 		}, opt)
 		switch {
+		case grpcutil.Code(err) == codes.NotFound:
+			// If a Run fail right after this CL is uploaded, it is possible that
+			// CV receives NotFound error code when fetching this CL due to
+			// eventual consistency of Gerrit. Therefore, consider this error
+			// as stale data. It is also possible that user actually deletes this CL.
+			// In that case, it is okay to retry here because Gerrit should
+			// consistently return 404 and fail the task. When the task retries, CV
+			// should figure that it has lost its access to this CL at the beginning
+			// and give up the trigger cancellation.
+			return gerrit.ErrStaleData
 		case err != nil:
 			return err
 		case ci.GetUpdated().AsTime().Before(knownUpdatedTime):
