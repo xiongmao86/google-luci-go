@@ -142,6 +142,30 @@
       },
       "revId": "0bbd30f1c589d778f2a9f82858691fdf9f292267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df5d3479_822e3b46",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-15T05:14:59Z",
+      "side": 1,
+      "message": "\u003e I think the best use of time right now is to create the one-off SQL query that someone double-checks and then run it. What do you think?\n\nI see, then create a CL removing the field, run the one-off SQL query in dev instance first and apply the query to prod instances too.",
+      "parentUuid": "1eafe1e4_31073e79",
+      "range": {
+        "startLine": 288,
+        "startChar": 30,
+        "endLine": 288,
+        "endChar": 44
+      },
+      "revId": "0bbd30f1c589d778f2a9f82858691fdf9f292267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
