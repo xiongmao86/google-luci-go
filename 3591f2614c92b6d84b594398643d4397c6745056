@@ -46,6 +46,30 @@
       },
       "revId": "3591f2614c92b6d84b594398643d4397c6745056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c0a39c_338e83f8",
+        "filename": "cv/internal/rpc/admin/dsmapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T17:58:59Z",
+      "side": 1,
+      "message": "ah, the existing code was missing the example 😊  (or using the example as real)\nI\u0027d move e.g., to this line and remove :\n\ni.e.,\n\n// Add you dsmapper ...\n// e.g., s.register(...)",
+      "parentUuid": "7689524b_42db01a7",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 56
+      },
+      "revId": "3591f2614c92b6d84b594398643d4397c6745056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
