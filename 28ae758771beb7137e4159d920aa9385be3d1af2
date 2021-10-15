@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffcfe75f_9682dd0e",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-15T05:37:06Z",
+      "side": 1,
+      "message": "nit-nit: Del. Even though this is true, I don\u0027t think this function mandate this. (i.e. This function will just blindly post to any CL it gets, which is fine, it is caller\u0027s responsibility to always pass submitted CL)",
+      "range": {
+        "startLine": 948,
+        "startChar": 12,
+        "endLine": 948,
+        "endChar": 21
+      },
+      "revId": "28ae758771beb7137e4159d920aa9385be3d1af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1484ec_0175be50",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-15T05:37:06Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 948,
+        "startChar": 10,
+        "endLine": 948,
+        "endChar": 11
+      },
+      "revId": "28ae758771beb7137e4159d920aa9385be3d1af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
