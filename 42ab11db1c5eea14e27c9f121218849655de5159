@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26905398_49534abe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-15T19:39:52Z",
+      "side": 1,
+      "message": "ptal again, I\u0027ve restructure the code because I think other code in CV are expecting Canel to return NotFound error instead of stale error even if we consider it as stale ",
+      "revId": "42ab11db1c5eea14e27c9f121218849655de5159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
