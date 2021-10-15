@@ -52,6 +52,24 @@
       "parentUuid": "0ea429b3_bdd3115d",
       "revId": "d2e03f5bcdac029198025c9dfd0ae18af81e847d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "845e68f4_dbdb96b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-15T20:03:27Z",
+      "side": 1,
+      "message": "Well, Vadim rightfully discourages me from doing such migrations on a daily basis.\nIf LUCI becomes a product, then we really can\u0027t expect our customers to do it for us with their own LUCI \"boxes\".\n\nHowever, for pure SAAS, I think this is great :P\nSo, yeah, doc would be nice 😊",
+      "parentUuid": "a0bd9dcf_3fee92ee",
+      "revId": "d2e03f5bcdac029198025c9dfd0ae18af81e847d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
