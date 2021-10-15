@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26bede9_efdcc0a8",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-15T00:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa19204_e10f7e04",
+      "range": {
+        "startLine": 84,
+        "startChar": 14,
+        "endLine": 85,
+        "endChar": 59
+      },
+      "revId": "a4aadeda854cf48b891d5d7b961caa59b60d6c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69a34d0c_a8ae6ede",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-14T23:34:04Z",
       "side": 1,
       "message": "why does it have to be in the context? Contexts are extremely abused in our code base... They have O(N) lookup time for values and they tend to blow up in runtime rather than during compilation. They should be the last resort for keeping state.\n\nFor gRPC services the service struct itself is a good place to store the global state, e.g. something like:\n\n  // NewBuilds returns a new pb.BuildsServer.\n  func NewBuilds(log *bqlog.Bundler) pb.BuildsServer {\n  \treturn \u0026pb.DecoratedBuilds{\n  \t\tPrelude:  commonPrelude(log),\n  \t\tService:  \u0026Builds{},\n  \t\tPostlude: commonPostlude,\n  \t}\n  }\n  \n  func commonPrelude(log *bqlog.Bundler) ... {\n    return func(...) {\n      // use `log` here\n    }\n  }",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 1
+      },
+      "revId": "a4aadeda854cf48b891d5d7b961caa59b60d6c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400f81e2_4ee71081",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-15T00:10:58Z",
+      "side": 1,
+      "message": "It doesn\u0027t, I just thought it was common practice since there may be arbitrarily many logToBQ call sites. With the suggested implementation I also need to store it in the Builds struct to make it available during Batch, and hypothetically if something that isn\u0027t a method of Builds needs to use it I\u0027ll need to pass it through. In that sense it seems like it\u0027s part of the request context.",
+      "parentUuid": "69a34d0c_a8ae6ede",
       "range": {
         "startLine": 82,
         "startChar": 0,
