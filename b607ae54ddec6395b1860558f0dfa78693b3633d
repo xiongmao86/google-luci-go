@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "014bb12d_43f115b0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/milo.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-15T04:43:00Z",
+      "side": 1,
+      "message": "I attempted this. But it turns out the generator function is a bit difficult to implement. The main challenge is that we need to URL encode the query params but not the mustache controls.\n\nFor example:\n```\ncreate_monorail_template(\n  ...\n  summary \u003d \"content {{{ milo_build_url }}}\",\n)\n```\nshould return\n```\nhttps://bug.chromium.org/...?summary\u003dcontent%20{{{ milo_build_url }}}\n```\nnote that `{{{` isn\u0027t encoded.\n\nEven if we could implement it, the resulting behaviour might be a big surprising.\nSo, for now, I think it will just leave it as is.",
+      "parentUuid": "a4b032aa_696c299d",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "b607ae54ddec6395b1860558f0dfa78693b3633d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "262ffe71_4ddce80c",
