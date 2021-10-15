@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf70a3eb_bb903e9e",
+        "filename": "cv/internal/rpc/admin/upgrade_runcls.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-15T05:58:53Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "dbcb32c1a615411b4beab4214483a0feada1462c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
