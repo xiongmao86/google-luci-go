@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e52392_5c922b7c",
+        "filename": "common/tsmon/target/populate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T02:47:54Z",
+      "side": 1,
+      "message": "these values are overridden by prodx, except for proxy_zone when request was sent to wbl.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "ba065a151a9f46ccd2d8e9e086c2e5b1639e6668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
