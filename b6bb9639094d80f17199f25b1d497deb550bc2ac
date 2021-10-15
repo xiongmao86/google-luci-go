@@ -234,6 +234,30 @@
       },
       "revId": "b6bb9639094d80f17199f25b1d497deb550bc2ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe2b8fc_0f2193e5",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-15T19:48:34Z",
+      "side": 1,
+      "message": "LGTM!",
+      "parentUuid": "13125ca8_ca748490",
+      "range": {
+        "startLine": 385,
+        "startChar": 60,
+        "endLine": 386,
+        "endChar": 29
+      },
+      "revId": "b6bb9639094d80f17199f25b1d497deb550bc2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
