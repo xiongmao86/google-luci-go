@@ -18,6 +18,7 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"fmt"
+	"net/url"
 	"strconv"
 	"strings"
 
@@ -343,5 +344,13 @@ func init() {
 			return nil, err
 		}
 		return starlark.String(string(raw)), nil
+	})
+
+	declNative("url_query_escape", func(call nativeCall) (starlark.Value, error) {
+		var s starlark.String
+		if err := call.unpack(1, &s); err != nil {
+			return nil, err
+		}
+		return starlark.String(url.QueryEscape(s.GoString())), nil
 	})
 }

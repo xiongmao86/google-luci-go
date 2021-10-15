@@ -134,6 +134,17 @@ def _template(s):
     """
     return __native__.template(s)
 
+def _url_query_escape(s):
+    """Escapes the string so it can be safely placed inside a URL query..
+
+    Args:
+      s: a string to escape. Required.
+
+    Returns:
+      A string that can be safely placed inside a URL query.
+    """
+    return __native__.url_query_escape(s)
+
 strutil = struct(
     expand_int_set = _expand_int_set,
     json_to_yaml = _json_to_yaml,
@@ -143,4 +154,5 @@ strutil = struct(
     hex_encode = _hex_encode,
     hex_decode = _hex_decode,
     template = _template,
+    url_query_escape = _url_query_escape,
 )

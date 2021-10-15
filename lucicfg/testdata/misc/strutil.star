@@ -52,8 +52,13 @@ def test_hex_encoding():
     assert.eq(strutil.hex_decode("6162635A00011F"), "abcZ\x00\x01\x1f")
     assert.fails(lambda: strutil.hex_decode("huh"), "invalid byte")
 
+def test_url_query_escape():
+    assert.eq(strutil.url_query_escape(""), "")
+    assert.eq(strutil.url_query_escape("ab&cd%\n"), "ab%26cd%25%0A")
+
 test_expand_int_set()
 test_json_to_yaml()
 test_to_yaml()
 test_b64_encoding()
 test_hex_encoding()
+test_url_query_escape()
