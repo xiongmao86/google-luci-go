@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee33c7d_f2f184e2",
+        "filename": "cv/internal/rpc/admin/dsmapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-15T02:07:59Z",
+      "side": 1,
+      "message": "\u003e ST1016: methods on the same type should have the same receiver name (seen 11x \"d\", 3x \"a\")\n\nOK: https://crrev.com/c/3225060",
+      "parentUuid": "f25b8900_23593895",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "bb7e931a2b56b768b6cf6b911c5c5b2634482f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
