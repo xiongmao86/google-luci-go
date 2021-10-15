@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17d41c5_628ab1f2",
+        "filename": "cv/internal/gerrit/metadata/metadata.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-15T19:58:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7886999_5d3debbd",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "3506208f860202bc6f7191ce2333c81be9577107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecc8b049_ca9b7117",
@@ -89,6 +113,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5cedae2a_b86abd78",
+        "filename": "cv/internal/gerrit/metadata/metadata_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-15T19:58:25Z",
+      "side": 1,
+      "message": "tag\u003dfoo is invalid. See new test I\u0027ve added.",
+      "parentUuid": "ecc8b049_ca9b7117",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "3506208f860202bc6f7191ce2333c81be9577107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "84c44021_f78be1ce",
         "filename": "cv/internal/gerrit/metadata/metadata_test.go",
         "patchSetId": 3
@@ -100,6 +148,24 @@
       "writtenOn": "2021-10-15T19:54:15Z",
       "side": 1,
       "message": "Although probably we generally won\u0027t/shouldn\u0027t rely on a particular order, right?",
+      "revId": "3506208f860202bc6f7191ce2333c81be9577107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f3a167_31d25f7e",
+        "filename": "cv/internal/gerrit/metadata/metadata_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-15T19:58:25Z",
+      "side": 1,
+      "message": "I don\u0027t yet have a use-case for it, but so long as we produce them in sorted order, I think it\u0027s fine to start relying on it later on *BUT* we must document it then in changelist.Snapshot.Metadata documentation.",
+      "parentUuid": "84c44021_f78be1ce",
       "revId": "3506208f860202bc6f7191ce2333c81be9577107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
