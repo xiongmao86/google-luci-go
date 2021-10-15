@@ -22,12 +22,13 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/dsmapper"
 
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/run"
 )
 
 var upgradeRunCLConfig = dsmapper.JobConfig{
-	Mapper: "runcl-indexedid",
+	Mapper: "runcl-externalid",
 	Query: dsmapper.Query{
 		Kind: "RunCL",
 	},
@@ -43,7 +44,7 @@ func upgradeRunCLs(ctx context.Context, keys []*datastore.Key) error {
 	needUpgrade := func(rcls []*run.RunCL) []*run.RunCL {
 		toUpdate := rcls[:0]
 		for _, rcl := range rcls {
-			if rcl.IndexedID != rcl.ID {
+			if rcl.ExternalID == "" {
 				toUpdate = append(toUpdate, rcl)
 			}
 		}
@@ -68,8 +69,22 @@ func upgradeRunCLs(ctx context.Context, keys []*datastore.Key) error {
 		return nil
 	}
 
+	// Compute CLID -> ExternalID map by loading corresponding CL entities.
+	cls := make([]*changelist.CL, len(rcls))
+	for i, rcl := range rcls {
+		cls[i] = &changelist.CL{ID: rcl.ID}
+	}
+	if err := datastore.Get(ctx, cls); err != nil {
+		return errors.Annotate(err, "failed to fetch CLs").Tag(transient.Tag).Err()
+	}
+	mp := make(map[common.CLID]changelist.ExternalID, len(cls))
+	for _, cl := range cls {
+		mp[cl.ID] = cl.ExternalID
+	}
+
+	// Finally, update RunCL entities.
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		// Reload inside transaction to avoid any pitfalls.
+		// Reload inside transaction to avoid any races.
 		if err := datastore.Get(ctx, rcls); err != nil {
 			return errors.Annotate(err, "failed to fetch RunCLs").Tag(transient.Tag).Err()
 		}
@@ -78,7 +93,7 @@ func upgradeRunCLs(ctx context.Context, keys []*datastore.Key) error {
 			return nil
 		}
 		for _, rcl := range rcls {
-			rcl.IndexedID = rcl.ID
+			rcl.ExternalID = mp[rcl.ID]
 		}
 		return datastore.Put(ctx, rcls)
 	}, nil)
