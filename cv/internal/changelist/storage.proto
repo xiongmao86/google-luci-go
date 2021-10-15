@@ -26,6 +26,8 @@ import "go.chromium.org/luci/common/proto/gerrit/gerrit.proto";
 // When stored in CL entity, represents latest known Gerrit data.
 // When stored in RunCL entity, represents data pertaining to a fixed patchset.
 message Snapshot {
+  // Next tag: 13.
+
   // The timestamp from external system.
   // Used to determine if re-querying external system is needed.
   google.protobuf.Timestamp external_update_time = 1;
@@ -78,6 +80,9 @@ message Snapshot {
   // The Git-Footer-Style keys are normalized.
   // The values are stripped from beginning and trailing whitespace.
   repeated StringPair metadata = 8;
+  // mig_to_metadata is set if the .metadata field is valid.
+  // TODO(tandrii): delete this field.
+  bool mig_to_metadata = 12;
 
   // CL-kind specific data.
   oneof kind {
