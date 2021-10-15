@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5198e068_02bb1577",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T18:26:53Z",
+      "side": 1,
+      "message": "fails",
+      "range": {
+        "startLine": 381,
+        "startChar": 15,
+        "endLine": 381,
+        "endChar": 19
+      },
+      "revId": "b6bb9639094d80f17199f25b1d497deb550bc2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ed88ae9_e99379f3",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T18:26:53Z",
+      "side": 1,
+      "message": "unnecessary; I\u0027d remove",
+      "range": {
+        "startLine": 382,
+        "startChar": 27,
+        "endLine": 382,
+        "endChar": 38
+      },
+      "revId": "b6bb9639094d80f17199f25b1d497deb550bc2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42eae910_fa5c4539",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T18:26:53Z",
+      "side": 1,
+      "message": "deleted",
+      "range": {
+        "startLine": 384,
+        "startChar": 60,
+        "endLine": 384,
+        "endChar": 68
+      },
+      "revId": "b6bb9639094d80f17199f25b1d497deb550bc2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
