@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b3a301e_6e2f0c6e",
+        "filename": "cv/internal/gerrit/metadata/metadata.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-15T19:55:41Z",
+      "side": 1,
+      "message": "Deterministic, sorted by keys, but not by both keys and values",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "3506208f860202bc6f7191ce2333c81be9577107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7886999_5d3debbd",
         "filename": "cv/internal/gerrit/metadata/metadata.go",
         "patchSetId": 3
