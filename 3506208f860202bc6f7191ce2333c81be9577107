@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8675f411_d5d096fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-15T19:54:15Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3506208f860202bc6f7191ce2333c81be9577107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7886999_5d3debbd",
+        "filename": "cv/internal/gerrit/metadata/metadata.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-15T19:54:15Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "3506208f860202bc6f7191ce2333c81be9577107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc8b049_ca9b7117",
+        "filename": "cv/internal/gerrit/metadata/metadata_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-15T19:54:15Z",
+      "side": 1,
+      "message": "I assume this is not normalized, so tag\u003dfoo would reult in a stringpair with key \"tag\"?",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "3506208f860202bc6f7191ce2333c81be9577107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c44021_f78be1ce",
+        "filename": "cv/internal/gerrit/metadata/metadata_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-15T19:54:15Z",
+      "side": 1,
+      "message": "Although probably we generally won\u0027t/shouldn\u0027t rely on a particular order, right?",
+      "revId": "3506208f860202bc6f7191ce2333c81be9577107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
