@@ -183,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62752c31_a2df67a0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/milo.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-15T01:48:10Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "04c6b480_92d9ba1b",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 17
+      },
+      "revId": "b607ae54ddec6395b1860558f0dfa78693b3633d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff0c44a5_c0ac6686",
