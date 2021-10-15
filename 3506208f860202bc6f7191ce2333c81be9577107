@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebaddcc3_8184515a",
+        "filename": "cv/internal/gerrit/metadata/metadata.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-15T20:00:37Z",
+      "side": 1,
+      "message": "Updated, ptal!",
+      "parentUuid": "5b3a301e_6e2f0c6e",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "3506208f860202bc6f7191ce2333c81be9577107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7886999_5d3debbd",
