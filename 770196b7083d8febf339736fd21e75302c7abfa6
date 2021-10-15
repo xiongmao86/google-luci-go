@@ -16,6 +16,24 @@
       "message": "Is this really needed? I thinks fortunately and unfortunately, ExtractMetadata returns 0 length array instead of nil array for no-footer use case. I think we can use that as an indicator?",
       "revId": "770196b7083d8febf339736fd21e75302c7abfa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ffb983_2d2f0ae7",
+        "filename": "cv/internal/gerrit/updater/fetcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-15T12:28:22Z",
+      "side": 1,
+      "message": "Brilliant! Done.",
+      "parentUuid": "f57e060c_9d7e727e",
+      "revId": "770196b7083d8febf339736fd21e75302c7abfa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
