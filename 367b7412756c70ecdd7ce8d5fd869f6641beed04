@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b150bc7_49ce2021",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T03:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a9a8795_8a5317a0",
+      "range": {
+        "startLine": 501,
+        "startChar": 34,
+        "endLine": 501,
+        "endChar": 73
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcaea147_d7c15c14",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-14T06:24:27Z",
       "side": 1,
       "message": "this CL",
+      "range": {
+        "startLine": 873,
+        "startChar": 57,
+        "endLine": 873,
+        "endChar": 61
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55406f8_df0099ae",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T03:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcaea147_d7c15c14",
       "range": {
         "startLine": 873,
         "startChar": 57,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5918d90_380f7156",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T03:40:16Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "b4b55078_b9c8926f",
+      "range": {
+        "startLine": 947,
+        "startChar": 5,
+        "endLine": 947,
+        "endChar": 22
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a34eb3c7_391a3e48",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-10-14T06:24:27Z",
       "side": 1,
       "message": "I think `len(ci.GetLabels()[trigger.CQLabelName].GetAll())` would be a better hint.",
+      "range": {
+        "startLine": 949,
+        "startChar": 27,
+        "endLine": 949,
+        "endChar": 29
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da21b22_4a3c23cc",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T03:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a34eb3c7_391a3e48",
       "range": {
         "startLine": 949,
         "startChar": 27,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "071b57cd_9a39f98f",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T03:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70870817_7d1683a5",
+      "range": {
+        "startLine": 964,
+        "startChar": 11,
+        "endLine": 965,
+        "endChar": 60
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d31c6c81_b96cb720",
@@ -129,6 +249,24 @@
       "writtenOn": "2021-10-14T06:24:27Z",
       "side": 1,
       "message": "fwiw, it will post the message against a stale patchset for rebase always strategy. You will see a new patchset will be uploaded when CL is successfully submitted.",
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd00bc7_65f316f4",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T03:40:16Z",
+      "side": 1,
+      "message": "had an offline chat and agreed to accept that it will be posted to the 2nd last patchset.",
+      "parentUuid": "d31c6c81_b96cb720",
       "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d1c53d3_914ba71f",
+        "filename": "cv/internal/run/impl/handler/submit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T03:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65517f57_de13965f",
+      "range": {
+        "startLine": 704,
+        "startChar": 31,
+        "endLine": 704,
+        "endChar": 32
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01eb8685_c44fe6cf",
@@ -169,6 +331,30 @@
       "writtenOn": "2021-10-14T06:24:27Z",
       "side": 1,
       "message": "1",
+      "range": {
+        "startLine": 912,
+        "startChar": 30,
+        "endLine": 912,
+        "endChar": 31
+      },
+      "revId": "367b7412756c70ecdd7ce8d5fd869f6641beed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8445fd78_0bbb10d3",
+        "filename": "cv/internal/run/impl/handler/submit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T03:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01eb8685_c44fe6cf",
       "range": {
         "startLine": 912,
         "startChar": 30,
