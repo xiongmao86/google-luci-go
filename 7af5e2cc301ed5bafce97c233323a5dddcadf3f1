@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f834aff4_737676dd",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-17T23:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58cf01b4_5fbd9626",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "7af5e2cc301ed5bafce97c233323a5dddcadf3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90d7f4ec_a837b92d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-15T04:33:54Z",
       "side": 1,
       "message": "tq should not be used in this package",
+      "range": {
+        "startLine": 99,
+        "startChar": 10,
+        "endLine": 99,
+        "endChar": 12
+      },
+      "revId": "7af5e2cc301ed5bafce97c233323a5dddcadf3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d661e1_620ddcb1",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-17T23:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90d7f4ec_a837b92d",
       "range": {
         "startLine": 99,
         "startChar": 10,
