@@ -517,7 +517,6 @@ lucicfg.emit(
 # Expect configs:
 #
 # === commit-queue.cfg
-# draining_start_time: "2017-12-23T15:47:58Z"
 # cq_status_host: "chromium-cq-status.appspot.com"
 # submit_options {
 #   max_burst: 10
@@ -622,6 +621,7 @@ lucicfg.emit(
 #     triggering_value: 1
 #   }
 # }
+# draining_start_time: "2017-12-23T15:47:58Z"
 # ===
 #
 # === cr-buildbucket.cfg
