@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a532b02_0568004d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-18T05:48:43Z",
+      "side": 1,
+      "message": "Here\u0027s my proposed the luci notify RPC service.\nSee the tracking bug for context.\n\nAlso, should we update the owner file since nodir has left Google?",
+      "revId": "92bf807063c57b0ae0ee36a36dcb8b8fdb435427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
