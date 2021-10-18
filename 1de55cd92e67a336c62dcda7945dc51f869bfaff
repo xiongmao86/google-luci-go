@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca30787_cae5706a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-18T18:18:45Z",
+      "side": 1,
+      "message": "I trust your judgement here, but if possible it would be good to have a rough estimate (order of magnitude) of how much might be saved, or how significant this might be.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "1de55cd92e67a336c62dcda7945dc51f869bfaff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "426ed5a0_c2bb19a6",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-18T18:18:45Z",
+      "side": 1,
+      "message": "Manager?",
+      "range": {
+        "startLine": 355,
+        "startChar": 12,
+        "endLine": 355,
+        "endChar": 18
+      },
+      "revId": "1de55cd92e67a336c62dcda7945dc51f869bfaff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869f9d2d_c21d6db3",
+        "filename": "cv/internal/prjmanager/state/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-18T18:18:45Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 27,
+        "startChar": 39,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "1de55cd92e67a336c62dcda7945dc51f869bfaff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
