@@ -16,6 +16,24 @@
       "message": "is it fine to remove this?",
       "revId": "de932a4317335ca4c43ba0eba6d059cb0401885f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20353d1c_09e83c28",
+        "filename": "swarming/proto/config/bots.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-18T06:44:24Z",
+      "side": 0,
+      "message": "Seems not.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/swarming/proto/README.md;l\u003d13-14?q\u003df:swarming%2Fproto%2FREADME.md\u0026ss\u003dchromium\n\nReverted the changes.",
+      "parentUuid": "4dcdd7f8_bc092247",
+      "revId": "de932a4317335ca4c43ba0eba6d059cb0401885f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
