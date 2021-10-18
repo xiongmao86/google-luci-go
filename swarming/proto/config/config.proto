@@ -6,8 +6,7 @@ syntax = "proto3";
 
 package swarming.config;
 
-import "go.chromium.org/luci/common/proto/options.proto";
-import "go.chromium.org/luci/swarming/proto/config/realms.proto";
+import "proto/config/realms.proto";
 
 option go_package = "go.chromium.org/luci/swarming/proto/config;configpb";
 
@@ -80,6 +79,9 @@ message SettingsCfg {
 
   // Configuration for Swarming-ResultDB integration.
   ResultDBSettings resultdb = 19;
+
+  // Configuration for RBE-CAS integration.
+  CASSettings cas = 20;
 }
 
 
@@ -186,4 +188,12 @@ message ResultDBSettings {
   // Must start with "https://" or "http://",
   // e.g. "https://results.api.cr.dev".
   string server = 1;
+}
+
+// Settings for CAS integration.
+message CASSettings {
+  // Host of the CAS viewer.
+  // Must start with "https://" or "http://",
+  // e.g. "https://cas-viewer.appspot.com".
+  string viewer_server = 1;
 }
