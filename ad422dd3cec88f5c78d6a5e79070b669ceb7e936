@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76acb610_99a7fa6b",
+        "filename": "client/cmd/swarming/lib/collect.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-18T06:58:05Z",
+      "side": 1,
+      "message": "\u003e S1002: should omit comparison to bool constant, can be simplified to `!c.wait`\n\nPlease fix.",
+      "parentUuid": "6ed1e89b_b7929947",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 0
+      },
+      "revId": "ad422dd3cec88f5c78d6a5e79070b669ceb7e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ebaa9a6_b156687f",
+        "filename": "client/cmd/swarming/lib/collect.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-18T06:58:05Z",
+      "side": 1,
+      "message": "\u003e S1002: should omit comparison to bool constant, can be simplified to `!c.wait`\n\nPlease fix.",
+      "parentUuid": "9abebf97_d026199f",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 0
+      },
+      "revId": "ad422dd3cec88f5c78d6a5e79070b669ceb7e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
