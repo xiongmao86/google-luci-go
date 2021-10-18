@@ -76,24 +76,25 @@ type mapPart struct {
 //
 // This may include adding, removing and modifying entities, which is not done
 // atomically.
-// Changes to individual Gerrit repos are atomic.  This means that
+//
+// Changes to individual Gerrit repos are atomic. This means that:
 // IF Update() is in progress from config versions 1 to 2, identified by
 //   hashes h1 and h2, respectively,
 // AND both h1 and h2 watch specific Gerrit repo, possibly among many others,
-// THEN a concurrent Lookup(host,repo,...) is guaranteed to return either
+// THEN a concurrent Lookup(host, repo, ...) is guaranteed to return either
 // based on @h1 or based on @h2.
 //
 // However, there is no atomicity across entire project config. This means that
 // IF Update() is in progress from config versions 1 to 2, identified by
 //   hashes h1 and h2, respectively,
-// THEN two sequential calls to Lookup with diferent Gerrit repos may return
+// THEN two sequential calls to Lookup with different Gerrit repos may return
 // results based on @h2 at first and @h1 for the second, ie:
 //   Lookup(host1,repoA,...) -> @h2
 //   Lookup(host1,repoB,...) -> @h1
 //
-// Thus, a failed Update() may leave gobmap in a corrupted state, whereby some
-// Gerrit repos may represent old and some new config verisons. In such a
-// case it's important that Update() caller retries as soon as possible.
+// Thus, a failed Update() may leave the map entities in a corrupted state,
+// where some Gerrit repos may represent old and some new config versions. In
+// such a case it's important that Update() caller retries as soon as possible.
 //
 // TODO(crbug.com/1179286): make Update() incorruptible.
 // See TestGobMapConcurrentUpdates which reproduces corruption.
