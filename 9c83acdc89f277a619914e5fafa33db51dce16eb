@@ -16,6 +16,29 @@
       "message": "Chan/Vadim, while you are reviewing this, if you know what the tricium errors are about, I\u0027d be glad to know how I can fix them!",
       "revId": "9c83acdc89f277a619914e5fafa33db51dce16eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c37357_b7aedc92",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-18T18:52:48Z",
+      "side": 1,
+      "message": "Most shared code in common packages uses a different pattern: an error is fatal unless it is tagged by transient.Tag. This package already uses transient.Tag too. I think it would be best to drop Fatal here (otherwise there are 3 flavors of errors: transient-tagged, fatal-tagged and untagged) and change bqexporter code to do !transient.Tag.In(err) check.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "9c83acdc89f277a619914e5fafa33db51dce16eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
