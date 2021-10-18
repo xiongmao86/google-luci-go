@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9fdbb9_3bdd0fd7",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T23:15:07Z",
+      "side": 1,
+      "message": "Yes to both things.",
+      "parentUuid": "9ceb073e_d6ab86a2",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 29
+      },
+      "revId": "093e362c3d2e8fba88b7115b9e2a96a0670d723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd059c36_7831e3d2",
