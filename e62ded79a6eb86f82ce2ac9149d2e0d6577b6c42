@@ -16,6 +16,24 @@
       "message": "any way we can let the user know what the problem is?  Without errors it becomes very hard to configure the system. Here and in the catch above.",
       "revId": "e62ded79a6eb86f82ce2ac9149d2e0d6577b6c42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f0ef51a_6f230439",
+        "filename": "milo/frontend/resultui/src/libs/build_utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-18T05:06:16Z",
+      "side": 1,
+      "message": "logged warning to the console. since this will show up every time users open a build page, showing it in the UI is probably a bit too much.\nIn the future, we can probably generate a URL that takes user to a page with error logs and explains how to fix it.",
+      "parentUuid": "a409fca4_fdc192e2",
+      "revId": "e62ded79a6eb86f82ce2ac9149d2e0d6577b6c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
