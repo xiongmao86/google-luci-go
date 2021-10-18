@@ -22,6 +22,30 @@
       },
       "revId": "619da286b78ba620367f8668a411927de3d0afef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d587ac5f_63b9adeb",
+        "filename": "cv/internal/common/lease/cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T22:47:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c76db36a_15b208ce",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "619da286b78ba620367f8668a411927de3d0afef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
