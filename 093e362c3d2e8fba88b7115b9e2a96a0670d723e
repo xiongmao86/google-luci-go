@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49bcb7d_ebc8c6c1",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T17:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd059c36_7831e3d2",
+      "range": {
+        "startLine": 227,
+        "startChar": 38,
+        "endLine": 227,
+        "endChar": 93
+      },
+      "revId": "093e362c3d2e8fba88b7115b9e2a96a0670d723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a77b717_4902b0e6",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T17:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8afd0c1_6a542c1d",
+      "range": {
+        "startLine": 227,
+        "startChar": 38,
+        "endLine": 227,
+        "endChar": 44
+      },
+      "revId": "093e362c3d2e8fba88b7115b9e2a96a0670d723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d557131c_0a108e0b",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-18T16:30:34Z",
       "side": 1,
       "message": "Just put `Gerrit.SetReview`\ngerrit.UnhandledError() makes the error string adding \"FIXME blah\" into the given value.",
+      "range": {
+        "startLine": 292,
+        "startChar": 42,
+        "endLine": 292,
+        "endChar": 68
+      },
+      "revId": "093e362c3d2e8fba88b7115b9e2a96a0670d723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b3e69b_1ccabfdd",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T17:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d557131c_0a108e0b",
       "range": {
         "startLine": 292,
         "startChar": 42,
@@ -106,6 +178,54 @@
       "writtenOn": "2021-10-18T16:30:34Z",
       "side": 1,
       "message": "I\u0027d shorten this. The caller of this function knows that this func is to post starting message. It\u0027s the best if an error string contains only the information that the caller doesn\u0027t know.\n\nAlso, I don\u0027t grasp \"post a message on Gerrit ChangeInfo\". We don\u0027t post a message on info?\n\nHow about \n\"SetReview failed on CL %d %s\" or\n\"failed SetReview on CL %d %s\"?",
+      "range": {
+        "startLine": 298,
+        "startChar": 31,
+        "endLine": 298,
+        "endChar": 83
+      },
+      "revId": "093e362c3d2e8fba88b7115b9e2a96a0670d723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a4ac156_d4f9370b",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T17:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e19ad27_034c08b3",
+      "range": {
+        "startLine": 298,
+        "startChar": 31,
+        "endLine": 298,
+        "endChar": 37
+      },
+      "revId": "093e362c3d2e8fba88b7115b9e2a96a0670d723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba20c92_be66ec40",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T17:49:23Z",
+      "side": 1,
+      "message": "Very good point. I\u0027ve refactored all messages to make only the caller doesn\u0027t know.",
+      "parentUuid": "7fdda2f1_cd119f1d",
       "range": {
         "startLine": 298,
         "startChar": 31,
