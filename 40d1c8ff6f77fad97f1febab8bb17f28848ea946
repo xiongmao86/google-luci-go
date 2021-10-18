@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df46d1dd_6a3b327e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-18T06:00:23Z",
+      "side": 1,
+      "message": "update generated code too?",
+      "revId": "40d1c8ff6f77fad97f1febab8bb17f28848ea946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac6a4f1_f9ad57f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-18T06:00:23Z",
+      "side": 1,
+      "message": "why this is necessary for the issue?",
+      "revId": "40d1c8ff6f77fad97f1febab8bb17f28848ea946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
