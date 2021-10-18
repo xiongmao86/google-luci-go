@@ -93,6 +93,30 @@
       },
       "revId": "a4aadeda854cf48b891d5d7b961caa59b60d6c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81126c68_8878253a",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-18T19:07:33Z",
+      "side": 1,
+      "message": "If it is put into the context, then it is better to require it to be there, i.e. remove the fallback to \u0026bqlog.Default in getBundler. Otherwise it is the worst of both worlds: it kind of lives in the context, but in reality the production code (and tests that forgot to initialize the context) silently hit the global variable (additionally paying the penalty of traversing context.Context single-linked list of values all the way through). \n\nIt would be better to either use it exclusively from the context (initializing it in server.Main or commonPrelude with \u0026bqlog.Default), or pass it explicitly to functions that needs to be tested w.r.t. bq logs:\n\n  func logToBQ(...., bundler *bqlog.Bundler) {\n    if bundler \u003d\u003d nil {\n      bundler \u003d \u0026bqlog.Default\n    }\n    ...\n  }\n  \n  func TestLogToBQ(...) {\n     ...\n     logToBQ(..., \u0026bundler)\n  }",
+      "parentUuid": "400f81e2_4ee71081",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 1
+      },
+      "revId": "a4aadeda854cf48b891d5d7b961caa59b60d6c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

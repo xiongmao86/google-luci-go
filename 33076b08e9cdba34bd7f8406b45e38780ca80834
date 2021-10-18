@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55a3259_eca9fda2",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-18T19:07:33Z",
+      "side": 1,
+      "message": "\u003e What happens if span.End is never called (e.g. due to crash)?\n\nI\u0027m not sure. Either it will be completely ignored or a parent span will implicitly close all child spans when it is flushed. Either way it shouldn\u0027t cause long term problems.",
+      "parentUuid": "4af2666b_fb1732eb",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "33076b08e9cdba34bd7f8406b45e38780ca80834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f58b8048_51727e48",
