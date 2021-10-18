@@ -141,6 +141,24 @@
       "parentUuid": "918b3832_ee8945c1",
       "revId": "40d1c8ff6f77fad97f1febab8bb17f28848ea946",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00153402_d610ab21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-18T07:19:23Z",
+      "side": 1,
+      "message": "But these are not used by swarming client?\nhttps://source.chromium.org/search?q\u003dswarming%2Fproto%2Fapi%20f:go.chromium.org.*swarming.*go$\n\nI guess you need to update https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/api/swarming/ instead.",
+      "parentUuid": "9affe946_aed0cffd",
+      "revId": "40d1c8ff6f77fad97f1febab8bb17f28848ea946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
