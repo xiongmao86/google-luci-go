@@ -18,6 +18,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cca785f_57d3589f",
+        "filename": "luci_notify/api/service/v1/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-18T23:27:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cccbf5c1_c395b2fb",
+      "revId": "539074c80f11bfdc439d6a149a228836c3484d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d007a5fc_56c45a69",
+        "filename": "luci_notify/api/service/v1/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-18T23:27:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cccbf5c1_c395b2fb",
+      "revId": "539074c80f11bfdc439d6a149a228836c3484d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f9b0b51_184f38a5",
@@ -41,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd7b6e8_30a9364f",
+        "filename": "luci_notify/api/service/v1/rpc.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-18T23:27:24Z",
+      "side": 1,
+      "message": "changed to TreeClosers.",
+      "parentUuid": "3f9b0b51_184f38a5",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "539074c80f11bfdc439d6a149a228836c3484d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d595b55f_1dfe295a",
@@ -54,6 +114,30 @@
       "writtenOn": "2021-10-18T18:47:41Z",
       "side": 1,
       "message": "Do we really have so many notifiers that pagination is required?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 74
+      },
+      "revId": "539074c80f11bfdc439d6a149a228836c3484d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0b7be4_89de13b3",
+        "filename": "luci_notify/api/service/v1/rpc.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-18T23:27:24Z",
+      "side": 1,
+      "message": "According to\nhttps://google.aip.dev/158\nRPCs returning collections of data must provide pagination at the outset",
+      "parentUuid": "d595b55f_1dfe295a",
       "range": {
         "startLine": 37,
         "startChar": 0,
