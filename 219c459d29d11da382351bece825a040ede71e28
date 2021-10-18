@@ -34,6 +34,24 @@
       "parentUuid": "fcf5d810_5e60dc3d",
       "revId": "219c459d29d11da382351bece825a040ede71e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "971a4a59_faa89c5a",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T22:24:54Z",
+      "side": 1,
+      "message": "ah, the test fails due to parent CL: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3228223/1\nwhich did move the deadline.\n\nhm, so since all our fields are non-extensions, it means re-ordering them in .proto *always* changes the order and this is WAI.\n\nOK, i\u0027ll update this CL to avoid this change of order.",
+      "parentUuid": "7649f4a0_968eb1cb",
+      "revId": "219c459d29d11da382351bece825a040ede71e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
