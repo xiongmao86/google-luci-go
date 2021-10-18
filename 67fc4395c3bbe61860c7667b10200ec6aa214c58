@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b1f4f9_dccd281e",
+        "filename": "cv/internal/common/lease/cl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-18T18:21:12Z",
+      "side": 1,
+      "message": "ah, you are right. 😊",
+      "parentUuid": "43cd77da_8d1fbb12",
+      "range": {
+        "startLine": 46,
+        "startChar": 20,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "67fc4395c3bbe61860c7667b10200ec6aa214c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6efb4323_6b033f95",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "No.\n\ncancel() cancels `dctx` created on L60. It doesn\u0027t affect `ctx` passed to this func.\n\n(also, FYI this isn\u0027t the new code, so I think it works, but 👍 for deep review)",
       "parentUuid": "6efb4323_6b033f95",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "67fc4395c3bbe61860c7667b10200ec6aa214c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de3b49a_0b32cade",
+        "filename": "cv/internal/common/lease/cl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-18T18:21:12Z",
+      "side": 1,
+      "message": "derp, yeah it\u0027s dctx and ctx. 👍",
+      "parentUuid": "b0a58fe6_011c514a",
       "range": {
         "startLine": 62,
         "startChar": 2,
