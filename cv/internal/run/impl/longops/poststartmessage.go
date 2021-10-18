@@ -34,6 +34,7 @@ import (
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/common/lease"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/gerrit/botdata"
@@ -166,7 +167,7 @@ func (op *PostStartMessageOp) doCL(ctx context.Context, rcl *run.RunCL) error {
 	}
 	switch posted, err := op.isAlreadyPosted(ctx, rcl); {
 	case err != nil:
-		return errors.Annotate(err, "failed to check if message was already posted").Err()
+		return err
 	case posted:
 		logging.Debugf(ctx, "CL %d %s already has the starting message", rcl.ID, rcl.ExternalID)
 		return nil
@@ -185,9 +186,9 @@ func (op *PostStartMessageOp) isAlreadyPosted(ctx context.Context, rcl *run.RunC
 	cl := changelist.CL{ID: rcl.ID}
 	switch err := datastore.Get(ctx, &cl); {
 	case err == datastore.ErrNoSuchEntity:
-		return false, errors.Annotate(err, "CL no longer exists").Err()
+		return false, errors.Annotate(err, "CL %d %s no longer exists", rcl.ID, rcl.ExternalID).Err()
 	case err != nil:
-		return false, errors.Annotate(err, "failed to load CL").Tag(transient.Tag).Err()
+		return false, errors.Annotate(err, "failed to load CL %d %s", rcl.ID, rcl.ExternalID).Tag(transient.Tag).Err()
 	case op.isAlreadyPostedOn(rcl, cl.Snapshot.GetGerrit().GetInfo()):
 		return true, nil
 	case clock.Since(ctx, cl.Snapshot.GetExternalUpdateTime().AsTime()) < staleCLAgeThreshold:
@@ -224,7 +225,7 @@ func (op *PostStartMessageOp) isAlreadyPosted(ctx context.Context, rcl *run.RunC
 	})
 	switch {
 	case err != nil:
-		return false, errors.Annotate(err, "failed to get the latest Gerrit ChangeInfo").Err()
+		return false, errors.Annotate(err, "faield to get the latest Gerrit ChangeInfo on CL %d %s", rcl.ID, rcl.ExternalID).Err()
 	case outerErr != nil:
 		// Shouldn't happen, unless Mirror iterate itself errors out for some
 		// reason.
@@ -262,11 +263,16 @@ func (op *PostStartMessageOp) post(ctx context.Context, rcl *run.RunCL) error {
 	if err != nil {
 		return errors.Annotate(err, "failed to generate the starting message").Err()
 	}
-
 	gc, err := op.GFactory.MakeClient(ctx, rcl.Detail.GetGerrit().GetHost(), op.Run.ID.LUCIProject())
 	if err != nil {
 		return err
 	}
+
+	ctx, cancelLease, err := lease.ApplyOnCL(ctx, rcl.ID, 2*time.Minute, "post-start-message")
+	if err != nil {
+		return err
+	}
+	defer cancelLease()
 
 	req := &gerritpb.SetReviewRequest{
 		Project:    rcl.Detail.GetGerrit().GetInfo().GetProject(),
@@ -289,13 +295,13 @@ func (op *PostStartMessageOp) post(ctx context.Context, rcl *run.RunCL) error {
 			// This is known to happen on new CLs or on recently created revisions.
 			return gerrit.ErrStaleData
 		default:
-			err = gerrit.UnhandledError(ctx, err, "Gerrit.SetReview")
+			err = gerrit.UnhandledError(ctx, err, "failed to Gerrit.SetReview")
 			return err
 		}
 	})
 	switch {
 	case err != nil:
-		return errors.Annotate(err, "failed to Gerrit.SetReview").Err()
+		return errors.Annotate(err, "faield to post starting message on Gerrit ChangeInfo on CL %d %s", rcl.ID, rcl.ExternalID).Err()
 	case outerErr != nil:
 		// Shouldn't happen, unless MirrorIterator itself errors out for some
 		// reason.
