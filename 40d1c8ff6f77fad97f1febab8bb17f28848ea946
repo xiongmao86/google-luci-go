@@ -159,6 +159,24 @@
       "parentUuid": "9affe946_aed0cffd",
       "revId": "40d1c8ff6f77fad97f1febab8bb17f28848ea946",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a52f759_f93df323",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-18T07:33:02Z",
+      "side": 1,
+      "message": "I see. Maybe, you are right.\n\nMade https://crrev.com/c/3229282",
+      "parentUuid": "00153402_d610ab21",
+      "revId": "40d1c8ff6f77fad97f1febab8bb17f28848ea946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
