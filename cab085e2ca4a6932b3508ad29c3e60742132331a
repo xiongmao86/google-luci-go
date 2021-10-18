@@ -16,6 +16,23 @@
       "message": "well, this is the exact same thing happening in cancel and I only iterate GetChange. I\u0027m waiting for an occurrence that SetReview call fails. I guess I should just go ahead and implementing it.",
       "revId": "cab085e2ca4a6932b3508ad29c3e60742132331a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb0084f_9dcd9160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-18T18:18:04Z",
+      "side": 1,
+      "message": "LGTM, assuming Yiwei\u0027s comment is resolved.",
+      "revId": "cab085e2ca4a6932b3508ad29c3e60742132331a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
