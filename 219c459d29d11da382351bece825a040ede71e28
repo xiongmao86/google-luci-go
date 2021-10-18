@@ -16,6 +16,24 @@
       "message": "Vadim, is this side effect actually intended by you?\n\nTBH, I didn\u0027t expect re-ordering in the proto file to affect the generated configs.",
       "revId": "219c459d29d11da382351bece825a040ede71e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7649f4a0_968eb1cb",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-18T18:10:14Z",
+      "side": 1,
+      "message": "I don\u0027t know why it moved. They are supposed to be ordered by \n\n  // IndexNameFieldOrder sorts non-extension fields before extension fields.\n  // Non-extensions are sorted according to their declaration index.\n  // Extensions are sorted according to their full name.",
+      "parentUuid": "fcf5d810_5e60dc3d",
+      "revId": "219c459d29d11da382351bece825a040ede71e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
