@@ -146,6 +146,7 @@ func CmdCollect(authFlags AuthFlags) *subcommands.Command {
 type collectRun struct {
 	commonFlags
 
+	noWait            bool
 	timeout           time.Duration
 	taskSummaryJSON   string
 	taskSummaryPython bool
@@ -160,6 +161,7 @@ type collectRun struct {
 func (c *collectRun) Init(authFlags AuthFlags) {
 	c.commonFlags.Init(authFlags)
 	c.Flags.DurationVar(&c.timeout, "timeout", 0, "Timeout to wait for result. Set to 0 for no timeout.")
+	c.Flags.BoolVar(&c.noWait, "nowait", false, "Do not wait task completion if specified.")
 	c.Flags.StringVar(&c.taskSummaryJSON, "task-summary-json", "", "Dump a summary of task results to a file as json.")
 
 	//TODO(tikuta): Remove this flag once crbug.com/894045 is fixed.
@@ -337,6 +339,10 @@ func (c *collectRun) pollForTaskResult(ctx context.Context, taskID string, servi
 		}
 		if !state.Alive() {
 			logging.Debugf(ctx, "Task completed successfully: %s", taskID)
+			return result
+		}
+		if c.noWait {
+			logging.Debugf(ctx, "Task %s fetched", taskID)
 			return result
 		}
 
