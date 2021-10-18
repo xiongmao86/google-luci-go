@@ -24,6 +24,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73e95f6_16a0d8d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T22:32:02Z",
+      "side": 1,
+      "message": "I don\u0027t really know how much can be saved, but just eyeballing it, I think ~20% in RAM and ~5% when compressed:\n\nhttps://luci-change-verifier.appspot.com/rpcexplorer/services/cv.internal.rpc.admin.api.Admin/GetProject?request\u003d{%20%20%20%20%22project%22:%20%22chromeos%22}",
+      "parentUuid": "8ca30787_cae5706a",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "1de55cd92e67a336c62dcda7945dc51f869bfaff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61762756_a32681c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T22:32:02Z",
+      "side": 1,
+      "message": "I\u0027ve realized that this CL is not safe to rollback. I\u0027ll split into \n1) re-computing when creating Runs\n2) not tracking\n\nand deploy in the above order.",
+      "revId": "1de55cd92e67a336c62dcda7945dc51f869bfaff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "426ed5a0_c2bb19a6",
