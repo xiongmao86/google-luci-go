@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90b8241f_83a113d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-18T06:49:31Z",
+      "side": 1,
+      "message": "swarming.pb.go is still not updated?",
+      "parentUuid": "48ce8a56_dfeb2277",
+      "revId": "40d1c8ff6f77fad97f1febab8bb17f28848ea946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aac6a4f1_f9ad57f5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Because the Go client doesn\u0027t have fields added recently.\nI wonder if the proto in luci-go gets updated automatically...",
       "parentUuid": "aac6a4f1_f9ad57f5",
+      "revId": "40d1c8ff6f77fad97f1febab8bb17f28848ea946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "918b3832_ee8945c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-18T06:49:31Z",
+      "side": 1,
+      "message": "which field do you want to use?",
+      "parentUuid": "65f8b467_f288d672",
       "revId": "40d1c8ff6f77fad97f1febab8bb17f28848ea946",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
