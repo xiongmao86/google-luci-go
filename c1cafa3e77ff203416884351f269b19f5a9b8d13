@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f960a57_77ea4cdf",
+        "filename": "client/cmd/swarming/lib/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-18T06:14:44Z",
+      "side": 1,
+      "message": "better to use \"wait\" with default true?\nhttp://go/tott/387",
+      "range": {
+        "startLine": 164,
+        "startChar": 29,
+        "endLine": 164,
+        "endChar": 35
+      },
+      "revId": "c1cafa3e77ff203416884351f269b19f5a9b8d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
