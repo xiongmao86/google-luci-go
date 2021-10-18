@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ceb073e_d6ab86a2",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-18T23:13:04Z",
+      "side": 1,
+      "message": "ah correct. To me, the probability of Gerrit returning an truly stale updated timestamp should be higher than the probability of Gerrit returning an stale updated timestamp caused by time going backwards. Though I don\u0027t have data to support this theory.\n\nHowever, I don\u0027t insist on adding such check because I believe this case will be rare and worst case, we end up posting duplicate message which CQDaemon already did today. One thing I\u0027d like to try is to put those check into a common place and if tomorrow there\u0027s a better way supported by Gerrit (e.g. check SHA-1 from noteDB). It will be much easier for us to change in the code. I can explore if this is feasible (i.e. moving to a common place). Let me know what do you think.",
+      "parentUuid": "3f86ebe1_1569030b",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 29
+      },
+      "revId": "093e362c3d2e8fba88b7115b9e2a96a0670d723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd059c36_7831e3d2",
         "filename": "cv/internal/run/impl/longops/poststartmessage.go",
         "patchSetId": 2
