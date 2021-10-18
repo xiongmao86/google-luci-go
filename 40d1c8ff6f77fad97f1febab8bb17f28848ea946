@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc0f8048_f1f65eb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-18T07:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90b8241f_83a113d1",
+      "revId": "40d1c8ff6f77fad97f1febab8bb17f28848ea946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aac6a4f1_f9ad57f5",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "which field do you want to use?",
       "parentUuid": "65f8b467_f288d672",
+      "revId": "40d1c8ff6f77fad97f1febab8bb17f28848ea946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9affe946_aed0cffd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-18T07:14:26Z",
+      "side": 1,
+      "message": "The one I got an error in local_smoke_test.py is `BotInfo.idle_since_ts`.\nBut, probably the new fields in TaskPerformance and ResultDBInfo are also necessary.",
+      "parentUuid": "918b3832_ee8945c1",
       "revId": "40d1c8ff6f77fad97f1febab8bb17f28848ea946",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
