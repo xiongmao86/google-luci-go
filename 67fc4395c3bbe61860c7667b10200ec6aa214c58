@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43cd77da_8d1fbb12",
+        "filename": "cv/internal/common/lease/cl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T17:38:49Z",
+      "side": 1,
+      "message": "this won\u0027t work due to L48, but UTC() can and should be done later.",
+      "parentUuid": "3b839fe9_4b570e20",
+      "range": {
+        "startLine": 46,
+        "startChar": 20,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "67fc4395c3bbe61860c7667b10200ec6aa214c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6efb4323_6b033f95",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-18T16:43:42Z",
       "side": 1,
       "message": "lease.go:L200 calls ds.RunInTransaction(), and the ds call will return an error always due to context_cancelled.\n\nShouldn\u0027t this be called after l.Terminate()?\ndefer cancel()?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "67fc4395c3bbe61860c7667b10200ec6aa214c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a58fe6_011c514a",
+        "filename": "cv/internal/common/lease/cl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T17:38:49Z",
+      "side": 1,
+      "message": "No.\n\ncancel() cancels `dctx` created on L60. It doesn\u0027t affect `ctx` passed to this func.\n\n(also, FYI this isn\u0027t the new code, so I think it works, but 👍 for deep review)",
+      "parentUuid": "6efb4323_6b033f95",
       "range": {
         "startLine": 62,
         "startChar": 2,
