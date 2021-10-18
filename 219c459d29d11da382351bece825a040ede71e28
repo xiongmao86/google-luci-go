@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf5d810_5e60dc3d",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T17:55:37Z",
+      "side": 1,
+      "message": "Vadim, is this side effect actually intended by you?\n\nTBH, I didn\u0027t expect re-ordering in the proto file to affect the generated configs.",
+      "revId": "219c459d29d11da382351bece825a040ede71e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
