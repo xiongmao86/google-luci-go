@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f86ebe1_1569030b",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-18T22:45:39Z",
+      "side": 1,
+      "message": "yes, assuming that Gerrit\u0027s UpdateTime is ever increasing,\nwhich to be fair is what CV used to assume. But we know now that it\u0027s not true 😞\n\nI think we should gradually move away from that assumption.\nIdeally, we ought to replace it with something else, but I don\u0027t know what.\n\nSo, adding it would:\n  at best, would allow to dedup a few more cases\n  at worst, it\u0027d fail CLs where .ExternalUpdateTime went back\nOverall, I guess it\u0027s not worth it. Do you have different view?",
+      "parentUuid": "e63b5bdc_3b44a25d",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 29
+      },
+      "revId": "093e362c3d2e8fba88b7115b9e2a96a0670d723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd059c36_7831e3d2",
         "filename": "cv/internal/run/impl/longops/poststartmessage.go",
         "patchSetId": 2
