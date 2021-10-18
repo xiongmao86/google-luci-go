@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b839fe9_4b570e20",
+        "filename": "cv/internal/common/lease/cl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-18T16:43:42Z",
+      "side": 1,
+      "message": "add Truncate(time.Millisecond) and remove L50?",
+      "range": {
+        "startLine": 46,
+        "startChar": 20,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "67fc4395c3bbe61860c7667b10200ec6aa214c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6efb4323_6b033f95",
+        "filename": "cv/internal/common/lease/cl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-18T16:43:42Z",
+      "side": 1,
+      "message": "lease.go:L200 calls ds.RunInTransaction(), and the ds call will return an error always due to context_cancelled.\n\nShouldn\u0027t this be called after l.Terminate()?\ndefer cancel()?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "67fc4395c3bbe61860c7667b10200ec6aa214c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
