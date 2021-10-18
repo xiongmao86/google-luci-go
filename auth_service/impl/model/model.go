@@ -203,6 +203,23 @@ func GetAllAuthIPAllowlists(ctx context.Context) ([]*AuthIPAllowlist, error) {
 	return authIPAllowlists, nil
 }
 
+//
+//
+//
+func GetAuthGlobalConfig(ctx context.Context) (*AuthGlobalConfig, error) {
+	authGlobalConfig := &AuthGlobalConfig{}
+
+	switch err := datastore.Get(ctx, authGlobalConfig); {
+	case err == nil:
+		return authGlobalConfig, nil
+	case err == datastore.ErrNoSuchEntity:
+		return nil, err
+	default:
+		return nil, errors.Annotate(err, "error getting AuthGlobalConfig").Err()
+	}
+	return nil, nil
+}
+
 // ToProto converts the AuthGroup entity to the protobuffer
 // equivalent.
 func (group *AuthGroup) ToProto() *rpcpb.AuthGroup {
