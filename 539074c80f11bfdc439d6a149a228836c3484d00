@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cccbf5c1_c395b2fb",
+        "filename": "luci_notify/api/service/v1/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-18T18:47:41Z",
+      "side": 1,
+      "message": "remove this new line to make it into a package comment",
+      "revId": "539074c80f11bfdc439d6a149a228836c3484d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9b0b51_184f38a5",
+        "filename": "luci_notify/api/service/v1/rpc.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-18T18:47:41Z",
+      "side": 1,
+      "message": "nit: Either Notify or TreeClosers or Internal (i.e. for internal LUCI RPCs) or something.\n\nThe full name of the service will be luci.notify.v1.\u003cname\u003e. It already has \"LUCI\" and \"Notify\" in its name.",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "539074c80f11bfdc439d6a149a228836c3484d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d595b55f_1dfe295a",
+        "filename": "luci_notify/api/service/v1/rpc.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-18T18:47:41Z",
+      "side": 1,
+      "message": "Do we really have so many notifiers that pagination is required?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 74
+      },
+      "revId": "539074c80f11bfdc439d6a149a228836c3484d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
