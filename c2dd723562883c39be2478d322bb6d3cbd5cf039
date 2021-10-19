@@ -16,6 +16,29 @@
       "message": "Thanks for review",
       "revId": "c2dd723562883c39be2478d322bb6d3cbd5cf039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d61cda_c93363bc",
+        "filename": "cv/internal/prjmanager/state/state_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-19T22:11:03Z",
+      "side": 1,
+      "message": "legacy Tag format.\n\nreference: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/git/footer/tag.go;l\u003d24",
+      "range": {
+        "startLine": 516,
+        "startChar": 45,
+        "endLine": 516,
+        "endChar": 69
+      },
+      "revId": "c2dd723562883c39be2478d322bb6d3cbd5cf039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
