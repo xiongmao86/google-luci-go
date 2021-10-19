@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "302fb154_ba18b65c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-19T23:30:03Z",
+      "side": 1,
+      "message": "See also cancel_build.go comments from last time.",
+      "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c671d94_9d1428c6",
@@ -73,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e205033_1212448a",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-19T23:30:03Z",
+      "side": 1,
+      "message": "Then I think we should remove the nil check to ensure it\u0027s set in prod and all tests. Prefer to crash on nil pointer dereference or whatever since it seems required not to be nil to avoid zero times.",
+      "parentUuid": "f9c919b5_98822243",
+      "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9c9ff52_116cb83b",
         "filename": "buildbucket/appengine/model/build.go",
         "patchSetId": 2
@@ -102,6 +137,24 @@
       "side": 1,
       "message": "Yes; though with the caveat that \"nil clock\" only happens in tests. For prod the clock is always clock.GetSystemClock because OverrideGlobalBuildUpdateTimeClock isn\u0027t called.",
       "parentUuid": "e9c9ff52_116cb83b",
+      "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b4b4a06_8058841e",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-19T23:30:03Z",
+      "side": 1,
+      "message": "Oh so b.Proto.UpdateTime being zero was causing the Pub/Sub problem, and that\u0027s set now.",
+      "parentUuid": "aa659a5c_d07928a6",
       "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
