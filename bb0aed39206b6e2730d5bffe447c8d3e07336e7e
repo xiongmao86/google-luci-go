@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57fc7e5_34148c79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-19T12:50:58Z",
+      "side": 1,
+      "message": "Friendly ping.\nIs there any plan to land this CL in the near future?\nIf you don\u0027t have time to work on this, I\u0027m happy to take this over.",
+      "revId": "bb0aed39206b6e2730d5bffe447c8d3e07336e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae5ba4ab_d9fe290b",
