@@ -23,6 +23,7 @@ import (
 	"html/template"
 	"net/http"
 	"net/url"
+	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -111,6 +112,37 @@ func ReadExactOneFromForm(form url.Values, key string) (string, error) {
 // It is used in the Milo datastore.
 func LegacyBuilderIDString(bid *buildbucketpb.BuilderID) string {
 	return fmt.Sprintf("buildbucket/luci.%s.%s/%s", bid.Project, bid.Bucket, bid.Builder)
+}
+
+var legacyBuildIDRe = regexp.MustCompile(`^\d+$`)
+var legacyBuildIDWithBuildNumRe = regexp.MustCompile(`^buildbucket/luci\.([^./]+)\.([^./]+)/([^./]+)/(\d+)$`)
+var ErrInvalidLegacyBuildID = errors.New("the string is not a valid legacy build ID")
+
+// ParseLegacyBuildID parses the legacy build ID
+// (e.g. `buildbucket/luci.<project>.<bucket>/<builder>/<number>` or `<build_id>`)
+// and returns (build ID) or (builder ID + build number).
+func ParseLegacyBuildID(bid string) (id int64, builderID *buildbucketpb.BuilderID, number int32, err error) {
+	if legacyBuildIDRe.MatchString(bid) {
+		id, err = strconv.ParseInt(bid, 10, 64)
+		if err != nil {
+			return 0, nil, 0, ErrInvalidLegacyBuildID
+		}
+		return id, nil, 0, nil
+	}
+	match := legacyBuildIDWithBuildNumRe.FindStringSubmatch(bid)
+	if len(match) == 0 {
+		return 0, nil, 0, ErrInvalidLegacyBuildID
+	}
+	builderID = &buildbucketpb.BuilderID{
+		Project: match[1],
+		Bucket:  match[2],
+		Builder: match[3],
+	}
+	buildNum, err := strconv.ParseInt(match[4], 10, 32)
+	if err != nil {
+		return 0, nil, 0, ErrInvalidLegacyBuildID
+	}
+	return 0, builderID, int32(buildNum), nil
 }
 
 // JSONMarshalCompressed converts a message into compressed JSON form, suitable for storing in memcache.
