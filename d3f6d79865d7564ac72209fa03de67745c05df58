@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8560c0b_88196e08",
+        "filename": "buildbucket/appengine/rpc/cancel_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-19T19:12:53Z",
+      "side": 1,
+      "message": "Well, this should be equivalent to what was here before; Note that StatusChangedTime used to be set 2 lines up?",
+      "parentUuid": "4e34d823_30563572",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 59
+      },
+      "revId": "d3f6d79865d7564ac72209fa03de67745c05df58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eff67d3_755db07d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-19T19:02:16Z",
       "side": 1,
       "message": "I\u0027m not familiar with this code so this may be a dumb question: does the change in this file relate to the changes in Save()? I mean will Save() be called in some underlying logic for this datastore write?",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 25
+      },
+      "revId": "d3f6d79865d7564ac72209fa03de67745c05df58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b977a3_0aa47523",
+        "filename": "buildbucket/appengine/rpc/cancel_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-19T19:12:53Z",
+      "side": 1,
+      "message": "Yes; datastore calls Save on Put (it\u0027s an implementation of https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20211019183651-4252b7fa4fb5/gae/service/datastore#PropertyLoadSaver)",
+      "parentUuid": "1eff67d3_755db07d",
       "range": {
         "startLine": 145,
         "startChar": 12,
