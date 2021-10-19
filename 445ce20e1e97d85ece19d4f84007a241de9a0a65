@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0821ff6_0a8114fc",
+        "filename": "cv/internal/aggrmetrics/projects.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T20:50:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b6d1075_24081d6f",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 11
+      },
+      "revId": "445ce20e1e97d85ece19d4f84007a241de9a0a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "866afa21_2ab5f3ce",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e2f0ee1_9342189a",
+        "filename": "cv/internal/aggrmetrics/projects.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T20:50:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "866afa21_2ab5f3ce",
+      "range": {
+        "startLine": 103,
+        "startChar": 52,
+        "endLine": 103,
+        "endChar": 64
+      },
+      "revId": "445ce20e1e97d85ece19d4f84007a241de9a0a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e876563d_1bebf8a4",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-19T20:46:57Z",
       "side": 1,
       "message": "this is going to be a fixed value always?",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "revId": "445ce20e1e97d85ece19d4f84007a241de9a0a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6068c087_a7ada42c",
+        "filename": "cv/internal/aggrmetrics/projects.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T20:50:37Z",
+      "side": 1,
+      "message": "wdym by \"fixed\"?",
+      "parentUuid": "e876563d_1bebf8a4",
       "range": {
         "startLine": 141,
         "startChar": 1,
