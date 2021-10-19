@@ -22,6 +22,30 @@
       },
       "revId": "d7f363936029b1a18b9c770fc2a3c06e3ee80130",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048d2362_9773ceb1",
+        "filename": "cv/internal/run/impl/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T18:13:59Z",
+      "side": 1,
+      "message": "Oh, also, ideally, I\u0027d let this be decided per each long op handler.\nShould I introduce longops.ErrRetryMeTag?",
+      "parentUuid": "025bdb1e_8319ad97",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 6
+      },
+      "revId": "d7f363936029b1a18b9c770fc2a3c06e3ee80130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
