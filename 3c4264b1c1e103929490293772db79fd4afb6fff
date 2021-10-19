@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "012941ad_d039309f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-19T22:10:11Z",
+      "side": 1,
+      "message": "To help code review, the call chain is batch -\u003e *Builds.scheduleBuilds -\u003e scheduleBuilds",
+      "revId": "3c4264b1c1e103929490293772db79fd4afb6fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d0faef_3c9f9003",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-19T22:10:11Z",
+      "side": 1,
+      "message": "`parallel.FanOutIn` itself returns MultiError for those three parallelized tasks, which will take more efforts to handle. For now, let it fail all requests. Will handle it in the next CL.",
+      "range": {
+        "startLine": 1087,
+        "startChar": 1,
+        "endLine": 1087,
+        "endChar": 24
+      },
+      "revId": "3c4264b1c1e103929490293772db79fd4afb6fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
