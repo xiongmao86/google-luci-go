@@ -393,9 +393,10 @@ func TestCollectSummarizeResultsPython(t *testing.T) {
 		results := []taskResult{
 			{
 				result: &swarming.SwarmingRpcsTaskResult{
-					State:    "COMPLETED",
-					Duration: 1,
-					ExitCode: 0,
+					State:           "COMPLETED",
+					Duration:        1,
+					ExitCode:        0,
+					ForceSendFields: []string{"ExitCode"},
 				},
 				output: "Output",
 			},
@@ -407,6 +408,7 @@ func TestCollectSummarizeResultsPython(t *testing.T) {
   "shards": [
     {
       "duration": 1,
+      "exit_code": "0",
       "output": "Output",
       "state": "COMPLETED"
     },

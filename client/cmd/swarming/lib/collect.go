@@ -239,6 +239,13 @@ func (c *collectRun) fetchTaskResults(ctx context.Context, taskID string, servic
 		// Fetch the result details.
 		logging.Debugf(ctx, "Fetching task result: %s", taskID)
 		result, err = service.TaskResult(ctx, taskID, c.perf)
+		result.ForceSendFields = []string{
+			"CurrentTaskSlice",
+			"Duration",
+			"ExitCode",
+			"Failure",
+			"InternalFailure",
+		}
 		if err != nil {
 			return tagTransientGoogleAPIError(err)
 		}
