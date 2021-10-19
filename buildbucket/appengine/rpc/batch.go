@@ -78,22 +78,25 @@ func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResp
 
 	err := parallel.WorkPool(64, func(c chan<- func() error) {
 		c <- func() error {
-			// Batch schedule requests. An error means all requests failed.
+			// Batch schedule requests. It allows partial success. The err type is always MultiError.
 			ret, err := b.scheduleBuilds(ctx, schBatchReq)
 			if err != nil {
 				merr := err.(errors.MultiError)
 				for i, e := range merr {
-					res.Responses[schIndices[i]] = &pb.BatchResponse_Response{
-						Response: toBatchResponseError(ctx, e),
+					if e != nil {
+						res.Responses[schIndices[i]] = &pb.BatchResponse_Response{
+							Response: toBatchResponseError(ctx, e),
+						}
 					}
 				}
-				return nil
 			}
 			for i, r := range ret {
-				res.Responses[schIndices[i]] = &pb.BatchResponse_Response{
-					Response: &pb.BatchResponse_Response_ScheduleBuild{
-						ScheduleBuild: r,
-					},
+				if r != nil {
+					res.Responses[schIndices[i]] = &pb.BatchResponse_Response{
+						Response: &pb.BatchResponse_Response_ScheduleBuild{
+							ScheduleBuild: r,
+						},
+					}
 				}
 			}
 			return nil
