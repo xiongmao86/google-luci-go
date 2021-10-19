@@ -212,7 +212,7 @@ type TasksService struct {
 
 // SwarmingRpcsBootstrapToken: Returns a token to bootstrap a new bot.
 type SwarmingRpcsBootstrapToken struct {
-	BootstrapToken string `json:"bootstrap_token,omitempty"`
+	BootstrapToken string `json:"bootstrap_token"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -243,28 +243,28 @@ func (s *SwarmingRpcsBootstrapToken) MarshalJSON() ([]byte, error) {
 }
 
 type SwarmingRpcsBotEvent struct {
-	AuthenticatedAs string `json:"authenticated_as,omitempty"`
+	AuthenticatedAs string `json:"authenticated_as"`
 
 	// Dimensions: Represents a mapping of string to list of strings.
-	Dimensions []*SwarmingRpcsStringListPair `json:"dimensions,omitempty"`
+	Dimensions []*SwarmingRpcsStringListPair `json:"dimensions"`
 
-	EventType string `json:"event_type,omitempty"`
+	EventType string `json:"event_type"`
 
-	ExternalIp string `json:"external_ip,omitempty"`
+	ExternalIp string `json:"external_ip"`
 
-	MaintenanceMsg string `json:"maintenance_msg,omitempty"`
+	MaintenanceMsg string `json:"maintenance_msg"`
 
-	Message string `json:"message,omitempty"`
+	Message string `json:"message"`
 
-	Quarantined bool `json:"quarantined,omitempty"`
+	Quarantined bool `json:"quarantined"`
 
-	State string `json:"state,omitempty"`
+	State string `json:"state"`
 
-	TaskId string `json:"task_id,omitempty"`
+	TaskId string `json:"task_id"`
 
-	Ts string `json:"ts,omitempty"`
+	Ts string `json:"ts"`
 
-	Version string `json:"version,omitempty"`
+	Version string `json:"version"`
 
 	// ForceSendFields is a list of field names (e.g. "AuthenticatedAs") to
 	// unconditionally include in API requests. By default, fields with
@@ -291,11 +291,11 @@ func (s *SwarmingRpcsBotEvent) MarshalJSON() ([]byte, error) {
 }
 
 type SwarmingRpcsBotEvents struct {
-	Cursor string `json:"cursor,omitempty"`
+	Cursor string `json:"cursor"`
 
-	Items []*SwarmingRpcsBotEvent `json:"items,omitempty"`
+	Items []*SwarmingRpcsBotEvent `json:"items"`
 
-	Now string `json:"now,omitempty"`
+	Now string `json:"now"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -326,44 +326,44 @@ func (s *SwarmingRpcsBotEvents) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsBotInfo: Representation of the BotInfo ndb model.
 type SwarmingRpcsBotInfo struct {
-	AuthenticatedAs string `json:"authenticated_as,omitempty"`
+	AuthenticatedAs string `json:"authenticated_as"`
 
-	BotId string `json:"bot_id,omitempty"`
+	BotId string `json:"bot_id"`
 
-	Deleted bool `json:"deleted,omitempty"`
+	Deleted bool `json:"deleted"`
 
 	// Dimensions: Represents a mapping of string to list of strings.
-	Dimensions []*SwarmingRpcsStringListPair `json:"dimensions,omitempty"`
+	Dimensions []*SwarmingRpcsStringListPair `json:"dimensions"`
 
-	ExternalIp string `json:"external_ip,omitempty"`
+	ExternalIp string `json:"external_ip"`
 
-	FirstSeenTs string `json:"first_seen_ts,omitempty"`
+	FirstSeenTs string `json:"first_seen_ts"`
 
-	IsDead bool `json:"is_dead,omitempty"`
+	IsDead bool `json:"is_dead"`
 
-	LastSeenTs string `json:"last_seen_ts,omitempty"`
+	LastSeenTs string `json:"last_seen_ts"`
 
-	LeaseExpirationTs string `json:"lease_expiration_ts,omitempty"`
+	LeaseExpirationTs string `json:"lease_expiration_ts"`
 
-	LeaseId string `json:"lease_id,omitempty"`
+	LeaseId string `json:"lease_id"`
 
-	LeasedIndefinitely bool `json:"leased_indefinitely,omitempty"`
+	LeasedIndefinitely bool `json:"leased_indefinitely"`
 
-	MachineLease string `json:"machine_lease,omitempty"`
+	MachineLease string `json:"machine_lease"`
 
-	MachineType string `json:"machine_type,omitempty"`
+	MachineType string `json:"machine_type"`
 
-	MaintenanceMsg string `json:"maintenance_msg,omitempty"`
+	MaintenanceMsg string `json:"maintenance_msg"`
 
-	Quarantined bool `json:"quarantined,omitempty"`
+	Quarantined bool `json:"quarantined"`
 
-	State string `json:"state,omitempty"`
+	State string `json:"state"`
 
-	TaskId string `json:"task_id,omitempty"`
+	TaskId string `json:"task_id"`
 
-	TaskName string `json:"task_name,omitempty"`
+	TaskName string `json:"task_name"`
 
-	Version string `json:"version,omitempty"`
+	Version string `json:"version"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -395,14 +395,14 @@ func (s *SwarmingRpcsBotInfo) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsBotList: Wraps a list of BotInfo.
 type SwarmingRpcsBotList struct {
-	Cursor string `json:"cursor,omitempty"`
+	Cursor string `json:"cursor"`
 
-	DeathTimeout int64 `json:"death_timeout,omitempty,string"`
+	DeathTimeout int64 `json:"death_timeout,string"`
 
 	// Items: Representation of the BotInfo ndb model.
-	Items []*SwarmingRpcsBotInfo `json:"items,omitempty"`
+	Items []*SwarmingRpcsBotInfo `json:"items"`
 
-	Now string `json:"now,omitempty"`
+	Now string `json:"now"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -432,13 +432,13 @@ func (s *SwarmingRpcsBotList) MarshalJSON() ([]byte, error) {
 }
 
 type SwarmingRpcsBotTasks struct {
-	Cursor string `json:"cursor,omitempty"`
+	Cursor string `json:"cursor"`
 
 	// Items: Representation of the TaskResultSummary or TaskRunResult ndb
 	// model.
-	Items []*SwarmingRpcsTaskResult `json:"items,omitempty"`
+	Items []*SwarmingRpcsTaskResult `json:"items"`
 
-	Now string `json:"now,omitempty"`
+	Now string `json:"now"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -469,17 +469,17 @@ func (s *SwarmingRpcsBotTasks) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsBotsCount: Returns the count, as requested.
 type SwarmingRpcsBotsCount struct {
-	Busy int64 `json:"busy,omitempty,string"`
+	Busy int64 `json:"busy,string"`
 
-	Count int64 `json:"count,omitempty,string"`
+	Count int64 `json:"count,string"`
 
-	Dead int64 `json:"dead,omitempty,string"`
+	Dead int64 `json:"dead,string"`
 
-	Maintenance int64 `json:"maintenance,omitempty,string"`
+	Maintenance int64 `json:"maintenance,string"`
 
-	Now string `json:"now,omitempty"`
+	Now string `json:"now"`
 
-	Quarantined int64 `json:"quarantined,omitempty,string"`
+	Quarantined int64 `json:"quarantined,string"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -512,9 +512,9 @@ func (s *SwarmingRpcsBotsCount) MarshalJSON() ([]byte, error) {
 // possibilities in the fleet.
 type SwarmingRpcsBotsDimensions struct {
 	// BotsDimensions: Represents a mapping of string to list of strings.
-	BotsDimensions []*SwarmingRpcsStringListPair `json:"bots_dimensions,omitempty"`
+	BotsDimensions []*SwarmingRpcsStringListPair `json:"bots_dimensions"`
 
-	Ts string `json:"ts,omitempty"`
+	Ts string `json:"ts"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -545,23 +545,23 @@ func (s *SwarmingRpcsBotsDimensions) MarshalJSON() ([]byte, error) {
 }
 
 type SwarmingRpcsCASOperationStats struct {
-	Duration float64 `json:"duration,omitempty"`
+	Duration float64 `json:"duration"`
 
-	InitialNumberItems int64 `json:"initial_number_items,omitempty,string"`
+	InitialNumberItems int64 `json:"initial_number_items,string"`
 
-	InitialSize int64 `json:"initial_size,omitempty,string"`
+	InitialSize int64 `json:"initial_size,string"`
 
-	ItemsCold string `json:"items_cold,omitempty"`
+	ItemsCold string `json:"items_cold"`
 
-	ItemsHot string `json:"items_hot,omitempty"`
+	ItemsHot string `json:"items_hot"`
 
-	NumItemsCold int64 `json:"num_items_cold,omitempty,string"`
+	NumItemsCold int64 `json:"num_items_cold,string"`
 
-	NumItemsHot int64 `json:"num_items_hot,omitempty,string"`
+	NumItemsHot int64 `json:"num_items_hot,string"`
 
-	TotalBytesItemsCold int64 `json:"total_bytes_items_cold,omitempty,string"`
+	TotalBytesItemsCold int64 `json:"total_bytes_items_cold,string"`
 
-	TotalBytesItemsHot int64 `json:"total_bytes_items_hot,omitempty,string"`
+	TotalBytesItemsHot int64 `json:"total_bytes_items_hot,string"`
 
 	// ForceSendFields is a list of field names (e.g. "Duration") to
 	// unconditionally include in API requests. By default, fields with
@@ -601,9 +601,9 @@ func (s *SwarmingRpcsCASOperationStats) UnmarshalJSON(data []byte) error {
 }
 
 type SwarmingRpcsCASReference struct {
-	CasInstance string `json:"cas_instance,omitempty"`
+	CasInstance string `json:"cas_instance"`
 
-	Digest *SwarmingRpcsDigest `json:"digest,omitempty"`
+	Digest *SwarmingRpcsDigest `json:"digest"`
 
 	// ForceSendFields is a list of field names (e.g. "CasInstance") to
 	// unconditionally include in API requests. By default, fields with
@@ -638,9 +638,9 @@ func (s *SwarmingRpcsCASReference) MarshalJSON() ([]byte, error) {
 // same named cache, even if mapped to a different path, it will see the
 // changes.
 type SwarmingRpcsCacheEntry struct {
-	Name string `json:"name,omitempty"`
+	Name string `json:"name"`
 
-	Path string `json:"path,omitempty"`
+	Path string `json:"path"`
 
 	// ForceSendFields is a list of field names (e.g. "Name") to
 	// unconditionally include in API requests. By default, fields with
@@ -667,9 +667,9 @@ func (s *SwarmingRpcsCacheEntry) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsCancelResponse: Result of a request to cancel a task.
 type SwarmingRpcsCancelResponse struct {
-	Ok bool `json:"ok,omitempty"`
+	Ok bool `json:"ok"`
 
-	WasRunning bool `json:"was_running,omitempty"`
+	WasRunning bool `json:"was_running"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -703,13 +703,13 @@ func (s *SwarmingRpcsCancelResponse) MarshalJSON() ([]byte, error) {
 type SwarmingRpcsCipdInput struct {
 	// ClientPackage: A CIPD package to install in the run dir before task
 	// execution.
-	ClientPackage *SwarmingRpcsCipdPackage `json:"client_package,omitempty"`
+	ClientPackage *SwarmingRpcsCipdPackage `json:"client_package"`
 
 	// Packages: A CIPD package to install in the run dir before task
 	// execution.
-	Packages []*SwarmingRpcsCipdPackage `json:"packages,omitempty"`
+	Packages []*SwarmingRpcsCipdPackage `json:"packages"`
 
-	Server string `json:"server,omitempty"`
+	Server string `json:"server"`
 
 	// ForceSendFields is a list of field names (e.g. "ClientPackage") to
 	// unconditionally include in API requests. By default, fields with
@@ -737,11 +737,11 @@ func (s *SwarmingRpcsCipdInput) MarshalJSON() ([]byte, error) {
 // SwarmingRpcsCipdPackage: A CIPD package to install in the run dir
 // before task execution.
 type SwarmingRpcsCipdPackage struct {
-	PackageName string `json:"package_name,omitempty"`
+	PackageName string `json:"package_name"`
 
-	Path string `json:"path,omitempty"`
+	Path string `json:"path"`
 
-	Version string `json:"version,omitempty"`
+	Version string `json:"version"`
 
 	// ForceSendFields is a list of field names (e.g. "PackageName") to
 	// unconditionally include in API requests. By default, fields with
@@ -771,11 +771,11 @@ func (s *SwarmingRpcsCipdPackage) MarshalJSON() ([]byte, error) {
 type SwarmingRpcsCipdPins struct {
 	// ClientPackage: A CIPD package to install in the run dir before task
 	// execution.
-	ClientPackage *SwarmingRpcsCipdPackage `json:"client_package,omitempty"`
+	ClientPackage *SwarmingRpcsCipdPackage `json:"client_package"`
 
 	// Packages: A CIPD package to install in the run dir before task
 	// execution.
-	Packages []*SwarmingRpcsCipdPackage `json:"packages,omitempty"`
+	Packages []*SwarmingRpcsCipdPackage `json:"packages"`
 
 	// ForceSendFields is a list of field names (e.g. "ClientPackage") to
 	// unconditionally include in API requests. By default, fields with
@@ -802,25 +802,25 @@ func (s *SwarmingRpcsCipdPins) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsClientPermissions: Reports the client's permissions.
 type SwarmingRpcsClientPermissions struct {
-	CancelTask bool `json:"cancel_task,omitempty"`
+	CancelTask bool `json:"cancel_task"`
 
-	CancelTasks bool `json:"cancel_tasks,omitempty"`
+	CancelTasks bool `json:"cancel_tasks"`
 
-	DeleteBot bool `json:"delete_bot,omitempty"`
+	DeleteBot bool `json:"delete_bot"`
 
-	DeleteBots bool `json:"delete_bots,omitempty"`
+	DeleteBots bool `json:"delete_bots"`
 
-	GetBootstrapToken bool `json:"get_bootstrap_token,omitempty"`
+	GetBootstrapToken bool `json:"get_bootstrap_token"`
 
-	GetConfigs bool `json:"get_configs,omitempty"`
+	GetConfigs bool `json:"get_configs"`
 
-	ListBots []string `json:"list_bots,omitempty"`
+	ListBots []string `json:"list_bots"`
 
-	ListTasks []string `json:"list_tasks,omitempty"`
+	ListTasks []string `json:"list_tasks"`
 
-	PutConfigs bool `json:"put_configs,omitempty"`
+	PutConfigs bool `json:"put_configs"`
 
-	TerminateBot bool `json:"terminate_bot,omitempty"`
+	TerminateBot bool `json:"terminate_bot"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -857,13 +857,13 @@ type SwarmingRpcsContainment struct {
 	//   "JOB_OBJECT"
 	//   "NONE"
 	//   "NOT_SPECIFIED"
-	ContainmentType string `json:"containment_type,omitempty"`
+	ContainmentType string `json:"containment_type"`
 
-	LimitProcesses int64 `json:"limit_processes,omitempty,string"`
+	LimitProcesses int64 `json:"limit_processes,string"`
 
-	LimitTotalCommittedMemory int64 `json:"limit_total_committed_memory,omitempty,string"`
+	LimitTotalCommittedMemory int64 `json:"limit_total_committed_memory,string"`
 
-	LowerPriority bool `json:"lower_priority,omitempty"`
+	LowerPriority bool `json:"lower_priority"`
 
 	// ForceSendFields is a list of field names (e.g. "ContainmentType") to
 	// unconditionally include in API requests. By default, fields with
@@ -891,7 +891,7 @@ func (s *SwarmingRpcsContainment) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsDeletedResponse: Indicates whether a bot was deleted.
 type SwarmingRpcsDeletedResponse struct {
-	Deleted bool `json:"deleted,omitempty"`
+	Deleted bool `json:"deleted"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -921,9 +921,9 @@ func (s *SwarmingRpcsDeletedResponse) MarshalJSON() ([]byte, error) {
 }
 
 type SwarmingRpcsDigest struct {
-	Hash string `json:"hash,omitempty"`
+	Hash string `json:"hash"`
 
-	SizeBytes int64 `json:"size_bytes,omitempty,string"`
+	SizeBytes int64 `json:"size_bytes,string"`
 
 	// ForceSendFields is a list of field names (e.g. "Hash") to
 	// unconditionally include in API requests. By default, fields with
@@ -950,13 +950,13 @@ func (s *SwarmingRpcsDigest) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsFileContent: Content of a file.
 type SwarmingRpcsFileContent struct {
-	Content string `json:"content,omitempty"`
+	Content string `json:"content"`
 
-	Version string `json:"version,omitempty"`
+	Version string `json:"version"`
 
-	When string `json:"when,omitempty"`
+	When string `json:"when"`
 
-	Who string `json:"who,omitempty"`
+	Who string `json:"who"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -990,11 +990,11 @@ func (s *SwarmingRpcsFileContent) MarshalJSON() ([]byte, error) {
 // isolate server. DEPRECATED. Isolate server is being migrated to
 // RBE-CAS. Use `CASReference` to specify a reference to RBE-CAS.
 type SwarmingRpcsFilesRef struct {
-	Isolated string `json:"isolated,omitempty"`
+	Isolated string `json:"isolated"`
 
-	Isolatedserver string `json:"isolatedserver,omitempty"`
+	Isolatedserver string `json:"isolatedserver"`
 
-	Namespace string `json:"namespace,omitempty"`
+	Namespace string `json:"namespace"`
 
 	// ForceSendFields is a list of field names (e.g. "Isolated") to
 	// unconditionally include in API requests. By default, fields with
@@ -1022,52 +1022,52 @@ func (s *SwarmingRpcsFilesRef) MarshalJSON() ([]byte, error) {
 // SwarmingRpcsNewTaskRequest: Description of a new task request as
 // described by the client. This message is used to create a new task.
 type SwarmingRpcsNewTaskRequest struct {
-	BotPingToleranceSecs int64 `json:"bot_ping_tolerance_secs,omitempty,string"`
+	BotPingToleranceSecs int64 `json:"bot_ping_tolerance_secs,string"`
 
-	EvaluateOnly bool `json:"evaluate_only,omitempty"`
+	EvaluateOnly bool `json:"evaluate_only"`
 
-	ExpirationSecs int64 `json:"expiration_secs,omitempty,string"`
+	ExpirationSecs int64 `json:"expiration_secs,string"`
 
-	Name string `json:"name,omitempty"`
+	Name string `json:"name"`
 
-	ParentTaskId string `json:"parent_task_id,omitempty"`
+	ParentTaskId string `json:"parent_task_id"`
 
 	// Possible values:
 	//   "AUTO" (default)
 	//   "CANARY_NEVER"
 	//   "CANARY_PREFER"
 	//   "SKIP"
-	PoolTaskTemplate string `json:"pool_task_template,omitempty"`
+	PoolTaskTemplate string `json:"pool_task_template"`
 
-	Priority int64 `json:"priority,omitempty,string"`
+	Priority int64 `json:"priority,string"`
 
 	// Properties: Important metadata about a particular task.
-	Properties *SwarmingRpcsTaskProperties `json:"properties,omitempty"`
+	Properties *SwarmingRpcsTaskProperties `json:"properties"`
 
-	PubsubAuthToken string `json:"pubsub_auth_token,omitempty"`
+	PubsubAuthToken string `json:"pubsub_auth_token"`
 
-	PubsubTopic string `json:"pubsub_topic,omitempty"`
+	PubsubTopic string `json:"pubsub_topic"`
 
-	PubsubUserdata string `json:"pubsub_userdata,omitempty"`
+	PubsubUserdata string `json:"pubsub_userdata"`
 
-	Realm string `json:"realm,omitempty"`
+	Realm string `json:"realm"`
 
-	RequestUuid string `json:"request_uuid,omitempty"`
+	RequestUuid string `json:"request_uuid"`
 
 	// Resultdb: Swarming:ResultDB integration configuration for a task. See
 	// NewTaskRequest.resultdb for more details.
-	Resultdb *SwarmingRpcsResultDBCfg `json:"resultdb,omitempty"`
+	Resultdb *SwarmingRpcsResultDBCfg `json:"resultdb"`
 
-	ServiceAccount string `json:"service_account,omitempty"`
+	ServiceAccount string `json:"service_account"`
 
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags"`
 
 	// TaskSlices: Defines a possible task execution for a task request to
 	// be run on the Swarming infrastructure. This is one of the possible
 	// fallback on a task request.
-	TaskSlices []*SwarmingRpcsTaskSlice `json:"task_slices,omitempty"`
+	TaskSlices []*SwarmingRpcsTaskSlice `json:"task_slices"`
 
-	User string `json:"user,omitempty"`
+	User string `json:"user"`
 
 	// ForceSendFields is a list of field names (e.g.
 	// "BotPingToleranceSecs") to unconditionally include in API requests.
@@ -1095,7 +1095,7 @@ func (s *SwarmingRpcsNewTaskRequest) MarshalJSON() ([]byte, error) {
 }
 
 type SwarmingRpcsOperationStats struct {
-	Duration float64 `json:"duration,omitempty"`
+	Duration float64 `json:"duration"`
 
 	// ForceSendFields is a list of field names (e.g. "Duration") to
 	// unconditionally include in API requests. By default, fields with
@@ -1137,21 +1137,21 @@ func (s *SwarmingRpcsOperationStats) UnmarshalJSON(data []byte) error {
 // SwarmingRpcsPerformanceStats: Performance stats of task execution.
 // See task_result.PerformanceStats for details.
 type SwarmingRpcsPerformanceStats struct {
-	BotOverhead float64 `json:"bot_overhead,omitempty"`
+	BotOverhead float64 `json:"bot_overhead"`
 
-	CacheTrim *SwarmingRpcsOperationStats `json:"cache_trim,omitempty"`
+	CacheTrim *SwarmingRpcsOperationStats `json:"cache_trim"`
 
-	Cleanup *SwarmingRpcsOperationStats `json:"cleanup,omitempty"`
+	Cleanup *SwarmingRpcsOperationStats `json:"cleanup"`
 
-	IsolatedDownload *SwarmingRpcsCASOperationStats `json:"isolated_download,omitempty"`
+	IsolatedDownload *SwarmingRpcsCASOperationStats `json:"isolated_download"`
 
-	IsolatedUpload *SwarmingRpcsCASOperationStats `json:"isolated_upload,omitempty"`
+	IsolatedUpload *SwarmingRpcsCASOperationStats `json:"isolated_upload"`
 
-	NamedCachesInstall *SwarmingRpcsOperationStats `json:"named_caches_install,omitempty"`
+	NamedCachesInstall *SwarmingRpcsOperationStats `json:"named_caches_install"`
 
-	NamedCachesUninstall *SwarmingRpcsOperationStats `json:"named_caches_uninstall,omitempty"`
+	NamedCachesUninstall *SwarmingRpcsOperationStats `json:"named_caches_uninstall"`
 
-	PackageInstallation *SwarmingRpcsOperationStats `json:"package_installation,omitempty"`
+	PackageInstallation *SwarmingRpcsOperationStats `json:"package_installation"`
 
 	// ForceSendFields is a list of field names (e.g. "BotOverhead") to
 	// unconditionally include in API requests. By default, fields with
@@ -1193,7 +1193,7 @@ func (s *SwarmingRpcsPerformanceStats) UnmarshalJSON(data []byte) error {
 // SwarmingRpcsResultDBCfg: Swarming:ResultDB integration configuration
 // for a task. See NewTaskRequest.resultdb for more details.
 type SwarmingRpcsResultDBCfg struct {
-	Enable bool `json:"enable,omitempty"`
+	Enable bool `json:"enable"`
 
 	// ForceSendFields is a list of field names (e.g. "Enable") to
 	// unconditionally include in API requests. By default, fields with
@@ -1220,9 +1220,9 @@ func (s *SwarmingRpcsResultDBCfg) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsResultDBInfo: ResultDB related properties.
 type SwarmingRpcsResultDBInfo struct {
-	Hostname string `json:"hostname,omitempty"`
+	Hostname string `json:"hostname"`
 
-	Invocation string `json:"invocation,omitempty"`
+	Invocation string `json:"invocation"`
 
 	// ForceSendFields is a list of field names (e.g. "Hostname") to
 	// unconditionally include in API requests. By default, fields with
@@ -1249,25 +1249,25 @@ func (s *SwarmingRpcsResultDBInfo) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsServerDetails: Reports details about the server.
 type SwarmingRpcsServerDetails struct {
-	BotVersion string `json:"bot_version,omitempty"`
+	BotVersion string `json:"bot_version"`
 
-	CasViewerServer string `json:"cas_viewer_server,omitempty"`
+	CasViewerServer string `json:"cas_viewer_server"`
 
-	ChopsGitVersion string `json:"chops_git_version,omitempty"`
+	ChopsGitVersion string `json:"chops_git_version"`
 
-	DefaultIsolateNamespace string `json:"default_isolate_namespace,omitempty"`
+	DefaultIsolateNamespace string `json:"default_isolate_namespace"`
 
-	DefaultIsolateServer string `json:"default_isolate_server,omitempty"`
+	DefaultIsolateServer string `json:"default_isolate_server"`
 
-	DisplayServerUrlTemplate string `json:"display_server_url_template,omitempty"`
+	DisplayServerUrlTemplate string `json:"display_server_url_template"`
 
-	LuciConfig string `json:"luci_config,omitempty"`
+	LuciConfig string `json:"luci_config"`
 
-	MachineProviderTemplate string `json:"machine_provider_template,omitempty"`
+	MachineProviderTemplate string `json:"machine_provider_template"`
 
-	ProjectId string `json:"project_id,omitempty"`
+	ProjectId string `json:"project_id"`
 
-	ServerVersion string `json:"server_version,omitempty"`
+	ServerVersion string `json:"server_version"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -1299,9 +1299,9 @@ func (s *SwarmingRpcsServerDetails) MarshalJSON() ([]byte, error) {
 // SwarmingRpcsStringListPair: Represents a mapping of string to list of
 // strings.
 type SwarmingRpcsStringListPair struct {
-	Key string `json:"key,omitempty"`
+	Key string `json:"key"`
 
-	Value []string `json:"value,omitempty"`
+	Value []string `json:"value"`
 
 	// ForceSendFields is a list of field names (e.g. "Key") to
 	// unconditionally include in API requests. By default, fields with
@@ -1328,9 +1328,9 @@ func (s *SwarmingRpcsStringListPair) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsStringPair: Represents a mapping of string to string.
 type SwarmingRpcsStringPair struct {
-	Key string `json:"key,omitempty"`
+	Key string `json:"key"`
 
-	Value string `json:"value,omitempty"`
+	Value string `json:"value"`
 
 	// ForceSendFields is a list of field names (e.g. "Key") to
 	// unconditionally include in API requests. By default, fields with
@@ -1357,7 +1357,7 @@ func (s *SwarmingRpcsStringPair) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsTaskCancelRequest: Request to cancel one task.
 type SwarmingRpcsTaskCancelRequest struct {
-	KillRunning bool `json:"kill_running,omitempty"`
+	KillRunning bool `json:"kill_running"`
 
 	// ForceSendFields is a list of field names (e.g. "KillRunning") to
 	// unconditionally include in API requests. By default, fields with
@@ -1384,13 +1384,13 @@ func (s *SwarmingRpcsTaskCancelRequest) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsTaskList: Wraps a list of TaskResult.
 type SwarmingRpcsTaskList struct {
-	Cursor string `json:"cursor,omitempty"`
+	Cursor string `json:"cursor"`
 
 	// Items: Representation of the TaskResultSummary or TaskRunResult ndb
 	// model.
-	Items []*SwarmingRpcsTaskResult `json:"items,omitempty"`
+	Items []*SwarmingRpcsTaskResult `json:"items"`
 
-	Now string `json:"now,omitempty"`
+	Now string `json:"now"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -1421,7 +1421,7 @@ func (s *SwarmingRpcsTaskList) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsTaskOutput: A task's output as a string.
 type SwarmingRpcsTaskOutput struct {
-	Output string `json:"output,omitempty"`
+	Output string `json:"output"`
 
 	// Possible values:
 	//   "BOT_DIED"
@@ -1434,7 +1434,7 @@ type SwarmingRpcsTaskOutput struct {
 	//   "PENDING"
 	//   "RUNNING"
 	//   "TIMED_OUT"
-	State string `json:"state,omitempty"`
+	State string `json:"state"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -1474,48 +1474,48 @@ type SwarmingRpcsTaskProperties struct {
 	// the cache directory, they are persisted on the machine. If another
 	// task runs on the same machine and requests the same named cache, even
 	// if mapped to a different path, it will see the changes.
-	Caches []*SwarmingRpcsCacheEntry `json:"caches,omitempty"`
+	Caches []*SwarmingRpcsCacheEntry `json:"caches"`
 
-	CasInputRoot *SwarmingRpcsCASReference `json:"cas_input_root,omitempty"`
+	CasInputRoot *SwarmingRpcsCASReference `json:"cas_input_root"`
 
 	// CipdInput: Defines CIPD packages to install in task run directory.
-	CipdInput *SwarmingRpcsCipdInput `json:"cipd_input,omitempty"`
+	CipdInput *SwarmingRpcsCipdInput `json:"cipd_input"`
 
-	Command []string `json:"command,omitempty"`
+	Command []string `json:"command"`
 
 	// Containment: See proto/api/swarming.proto for description.
-	Containment *SwarmingRpcsContainment `json:"containment,omitempty"`
+	Containment *SwarmingRpcsContainment `json:"containment"`
 
 	// Dimensions: Represents a mapping of string to string.
-	Dimensions []*SwarmingRpcsStringPair `json:"dimensions,omitempty"`
+	Dimensions []*SwarmingRpcsStringPair `json:"dimensions"`
 
 	// Env: Represents a mapping of string to string.
-	Env []*SwarmingRpcsStringPair `json:"env,omitempty"`
+	Env []*SwarmingRpcsStringPair `json:"env"`
 
 	// EnvPrefixes: Represents a mapping of string to list of strings.
-	EnvPrefixes []*SwarmingRpcsStringListPair `json:"env_prefixes,omitempty"`
+	EnvPrefixes []*SwarmingRpcsStringListPair `json:"env_prefixes"`
 
-	ExecutionTimeoutSecs int64 `json:"execution_timeout_secs,omitempty,string"`
+	ExecutionTimeoutSecs int64 `json:"execution_timeout_secs,string"`
 
-	ExtraArgs []string `json:"extra_args,omitempty"`
+	ExtraArgs []string `json:"extra_args"`
 
-	GracePeriodSecs int64 `json:"grace_period_secs,omitempty,string"`
+	GracePeriodSecs int64 `json:"grace_period_secs,string"`
 
-	Idempotent bool `json:"idempotent,omitempty"`
+	Idempotent bool `json:"idempotent"`
 
 	// InputsRef: Defines a data tree reference for Swarming task inputs or
 	// outputs. It is a reference to an isolated file on an isolate server.
 	// DEPRECATED. Isolate server is being migrated to RBE-CAS. Use
 	// `CASReference` to specify a reference to RBE-CAS.
-	InputsRef *SwarmingRpcsFilesRef `json:"inputs_ref,omitempty"`
+	InputsRef *SwarmingRpcsFilesRef `json:"inputs_ref"`
 
-	IoTimeoutSecs int64 `json:"io_timeout_secs,omitempty,string"`
+	IoTimeoutSecs int64 `json:"io_timeout_secs,string"`
 
-	Outputs []string `json:"outputs,omitempty"`
+	Outputs []string `json:"outputs"`
 
-	RelativeCwd string `json:"relative_cwd,omitempty"`
+	RelativeCwd string `json:"relative_cwd"`
 
-	SecretBytes string `json:"secret_bytes,omitempty"`
+	SecretBytes string `json:"secret_bytes"`
 
 	// ForceSendFields is a list of field names (e.g. "Caches") to
 	// unconditionally include in API requests. By default, fields with
@@ -1541,9 +1541,9 @@ func (s *SwarmingRpcsTaskProperties) MarshalJSON() ([]byte, error) {
 }
 
 type SwarmingRpcsTaskQueue struct {
-	Dimensions []string `json:"dimensions,omitempty"`
+	Dimensions []string `json:"dimensions"`
 
-	ValidUntilTs string `json:"valid_until_ts,omitempty"`
+	ValidUntilTs string `json:"valid_until_ts"`
 
 	// ForceSendFields is a list of field names (e.g. "Dimensions") to
 	// unconditionally include in API requests. By default, fields with
@@ -1569,11 +1569,11 @@ func (s *SwarmingRpcsTaskQueue) MarshalJSON() ([]byte, error) {
 }
 
 type SwarmingRpcsTaskQueueList struct {
-	Cursor string `json:"cursor,omitempty"`
+	Cursor string `json:"cursor"`
 
-	Items []*SwarmingRpcsTaskQueue `json:"items,omitempty"`
+	Items []*SwarmingRpcsTaskQueue `json:"items"`
 
-	Now string `json:"now,omitempty"`
+	Now string `json:"now"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -1606,45 +1606,45 @@ func (s *SwarmingRpcsTaskQueueList) MarshalJSON() ([]byte, error) {
 // by the server. This message is used when retrieving information about
 // an existing task. See NewTaskRequest for more details.
 type SwarmingRpcsTaskRequest struct {
-	Authenticated string `json:"authenticated,omitempty"`
+	Authenticated string `json:"authenticated"`
 
-	BotPingToleranceSecs int64 `json:"bot_ping_tolerance_secs,omitempty,string"`
+	BotPingToleranceSecs int64 `json:"bot_ping_tolerance_secs,string"`
 
-	CreatedTs string `json:"created_ts,omitempty"`
+	CreatedTs string `json:"created_ts"`
 
-	ExpirationSecs int64 `json:"expiration_secs,omitempty,string"`
+	ExpirationSecs int64 `json:"expiration_secs,string"`
 
-	Name string `json:"name,omitempty"`
+	Name string `json:"name"`
 
-	ParentTaskId string `json:"parent_task_id,omitempty"`
+	ParentTaskId string `json:"parent_task_id"`
 
-	Priority int64 `json:"priority,omitempty,string"`
+	Priority int64 `json:"priority,string"`
 
 	// Properties: Important metadata about a particular task.
-	Properties *SwarmingRpcsTaskProperties `json:"properties,omitempty"`
+	Properties *SwarmingRpcsTaskProperties `json:"properties"`
 
-	PubsubTopic string `json:"pubsub_topic,omitempty"`
+	PubsubTopic string `json:"pubsub_topic"`
 
-	PubsubUserdata string `json:"pubsub_userdata,omitempty"`
+	PubsubUserdata string `json:"pubsub_userdata"`
 
-	Realm string `json:"realm,omitempty"`
+	Realm string `json:"realm"`
 
 	// Resultdb: Swarming:ResultDB integration configuration for a task. See
 	// NewTaskRequest.resultdb for more details.
-	Resultdb *SwarmingRpcsResultDBCfg `json:"resultdb,omitempty"`
+	Resultdb *SwarmingRpcsResultDBCfg `json:"resultdb"`
 
-	ServiceAccount string `json:"service_account,omitempty"`
+	ServiceAccount string `json:"service_account"`
 
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags"`
 
-	TaskId string `json:"task_id,omitempty"`
+	TaskId string `json:"task_id"`
 
 	// TaskSlices: Defines a possible task execution for a task request to
 	// be run on the Swarming infrastructure. This is one of the possible
 	// fallback on a task request.
-	TaskSlices []*SwarmingRpcsTaskSlice `json:"task_slices,omitempty"`
+	TaskSlices []*SwarmingRpcsTaskSlice `json:"task_slices"`
 
-	User string `json:"user,omitempty"`
+	User string `json:"user"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -1679,13 +1679,13 @@ type SwarmingRpcsTaskRequestMetadata struct {
 	// Request: Description of a task request as registered by the server.
 	// This message is used when retrieving information about an existing
 	// task. See NewTaskRequest for more details.
-	Request *SwarmingRpcsTaskRequest `json:"request,omitempty"`
+	Request *SwarmingRpcsTaskRequest `json:"request"`
 
-	TaskId string `json:"task_id,omitempty"`
+	TaskId string `json:"task_id"`
 
 	// TaskResult: Representation of the TaskResultSummary or TaskRunResult
 	// ndb model.
-	TaskResult *SwarmingRpcsTaskResult `json:"task_result,omitempty"`
+	TaskResult *SwarmingRpcsTaskResult `json:"task_result"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -1716,14 +1716,14 @@ func (s *SwarmingRpcsTaskRequestMetadata) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsTaskRequests: Wraps a list of TaskRequest.
 type SwarmingRpcsTaskRequests struct {
-	Cursor string `json:"cursor,omitempty"`
+	Cursor string `json:"cursor"`
 
 	// Items: Description of a task request as registered by the server.
 	// This message is used when retrieving information about an existing
 	// task. See NewTaskRequest for more details.
-	Items []*SwarmingRpcsTaskRequest `json:"items,omitempty"`
+	Items []*SwarmingRpcsTaskRequest `json:"items"`
 
-	Now string `json:"now,omitempty"`
+	Now string `json:"now"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -1755,67 +1755,67 @@ func (s *SwarmingRpcsTaskRequests) MarshalJSON() ([]byte, error) {
 // SwarmingRpcsTaskResult: Representation of the TaskResultSummary or
 // TaskRunResult ndb model.
 type SwarmingRpcsTaskResult struct {
-	AbandonedTs string `json:"abandoned_ts,omitempty"`
+	AbandonedTs string `json:"abandoned_ts"`
 
 	// BotDimensions: Represents a mapping of string to list of strings.
-	BotDimensions []*SwarmingRpcsStringListPair `json:"bot_dimensions,omitempty"`
+	BotDimensions []*SwarmingRpcsStringListPair `json:"bot_dimensions"`
 
-	BotId string `json:"bot_id,omitempty"`
+	BotId string `json:"bot_id"`
 
-	BotIdleSinceTs string `json:"bot_idle_since_ts,omitempty"`
+	BotIdleSinceTs string `json:"bot_idle_since_ts"`
 
-	BotVersion string `json:"bot_version,omitempty"`
+	BotVersion string `json:"bot_version"`
 
-	CasOutputRoot *SwarmingRpcsCASReference `json:"cas_output_root,omitempty"`
+	CasOutputRoot *SwarmingRpcsCASReference `json:"cas_output_root"`
 
-	ChildrenTaskIds []string `json:"children_task_ids,omitempty"`
+	ChildrenTaskIds []string `json:"children_task_ids"`
 
 	// CipdPins: Defines pinned CIPD packages that were installed during the
 	// task.
-	CipdPins *SwarmingRpcsCipdPins `json:"cipd_pins,omitempty"`
+	CipdPins *SwarmingRpcsCipdPins `json:"cipd_pins"`
 
-	CompletedTs string `json:"completed_ts,omitempty"`
+	CompletedTs string `json:"completed_ts"`
 
-	CostSavedUsd float64 `json:"cost_saved_usd,omitempty"`
+	CostSavedUsd float64 `json:"cost_saved_usd"`
 
-	CostsUsd []float64 `json:"costs_usd,omitempty"`
+	CostsUsd []float64 `json:"costs_usd"`
 
-	CreatedTs string `json:"created_ts,omitempty"`
+	CreatedTs string `json:"created_ts"`
 
-	CurrentTaskSlice int64 `json:"current_task_slice,omitempty,string"`
+	CurrentTaskSlice int64 `json:"current_task_slice,string"`
 
-	DedupedFrom string `json:"deduped_from,omitempty"`
+	DedupedFrom string `json:"deduped_from"`
 
-	Duration float64 `json:"duration,omitempty"`
+	Duration float64 `json:"duration"`
 
-	ExitCode int64 `json:"exit_code,omitempty,string"`
+	ExitCode int64 `json:"exit_code,string"`
 
-	Failure bool `json:"failure,omitempty"`
+	Failure bool `json:"failure"`
 
-	InternalFailure bool `json:"internal_failure,omitempty"`
+	InternalFailure bool `json:"internal_failure"`
 
-	ModifiedTs string `json:"modified_ts,omitempty"`
+	ModifiedTs string `json:"modified_ts"`
 
-	Name string `json:"name,omitempty"`
+	Name string `json:"name"`
 
 	// OutputsRef: Defines a data tree reference for Swarming task inputs or
 	// outputs. It is a reference to an isolated file on an isolate server.
 	// DEPRECATED. Isolate server is being migrated to RBE-CAS. Use
 	// `CASReference` to specify a reference to RBE-CAS.
-	OutputsRef *SwarmingRpcsFilesRef `json:"outputs_ref,omitempty"`
+	OutputsRef *SwarmingRpcsFilesRef `json:"outputs_ref"`
 
 	// PerformanceStats: Performance stats of task execution. See
 	// task_result.PerformanceStats for details.
-	PerformanceStats *SwarmingRpcsPerformanceStats `json:"performance_stats,omitempty"`
+	PerformanceStats *SwarmingRpcsPerformanceStats `json:"performance_stats"`
 
 	// ResultdbInfo: ResultDB related properties.
-	ResultdbInfo *SwarmingRpcsResultDBInfo `json:"resultdb_info,omitempty"`
+	ResultdbInfo *SwarmingRpcsResultDBInfo `json:"resultdb_info"`
 
-	RunId string `json:"run_id,omitempty"`
+	RunId string `json:"run_id"`
 
-	ServerVersions []string `json:"server_versions,omitempty"`
+	ServerVersions []string `json:"server_versions"`
 
-	StartedTs string `json:"started_ts,omitempty"`
+	StartedTs string `json:"started_ts"`
 
 	// Possible values:
 	//   "BOT_DIED"
@@ -1828,15 +1828,15 @@ type SwarmingRpcsTaskResult struct {
 	//   "PENDING"
 	//   "RUNNING"
 	//   "TIMED_OUT"
-	State string `json:"state,omitempty"`
+	State string `json:"state"`
 
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags"`
 
-	TaskId string `json:"task_id,omitempty"`
+	TaskId string `json:"task_id"`
 
-	TryNumber int64 `json:"try_number,omitempty,string"`
+	TryNumber int64 `json:"try_number,string"`
 
-	User string `json:"user,omitempty"`
+	User string `json:"user"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -1885,12 +1885,12 @@ func (s *SwarmingRpcsTaskResult) UnmarshalJSON(data []byte) error {
 // request to be run on the Swarming infrastructure. This is one of the
 // possible fallback on a task request.
 type SwarmingRpcsTaskSlice struct {
-	ExpirationSecs int64 `json:"expiration_secs,omitempty,string"`
+	ExpirationSecs int64 `json:"expiration_secs,string"`
 
 	// Properties: Important metadata about a particular task.
-	Properties *SwarmingRpcsTaskProperties `json:"properties,omitempty"`
+	Properties *SwarmingRpcsTaskProperties `json:"properties"`
 
-	WaitForCapacity bool `json:"wait_for_capacity,omitempty"`
+	WaitForCapacity bool `json:"wait_for_capacity"`
 
 	// ForceSendFields is a list of field names (e.g. "ExpirationSecs") to
 	// unconditionally include in API requests. By default, fields with
@@ -1930,7 +1930,7 @@ type SwarmingRpcsTaskStates struct {
 	//   "PENDING"
 	//   "RUNNING"
 	//   "TIMED_OUT"
-	States []string `json:"states,omitempty"`
+	States []string `json:"states"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -1962,14 +1962,14 @@ func (s *SwarmingRpcsTaskStates) MarshalJSON() ([]byte, error) {
 // SwarmingRpcsTasksCancelRequest: Request to cancel some subset of
 // pending/running tasks.
 type SwarmingRpcsTasksCancelRequest struct {
-	Cursor string `json:"cursor,omitempty"`
+	Cursor string `json:"cursor"`
 
-	KillRunning bool `json:"kill_running,omitempty"`
+	KillRunning bool `json:"kill_running"`
 
 	// Default: 100
-	Limit *int64 `json:"limit,omitempty,string"`
+	Limit *int64 `json:"limit,string"`
 
-	Tags []string `json:"tags,omitempty"`
+	Tags []string `json:"tags"`
 
 	// ForceSendFields is a list of field names (e.g. "Cursor") to
 	// unconditionally include in API requests. By default, fields with
@@ -1997,11 +1997,11 @@ func (s *SwarmingRpcsTasksCancelRequest) MarshalJSON() ([]byte, error) {
 // SwarmingRpcsTasksCancelResponse: Result of canceling some subset of
 // pending tasks.
 type SwarmingRpcsTasksCancelResponse struct {
-	Cursor string `json:"cursor,omitempty"`
+	Cursor string `json:"cursor"`
 
-	Matched int64 `json:"matched,omitempty,string"`
+	Matched int64 `json:"matched,string"`
 
-	Now string `json:"now,omitempty"`
+	Now string `json:"now"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -2032,9 +2032,9 @@ func (s *SwarmingRpcsTasksCancelResponse) MarshalJSON() ([]byte, error) {
 
 // SwarmingRpcsTasksCount: Returns the count, as requested.
 type SwarmingRpcsTasksCount struct {
-	Count int64 `json:"count,omitempty,string"`
+	Count int64 `json:"count,string"`
 
-	Now string `json:"now,omitempty"`
+	Now string `json:"now"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
@@ -2066,7 +2066,7 @@ func (s *SwarmingRpcsTasksCount) MarshalJSON() ([]byte, error) {
 // SwarmingRpcsTerminateResponse: Returns the pseudo taskid to wait for
 // the bot to shut down.
 type SwarmingRpcsTerminateResponse struct {
-	TaskId string `json:"task_id,omitempty"`
+	TaskId string `json:"task_id"`
 
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
