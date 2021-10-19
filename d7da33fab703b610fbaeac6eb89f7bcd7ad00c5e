@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30bbda6_09b6b63f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-19T16:01:55Z",
+      "side": 1,
+      "message": "Example usage\n```\n\nvar listBuildersPageTokenVault \u003d pagination.NewPageTokenVault([]bytes(\"list_builders\"))\n\n...\n\nnextPageToken, err :\u003d listBuildersPageTokenVault.GetPageToken(ctx, cursorCB())\n\n...\n\ncursor, err :\u003d listBuildersPageTokenVault.GetCursor(ctx, pageToken)\n\n```",
+      "revId": "d7da33fab703b610fbaeac6eb89f7bcd7ad00c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
