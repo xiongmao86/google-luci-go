@@ -140,6 +140,30 @@
       },
       "revId": "445ce20e1e97d85ece19d4f84007a241de9a0a65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db0451f7_f792c6eb",
+        "filename": "cv/internal/aggrmetrics/projects.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-19T20:51:45Z",
+      "side": 1,
+      "message": "A value that will never change (unless the struct definition of projectEntitySizeEstimator changes)",
+      "parentUuid": "6068c087_a7ada42c",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "revId": "445ce20e1e97d85ece19d4f84007a241de9a0a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
