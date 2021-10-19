@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c125482_2bac07f2",
+        "filename": "cv/internal/prjmanager/state/state_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T20:43:26Z",
+      "side": 1,
+      "message": "this isn\u0027t relevant to the test. How about:\n\nSo(s1.makePCL(ctx, cl101).GetErrors(), ShouldResembleProto,  []*changelist.CLError{\t\t\t\t\t{Kind: \u0026changelist.CLError_CommitBlocked{CommitBlocked: true}})",
+      "range": {
+        "startLine": 530,
+        "startChar": 5,
+        "endLine": 538,
+        "endChar": 7
+      },
+      "revId": "1f63b5da111c6f9b7f4bbb3840855877d6c52365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a239381f_b5aec377",
+        "filename": "cv/internal/prjmanager/state/state_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T20:43:26Z",
+      "side": 1,
+      "message": "similar to above, how about:\n\nSo(s1.makePCL(ctx, cl101).GetErrors(), ShouldBeEmpty)",
+      "revId": "1f63b5da111c6f9b7f4bbb3840855877d6c52365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a24b5f_de340c8c",
+        "filename": "cv/internal/prjmanager/state/state_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T20:43:26Z",
+      "side": 1,
+      "message": "not nil?",
+      "range": {
+        "startLine": 561,
+        "startChar": 13,
+        "endLine": 561,
+        "endChar": 37
+      },
+      "revId": "1f63b5da111c6f9b7f4bbb3840855877d6c52365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
