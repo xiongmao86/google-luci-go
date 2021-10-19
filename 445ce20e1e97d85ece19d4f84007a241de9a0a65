@@ -188,6 +188,30 @@
       },
       "revId": "445ce20e1e97d85ece19d4f84007a241de9a0a65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d80411_09021edb",
+        "filename": "cv/internal/aggrmetrics/projects.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-19T22:12:58Z",
+      "side": 1,
+      "message": "got the idea. thanks for exp",
+      "parentUuid": "567a476a_3ea12c9b",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "revId": "445ce20e1e97d85ece19d4f84007a241de9a0a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
