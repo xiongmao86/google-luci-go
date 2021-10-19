@@ -164,6 +164,30 @@
       },
       "revId": "445ce20e1e97d85ece19d4f84007a241de9a0a65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "567a476a_3ea12c9b",
+        "filename": "cv/internal/aggrmetrics/projects.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T20:54:07Z",
+      "side": 1,
+      "message": "hm, this this size of a specific datastore \"row\", so this varies with both:\n * Entity definition, e.g. if we add a new field to prjmanager.Project\n * contents, e.g. if Project starts tracking more CLs.\n\nI tried to illustrate this with the test, but I guess it wasn\u0027t sufficient. Any suggestions for what add here as a comment?",
+      "parentUuid": "db0451f7_f792c6eb",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "revId": "445ce20e1e97d85ece19d4f84007a241de9a0a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
