@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbefca2_8a2066c9",
+        "filename": "cv/internal/cvtesting/e2e/purges_cl_without_starting_runs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T20:25:51Z",
+      "side": 1,
+      "message": "for the follow up:\n\n`\"Commit: false\" footer`",
+      "range": {
+        "startLine": 531,
+        "startChar": 74,
+        "endLine": 531,
+        "endChar": 75
+      },
+      "revId": "e52598bff7f4d850706de67c9317b5f6446373bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
