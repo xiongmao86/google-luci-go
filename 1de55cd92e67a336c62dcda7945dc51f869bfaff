@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "68f6e5a6_f427cf86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T20:36:12Z",
+      "side": 1,
+      "message": "I\u0027m adding metrics here:  https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3231315/",
+      "parentUuid": "f73e95f6_16a0d8d9",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "1de55cd92e67a336c62dcda7945dc51f869bfaff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "61762756_a32681c8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
