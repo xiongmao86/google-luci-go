@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0382f546_d5d42d14",
+        "filename": "cv/internal/cvtesting/e2e/purges_cl_without_starting_runs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T20:10:21Z",
+      "side": 1,
+      "message": "TBH, I don\u0027t think it\u0027s worth covering dry run in e2e, but as a unit-test, sure.\nRational: even if wrong (e.g. like today), it doesn\u0027t have high business impact.",
+      "parentUuid": "8493d90a_27484678",
+      "revId": "b80a577387a9f0c8695fb911e8e85f67d71d2c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "815050b0_752adec1",
         "filename": "cv/internal/prjmanager/state/evalcl.go",
         "patchSetId": 1
