@@ -49,10 +49,9 @@ type dsMapper struct {
 
 func newDSMapper(ctrl *dsmapper.Controller) *dsMapper {
 	s := &dsMapper{ctrl: ctrl}
-	// Add your dsmapper factory with here,
+	// Add your dsmapper factory here,
 	// e.g. s.register(&yourConfig, yourFactory)
 	s.register(&upgradeCLConfig, upgradeCLFactory)
-	s.register(&removeOldProjectEventsConfig, removeOldProjectEventsFactory)
 	s.final = true
 	return s
 }
