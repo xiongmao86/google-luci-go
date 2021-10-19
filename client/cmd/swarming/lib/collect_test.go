@@ -392,11 +392,11 @@ func TestCollectSummarizeResultsPython(t *testing.T) {
 	Convey(`Simple json.`, t, func() {
 		results := []taskResult{
 			{
-				result: &swarming.SwarmingRpcsTaskResult{
+				result: preserveEmptyFieldsOnTaskResult(&swarming.SwarmingRpcsTaskResult{
 					State:    "COMPLETED",
 					Duration: 1,
 					ExitCode: 0,
-				},
+				}),
 				output: "Output",
 			},
 			{},
@@ -406,7 +406,9 @@ func TestCollectSummarizeResultsPython(t *testing.T) {
 		So(string(json), ShouldEqual, `{
   "shards": [
     {
+      "current_task_slice": "0",
       "duration": 1,
+      "exit_code": "0",
       "output": "Output",
       "state": "COMPLETED"
     },
