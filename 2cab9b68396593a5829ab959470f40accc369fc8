@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "572ce2b9_8d682b6e",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-19T23:12:27Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s the reason",
+      "parentUuid": "0c671d94_9d1428c6",
+      "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38e6c231_aa011967",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-19T22:39:14Z",
       "side": 1,
       "message": "When is buildUpdateTimeClock nil?",
+      "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c919b5_98822243",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-19T23:12:27Z",
+      "side": 1,
+      "message": "Only (potentially) during testing scenarios",
+      "parentUuid": "38e6c231_aa011967",
       "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa659a5c_d07928a6",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-19T23:12:27Z",
+      "side": 1,
+      "message": "Yes; though with the caveat that \"nil clock\" only happens in tests. For prod the clock is always clock.GetSystemClock because OverrideGlobalBuildUpdateTimeClock isn\u0027t called.",
+      "parentUuid": "e9c9ff52_116cb83b",
+      "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15aeb295_28c1c985",
         "filename": "buildbucket/appengine/model/build.go",
         "patchSetId": 2
@@ -65,6 +119,24 @@
       "writtenOn": "2021-10-19T22:39:14Z",
       "side": 1,
       "message": "If buildUpdateTimeClock is nil and nothing has ever set b.StatusChangedTime before then won\u0027t it still be zero? This behavior seems the same as before this CL.",
+      "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7507cb15_fefda35c",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-19T23:12:27Z",
+      "side": 1,
+      "message": "See above",
+      "parentUuid": "15aeb295_28c1c985",
       "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
