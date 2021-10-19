@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b6a7f5_f5858e15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-19T02:25:57Z",
+      "side": 1,
+      "message": "LGTM w/ Vadim\u0027s comment",
+      "revId": "6bac970c0d5866671d7c36ef6b916335808e7c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
