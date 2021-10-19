@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3104205a_4dd4c628",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T22:14:00Z",
+      "side": 1,
+      "message": "+Yiwei -- this code appears complicated:\n1) does it make sense to you?\n2) any suggestions for what comment to write and/or where to make it more clear?",
+      "revId": "ba221d4d5c01a06a33cb5606deea96add30b37dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
