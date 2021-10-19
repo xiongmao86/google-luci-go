@@ -117,6 +117,30 @@
       },
       "revId": "a4aadeda854cf48b891d5d7b961caa59b60d6c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff70997_d2b2970b",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-19T22:24:32Z",
+      "side": 1,
+      "message": "Removed the default.\n\nHow would I pass the test bundler to logToBQ in BatchTest? Batch calls logToBQ so Batch would also need to accept a *bqlog.Bundler as an argument. That\u0027s the problem I\u0027m trying to avoid with context.",
+      "parentUuid": "81126c68_8878253a",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 1
+      },
+      "revId": "a4aadeda854cf48b891d5d7b961caa59b60d6c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
