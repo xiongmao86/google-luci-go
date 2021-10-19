@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e4633d_7bd2dcd0",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-19T23:25:45Z",
+      "side": 1,
+      "message": "note that https://pkg.go.dev/go.chromium.org/luci/common/errors#LazyMultiError may be useful for this",
+      "range": {
+        "startLine": 322,
+        "startChar": 21,
+        "endLine": 322,
+        "endChar": 31
+      },
+      "revId": "3c4264b1c1e103929490293772db79fd4afb6fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02bda598_08175ab7",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-19T23:25:45Z",
+      "side": 1,
+      "message": "This might be simpler by just rendering bucket+builder into \"$bucket/$builder\"?",
+      "revId": "3c4264b1c1e103929490293772db79fd4afb6fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "06d0faef_3c9f9003",
