@@ -128,6 +128,30 @@
       },
       "revId": "1f63b5da111c6f9b7f4bbb3840855877d6c52365",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "390b256d_0cb7cf6f",
+        "filename": "cv/internal/prjmanager/state/state_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T21:50:42Z",
+      "side": 1,
+      "message": "Ah, right, I forgot that it\u0027s always set. It\u0027s fine.",
+      "parentUuid": "81fd217e_100df165",
+      "range": {
+        "startLine": 561,
+        "startChar": 13,
+        "endLine": 561,
+        "endChar": 37
+      },
+      "revId": "1f63b5da111c6f9b7f4bbb3840855877d6c52365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
