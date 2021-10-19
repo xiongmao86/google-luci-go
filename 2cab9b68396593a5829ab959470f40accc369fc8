@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ab3ac8a_78260f96",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-19T23:33:57Z",
+      "side": 1,
+      "message": "Fine with me; CL coming up",
+      "parentUuid": "6e205033_1212448a",
+      "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9c9ff52_116cb83b",
         "filename": "buildbucket/appengine/model/build.go",
         "patchSetId": 2
