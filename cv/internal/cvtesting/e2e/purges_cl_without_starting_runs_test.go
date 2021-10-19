@@ -498,8 +498,7 @@ func TestPurgesOnTriggerReuse(t *testing.T) {
 func TestPurgesOnCommitFalseFooter(t *testing.T) {
 	t.Parallel()
 
-	Convey("PM purges a CL with a Commit: false footer", t, func() {
-		/////////////////////////    Setup   ////////////////////////////////
+	Convey("PM purges a CL with a 'Commit: false' footer", t, func() {
 		ct := Test{}
 		ctx, cancel := ct.SetUp()
 		defer cancel()
@@ -536,4 +535,6 @@ func TestPurgesOnCommitFalseFooter(t *testing.T) {
 			return len(ct.LoadProject(ctx, lProject).State.GetPcls()) == 0
 		})
 	})
+
+	// TODO(qyearsley): Test that Commit: false has no effect on dry run.
 }
