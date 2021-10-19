@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025bdb1e_8319ad97",
+        "filename": "cv/internal/run/impl/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T18:13:38Z",
+      "side": 1,
+      "message": "I\u0027m not happy about this 😞\nBut I can\u0027t think of a nicer way to do it w/o engineering much machinery.\n\nIdeally, i\u0027d wait 10 seconds then retry.\nBut I can\u0027t launch the new task, as this makes ~almost-always-exactly-1-concurrent-invocation of long op tasks much harder to get.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 6
+      },
+      "revId": "d7f363936029b1a18b9c770fc2a3c06e3ee80130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
