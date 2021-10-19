@@ -386,17 +386,53 @@ func TestCollectPollForTasks(t *testing.T) {
 	})
 }
 
+func TestCollectSummarizeResults(t *testing.T) {
+	t.Parallel()
+
+	runner := &collectRun{
+		taskOutput: taskOutputAll,
+	}
+
+	Convey(`Simple json.`, t, func() {
+		results := []taskResult{
+			{
+				taskID: "task1",
+				result: preserveEmptyFieldsOnTaskResult(&swarming.SwarmingRpcsTaskResult{
+					State:    "COMPLETED",
+					Duration: 1,
+					ExitCode: 0,
+				}),
+				output: "Output",
+			},
+		}
+		json, err := runner.summarizeResults(results)
+		So(err, ShouldBeNil)
+		So(string(json), ShouldEqual, `{
+  "task1": {
+    "output": "Output",
+    "outputs": null,
+    "results": {
+      "current_task_slice": "0",
+      "duration": 1,
+      "exit_code": "0",
+      "state": "COMPLETED"
+    }
+  }
+}`)
+	})
+}
+
 func TestCollectSummarizeResultsPython(t *testing.T) {
 	t.Parallel()
 
 	Convey(`Simple json.`, t, func() {
 		results := []taskResult{
 			{
-				result: &swarming.SwarmingRpcsTaskResult{
+				result: preserveEmptyFieldsOnTaskResult(&swarming.SwarmingRpcsTaskResult{
 					State:    "COMPLETED",
 					Duration: 1,
 					ExitCode: 0,
-				},
+				}),
 				output: "Output",
 			},
 			{},
@@ -406,7 +442,9 @@ func TestCollectSummarizeResultsPython(t *testing.T) {
 		So(string(json), ShouldEqual, `{
   "shards": [
     {
+      "current_task_slice": "0",
       "duration": 1,
+      "exit_code": "0",
       "output": "Output",
       "state": "COMPLETED"
     },

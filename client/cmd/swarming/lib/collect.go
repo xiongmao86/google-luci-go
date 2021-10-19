@@ -242,6 +242,7 @@ func (c *collectRun) fetchTaskResults(ctx context.Context, taskID string, servic
 		if err != nil {
 			return tagTransientGoogleAPIError(err)
 		}
+		preserveEmptyFieldsOnTaskResult(result)
 
 		// Signal that we want to start downloading outputs. We'll only proceed
 		// to download them if another task has not already finished and
@@ -304,6 +305,15 @@ func (c *collectRun) fetchTaskResults(ctx context.Context, taskID string, servic
 		output:  output,
 		outputs: outputs,
 	}
+}
+
+func preserveEmptyFieldsOnTaskResult(tr *swarming.SwarmingRpcsTaskResult) *swarming.SwarmingRpcsTaskResult {
+	tr.ForceSendFields = []string{
+		"CurrentTaskSlice",
+		"Duration",
+		"ExitCode",
+	}
+	return tr
 }
 
 func prepareOutputDir(outputDir, taskID string) (string, error) {
@@ -416,7 +426,7 @@ func (c *collectRun) summarizeResults(results []taskResult) ([]byte, error) {
 			jsonResult["error"] = result.err.Error()
 		}
 		if result.result != nil {
-			jsonResult["results"] = *result.result
+			jsonResult["results"] = result.result
 			if c.taskOutput.includesJSON() {
 				jsonResult["output"] = result.output
 			}
