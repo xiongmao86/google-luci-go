@@ -535,4 +535,5 @@ func TestPurgesOnCommitFalseFooter(t *testing.T) {
 			return len(ct.LoadProject(ctx, lProject).State.GetPcls()) == 0
 		})
 	})
+
 }
