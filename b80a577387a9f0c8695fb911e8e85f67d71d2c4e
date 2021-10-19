@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8493d90a_27484678",
+        "filename": "cv/internal/cvtesting/e2e/purges_cl_without_starting_runs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-19T20:00:55Z",
+      "side": 1,
+      "message": "Probably not actually complicated, but I want to use the right way to assert that the CL wasn\u0027t purged.",
+      "revId": "b80a577387a9f0c8695fb911e8e85f67d71d2c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "815050b0_752adec1",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-19T20:00:55Z",
+      "side": 1,
+      "message": "This is the change. The check is moved after setTrigger so that run mode is already populated, and mode is checked.",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 2
+      },
+      "revId": "b80a577387a9f0c8695fb911e8e85f67d71d2c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d04de32d_c137e8ec",
+        "filename": "cv/internal/usertext/cl_error.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-19T20:00:55Z",
+      "side": 1,
+      "message": "Minor rewording",
+      "revId": "b80a577387a9f0c8695fb911e8e85f67d71d2c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
