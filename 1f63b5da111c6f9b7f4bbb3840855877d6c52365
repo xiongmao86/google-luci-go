@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "248f95e0_c00852c3",
+        "filename": "cv/internal/prjmanager/state/state_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-19T20:57:40Z",
+      "side": 1,
+      "message": "Right, that makes it more concise. I\u0027ll change the above one too.",
+      "parentUuid": "7c125482_2bac07f2",
+      "range": {
+        "startLine": 530,
+        "startChar": 5,
+        "endLine": 538,
+        "endChar": 7
+      },
+      "revId": "1f63b5da111c6f9b7f4bbb3840855877d6c52365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a239381f_b5aec377",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea4bb87_d5afb8e3",
+        "filename": "cv/internal/prjmanager/state/state_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-19T20:57:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a239381f_b5aec377",
+      "revId": "1f63b5da111c6f9b7f4bbb3840855877d6c52365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60a24b5f_de340c8c",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-10-19T20:43:26Z",
       "side": 1,
       "message": "not nil?",
+      "range": {
+        "startLine": 561,
+        "startChar": 13,
+        "endLine": 561,
+        "endChar": 37
+      },
+      "revId": "1f63b5da111c6f9b7f4bbb3840855877d6c52365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81fd217e_100df165",
+        "filename": "cv/internal/prjmanager/state/state_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-10-19T20:57:40Z",
+      "side": 1,
+      "message": "Apparently not, the test passed like this.",
+      "parentUuid": "60a24b5f_de340c8c",
       "range": {
         "startLine": 561,
         "startChar": 13,
