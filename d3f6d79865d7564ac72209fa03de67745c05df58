@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e34d823_30563572",
+        "filename": "buildbucket/appengine/rpc/cancel_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-19T18:55:41Z",
+      "side": 1,
+      "message": "👍 this seems to be a fix for another bug, unless this change was intentional.\nPyBB sets this with now in cancel_build.\nhttps://source.chromium.org/chromium/infra/infra/+/b244aee193af12ecd2065ba7f04cca9d93a430b8:appengine/cr-buildbucket/service.py;l\u003d528\n\n^ @smut, just in case there was a specific reason for this change",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 59
+      },
+      "revId": "d3f6d79865d7564ac72209fa03de67745c05df58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
