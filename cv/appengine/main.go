@@ -60,6 +60,7 @@ import (
 	rpcv0 "go.chromium.org/luci/cv/internal/rpc/v0"
 	"go.chromium.org/luci/cv/internal/run"
 	runimpl "go.chromium.org/luci/cv/internal/run/impl"
+	"go.chromium.org/luci/cv/internal/tryjob/poller"
 	"go.chromium.org/luci/cv/internal/userhtml"
 )
 
@@ -155,6 +156,7 @@ func main() {
 		})
 
 		userhtml.InstallHandlers(srv)
+		poller.InstallHandlers(srv)
 
 		// When running locally, serve static files ourselves as well.
 		if !srv.Options.Prod {
