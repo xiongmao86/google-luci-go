@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a0d40d_61572ba1",
+        "filename": "client/cmd/swarming/lib/collect.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-19T12:28:42Z",
+      "side": 1,
+      "message": "`append(..., \"ExitCode\")`?",
+      "range": {
+        "startLine": 324,
+        "startChar": 49,
+        "endLine": 324,
+        "endChar": 58
+      },
+      "revId": "b8ec5eb0a846cabe22c28cec8c221269e9f569a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
