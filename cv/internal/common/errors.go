@@ -91,11 +91,15 @@ type TQIfy struct {
 	//
 	// Must contain only leaf errors, i.e. no annotated or MultiError objects.
 	KnownRetry []error
-	// KnownRetryTags are similar to `KnowRetry`, but are the expected tags that
+	// KnownRetryTags are similar to `KnownRetry`, but are the expected tags that
 	// the CV error should be tagged with.
 	//
 	// Must not contain `transient.Tag`.
 	KnownRetryTags []errors.BoolTag
+	// KnownRetryFunc is similar to `KnownRetry`, but allows custom evaluation of
+	// the error.
+	KnownRetryFunc func(error) bool
+
 	// NeverRetry instructs TQ not to retry on any unexpected error.
 	//
 	// Transient error will be tagged with `tq.Ignore` while non-transient error
@@ -126,7 +130,7 @@ func (t TQIfy) Error(ctx context.Context, err error) error {
 	retry := false
 	switch {
 	case !t.NeverRetry:
-		retry = matchesErrors(err, t.KnownRetry...) || matchesErrorTags(err, t.KnownRetryTags...)
+		retry = matchesErrors(err, t.KnownRetry...) || matchesErrorFunc(err, t.KnownRetryFunc) || matchesErrorTags(err, t.KnownRetryTags...)
 	case len(t.KnownRetry) > 0 || len(t.KnownRetryTags) > 0:
 		panic("NeverRetry and KnownRetry/KnownRetryTags are mutually exclusive")
 	}
@@ -228,6 +232,13 @@ func matchesErrorTags(err error, knownTags ...errors.BoolTag) bool {
 		}
 	}
 	return false
+}
+
+func matchesErrorFunc(err error, f func(error) bool) bool {
+	if f == nil {
+		return false
+	}
+	return f(err)
 }
 
 // DSContentionTag when set indicates Datastore contention.

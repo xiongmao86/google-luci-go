@@ -125,7 +125,12 @@ func New(
 				"operation": task.GetOperationId(),
 			})
 			err := rm.doLongOperation(ctx, task)
-			return common.TQifyError(ctx, err)
+			return common.TQIfy{
+				KnownRetryFunc: func(err error) bool {
+					_, yes := lease.IsAlreadyInLeaseErr(err)
+					return yes
+				},
+			}.Error(ctx, err)
 		},
 	)
 	return rm

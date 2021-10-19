@@ -270,7 +270,7 @@ func (op *PostStartMessageOp) post(ctx context.Context, rcl *run.RunCL) error {
 
 	ctx, cancelLease, err := lease.ApplyOnCL(ctx, rcl.ID, 2*time.Minute, "post-start-message")
 	if err != nil {
-		return err
+		return errors.Annotate(err, "couldn't acquire exclusive lease on the CL").Tag(transient.Tag).Err()
 	}
 	defer cancelLease()
 

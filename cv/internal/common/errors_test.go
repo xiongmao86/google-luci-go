@@ -16,6 +16,7 @@ package common
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"google.golang.org/grpc/codes"
@@ -159,6 +160,13 @@ func TestTQifyError(t *testing.T) {
 			})
 			Convey("KnownRetryTags => non-transient, non-Fatal, log as warning", func() {
 				err := tqify.Error(ctx, errRetryTag.Apply(errRare))
+				So(tq.Fatal.In(err), ShouldBeFalse)
+				So(transient.Tag.In(err), ShouldBeFalse)
+				assertLoggedAt(logging.Warning)
+			})
+			Convey("KnownRetryFunc => non-transient, non-Fatal, log as warning", func() {
+				tqify.KnownRetryFunc = func(err error) bool { return strings.HasPrefix(err.Error(), "don't do this") }
+				err := tqify.Error(ctx, errors.New("don't do this"))
 				So(tq.Fatal.In(err), ShouldBeFalse)
 				So(transient.Tag.In(err), ShouldBeFalse)
 				assertLoggedAt(logging.Warning)
