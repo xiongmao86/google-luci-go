@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c671d94_9d1428c6",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-19T22:39:14Z",
+      "side": 1,
+      "message": "Out of scope here, but why do we have this? Because Save doesn\u0027t accept a context and therefore we can\u0027t use testclock, right?",
+      "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e6c231_aa011967",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-19T22:39:14Z",
+      "side": 1,
+      "message": "When is buildUpdateTimeClock nil?",
+      "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c9ff52_116cb83b",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-19T22:39:14Z",
+      "side": 1,
+      "message": "What is it you\u0027re trying to do? 1. Only update time when status changes, 2. Never store a zero time, and 3. Set b.Proto.UpdateTime?",
+      "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15aeb295_28c1c985",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-19T22:39:14Z",
+      "side": 1,
+      "message": "If buildUpdateTimeClock is nil and nothing has ever set b.StatusChangedTime before then won\u0027t it still be zero? This behavior seems the same as before this CL.",
+      "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad4da7e0_3ca9c217",
+        "filename": "buildbucket/appengine/rpc/cancel_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-19T22:39:14Z",
+      "side": 1,
+      "message": "StatusChangedTime will be past EndTime now, which seems odd.",
+      "revId": "2cab9b68396593a5829ab959470f40accc369fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
