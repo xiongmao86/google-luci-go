@@ -386,17 +386,78 @@ func TestCollectPollForTasks(t *testing.T) {
 	})
 }
 
+func TestCollectSummarizeResults(t *testing.T) {
+	t.Parallel()
+
+	runner := &collectRun{
+		taskOutput: taskOutputAll,
+	}
+
+	Convey(`Simple json.`, t, func() {
+		result1, err := preserveEmptyFieldsOnTaskResult(&swarming.SwarmingRpcsTaskResult{
+			CurrentTaskSlice: 0,
+			Duration:         1,
+			ExitCode:         0,
+			State:            "COMPLETED",
+		})
+		So(err, ShouldBeNil)
+		result2, err := preserveEmptyFieldsOnTaskResult(&swarming.SwarmingRpcsTaskResult{
+			CurrentTaskSlice: 0,
+			Duration:         1,
+			State:            "RUNNING",
+		})
+		So(err, ShouldBeNil)
+		results := []taskResult{
+			{
+				taskID: "task1",
+				result: result1,
+				output: "Output",
+			},
+			{
+				taskID: "task2",
+				result: result2,
+				output: "Output",
+			},
+		}
+		json, err := runner.summarizeResults(results)
+		So(err, ShouldBeNil)
+		So(string(json), ShouldEqual, `{
+  "task1": {
+    "output": "Output",
+    "outputs": null,
+    "results": {
+      "current_task_slice": "0",
+      "duration": 1,
+      "exit_code": "0",
+      "state": "COMPLETED"
+    }
+  },
+  "task2": {
+    "output": "Output",
+    "outputs": null,
+    "results": {
+      "current_task_slice": "0",
+      "duration": 1,
+      "state": "RUNNING"
+    }
+  }
+}`)
+	})
+}
+
 func TestCollectSummarizeResultsPython(t *testing.T) {
 	t.Parallel()
 
 	Convey(`Simple json.`, t, func() {
+		result, err := preserveEmptyFieldsOnTaskResult(&swarming.SwarmingRpcsTaskResult{
+			State:    "COMPLETED",
+			Duration: 1,
+			ExitCode: 0,
+		})
+		So(err, ShouldBeNil)
 		results := []taskResult{
 			{
-				result: &swarming.SwarmingRpcsTaskResult{
-					State:    "COMPLETED",
-					Duration: 1,
-					ExitCode: 0,
-				},
+				result: result,
 				output: "Output",
 			},
 			{},
@@ -406,7 +467,9 @@ func TestCollectSummarizeResultsPython(t *testing.T) {
 		So(string(json), ShouldEqual, `{
   "shards": [
     {
+      "current_task_slice": "0",
       "duration": 1,
+      "exit_code": "0",
       "output": "Output",
       "state": "COMPLETED"
     },
