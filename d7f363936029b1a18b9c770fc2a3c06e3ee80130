@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8856a70_7552678d",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-19T18:35:29Z",
+      "side": 1,
+      "message": "Shall we just retry on transient error and already in lease error instead of on every error?",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 100
+      },
+      "revId": "d7f363936029b1a18b9c770fc2a3c06e3ee80130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "025bdb1e_8319ad97",
         "filename": "cv/internal/run/impl/manager.go",
         "patchSetId": 1
@@ -38,6 +61,30 @@
       "side": 1,
       "message": "Oh, also, ideally, I\u0027d let this be decided per each long op handler.\nShould I introduce longops.ErrRetryMeTag?",
       "parentUuid": "025bdb1e_8319ad97",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 6
+      },
+      "revId": "d7f363936029b1a18b9c770fc2a3c06e3ee80130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0234c64c_fdb827f5",
+        "filename": "cv/internal/run/impl/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-19T18:35:29Z",
+      "side": 1,
+      "message": "I agree that this smells. TBH, I like longops.ErrRetryMeTag better as it give the control to each long op handler and now new machinery needed (i.e. KnownRetryFunc).",
+      "parentUuid": "048d2362_9773ceb1",
       "range": {
         "startLine": 129,
         "startChar": 0,
