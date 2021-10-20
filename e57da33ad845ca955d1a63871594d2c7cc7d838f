@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a50441_069cfec1",
+        "filename": "milo/common/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-20T01:23:02Z",
+      "side": 1,
+      "message": "Optional: while this works, the return value is a bit unconventional.\n\nWould it be better to have two functions? Another alternative would be returning a struct with methods to resolve the ambiguity?\n\nAt least put an example usage in the comments here to clarify the pattern of how this is meant to be used.",
+      "range": {
+        "startLine": 123,
+        "startChar": 15,
+        "endLine": 123,
+        "endChar": 56
+      },
+      "revId": "e57da33ad845ca955d1a63871594d2c7cc7d838f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
