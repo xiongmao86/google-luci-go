@@ -19,6 +19,7 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/auth/identity"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/grpc/grpcutil"
@@ -77,5 +78,35 @@ func TestTagGRPC(t *testing.T) {
 		err = JSONUnmarshalCompressed(bytes, &parsed)
 		So(err, ShouldBeNil)
 		So(parsed.Prop, ShouldEqual, data.Prop)
+	})
+
+	Convey("ParseLegacyBuildID", t, func() {
+		Convey("For build ID", func() {
+			buildID, builderID, buildNum, err := ParseLegacyBuildID("99999999999999999")
+			So(buildID, ShouldEqual, 99999999999999999)
+			So(builderID, ShouldBeNil)
+			So(buildNum, ShouldEqual, 0)
+			So(err, ShouldBeNil)
+		})
+
+		Convey("For build number", func() {
+			buildID, builderID, buildNum, err := ParseLegacyBuildID("buildbucket/luci.test project.test bucket/test builder/123456")
+			So(buildID, ShouldEqual, 0)
+			So(builderID, ShouldResemble, &buildbucketpb.BuilderID{
+				Project: "test project",
+				Bucket:  "test bucket",
+				Builder: "test builder",
+			})
+			So(buildNum, ShouldEqual, 123456)
+			So(err, ShouldBeNil)
+		})
+
+		Convey("For invalid build ID", func() {
+			buildID, builderID, buildNum, err := ParseLegacyBuildID("buildbucket/123456")
+			So(buildID, ShouldEqual, 0)
+			So(builderID, ShouldBeNil)
+			So(buildNum, ShouldEqual, 0)
+			So(err, ShouldEqual, ErrInvalidLegacyBuildID)
+		})
 	})
 }
