@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "490cc796_25164725",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-20T22:00:27Z",
+      "side": 1,
+      "message": "Thanks. LazyMultiError is an extra wrapper for MultiError which aims to be thread safe and have some different helper functions. But we don\u0027t manipulate the data at the same index and also not need those functions. I\u0027d just keep the MultiError here.",
+      "parentUuid": "b7e4633d_7bd2dcd0",
+      "range": {
+        "startLine": 322,
+        "startChar": 21,
+        "endLine": 322,
+        "endChar": 31
+      },
+      "revId": "3c4264b1c1e103929490293772db79fd4afb6fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02bda598_08175ab7",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-10-19T23:25:45Z",
       "side": 1,
       "message": "This might be simpler by just rendering bucket+builder into \"$bucket/$builder\"?",
+      "revId": "3c4264b1c1e103929490293772db79fd4afb6fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf3babb_581f5dfb",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-20T22:00:27Z",
+      "side": 1,
+      "message": "ah, just realized this mapping can\u0027t be shortened.  In the L370 - 378, it needs to check if bucket is not found by not giving the builder param.",
+      "parentUuid": "02bda598_08175ab7",
       "revId": "3c4264b1c1e103929490293772db79fd4afb6fff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
