@@ -40,7 +40,7 @@ func TestExportRunToBQ(t *testing.T) {
 		ctx, cancel := ct.SetUp()
 		defer cancel()
 
-		publisher := NewPublisher(ct.TQDispatcher)
+		publisher := NewPublisher(ct.TQDispatcher, ct.Env.LogicalHostname)
 		epoch := ct.Clock.Now().UTC()
 		r := run.Run{
 			ID:            common.MakeRunID("lproject", epoch, 1, []byte("aaa")),
@@ -71,6 +71,8 @@ func TestExportRunToBQ(t *testing.T) {
 				So(attrs["luci_project"], ShouldEqual, r.ID.LUCIProject())
 				So(attrs, ShouldContainKey, "status")
 				So(attrs["status"], ShouldEqual, r.Status.String())
+				So(attrs, ShouldContainKey, "hostname")
+				So(attrs["hostname"], ShouldEqual, ct.Env.LogicalHostname)
 			})
 
 			Convey("with JSONPB encoded message", func() {
@@ -80,6 +82,7 @@ func TestExportRunToBQ(t *testing.T) {
 					Id:       r.ID.PublicID(),
 					Status:   cvpb.Run_SUCCEEDED,
 					Eversion: int64(r.EVersion),
+					Hostname: ct.Env.LogicalHostname,
 				})
 			})
 		})
