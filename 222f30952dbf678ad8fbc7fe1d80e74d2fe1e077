@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff399c8b_e0901f72",
+        "filename": "client/cmd/swarming/lib/collect.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-20T03:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c664a758_9b25feeb",
+      "range": {
+        "startLine": 318,
+        "startChar": 4,
+        "endLine": 318,
+        "endChar": 19
+      },
+      "revId": "222f30952dbf678ad8fbc7fe1d80e74d2fe1e077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "110c1c35_cc66091f",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7605292c_645b448e",
+        "filename": "client/cmd/swarming/lib/collect.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-20T03:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "110c1c35_cc66091f",
+      "range": {
+        "startLine": 337,
+        "startChar": 40,
+        "endLine": 337,
+        "endChar": 55
+      },
+      "revId": "222f30952dbf678ad8fbc7fe1d80e74d2fe1e077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "796b2a48_7a0b000b",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-10-20T03:03:16Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 340,
+        "startChar": 38,
+        "endLine": 340,
+        "endChar": 53
+      },
+      "revId": "222f30952dbf678ad8fbc7fe1d80e74d2fe1e077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "855b8dda_2e2a167b",
+        "filename": "client/cmd/swarming/lib/collect.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-20T03:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "796b2a48_7a0b000b",
       "range": {
         "startLine": 340,
         "startChar": 38,
