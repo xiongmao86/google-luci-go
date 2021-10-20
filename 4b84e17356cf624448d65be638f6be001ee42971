@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74d7854_96f85ca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-20T16:02:09Z",
+      "side": 1,
+      "message": "top-level comment:\n\nI didn\u0027t review actual polling algo yet, but IMO the algo isn\u0027t trivial and it\u0027d be great if there is 1 CL which focuses entirely on the algo, s.t. it\u0027s easy to review.",
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1bda013_d9b5c7f2",
