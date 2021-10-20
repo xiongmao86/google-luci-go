@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb140786_f11ebee7",
+        "filename": "milo/backend/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-20T01:29:38Z",
+      "side": 1,
+      "message": "It\u0027s easy to get the order of these wrong.\n\nWould it be better to have\n\ntype struct PageSize{\nMax int32\nDefault int32\n}\n\nfunc (s PageSize) adjust(requestedPageSize int32) {\n...\n}\n\nThen at point of use you can do:\n\nPageSize{Max: 1000, Default: 100}.adjust(requestedPageSize)\n\n?",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 70
+      },
+      "revId": "5b783d71bb80cdd72571059552b96ade31526bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
