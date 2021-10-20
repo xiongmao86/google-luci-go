@@ -92,6 +92,29 @@
       },
       "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45de8883_de688be7",
+        "filename": "cv/api/v1/pubsub.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-20T23:51:07Z",
+      "side": 1,
+      "message": "[1] is how bb constructs the PubSub message and the hostname is a separated field. I\u0027m not sure if that\u0027s necessary, JFYI.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/notifications.py;l\u003d56;drc\u003d34c2abccd4d75ad9830e9009362082caa7393548",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
