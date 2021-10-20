@@ -54,6 +54,9 @@ var rpcACL = map[serviceMethod]string{
 	// All methods to work with allowlists require authorization.
 	{"auth.service.Allowlists", "*"}: ServiceAccessGroup,
 
+	// All methods to work with oauth config require authorization.
+	{"auth.service.OAuth", "*"}: ServiceAccessGroup,
+
 	// Internals are used by the UI which is accessible only to authorized users.
 	{"auth.internals.Internals", "*"}: ServiceAccessGroup,
 }
