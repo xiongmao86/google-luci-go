@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f84948b8_76e67cbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-20T02:56:59Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "222f30952dbf678ad8fbc7fe1d80e74d2fe1e077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e5ee03_5aaa913f",
+        "filename": "client/cmd/swarming/lib/collect_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-20T02:56:59Z",
+      "side": 1,
+      "message": "KILLED/TIMED_OUT tasks also have performance stats.\nSo I modified the CL and added the test case.",
+      "range": {
+        "startLine": 456,
+        "startChar": 22,
+        "endLine": 456,
+        "endChar": 28
+      },
+      "revId": "222f30952dbf678ad8fbc7fe1d80e74d2fe1e077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
