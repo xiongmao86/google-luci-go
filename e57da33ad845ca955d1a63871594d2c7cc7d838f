@@ -22,6 +22,30 @@
       },
       "revId": "e57da33ad845ca955d1a63871594d2c7cc7d838f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36cc8ed_8e49236e",
+        "filename": "milo/common/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-20T02:17:43Z",
+      "side": 1,
+      "message": "Done\n\nchanged this to only handle the \u0027buildbucket/luci.project.bucket/builder/number\u0027 format.\nThe number only format technically speaking isn\u0027t a legacy build ID.",
+      "parentUuid": "b8a50441_069cfec1",
+      "range": {
+        "startLine": 123,
+        "startChar": 15,
+        "endLine": 123,
+        "endChar": 56
+      },
+      "revId": "e57da33ad845ca955d1a63871594d2c7cc7d838f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
