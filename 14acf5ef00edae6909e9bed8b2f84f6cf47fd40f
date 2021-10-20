@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48752385_57334c5c",
+        "filename": "milo/common/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-20T01:24:42Z",
+      "side": 1,
+      "message": "optional: should ParseLegacyBuildID re-use this function?",
+      "revId": "14acf5ef00edae6909e9bed8b2f84f6cf47fd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
