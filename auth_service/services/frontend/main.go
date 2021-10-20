@@ -42,6 +42,7 @@ import (
 	"go.chromium.org/luci/auth_service/impl/servers/allowlists"
 	"go.chromium.org/luci/auth_service/impl/servers/groups"
 	"go.chromium.org/luci/auth_service/impl/servers/internals"
+	"go.chromium.org/luci/auth_service/impl/servers/oauthconfig"
 
 	// Store auth sessions in the datastore.
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
@@ -95,6 +96,7 @@ func main() {
 		rpcpb.RegisterAccountsServer(srv.PRPC, &accounts.Server{})
 		rpcpb.RegisterGroupsServer(srv.PRPC, &groups.Server{})
 		rpcpb.RegisterAllowlistsServer(srv.PRPC, &allowlists.Server{})
+		rpcpb.RegisterOAuthServer(srv.PRPC, &oauthconfig.Server{})
 
 		// The middleware chain applied to all plain HTTP routes.
 		mw := router.MiddlewareChain{

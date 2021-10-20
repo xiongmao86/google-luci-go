@@ -246,3 +246,15 @@ func (allowlist *AuthIPAllowlist) ToProto() *rpcpb.Allowlist {
 		CreatedBy:   allowlist.CreatedBy,
 	}
 }
+
+// ToProto converts the AuthGlobalConfig entity to the protobuffer
+// equivalent OAuthConfig.
+func (config *AuthGlobalConfig) ToProto() *rpcpb.OAuthConfig {
+	return &rpcpb.OAuthConfig{
+		AdditionalClientIds: config.OAuthAdditionalClientIDs,
+		ClientId:            config.OAuthClientID,
+		ClientSecret:        config.OAuthClientSecret,
+		TokenServerUrl:      config.TokenServerURL,
+		SecurityConfig:      string(config.SecurityConfig),
+	}
+}
