@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fa51370_f1eb92cd",
+        "filename": "common/proto/pagination/pagination.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-20T00:33:42Z",
+      "side": 1,
+      "message": "I considered a few possibilities and found that any attempt to encapsulate the string \u003c-\u003e cursor logic would just make things more complicated.\n\nAt the end of the day, we have different types of cursors, therefore different return/param types are needed. But we don\u0027t have generics in Go.\nSo to get a very reusable string \u003c-\u003e cursor converter, we ends up needing extensive wrapping, a lot of dependency injection, and/or a lot of boilerplate.\n\nSo I decided to keep it simple and add URLSafeEncrypt/Decrypt instead. I think this captures a pretty common use case, and if we want, we can always build `string \u003c-\u003e cursor` converter on top of this.",
+      "parentUuid": "9e637bf2_9df2b9f9",
+      "revId": "d7da33fab703b610fbaeac6eb89f7bcd7ad00c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f307db75_a467e4d2",
         "filename": "common/proto/pagination/pagination.go",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2021-10-19T16:27:40Z",
       "side": 1,
       "message": "potentially",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 15
+      },
+      "revId": "d7da33fab703b610fbaeac6eb89f7bcd7ad00c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "597ce7df_18d56634",
+        "filename": "common/proto/pagination/pagination.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-20T00:33:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f307db75_a467e4d2",
       "range": {
         "startLine": 32,
         "startChar": 6,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "650efc02_90c4f825",
+        "filename": "common/proto/pagination/pagination.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-20T00:33:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc80e63a_16a02d6b",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 72
+      },
+      "revId": "d7da33fab703b610fbaeac6eb89f7bcd7ad00c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea3582f2_a6425b77",
@@ -94,6 +160,78 @@
       "writtenOn": "2021-10-19T16:27:40Z",
       "side": 1,
       "message": "nit: I think \"Get\" can be omitted here and below.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 4
+      },
+      "revId": "d7da33fab703b610fbaeac6eb89f7bcd7ad00c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b80503f_8819705b",
+        "filename": "common/proto/pagination/pagination.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-20T00:33:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ea3582f2_a6425b77",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 4
+      },
+      "revId": "d7da33fab703b610fbaeac6eb89f7bcd7ad00c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6023636_37d32edb",
+        "filename": "common/proto/pagination/pagination.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-20T00:33:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ea3582f2_a6425b77",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 4
+      },
+      "revId": "d7da33fab703b610fbaeac6eb89f7bcd7ad00c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeaa221f_4ed8d165",
+        "filename": "common/proto/pagination/pagination.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-20T00:33:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ea3582f2_a6425b77",
       "range": {
         "startLine": 37,
         "startChar": 1,
@@ -121,6 +259,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded5e448_def3ba25",
+        "filename": "common/proto/pagination/pagination.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-20T00:33:42Z",
+      "side": 1,
+      "message": "I was thinking about preventing direct initialisation of the struct causing unexpected behaviour.\nBut after chatting with my team, I learnt that the idiomatic way in Go seems to be \"please don\u0027t init struct from a different package directly\" (sigh).",
+      "parentUuid": "25075674_e93d6774",
+      "revId": "d7da33fab703b610fbaeac6eb89f7bcd7ad00c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef715e21_4a4f6f6e",
@@ -144,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eefc90d_5bd0a9d4",
+        "filename": "common/proto/pagination/pagination.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-20T00:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef715e21_4a4f6f6e",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "d7da33fab703b610fbaeac6eb89f7bcd7ad00c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2141492f_92e8840c",
@@ -157,6 +337,30 @@
       "writtenOn": "2021-10-19T16:27:40Z",
       "side": 1,
       "message": "I think string will be easier to use in practice.",
+      "range": {
+        "startLine": 97,
+        "startChar": 38,
+        "endLine": 97,
+        "endChar": 44
+      },
+      "revId": "d7da33fab703b610fbaeac6eb89f7bcd7ad00c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6dc65e8_a3e3ef8d",
+        "filename": "common/proto/pagination/pagination.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-20T00:33:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2141492f_92e8840c",
       "range": {
         "startLine": 97,
         "startChar": 38,
