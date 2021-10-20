@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7250c93d_16aacdae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-20T23:26:05Z",
+      "side": 1,
+      "message": "actually, you are right. A subscription can subscribe to only one (topic, project), and, this attribution won\u0027t be useful ever, as there can be only one hostname always.\n\nI will remove the attribute. thanks for a good point.",
+      "parentUuid": "6b7a950a_58e50008",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23b4d3e5_812babf0",
