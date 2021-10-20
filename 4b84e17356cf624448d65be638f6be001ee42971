@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58eb04cd_a09c3bf1",
+        "filename": "cv/appengine/cron.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1bda013_d9b5c7f2",
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b2bf6d6_6025ebf8",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-10-20T16:00:53Z",
       "side": 1,
       "message": "plz use pattern like above",
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639ad564_d304c455",
+        "filename": "cv/appengine/cron.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b2bf6d6_6025ebf8",
       "revId": "4b84e17356cf624448d65be638f6be001ee42971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d24051_bca6f8ed",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de4bcb77_1223a81a",
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "656fae0a_df1c0eef",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3af9cff3_1581da3c",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "656fae0a_df1c0eef",
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b582ddf2_78230f08",
@@ -99,6 +171,30 @@
       "writtenOn": "2021-10-20T16:00:53Z",
       "side": 1,
       "message": "👍 but then you can make all above values consts (e.g. L63)",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 67
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "198c10e3_c7aed68d",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b582ddf2_78230f08",
       "range": {
         "startLine": 74,
         "startChar": 1,
@@ -132,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5731df90_4ddaa336",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c73c9d7_66bc14e0",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "571f5866_c4f0572e",
@@ -155,6 +275,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "271316c7_77af1103",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "571f5866_c4f0572e",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 2
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71f3e22d_6cbb9fbd",
@@ -168,6 +312,30 @@
       "writtenOn": "2021-10-20T16:00:53Z",
       "side": 1,
       "message": "In the rest of CV code, we pass this explicitly (see main.go)\n\nThis makes it easier to use this in e2e tests where everything outside of CV is faked.",
+      "range": {
+        "startLine": 93,
+        "startChar": 20,
+        "endLine": 93,
+        "endChar": 32
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d105ac5c_4269f576",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71f3e22d_6cbb9fbd",
       "range": {
         "startLine": 93,
         "startChar": 20,
@@ -224,6 +392,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a66a312_13a3c3ef",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabd0a3d_2e6204e2",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 93
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6861636_aa635d41",
@@ -237,6 +429,30 @@
       "writtenOn": "2021-10-20T16:00:53Z",
       "side": 1,
       "message": "creates",
+      "range": {
+        "startLine": 140,
+        "startChar": 19,
+        "endLine": 140,
+        "endChar": 25
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb26887_fb115634",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c6861636_aa635d41",
       "range": {
         "startLine": 140,
         "startChar": 19,
@@ -270,6 +486,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c08db23_953d675e",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Ack. See new separate MessagePump impl.",
+      "parentUuid": "54806741_9e166d86",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 17
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af1a258f_942390a6",
@@ -283,6 +523,30 @@
       "writtenOn": "2021-10-20T16:00:53Z",
       "side": 1,
       "message": "nit: separate cv stuff into separate block.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3eba58f_d02babf3",
+        "filename": "cv/internal/tryjob/poller/poller_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af1a258f_942390a6",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -310,6 +574,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ecc4c6_a4ea0310",
+        "filename": "cv/internal/tryjob/pubsub.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c92e792d_34bbc9cc",
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32578d42_f649e7ab",
@@ -323,6 +605,30 @@
       "writtenOn": "2021-10-20T16:00:53Z",
       "side": 1,
       "message": "nit: this isn\u0027t very unique, how about \"tryjob-relevant\"?",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1004afcf_0e72a80d",
+        "filename": "cv/internal/tryjob/pubsub.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32578d42_f649e7ab",
       "range": {
         "startLine": 26,
         "startChar": 27,
@@ -379,6 +685,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41b5f3d_0df6b0dc",
+        "filename": "cv/internal/tryjob/pubsub.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cb21dfc_d4e6ba78",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 56
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0fc019_89dd83e9",
+        "filename": "cv/internal/tryjob/pubsub.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad31f93_4018657d",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e79b5ceb_ec70ddb7",
@@ -392,6 +746,30 @@
       "writtenOn": "2021-10-20T16:00:53Z",
       "side": 1,
       "message": "will this actually create a new connection per check?",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4f5220_2836c0b6",
+        "filename": "cv/internal/tryjob/pubsub.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "It did. Now using a fancy batcher ptal (patch this depends on)",
+      "parentUuid": "e79b5ceb_ec70ddb7",
       "range": {
         "startLine": 29,
         "startChar": 1,
@@ -425,6 +803,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77410b7_16d72961",
+        "filename": "cv/internal/tryjob/pubsub.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Great! Done.",
+      "parentUuid": "afd7ee7f_a382bd8d",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2f01f69_3d9eb6f6",
@@ -448,6 +850,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a673e29f_0c84dc17",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2f01f69_3d9eb6f6",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb281534_d79dec0a",
@@ -461,6 +887,30 @@
       "writtenOn": "2021-10-20T16:00:53Z",
       "side": 1,
       "message": "These should be tryjob.ExternalID, meaning strings, not int64s.",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "4b84e17356cf624448d65be638f6be001ee42971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3918adbb_dfad069b",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-20T23:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb281534_d79dec0a",
       "range": {
         "startLine": 24,
         "startChar": 13,
