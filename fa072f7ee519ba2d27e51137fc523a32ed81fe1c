@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4dbfed4_15dae003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-20T22:45:04Z",
+      "side": 1,
+      "message": "I\u0027ve updated the CL to use the new URLSafeEncrypt/Decrypt.\nPTAL.",
+      "revId": "fa072f7ee519ba2d27e51137fc523a32ed81fe1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1262a72c_10585787",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-20T22:45:04Z",
+      "side": 1,
+      "message": "not sure if it makes sense to move this to luci/common.\nDifferent apps might have different cursor implementation but I know Milo will use the same impl (for some endpoints at least).",
+      "range": {
+        "startLine": 174,
+        "startChar": 5,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "fa072f7ee519ba2d27e51137fc523a32ed81fe1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
