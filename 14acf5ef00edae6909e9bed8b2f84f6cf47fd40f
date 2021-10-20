@@ -16,6 +16,24 @@
       "message": "optional: should ParseLegacyBuildID re-use this function?",
       "revId": "14acf5ef00edae6909e9bed8b2f84f6cf47fd40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123172e2_37cb5443",
+        "filename": "milo/common/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-20T02:30:51Z",
+      "side": 1,
+      "message": "that will be a bit difficult. we need to split the string properly. I think it\u0027s easier to have a separate regex.",
+      "parentUuid": "48752385_57334c5c",
+      "revId": "14acf5ef00edae6909e9bed8b2f84f6cf47fd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
