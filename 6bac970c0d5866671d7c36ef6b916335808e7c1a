@@ -16,6 +16,23 @@
       "message": "LGTM w/ Vadim\u0027s comment",
       "revId": "6bac970c0d5866671d7c36ef6b916335808e7c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34408bb8_ab8dd1bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-20T00:51:56Z",
+      "side": 1,
+      "message": "Friendly ping vadimsh@",
+      "revId": "6bac970c0d5866671d7c36ef6b916335808e7c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
