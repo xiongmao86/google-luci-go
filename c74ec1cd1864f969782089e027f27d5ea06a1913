@@ -283,6 +283,30 @@
       },
       "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9692666_c79e721c",
+        "filename": "cv/api/v1/pubsub.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-21T17:02:51Z",
+      "side": 1,
+      "message": "I like the current PS better because adding hostname in the data section add more visibility and it\u0027s more likely users use it right (it\u0027s hard to miss the hostname in this proto message but it\u0027s easy to miss if we just document somewhere that cv host is in the attribute and user may just hardcode the CV host).\n\nTBH, I like how bb structured the message like there\u0027s a outer message that wraps both host and Run message because it\u0027s cleaner. But what Andrii said also make sense (i.e this Run message is dedicated to Pubsub, unlike BB). So I\u0027m fine with the current patch.",
+      "parentUuid": "8e093985_f6cf11a8",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
