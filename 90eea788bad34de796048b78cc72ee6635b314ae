@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143a8900_7a818f72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T13:20:34Z",
+      "side": 1,
+      "message": "(still reviewing other CLs)",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38fed9c_c949c4a7",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T13:20:34Z",
+      "side": 1,
+      "message": "do you ever need to enqueue these tasks transactionally?\nI bet not, so i\u0027d mark it as as NonTransactional.",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8571a4_6e3d7fdc",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T13:20:34Z",
+      "side": 1,
+      "message": "this is a dangerous design pattern, well, it\u0027s an anti-pattern.\n\nI didn\u0027t yet read entire CL, but off top of my head 3 choices:\n\n1. relevantTryjobFilter should own the map + encapsulate the lock and expose the read-only func to resolve bid to eid.\n2. the enqueuer should own the map and encapsulate the lock, expose some way to update the map\n3. when the filter resolves BB ID to External ID (if interesting), let it produce the map, and then pass this map into enqueue() as an argument",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 87
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a705edbc_f4b41c99",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T13:20:34Z",
+      "side": 1,
+      "message": "ctx",
+      "range": {
+        "startLine": 60,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8445dc5b_898fa0fe",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T13:20:34Z",
+      "side": 1,
+      "message": "this is a leaky API for the `batchTryjobUpdateEnqueuer`. Essentially it couples enqueuer to specific way it\u0027s used. Thus, why bother with batchTryjobUpdateEnqueuer struct abstraction instead of just calling tqd.addTask directly where batchTryjobUpdateEnqueuer.enqueue would have been used?",
+      "range": {
+        "startLine": 112,
+        "startChar": 65,
+        "endLine": 112,
+        "endChar": 83
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c8acf7_1fd78150",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T13:20:34Z",
+      "side": 1,
+      "message": "why is it necessary?\nThe etqd.AddTask can also return ctx.Err(), though possibly wrapped. If anything this makes this function errors inconsistent,",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 2
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fc962c_4b5211ed",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T13:20:34Z",
+      "side": 1,
+      "message": "note that this ends up in\n\nPOST https://$HOST/internal/tasks/$CLASS\u003e/$TITLE\n\nSo it\u0027s already clear that this is about updated tryjobs from $CLASS.\n\nIMO, len() is very useful, bid -- not so much and can be harmful since not all updated bids would end up in the title.",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb544c2_86cea4ba",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T13:20:34Z",
+      "side": 1,
+      "message": "plz document what ids actually are.",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
