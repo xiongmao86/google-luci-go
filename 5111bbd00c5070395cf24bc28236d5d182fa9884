@@ -22,6 +22,30 @@
       },
       "revId": "5111bbd00c5070395cf24bc28236d5d182fa9884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906c0e55_9d703ea5",
+        "filename": "milo/backend/query_recent_builds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-21T05:59:40Z",
+      "side": 1,
+      "message": "AFAIK milo realm support is not implemented yet.\nSeveral quarters ago foundation folks said they would take the milo realm implementation over. But it seems like this has not happened yet.\nI\u0027ll follow up with vadimsh@ to check the current status.",
+      "parentUuid": "f742f05a_83a5ca8f",
+      "range": {
+        "startLine": 43,
+        "startChar": 56,
+        "endLine": 43,
+        "endChar": 66
+      },
+      "revId": "5111bbd00c5070395cf24bc28236d5d182fa9884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
