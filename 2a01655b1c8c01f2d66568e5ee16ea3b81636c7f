@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4416274c_1f2129e7",
+        "filename": "buildbucket/appengine/static_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-21T01:36:51Z",
+      "side": 1,
+      "message": "nit; add hyphen for easier read? i.e., status-assignment",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "2a01655b1c8c01f2d66568e5ee16ea3b81636c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a14f3d9_0d2e6e6f",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-21T01:36:51Z",
+      "side": 1,
+      "message": "Why is this necessary to remove the UpdateTime clock in server? Maybe, the CL description can mention about this change?",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 178,
+        "endChar": 29
+      },
+      "revId": "2a01655b1c8c01f2d66568e5ee16ea3b81636c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
