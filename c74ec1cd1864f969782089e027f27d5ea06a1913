@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f5df3e_d153a701",
+        "filename": "cv/api/v1/PubSub.README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-21T00:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23b4d3e5_812babf0",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f180ca7_92ac3194",
@@ -96,6 +120,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ed35b88a_3d55e573",
+        "filename": "cv/api/v1/pubsub.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-21T00:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f180ca7_92ac3194",
+      "range": {
+        "startLine": 39,
+        "startChar": 41,
+        "endLine": 39,
+        "endChar": 50
+      },
+      "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "45de8883_de688be7",
         "filename": "cv/api/v1/pubsub.proto",
         "patchSetId": 2
@@ -107,6 +155,30 @@
       "writtenOn": "2021-10-20T23:51:07Z",
       "side": 1,
       "message": "[1] is how bb constructs the PubSub message and the hostname is a separated field. I\u0027m not sure if that\u0027s necessary, JFYI.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/notifications.py;l\u003d56;drc\u003d34c2abccd4d75ad9830e9009362082caa7393548",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef139da1_c8efa674",
+        "filename": "cv/api/v1/pubsub.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-21T00:20:03Z",
+      "side": 1,
+      "message": "WDYT of exposing the information in attributes?\nhttps://cloud.google.com/pubsub/docs/reference/rest/v1/PubsubMessage\n\nThis message is encoded into `data`, whereas\nyou can find the hostname from `atrributes`.",
+      "parentUuid": "45de8883_de688be7",
       "range": {
         "startLine": 40,
         "startChar": 0,
