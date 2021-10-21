@@ -211,6 +211,30 @@
       },
       "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb4734e_d1f3c7b6",
+        "filename": "cv/api/v1/pubsub.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-21T03:28:07Z",
+      "side": 1,
+      "message": "FTR I don\u0027t remember using attributes in PubSub messages, so I don\u0027t know if there\u0027s any rule of thumb on what should be put there and what should be put in data.",
+      "parentUuid": "9c8867bd_8af34cc3",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
