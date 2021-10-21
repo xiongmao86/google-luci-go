@@ -39,6 +39,47 @@
       },
       "revId": "fa072f7ee519ba2d27e51137fc523a32ed81fe1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38f4fca_42b0d292",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T16:38:10Z",
+      "side": 1,
+      "message": "+1 for something like common/pagination/datastore\n\n(so long as datastore is in its name)",
+      "parentUuid": "1262a72c_10585787",
+      "range": {
+        "startLine": 174,
+        "startChar": 5,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "fa072f7ee519ba2d27e51137fc523a32ed81fe1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4123103a_34eab374",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T16:38:10Z",
+      "side": 1,
+      "message": "del, and just pageToken below\n\nyou should add a test that paging works 😊",
+      "revId": "fa072f7ee519ba2d27e51137fc523a32ed81fe1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
