@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f3e861e_8ff82520",
+        "filename": "milo/buildsource/swarming/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-21T02:50:46Z",
+      "side": 1,
+      "message": "rather than renaming the import everywhere, perhaps you should just name the package milostatus?",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "67e7b8dac862ee46c4983f97ed12de1af2773ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ef2656_a40f9720",
+        "filename": "milo/common/model/status/status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-21T02:50:46Z",
+      "side": 1,
+      "message": "This is not a 1-1 mapping, probably should mention that in the comments.  esp. status !\u003d ToBuildbucket(FromBuildbucket(status))",
+      "revId": "67e7b8dac862ee46c4983f97ed12de1af2773ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
