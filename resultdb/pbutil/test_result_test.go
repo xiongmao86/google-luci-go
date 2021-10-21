@@ -69,6 +69,25 @@ func fieldDoesNotMatch(fieldName string, re *regexp.Regexp) string {
 
 func TestTestResultName(t *testing.T) {
 	t.Parallel()
+	Convey("Invalid", t, func() {
+		Convey(`has slashes`, func() {
+			_, _, _, err := ParseTestResultName(
+				"invocations/inv/tests/ninja://test/results/result1")
+			So(err, ShouldErrLike, doesNotMatch(testResultNameRe))
+		})
+
+		Convey(`bad unescape`, func() {
+			_, _, _, err := ParseTestResultName(
+				"invocations/a/tests/bad_hex_%gg/results/result1")
+			So(err, ShouldErrLike, "test id")
+		})
+
+		Convey(`unescaped unprintable`, func() {
+			_, _, _, err := ParseTestResultName(
+				"invocations/a/tests/unprintable_%07/results/result1")
+			So(err, ShouldErrLike, doesNotMatch(testIDRe))
+		})
+	})
 
 	Convey("ParseTestResultName", t, func() {
 		Convey("Parse", func() {
@@ -78,26 +97,6 @@ func TestTestResultName(t *testing.T) {
 			So(invID, ShouldEqual, "a")
 			So(testID, ShouldEqual, "ninja://chrome/test:foo_tests/BarTest.DoBaz")
 			So(resultID, ShouldEqual, "result5")
-		})
-
-		Convey("Invalid", func() {
-			Convey(`has slashes`, func() {
-				_, _, _, err := ParseTestResultName(
-					"invocations/inv/tests/ninja://test/results/result1")
-				So(err, ShouldErrLike, doesNotMatch(testResultNameRe))
-			})
-
-			Convey(`bad unescape`, func() {
-				_, _, _, err := ParseTestResultName(
-					"invocations/a/tests/bad_hex_%gg/results/result1")
-				So(err, ShouldErrLike, "test id")
-			})
-
-			Convey(`unescaped unprintable`, func() {
-				_, _, _, err := ParseTestResultName(
-					"invocations/a/tests/unprintable_%07/results/result1")
-				So(err, ShouldErrLike, doesNotMatch(testIDRe))
-			})
 		})
 
 		Convey("Format", func() {
