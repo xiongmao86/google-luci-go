@@ -31,6 +31,7 @@ the payload to avoid breakages.
   - `luci_project`: the LUCI project the CV Run belongs to.
   - `status`: the terminal status of the CV Run. Visit [RunStatus] for a list of
     terminal statuses.
+  - `hostname`: the hostname of the CV service publiishes a given message.
 - Description: When a CV Run changes to a terminal status, RunEnded event will
   be published into this topic, and the status field tells the reason of the
   termination.
