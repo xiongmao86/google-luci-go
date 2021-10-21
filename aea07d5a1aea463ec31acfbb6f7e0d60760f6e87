@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d130862_402c921e",
+        "filename": "buildbucket/protoutil/build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-21T01:14:38Z",
+      "side": 1,
+      "message": "\u003e S1023: redundant `return` statement\n\nPlease fix.",
+      "parentUuid": "2c5583e8_d38ae181",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "aea07d5a1aea463ec31acfbb6f7e0d60760f6e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
