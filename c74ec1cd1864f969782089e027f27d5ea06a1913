@@ -259,6 +259,30 @@
       },
       "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e093985_f6cf11a8",
+        "filename": "cv/api/v1/pubsub.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-21T16:12:26Z",
+      "side": 1,
+      "message": "The upside of putting the value as an attribute is that we can keep pubsub messae clean, if we declare that hostname doesn\u0027t belong to the definition of a Run.\n\nAttributes are like label and tags attached to the pubsub message. It can be used for message filtering, but also can be used to attach meta information, such as cv_host in this case, without modifying the data proto. That said, I don\u0027t have a strong opinion on this. The current patch set LG, then?\n\nWDYT, Yiwei?",
+      "parentUuid": "77636ef1_90608a03",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
