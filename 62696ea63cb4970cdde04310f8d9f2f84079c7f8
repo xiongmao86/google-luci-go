@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2acdb758_42b0c17a",
+        "filename": "cv/api/v1/PubSub.README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T16:18:01Z",
+      "side": 1,
+      "message": "remove, you aren\u0027t actually putting it.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "62696ea63cb4970cdde04310f8d9f2f84079c7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e59876_407c55df",
+        "filename": "cv/internal/run/pubsub/publisher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T16:18:01Z",
+      "side": 1,
+      "message": "take entire env: *typed* \u0026 already documented, so hard to accidentally pass \"luci-change-verifier\" or \"https://....appspot.com/\", and less code at call sites 😊",
+      "range": {
+        "startLine": 44,
+        "startChar": 36,
+        "endLine": 44,
+        "endChar": 50
+      },
+      "revId": "62696ea63cb4970cdde04310f8d9f2f84079c7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
