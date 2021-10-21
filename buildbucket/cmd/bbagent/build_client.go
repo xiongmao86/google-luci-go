@@ -174,6 +174,8 @@ func mkSendFn(ctx context.Context, client BuildsClient) dispatcher.SendFn {
 				UpdateMask: &field_mask.FieldMask{
 					Paths: []string{
 						"build.steps",
+						"build.status",
+						"build.status_details",
 						"build.output",
 						"build.summary_markdown",
 					},
