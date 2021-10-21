@@ -1,0 +1,491 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f855ee_39a6a4cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "See *MAJOR* points first, there are 3 of them.",
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54947f1c_6759c5df",
+        "filename": "cv/internal/common/messagepump/filter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "*MAJOR* \nThis is complicated, and all it does is batching, which is already done in dispatcher channel anyways. I think we can achieve the same in a simpler way:\n\nRemove MessagePump.Filter and delegate filtering to ProcessBatch.\nThen, you can set ReceiveSettings.NumGoroutines to 1, as each message is just inserted straight into dispatcher channel.\n\nThen, for tryjobs, ProcessBatch will do 3 things:\n (a) deserialize and look at its properties. We may ignore some fields out right here, e.g. if status \u003d\u003d STARTED.\n (b) mulit-get against Redis to resolve BB IDs to CV Tryjob IDs, filtering out un-interesting ones.\n (c) delegate the rest of processing to TQ task.\n \nProposal above is simpler than the current approach, and is mostly more efficient, except one downside: (c) may end up scheduling TQ task with just 1 interesting build, while the solution as coded right now, thanks to BatchingRedisFilter, will probably produce bigger batches. However,\n  * it\u0027s probably absolutely fine.\n  * if we are willing to wait 100ms more like what BatchingRedisFilter does, then we can add another dispatcher.Channel into step (c) to get more batching.",
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0315d9b_35907fca",
+        "filename": "cv/internal/common/messagepump/filter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "NOTE: This badly implements what dispatcher.Channel does, e.g. it does\u0027t respect context cancelation and deadline (the use of time.After(...)).",
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014e140b_5daf0fa2",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "Food for thought:\n\nEverywhere in CV, we differentiate transient from non-transient errors:\n\n* transient ones are retriable\n* non-transient ones are supposed to be permanent\n\nI think we should consider treating errors from filter in the same way:\n  transient here -\u003e NACK, will retry\n  non-transient here -\u003e ACK but will ignore the message, no retries\n  \n\nThis may become very useful if Filter func say is unable to compute the key for one message (e.g. negative timestamp like what happened last week in BB). Then, the production will continue working just fine at the cost of permanently dropping the affected builds.",
+      "range": {
+        "startLine": 42,
+        "startChar": 23,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176dde7d_9749682f",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "this is leaking dispatcher.Channel impl details. What\u0027s the upside?",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bfbe50_b8f1d195",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "nit: other CV code CAPITALIZEs such MUSTs",
+      "range": {
+        "startLine": 51,
+        "startChar": 19,
+        "endLine": 51,
+        "endChar": 25
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1daf3c_85f6d5aa",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 20
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b544ce8_34960c1d",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "why *?\n\nstoring small options struct by value is more memory efficient, more CPU efficient, and safer (as you don\u0027t need to worry about someone else modifying the Options values at your runtime)",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 10
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f444a3_9330bc9d",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "this package is named `messagepump`. So, at use places, i\u0027d be a lot of redundancy:\n\nmessagepump.MessagePumpOptions{...}\n\nSo, better just Options.",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9217d8c3_a6e39769",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "each field definition needs documentation.",
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a86b9ab_0d9688df",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "missing defer client.Close()",
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2faa084_41f2bf33",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "nit: tab -\u003e space",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 13
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e88ef7_4f6c62ae",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "👍 for humour",
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "508e4ab9_a7aa9daa",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "s/you/robertocn\n\nit\u0027s fine if you don\u0027t intend to act on it any time soon. The point of TODO is to provide PoC for whoever decides to actually do it.\n\n\nThat said, it\u0027s trivial to do it, so for consistency sake, please do it 😊",
+      "range": {
+        "startLine": 122,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 12
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f329b71_8d56a974",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "this goroutine-unsafe. The Cron() MAY be called concurrently, and this leads to a race in assignments to `mp.rec`.\n\nProposal: pass `sub.Receive` function via arguments, s.t. the `MessagePump` object is immutable, e.g. mp.loop(ctx, ...).",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 21
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408ebc62_afd29e1a",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "FWIW, this strongly smells to me because it modifies the state of the MessagePump (.rec). It\u0027s fine for testing MessagePump itself, but then it shouldn\u0027t be exported.\n\nFor outside use, I\u0027m specifically looking from PoV of e2e CV tests.\nIdeally, we\u0027d want a fake BB which then sends msgs to this message pump. How do you think it can be done?",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 8
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84353a4_447e27fb",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "can Ack() be called multiple times on the same pubsub.Message?\ne.g. what if ProcessBatch does it.",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 35
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e920dc42_6a1af78d",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "must be after err is checked",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 28
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7ff113_82038aaa",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "*MAJOR* it\u0027s not clear what\u0027s the point of running receive for just 5 seconds if pump runs for ~10 minutes. Why create a new dispatcher channel, with its heavy machinery every 5 seconds?\n\nIs it because you want want to ensure a build doesn\u0027t wait for more than 5 seconds since PubSub message is received?\nThen note that dispatcher.Channel already support cutting batches based on timer, so you can specify 5 second there. That said, I think it should be 0.5s.\n\nProposal: construct dispatcher machinery *once* per Cron() call, just like PubSub client and then run receive func for the entire 10 minutes. It\u0027ll be more efficient and slightly simpler.",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 15
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a55d343_434eef83",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "IMO:\n1) Worth documenting that this can be triggered multiple times concurrently by the `mp.rec` implementation (see https://pkg.go.dev/cloud.google.com/go/pubsub#ReceiveSettings  NumGourtines)\n2. It\u0027s worth explicitly set NumGoroutines to 10(pubsub\u0027s default), next to where you set .Synchronous true).",
+      "range": {
+        "startLine": 178,
+        "startChar": 20,
+        "endLine": 178,
+        "endChar": 68
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8684aa19_41e5fe2d",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "Don\u0027t ignore the error. It should be propagated above the stack.\n\nIs it even safe to retry mp.rec() on error?",
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77327a4_73a844e4",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "FWIW, I\u0027d just panic here. This is an internal CV library; it\u0027s not supposed to be ever used with user-provided data, so panicking early will probably shorten time to noticing misuse by future developers.\n\nand yeah, this isn\u0027t a typical Go behavior, so just FWIW.",
+      "range": {
+        "startLine": 195,
+        "startChar": 34,
+        "endLine": 195,
+        "endChar": 39
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94290ee3_a0d5b79b",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T15:07:50Z",
+      "side": 1,
+      "message": "s/Reason/New since you don\u0027t have extra args.",
+      "range": {
+        "startLine": 197,
+        "startChar": 16,
+        "endLine": 197,
+        "endChar": 22
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
