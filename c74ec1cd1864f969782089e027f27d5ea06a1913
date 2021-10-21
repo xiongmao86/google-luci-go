@@ -235,6 +235,30 @@
       },
       "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77636ef1_90608a03",
+        "filename": "cv/api/v1/pubsub.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-21T12:51:05Z",
+      "side": 1,
+      "message": "I bet BB puts hostname separately because this allows to re-use Build message for non-PubSub purposes.\n\nHere, a Run message is dedicated to PubSub, so it\u0027s fine to add it as is.\n\nAs for attributes, I don\u0027t see what\u0027s the upside. CV won\u0027t publish messages from different hosts into a single PubSub topic. So, filtering, which is what attributes are for (I think) isn\u0027t useful.",
+      "parentUuid": "8eb4734e_d1f3c7b6",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "c74ec1cd1864f969782089e027f27d5ea06a1913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
