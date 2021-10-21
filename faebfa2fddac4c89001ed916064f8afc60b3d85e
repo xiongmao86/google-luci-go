@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "16bbf980_6b53c38d",
+        "filename": "buildbucket/appengine/model/build_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-21T01:46:00Z",
+      "side": 1,
+      "message": "oh, yep",
+      "parentUuid": "f02ba949_93f8690f",
+      "range": {
+        "startLine": 45,
+        "startChar": 26,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "faebfa2fddac4c89001ed916064f8afc60b3d85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b29c9100_e14d16d2",
         "filename": "buildbucket/appengine/static_test.go",
         "patchSetId": 5
@@ -54,6 +78,24 @@
       "writtenOn": "2021-10-21T01:31:48Z",
       "side": 1,
       "message": "Is this just so we know this check is occurring?",
+      "revId": "faebfa2fddac4c89001ed916064f8afc60b3d85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3276179_bd4b22f4",
+        "filename": "buildbucket/appengine/static_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-21T01:46:00Z",
+      "side": 1,
+      "message": "It\u0027s intercepted in the init() up above; That way the compiled executable can effectively have two main() methods (one implemented by `go test` and the other one of our choosing)",
+      "parentUuid": "38b4bdb4_3241c1ba",
       "revId": "faebfa2fddac4c89001ed916064f8afc60b3d85e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

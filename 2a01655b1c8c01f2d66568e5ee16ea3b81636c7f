@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f37c01b_2ec44806",
+        "filename": "buildbucket/appengine/static_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-21T01:46:00Z",
+      "side": 1,
+      "message": "Unfortunately go/analysis doesn\u0027t like that (I tried). statusAssignment works though.",
+      "parentUuid": "4416274c_1f2129e7",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "2a01655b1c8c01f2d66568e5ee16ea3b81636c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a14f3d9_0d2e6e6f",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-21T01:36:51Z",
       "side": 1,
       "message": "Why is this necessary to remove the UpdateTime clock in server? Maybe, the CL description can mention about this change?",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 178,
+        "endChar": 29
+      },
+      "revId": "2a01655b1c8c01f2d66568e5ee16ea3b81636c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f039c2_3ef7b5d2",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-21T01:46:00Z",
+      "side": 1,
+      "message": "It\u0027s actually not; I was trying something and thought I reverted this :(",
+      "parentUuid": "8a14f3d9_0d2e6e6f",
       "range": {
         "startLine": 177,
         "startChar": 7,
