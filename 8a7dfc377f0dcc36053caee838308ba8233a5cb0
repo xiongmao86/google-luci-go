@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22feecd8_5fb0ad3b",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-21T23:26:29Z",
+      "side": 1,
+      "message": "emm, to make it more obvious, I\u0027ve changed it to return errors.MultiError explicitly.",
+      "parentUuid": "a917c182_9119d5af",
+      "range": {
+        "startLine": 86,
+        "startChar": 58,
+        "endLine": 86,
+        "endChar": 91
+      },
+      "revId": "8a7dfc377f0dcc36053caee838308ba8233a5cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eca99ec_68594839",
@@ -61,6 +85,24 @@
       "writtenOn": "2021-10-21T00:52:04Z",
       "side": 1,
       "message": "return ret, merr.AsError()",
+      "revId": "8a7dfc377f0dcc36053caee838308ba8233a5cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8b8a19_083e14d7",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-21T23:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eca99ec_68594839",
       "revId": "8a7dfc377f0dcc36053caee838308ba8233a5cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9822db0_3a0fd4f5",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-21T23:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a05b5eb_45efddf4",
+      "revId": "8a7dfc377f0dcc36053caee838308ba8233a5cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6740e272_5f3f3b77",
@@ -99,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af2e6c7_cd32fc83",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-21T23:26:29Z",
+      "side": 1,
+      "message": "Done\n\nYep, for this parallel.WorkPool, we don\u0027t need an extra iteration to extract valid blds. I\u0027ve inlined the logic. `getValidBlds` will need to be used L1084 - parallel.FanOutIn block as I need to merge their multierrors in the next CL. So I moved it there. \n\nThe final iteration over blds to resBlds is still necessary. Because at the beginning, we use `fetchBuilderConfigs` to filter out validReq. We need to restore the mapping anyway.",
+      "parentUuid": "6740e272_5f3f3b77",
+      "revId": "8a7dfc377f0dcc36053caee838308ba8233a5cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14efaea9_35baf83f",
@@ -112,6 +190,24 @@
       "writtenOn": "2021-10-21T00:52:04Z",
       "side": 1,
       "message": "syntax nit:\n\n   mergeErrs(origErrs, errs errors.MultiError, ...)\n   \nshould work too",
+      "revId": "8a7dfc377f0dcc36053caee838308ba8233a5cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "961f1012_d346689f",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-21T23:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14efaea9_35baf83f",
       "revId": "8a7dfc377f0dcc36053caee838308ba8233a5cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e8d038e_b1ec7cd8",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-21T23:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "216b0260_45b56a5a",
+      "range": {
+        "startLine": 1329,
+        "startChar": 26,
+        "endLine": 1329,
+        "endChar": 30
+      },
+      "revId": "8a7dfc377f0dcc36053caee838308ba8233a5cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7338281d_d8d6ae91",
@@ -152,6 +272,30 @@
       "writtenOn": "2021-10-21T00:52:04Z",
       "side": 1,
       "message": "document returned idx map too",
+      "range": {
+        "startLine": 1345,
+        "startChar": 0,
+        "endLine": 1345,
+        "endChar": 1
+      },
+      "revId": "8a7dfc377f0dcc36053caee838308ba8233a5cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31413e2_89afcfd7",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-21T23:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7338281d_d8d6ae91",
       "range": {
         "startLine": 1345,
         "startChar": 0,
