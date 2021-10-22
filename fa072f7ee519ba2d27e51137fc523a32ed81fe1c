@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1f82240_8446b7e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-22T00:59:41Z",
+      "side": 1,
+      "message": "+Chan going forward",
+      "revId": "fa072f7ee519ba2d27e51137fc523a32ed81fe1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1262a72c_10585787",
@@ -78,6 +95,29 @@
       "writtenOn": "2021-10-21T16:38:10Z",
       "side": 1,
       "message": "del, and just pageToken below\n\nyou should add a test that paging works 😊",
+      "revId": "fa072f7ee519ba2d27e51137fc523a32ed81fe1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e07b05_1f0a9a92",
+        "filename": "buildbucket/appengine/rpc/list_builders_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-22T00:59:41Z",
+      "side": 1,
+      "message": "btw, this is nice and well in test, but we should *first* configure the app.yaml of BB to specify `-primary-tink-aead-key`, otherwise this won\u0027t work in prod. Please, send that as a separate CL.\n\nOh, and one would also actually need to create such a key 😞",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 52
+      },
       "revId": "fa072f7ee519ba2d27e51137fc523a32ed81fe1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
