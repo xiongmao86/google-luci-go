@@ -120,6 +120,29 @@
       "parentUuid": "008e8582_c3982322",
       "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf7be9d_fc734d10",
+        "filename": "common/pagination/dscursor/vault.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-25T21:38:06Z",
+      "side": 1,
+      "message": "nit: \"common/proto/pagination:\"\n\nalso it can be string `var additionalDataPrefix \u003d \"...\"` to make it immutable.",
+      "range": {
+        "startLine": 65,
+        "startChar": 34,
+        "endLine": 65,
+        "endChar": 59
+      },
+      "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
