@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625d9e7c_18f3d0af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-25T05:46:13Z",
+      "side": 1,
+      "message": "Should the existing ListBuilders RPC be extended instead?  Are there backwards compatability concerns preventing this?\n\nIf so, please document them in the commit message.  If not, why are we introducign a new method rather than extending the existing one?",
+      "revId": "d2e7732f07e8731692f7b6c9e32ed0242f6e9da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
