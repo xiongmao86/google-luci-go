@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6babef0b_6b28b3a5",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:21:42Z",
+      "side": 1,
+      "message": "we already have gerrit poller, to disambiguate, how about rename to listener?",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c86be3_12b31945",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:21:42Z",
+      "side": 1,
+      "message": "tryjobs",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f38fed9c_c949c4a7",
         "filename": "cv/internal/tryjob/poller/poller.go",
         "patchSetId": 7
@@ -66,6 +106,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d587ce03_80fb2d25",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:21:42Z",
+      "side": 1,
+      "message": "Roberto: if you agree with https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3235715/comments/54947f1c_6759c5df then I think the everything would be inside the `enqueue` method.",
+      "parentUuid": "5a8571a4_6e3d7fdc",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 87
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a705edbc_f4b41c99",
         "filename": "cv/internal/tryjob/poller/poller.go",
         "patchSetId": 7
@@ -83,6 +147,74 @@
         "endLine": 60,
         "endChar": 17
       },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc82856_8829eb35",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:21:42Z",
+      "side": 1,
+      "message": "No JSON tag? Does this field name start with upper case?",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d6a764_f8e49541",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:21:42Z",
+      "side": 1,
+      "message": "Del",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd530708_2e7515aa",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:21:42Z",
+      "side": 1,
+      "message": "I think we should just return error and fail loudly here. Rationale: We should be notified immediately when there is a malformed Pubsub message. It is either Buildbucket is publishing it wrong or CV is reading it wrong which must be fixed immediately. Logging it at error level won\u0027t help because it only goes to error reporting and we don\u0027t monitor that from time to time especially after CV becomes stable.\n\nSame for L92 and L97",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb6b290_8ef109ac",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:21:42Z",
+      "side": 1,
+      "message": "Del",
       "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -112,6 +244,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76e1216b_3a453581",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:21:42Z",
+      "side": 1,
+      "message": "I think if we are generalizing messagepump, this abstraction is needed but i think the function signature should contain `[]*pubsub.Messages` instead of `*buffer.Batch`",
+      "parentUuid": "8445dc5b_898fa0fe",
+      "range": {
+        "startLine": 112,
+        "startChar": 65,
+        "endLine": 112,
+        "endChar": 83
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14c8acf7_1fd78150",
         "filename": "cv/internal/tryjob/poller/poller.go",
         "patchSetId": 7
@@ -129,6 +285,23 @@
         "endLine": 117,
         "endChar": 2
       },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a78c7265_40db2f94",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:21:42Z",
+      "side": 1,
+      "message": "nit: named task will slow down Cloud task. I don\u0027t think sending duplicate task is a big issue as UpdateTryjobTask should be okay to call multiple times on the same build id.\n\nAlso, technically, if we need this, we should sort allIds.",
       "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
