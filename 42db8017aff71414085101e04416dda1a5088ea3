@@ -16,6 +16,24 @@
       "message": "Note that deploying unchecked code directly into production durning non-emergencies is strongly discouraged (and in Foundation configs is prohibited by ACLs).",
       "revId": "42db8017aff71414085101e04416dda1a5088ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9cd0f1e_50bd8be7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-25T23:53:13Z",
+      "side": 1,
+      "message": "Does the same restriction apply when the version is not switched?",
+      "parentUuid": "08e6f119_a8dc6c3a",
+      "revId": "42db8017aff71414085101e04416dda1a5088ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
