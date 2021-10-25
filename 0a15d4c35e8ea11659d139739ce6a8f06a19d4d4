@@ -1,0 +1,240 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37783803_ef44b989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T18:20:57Z",
+      "side": 1,
+      "message": "(not done yet with review, but decided to publish since I have to leave for 3 hours)",
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5885f6c8_e8cf9d9d",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T18:20:57Z",
+      "side": 1,
+      "message": "nit: \\n\n\n(for ease of glancing over the first sentence)",
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ddcb42d_a151f2a8",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T18:20:57Z",
+      "side": 1,
+      "message": "(i dunno the use-case) are you sure whatever preparations have to be made will never return an error?",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 8
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b25541f9_e60a6594",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T18:20:57Z",
+      "side": 1,
+      "message": "again, goroutine unsafe. Better to keep this struct immutable.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e222c4e_d4614e81",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T18:20:57Z",
+      "side": 1,
+      "message": "\u003e Error return value of `client.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "816c8289_09601be2",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75766dd4_e0344aa1",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T18:20:57Z",
+      "side": 1,
+      "message": "nit: del empty line",
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c810c5_6bd7c490",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T18:20:57Z",
+      "side": 1,
+      "message": "suggestion: encapsulate inside `PullingBatchProcessor.onBatch` s.t. here one focuses on high level stuff only:\n\n, func(batch *buffer.Batch) error {\n  return pbp.onBatch(ctx, batch)  // need to inject context\n}",
+      "range": {
+        "startLine": 143,
+        "startChar": 3,
+        "endLine": 143,
+        "endChar": 37
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb26c091_74d26f63",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T18:20:57Z",
+      "side": 1,
+      "message": "you are nacking it, but since you are also returning err to the dispatcher.Channel, it\u0027ll retry sending this batch. So, either ACK/NACK or return error, not both.",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 4
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73125f5c_a8710fd6",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T18:20:57Z",
+      "side": 1,
+      "message": "race detector will rightfully object. Cron() may be called concurrently. And SendBatch may also be called concurrently (unless you configure dispathcher.Channel to have at most 1 senders, which IMO isn\u0027t useful)\n\nInstead, you could have an atomic.AddInt32 to a variable *local* to Cron() function.",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 33
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea487c89_0423006d",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T18:20:57Z",
+      "side": 1,
+      "message": "What\u0027s the point of annotation here, if logging.Errorf will just call .Error() on it which ignores any stack info?\n\nEither:\n * logging.Errorf(ctx, \"Failed to receive PubSub messages: %s\", err)\n * common.LogError(ctx, errors.Annotate(....   \n   (see cv/internal/common package)\n   \nThat said, since you\u0027ll be returning error anyway, you shouldn\u0027t be logging it anyway.",
+      "range": {
+        "startLine": 177,
+        "startChar": 28,
+        "endLine": 177,
+        "endChar": 74
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a54bee2_a85bc58d",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T18:20:57Z",
+      "side": 1,
+      "message": "you really should do this as soon as sub.Receive returns,\nto ensure it\u0027s not forgotten in the future refactoring (e.g. one might add `return err` if context is cancelled)\n\nAnd then you can check `err` and permanentErrors.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 12
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
