@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7905184_d049efea",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T19:59:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5885f6c8_e8cf9d9d",
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ddcb42d_a151f2a8",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b5b565_7b98e62c",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T19:59:08Z",
+      "side": 1,
+      "message": "Good point. My use case doesn\u0027t but it won\u0027t hurt to do this now.",
+      "parentUuid": "7ddcb42d_a151f2a8",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 8
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b25541f9_e60a6594",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-10-25T18:20:57Z",
       "side": 1,
       "message": "again, goroutine unsafe. Better to keep this struct immutable.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d900282a_af9f71f6",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T19:59:08Z",
+      "side": 1,
+      "message": "oops. Yeah, I keep falling in the same trap. Changed to a var local to Cron.",
+      "parentUuid": "b25541f9_e60a6594",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -105,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b36530_4eeb5d3d",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T19:59:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e222c4e_d4614e81",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75766dd4_e0344aa1",
@@ -122,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "326550d4_beceac69",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T19:59:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75766dd4_e0344aa1",
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06c810c5_6bd7c490",
@@ -135,6 +243,30 @@
       "writtenOn": "2021-10-25T18:20:57Z",
       "side": 1,
       "message": "suggestion: encapsulate inside `PullingBatchProcessor.onBatch` s.t. here one focuses on high level stuff only:\n\n, func(batch *buffer.Batch) error {\n  return pbp.onBatch(ctx, batch)  // need to inject context\n}",
+      "range": {
+        "startLine": 143,
+        "startChar": 3,
+        "endLine": 143,
+        "endChar": 37
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fadfe393_6aa516c9",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T19:59:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06c810c5_6bd7c490",
       "range": {
         "startLine": 143,
         "startChar": 3,
@@ -168,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be92ca4_985343a6",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T19:59:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb26c091_74d26f63",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 4
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73125f5c_a8710fd6",
@@ -181,6 +337,30 @@
       "writtenOn": "2021-10-25T18:20:57Z",
       "side": 1,
       "message": "race detector will rightfully object. Cron() may be called concurrently. And SendBatch may also be called concurrently (unless you configure dispathcher.Channel to have at most 1 senders, which IMO isn\u0027t useful)\n\nInstead, you could have an atomic.AddInt32 to a variable *local* to Cron() function.",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 33
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6574b645_052a6524",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T19:59:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73125f5c_a8710fd6",
       "range": {
         "startLine": 156,
         "startChar": 4,
@@ -214,6 +394,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7023c4be_98c3e54a",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T19:59:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea487c89_0423006d",
+      "range": {
+        "startLine": 177,
+        "startChar": 28,
+        "endLine": 177,
+        "endChar": 74
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a54bee2_a85bc58d",
@@ -227,6 +431,30 @@
       "writtenOn": "2021-10-25T18:20:57Z",
       "side": 1,
       "message": "you really should do this as soon as sub.Receive returns,\nto ensure it\u0027s not forgotten in the future refactoring (e.g. one might add `return err` if context is cancelled)\n\nAnd then you can check `err` and permanentErrors.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 12
+      },
+      "revId": "0a15d4c35e8ea11659d139739ce6a8f06a19d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65e88b4_7c290c88",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T19:59:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a54bee2_a85bc58d",
       "range": {
         "startLine": 179,
         "startChar": 0,
