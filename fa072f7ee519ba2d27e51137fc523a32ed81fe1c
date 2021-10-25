@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5d36e5_1dc76fae",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-25T01:43:35Z",
+      "side": 1,
+      "message": "added common/pagination/dscursor",
+      "parentUuid": "c38f4fca_42b0d292",
+      "range": {
+        "startLine": 174,
+        "startChar": 5,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "fa072f7ee519ba2d27e51137fc523a32ed81fe1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4123103a_34eab374",
@@ -99,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e450041_1dfc3745",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-25T01:43:35Z",
+      "side": 1,
+      "message": "my bad. I actually had a test for paging. But I didn\u0027t run it before uploading the patch. Fixed.",
+      "parentUuid": "4123103a_34eab374",
+      "revId": "fa072f7ee519ba2d27e51137fc523a32ed81fe1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67e07b05_1f0a9a92",
@@ -112,6 +154,30 @@
       "writtenOn": "2021-10-22T00:59:41Z",
       "side": 1,
       "message": "btw, this is nice and well in test, but we should *first* configure the app.yaml of BB to specify `-primary-tink-aead-key`, otherwise this won\u0027t work in prod. Please, send that as a separate CL.\n\nOh, and one would also actually need to create such a key 😞",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 52
+      },
+      "revId": "fa072f7ee519ba2d27e51137fc523a32ed81fe1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a042bd_364076e1",
+        "filename": "buildbucket/appengine/rpc/list_builders_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-25T01:43:35Z",
+      "side": 1,
+      "message": "Done\n\nAlso left on comment on that CL asking how to create those keys.",
+      "parentUuid": "67e07b05_1f0a9a92",
       "range": {
         "startLine": 48,
         "startChar": 0,
