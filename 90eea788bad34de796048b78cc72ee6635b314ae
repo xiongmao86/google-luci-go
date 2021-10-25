@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed742343_4e86c69c",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6babef0b_6b28b3a5",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6c86be3_12b31945",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62573a6c_5e947292",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c86be3_12b31945",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f38fed9c_c949c4a7",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-10-21T13:20:34Z",
       "side": 1,
       "message": "do you ever need to enqueue these tasks transactionally?\nI bet not, so i\u0027d mark it as as NonTransactional.",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e60898_c75140fd",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f38fed9c_c949c4a7",
       "range": {
         "startLine": 40,
         "startChar": 16,
@@ -128,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5585f96d_bab19c59",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d587ce03_80fb2d25",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 87
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a705edbc_f4b41c99",
@@ -141,6 +231,30 @@
       "writtenOn": "2021-10-21T13:20:34Z",
       "side": 1,
       "message": "ctx",
+      "range": {
+        "startLine": 60,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be68b9eb_8fc934c7",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a705edbc_f4b41c99",
       "range": {
         "startLine": 60,
         "startChar": 15,
@@ -168,6 +282,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70918d6e_44c9fca1",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc82856_8829eb35",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8d6a764_f8e49541",
@@ -181,6 +313,24 @@
       "writtenOn": "2021-10-25T04:21:42Z",
       "side": 1,
       "message": "Del",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "450b58fd_a601f054",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8d6a764_f8e49541",
       "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -202,6 +352,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8719c3e_98bc34e9",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "So the best I could think of is to surface any non-transient errors at the end of the Cron() run. PTAL",
+      "parentUuid": "dd530708_2e7515aa",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bb6b290_8ef109ac",
@@ -215,6 +383,24 @@
       "writtenOn": "2021-10-25T04:21:42Z",
       "side": 1,
       "message": "Del",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df5fc992_c115b7d6",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bb6b290_8ef109ac",
       "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -266,6 +452,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "640f1bd3_043ca613",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76e1216b_3a453581",
+      "range": {
+        "startLine": 112,
+        "startChar": 65,
+        "endLine": 112,
+        "endChar": 83
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14c8acf7_1fd78150",
@@ -279,6 +489,30 @@
       "writtenOn": "2021-10-21T13:20:34Z",
       "side": 1,
       "message": "why is it necessary?\nThe etqd.AddTask can also return ctx.Err(), though possibly wrapped. If anything this makes this function errors inconsistent,",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 2
+      },
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6124fe8e_af540457",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14c8acf7_1fd78150",
       "range": {
         "startLine": 113,
         "startChar": 0,
@@ -306,6 +540,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5065d4bf_f25c7b2a",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a78c7265_40db2f94",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62fc962c_4b5211ed",
@@ -323,6 +575,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d335cd_1d3d8431",
+        "filename": "cv/internal/tryjob/poller/poller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62fc962c_4b5211ed",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abb544c2_86cea4ba",
@@ -336,6 +606,24 @@
       "writtenOn": "2021-10-21T13:20:34Z",
       "side": 1,
       "message": "plz document what ids actually are.",
+      "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1739a3f_bd809e78",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-25T07:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb544c2_86cea4ba",
       "revId": "90eea788bad34de796048b78cc72ee6635b314ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
