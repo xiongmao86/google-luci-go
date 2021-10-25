@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f320ddc9_888ebf9d",
+        "filename": "common/pagination/dscursor/vault.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-25T23:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bac60ab3_56763ece",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23764961_e1991ab4",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab59abcf_1b4dc9e3",
+        "filename": "common/pagination/dscursor/vault.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-25T23:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23764961_e1991ab4",
+      "range": {
+        "startLine": 26,
+        "startChar": 43,
+        "endLine": 26,
+        "endChar": 53
+      },
+      "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29eb4869_eb4d01f6",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-10-25T16:49:14Z",
       "side": 1,
       "message": "plz use switch",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 10
+      },
+      "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74012c95_96c2d7c9",
+        "filename": "common/pagination/dscursor/vault.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-25T23:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29eb4869_eb4d01f6",
       "range": {
         "startLine": 53,
         "startChar": 1,
@@ -124,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1efca7cf_e20ea365",
+        "filename": "common/pagination/dscursor/vault.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-25T23:24:20Z",
+      "side": 1,
+      "message": "Updated the error handling. PTAL.\n\nI feel `secrets.Decrypt` should return something like `ErrInvalidCiphertext` when it\u0027s certain that the ciphertext is invalid.",
+      "parentUuid": "5e8d868f_140e620a",
+      "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbf7be9d_fc734d10",
         "filename": "common/pagination/dscursor/vault.go",
         "patchSetId": 4
@@ -135,6 +225,30 @@
       "writtenOn": "2021-10-25T21:38:06Z",
       "side": 1,
       "message": "nit: \"common/proto/pagination:\"\n\nalso it can be string `var additionalDataPrefix \u003d \"...\"` to make it immutable.",
+      "range": {
+        "startLine": 65,
+        "startChar": 34,
+        "endLine": 65,
+        "endChar": 59
+      },
+      "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb7eaa5_a13f7ee2",
+        "filename": "common/pagination/dscursor/vault.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-25T23:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf7be9d_fc734d10",
       "range": {
         "startLine": 65,
         "startChar": 34,
