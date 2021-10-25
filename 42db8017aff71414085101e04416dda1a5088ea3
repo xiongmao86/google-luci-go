@@ -34,6 +34,24 @@
       "parentUuid": "08e6f119_a8dc6c3a",
       "revId": "42db8017aff71414085101e04416dda1a5088ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2b162d_ad1a9090",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-25T23:55:29Z",
+      "side": 1,
+      "message": "Yes. Non-switched version can still successfully corrupt/leak important data.",
+      "parentUuid": "f9cd0f1e_50bd8be7",
+      "revId": "42db8017aff71414085101e04416dda1a5088ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
