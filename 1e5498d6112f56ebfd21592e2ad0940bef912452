@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ed0977_4217c7b0",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T17:58:25Z",
+      "side": 1,
+      "message": "wow, I didn\u0027t know switch like this works! TIL!",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "1e5498d6112f56ebfd21592e2ad0940bef912452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16277d8_22d59e09",
+        "filename": "buildbucket/appengine/rpc/list_builders.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T17:58:25Z",
+      "side": 1,
+      "message": "i think either func handles both decrypt + encrypt OR neither.\n\nI think this should return datastore.Cursor, and encryption must be done in the same func as decryption.",
+      "range": {
+        "startLine": 110,
+        "startChar": 129,
+        "endLine": 110,
+        "endChar": 150
+      },
+      "revId": "1e5498d6112f56ebfd21592e2ad0940bef912452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeca373e_4ffb5abb",
+        "filename": "buildbucket/appengine/rpc/list_builders_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-25T17:58:25Z",
+      "side": 1,
+      "message": "So(res.GetBuilders(), ShouldResembleProto, []*pb.BuilderItem{....})\n\n\nnote: ShouldResembleProto works on slices of protos, too.",
+      "range": {
+        "startLine": 227,
+        "startChar": 5,
+        "endLine": 227,
+        "endChar": 38
+      },
+      "revId": "1e5498d6112f56ebfd21592e2ad0940bef912452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
