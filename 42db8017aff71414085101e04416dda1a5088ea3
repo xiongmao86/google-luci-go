@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e6f119_a8dc6c3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-25T20:26:40Z",
+      "side": 1,
+      "message": "Note that deploying unchecked code directly into production durning non-emergencies is strongly discouraged (and in Foundation configs is prohibited by ACLs).",
+      "revId": "42db8017aff71414085101e04416dda1a5088ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
