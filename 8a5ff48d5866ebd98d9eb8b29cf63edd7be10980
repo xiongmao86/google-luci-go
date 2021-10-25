@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0bdbaf_5e8ef9a9",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-25T21:35:24Z",
+      "side": 1,
+      "message": "This will complicate running the server locally. Consider removing this check in favor of checking ErrNoPrimaryAEAD when generating cursors. That way most of the buildbucket functionality will still work locally without any extra additional setup.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "8a5ff48d5866ebd98d9eb8b29cf63edd7be10980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
