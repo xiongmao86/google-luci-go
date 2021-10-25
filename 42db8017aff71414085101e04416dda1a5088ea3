@@ -52,6 +52,24 @@
       "parentUuid": "f9cd0f1e_50bd8be7",
       "revId": "42db8017aff71414085101e04416dda1a5088ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b231ba_4949eda1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-25T23:56:42Z",
+      "side": 1,
+      "message": "I see. Reverting this CL.",
+      "parentUuid": "ac2b162d_ad1a9090",
+      "revId": "42db8017aff71414085101e04416dda1a5088ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
