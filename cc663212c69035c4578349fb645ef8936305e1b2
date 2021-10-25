@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e225e333_f43599bd",
+        "filename": "cv/internal/common/messagepump/filter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:05:16Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "54947f1c_6759c5df",
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f0315d9b_35907fca",
@@ -169,6 +187,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e48d990_ba434113",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:05:16Z",
+      "side": 1,
+      "message": "This is not used.",
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9f444a3_9330bc9d",
         "filename": "cv/internal/common/messagepump/pump.go",
         "patchSetId": 1
@@ -209,6 +244,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d73ccdc2_c289483a",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:05:16Z",
+      "side": 1,
+      "message": "I\u0027d validate the pump before this line as there\u0027s no guarantee `Validate` will be called before`Cron`.",
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a86b9ab_0d9688df",
         "filename": "cv/internal/common/messagepump/pump.go",
         "patchSetId": 1
@@ -220,6 +272,24 @@
       "writtenOn": "2021-10-21T15:07:50Z",
       "side": 1,
       "message": "missing defer client.Close()",
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e505fda_6ff35126",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:05:16Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "1a86b9ab_0d9688df",
       "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -312,6 +382,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6603a7b2_0155cfb8",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:05:16Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "2f329b71_8d56a974",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 21
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "408ebc62_afd29e1a",
         "filename": "cv/internal/common/messagepump/pump.go",
         "patchSetId": 1
@@ -323,6 +417,30 @@
       "writtenOn": "2021-10-21T15:07:50Z",
       "side": 1,
       "message": "FWIW, this strongly smells to me because it modifies the state of the MessagePump (.rec). It\u0027s fine for testing MessagePump itself, but then it shouldn\u0027t be exported.\n\nFor outside use, I\u0027m specifically looking from PoV of e2e CV tests.\nIdeally, we\u0027d want a fake BB which then sends msgs to this message pump. How do you think it can be done?",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 8
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae58b73_fa239840",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:05:16Z",
+      "side": 1,
+      "message": "How bad is it if we use https://pkg.go.dev/cloud.google.com/go/pubsub@v1.17.0/pstest as it\u0027s marked as experimental?\n\nI don\u0027t think it\u0027s too bad because we are not using any fancy feature that may break easily as the lib progress.\n\nIf we are using that, we should pass PubSub client from the top level all the way to here.",
+      "parentUuid": "408ebc62_afd29e1a",
       "range": {
         "startLine": 144,
         "startChar": 0,
@@ -427,6 +545,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fc56035_7fb0f50b",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:05:16Z",
+      "side": 1,
+      "message": "Re 2: If we are using Synchronous pulling, the NumGoroutines option is omitted and will always be 1[1].\n\n\n[1]: https://github.com/googleapis/google-cloud-go/blob/pubsub/v1.17.0/pubsub/subscription.go#L843",
+      "parentUuid": "4a55d343_434eef83",
+      "range": {
+        "startLine": 178,
+        "startChar": 20,
+        "endLine": 178,
+        "endChar": 68
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8684aa19_41e5fe2d",
         "filename": "cv/internal/common/messagepump/pump.go",
         "patchSetId": 1
@@ -438,6 +580,24 @@
       "writtenOn": "2021-10-21T15:07:50Z",
       "side": 1,
       "message": "Don\u0027t ignore the error. It should be propagated above the stack.\n\nIs it even safe to retry mp.rec() on error?",
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc5d8df_8abf5dcd",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-25T04:05:16Z",
+      "side": 1,
+      "message": "+1 to what Andrii wrote. Also, I think we need to handle `err \u003d\u003d context.DeadlineExceeded` explicitly because `Receive` only will exit only on context expiry, but from the pump point of view, this is WAI.",
+      "parentUuid": "8684aa19_41e5fe2d",
       "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
