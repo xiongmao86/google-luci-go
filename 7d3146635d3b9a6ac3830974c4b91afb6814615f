@@ -214,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abfe177b_49d2ca55",
+        "filename": "common/pagination/dscursor/vault.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-26T00:22:23Z",
+      "side": 1,
+      "message": "`secrets` package doesn\u0027t try to hide that it uses github.com/google/tink inside, it returns whatever errors github.com/google/tink produces. And they are not documented in tink.AEAD interface, so they may contain some useful extra information that ErrInvalidCiphertext would erase (who knows). This is one of the ugliest part of Go :( \n\nActually, reading `secrets` doc now, you can actually remove transient.Tag check and just treat all errors other than ErrNoPrimaryAEAD as encryption errors:\n\n// The returned AEADHandle is always valid. If a new value of the rotated secret\n// is malformed, the handle will retain its old keyset. Once loaded, it never\n// \"spoils\".",
+      "parentUuid": "1efca7cf_e20ea365",
+      "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbf7be9d_fc734d10",
         "filename": "common/pagination/dscursor/vault.go",
         "patchSetId": 4
@@ -249,6 +267,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "bbf7be9d_fc734d10",
+      "range": {
+        "startLine": 65,
+        "startChar": 34,
+        "endLine": 65,
+        "endChar": 59
+      },
+      "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a0b03b_abecb9d6",
+        "filename": "common/pagination/dscursor/vault.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-26T00:22:23Z",
+      "side": 1,
+      "message": "Please add \":\" in the end so the total concatenation looks like \"common/pagination/dscursor:some-more-context\".",
+      "parentUuid": "5bb7eaa5_a13f7ee2",
       "range": {
         "startLine": 65,
         "startChar": 34,
