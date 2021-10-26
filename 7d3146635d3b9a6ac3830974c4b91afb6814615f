@@ -232,6 +232,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4715a11_b987bdac",
+        "filename": "common/pagination/dscursor/vault.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-26T00:44:46Z",
+      "side": 1,
+      "message": "\u003e This is one of the ugliest part of Go :( \n\nIt would\u0027ve been much better if go had algebraic sum type. But that requires generics. Oh well.\n\n\u003e you can actually remove transient.Tag check\n\nDo I need the transient check for datastore.DecodeCursor? The existing BB implementation doesn\u0027t seem to check this.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/common.go;l\u003d159",
+      "parentUuid": "abfe177b_49d2ca55",
+      "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbf7be9d_fc734d10",
         "filename": "common/pagination/dscursor/vault.go",
         "patchSetId": 4
@@ -291,6 +309,30 @@
       "side": 1,
       "message": "Please add \":\" in the end so the total concatenation looks like \"common/pagination/dscursor:some-more-context\".",
       "parentUuid": "5bb7eaa5_a13f7ee2",
+      "range": {
+        "startLine": 65,
+        "startChar": 34,
+        "endLine": 65,
+        "endChar": 59
+      },
+      "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae0d78e_f05b6d3a",
+        "filename": "common/pagination/dscursor/vault.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-26T00:44:46Z",
+      "side": 1,
+      "message": "My bad. Fixed.",
+      "parentUuid": "e3a0b03b_abecb9d6",
       "range": {
         "startLine": 65,
         "startChar": 34,
