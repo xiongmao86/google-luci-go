@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4222a2be_8e3f68f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-26T01:33:04Z",
+      "side": 1,
+      "message": "Tested some basic requests in Dev env and it worked.",
+      "revId": "2cd05407a6892b77117ba4b17661bab0a0bf78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
