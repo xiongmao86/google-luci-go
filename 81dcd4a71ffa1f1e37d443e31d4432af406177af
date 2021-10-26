@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50575afd_eaf0d004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-26T20:49:17Z",
+      "side": 1,
+      "message": "lgtm, but you\u0027ll need to roll this manually into infra.git and then infra_internal.git :(",
+      "revId": "81dcd4a71ffa1f1e37d443e31d4432af406177af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
