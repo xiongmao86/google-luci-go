@@ -250,6 +250,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43f654c1_bd2509f6",
+        "filename": "common/pagination/dscursor/vault.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-26T01:01:01Z",
+      "side": 1,
+      "message": "Looks like DecodeCursor just does some string math and all errors from there are fatal (and thus will not have transient.Tag). https://github.com/googleapis/google-cloud-go/blob/datastore/v1.6.0/datastore/query.go#L776\n\nBasically if an error can be transient.Tag (or any other flavor) is a part of the function documentation. It is not expressed in the actual function signature in any way, nor enforced by Go (like e.g. Java checked exceptions are enforced). Thus I asked you to \"clearly document how transient errors are propagated\". Without such documentation one has to resolve into looking at the implementation.\n\nThere\u0027s no absolute rule of when to do transient.Tag.In check. Especially if third party packages are involved.",
+      "parentUuid": "e4715a11_b987bdac",
+      "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbf7be9d_fc734d10",
         "filename": "common/pagination/dscursor/vault.go",
         "patchSetId": 4
