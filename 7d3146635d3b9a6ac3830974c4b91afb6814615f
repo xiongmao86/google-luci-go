@@ -268,6 +268,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "393259ee_92c6e800",
+        "filename": "common/pagination/dscursor/vault.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-26T01:30:04Z",
+      "side": 1,
+      "message": "Since this function cannot return a transient error, do I need to add that \"this function does not return any transient error\"?",
+      "parentUuid": "43f654c1_bd2509f6",
+      "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbf7be9d_fc734d10",
         "filename": "common/pagination/dscursor/vault.go",
         "patchSetId": 4
