@@ -286,6 +286,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04b7c795_446cf937",
+        "filename": "common/pagination/dscursor/vault.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-26T01:36:45Z",
+      "side": 1,
+      "message": "It won\u0027t hurt to be as explicit about errors as possible, so users of the package don\u0027t wonder what it can return. It looks like in this case we can be super explicit. \"Returns pagination.ErrInvalidPageToken if the token is malformed or can\u0027t be decrypted and secrets.ErrNoPrimaryAEAD if the encryption key is not configured\".\n\nThen the caller can choose to treat ErrInvalidPageToken as HTTP 400 and the rest as HTTP 500 (ErrNoPrimaryAEAD *is* internal server error, it doesn\u0027t depend on the body of the request).",
+      "parentUuid": "393259ee_92c6e800",
+      "revId": "7d3146635d3b9a6ac3830974c4b91afb6814615f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbf7be9d_fc734d10",
         "filename": "common/pagination/dscursor/vault.go",
         "patchSetId": 4
