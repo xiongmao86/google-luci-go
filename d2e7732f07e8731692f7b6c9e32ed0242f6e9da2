@@ -16,6 +16,24 @@
       "message": "Should the existing ListBuilders RPC be extended instead?  Are there backwards compatability concerns preventing this?\n\nIf so, please document them in the commit message.  If not, why are we introducign a new method rather than extending the existing one?",
       "revId": "d2e7732f07e8731692f7b6c9e32ed0242f6e9da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88887f49_c2092adf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-26T00:22:09Z",
+      "side": 1,
+      "message": "We can\u0027t extend the ListBuilders RPC on buildbucket because the builder group definition only exits in Milo.\n\nAdded this to the commit message.",
+      "parentUuid": "625d9e7c_18f3d0af",
+      "revId": "d2e7732f07e8731692f7b6c9e32ed0242f6e9da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
