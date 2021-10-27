@@ -137,6 +137,24 @@
       "message": "Major: This is problematic. Essentially, we may ack a message before we actually send the task including this build out. You will need to send the message to the channel and Ack the message only after task is created.\n\nAlternatively, maybe we can just enqueue the task here so that we can avoid all the complexity of PreCron and PostCron.",
       "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a34f638_b5923530",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-27T08:44:33Z",
+      "side": 1,
+      "message": "I would also like to avoid complexity, but I think that if only a small portion of the notifications we get are actually relevant tryjobs, then not batching them after the redis check may lead to most tasks having few tryjobs (or even just one) which will reduce the benefit we get from calling buildbucket\u0027s batch rpcs.\n\nIn some previous patch I used to pass the pubsub message across to the secondary dispatcher but thought that the secondary dispatcher shouldn\u0027t know about where the messages come from (i.e. pubsub) for SoC. I missed this side effect when I made the change. Or I may have thought that the channel dropping batches would be loud enough that we would notice (and that we had a fail-safe in the self-recurring tasks).\n\nThe least complicated thing that I can think of that still gets us:\n - guaranteed delivery (only acking messages after the task is scheduled to tq)\n - good batching behavior (fewer small batches for calling bb rpcs)\n - separation of concerns (secondary batcher doesn\u0027t know about pubsub)\nIs to pass to the secondary batcher something like\ntype RelevantTryjobUpdate struct{ dsTryjobID string; done func()}\n\nI wanted to get rid of the pre/post cron stuff, but I couldn\u0027t find a place for the secondary dispatcher other than the context.",
+      "parentUuid": "d782b78d_1a0a0707",
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
