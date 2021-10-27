@@ -22,6 +22,30 @@
       },
       "revId": "1aaf73cd823b8ed000730fd38272013c75312c46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "410d62be_8c887ea0",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-27T05:25:02Z",
+      "side": 1,
+      "message": "\u003e can be `[]*swarming...{}`?\ndone\n\n\u003e leave a comment\nActually I realized that there is a comment for it to be not null. But it becomes null now 😂",
+      "parentUuid": "38ee887f_1ed78149",
+      "range": {
+        "startLine": 125,
+        "startChar": 10,
+        "endLine": 125,
+        "endChar": 53
+      },
+      "revId": "1aaf73cd823b8ed000730fd38272013c75312c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
