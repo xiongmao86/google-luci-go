@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ee887f_1ed78149",
+        "filename": "client/cmd/swarming/lib/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-27T05:15:11Z",
+      "side": 1,
+      "message": "can be `[]*swarming...{}`?\n\nAlso better to leave a comment why we don\u0027t follow\nhttps://github.com/golang/go/wiki/CodeReviewComments#declaring-empty-slices",
+      "range": {
+        "startLine": 125,
+        "startChar": 10,
+        "endLine": 125,
+        "endChar": 53
+      },
+      "revId": "1aaf73cd823b8ed000730fd38272013c75312c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
