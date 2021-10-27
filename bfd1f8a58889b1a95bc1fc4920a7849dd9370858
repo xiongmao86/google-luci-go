@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c496423_66c42ae0",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T16:27:57Z",
+      "side": 1,
+      "message": "this is more general than BB. Either remove OR restate more generally, e.g. \"checks a set of tryjobs against their backend (e.g. Buildbucket), and notifies ...\"",
+      "range": {
+        "startLine": 21,
+        "startChar": 48,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1119124a_10a6ba3a",
         "filename": "cv/internal/tryjob/task.proto",
         "patchSetId": 10
@@ -26,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2ef330b_21c88695",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T16:27:57Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2984e67a_c787c1b9",
         "filename": "cv/internal/tryjob/task.proto",
         "patchSetId": 10
@@ -42,6 +88,122 @@
         "startChar": 13,
         "endLine": 30,
         "endChar": 19
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888cd537_7cc8bcaa",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T16:27:57Z",
+      "side": 1,
+      "message": "right, but I think this must be a message of (external_id, [internal_id]):\n\nmessage UpdateTryjobsTask {\n  message Tryjob {\n    // Required.\n    string external_id \u003d 1;\n    // Internal ID(s) of a Tryjob in CV\u0027s Datastore which correspond\n    // to the external ID(s) if known.\n    repeated int64 ids \u003d 1;\n  }\n  repeated Tryjob tryjobs \u003d 1;\n}\n\nRationale:\n0. Passing just external_id is sufficient, but would require a DS query by the TQ handler.\n1. Passing only internal_id is sufficient, but would require a DS Get to fetch job\u0027s external ID *before* fetch from external system (ie BB.GetBuild)  can start. Not a big deal, ~20ms, but feels wasteful since BB.GetBuild is on a critical path.\nSince PubSub handler already knows internal ID, it should pass it.\n2. In rare cases, there may be \u003e1 internal id 😞\n(Makes me wonder if we should just do the same thing and create shadow TryjobMap entity to ensure unique External \u003c-\u003e Internal ID in order to avoid having to think about this?)\n3. [Speculative] imagine a customer reports a \"stuck\" tryjob. How can we force CV to re-ingest it?\nAnswer: just create this TQ task using admin API \nhttps://luci-change-verifier-dev.appspot.com/rpcexplorer/services/cv.internal.rpc.admin.api.Admin/ScheduleTask\nI think this is a very valuable use-case. However, if internal IDs are required, then admin had to first figure out *all* internal IDs (presumably, via another API call) and then pass them here.\nSo, I propose to just make internal IDs optional, and let TQ handler have a bit of logic to resolve ExternalID itself in such a case.\n\n\nBtw, interesting observation:\nthis is exactly what Update Change TQ handler *evolved* into:\ni started with just externalID, then added optional internal ID.",
+      "parentUuid": "2984e67a_c787c1b9",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c107b05_fa7375d7",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T16:27:57Z",
+      "side": 1,
+      "message": "B",
+      "range": {
+        "startLine": 15,
+        "startChar": 52,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ea89c9_77579812",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T16:27:57Z",
+      "side": 1,
+      "message": "how about `bbwatcher`?\n\nSince we can keep CV somewhat generic wrt tryjob backend (I\u0027m still dreaming of _DM_ to be productionized), it\u0027d be great to clearly document BB assumptions.",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ac130a_5e5caac3",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T16:27:57Z",
+      "side": 1,
+      "message": "nit: v1pb",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c619b554_815ab88a",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T16:27:57Z",
+      "side": 1,
+      "message": "oh, this sucks :(\n\nSorry, I didn\u0027t grasp earlier how you use PreCron, wdyt about this design:\n\n\n\nPullingBatchProcessor defines:\n  type Processor interface {\n    Process func(ctx context.Context, msgs []*pubsub.Message) error\n    Close()  // no need for context here, so simpler!\n  }\n\nPullingBatchProcessor{\n  // Instead of PreCron, ProcessBatch, PostCron, \n  // define just a Factory:\n  Factory func(ctx context.Context) (Processor, error)\n}\n\nThen here it\u0027s cleaner to implement the processor, which encapsulates the dispatcher.Channel AND avoid the context shenanigans.",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 44
       },
       "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -153,6 +315,93 @@
       "side": 1,
       "message": "I would also like to avoid complexity, but I think that if only a small portion of the notifications we get are actually relevant tryjobs, then not batching them after the redis check may lead to most tasks having few tryjobs (or even just one) which will reduce the benefit we get from calling buildbucket\u0027s batch rpcs.\n\nIn some previous patch I used to pass the pubsub message across to the secondary dispatcher but thought that the secondary dispatcher shouldn\u0027t know about where the messages come from (i.e. pubsub) for SoC. I missed this side effect when I made the change. Or I may have thought that the channel dropping batches would be loud enough that we would notice (and that we had a fail-safe in the self-recurring tasks).\n\nThe least complicated thing that I can think of that still gets us:\n - guaranteed delivery (only acking messages after the task is scheduled to tq)\n - good batching behavior (fewer small batches for calling bb rpcs)\n - separation of concerns (secondary batcher doesn\u0027t know about pubsub)\nIs to pass to the secondary batcher something like\ntype RelevantTryjobUpdate struct{ dsTryjobID string; done func()}\n\nI wanted to get rid of the pre/post cron stuff, but I couldn\u0027t find a place for the secondary dispatcher other than the context.",
       "parentUuid": "d782b78d_1a0a0707",
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60cf6532_1cab86bb",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T16:27:57Z",
+      "side": 1,
+      "message": "Let\u0027s agree on the order of priorities first. Here are mine:\n\nP0: correctness\n   We don\u0027t want to debug \"missing\" PubSub messages which turned out to be accidentally ignored by CV.\n   \nP1: simpler API of this code.\nP2: simpler impl of this code.\n  i.e.: so long as interface of this code is small and clean, we can change implementation in the future.\n  \nP6: good batching behavior (fewer small batches for calling bb rpcs)\n  Yes, P6. Not important. Here is why:\n   1. We are already only calling BB on interesting to CV builds. So, it\u0027s ~1% of total BB builds.\n   2. Even for interesting builds, BB serves 10s to 1000s of UpdateBuild on each of them. If CV does even 10 individual GetBuild calls, it won\u0027t be noticed.\n   3. [Security] Even when we have a batch of builds to get, it\u0027s unlikely that each build will be watched by Runs from the same LUCI project. How would CV ensure visibility ACLs are enforced? To illustrate, suppose we have 3 interesting builds in a batch:  \n   B1 watched by chromium/123-... Run\n   B2 watched by chromium/485-... Run\n   B3 watched by chromeos/614-... Run\nThere are 2 ways to enforce ACLs:\n  (D): delegate to BB. Then, CV must issue 2 Batch calls:\n      - Batch(X-LUCI-Project: chromium, {GetBuild(B1), GetBuild(B2)})\n      - Batch(X-LUCI-Project: chromeos, {GetBuild(B3)})\n  (P) perform BB ACL checks inside CV.\n\nCQDaemon does (D), as it\u0027s easier to get right.\nMilo does (P) because it caches build data and needs to serve it super fast.\nI think CV should do (D) unless we have a strong reason for (P).\n\n\n\u003d\u003d\u003d\u003d\nConclusion\n\u003d\u003d\u003d\u003d\nThe code here can be as simple as check a batch of PubSub msgs against Redis, immediately create a TQ task if at least 1 was interesting. This is super simple, easy to test, and should be good enough.\n\nIn fact, now that I wrote all this, I think it may be a lot simpler to make TQ task per interesting build -- it\u0027d be much easier to code given the [Security] reason above.",
+      "parentUuid": "8a34f638_b5923530",
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "941ea3dd_fea90b76",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T16:27:57Z",
+      "side": 1,
+      "message": "whenever I see this, I cringe:\n\nthe DecodeString actually converts input arg back to []byte 😢\n(I wonder if Go compiler is smart enough to notice this back-and-force and avoid new allocations)\n\n\u003d\u003d\u003d\n// DecodeString returns the bytes represented by the base64 string s.\nfunc (enc *Encoding) DecodeString(s string) ([]byte, error) {\n\tdbuf :\u003d make([]byte, enc.DecodedLen(len(s)))\n\tn, err :\u003d enc.Decode(dbuf, []byte(s))\n\treturn dbuf[:n], err\n}",
+      "range": {
+        "startLine": 160,
+        "startChar": 37,
+        "endLine": 160,
+        "endChar": 68
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af41ec36_e44cf910",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T16:27:57Z",
+      "side": 1,
+      "message": "imagine debugging this error. I would wish for this:\n  errors.Reason(\"missing PubSub build details: %s\", buildJSON).Err()",
+      "range": {
+        "startLine": 170,
+        "startChar": 23,
+        "endLine": 170,
+        "endChar": 53
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46dff3a1_1834b59e",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T16:27:57Z",
+      "side": 1,
+      "message": "remove\n\nplease don\u0027t trust external to CV data, so better error rather panic.",
+      "range": {
+        "startLine": 172,
+        "startChar": 15,
+        "endLine": 172,
+        "endChar": 19
+      },
       "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
