@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "603eba18_edf1415b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T15:17:43Z",
+      "side": 1,
+      "message": "Aha, so this was the newest patchset, but Yiwei was here first 😊\n\nAnyways, I think I like the production code overall % suggestions in prior comments. But I finally reviewed the test and I think it\u0027s inadequate given the complexity.",
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f196d6de_f2dff9f6",
@@ -227,6 +244,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0624288_544cf380",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T15:17:43Z",
+      "side": 1,
+      "message": "+1\n\nCron to me usually implies ~at one invocation running at a time. It\u0027s fine for a comment to say that it can be called from e.g. a Cron handler.",
+      "parentUuid": "3e440fdc_2c64032b",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 29
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e5fd08_e8d01537",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T15:17:43Z",
+      "side": 1,
+      "message": "per comment above, move after err!\u003dnil check",
+      "range": {
+        "startLine": 131,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 2
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54d86c6_5cd8db7e",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T15:17:43Z",
+      "side": 1,
+      "message": "nit: failed to close PubSub client\n\ns.t. log line reads naturally",
+      "range": {
+        "startLine": 144,
+        "startChar": 24,
+        "endLine": 144,
+        "endChar": 29
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b609739_2670c8ab",
         "filename": "cv/internal/common/pubsub/pump.go",
         "patchSetId": 4
@@ -301,6 +388,30 @@
       "writtenOn": "2021-10-27T06:51:18Z",
       "side": 1,
       "message": "nit-nit: I think ctx.Err() is more idiomatic.",
+      "range": {
+        "startLine": 178,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 30
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "402a3806_df593f97",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T15:17:43Z",
+      "side": 1,
+      "message": "yes-ish: there are actually 2 context errors : canceled and deadline\nhttps://pkg.go.dev/context#pkg-variables\n\nSo, in theory `err \u003d\u003d ctx.Err()` is better than just deadline, unless you really mean just deadline.\n\nBut if the library wraps errors blindly, which most of CV guts do (e.g. we wrap datastore.Get() errors all the time), then neither approach works -- the usual Go errors mess.\n\nMy take is that in this case we only care about the deadline and not about canceled context, and so it\u0027s fine to leave code as is BUT with a comment explaining the assumptions\u0026reasons, e.g.:\n\n// .Receive() call is supposed to stop on context expiry, and to return DeadlineExceeded, which is normal and expected in our use-case.\n\nBTW, are you sure the library returns DeadlineExceeded or ctx.Err() as is?",
+      "parentUuid": "1c38d3ab_779b8448",
       "range": {
         "startLine": 178,
         "startChar": 6,
@@ -409,6 +520,122 @@
         "startChar": 0,
         "endLine": 250,
         "endChar": 11
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a7f039_c7a7235d",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T15:17:43Z",
+      "side": 1,
+      "message": "nit: must end with `pb`, e.g. `pspb`, but I personally prefer `pubsubpb`",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633be126_b70384a3",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T15:17:43Z",
+      "side": 1,
+      "message": "\u003e Error return value of `psSrv.Close` is not checked\n\nPlease fix with\n  _ \u003d psSrv.Close()\nto make linter shut up in the future (since the linter is actually useful, just not in this specific case).\n\nDitto below.",
+      "parentUuid": "486789be_05460b30",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95703964_dba2cfd7",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T15:17:43Z",
+      "side": 1,
+      "message": "Suggestion: this isn\u0027t important to our business case: PubSub only guarantees at least once delivery, so dupes are possible and this library doesn\u0027t need to worry about them. But the library must deliver to ProcessBatch() all the messages eventually, so I\u0027d instead assert this on L98:\n\nSo(seen, ShouldNotContain, false)",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d1dd4af_28c71577",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T15:17:43Z",
+      "side": 1,
+      "message": "This tests very unlikely situation in practice. Instead, you should test actual deadline being hit, which is what we need to work well.\n\nFurthermore, you should assert that messages were ACKed.\nDoes the pubsub mock allow that? If not, well, sucky 😞 At least we should a clear TODO and ideally file a github issue for them.\n\nFinally, you should test ProcessBatch with permanent and transient failure. It\u0027s important that Cron() doesn\u0027t immediately bail on them.\n\n\n\nNow, feel free to do it as you want it, but since I enjoy thinking about such tests, here\u0027s how I\u0027d try to do it (note: not tested!).\n\n1. Set up processBatch() to always increment test clock time by a fixed amount:\n  const unit \u003d time.Second\n  ct.Clock.Add(tunit)\n  \n2. Set max cron duration to D*unit \n  const D \u003d 10 // processed messages per cron invocation\n\n3. Make a helper func, which also adds each published message into the set:\n   publish :\u003d func(N int) stringset.Set\n  \n   \n4. Make a helper\n   receiveAvailable :\u003d func() (out stringset.Set) {\n     for msg :\u003d range processed {\n       select{\n       case msg, stillOpen :\u003d \u003c- processed:\n         if !stillOpen {\n           return out\n         }\n         out.Add(msg)\n       default:\n         // channel is empty\n         return out\n       } \n     }\n   }\n   \n5. Make a named helper to run the cron and create a new chan per each invocation:\n\n   startCron :\u003d func() \u003c-chan error {\n      done :\u003d make(chan error)\n      go func() {\n        defer close(done)\n      \tdone \u003c- pump.Cron(ctx)\n      }()\n      return done\n   }\n   isDone :\u003d func(ch \u003c-chan error) bool {\n     select{\n      case \u003c-done:\n        return true\n      default:\n        return false\n     }\n   }\n\n\n6. Simulate:\n\n  tStart :\u003d ct.Clock.Now()\n  expectedMsgs :\u003d publish(2*D+1)\n  // There are enough outstanding messages for 3 cron invocations.\n  // First one should process D messages, but since PubSub does not\n  // guarantee order, it shouldn\u0027t matter for us, either.\n  firstErr :\u003d \u003c- startCron()\n  So(firstErr, ShouldBeNil)\n  firstMsgs :\u003d receiveAvailable()\n  So(firstMsgs.Len(), ShouldEqual, D)\n  So(ct.Clock.Now(), ShouldResemble, tStart.Add(D*unit))\n  \n  // Second.\n  secondErr \u003c- startCron()\n  So(secondErr, ShouldBeNil)\n  secondMsgs :\u003d receiveAvailable()\n  So(secondMsgs.Len(), ShouldEqual, D)\n  So(ct.Clock.Now(), ShouldResemble, tStart.Add(2*D*unit))\n  \n  // Third should process the remaining message, which should take `unit` time,\n  // and then it should wait for more messages.\n  third :\u003d startCron()\n  finalMsg \u003c- processed\n  So(isDone(third), ShouldBeFalse)\n  // Make third invocation end due to the deadline.\n  ct.Clock.Add((D-1)*unit)\n  thirdErr :\u003d \u003c-third\n  So(thirdErr, ShouldBeNil)\n  // There shouldn\u0027t be any new processed messages.\n  So(receiveAvailable(), ShouldBeEmpty)\n\n  // Ensure we\u0027ve received all the messages which were published.\n  actualMsgs :\u003d first.Union(second)\n  actualMsgs.Add(finalMsg)\n  So(actualMsgs, ShouldResemble, expectedMsgs)\n  \n7. Next, simulate the same as above, but with a ProcessBatch func which returns transient error. \n\n8. Finally, add a test where ProcessBatch returns permanent error, say when message is \"5\".",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 13
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8898483d_499c118a",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T15:17:43Z",
+      "side": 1,
+      "message": "oh, assuming the test passes, this means pubsub\u0027s .Receive() returns nil in case of context.Canceled case (which is what your test simulates). I wonder if it behaves the same in case of deadline. If so, then your code can be simplified!",
+      "range": {
+        "startLine": 104,
+        "startChar": 14,
+        "endLine": 104,
+        "endChar": 25
       },
       "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
