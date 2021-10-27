@@ -106,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86403514_65b5914d",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-27T08:02:28Z",
+      "side": 1,
+      "message": "I think we can still leverage redis to get the tryjob id and enqueue the tq task without first doing any datastore operations.\n\nInstead of calling `SET key(externalID) tryjob_id` we can call `SADD key(externalID) tryjob_id`\n\nThat would add the tryjob id to a set (or a new one would be created).\n\nThen, instead of doing an `MGET` with all the keys in the batch, all we have to do is a `SUNION` with the whole batch. This would give us the tryjob_ids for all the externalids (though we wouldn\u0027t be able to tell which tryjob id matches which external id with this approach, though this shouldn\u0027t be a problem, as the tq task will know this when doing the ds query)",
+      "parentUuid": "6cd9699a_728d2bf4",
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d782b78d_1a0a0707",
         "filename": "cv/internal/tryjob/watcher/watcher.go",
         "patchSetId": 10
