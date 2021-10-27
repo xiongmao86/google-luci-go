@@ -828,6 +828,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65568c02_6cc0df0c",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T13:47:36Z",
+      "side": 1,
+      "message": "Excellent. IMO, worth saying it here as a short comment",
+      "parentUuid": "da5477a5_c3b7e042",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 35
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e920dc42_6a1af78d",
@@ -983,6 +1007,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "6fc56035_7fb0f50b",
+      "range": {
+        "startLine": 178,
+        "startChar": 20,
+        "endLine": 178,
+        "endChar": 68
+      },
+      "revId": "cc663212c69035c4578349fb645ef8936305e1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed387d5f_2f1cd6b9",
+        "filename": "cv/internal/common/messagepump/pump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T13:47:36Z",
+      "side": 1,
+      "message": "TIL, thanks! I\u0027m happy the code now doesn\u0027t need to care about this PubSub property😄",
+      "parentUuid": "585955f3_02e9ed91",
       "range": {
         "startLine": 178,
         "startChar": 20,

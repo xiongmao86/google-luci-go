@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "287dec5d_159291f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T13:47:36Z",
+      "side": 1,
+      "message": "oh, forgot to sent yesterday before I crashed into my bed 😞 Now reviewing the newest PS",
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f196d6de_f2dff9f6",
@@ -19,6 +36,29 @@
         "startChar": 6,
         "endLine": 37,
         "endChar": 32
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c80095_f0b4ff7c",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T13:47:36Z",
+      "side": 1,
+      "message": "nit-nit: this smells of YAGNI on first read, like \"oh, maybe it also cooks coffee?\". I\u0027d remove from here, since it\u0027s well documented below.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 43
       },
       "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -49,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8796539d_df3f1592",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T13:47:36Z",
+      "side": 1,
+      "message": "remove, non-pointer is safer (as I wrote before, but I think you applied it on another Options, which got lost after batch filter got dropped)",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "451fa332_17ceba23",
         "filename": "cv/internal/common/pubsub/pump.go",
         "patchSetId": 4
@@ -65,6 +128,52 @@
         "startChar": 0,
         "endLine": 68,
         "endChar": 44
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95400d5_956bb74b",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T13:47:36Z",
+      "side": 1,
+      "message": "that\u0027s not good. It should be:\n\n// If this returns an error, Cron() aborts immediately with the given error, possibly annotated.\n\n\nReason: unusual pattern in Go, as well RAII languages (https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization)\n\nThe pre/post is typically used for creating the resource and then cleaning up.\nAnd if constructor didn\u0027t finish, destructor (cleanup) should doesn\u0027t run.\n\nIn Go, the usual pattern is:\n\nresource, err :\u003d New(...)\nif err !\u003d nil { ...}\ndefer resource.Close()",
+      "range": {
+        "startLine": 68,
+        "startChar": 26,
+        "endLine": 68,
+        "endChar": 44
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3559c183_e7671dfd",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T13:47:36Z",
+      "side": 1,
+      "message": "also not really good. Why would you want to give a derived one?\n\nderived one is typically used to change the deadline or even out right cancel derived ctx. Better to guarantee that `ctx` returned by PreCron is returned.",
+      "range": {
+        "startLine": 73,
+        "startChar": 48,
+        "endLine": 73,
+        "endChar": 67
       },
       "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -111,6 +220,29 @@
         "startChar": 0,
         "endLine": 114,
         "endChar": 29
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b609739_2670c8ab",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T13:47:36Z",
+      "side": 1,
+      "message": "observations:\n [1] you don\u0027t actually care about `err` itself, only whether perm error happened.\n [2] transient err is logged in onBatch, but perm err is silently forgotten, except for its boolean existence.\n\n\n\nproposal:\n* make onBatch return enum {perm, trans, ok}.\n* make onBatch must log error, if any.\n* then code here is cleaner:\n\nswitch onBatch(...){\ncase perm:\n  atomic.AddInt32(\u0026permCounter, 1)  \ncase trans:\n  atomic.AddInt32(\u0026transounter, 1)  \n}",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 17
       },
       "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -181,6 +313,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "413d71c4_8b075467",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T13:47:36Z",
+      "side": 1,
+      "message": "no need for *Options, and no need to handle nil. Instead you have one:\n\nvar defaultOptions \u003d Options{...}\n\nand code here focuses on \u003d\u003d 0 \u003d\u003e copy as already written.\n\n\nPedantic: options has 4 fields, each ~int64, that\u0027s 32 bytes. I bet allocating Options on the heap costs at least 16 bytes of overhead.\n\n\n\nP.S. And if you are wondering why I didn\u0027t object to *Options in dispatcher.Channel, that\u0027s because I was a dumb Go reviewer back in 2019 😊",
+      "range": {
+        "startLine": 190,
+        "startChar": 27,
+        "endLine": 190,
+        "endChar": 28
+      },
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0cf675bb_6b5c2514",
         "filename": "cv/internal/common/pubsub/pump.go",
         "patchSetId": 4
@@ -192,6 +347,46 @@
       "writtenOn": "2021-10-27T06:51:18Z",
       "side": 1,
       "message": "can iterate over msgs instead.",
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f60b34d_55f5122d",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T13:47:36Z",
+      "side": 1,
+      "message": "why not iterate over `msgs`? If you are guarding against \"ProcessBatch\" modifying the `msgs`, then that\u0027s admirable, but do please document this, ie:\n\n// ProcessBatch may have modified `msgs`, so iterate instead the batch.Data which we control",
+      "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac32c8a_f8dd2e5b",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-27T13:47:36Z",
+      "side": 1,
+      "message": "this is fine, but IMO worth documenting the rationale, in which case I\u0027d stick it into switch. If you adopt my enum returning idea from above, then the switch should do all thing at once:\n\nerr :\u003d ...\nswitch{\ncase transient.Tag.In(err):\n  // Ask for re-delivery later.\n  common.LogError(errors.Annotate(err, \"NACKing for redelivery...\"))\n  nackAll(batch)\n  return trans\ncase err !\u003d nil:\n  // On permanent failure to process the batch,\n  // retrying isn\u0027t useful, so just ACK and move on.\n  common.LogError(errors.Annotate(err, \"ACKing to avoid retries ...\"))\n  fallthrough\ndefault:\n  ackAll(batch)\n}\n\n(and two copy-pasta funcs to iterate batch and nack/ack each message)",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 33
+      },
       "revId": "1cdbba5dfdaa5fd7510e7f8349ff6ceead7081c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
