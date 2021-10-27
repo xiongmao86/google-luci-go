@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1119124a_10a6ba3a",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-27T06:51:10Z",
+      "side": 1,
+      "message": "tryjobs",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2984e67a_c787c1b9",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-27T06:51:10Z",
+      "side": 1,
+      "message": "int64\n\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/common/tryjob.go;l\u003d25;drc\u003d214e5048f73a2777b53cbb28b324e43237c49124",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe7a1f8c_09925c0a",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-27T06:51:10Z",
+      "side": 1,
+      "message": "ideally, we should make pendingErrs same length as msgs. set the errs[i] to the error occurred while processing i-th message.",
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c2cfd5_8d7eeae8",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-27T06:51:10Z",
+      "side": 1,
+      "message": "Errorf",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd9699a_728d2bf4",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-27T06:51:10Z",
+      "side": 1,
+      "message": "Major: this might not be right. ExternalID to TryjobID isn\u0027t strictly one to one mapping. Due to various race condition, it\u0027s possible we end up with creating multiple Tryjob entities for the same external tryjob. i.e. 1 external ID can map to multiple tryjobs.\n\nTherefore, in the design doc, I think I propose when registering ExternalID to redis. the command is \u0027SET external_id some_value\u0027 where some value here is just some dummy value. So redis is used a set instead of a map. I think the original idea is in the same watcher/listener process:\n  1. receives a batch of X messages\n  2. for each message, check with redis to see if it is interesting (whether GET external_id will return result)\n  3. filter out the non-interesting one by ACKing them\n  4. for remaining ones, extract the external ID and search DS for all tryjobs that have matching external IDs.\n  5. Call buildbucket and update the Tryjob entities\n  6. Notify the watching Runs in the Tryjob entities.\n\nHowever, with the current message pump structure, these steps are broken down to two folds. so essentially, after 1,2, the watcher need to enqueue a a task containing TryjobID but that\u0027s not available in redis and would require us to make a DS query to fetch the Tryjob ID. Therefore, I think we\u0027d better off firing just one DS query to search for all Tryjobs that matches any of the provided externalIDs (can be just key only query).",
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d782b78d_1a0a0707",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-27T06:51:10Z",
+      "side": 1,
+      "message": "Major: This is problematic. Essentially, we may ack a message before we actually send the task including this build out. You will need to send the message to the channel and Ack the message only after task is created.\n\nAlternatively, maybe we can just enqueue the task here so that we can avoid all the complexity of PreCron and PostCron.",
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
