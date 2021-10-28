@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9785e9a3_d87e4df5",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-28T21:02:39Z",
+      "side": 1,
+      "message": "Yeah though I was trying to avoid using randomness when rolling against 0 or 100... maybe this is silly though.",
+      "parentUuid": "3282f877_81980233",
+      "range": {
+        "startLine": 705,
+        "startChar": 0,
+        "endLine": 713,
+        "endChar": 3
+      },
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "166b581a_4718662c",
         "filename": "buildbucket/appengine/rpc/schedule_build.go",
         "patchSetId": 2
@@ -106,6 +130,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfd0f53e_ef5faaf3",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-28T21:02:39Z",
+      "side": 1,
+      "message": "currently SearchBuilds allows you to search for Builds which did NOT have a given experiment enabled; this is used for that.\n\nThough we do special-case the non-production experiment (formerly Build.experimental) and scan for it in-memory. Maybe it\u0027s worth doing that for all negative experiments? I\u0027m not sure...",
+      "parentUuid": "166b581a_4718662c",
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ac834a8_617c9203",
         "filename": "buildbucket/proto/build.proto",
         "patchSetId": 2
@@ -117,6 +159,24 @@
       "writtenOn": "2021-10-28T19:47:15Z",
       "side": 1,
       "message": "uncomment this line?",
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320e5a11_64b82c8f",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-28T21:02:39Z",
+      "side": 1,
+      "message": "No, read the comment 😊",
+      "parentUuid": "5ac834a8_617c9203",
       "revId": "3eada6a487293506d0f38ac17060f8423d177357",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
