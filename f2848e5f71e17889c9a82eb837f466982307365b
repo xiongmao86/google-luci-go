@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a11c85_a2b85013",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-28T06:32:35Z",
+      "side": 1,
+      "message": "see",
+      "range": {
+        "startLine": 302,
+        "startChar": 53,
+        "endLine": 302,
+        "endChar": 60
+      },
+      "revId": "f2848e5f71e17889c9a82eb837f466982307365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31347a9c_9b197f5a",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-28T06:32:35Z",
+      "side": 1,
+      "message": "value",
+      "range": {
+        "startLine": 302,
+        "startChar": 8,
+        "endLine": 302,
+        "endChar": 14
+      },
+      "revId": "f2848e5f71e17889c9a82eb837f466982307365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
