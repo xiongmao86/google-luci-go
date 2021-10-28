@@ -22,6 +22,30 @@
       },
       "revId": "0b980d0ae50361049779f0744533900ced0a5cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "782174d2_be1111e4",
+        "filename": "cv/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-28T20:19:31Z",
+      "side": 1,
+      "message": "Correct % base64anything doesn\u0027t have to be replaced. So long as it works, it\u0027s good enough and AFAIK it does work.",
+      "parentUuid": "9cdfec40_0a8e18f9",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 52
+      },
+      "revId": "0b980d0ae50361049779f0744533900ced0a5cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
