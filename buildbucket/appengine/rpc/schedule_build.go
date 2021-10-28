@@ -638,35 +638,87 @@ func setExecutable(req *pb.ScheduleBuildRequest, cfg *pb.Builder, build *pb.Buil
 	}
 }
 
+func activeGlobalExpsForBuilder(build *pb.Build, globalCfg *pb.SettingsCfg) []*pb.ExperimentSettings_Experiment {
+	exps := globalCfg.GetExperiment().GetExperiments()
+	if len(exps) == 0 {
+		return nil
+	}
+
+	ret := make([]*pb.ExperimentSettings_Experiment, 0, len(exps))
+
+	bid := protoutil.FormatBuilderID(build.Builder)
+	for _, exp := range exps {
+		if exp.Inactive {
+			continue
+		}
+		if builderMatches(bid, exp.Builders) {
+			ret = append(ret, exp)
+		}
+	}
+
+	return ret
+}
+
 // setExperiments computes the experiments from the given request and builder
 // config, setting them in the proto. Mutates the given *pb.Build.
 // build.Infra.Swarming, build.Input and build.Exe must not be nil (see
 // setInfra, setInput and setExecutable respectively). The request must not
 // set legacy experiment values (see normalizeSchedule).
-func setExperiments(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder, build *pb.Build) {
-	// Experiment -> enabled.
-	exps := make(map[string]bool, len(req.GetExperiments()))
+func setExperiments(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder, globalCfg *pb.SettingsCfg, build *pb.Build) (disabledExperiments []string) {
+	globalExps := activeGlobalExpsForBuilder(build, globalCfg)
 
-	// Set experiments according to the builder config.
-	for exp, pct := range cfg.GetExperiments() {
-		exps[exp] = mathrand.Int31n(ctx, 100) < pct
+	// Set up the dice-rolling apparatus
+	exps := make(map[string]int32, len(cfg.GetExperiments())+len(globalExps))
+
+	// 1. Populate with defaults
+	for _, exp := range globalExps {
+		exps[exp.Name] = exp.DefaultValue
+	}
+	// 2. Overwrite with builder config
+	for name, value := range cfg.GetExperiments() {
+		exps[name] = value
+	}
+	// 3. Overwrite with minimum global experiment values
+	for _, exp := range globalExps {
+		if exp.MinimumValue > exps[exp.Name] {
+			exps[exp.Name] = exp.MinimumValue
+		}
+	}
+	// 4. Explicit requests have highest precedence
+	for name, enabled := range req.GetExperiments() {
+		if enabled {
+			exps[name] = 100
+		} else {
+			exps[name] = 0
+		}
 	}
 
-	// Override with explicitly requested experiments.
-	for exp, en := range req.GetExperiments() {
-		exps[exp] = en
+	selections := make(map[string]bool, len(exps))
+
+	// Finally, roll the dice. We order `exps` here for test determinisim.
+	expNames := make([]string, 0, len(exps))
+	for exp := range exps {
+		expNames = append(expNames, exp)
+	}
+	sort.Strings(expNames)
+	for _, exp := range expNames {
+		pct := exps[exp]
+		switch {
+		case pct >= 100:
+			selections[exp] = true
+		case pct <= 0:
+			selections[exp] = false
+		default:
+			selections[exp] = mathrand.Int31n(ctx, 100) < pct
+		}
 	}
 
 	// For now, continue to set legacy field values from the experiments.
-	if en := exps[bb.ExperimentBBCanarySoftware]; en {
-		build.Canary = true
-	}
-	if en := exps[bb.ExperimentNonProduction]; en {
-		build.Input.Experimental = true
-	}
+	build.Canary = selections[bb.ExperimentBBCanarySoftware]
+	build.Input.Experimental = selections[bb.ExperimentNonProduction]
 
 	// Set experimental values.
-	if exps[bb.ExperimentBBAgent] {
+	if selections[bb.ExperimentBBAgent] {
 		// Proto > experimental precedence.
 		if len(build.Exe.Cmd) == 0 {
 			build.Exe.Cmd = []string{"luciexe"}
@@ -676,24 +728,25 @@ func setExperiments(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.B
 	if len(build.Exe.Cmd) == 0 {
 		build.Exe.Cmd = []string{"recipes"}
 	}
+	// We always want to set the bbagent experiment if we selected bbagent.
+	selections[bb.ExperimentBBAgent] = build.Exe.Cmd[0] != "recipes"
 
-	if exps[bb.ExperimentNonProduction] {
-		// Request > experimental > proto precedence.
-		if req.GetPriority() == 0 {
-			build.Infra.Swarming.Priority = 255
-		}
+	// Request > experimental > proto precedence.
+	if selections[bb.ExperimentNonProduction] && req.GetPriority() == 0 {
+		build.Infra.Swarming.Priority = 255
 	}
 
-	// We always want to set the bbagent experiment if we selected bbagent.
-	exps[bb.ExperimentBBAgent] = build.Exe.Cmd[0] != "recipes"
-
-	for exp, en := range exps {
-		if en {
-			build.Input.Experiments = append(build.Input.Experiments, exp)
+	for exp, en := range selections {
+		lst := &build.Input.Experiments
+		if !en {
+			lst = &disabledExperiments
 		}
+		*lst = append(*lst, exp)
 	}
 	sort.Strings(build.Input.Experiments)
+	sort.Strings(disabledExperiments)
 
+	return
 }
 
 // defBuilderCacheTimeout is the default value for WaitForWarmCache in the
@@ -927,8 +980,8 @@ func setTimeouts(req *pb.ScheduleBuildRequest, cfg *pb.Builder, build *pb.Build)
 // buildFromScheduleRequest returns a build proto created from the given
 // request and builder config. Sets fields except those which can only be
 // determined at creation time.
-func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder, globalCfg *pb.SettingsCfg) *pb.Build {
-	b := &pb.Build{
+func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder, globalCfg *pb.SettingsCfg) (b *pb.Build, disabledExperiments []string) {
+	b = &pb.Build{
 		Builder:         req.Builder,
 		Critical:        cfg.GetCritical(),
 		WaitForCapacity: cfg.GetWaitForCapacity() == pb.Trinary_YES,
@@ -943,43 +996,21 @@ func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest,
 	setInput(req, cfg, b)
 	setTags(req, b)
 	setTimeouts(req, cfg, b)
-	setExperiments(ctx, req, cfg, b) // Requires setExecutable, setInfra, setInput.
-	setCIPDPackages(b, globalCfg)    // Requires setExecutable, setInfra, setExperiments.
+	disabledExperiments = setExperiments(ctx, req, cfg, globalCfg, b) // Requires setExecutable, setInfra, setInput.
+	setCIPDPackages(b, globalCfg)                                     // Requires setExecutable, setInfra, setExperiments.
 
-	return b
+	return
 }
 
 // setExperimentsFromProto sets experiments in the model (see model/build.go).
-// build.Proto.Input.Experiments must be set (see setExperiments).
-func setExperimentsFromProto(req *pb.ScheduleBuildRequest, cfg *pb.Builder, build *model.Build) {
-	// The proto contains enabled experiments, but the model contains all experiments.
-	exps := make(map[string]bool, len(bb.WellKnownExperiments)+len(cfg.GetExperiments())+len(req.GetExperiments()))
-
-	for exp := range bb.WellKnownExperiments {
-		exps[exp] = false
+// build.Proto.Input.Experiments and
+// build.Proto.Infra.Buildbucket.DisabledExperiments must be set (see setExperiments).
+func setExperimentsFromProto(build *model.Build, disabledExperiments []string) {
+	for _, exp := range disabledExperiments {
+		build.Experiments = append(build.Experiments, fmt.Sprintf("-%s", exp))
 	}
-	for exp := range cfg.GetExperiments() {
-		exps[exp] = false
-	}
-	for exp := range req.GetExperiments() {
-		exps[exp] = false
-	}
-
 	for _, exp := range build.Proto.Input.Experiments {
-		exps[exp] = true
-	}
-
-	// -luci.non_production values are excluded (see model/build.go).
-	if !exps[bb.ExperimentNonProduction] {
-		delete(exps, bb.ExperimentNonProduction)
-	}
-
-	for exp, en := range exps {
-		if en {
-			build.Experiments = append(build.Experiments, fmt.Sprintf("+%s", exp))
-		} else {
-			build.Experiments = append(build.Experiments, fmt.Sprintf("-%s", exp))
-		}
+		build.Experiments = append(build.Experiments, fmt.Sprintf("+%s", exp))
 	}
 	sort.Strings(build.Experiments)
 
@@ -1036,11 +1067,16 @@ func scheduleBuilds(ctx context.Context, reqs ...*pb.ScheduleBuildRequest) ([]*m
 		cfg := cfgs[bucket][validReq[i].Builder.Builder]
 
 		// TODO(crbug/1042991): Parallelize build creation from requests if necessary.
+		//
+		// TODO(iannucci): Make disabledExperiments part of the Build message once
+		// kitchen is gone.
+		build, disabledExperiments := buildFromScheduleRequest(ctx, reqs[i], cfg, globalCfg)
+
 		blds[i] = &model.Build{
 			ID:         ids[i],
 			CreatedBy:  user,
 			CreateTime: now,
-			Proto:      buildFromScheduleRequest(ctx, validReq[i], cfg, globalCfg),
+			Proto:      build,
 		}
 
 		if !dryRun {
@@ -1053,7 +1089,7 @@ func scheduleBuilds(ctx context.Context, reqs ...*pb.ScheduleBuildRequest) ([]*m
 			protoutil.SetStatus(now, blds[i].Proto, pb.Status_SCHEDULED)
 		}
 
-		setExperimentsFromProto(validReq[i], cfg, blds[i])
+		setExperimentsFromProto(blds[i], disabledExperiments)
 		blds[i].IsLuci = cfg != nil
 		blds[i].PubSubCallback.Topic = validReq[i].GetNotify().GetPubsubTopic()
 		blds[i].PubSubCallback.UserData = validReq[i].GetNotify().GetUserData()
@@ -1261,9 +1297,8 @@ func (*Builds) ScheduleBuild(ctx context.Context, req *pb.ScheduleBuildRequest) 
 	if err != nil {
 		if merr, ok := err.(errors.MultiError); ok {
 			return nil, merr.First()
-		} else {
-			return nil, err
 		}
+		return nil, err
 	}
 	return blds[0].ToProto(ctx, m)
 }
