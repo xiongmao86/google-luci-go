@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6915eb81_b7228ee8",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-28T15:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d46fd474_dd48f883",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "24db6e3e8050a577048a7f5f86c6ac85e052574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16e6a6ac_dad85e08",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be36288a_b1b7aa37",
+        "filename": "cv/appengine/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-28T15:13:17Z",
+      "side": 1,
+      "message": "sorry, i meant to delete this file entirely, so I left it in a bad state.",
+      "parentUuid": "16e6a6ac_dad85e08",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 15
+      },
+      "revId": "24db6e3e8050a577048a7f5f86c6ac85e052574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2993d1f_b49039e0",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-28T06:39:03Z",
       "side": 1,
       "message": "I don\u0027t grasp this. I think something spooky is going on why uploading the CL.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "24db6e3e8050a577048a7f5f86c6ac85e052574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43bc6247_4f3a7088",
+        "filename": "cv/appengine/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-28T15:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2993d1f_b49039e0",
       "range": {
         "startLine": 14,
         "startChar": 0,
