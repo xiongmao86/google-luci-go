@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee41465c_01eb7cd2",
+        "filename": "cv/internal/run/query_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-28T20:21:56Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to err\n\nNice catch!",
+      "parentUuid": "6794739c_3b8c49e6",
+      "range": {
+        "startLine": 560,
+        "startChar": 0,
+        "endLine": 560,
+        "endChar": 0
+      },
+      "revId": "7b6ce6de06ce5d00e0f04d39024d1c7b69d77afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
