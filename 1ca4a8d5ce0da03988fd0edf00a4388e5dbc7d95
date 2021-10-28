@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6034bb_a94a75ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-28T17:18:18Z",
+      "side": 1,
+      "message": "Please roll it all the way to infra_internal :(",
+      "revId": "1ca4a8d5ce0da03988fd0edf00a4388e5dbc7d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
