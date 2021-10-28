@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a318bb4b_026f3dd4",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-28T19:34:38Z",
+      "side": 1,
+      "message": "nit: add \u0027and global settings.cfg\u0027",
+      "range": {
+        "startLine": 663,
+        "startChar": 9,
+        "endLine": 663,
+        "endChar": 10
+      },
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6fb2c29_f2ade4f1",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-28T19:34:38Z",
+      "side": 1,
+      "message": "Do we want to also implement this [1] inside this function - if user reqs or builder configs include an inactive experiment, we need to exclude it and print a warning?\n\n[1] - https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/service_config.pb.go;l\u003d532-546;drc\u003d68271011cfb428f11a8d2217583d622fc72402ad",
+      "range": {
+        "startLine": 667,
+        "startChar": 5,
+        "endLine": 667,
+        "endChar": 19
+      },
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3282f877_81980233",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-28T19:34:38Z",
+      "side": 1,
+      "message": "A single line - ` selections[exp] \u003d mathrand.Int31n(ctx, 100) \u003c exps[exp]` should achieve the same purpose?",
+      "range": {
+        "startLine": 705,
+        "startChar": 0,
+        "endLine": 713,
+        "endChar": 3
+      },
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
