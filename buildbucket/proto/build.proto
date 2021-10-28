@@ -294,6 +294,16 @@ message BuildInfra {
 
     // Buildbucket hostname, e.g. "cr-buildbucket.appspot.com".
     string hostname = 7;
+
+    // This is the list of known-but-not-enabled experiments at the time the
+    // build was scheduled.
+    //
+    // TODO(iannucci) - Currently this only appears in the Datastore model
+    // for the Build; Once kitchen is gone, this could be aded without having
+    // to syncrhonize rev'ing kitchen (which AFAIK will fail for data in an
+    // unknown field).
+    //
+    // repeated string disabled_experiments = 8;
   }
 
   // Swarming-specific information.

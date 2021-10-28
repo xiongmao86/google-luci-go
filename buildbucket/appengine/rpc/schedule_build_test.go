@@ -17,6 +17,7 @@ package rpc
 import (
 	"context"
 	"math/rand"
+	"strconv"
 	"testing"
 	"time"
 
@@ -815,12 +816,7 @@ func TestScheduleBuild(t *testing.T) {
 					CreateTime:        testclock.TestRecentTimeUTC,
 					StatusChangedTime: testclock.TestRecentTimeUTC,
 					Experiments: []string{
-						"-" + bb.ExperimentBackendAlt,
-						"-" + bb.ExperimentBBAgentGetBuild,
-						"-" + bb.ExperimentBBCanarySoftware,
 						"-" + bb.ExperimentBBAgent,
-						"-" + bb.ExperimentRecipePY3,
-						"-" + bb.ExperimentUseRealms,
 					},
 					Incomplete: true,
 					IsLuci:     true,
@@ -1150,6 +1146,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				},
 			})
+
 			So(blds, ShouldResemble, []*model.Build{
 				{
 					ID:                9021868963221610337,
@@ -1159,12 +1156,7 @@ func TestScheduleBuild(t *testing.T) {
 					CreateTime:        testclock.TestRecentTimeUTC,
 					StatusChangedTime: testclock.TestRecentTimeUTC,
 					Experiments: []string{
-						"-" + bb.ExperimentBackendAlt,
-						"-" + bb.ExperimentBBAgentGetBuild,
-						"-" + bb.ExperimentBBCanarySoftware,
 						"-" + bb.ExperimentBBAgent,
-						"-" + bb.ExperimentRecipePY3,
-						"-" + bb.ExperimentUseRealms,
 					},
 					Incomplete: true,
 					IsLuci:     true,
@@ -1185,12 +1177,7 @@ func TestScheduleBuild(t *testing.T) {
 					CreateTime:        testclock.TestRecentTimeUTC,
 					StatusChangedTime: testclock.TestRecentTimeUTC,
 					Experiments: []string{
-						"-" + bb.ExperimentBackendAlt,
-						"-" + bb.ExperimentBBAgentGetBuild,
-						"-" + bb.ExperimentBBCanarySoftware,
 						"-" + bb.ExperimentBBAgent,
-						"-" + bb.ExperimentRecipePY3,
-						"-" + bb.ExperimentUseRealms,
 					},
 					Incomplete: true,
 					IsLuci:     true,
@@ -1211,12 +1198,7 @@ func TestScheduleBuild(t *testing.T) {
 					CreateTime:        testclock.TestRecentTimeUTC,
 					StatusChangedTime: testclock.TestRecentTimeUTC,
 					Experiments: []string{
-						"-" + bb.ExperimentBackendAlt,
-						"-" + bb.ExperimentBBAgentGetBuild,
-						"-" + bb.ExperimentBBCanarySoftware,
 						"-" + bb.ExperimentBBAgent,
-						"-" + bb.ExperimentRecipePY3,
-						"-" + bb.ExperimentUseRealms,
 					},
 					Incomplete: true,
 					IsLuci:     false,
@@ -1230,6 +1212,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				},
 			})
+
 			So(sch.Tasks(), ShouldHaveLength, 2)
 			So(datastore.Get(ctx, blds), ShouldBeNil)
 		})
@@ -1400,12 +1383,7 @@ func TestScheduleBuild(t *testing.T) {
 					CreateTime:        testclock.TestRecentTimeUTC,
 					StatusChangedTime: testclock.TestRecentTimeUTC,
 					Experiments: []string{
-						"-" + bb.ExperimentBackendAlt,
-						"-" + bb.ExperimentBBAgentGetBuild,
-						"-" + bb.ExperimentBBCanarySoftware,
 						"-" + bb.ExperimentBBAgent,
-						"-" + bb.ExperimentRecipePY3,
-						"-" + bb.ExperimentUseRealms,
 					},
 					Incomplete: true,
 					IsLuci:     true,
@@ -2972,136 +2950,119 @@ func TestScheduleBuild(t *testing.T) {
 	})
 
 	Convey("setExperiments", t, func() {
-		ctx := mathrand.Set(memory.Use(context.Background()), rand.New(rand.NewSource(0)))
+		ctx := mathrand.Set(memory.Use(context.Background()), rand.New(rand.NewSource(1)))
+
+		// settings.cfg
+		gCfg := &pb.SettingsCfg{
+			Experiment: &pb.ExperimentSettings{},
+		}
+
+		// builder config
+		cfg := &pb.Builder{
+			Experiments: map[string]int32{},
+		}
+
+		// base datastore entity (and embedded Build Proto)
+		ent := &model.Build{
+			Proto: &pb.Build{
+				Builder: &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				},
+				Exe: &pb.Executable{},
+				Infra: &pb.BuildInfra{
+					Swarming:    &pb.BuildInfra_Swarming{},
+					Buildbucket: &pb.BuildInfra_Buildbucket{},
+				},
+				Input: &pb.Build_Input{},
+			},
+		}
+
+		expect := &model.Build{
+			Proto: &pb.Build{
+				Builder: &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				},
+				Exe: &pb.Executable{
+					Cmd: []string{"recipes"},
+				},
+				Infra: &pb.BuildInfra{
+					Swarming:    &pb.BuildInfra_Swarming{},
+					Buildbucket: &pb.BuildInfra_Buildbucket{},
+				},
+				Input: &pb.Build_Input{},
+			},
+			Experiments: []string{
+				"-" + bb.ExperimentBBAgent,
+			},
+		}
+
+		req := &pb.ScheduleBuildRequest{
+			Experiments: map[string]bool{},
+		}
+
+		setExps := func() {
+			normalizeSchedule(req)
+			disabled := setExperiments(ctx, req, cfg, gCfg, ent.Proto)
+			setExperimentsFromProto(ent, disabled)
+		}
 
 		Convey("nil", func() {
-			ent := &model.Build{
-				Proto: &pb.Build{
-					Exe: &pb.Executable{},
-					Infra: &pb.BuildInfra{
-						Swarming: &pb.BuildInfra_Swarming{},
-					},
-					Input: &pb.Build_Input{},
-				},
-			}
+			setExps()
+			So(ent, ShouldResemble, expect)
+		})
 
-			setExperiments(ctx, nil, nil, ent.Proto)
-			setExperimentsFromProto(nil, nil, ent)
-			So(ent, ShouldResemble, &model.Build{
-				Experiments: []string{
-					"-" + bb.ExperimentBackendAlt,
-					"-" + bb.ExperimentBBAgentGetBuild,
-					"-" + bb.ExperimentBBCanarySoftware,
-					"-" + bb.ExperimentBBAgent,
-					"-" + bb.ExperimentRecipePY3,
-					"-" + bb.ExperimentUseRealms,
-				},
-				Proto: &pb.Build{
-					Exe: &pb.Executable{
-						Cmd: []string{"recipes"},
-					},
-					Infra: &pb.BuildInfra{
-						Swarming: &pb.BuildInfra_Swarming{},
-					},
-					Input: &pb.Build_Input{},
-				},
+		Convey("dice rolling works", func() {
+			for i := 0; i < 100; i += 10 {
+				cfg.Experiments["exp"+strconv.Itoa(i)] = int32(i)
+			}
+			setExps()
+
+			So(ent.Proto.Input.Experiments, ShouldResemble, []string{
+				"exp60", "exp70", "exp80", "exp90",
 			})
 		})
 
 		Convey("command", func() {
 			Convey("recipes", func() {
-				req := &pb.ScheduleBuildRequest{
-					Experiments: map[string]bool{
-						bb.ExperimentBBAgent: false,
-					},
-				}
-				normalizeSchedule(req)
-				ent := &model.Build{
-					Proto: &pb.Build{
-						Exe: &pb.Executable{},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{},
-						},
-						Input: &pb.Build_Input{},
-					},
-				}
+				req.Experiments[bb.ExperimentBBAgent] = false
+				setExps()
 
-				setExperiments(ctx, req, nil, ent.Proto)
-				setExperimentsFromProto(req, nil, ent)
 				So(ent.Proto.Exe, ShouldResembleProto, &pb.Executable{
 					Cmd: []string{"recipes"},
 				})
 			})
 
 			Convey("luciexe (experiment)", func() {
-				req := &pb.ScheduleBuildRequest{
-					Experiments: map[string]bool{
-						bb.ExperimentBBAgent: true,
-					},
-				}
-				normalizeSchedule(req)
-				ent := &model.Build{
-					Proto: &pb.Build{
-						Exe: &pb.Executable{},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{},
-						},
-						Input: &pb.Build_Input{},
-					},
-				}
+				req.Experiments[bb.ExperimentBBAgent] = true
+				setExps()
 
-				setExperiments(ctx, req, nil, ent.Proto)
-				setExperimentsFromProto(req, nil, ent)
 				So(ent.Proto.Exe, ShouldResembleProto, &pb.Executable{
 					Cmd: []string{"luciexe"},
 				})
 				So(ent.Proto.Input.Experiments, ShouldContain, bb.ExperimentBBAgent)
+				So(ent.Experiments, ShouldContain, "+"+bb.ExperimentBBAgent)
 			})
 
 			Convey("luciexe (explicit)", func() {
-				req := &pb.ScheduleBuildRequest{}
-				normalizeSchedule(req)
-				ent := &model.Build{
-					Proto: &pb.Build{
-						Exe: &pb.Executable{
-							Cmd: []string{"luciexe"},
-						},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{},
-						},
-						Input: &pb.Build_Input{},
-					},
-				}
+				ent.Proto.Exe.Cmd = []string{"luciexe"}
+				setExps()
 
-				setExperiments(ctx, req, nil, ent.Proto)
-				setExperimentsFromProto(req, nil, ent)
 				So(ent.Proto.Exe, ShouldResembleProto, &pb.Executable{
 					Cmd: []string{"luciexe"},
 				})
 				So(ent.Proto.Input.Experiments, ShouldContain, bb.ExperimentBBAgent)
+				So(ent.Experiments, ShouldContain, "+"+bb.ExperimentBBAgent)
 			})
 
 			Convey("cmd > experiment", func() {
-				req := &pb.ScheduleBuildRequest{
-					Experiments: map[string]bool{
-						bb.ExperimentBBAgent: true,
-					},
-				}
-				normalizeSchedule(req)
-				ent := &model.Build{
-					Proto: &pb.Build{
-						Exe: &pb.Executable{
-							Cmd: []string{"command"},
-						},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{},
-						},
-						Input: &pb.Build_Input{},
-					},
-				}
+				req.Experiments[bb.ExperimentBBAgent] = true
+				ent.Proto.Exe.Cmd = []string{"command"}
+				setExps()
 
-				setExperiments(ctx, req, nil, ent.Proto)
-				setExperimentsFromProto(req, nil, ent)
 				So(ent.Proto.Exe, ShouldResembleProto, &pb.Executable{
 					Cmd: []string{"command"},
 				})
@@ -3110,440 +3071,236 @@ func TestScheduleBuild(t *testing.T) {
 
 		Convey("priority", func() {
 			Convey("production", func() {
-				req := &pb.ScheduleBuildRequest{
-					Experiments: map[string]bool{
-						bb.ExperimentNonProduction: false,
-					},
-				}
-				normalizeSchedule(req)
-				ent := &model.Build{
-					Proto: &pb.Build{
-						Exe: &pb.Executable{},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{
-								Priority: 1,
-							},
-						},
-						Input: &pb.Build_Input{},
-					},
-				}
+				req.Experiments[bb.ExperimentBBAgent] = false
+				setExps()
+				ent.Proto.Infra.Swarming.Priority = 1
 
-				setExperiments(ctx, req, nil, ent.Proto)
-				setExperimentsFromProto(req, nil, ent)
 				So(ent.Proto.Infra.Swarming.Priority, ShouldEqual, 1)
 				So(ent.Proto.Input.Experimental, ShouldBeFalse)
 				So(ent.Experimental, ShouldBeFalse)
 			})
 
 			Convey("non-production", func() {
-				req := &pb.ScheduleBuildRequest{
-					Experiments: map[string]bool{
-						bb.ExperimentNonProduction: true,
-					},
-				}
-				normalizeSchedule(req)
-				ent := &model.Build{
-					Proto: &pb.Build{
-						Exe: &pb.Executable{},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{
-								Priority: 1,
-							},
-						},
-						Input: &pb.Build_Input{},
-					},
-				}
+				req.Experiments[bb.ExperimentNonProduction] = true
+				ent.Proto.Infra.Swarming.Priority = 1
+				setExps()
 
-				setExperiments(ctx, req, nil, ent.Proto)
-				setExperimentsFromProto(req, nil, ent)
 				So(ent.Proto.Infra.Swarming.Priority, ShouldEqual, 255)
 				So(ent.Proto.Input.Experimental, ShouldBeTrue)
 				So(ent.Experimental, ShouldBeTrue)
 			})
 
 			Convey("req > experiment", func() {
-				req := &pb.ScheduleBuildRequest{
-					Experiments: map[string]bool{
-						bb.ExperimentNonProduction: true,
-					},
-					Priority: 1,
-				}
-				normalizeSchedule(req)
-				ent := &model.Build{
-					Proto: &pb.Build{
-						Exe: &pb.Executable{},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{
-								Priority: 1,
-							},
-						},
-						Input: &pb.Build_Input{},
-					},
-				}
+				req.Experiments[bb.ExperimentNonProduction] = true
+				req.Priority = 1
+				setInfra(req, cfg, ent.Proto, gCfg)
+				setExps()
 
-				setExperiments(ctx, req, nil, ent.Proto)
-				setExperimentsFromProto(req, nil, ent)
 				So(ent.Proto.Infra.Swarming.Priority, ShouldEqual, 1)
 			})
 		})
 
 		Convey("request only", func() {
-			req := &pb.ScheduleBuildRequest{
-				Experiments: map[string]bool{
-					"experiment1": true,
-					"experiment2": false,
-				},
-			}
-			ent := &model.Build{
-				Proto: &pb.Build{
-					Exe: &pb.Executable{},
-					Infra: &pb.BuildInfra{
-						Swarming: &pb.BuildInfra_Swarming{},
-					},
-					Input: &pb.Build_Input{},
-				},
-			}
+			req.Experiments["experiment1"] = true
+			req.Experiments["experiment2"] = false
+			setExps()
 
-			setExperiments(ctx, req, nil, ent.Proto)
-			setExperimentsFromProto(req, nil, ent)
-			So(ent, ShouldResemble, &model.Build{
-				Experiments: []string{
-					"+experiment1",
-					"-experiment2",
-					"-" + bb.ExperimentBackendAlt,
-					"-" + bb.ExperimentBBAgentGetBuild,
-					"-" + bb.ExperimentBBCanarySoftware,
-					"-" + bb.ExperimentBBAgent,
-					"-" + bb.ExperimentRecipePY3,
-					"-" + bb.ExperimentUseRealms,
-				},
-				Proto: &pb.Build{
-					Exe: &pb.Executable{
-						Cmd: []string{"recipes"},
-					},
-					Infra: &pb.BuildInfra{
-						Swarming: &pb.BuildInfra_Swarming{},
-					},
-					Input: &pb.Build_Input{
-						Experiments: []string{
-							"experiment1",
-						},
-					},
-				},
-			})
+			expect.Experiments = []string{
+				"+experiment1",
+				"-experiment2",
+				"-" + bb.ExperimentBBAgent,
+			}
+			expect.Proto.Input.Experiments = []string{"experiment1"}
+
+			So(ent, ShouldResemble, expect)
 		})
 
 		Convey("legacy only", func() {
-			req := &pb.ScheduleBuildRequest{
-				Canary:       pb.Trinary_YES,
-				Experimental: pb.Trinary_NO,
-			}
-			normalizeSchedule(req)
-			ent := &model.Build{
-				Proto: &pb.Build{
-					Exe: &pb.Executable{},
-					Infra: &pb.BuildInfra{
-						Swarming: &pb.BuildInfra_Swarming{},
-					},
-					Input: &pb.Build_Input{},
-				},
-			}
+			req.Canary = pb.Trinary_YES
+			req.Experimental = pb.Trinary_NO
+			setExps()
 
-			setExperiments(ctx, req, nil, ent.Proto)
-			setExperimentsFromProto(req, nil, ent)
-			So(ent, ShouldResemble, &model.Build{
-				Canary: true,
-				Experiments: []string{
-					"+" + bb.ExperimentBBCanarySoftware,
-					"-" + bb.ExperimentBackendAlt,
-					"-" + bb.ExperimentBBAgentGetBuild,
-					"-" + bb.ExperimentBBAgent,
-					"-" + bb.ExperimentRecipePY3,
-					"-" + bb.ExperimentUseRealms,
-				},
-				Proto: &pb.Build{
-					Canary: true,
-					Exe: &pb.Executable{
-						Cmd: []string{"recipes"},
-					},
-					Infra: &pb.BuildInfra{
-						Swarming: &pb.BuildInfra_Swarming{},
-					},
-					Input: &pb.Build_Input{
-						Experiments: []string{
-							bb.ExperimentBBCanarySoftware,
-						},
-					},
-				},
-			})
+			expect.Canary = true
+			expect.Experiments = []string{
+				"+" + bb.ExperimentBBCanarySoftware,
+				"-" + bb.ExperimentBBAgent,
+				"-" + bb.ExperimentNonProduction,
+			}
+			expect.Proto.Canary = true
+			expect.Proto.Input.Experiments = []string{bb.ExperimentBBCanarySoftware}
+
+			So(ent, ShouldResemble, expect)
 		})
 
 		Convey("config only", func() {
-			ent := &model.Build{
-				Proto: &pb.Build{
-					Exe: &pb.Executable{},
-					Infra: &pb.BuildInfra{
-						Swarming: &pb.BuildInfra_Swarming{},
-					},
-					Input: &pb.Build_Input{},
-				},
-			}
-			cfg := &pb.Builder{
-				Experiments: map[string]int32{
-					"experiment1": 100,
-					"experiment2": 0,
-				},
-			}
+			cfg.Experiments["experiment1"] = 100
+			cfg.Experiments["experiment2"] = 0
+			setExps()
 
-			setExperiments(ctx, nil, cfg, ent.Proto)
-			setExperimentsFromProto(nil, cfg, ent)
-			So(ent, ShouldResemble, &model.Build{
-				Experiments: []string{
-					"+experiment1",
-					"-experiment2",
-					"-" + bb.ExperimentBackendAlt,
-					"-" + bb.ExperimentBBAgentGetBuild,
-					"-" + bb.ExperimentBBCanarySoftware,
-					"-" + bb.ExperimentBBAgent,
-					"-" + bb.ExperimentRecipePY3,
-					"-" + bb.ExperimentUseRealms,
-				},
-				Proto: &pb.Build{
-					Exe: &pb.Executable{
-						Cmd: []string{"recipes"},
-					},
-					Infra: &pb.BuildInfra{
-						Swarming: &pb.BuildInfra_Swarming{},
-					},
-					Input: &pb.Build_Input{
-						Experiments: []string{
-							"experiment1",
-						},
-					},
-				},
-			})
+			expect.Experiments = []string{
+				"+experiment1",
+				"-experiment2",
+				"-" + bb.ExperimentBBAgent,
+			}
+			expect.Proto.Input.Experiments = []string{"experiment1"}
+
+			So(ent, ShouldResemble, expect)
 		})
 
 		Convey("override", func() {
 			Convey("request > legacy", func() {
-				req := &pb.ScheduleBuildRequest{
-					Canary:       pb.Trinary_YES,
-					Experimental: pb.Trinary_NO,
-					Experiments: map[string]bool{
-						bb.ExperimentBBCanarySoftware: false,
-						bb.ExperimentNonProduction:    true,
-					},
-				}
-				normalizeSchedule(req)
-				ent := &model.Build{
-					Proto: &pb.Build{
-						Exe: &pb.Executable{},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{},
-						},
-						Input: &pb.Build_Input{},
-					},
-				}
+				req.Canary = pb.Trinary_YES
+				req.Experimental = pb.Trinary_NO
+				req.Experiments[bb.ExperimentBBCanarySoftware] = false
+				req.Experiments[bb.ExperimentNonProduction] = true
+				setExps()
 
-				setExperiments(ctx, req, nil, ent.Proto)
-				setExperimentsFromProto(req, nil, ent)
-				So(ent, ShouldResemble, &model.Build{
-					Experimental: true,
-					Experiments: []string{
-						"+" + bb.ExperimentNonProduction,
-						"-" + bb.ExperimentBackendAlt,
-						"-" + bb.ExperimentBBAgentGetBuild,
-						"-" + bb.ExperimentBBCanarySoftware,
-						"-" + bb.ExperimentBBAgent,
-						"-" + bb.ExperimentRecipePY3,
-						"-" + bb.ExperimentUseRealms,
-					},
-					Proto: &pb.Build{
-						Exe: &pb.Executable{
-							Cmd: []string{"recipes"},
-						},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{
-								Priority: 255,
-							},
-						},
-						Input: &pb.Build_Input{
-							Experimental: true,
-							Experiments: []string{
-								bb.ExperimentNonProduction,
-							},
-						},
-					},
-				})
+				expect.Experiments = []string{
+					"+" + bb.ExperimentNonProduction,
+					"-" + bb.ExperimentBBCanarySoftware,
+					"-" + bb.ExperimentBBAgent,
+				}
+				expect.Experimental = true
+				expect.Proto.Input.Experimental = true
+				expect.Proto.Input.Experiments = []string{bb.ExperimentNonProduction}
+				expect.Proto.Infra.Swarming.Priority = 255
+
+				So(ent, ShouldResemble, expect)
 			})
 
 			Convey("legacy > config", func() {
-				req := &pb.ScheduleBuildRequest{
-					Canary:       pb.Trinary_YES,
-					Experimental: pb.Trinary_NO,
-				}
-				normalizeSchedule(req)
-				cfg := &pb.Builder{
-					Experiments: map[string]int32{
-						bb.ExperimentBBCanarySoftware: 0,
-						bb.ExperimentNonProduction:    100,
-					},
-				}
-				ent := &model.Build{
-					Proto: &pb.Build{
-						Exe: &pb.Executable{},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{},
-						},
-						Input: &pb.Build_Input{},
-					},
-				}
+				req.Canary = pb.Trinary_YES
+				req.Experimental = pb.Trinary_NO
+				cfg.Experiments[bb.ExperimentBBCanarySoftware] = 0
+				cfg.Experiments[bb.ExperimentNonProduction] = 100
+				setExps()
 
-				setExperiments(ctx, req, cfg, ent.Proto)
-				setExperimentsFromProto(req, cfg, ent)
-				So(ent, ShouldResemble, &model.Build{
-					Canary: true,
-					Experiments: []string{
-						"+" + bb.ExperimentBBCanarySoftware,
-						"-" + bb.ExperimentBackendAlt,
-						"-" + bb.ExperimentBBAgentGetBuild,
-						"-" + bb.ExperimentBBAgent,
-						"-" + bb.ExperimentRecipePY3,
-						"-" + bb.ExperimentUseRealms,
-					},
-					Proto: &pb.Build{
-						Canary: true,
-						Exe: &pb.Executable{
-							Cmd: []string{"recipes"},
-						},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{},
-						},
-						Input: &pb.Build_Input{
-							Experiments: []string{
-								bb.ExperimentBBCanarySoftware,
-							},
-						},
-					},
-				})
+				expect.Experiments = []string{
+					"+" + bb.ExperimentBBCanarySoftware,
+					"-" + bb.ExperimentBBAgent,
+					"-" + bb.ExperimentNonProduction,
+				}
+				expect.Canary = true
+				expect.Proto.Canary = true
+				expect.Proto.Input.Experiments = []string{bb.ExperimentBBCanarySoftware}
+
+				So(ent, ShouldResemble, expect)
 			})
 
 			Convey("request > config", func() {
-				req := &pb.ScheduleBuildRequest{
-					Experiments: map[string]bool{
-						"experiment1": true,
-						"experiment2": false,
-					},
-				}
-				normalizeSchedule(req)
-				cfg := &pb.Builder{
-					Experiments: map[string]int32{
-						"experiment1": 0,
-						"experiment2": 100,
-					},
-				}
-				ent := &model.Build{
-					Proto: &pb.Build{
-						Exe: &pb.Executable{},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{},
-						},
-						Input: &pb.Build_Input{},
-					},
-				}
+				req.Experiments["experiment1"] = true
+				req.Experiments["experiment2"] = false
+				cfg.Experiments["experiment1"] = 0
+				cfg.Experiments["experiment2"] = 100
+				setExps()
 
-				setExperiments(ctx, req, cfg, ent.Proto)
-				setExperimentsFromProto(req, cfg, ent)
-				So(ent, ShouldResemble, &model.Build{
-					Experiments: []string{
-						"+experiment1",
-						"-experiment2",
-						"-" + bb.ExperimentBackendAlt,
-						"-" + bb.ExperimentBBAgentGetBuild,
-						"-" + bb.ExperimentBBCanarySoftware,
-						"-" + bb.ExperimentBBAgent,
-						"-" + bb.ExperimentRecipePY3,
-						"-" + bb.ExperimentUseRealms,
-					},
-					Proto: &pb.Build{
-						Exe: &pb.Executable{
-							Cmd: []string{"recipes"},
-						},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{},
-						},
-						Input: &pb.Build_Input{
-							Experiments: []string{
-								"experiment1",
-							},
-						},
-					},
-				})
+				expect.Experiments = []string{
+					"+experiment1",
+					"-experiment2",
+					"-" + bb.ExperimentBBAgent,
+				}
+				expect.Proto.Input.Experiments = []string{"experiment1"}
+
+				So(ent, ShouldResemble, expect)
 			})
 
 			Convey("request > legacy > config", func() {
-				req := &pb.ScheduleBuildRequest{
-					Canary:       pb.Trinary_YES,
-					Experimental: pb.Trinary_NO,
-					Experiments: map[string]bool{
-						bb.ExperimentBBCanarySoftware: false,
-						bb.ExperimentNonProduction:    true,
-						"experiment1":                 true,
-						"experiment2":                 false,
-					},
-				}
-				normalizeSchedule(req)
-				cfg := &pb.Builder{
-					Experiments: map[string]int32{
-						bb.ExperimentBBCanarySoftware: 100,
-						bb.ExperimentNonProduction:    100,
-						"experiment1":                 0,
-						"experiment2":                 0,
-					},
-				}
-				ent := &model.Build{
-					Proto: &pb.Build{
-						Exe: &pb.Executable{},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{},
-						},
-						Input: &pb.Build_Input{},
-					},
-				}
+				req.Canary = pb.Trinary_YES
+				req.Experimental = pb.Trinary_NO
+				req.Experiments[bb.ExperimentBBCanarySoftware] = false
+				req.Experiments[bb.ExperimentNonProduction] = true
+				req.Experiments["experiment1"] = true
+				req.Experiments["experiment2"] = false
+				cfg.Experiments[bb.ExperimentBBCanarySoftware] = 100
+				cfg.Experiments[bb.ExperimentNonProduction] = 100
+				cfg.Experiments["experiment1"] = 0
+				cfg.Experiments["experiment2"] = 0
+				setExps()
 
-				setExperiments(ctx, req, cfg, ent.Proto)
-				setExperimentsFromProto(req, cfg, ent)
-				So(ent, ShouldResemble, &model.Build{
-					Experimental: true,
-					Experiments: []string{
-						"+experiment1",
-						"+" + bb.ExperimentNonProduction,
-						"-experiment2",
-						"-" + bb.ExperimentBackendAlt,
-						"-" + bb.ExperimentBBAgentGetBuild,
-						"-" + bb.ExperimentBBCanarySoftware,
-						"-" + bb.ExperimentBBAgent,
-						"-" + bb.ExperimentRecipePY3,
-						"-" + bb.ExperimentUseRealms,
-					},
-					Proto: &pb.Build{
-						Exe: &pb.Executable{
-							Cmd: []string{"recipes"},
-						},
-						Infra: &pb.BuildInfra{
-							Swarming: &pb.BuildInfra_Swarming{
-								Priority: 255,
-							},
-						},
-						Input: &pb.Build_Input{
-							Experimental: true,
-							Experiments: []string{
-								"experiment1",
-								bb.ExperimentNonProduction,
-							},
-						},
-					},
+				expect.Experiments = []string{
+					"+experiment1",
+					"+" + bb.ExperimentNonProduction,
+					"-experiment2",
+					"-" + bb.ExperimentBBCanarySoftware,
+					"-" + bb.ExperimentBBAgent,
+				}
+				expect.Experimental = true
+				expect.Proto.Input.Experimental = true
+				expect.Proto.Input.Experiments = []string{
+					"experiment1",
+					bb.ExperimentNonProduction,
+				}
+				expect.Proto.Infra.Swarming.Priority = 255
+
+				So(ent, ShouldResemble, expect)
+			})
+		})
+
+		Convey("global configuration", func() {
+			addExp := func(name string, dflt, min int32, inactive bool, b *pb.BuilderPredicate) {
+				gCfg.Experiment.Experiments = append(gCfg.Experiment.Experiments, &pb.ExperimentSettings_Experiment{
+					Name:         name,
+					DefaultValue: dflt,
+					MinimumValue: min,
+					Builders:     b,
+					Inactive:     inactive,
 				})
+			}
+
+			Convey("default always", func() {
+				addExp("always", 100, 0, false, nil)
+
+				Convey("will fill in if unset", func() {
+					setExps()
+
+					So(ent.Proto.Input.Experiments, ShouldResemble, []string{"always"})
+				})
+
+				Convey("can be overridden from request", func() {
+					req.Experiments["always"] = false
+					setExps()
+
+					So(ent.Proto.Input.Experiments, ShouldBeEmpty)
+				})
+			})
+
+			Convey("per builder", func() {
+				addExp("per.builder", 100, 0, false, &pb.BuilderPredicate{
+					Regex: []string{"project/bucket/builder"},
+				})
+				addExp("other.builder", 100, 0, false, &pb.BuilderPredicate{
+					Regex: []string{"project/bucket/other"},
+				})
+				setExps()
+
+				So(ent.Proto.Input.Experiments, ShouldResemble, []string{"per.builder"})
+			})
+
+			Convey("min value", func() {
+				// note that default == 0, min == 100 is a bit silly, but works for this
+				// test.
+				addExp("min.value", 0, 100, false, nil)
+
+				Convey("overrides builder config", func() {
+					cfg.Experiments["min.value"] = 0
+					setExps()
+
+					So(ent.Proto.Input.Experiments, ShouldResemble, []string{"min.value"})
+				})
+
+				Convey("can be overridden from request", func() {
+					req.Experiments["min.value"] = false
+					setExps()
+
+					So(ent.Proto.Input.Experiments, ShouldBeEmpty)
+				})
+			})
+
+			Convey("inactive", func() {
+				addExp("inactive", 30, 30, true, nil)
+				setExps()
+
+				So(ent.Proto.Input.Experiments, ShouldBeEmpty)
 			})
 		})
 	})
