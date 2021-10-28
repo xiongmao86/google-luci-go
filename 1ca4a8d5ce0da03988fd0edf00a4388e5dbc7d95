@@ -16,6 +16,24 @@
       "message": "Please roll it all the way to infra_internal :(",
       "revId": "1ca4a8d5ce0da03988fd0edf00a4388e5dbc7d95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1779d91_c0943286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-28T20:55:29Z",
+      "side": 1,
+      "message": "yep (though yesterday infra_internal was stuck b/c some other `go mod tidy` didn\u0027t get run :()",
+      "parentUuid": "5e6034bb_a94a75ea",
+      "revId": "1ca4a8d5ce0da03988fd0edf00a4388e5dbc7d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
