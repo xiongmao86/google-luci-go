@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e439d75_e221bfaa",
+        "filename": "server/secrets/gsm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-28T18:20:05Z",
+      "side": 1,
+      "message": "a new development",
+      "range": {
+        "startLine": 519,
+        "startChar": 13,
+        "endLine": 519,
+        "endChar": 23
+      },
+      "revId": "043668882d19b8c2e2d1f6e238df9b03d69b82b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17ff3575_794e9f76",
+        "filename": "server/secrets/gsm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-28T18:20:05Z",
+      "side": 1,
+      "message": "... locally during development\n\n(I\u0027m 80% sure someone will try to copy-paste it and use it in production)",
+      "range": {
+        "startLine": 519,
+        "startChar": 50,
+        "endLine": 519,
+        "endChar": 68
+      },
+      "revId": "043668882d19b8c2e2d1f6e238df9b03d69b82b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485e36c3_3aca9503",
+        "filename": "server/secrets/module.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-28T18:20:05Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 77,
+        "startChar": 57,
+        "endLine": 77,
+        "endChar": 66
+      },
+      "revId": "043668882d19b8c2e2d1f6e238df9b03d69b82b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a43ca0_02b4d15f",
+        "filename": "server/secrets/module.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-28T18:20:05Z",
+      "side": 1,
+      "message": "specify",
+      "range": {
+        "startLine": 79,
+        "startChar": 7,
+        "endLine": 79,
+        "endChar": 15
+      },
+      "revId": "043668882d19b8c2e2d1f6e238df9b03d69b82b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272effde_77c1b237",
+        "filename": "server/secrets/module.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-28T18:20:05Z",
+      "side": 1,
+      "message": "Please put this sentence right after the first one. It is more important than information about devsecret IMO.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 21
+      },
+      "revId": "043668882d19b8c2e2d1f6e238df9b03d69b82b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
