@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d887a4_07c405d6",
+        "filename": "milo/api/service/v1/rpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-28T11:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4594fa60_cef72025",
+      "range": {
+        "startLine": 189,
+        "startChar": 26,
+        "endLine": 189,
+        "endChar": 27
+      },
+      "revId": "ad9f6e16d90041e7d6c25ef6364a4947350fac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45bb5d77_e0fb2f14",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fbe724a_5bcc7bc8",
+        "filename": "milo/api/service/v1/rpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-28T11:23:53Z",
+      "side": 1,
+      "message": "The current builders page includes external builders. This is to preserve the behaviour.\n\nAdded more comments to L158.",
+      "parentUuid": "45bb5d77_e0fb2f14",
+      "range": {
+        "startLine": 189,
+        "startChar": 47,
+        "endLine": 190,
+        "endChar": 14
+      },
+      "revId": "ad9f6e16d90041e7d6c25ef6364a4947350fac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "183918f3_44b4249a",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-28T04:06:21Z",
       "side": 1,
       "message": "Should this be updated to ListBuildersPageToken?",
+      "range": {
+        "startLine": 196,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 8
+      },
+      "revId": "ad9f6e16d90041e7d6c25ef6364a4947350fac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2166d6bb_808ef62b",
+        "filename": "milo/api/service/v1/rpc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-10-28T11:23:53Z",
+      "side": 1,
+      "message": "This should still be a string. The message below is just for serialising the \"cursor data\" to a string.\nIdeally ListBuildersPageToken should live in a separate proto definition file. But since this is an internal service, having it here is fine IMO.",
+      "parentUuid": "183918f3_44b4249a",
       "range": {
         "startLine": 196,
         "startChar": 2,
