@@ -148,6 +148,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c24d80af_a3a7ecd7",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-28T23:25:53Z",
+      "side": 1,
+      "message": "I think negative experiments should be scanned in memory, since experiments can be added and removed and not every build that didn\u0027t set an experiment will have \"-experiment\" set.",
+      "parentUuid": "dfd0f53e_ef5faaf3",
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a898e8_906d6b7c",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-28T23:25:53Z",
+      "side": 1,
+      "message": "Is there a crbug for this? If so, use here and in build.proto, if not, it\u0027s fine.",
+      "range": {
+        "startLine": 1071,
+        "startChar": 10,
+        "endLine": 1071,
+        "endChar": 18
+      },
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ade3284_118e3d1f",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-28T23:25:53Z",
+      "side": 1,
+      "message": "synchronize",
+      "range": {
+        "startLine": 303,
+        "startChar": 10,
+        "endLine": 303,
+        "endChar": 21
+      },
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ac834a8_617c9203",
         "filename": "buildbucket/proto/build.proto",
         "patchSetId": 2
