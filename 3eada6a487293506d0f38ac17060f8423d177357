@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7896f7a_61a77e66",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-29T18:32:45Z",
+      "side": 1,
+      "message": "I see. I\u0027m fine with either way.",
+      "parentUuid": "9785e9a3_d87e4df5",
+      "range": {
+        "startLine": 705,
+        "startChar": 0,
+        "endLine": 713,
+        "endChar": 3
+      },
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "166b581a_4718662c",
