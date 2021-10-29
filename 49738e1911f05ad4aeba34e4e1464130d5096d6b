@@ -97,6 +97,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cae386f_b2ab5cdd",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:36:36Z",
+      "side": 1,
+      "message": "+1\n\nbut since only the first nacl/ack matters, we could delegate this to the caller with the following:\n\n// The messages aren\u0027t yet ack-ed when they are passed to this func.\n// The func is allowed to Ack or Nack them as it sees fit. This can be useful,\n// for example, if processing some messages in a batch succeeds and fails on\n// others, allowing.\n//\n// As a fail-safe, PullingBatchProcessor will **always** call Nack() or Ack()\n// on all the messages after ProcessBatch completes. This is fine because\n// PubSub client ignores any subsequent calls to Nack or Ack, thus the fail-safe\n// won\u0027t override any Nack/Ack previously issued by the ProcessBatch.\n//\n// The fail-safe uses Nack() if the error returned by the ProcessBatch is\n// transient, thus asking for re-delivery and an eventual retry.\n// Ack() is used otherwise, which prevents retries on permanent errors.",
+      "parentUuid": "75a9cee9_fe192ab6",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 61
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8b9f17_0eff64f7",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:36:36Z",
+      "side": 1,
+      "message": "nit-nit: instead of documenting, I\u0027d just name it \"testOnReceive\". This has added benefit that it stands out in production code, hence it\u0027s less likely to be used by mistake.",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c5ffc22_be0fb984",
         "filename": "cv/internal/common/pubsub/pump.go",
         "patchSetId": 7
@@ -126,6 +173,184 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "4c5ffc22_be0fb984",
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122f23a3_2e91997b",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:36:36Z",
+      "side": 1,
+      "message": "it",
+      "range": {
+        "startLine": 71,
+        "startChar": 48,
+        "endLine": 71,
+        "endChar": 49
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964fe3e5_3ddbac76",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:36:36Z",
+      "side": 1,
+      "message": "pedantic nit: limits\n\n(since we don\u0027t guarantee that these many are processed)",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2153f75_ecfdec1a",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:36:36Z",
+      "side": 1,
+      "message": "TBH, I don\u0027t think CV should *wait* at all. There is no requirement to do this.\nWhat we want is to avoid hammering Redis/DS with huge number of concurrent requests. So, batching is useful. Mandatory artificial delay isn\u0027t.\n\nSo, do limit # of dispatcher.Channel\u0027s concurrent Senders, which is what hits Redis/DS. And do set MaxBatchSize very high -- it should be possible to fetch 500 tryjob map entities in a single Redis/DS RPC.",
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26bf6e00_d5be6453",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:36:36Z",
+      "side": 1,
+      "message": "since this param should really be at least senders * MaxBatchSize, why even allow it as configuration option instead of automatically deriving it based on Senders and MaxBatchSize?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 30
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2560868d_f7a34710",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:36:36Z",
+      "side": 1,
+      "message": "nit: batchErrKind",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 13
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a2d344_60f8551d",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:36:36Z",
+      "side": 1,
+      "message": "nit: should be",
+      "range": {
+        "startLine": 109,
+        "startChar": 51,
+        "endLine": 109,
+        "endChar": 59
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5ab92a_f15cec9d",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:36:36Z",
+      "side": 1,
+      "message": "why is this necessary?\n\nfwiw, I don\u0027t think it is.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 3
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54419680_68598d00",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:36:36Z",
+      "side": 1,
+      "message": "nit-nit: to avoid accidental mis-use, i\u0027d name it receiveCtx, since our aim is to limit .Receive() call only and not affect process of items already in the dispatcher.Channel.",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 5
+      },
       "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -302,6 +527,29 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "853ff215_d7f284ce",
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10a8076a_1117185f",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:36:36Z",
+      "side": 1,
+      "message": "since it modifies input, which itself is defined in this very package, better to:\n\nfunc (opts *Options) normalizeOptions(){",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 38
+      },
       "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
