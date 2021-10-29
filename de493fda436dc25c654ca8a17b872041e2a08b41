@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "273a8a9a_85418568",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-29T18:43:11Z",
+      "side": 1,
+      "message": "hm, users can do nothing even if exposing this msg. Sounds good. We can use default one.",
+      "parentUuid": "b4da98a2_c2d3eb63",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 73
+      },
+      "revId": "de493fda436dc25c654ca8a17b872041e2a08b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a04fd301_fc949b9a",
@@ -85,6 +109,30 @@
       "writtenOn": "2021-10-29T18:32:45Z",
       "side": 1,
       "message": "same as above unless we\u0027d like to hide the detail and only display internal error to users.",
+      "range": {
+        "startLine": 1307,
+        "startChar": 13,
+        "endLine": 1308,
+        "endChar": 2
+      },
+      "revId": "de493fda436dc25c654ca8a17b872041e2a08b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba4b028_f732d104",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-10-29T18:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a04fd301_fc949b9a",
       "range": {
         "startLine": 1307,
         "startChar": 13,
