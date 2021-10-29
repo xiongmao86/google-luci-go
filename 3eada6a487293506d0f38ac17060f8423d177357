@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e50a53_b793f7d8",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-29T01:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a318bb4b_026f3dd4",
+      "range": {
+        "startLine": 663,
+        "startChar": 9,
+        "endLine": 663,
+        "endChar": 10
+      },
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6fb2c29_f2ade4f1",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-28T19:34:38Z",
       "side": 1,
       "message": "Do we want to also implement this [1] inside this function - if user reqs or builder configs include an inactive experiment, we need to exclude it and print a warning?\n\n[1] - https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/service_config.pb.go;l\u003d532-546;drc\u003d68271011cfb428f11a8d2217583d622fc72402ad",
+      "range": {
+        "startLine": 667,
+        "startChar": 5,
+        "endLine": 667,
+        "endChar": 19
+      },
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e3bfa9e_1c8a19fa",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-29T01:17:28Z",
+      "side": 1,
+      "message": "Done (ish); I strip out all inactive experiments now, and print a log warning, but we don\u0027t have an effective way to add a warning that will show up on the Build in the UI, unfortunately.",
+      "parentUuid": "b6fb2c29_f2ade4f1",
       "range": {
         "startLine": 667,
         "startChar": 5,
@@ -166,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8917ebc7_22fb4ddd",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-29T01:17:28Z",
+      "side": 1,
+      "message": "Yeah ok; I\u0027ll change this in a followup CL",
+      "parentUuid": "c24d80af_a3a7ecd7",
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7a898e8_906d6b7c",
         "filename": "buildbucket/appengine/rpc/schedule_build.go",
         "patchSetId": 2
@@ -177,6 +243,30 @@
       "writtenOn": "2021-10-28T23:25:53Z",
       "side": 1,
       "message": "Is there a crbug for this? If so, use here and in build.proto, if not, it\u0027s fine.",
+      "range": {
+        "startLine": 1071,
+        "startChar": 10,
+        "endLine": 1071,
+        "endChar": 18
+      },
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26c7250_0ae0d365",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-29T01:17:28Z",
+      "side": 1,
+      "message": "There isn\u0027t one.. but I filed one: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1264659",
+      "parentUuid": "d7a898e8_906d6b7c",
       "range": {
         "startLine": 1071,
         "startChar": 10,
@@ -200,6 +290,30 @@
       "writtenOn": "2021-10-28T23:25:53Z",
       "side": 1,
       "message": "synchronize",
+      "range": {
+        "startLine": 303,
+        "startChar": 10,
+        "endLine": 303,
+        "endChar": 21
+      },
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6494580c_21c53e59",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-29T01:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ade3284_118e3d1f",
       "range": {
         "startLine": 303,
         "startChar": 10,
@@ -241,6 +355,24 @@
       "side": 1,
       "message": "No, read the comment 😊",
       "parentUuid": "5ac834a8_617c9203",
+      "revId": "3eada6a487293506d0f38ac17060f8423d177357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5f20ca_0db842cc",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-29T01:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "320e5a11_64b82c8f",
       "revId": "3eada6a487293506d0f38ac17060f8423d177357",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
