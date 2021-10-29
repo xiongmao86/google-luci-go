@@ -16,6 +16,24 @@
       "message": "Needs a trailing \u0027:\u0027",
       "revId": "cb48a583f966b323267e8bb613c6ab5ae12fce8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef94520_2608b44c",
+        "filename": "cv/internal/run/mode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:24:03Z",
+      "side": 1,
+      "message": "Derp. Time to add a test 😞",
+      "parentUuid": "81555101_fad71dfb",
+      "revId": "cb48a583f966b323267e8bb613c6ab5ae12fce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
