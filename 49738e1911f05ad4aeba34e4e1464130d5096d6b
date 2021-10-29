@@ -242,6 +242,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cca818f_3af1c433",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-29T22:34:03Z",
+      "side": 1,
+      "message": "Actually this is badly named. it is passed to MaxBatchAge.\nThis is the max amount of time the unfilled batch will wait for new messages.\n\nIntended as \u0027Batching should not delay the processing of notifications by more than this amount\u0027\n\nRe the max batch size, I agree bumping it to 500 should be okay.",
+      "parentUuid": "f2153f75_ecfdec1a",
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26bf6e00_d5be6453",
         "filename": "cv/internal/common/pubsub/pump.go",
         "patchSetId": 7
@@ -322,6 +340,30 @@
       "writtenOn": "2021-10-29T20:36:36Z",
       "side": 1,
       "message": "why is this necessary?\n\nfwiw, I don\u0027t think it is.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 3
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f6ea09_a5d4bcc0",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-29T22:34:03Z",
+      "side": 1,
+      "message": "tbh, I don\u0027t know. At some point I added this because tests were getting stuck, and that seemed to help. But I did a lot of fixes afterwards.\n\nI kept it because there is this bit in the dispatcher.Channel.SendFn docco:\n```\n//   * `send` is required, and defines the function to use to process Batches\n//     of data. This function MUST respect `ctx.Done`, or the Channel cannot\n//     drain properly.\n``` \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/sync/dispatcher/channel.go;drc\u003d014511880014b2e97b1d243da0191386874c32d2;l\u003d95",
+      "parentUuid": "7a5ab92a_f15cec9d",
       "range": {
         "startLine": 142,
         "startChar": 0,
@@ -663,6 +705,30 @@
       "side": 1,
       "message": "So, do tests work? \n\nMeta: why not always CQ Dry run post-upload? This gives more confidence to reviewers 😊",
       "parentUuid": "1b8b95b2_47e80e79",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 8
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6738ff10_1fd9d781",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-29T22:34:03Z",
+      "side": 1,
+      "message": "I don\u0027t have that habit yet, especially when I am still defining the approach to take, but I think it\u0027s a good Idea.\n\nTests work locally and on the non-win bots, but not with -race: one of the cron runs is receiving one more notification than it\u0027s expected (as per testclock advancing).\n\nI am tempted to ignore this because it seems it\u0027s about finicky testclock shit. Note that the failure is not about actual races, but just about the context not expiring immediately after advancing the clock.\n\nIDKWTF is wrong with windows, though.",
+      "parentUuid": "b0443720_236b098c",
       "range": {
         "startLine": 227,
         "startChar": 2,
