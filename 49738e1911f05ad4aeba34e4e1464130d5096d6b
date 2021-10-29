@@ -404,6 +404,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e55f08f_3e9a4a51",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:39:48Z",
+      "side": 1,
+      "message": "how about \"PubSub .Receive() failed\" ?😊",
+      "parentUuid": "b29cd939_d4f74055",
+      "range": {
+        "startLine": 169,
+        "startChar": 38,
+        "endLine": 169,
+        "endChar": 45
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6580dda0_32b05a4d",
         "filename": "cv/internal/common/pubsub/pump.go",
         "patchSetId": 7
@@ -486,6 +510,30 @@
       "side": 1,
       "message": "We don\u0027t.\n\nThe message is intended to communicate:\n- X batches with transient errors\n- Y batches with permanent errors",
       "parentUuid": "99821297_1546e096",
+      "range": {
+        "startLine": 172,
+        "startChar": 32,
+        "endLine": 172,
+        "endChar": 34
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e9a8a0_91952a28",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:39:48Z",
+      "side": 1,
+      "message": "maybe \"Processed: X with transient and Y with permanent errors\" ?",
+      "parentUuid": "e40ad5c8_f3397647",
       "range": {
         "startLine": 172,
         "startChar": 32,
@@ -591,6 +639,30 @@
       "side": 1,
       "message": "oops. Done. (leftover from trying to fix tests)",
       "parentUuid": "f4f7545a_5d50bcc3",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 8
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0443720_236b098c",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-29T20:39:48Z",
+      "side": 1,
+      "message": "So, do tests work? \n\nMeta: why not always CQ Dry run post-upload? This gives more confidence to reviewers 😊",
+      "parentUuid": "1b8b95b2_47e80e79",
       "range": {
         "startLine": 227,
         "startChar": 2,
