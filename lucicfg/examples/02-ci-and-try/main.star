@@ -103,7 +103,7 @@ luci.gitiles_poller(
     repo = REPO_URL,
 )
 
-def ci_builder(name, *, os, category, cpu = "x86-64", use_bbagent = True):
+def ci_builder(name, *, os, category, cpu = "x86-64", use_bbagent = True, use_python3 = False):
     """Defines a post-submit builder.
 
     Args:
@@ -116,8 +116,9 @@ def ci_builder(name, *, os, category, cpu = "x86-64", use_bbagent = True):
     recipe_id = "ci_builder"
     if use_bbagent == True:
         recipe_id += "-bbagent"
-    else:
-        recipe_id += "-luciexe"
+
+    if use_python3:
+        recipe_id += "-py3"
 
     luci.builder(
         name = name,
@@ -127,6 +128,7 @@ def ci_builder(name, *, os, category, cpu = "x86-64", use_bbagent = True):
             recipe = "ci_builder",
             cipd_package = RECIPE_BUNDLE,
             use_bbagent = use_bbagent,
+            use_python3 = use_python3,
         ),
         dimensions = {
             "pool": "luci.my-awesome-project.ci",
@@ -158,6 +160,10 @@ ci_builder(
     use_bbagent = False,
 )
 ci_builder("win-64", os = "Windows", cpu = "x86-64", category = "Win|64")
+
+# Here we set use_bbagent = False, to ensure that use_python3 overrides it.
+ci_builder("funky-128", os = "Funkytown", cpu = "leg-128", category = "Funky|128",
+           use_bbagent = False, use_python3 = True)
 
 def try_builder(name, *, os, cpu = "x86-64", use_bbagent = True):
     """Defines a pre-submit builder.
