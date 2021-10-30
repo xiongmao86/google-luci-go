@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec82c299_a20f5da9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-30T03:04:10Z",
+      "side": 1,
+      "message": "PTAL. I will write some unit tests, but I verified it works for real on GAE.",
+      "revId": "e8767008b7b1171816c3fa5150cc3406028cb4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55cdebfa_39120835",
+        "filename": "server/internal/gae/base/api_base.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-30T03:04:10Z",
+      "side": 1,
+      "message": "Guess what happens when one imports both v1 and v2 versions of GAE SDK in the same binary? They try to register identical proto messages and die with panic in init() from protobuf registry \u003e_\u003c",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 36
+      },
+      "revId": "e8767008b7b1171816c3fa5150cc3406028cb4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25b0e65_ae2643ca",
+        "filename": "server/internal/gae/gae.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-30T03:04:10Z",
+      "side": 1,
+      "message": "It is very odd...\n\n\tapiHTTPClient \u003d \u0026http.Client{\n\t\tTransport: \u0026http.Transport{\n\t\t\tProxy:               http.ProxyFromEnvironment,\n\t\t\tDial:                limitDial,\n\t\t\tMaxIdleConns:        1000,\n\t\t\tMaxIdleConnsPerHost: 10000,\n\t\t\tIdleConnTimeout:     90 * time.Second,\n\t\t},\n\t}\n\n\nWhere limitDial limits number of concurrent connections to 100. I don\u0027t understand why MaxIdleConns and MaxIdleConnsPerHost are so high if the total number of connections is artificially limited to 100... I decided not to bother with this for now and deal with it if we see any issues (I don\u0027t think we will with mail API, it\u0027s not like we are sending 100000 emails per second).",
+      "range": {
+        "startLine": 64,
+        "startChar": 47,
+        "endLine": 64,
+        "endChar": 56
+      },
+      "revId": "e8767008b7b1171816c3fa5150cc3406028cb4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64fb964_adabc223",
+        "filename": "server/internal/gae/gae.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-30T03:04:10Z",
+      "side": 1,
+      "message": "lol",
+      "range": {
+        "startLine": 166,
+        "startChar": 32,
+        "endLine": 166,
+        "endChar": 45
+      },
+      "revId": "e8767008b7b1171816c3fa5150cc3406028cb4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
