@@ -59,5 +59,5 @@ type exec struct{}
 
 // GetCapabilities returns the fake capabilities.
 func (c *exec) GetCapabilities(ctx context.Context, req *regrpc.GetCapabilitiesRequest) (res *regrpc.ServerCapabilities, err error) {
-	return &regrpc.ServerCapabilities{}, nil
+	return (&fakes.Exec{}).GetCapabilities(ctx, req)
 }
