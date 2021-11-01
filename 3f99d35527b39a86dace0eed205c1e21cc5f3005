@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ec24bb_50aa45d7",
+        "filename": "auth_service/impl/authdb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-11-01T22:33:44Z",
+      "side": 1,
+      "message": "I\u0027m confused on when this could happen? Could you provide an example.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "3f99d35527b39a86dace0eed205c1e21cc5f3005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e384b744_43b8ae49",
+        "filename": "auth_service/impl/authdb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-11-01T22:33:44Z",
+      "side": 1,
+      "message": "So if this was happening, would the refresh request just be timing out? Would there be any way to tell what is causing it to timeout ? Or would it just try again after cancelling the context?",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 3
+      },
+      "revId": "3f99d35527b39a86dace0eed205c1e21cc5f3005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
