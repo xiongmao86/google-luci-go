@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4ebcd2_2151d34c",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-11-01T20:02:10Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of specifying the kind multiple times? Here and in the struct definition. Is it just for clarity?",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 28
+      },
+      "revId": "1e851cd84e6689ee08105971362e10f70290094a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac0e85ab_8653816d",
+        "filename": "auth_service/impl/model/snapshot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-11-01T20:02:10Z",
+      "side": 1,
+      "message": "Would this context be a child of the context originally passed in to TakeSnapshot or is it the same context?",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "1e851cd84e6689ee08105971362e10f70290094a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180165eb_ed76a263",
+        "filename": "auth_service/impl/model/snapshot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-11-01T20:02:10Z",
+      "side": 1,
+      "message": "Are these all considered their own individual suboperations of the trace declared on line 45 or is the whole datastore.RunInTransaction the suboperation of the trace?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "1e851cd84e6689ee08105971362e10f70290094a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
