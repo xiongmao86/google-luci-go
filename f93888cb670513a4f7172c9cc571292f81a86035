@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8f66eb4_fedafdf2",
+        "filename": "milo/buildsource/buildbucket/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-01T00:02:48Z",
+      "side": 1,
+      "message": "maybe add a TODO statement link to this bug.\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d1099036",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 58
+      },
+      "revId": "f93888cb670513a4f7172c9cc571292f81a86035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
