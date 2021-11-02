@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "709d6c41_2e49e064",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-02T22:18:35Z",
+      "side": 1,
+      "message": "To simplify ShouldResemble checks in tests. Some datastore calls populate Kind based on the defaults, some don\u0027t. By populating it explicitly, we make sure it is always present, no matter how the entity was fetched.",
+      "parentUuid": "5c4ebcd2_2151d34c",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 28
+      },
+      "revId": "1e851cd84e6689ee08105971362e10f70290094a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac0e85ab_8653816d",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b1b7d1_ac977396",
+        "filename": "auth_service/impl/model/snapshot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-02T22:18:35Z",
+      "side": 1,
+      "message": "It is a child context. https://pkg.go.dev/golang.org/x/sync/errgroup#WithContext",
+      "parentUuid": "ac0e85ab_8653816d",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "1e851cd84e6689ee08105971362e10f70290094a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "180165eb_ed76a263",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-01T20:02:10Z",
       "side": 1,
       "message": "Are these all considered their own individual suboperations of the trace declared on line 45 or is the whole datastore.RunInTransaction the suboperation of the trace?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "1e851cd84e6689ee08105971362e10f70290094a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bc9482_d50aa4ac",
+        "filename": "auth_service/impl/model/snapshot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-02T22:18:35Z",
+      "side": 1,
+      "message": "Datastore RPC calls open new spans internally, these spans would end up as child spans of the span above (information about the current span lives in the context).",
+      "parentUuid": "180165eb_ed76a263",
       "range": {
         "startLine": 62,
         "startChar": 0,
