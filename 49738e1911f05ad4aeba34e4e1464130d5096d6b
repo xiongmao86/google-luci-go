@@ -779,6 +779,30 @@
       },
       "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "796c7541_798839cb",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-02T12:09:31Z",
+      "side": 1,
+      "message": "The failing \"-race\" is definitely 1+ bug in either test or your code.\n\nBut, the failing test on linux looks like there are no outstanding messages left. Try emitting the debug log line every time sub.Receive() callback is called. We should rule out first that possibility that in 10s, sub.Receive actually gives you 11 messages.\nAlso, try debug-logging in the test of what the receiveAvailable returns.",
+      "parentUuid": "6738ff10_1fd9d781",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 8
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
