@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3f7c4a_059cb946",
+        "filename": "auth_service/impl/authdb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-02T22:25:36Z",
+      "side": 1,
+      "message": "When a service is handling two incoming requests concurrently (\"a\" and \"b\"), they both would at some point call GetAuthDB. Then:\n\n\"a\": sees a.cache is nil on line 55\n\"b\": sees a.cache is nil on line 55\n\"a\": reaches the lock on line 70\n\"b\": reaches the lock on line 70\n\"a\": takes the lock\n\"b\": gets blocked on the lock since \"a\" has it\n\"a\": still sees a.cache is nil on line 75\n\"a\": makes a snapshot and populates a.cache\n\"a\": releases the lock\n\"b\": takes the lock since it is open now\n\"b\": sees a.cache is already populated, realizes it doesn\u0027t need to do anything\n\"b\": releases the lock",
+      "parentUuid": "21ec24bb_50aa45d7",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "3f99d35527b39a86dace0eed205c1e21cc5f3005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e384b744_43b8ae49",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-01T22:33:44Z",
       "side": 1,
       "message": "So if this was happening, would the refresh request just be timing out? Would there be any way to tell what is causing it to timeout ? Or would it just try again after cancelling the context?",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 3
+      },
+      "revId": "3f99d35527b39a86dace0eed205c1e21cc5f3005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db13de11_9115cbea",
+        "filename": "auth_service/impl/authdb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-02T22:25:36Z",
+      "side": 1,
+      "message": "This is not about timeouts. It is basically a time.Sleep(30*time.Second), except it is interrupted when the context is canceled. So RefreshPeriodically executes GetAuthDB each 30 sec until the context is canceled (which happens when the server is shutting down).",
+      "parentUuid": "e384b744_43b8ae49",
       "range": {
         "startLine": 103,
         "startChar": 1,
