@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95f9a952_bbb4f087",
+        "filename": "lucicfg/examples/02-ci-and-try/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-02T19:11:27Z",
+      "side": 1,
+      "message": "It needs to build lucicfg binary for that. During the development it is more convenient if \"go generate\" works even if the lucicfg code is in non-buildable state.",
+      "parentUuid": "4b0adaf6_15d781a9",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 51
+      },
+      "revId": "3d8e75bbd6af5a093c61336d2587c0301ed8d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf2efdf3_f84f7e34",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/executable.star",
         "patchSetId": 3

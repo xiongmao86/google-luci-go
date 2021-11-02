@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e1a895_6d0f2af2",
+        "filename": "lucicfg/examples/02-ci-and-try/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-02T19:11:27Z",
+      "side": 1,
+      "message": "Actually this should be in test cases, not in an example file.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 74
+      },
+      "revId": "e577ebe3d6350b3b258bdcf62a1165d9616b694b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
