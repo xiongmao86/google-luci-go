@@ -16,6 +16,24 @@
       "message": "why not use fakes.Exec here?",
       "revId": "103c54beb84a6e3ab7782eb73cb5f7b1a2af72f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a2fa40_339e18ed",
+        "filename": "tools/cmd/fakecas/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-02T08:21:11Z",
+      "side": 1,
+      "message": "Updated.\n\nI just didn\u0027t want to have dependencies unnecessarily as it just needs GetCapabilities.",
+      "parentUuid": "aff95888_4d8e2fa7",
+      "revId": "103c54beb84a6e3ab7782eb73cb5f7b1a2af72f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
