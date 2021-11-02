@@ -260,6 +260,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71d07da3_b5fb2b7e",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-02T11:38:26Z",
+      "side": 1,
+      "message": "Agree about bad naming, but I still don\u0027t think CV should introduce any unnecessary delay here.",
+      "parentUuid": "8cca818f_3af1c433",
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26bf6e00_d5be6453",
         "filename": "cv/internal/common/pubsub/pump.go",
         "patchSetId": 7
@@ -364,6 +382,30 @@
       "side": 1,
       "message": "tbh, I don\u0027t know. At some point I added this because tests were getting stuck, and that seemed to help. But I did a lot of fixes afterwards.\n\nI kept it because there is this bit in the dispatcher.Channel.SendFn docco:\n```\n//   * `send` is required, and defines the function to use to process Batches\n//     of data. This function MUST respect `ctx.Done`, or the Channel cannot\n//     drain properly.\n``` \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/sync/dispatcher/channel.go;drc\u003d014511880014b2e97b1d243da0191386874c32d2;l\u003d95",
       "parentUuid": "7a5ab92a_f15cec9d",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 3
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca0e77e_76473f66",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-02T11:38:26Z",
+      "side": 1,
+      "message": "Please remove. In my practice, it\u0027s almost always bad idea to add this -- at best this papers over issues in test, but it ~almost never resolves them. Thus, whenever I see this in code review, I usually flag it.\n\nEither the *entire* function respects context lifetime OR it doesn\u0027t.\nIf pbp.onBatch doesn\u0027t respect the lifetime, THEN adding a check in the beginning only reduces the window in which the lifetime isn\u0027t respected, but doesn\u0027t eliminate the problem.",
+      "parentUuid": "10f6ea09_a5d4bcc0",
       "range": {
         "startLine": 142,
         "startChar": 0,
