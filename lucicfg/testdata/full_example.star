@@ -101,6 +101,7 @@ luci.builder(
     executable = luci.recipe(
         name = "main/recipe",
         cipd_package = "recipe/bundles/main",
+        use_python3 = True,
     ),
     triggered_by = ["main-poller"],
     triggers = [
@@ -287,6 +288,7 @@ luci.builder(
     executable = luci.recipe(
         name = "inline/recipe",
         cipd_package = "recipe/bundles/inline",
+        use_bbagent = True,
     ),
     service_account = "builder@example.com",
     triggers = [
