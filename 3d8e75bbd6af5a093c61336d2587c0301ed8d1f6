@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf19d609_b8a2889e",
+        "filename": "lucicfg/examples/02-ci-and-try/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-02T19:17:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95f9a952_bbb4f087",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 51
+      },
+      "revId": "3d8e75bbd6af5a093c61336d2587c0301ed8d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf2efdf3_f84f7e34",
