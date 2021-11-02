@@ -16,6 +16,24 @@
       "message": "since this is an example, I just made everything bbagent w/ python3",
       "revId": "946e90610947ee7717fcb58f0af8d5df234d1b93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb773db4_3a3b92bb",
+        "filename": "lucicfg/examples/02-ci-and-try/main.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-02T20:11:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1926cfc7_a4befee4",
+      "revId": "946e90610947ee7717fcb58f0af8d5df234d1b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
