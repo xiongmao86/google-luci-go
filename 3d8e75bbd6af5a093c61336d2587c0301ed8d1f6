@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b0adaf6_15d781a9",
+        "filename": "lucicfg/examples/02-ci-and-try/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-02T19:01:09Z",
+      "side": 1,
+      "message": "Done (but why doesn\u0027t `go generate` do this? Should I add it?)",
+      "parentUuid": "ee500e4a_bb240887",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 51
+      },
+      "revId": "3d8e75bbd6af5a093c61336d2587c0301ed8d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf2efdf3_f84f7e34",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/executable.star",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-02T18:54:25Z",
       "side": 1,
       "message": "This will not work as you expect. Change the default value for kwarg to None and change `required \u003d False`. Then it will correctly pick up ctx.defaults.use_python3.get() when use_python3 kwarg is absent.\n\nOtherwise it will just use False as if it was passed explicitly ignoring ctx.defaults.use_python3.get() (it has no way of knowing if it was or if it is the default kwarg value).\n\nAlso consider adding a test to https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/testdata/misc/rule_defaults.star",
+      "range": {
+        "startLine": 194,
+        "startChar": 8,
+        "endLine": 195,
+        "endChar": 48
+      },
+      "revId": "3d8e75bbd6af5a093c61336d2587c0301ed8d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd05eec_a053c2f2",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/executable.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-02T19:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf2efdf3_f84f7e34",
       "range": {
         "startLine": 194,
         "startChar": 8,
