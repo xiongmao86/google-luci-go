@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "435cffb8_224bc2e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-02T12:06:09Z",
+      "side": 1,
+      "message": "I\u0027ve reviewed the test. I am glad my suggestion was useful 😊",
+      "revId": "2656863bf8df3305c032cf106a2dfa6530e86f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961574e6_72a2815c",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-02T12:06:09Z",
+      "side": 1,
+      "message": "defer close(processed)",
+      "revId": "2656863bf8df3305c032cf106a2dfa6530e86f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84e1918_19dfaa1e",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-02T12:06:09Z",
+      "side": 1,
+      "message": "nit: batchErrChan",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 33
+      },
+      "revId": "2656863bf8df3305c032cf106a2dfa6530e86f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0195355_56aebc09",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-02T12:06:09Z",
+      "side": 1,
+      "message": "defer close(batchErr)",
+      "revId": "2656863bf8df3305c032cf106a2dfa6530e86f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b86f05_82545122",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-02T12:06:09Z",
+      "side": 1,
+      "message": "simpler: just pass the string(msg.Data) into the channel and simplify receiveAvailable, too.",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 20
+      },
+      "revId": "2656863bf8df3305c032cf106a2dfa6530e86f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c684a1e6_f49642b6",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-02T12:06:09Z",
+      "side": 1,
+      "message": "n",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "2656863bf8df3305c032cf106a2dfa6530e86f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6721bddb_20565ff8",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-02T12:06:09Z",
+      "side": 1,
+      "message": "consider %03d s.t. it lexicographic sort is same as by integers, so long as n \u003c 1000",
+      "range": {
+        "startLine": 96,
+        "startChar": 30,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "2656863bf8df3305c032cf106a2dfa6530e86f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f794a0aa_225e88dd",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-02T12:06:09Z",
+      "side": 1,
+      "message": "this is really bad, as it uses sys clock and literally blocks test for 0.1s of wall clock time.\n\nPlease delete",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "2656863bf8df3305c032cf106a2dfa6530e86f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e48fdc6_0e446543",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-02T12:06:09Z",
+      "side": 1,
+      "message": "nit: i\u0027d name it\n  expectedRetries :\u003d 0\n\ns.t. resulting L172 is\n  So(len(received3), ShouldEqual, 1+expectedRetries)",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 13
+      },
+      "revId": "2656863bf8df3305c032cf106a2dfa6530e86f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31a48e3_4788d970",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-02T12:06:09Z",
+      "side": 1,
+      "message": "How do you know how many messages would be re-delivered?\nThere might have been batch of size between 1 and 10, depending on which on luck.\n\nEither record actually happened batch size in ProcessBatch(), or IMO better make ProcessBatch always ACK all but 1 message. This way, we know that at most 1 message can be NACKed by the Pump.",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 18
+      },
+      "revId": "2656863bf8df3305c032cf106a2dfa6530e86f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
