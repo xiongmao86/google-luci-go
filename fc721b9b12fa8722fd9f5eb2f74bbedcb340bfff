@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ffea63d_023a54d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-02T02:29:26Z",
+      "side": 1,
+      "message": "This should finally fix the parsing error.\nI manually tested it against all builder IDs in project configs that reported the parsing error and they all matched.\n\n",
+      "revId": "fc721b9b12fa8722fd9f5eb2f74bbedcb340bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
