@@ -16,6 +16,24 @@
       "message": "LGTM % verify that this hack still works:\nhttps://chrome-internal.googlesource.com/chromeos/infra/config/+/aae8b8910e4eb9ed92cad12cb43ebb0730ac55bc/cq/main.star#277",
       "revId": "4ab8eeb659b67757727ea417dbb404235057674b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5fa59d5_52dd915f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-03T23:41:55Z",
+      "side": 1,
+      "message": "generated fine locally so I assume the hack works:)",
+      "parentUuid": "62f6c79b_6dc9c395",
+      "revId": "4ab8eeb659b67757727ea417dbb404235057674b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
