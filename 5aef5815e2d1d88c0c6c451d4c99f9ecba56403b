@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebc710f_c0f0d1c2",
+        "filename": "cv/internal/acls/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-03T23:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18b73ae1_08848bd4",
+      "revId": "5aef5815e2d1d88c0c6c451d4c99f9ecba56403b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a353080f_49914a6e",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec03c8a_40b3cf5a",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-03T23:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a353080f_49914a6e",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 172,
+        "endChar": 22
+      },
+      "revId": "5aef5815e2d1d88c0c6c451d4c99f9ecba56403b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cabb2725_f1502650",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-11-03T19:03:39Z",
       "side": 1,
       "message": "LoadRun*s*",
+      "range": {
+        "startLine": 178,
+        "startChar": 36,
+        "endLine": 178,
+        "endChar": 43
+      },
+      "revId": "5aef5815e2d1d88c0c6c451d4c99f9ecba56403b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7a3f16_cdf32209",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-03T23:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cabb2725_f1502650",
       "range": {
         "startLine": 178,
         "startChar": 36,
