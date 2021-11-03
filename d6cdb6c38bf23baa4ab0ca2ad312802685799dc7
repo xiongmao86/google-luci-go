@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dee2a00_f998c012",
+        "filename": "server/mailer/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-03T00:23:46Z",
+      "side": 1,
+      "message": "This matches how we approach errors when using GAE v1 SDK.",
+      "range": {
+        "startLine": 216,
+        "startChar": 55,
+        "endLine": 217,
+        "endChar": 13
+      },
+      "revId": "d6cdb6c38bf23baa4ab0ca2ad312802685799dc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
