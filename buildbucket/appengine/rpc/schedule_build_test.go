@@ -21,6 +21,7 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -5876,6 +5877,97 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				}
 				So(validateSchedule(req, nil), ShouldErrLike, "unknown experiment has reserved prefix")
+			})
+		})
+	})
+
+	Convey("setInfraAgent", t, func() {
+		Convey("basic", func() {
+			b := &pb.Build{
+				Builder: &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				},
+				Canary: true,
+				Exe: &pb.Executable{
+					CipdPackage: "exe",
+					CipdVersion: "exe-version",
+				},
+				Infra: &pb.BuildInfra{
+					Bbagent: &pb.BuildInfra_BBAgent{
+						Input: &pb.BuildInfra_BBAgent_Input{
+							CipdPackages: []*pb.BuildInfra_BBAgent_Input_CIPDPackage{
+								{
+									Name:    "bbagent",
+									Path:    ".",
+									Version: "canary-version",
+								},
+								{
+									Name:    "kitchen",
+									Path:    ".",
+									Version: "canary-version",
+								},
+								{
+									Name:    "infra/tools/luci/vpython/${platform}",
+									Path:    "cipd_bin_packages",
+									Version: "canary-version",
+								},
+								{
+									Name:    "exe",
+									Path:    "kitchen-checkout",
+									Version: "exe-version",
+								},
+							},
+						},
+					},
+					Buildbucket: &pb.BuildInfra_Buildbucket{},
+				},
+			}
+			setInfraAgent(b)
+			So(b.Infra.Buildbucket.Agent, ShouldResembleProto, &pb.BuildInfra_Buildbucket_Agent{
+				Input: &pb.BuildInfra_Buildbucket_Agent_Input{
+					Data: map[string]*pb.InputDataRef{
+						".": {
+							DataType: &pb.InputDataRef_Cipd{
+								Cipd: &pb.InputDataRef_CIPD{
+									Server: chromeinfra.CIPDServiceURL,
+									Specs: []*pb.InputDataRef_CIPD_PkgSpec{
+										{Package: "bbagent", Version: "canary-version"},
+										{Package: "kitchen", Version: "canary-version"},
+									},
+								},
+							},
+							OnPath:  []string{},
+							Purpose: pb.InputDataRef_PURPOSE_UNSPECIFIED,
+						},
+						"cipd_bin_packages": {
+							DataType: &pb.InputDataRef_Cipd{
+								Cipd: &pb.InputDataRef_CIPD{
+									Server: chromeinfra.CIPDServiceURL,
+									Specs: []*pb.InputDataRef_CIPD_PkgSpec{
+										{Package: "infra/tools/luci/vpython/${platform}", Version: "canary-version"},
+									},
+								},
+							},
+							OnPath:  []string{},
+							Purpose: pb.InputDataRef_PURPOSE_UNSPECIFIED,
+						},
+						"kitchen-checkout": {
+							DataType: &pb.InputDataRef_Cipd{
+								Cipd: &pb.InputDataRef_CIPD{
+									Server: chromeinfra.CIPDServiceURL,
+									Specs: []*pb.InputDataRef_CIPD_PkgSpec{
+										{Package: "exe", Version: "exe-version"},
+									},
+								},
+							},
+							OnPath:  []string{},
+							Purpose: pb.InputDataRef_PURPOSE_UNSPECIFIED,
+						},
+					},
+				},
+				Output: &pb.BuildInfra_Buildbucket_Agent_Output{},
 			})
 		})
 	})
