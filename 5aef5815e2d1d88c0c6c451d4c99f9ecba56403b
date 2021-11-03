@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "239324c4_a1bd3fbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-03T19:03:39Z",
+      "side": 1,
+      "message": "lgtm % naming nits.",
+      "revId": "5aef5815e2d1d88c0c6c451d4c99f9ecba56403b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b73ae1_08848bd4",
+        "filename": "cv/internal/acls/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-03T19:03:39Z",
+      "side": 1,
+      "message": "nit: separate block.",
+      "revId": "5aef5815e2d1d88c0c6c451d4c99f9ecba56403b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a353080f_49914a6e",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-03T19:03:39Z",
+      "side": 1,
+      "message": "naming nit: QueryProjectChecker sounds misleading because we don\u0027t query project, we query runs here even though I know what you mean is actually query runs that belongs to a specific project. WDYT of naming it as `ProjectAwareLoadRunChecker` or just `ProjectAwareChecker`?",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 172,
+        "endChar": 22
+      },
+      "revId": "5aef5815e2d1d88c0c6c451d4c99f9ecba56403b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cabb2725_f1502650",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-03T19:03:39Z",
+      "side": 1,
+      "message": "LoadRun*s*",
+      "range": {
+        "startLine": 178,
+        "startChar": 36,
+        "endLine": 178,
+        "endChar": 43
+      },
+      "revId": "5aef5815e2d1d88c0c6c451d4c99f9ecba56403b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cbc0347_1ff71d32",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-03T19:03:39Z",
+      "side": 1,
+      "message": "Actually, not true for RecentQueryBuilder since we filter by checking the grpc code.",
+      "revId": "5aef5815e2d1d88c0c6c451d4c99f9ecba56403b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b7c5eb_4f4bd374",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-03T19:03:39Z",
+      "side": 1,
+      "message": "technically, it\u0027s BeforeRunsQuery.",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 19
+      },
+      "revId": "5aef5815e2d1d88c0c6c451d4c99f9ecba56403b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
