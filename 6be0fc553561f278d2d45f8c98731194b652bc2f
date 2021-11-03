@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ec2d1a_d8c1486e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-03T06:22:27Z",
+      "side": 1,
+      "message": "Some information about what this is going to be used for would be good to have in the commit message.",
+      "revId": "6be0fc553561f278d2d45f8c98731194b652bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
