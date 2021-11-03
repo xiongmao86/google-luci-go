@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c53e9383_520ca516",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-03T07:39:16Z",
+      "side": 1,
+      "message": "Actually, I think this field should be removed from Build.Infra.BBAgent.Input.CIPDPackage proto. Every CIPD package has the same host/server info. We\u0027re populate duplicate info. bbagent should be able to know which cipd server to fetch even without this field.\n\nWDYT @smut and @iannucci",
+      "range": {
+        "startLine": 503,
+        "startChar": 2,
+        "endLine": 503,
+        "endChar": 8
+      },
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd33f18_b5539da3",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-03T07:39:16Z",
+      "side": 1,
+      "message": "AFAIK, This is a substitute of `env_prefixes` in swarming side. And it\u0027s only known on Swarming side when creating a new task. Maybe UpdateBuildTask/UpdateBuild should update this field?",
+      "range": {
+        "startLine": 1039,
+        "startChar": 25,
+        "endLine": 1039,
+        "endChar": 88
+      },
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47cdf53f_168579bf",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-03T07:39:16Z",
+      "side": 1,
+      "message": "Copy-paste from the design doc. But actually, I think this is a duplicate. It\u0027s already stored in Agent.Input and Agent.Output. Should we remove this, @iannucci?",
+      "range": {
+        "startLine": 434,
+        "startChar": 3,
+        "endLine": 434,
+        "endChar": 49
+      },
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
