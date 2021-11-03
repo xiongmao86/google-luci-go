@@ -16,6 +16,24 @@
       "message": "Some information about what this is going to be used for would be good to have in the commit message.",
       "revId": "6be0fc553561f278d2d45f8c98731194b652bc2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475aef95_f62c9fed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-03T23:25:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46ec2d1a_d8c1486e",
+      "revId": "6be0fc553561f278d2d45f8c98731194b652bc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
