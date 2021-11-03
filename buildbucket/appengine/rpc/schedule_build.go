@@ -41,6 +41,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/server/auth"
 
 	bb "go.chromium.org/luci/buildbucket"
@@ -488,20 +489,22 @@ func setCIPDPackages(build *pb.Build, globalCfg *pb.SettingsCfg) {
 	}
 
 	// BBAgent + Kitchen + Exe + UserPackages.
-	// TODO(crbug/1042991): Set CIPD hostname for all packages.
 	packages := make([]*pb.BuildInfra_BBAgent_Input_CIPDPackage, 0, 3+len(globalCfg.Swarming.GetUserPackages()))
 	packages = append(packages, &pb.BuildInfra_BBAgent_Input_CIPDPackage{
 		Name:    globalCfg.Swarming.BbagentPackage.PackageName,
 		Path:    ".",
 		Version: getVersion(globalCfg.Swarming.BbagentPackage, build),
+		Server:  chromeinfra.CIPDServiceURL,
 	}, &pb.BuildInfra_BBAgent_Input_CIPDPackage{
 		Name:    globalCfg.Swarming.KitchenPackage.PackageName,
 		Path:    ".",
 		Version: getVersion(globalCfg.Swarming.KitchenPackage, build),
+		Server:  chromeinfra.CIPDServiceURL,
 	}, &pb.BuildInfra_BBAgent_Input_CIPDPackage{
 		Name:    build.Exe.CipdPackage,
 		Path:    "kitchen-checkout",
 		Version: build.Exe.CipdVersion,
+		Server:  chromeinfra.CIPDServiceURL,
 	})
 
 	id := protoutil.FormatBuilderID(build.Builder)
@@ -517,6 +520,7 @@ func setCIPDPackages(build *pb.Build, globalCfg *pb.SettingsCfg) {
 			Name:    p.PackageName,
 			Path:    path,
 			Version: getVersion(p, build),
+			Server:  chromeinfra.CIPDServiceURL,
 		})
 	}
 	sort.Slice(packages, func(i, j int) bool {
@@ -732,8 +736,9 @@ func setInfra(req *pb.ScheduleBuildRequest, cfg *pb.Builder, build *pb.Build, gl
 			PayloadPath:            "kitchen-checkout",
 		},
 		Buildbucket: &pb.BuildInfra_Buildbucket{
-			RequestedDimensions: req.GetDimensions(),
-			RequestedProperties: req.GetProperties(),
+			RequestedDimensions:    req.GetDimensions(),
+			RequestedProperties:    req.GetProperties(),
+			KnownPublicGerritHosts: globalCfg.GetKnownPublicGerritHosts(),
 		},
 		Logdog: &pb.BuildInfra_LogDog{
 			Hostname: globalCfg.GetLogdog().GetHostname(),
@@ -945,8 +950,38 @@ func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest,
 	setTimeouts(req, cfg, b)
 	setExperiments(ctx, req, cfg, b) // Requires setExecutable, setInfra, setInput.
 	setCIPDPackages(b, globalCfg)    // Requires setExecutable, setInfra, setExperiments.
-
+	setInfraAgent(b)                 // Requires setInfra, setCIPDPackages
 	return b
+}
+
+func setInfraAgent(build *pb.Build) {
+	inputData := make(map[string]*pb.InputDataRef)
+	for _, pkg := range build.Infra.Bbagent.Input.CipdPackages {
+		if _, ok := inputData[pkg.Path]; !ok {
+			inputData[pkg.Path] = &pb.InputDataRef{
+				DataType: &pb.InputDataRef_Cipd{
+					Cipd: &pb.InputDataRef_CIPD{
+						Server: chromeinfra.CIPDServiceURL,
+						Specs:  []*pb.InputDataRef_CIPD_PkgSpec{},
+					},
+				},
+				OnPath:  []string{}, // can only be determined when TaskBackend prepare the task env.
+				Purpose: pb.InputDataRef_PURPOSE_UNSPECIFIED,
+			}
+		}
+
+		inputData[pkg.Path].GetCipd().Specs = append(inputData[pkg.Path].GetCipd().Specs, &pb.InputDataRef_CIPD_PkgSpec{
+			Package: pkg.Name,
+			Version: pkg.Version,
+		})
+	}
+
+	build.Infra.Buildbucket.Agent = &pb.BuildInfra_Buildbucket_Agent{
+		Input: &pb.BuildInfra_Buildbucket_Agent_Input{
+			Data: inputData,
+		},
+		Output: &pb.BuildInfra_Buildbucket_Agent_Output{},
+	}
 }
 
 // setExperimentsFromProto sets experiments in the model (see model/build.go).
