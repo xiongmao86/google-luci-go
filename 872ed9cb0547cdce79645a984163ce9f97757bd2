@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acab9ee6_6fced8e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-04T02:45:03Z",
+      "side": 1,
+      "message": "I left another comment on the design doc itself since this proto structuring seems unnecessarily complex to me.\n\nhttps://docs.google.com/document/d/15Xr-tWunCFOylQFzHXByR2c2ppkTlHR3mATeGLGDvhI/edit?disco\u003dAAAAOMvyomU",
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c53e9383_520ca516",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Encapsulation-wise, cipd package names are only meaningful in the context of a CIPD server. It happens to be the case that we only have one primary CIPD registry today, but there\u0027s no intrinsic reason for why this must be true (in fact, these service URLs should come from settings.cfg, not from `chromeinfra.CIPDServiceURL`).\n\nHowever, it\u0027s currently the case that these are implicitly specified; we won\u0027t be in a worse state if we continue to implicitly specify them (but imo it\u0027s still not a good state)",
       "parentUuid": "c53e9383_520ca516",
+      "range": {
+        "startLine": 503,
+        "startChar": 2,
+        "endLine": 503,
+        "endChar": 8
+      },
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ce4a0f_cc3ee880",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-04T02:45:03Z",
+      "side": 1,
+      "message": "I agree that Buildbucket should be getting this info and including it here. It should be possible to schedule a build and tell it to fetch CIPD packages from an arbitrary CIPD server, even different packages from different servers. At the very least we already have a second instance, a dev server.\n\nSo I think this value needs to be derived from a global default (from settings, not chromeinfra.CIPDServiceURL), which can be overridden by builder configs, which can be overridden by values in the ScheduleBuild request.",
+      "parentUuid": "b25601bc_a31d4a66",
       "range": {
         "startLine": 503,
         "startChar": 2,
@@ -91,6 +132,40 @@
         "endLine": 1039,
         "endChar": 88
       },
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bde6da2_47385951",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-04T02:45:03Z",
+      "side": 1,
+      "message": "True (capitalization).",
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28224d65_696b1fe0",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-04T02:45:03Z",
+      "side": 1,
+      "message": "Maybe remove this comment here and clarify at the comment for \"resolved_data\". Here \"Input data\" has no meaning.",
       "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
