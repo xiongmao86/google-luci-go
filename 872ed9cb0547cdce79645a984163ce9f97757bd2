@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b25601bc_a31d4a66",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-04T00:34:24Z",
+      "side": 1,
+      "message": "Encapsulation-wise, cipd package names are only meaningful in the context of a CIPD server. It happens to be the case that we only have one primary CIPD registry today, but there\u0027s no intrinsic reason for why this must be true (in fact, these service URLs should come from settings.cfg, not from `chromeinfra.CIPDServiceURL`).\n\nHowever, it\u0027s currently the case that these are implicitly specified; we won\u0027t be in a worse state if we continue to implicitly specify them (but imo it\u0027s still not a good state)",
+      "parentUuid": "c53e9383_520ca516",
+      "range": {
+        "startLine": 503,
+        "startChar": 2,
+        "endLine": 503,
+        "endChar": 8
+      },
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cd33f18_b5539da3",
         "filename": "buildbucket/appengine/rpc/schedule_build.go",
         "patchSetId": 5
@@ -84,6 +108,30 @@
       "writtenOn": "2021-11-03T07:39:16Z",
       "side": 1,
       "message": "Copy-paste from the design doc. But actually, I think this is a duplicate. It\u0027s already stored in Agent.Input and Agent.Output. Should we remove this, @iannucci?",
+      "range": {
+        "startLine": 434,
+        "startChar": 3,
+        "endLine": 434,
+        "endChar": 49
+      },
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b8127f_9ff50fac",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-04T00:34:24Z",
+      "side": 1,
+      "message": "How is this duplicated?",
+      "parentUuid": "47cdf53f_168579bf",
       "range": {
         "startLine": 434,
         "startChar": 3,
