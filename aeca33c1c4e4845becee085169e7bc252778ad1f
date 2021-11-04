@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bb57cd_eeb46285",
+        "filename": "led/job/job.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-04T00:23:33Z",
+      "side": 1,
+      "message": "is this a boolean or it can also have \"don\u0027t care\" state? If the latter, then the previous code handled it, but new code doesn\u0027t.",
+      "range": {
+        "startLine": 367,
+        "startChar": 15,
+        "endLine": 367,
+        "endChar": 23
+      },
+      "revId": "aeca33c1c4e4845becee085169e7bc252778ad1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
