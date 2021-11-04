@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd0eccea_310a33f8",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-04T00:21:29Z",
+      "side": 1,
+      "message": "uh, `env_prefixes` is set in BB not in swarming side. Just found a counterpart in Python bb backend code - https://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/swarming.py;l\u003d289;drc\u003dc843725df4f9cd5e1e9aa3b90cb24e62bbf09e1b. \n\nWill refer to that and update the CL",
+      "parentUuid": "8cd33f18_b5539da3",
+      "range": {
+        "startLine": 1039,
+        "startChar": 25,
+        "endLine": 1039,
+        "endChar": 88
+      },
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47cdf53f_168579bf",
