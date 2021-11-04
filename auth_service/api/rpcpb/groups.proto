@@ -30,6 +30,11 @@ service Groups {
 
   // GetGroup returns information about an individual group, given the name.
   rpc GetGroup(GetGroupRequest) returns (AuthGroup);
+
+  // GetGraph
+  //
+  // TODO: change this to be a different request type that takes name or group
+  rpc GetGraph(GetGroupRequest) returns (GroupGraph);
 }
 
 // ListGroupsResponse is all the groups listed in LUCI Auth Service.
@@ -53,4 +58,24 @@ message AuthGroup {
   string owners = 6;            // e.g: "administrators"
   google.protobuf.Timestamp created_ts = 7;  // e.g: "1972-01-01T10:00:20.021Z"
   string created_by = 8;                     // e.g: "user:test@example.com"
+}
+
+message GroupGraph {
+  repeated Node nodes = 1;
+
+  map<string, uint32> nodesbyname = 2;  // Not sure if this is necessary...
+}
+
+message Node {
+  // This node's Group.
+  AuthGroup group = 1;  // e.g: "example-commit-group"
+
+  // Indexes of nested node's to this node.
+  repeated uint32 nested = 2;  // e.g: [32, 1, 50]
+
+  // Indexes of parent node's to this node.
+  repeated uint32 parents = 3;  // e.g: [65, 22]
+
+  // This node's index within graph.
+  uint32 index = 4;  // e.g. 403
 }

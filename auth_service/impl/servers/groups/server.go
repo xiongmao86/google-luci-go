@@ -61,3 +61,16 @@ func (*Server) GetGroup(ctx context.Context, request *rpcpb.GetGroupRequest) (*r
 		return nil, status.Errorf(codes.Internal, "failed to fetch group %q: %s", request.Name, err)
 	}
 }
+
+func (*Server) GetGraph(ctx context.Context, request *rpcpb.GetGroupRequest) (*rpcpb.GroupGraph, error) {
+	groups, err := model.GetAllAuthGroups(ctx)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to fetch groups: %s", err)
+	}
+	switch graph, err := model.Build(groups); {
+	case err == nil:
+		return graph.ToProto(), nil
+	default:
+		return nil, status.Errorf(codes.Internal, "failed to build group graph")
+	}
+}

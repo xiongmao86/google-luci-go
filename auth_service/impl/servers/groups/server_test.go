@@ -190,4 +190,108 @@ func TestGroupsServer(t *testing.T) {
 
 	})
 
+	Convey("GetGraph RPC call", t, func() {
+		ctx := memory.Use(context.Background())
+
+		request := &rpcpb.GetGroupRequest{
+			Name: "test-group",
+		}
+
+		// Groups built from model.AuthGroup definition.
+		So(datastore.Put(ctx,
+			&model.AuthGroup{
+				ID:     "test-group",
+				Parent: model.RootKey(ctx),
+				Members: []string{
+					"user:test-user-1",
+					"user:test-user-2",
+				},
+				Globs: []string{
+					"test-user-1@example.com",
+					"test-user-2@example.com",
+				},
+				Nested: []string{
+					"nested-test-group",
+				},
+				Description: "This is a test group.",
+				Owners:      "testers",
+				CreatedTS:   createdTime,
+				CreatedBy:   "user:test-user-1@example.com",
+			},
+			&model.AuthGroup{
+				ID:     "nested-test-group",
+				Parent: model.RootKey(ctx),
+				Members: []string{
+					"user:test-user1",
+					"user:test-user-5",
+				},
+				Globs: []string{
+					"test-user-1@example.com",
+					"test-user-5@example.com",
+				},
+				Nested:      []string{},
+				Description: "This group is a subgroup of test-group.",
+				Owners:      "testers",
+				CreatedTS:   createdTime,
+				CreatedBy:   "user:test-user-5@example.com",
+			}), ShouldBeNil)
+
+		expectedResponse := &rpcpb.GroupGraph{
+			Nodes: []*rpcpb.Node{
+				{
+					Group: &rpcpb.AuthGroup{
+						Name: "test-group",
+						Members: []string{
+							"user:test-user-1",
+							"user:test-user-2",
+						},
+						Globs: []string{
+							"test-user-1@example.com",
+							"test-user-2@example.com",
+						},
+						Nested: []string{
+							"nested-test-group",
+						},
+						Description: "This is a test group.",
+						Owners:      "testers",
+						CreatedTs:   timestamppb.New(createdTime),
+						CreatedBy:   "user:test-user-1@example.com",
+					},
+					Nested: []uint32{
+						1,
+					},
+					Parents: []uint32{},
+					Index:   0,
+				},
+				{
+					Group: &rpcpb.AuthGroup{
+						Name: "nested-test-group",
+						Members: []string{
+							"user:test-user1",
+							"user:test-user-5",
+						},
+						Globs: []string{
+							"test-user-1@example.com",
+							"test-user-5@example.com",
+						},
+						Nested:      []string{},
+						Description: "This group is a subgroup of test-group.",
+						Owners:      "testers",
+						CreatedTs:   timestamppb.New(createdTime),
+						CreatedBy:   "user:test-user-5@example.com",
+					},
+					Nested: []uint32{},
+					Parents: []uint32{
+						0,
+					},
+					Index: 1,
+				},
+			},
+			Nodesbyname: map[string]uint32{},
+		}
+
+		actualGraphResponse, err := srv.GetGraph(ctx, request)
+		So(err, ShouldBeNil)
+		So(actualGraphResponse, ShouldResemble, expectedResponse)
+	})
 }

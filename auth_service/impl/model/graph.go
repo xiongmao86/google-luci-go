@@ -17,6 +17,7 @@ package model
 import (
 	"math"
 
+	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/common/errors"
 )
 
@@ -84,4 +85,36 @@ func (g *Graph) NodeByName(name string) *Node {
 		return &g.Nodes[idx]
 	}
 	return nil
+}
+
+func (g *Graph) ToProto() *rpcpb.GroupGraph {
+	graphProto := &rpcpb.GroupGraph{}
+	graphProto.Nodes = make([]*rpcpb.Node, len(g.Nodes))
+	for i, n := range g.Nodes {
+		graphProto.Nodes[i] = &rpcpb.Node{}
+		graphProto.Nodes[i] = n.ToProto()
+	}
+
+	return graphProto
+}
+
+func (n *Node) ToProto() *rpcpb.Node {
+	return &rpcpb.Node{
+		Group: n.AuthGroup.ToProto(),
+		Nested: func() []uint32 {
+			nestedNew := make([]uint32, len(n.Nested))
+			for i, nIndex := range n.Nested {
+				nestedNew[i] = uint32(nIndex)
+			}
+			return nestedNew
+		}(),
+		Parents: func() []uint32 {
+			parentsNew := make([]uint32, len(n.Parents))
+			for i, nIndex := range n.Parents {
+				parentsNew[i] = uint32(nIndex)
+			}
+			return parentsNew
+		}(),
+		Index: uint32(n.Index),
+	}
 }
