@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "016236f0_21f99f92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-05T02:48:43Z",
+      "side": 1,
+      "message": "PTAL, updated to make bbagent essentially do what Swarming bot does, except using GCE metadata credentials as a base.",
+      "revId": "5261ac7065443d25be62dc320036771bf2209a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
