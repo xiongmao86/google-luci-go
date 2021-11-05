@@ -34,6 +34,24 @@
       "parentUuid": "e9b03d2c_e98e7c2b",
       "revId": "8f0cdbdfdb6a99ca416baa78db605975c39198e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7b4059_1e0628c6",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-05T04:28:34Z",
+      "side": 1,
+      "message": "sigh... https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3263226",
+      "parentUuid": "d091b28d_f9a1f90b",
+      "revId": "8f0cdbdfdb6a99ca416baa78db605975c39198e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
