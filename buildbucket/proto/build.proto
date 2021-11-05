@@ -39,7 +39,7 @@ import "go.chromium.org/luci/swarming/proto/api/swarming.proto";
 // represents a state of a build at completion time and does not change after
 // that. All fields are included.
 //
-// Next id: 30.
+// Next id: 31.
 message Build {
   // Defines what to build/test.
   //
@@ -117,6 +117,26 @@ message Build {
 
     // Logs produced by the build script, typically "stdout" and "stderr".
     repeated Log logs = 5;
+  }
+
+  message LinuxIsolation {
+    // Whether or not to mount the cache
+    bool mount_cache = 1;
+  }
+
+  message MacIsolation {
+    // Whether or not to mount the cache
+    bool mount_cache = 1;
+  }
+
+
+  // Task isolation is intended to prevent accidental interaction
+  // or contamination between builds. It is implemented as an OS-specific
+  // feature to allow for future extensibility. The features exposed here are
+  // the ones that build owners should be able to configure
+  message TaskIsolation {
+    LinuxIsolation linux_isolation = 1;
+    MacIsolation mac_isolation = 2;
   }
 
   reserved 5; // view_url
@@ -268,6 +288,11 @@ message Build {
   // If set, swarming was requested to wait until it sees at least one bot
   // report a superset of the build's requested dimensions.
   bool wait_for_capacity = 28;
+
+
+  // Isolation itself will be configured on a per-pool basis, these settings
+  // are the settings configurable by the build owners.
+  TaskIsolation task_isolation = 30;
 }
 
 // Build infrastructure that was used for a particular build.
