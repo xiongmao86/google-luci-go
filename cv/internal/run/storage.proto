@@ -242,32 +242,34 @@ message LogEntry {
 
 // Tryjobs is the state of Run's tryjobs.
 message Tryjobs {
-
   // Requirement is what has to happen to verify a given Run.
-  Requirement requirement = 1;
+  cv.internal.tryjob.Requirement requirement = 1;
+  // StagingRequirement will be promoted to requirement.
+  //
+  // It is typically blocked by cancelling the execution of existing
+  // requirement.
+  cv.internal.tryjob.Requirement staging_requirement = 4;
 
   // Tryjobs tracks tryjobs of a Run.
   //
   // It may contain Tryjobs which are no longer required.
   // It does contain all Tryjobs which weren't reused even if no longer required.
   //
-  // TODO(crbug/1227523): delete ExternalID from sorted order.
-  // Sorted by ID, then by ExternalID (for migration from CQD purpose).
-  repeated Tryjob tryjobs = 2;
+  // TODO(crbug/1227363): replace this field in favor of `state`
+  repeated Tryjob tryjobs = 2 [deprecated = true];
 
   // The timestamp of the CQDaemon report last incorporated into `tryjobs`.
   //
   // TODO(crbug/1227523): delete this field.
   google.protobuf.Timestamp cqd_update_time = 3;
 
-  // TODO(crbug/1227363): add quota.
-
-
-  // Requirement is what has to happen to verify a given Run,
-  // computed based on LUCI project config and specifics of the Run.
-  message Requirement {
-    // TODO(crbug/1227363): define.
-  }
+  // State is the latest state reported by Tryjob Executor task.
+  //
+  // It may become stale. For example, when a new requirement is avaiable and
+  // the Tryjob Executor hasn't started working on it.
+  //
+  // Once the Run is ended, the state is finalized.
+  cv.internal.tryjob.ExecutionState state = 5;
 }
 
 // Tryjob represents a Run's view of a tryjob.
@@ -324,6 +326,7 @@ message OngoingLongOps {
     oneof work {
       // If true, posts a start message.
       bool post_start_message = 3;
+      cv.internal.tryjob.Requirement execute_tryjob_requirement = 4;
     }
   }
   // Ops map operation ID to details.
