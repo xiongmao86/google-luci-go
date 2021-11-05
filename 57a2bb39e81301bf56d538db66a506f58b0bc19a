@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf76776_29e3d062",
+        "filename": "client/casclient/flag.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-05T09:25:05Z",
+      "side": 1,
+      "message": "Addr never becomes \"\" because of the default value.",
+      "range": {
+        "startLine": 32,
+        "startChar": 34,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "57a2bb39e81301bf56d538db66a506f58b0bc19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
