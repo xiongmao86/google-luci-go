@@ -50,6 +50,24 @@
       "message": "wdyt about attempting to do this by default if there\u0027s no auth in LUCI_CONTEXT already?",
       "revId": "5261ac7065443d25be62dc320036771bf2209a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d944d42_e7f68b53",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-05T05:36:38Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of silently picking up GCE credentials, it leads to a habit of assuming the exist, which is not generally true.",
+      "parentUuid": "412e6c46_ad8ace74",
+      "revId": "5261ac7065443d25be62dc320036771bf2209a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
