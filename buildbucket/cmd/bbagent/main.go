@@ -44,6 +44,8 @@ import (
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/auth/authctx"
 	"go.chromium.org/luci/buildbucket/cmd/bbagent/bbinput"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
@@ -80,9 +82,31 @@ func mainImpl() int {
 
 	hostname := flag.String("host", "", "Buildbucket server hostname")
 	buildID := flag.Int64("build-id", 0, "Buildbucket build ID")
+	useGCEAccount := flag.Bool("use-gce-account", false, "Use GCE metadata service account for all calls")
 	outputFile := luciexe.AddOutputFlagToSet(flag.CommandLine)
+
 	flag.Parse()
 	args := flag.Args()
+
+	systemAccountID := "system"
+	if *useGCEAccount {
+		// If asked to use the GCE account, create a new local auth context so it
+		// can be properly picked up as the default through out the rest of bbagent
+		// process tree.
+		authCtx := authctx.Context{
+			ID:      "bbagent",
+			Options: auth.Options{Method: auth.GCEMetadataMethod},
+		}
+		err := authCtx.Launch(ctx, "")
+		check(errors.Annotate(err, "failed launch the local LUCI auth context").Err())
+		defer authCtx.Close(ctx)
+
+		// Switch the default auth in the context to the one we just setup.
+		ctx = authCtx.SetLocalAuth(ctx)
+
+		// Disable using `system` account, since we don't have it in the context.
+		systemAccountID = ""
+	}
 
 	var input *bbpb.BBAgentArgs
 	var bbclient BuildsClient
@@ -108,11 +132,19 @@ func mainImpl() int {
 		logging.Debugf(ctx, "parsing BBAgentArgs")
 		input, err = bbinput.Parse(args[0])
 		check(errors.Annotate(err, "could not unmarshal BBAgentArgs").Err())
-		bbclient, secrets, err = newBuildsClient(ctx, input.Build.Infra.Buildbucket.GetHostname(), &bbclientRetriesEnabled)
+		bbclient, secrets, err = newBuildsClient(ctx,
+			input.Build.Infra.Buildbucket.GetHostname(),
+			systemAccountID,
+			&bbclientRetriesEnabled,
+		)
 		check(errors.Annotate(err, "could not connect to Buildbucket").Err())
 	case *hostname != "" && *buildID > 0:
 		logging.Debugf(ctx, "fetching build %d", *buildID)
-		bbclient, secrets, err = newBuildsClient(ctx, *hostname, &bbclientRetriesEnabled)
+		bbclient, secrets, err = newBuildsClient(ctx,
+			*hostname,
+			systemAccountID,
+			&bbclientRetriesEnabled,
+		)
 		check(errors.Annotate(err, "could not connect to Buildbucket").Err())
 		build, err := bbclient.GetBuild(ctx, &bbpb.GetBuildRequest{
 			Id:     *buildID,
@@ -129,7 +161,21 @@ func mainImpl() int {
 		check(errors.Reason("-host and -build-id are required").Err())
 	}
 
-	logdogOutput, err := mkLogdogOutput(ctx, input.Build.Infra.Logdog)
+	// Populate `realm` in the context based on the build's bucket if there's no
+	// realm there already.
+	if lucictx.GetRealm(ctx).GetName() == "" {
+		project := input.Build.Builder.Project
+		bucket := input.Build.Builder.Bucket
+		if project != "" && bucket != "" {
+			ctx = lucictx.SetRealm(ctx, &lucictx.Realm{
+				Name: fmt.Sprintf("%s:%s", project, bucket),
+			})
+		} else {
+			logging.Warningf(ctx, "Bad BuilderID in the build proto: %s", input.Build.Builder)
+		}
+	}
+
+	logdogOutput, err := mkLogdogOutput(ctx, input.Build.Infra.Logdog, systemAccountID)
 	check(errors.Annotate(err, "could not create logdog output").Err())
 
 	// We send a single status=STARTED here, and will send the final build status

@@ -375,9 +375,7 @@ func (ac *Context) Authenticator() *auth.Authenticator {
 // SetInEnviron).
 func (ac *Context) Export(ctx context.Context, env environ.Env) context.Context {
 	// Mutate LUCI_CONTEXT to use localauth.Server{...} launched by us (if any).
-	if ac.localAuth != nil {
-		ctx = lucictx.SetLocalAuth(ctx, ac.localAuth)
-	}
+	ctx = ac.SetLocalAuth(ctx)
 
 	if ac.EnableGitAuth {
 		env.Set("GIT_TERMINAL_PROMPT", "0")           // no interactive prompts
@@ -435,6 +433,18 @@ func (ac *Context) Export(ctx context.Context, env environ.Env) context.Context 
 		env.Set("FIREBASE_TOKEN_URL", ac.firebaseTokenURL)
 	}
 
+	return ctx
+}
+
+// SetLocalAuth updates `local_auth` section of LUCI_CONTEXT.
+//
+// Note that this would allow LUCI libraries to use this auth context, but
+// other software (gsutil, gcloud, firebase etc) will not see it. They need
+// various environment variables to be exported first. Use Export for this.
+func (ac *Context) SetLocalAuth(ctx context.Context) context.Context {
+	if ac.localAuth != nil {
+		return lucictx.SetLocalAuth(ctx, ac.localAuth)
+	}
 	return ctx
 }
 

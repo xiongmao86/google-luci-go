@@ -79,7 +79,7 @@ func (bb *liveBBClient) UpdateBuild(ctx context.Context, in *bbpb.UpdateBuildReq
 // which can be used to update the build state.
 //
 // retryEnabled allows us to switch retries for this client on and off
-func newBuildsClient(ctx context.Context, hostname string, retryEnabled *bool) (BuildsClient, *bbpb.BuildSecrets, error) {
+func newBuildsClient(ctx context.Context, hostname string, systemAccountID string, retryEnabled *bool) (BuildsClient, *bbpb.BuildSecrets, error) {
 	if hostname == "" {
 		logging.Infof(ctx, "No buildbucket hostname set; making dummy buildbucket client.")
 		return dummyBBClient{}, &bbpb.BuildSecrets{BuildToken: "dummy token"}, nil
@@ -107,10 +107,12 @@ func newBuildsClient(ctx context.Context, hostname string, retryEnabled *bool) (
 		return nil, nil, err
 	}
 
-	// Use "system" account to call UpdateBuild RPCs.
-	sctx, err := lucictx.SwitchLocalAccount(ctx, "system")
-	if err != nil {
-		return nil, nil, errors.Annotate(err, "could not switch to 'system' account in LUCI_CONTEXT").Err()
+	// Switch to a system account to call UpdateBuild RPCs if necessary.
+	sctx := ctx
+	if systemAccountID != "" {
+		if sctx, err = lucictx.SwitchLocalAccount(ctx, systemAccountID); err != nil {
+			return nil, nil, errors.Annotate(err, "could not switch to %q account in LUCI_CONTEXT", systemAccountID).Err()
+		}
 	}
 	prpcClient.C, err = auth.NewAuthenticator(sctx, auth.SilentLogin, auth.Options{
 		MonitorAs: "bbagent/buildbucket",
@@ -118,6 +120,7 @@ func newBuildsClient(ctx context.Context, hostname string, retryEnabled *bool) (
 	if err != nil {
 		return nil, nil, err
 	}
+
 	// TODO(iannucci): Exchange secret build token+nonce for a running build token
 	// here to confirm that:
 	//   * We're the ONLY ones servicing this build (detect duplicate Swarming

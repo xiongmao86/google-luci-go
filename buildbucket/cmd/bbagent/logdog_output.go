@@ -24,9 +24,9 @@ import (
 	"go.chromium.org/luci/logdog/common/types"
 )
 
-func mkLogdogOutput(ctx context.Context, opts *bbpb.BuildInfra_LogDog) (output.Output, error) {
+func mkLogdogOutput(ctx context.Context, opts *bbpb.BuildInfra_LogDog, systemAccountID string) (output.Output, error) {
 	logging.Infof(ctx, "Register Logdog prefix %q in project %q", opts.Prefix, opts.Project)
-	auth, err := logdog.RealmsAwareAuth(ctx)
+	auth, err := logdog.RealmsAwareAuth(ctx, systemAccountID)
 	if err != nil {
 		return nil, err
 	}

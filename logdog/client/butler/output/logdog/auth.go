@@ -22,7 +22,7 @@ import (
 	"go.chromium.org/luci/lucictx"
 )
 
-// Auth incapsulates an authentication scheme to use.
+// Auth encapsulates an authentication scheme to use.
 //
 // Construct it using either LegacyAuth() or RealmsAwareAuth().
 type Auth interface {
@@ -58,16 +58,24 @@ func (la legacyAuth) PubSub() *auth.Authenticator { return la.a }
 //   1. Grab the current realm name from LUCI_CONTEXT.
 //   2. Construct a transport that uses the default account for auth (thus the
 //      context should have the default task account selected in it).
-//   3. Switch into "system" local account and construct a transport that uses
-//      this account for PubSub calls.
+//   3. Switch into `systemAccountID` local account (usually "system") and
+//      construct a transport that uses this account for PubSub calls. If
+//      `systemAccountID` is empty, uses the default account for PubSub calls
+//      as well.
 //
-// If there's no realm in the context, degrades to LegacyAuth using the "system"
-// local account for all calls, as was the way before the realms mode.
-func RealmsAwareAuth(ctx context.Context) (Auth, error) {
-	sysCtx, err := lucictx.SwitchLocalAccount(ctx, "system")
-	if err != nil {
-		return nil, errors.Annotate(err, "could not switch to 'system' account in LUCI_CONTEXT").Err()
+// If there's no realm in the context, degrades to LegacyAuth which for all
+// calls uses the `systemAccountID` local account (or the default one if
+// `systemAccountID` is empty), as was the way before the realms mode.
+func RealmsAwareAuth(ctx context.Context, systemAccountID string) (Auth, error) {
+	sysCtx := ctx
+
+	if systemAccountID != "" {
+		var err error
+		if sysCtx, err = lucictx.SwitchLocalAccount(ctx, systemAccountID); err != nil {
+			return nil, errors.Annotate(err, "could not switch to %q account in LUCI_CONTEXT", systemAccountID).Err()
+		}
 	}
+
 	sysAuth := auth.NewAuthenticator(sysCtx, auth.SilentLogin, auth.Options{
 		Scopes: []string{
 			auth.OAuthScopeEmail,
