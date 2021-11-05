@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c864b748_6e8030b4",
+        "filename": "milo/common/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-05T20:12:15Z",
+      "side": 1,
+      "message": "this code exists, so the bug was probably a regression from my refactoring a year or so ago",
+      "range": {
+        "startLine": 714,
+        "startChar": 0,
+        "endLine": 718,
+        "endChar": 3
+      },
+      "revId": "cdac7a9883f8b250a340ae50b6e6a3c9f359cbc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
