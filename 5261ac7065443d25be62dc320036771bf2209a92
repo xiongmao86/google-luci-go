@@ -16,6 +16,40 @@
       "message": "PTAL, updated to make bbagent essentially do what Swarming bot does, except using GCE metadata credentials as a base.",
       "revId": "5261ac7065443d25be62dc320036771bf2209a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7257b3a3_b88bf8e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-05T03:55:31Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5261ac7065443d25be62dc320036771bf2209a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412e6c46_ad8ace74",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-05T03:55:31Z",
+      "side": 1,
+      "message": "wdyt about attempting to do this by default if there\u0027s no auth in LUCI_CONTEXT already?",
+      "revId": "5261ac7065443d25be62dc320036771bf2209a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
