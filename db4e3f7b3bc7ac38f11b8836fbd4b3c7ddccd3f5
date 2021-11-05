@@ -51,6 +51,24 @@
       "parentUuid": "e1b36b46_07758d2e",
       "revId": "db4e3f7b3bc7ac38f11b8836fbd4b3c7ddccd3f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d16d668a_e9789672",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-05T02:51:57Z",
+      "side": 1,
+      "message": "https://paste.googleplex.com/4981257541779456 which looks promising enough. Note that I need to use `luci-auth context` to setup a mock GCE metadata server locally (that is later used by bbagent).",
+      "parentUuid": "cc4c791f_70d2a61f",
+      "revId": "db4e3f7b3bc7ac38f11b8836fbd4b3c7ddccd3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
