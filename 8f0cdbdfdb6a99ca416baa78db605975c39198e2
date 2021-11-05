@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b03d2c_e98e7c2b",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-05T00:56:45Z",
+      "side": 1,
+      "message": "I didn\u0027t understand the until reaching the proto. I\u0027d consider a comment here that it\u0027s \"active\" with no chance to be enabled (and some rationale). In the future, also having that explanation and rationale in the CL desc would be good too, I think.",
+      "revId": "8f0cdbdfdb6a99ca416baa78db605975c39198e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
