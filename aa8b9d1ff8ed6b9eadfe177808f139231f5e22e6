@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "69eda60a_a1be720c",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-08T06:55:47Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "7e713ef1_2d6ddb4a",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "aa8b9d1ff8ed6b9eadfe177808f139231f5e22e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4eb048a0_97533b95",
         "filename": "client/cmd/isolate/README.md",
         "patchSetId": 4
@@ -49,6 +73,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "912c94ce_09052cd3",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-08T06:55:47Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "4eb048a0_97533b95",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "aa8b9d1ff8ed6b9eadfe177808f139231f5e22e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7ba75815_f87fe779",
         "filename": "client/cmd/isolate/README.md",
         "patchSetId": 4
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-08T06:49:26Z",
       "side": 1,
       "message": "nit, redundant",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 42
+      },
+      "revId": "aa8b9d1ff8ed6b9eadfe177808f139231f5e22e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d397cbd7_7a60841b",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-08T06:55:47Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "7ba75815_f87fe779",
       "range": {
         "startLine": 86,
         "startChar": 0,
