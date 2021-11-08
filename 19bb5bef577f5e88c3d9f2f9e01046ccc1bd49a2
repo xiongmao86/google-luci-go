@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "677d8383_2f42a3dc",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-08T06:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "479e4f42_b318d5fa",
+      "revId": "19bb5bef577f5e88c3d9f2f9e01046ccc1bd49a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4fea448_7ade1676",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-08T06:30:48Z",
       "side": 1,
       "message": "is it comment?",
+      "revId": "19bb5bef577f5e88c3d9f2f9e01046ccc1bd49a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf8be69_f7fc868d",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-08T06:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4fea448_7ade1676",
       "revId": "19bb5bef577f5e88c3d9f2f9e01046ccc1bd49a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc36e44_067c7a28",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-08T06:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4cc6773_eb386d83",
+      "revId": "19bb5bef577f5e88c3d9f2f9e01046ccc1bd49a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff6619f0_261ee236",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c07744_b66bf8be",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-08T06:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff6619f0_261ee236",
+      "revId": "19bb5bef577f5e88c3d9f2f9e01046ccc1bd49a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "840ce619_98d158a3",
@@ -82,6 +154,24 @@
       "writtenOn": "2021-11-08T06:30:48Z",
       "side": 1,
       "message": "luci-py?",
+      "revId": "19bb5bef577f5e88c3d9f2f9e01046ccc1bd49a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d070542_f1fb2ab1",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-08T06:33:45Z",
+      "side": 1,
+      "message": "defer this section to top level README.",
+      "parentUuid": "840ce619_98d158a3",
       "revId": "19bb5bef577f5e88c3d9f2f9e01046ccc1bd49a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
