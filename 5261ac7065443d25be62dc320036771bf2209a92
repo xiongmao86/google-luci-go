@@ -68,6 +68,24 @@
       "parentUuid": "412e6c46_ad8ace74",
       "revId": "5261ac7065443d25be62dc320036771bf2209a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9547f6c0_9ed4106b",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-08T21:05:34Z",
+      "side": 1,
+      "message": "Yep, good point.",
+      "parentUuid": "6d944d42_e7f68b53",
+      "revId": "5261ac7065443d25be62dc320036771bf2209a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
