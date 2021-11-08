@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aaa053d_c1fc9647",
+        "filename": "milo/frontend/resultui/src/services/test_history_service.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-08T02:03:10Z",
+      "side": 1,
+      "message": "maybe take tvhEntry as an argument to this function so you specify the type properly and drop the !\u0027s",
+      "range": {
+        "startLine": 132,
+        "startChar": 14,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "3b7b3610ca7414983fbea11173b661c973d9df52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1823c89d_2e357a80",
+        "filename": "milo/frontend/resultui/src/services/test_history_service.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-08T02:03:10Z",
+      "side": 1,
+      "message": "Should you set this to something in an else case as well?",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 33
+      },
+      "revId": "3b7b3610ca7414983fbea11173b661c973d9df52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7660055_a529ac1b",
+        "filename": "milo/frontend/resultui/src/services/test_history_service.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-08T02:03:10Z",
+      "side": 1,
+      "message": "Why assume this, it would be simple to handle wouldn\u0027t it?",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 58
+      },
+      "revId": "3b7b3610ca7414983fbea11173b661c973d9df52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
