@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a25d94_54335208",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-08T06:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f6abdd3_bb4e324b",
+      "revId": "11049bc9253aa94bb26875f4c0bfa8a6de76a603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2486b86f_731968d6",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-08T06:38:05Z",
       "side": 1,
       "message": "no need to explain `PRODUCT_DIR` ?",
+      "revId": "11049bc9253aa94bb26875f4c0bfa8a6de76a603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ffa064_a66d27a6",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-08T06:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2486b86f_731968d6",
       "revId": "11049bc9253aa94bb26875f4c0bfa8a6de76a603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
