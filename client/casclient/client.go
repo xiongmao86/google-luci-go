@@ -47,7 +47,7 @@ func New(ctx context.Context, addr string, instance string, opts auth.Options, r
 		// Connect to local fake CAS server.
 		// See also go.chromium.org/luci/tools/cmd/fakecas
 		if instance != "" {
-			return nil, errors.Reason("do not specify instance with local address").Err()
+			logging.Warningf(ctx, "CAS instance is ignored when using local server.")
 		}
 		instance = "instance"
 		dialParams = client.DialParams{
@@ -128,7 +128,7 @@ func NewLegacy(ctx context.Context, addr string, instance string, opts auth.Opti
 		// Connect to local fake CAS server.
 		// See also go.chromium.org/luci/tools/cmd/fakecas
 		if instance != "" {
-			return nil, errors.Reason("do not specify instance with local address").Err()
+			logging.Warningf(ctx, "CAS instance is ignored when using local server.")
 		}
 		dialParams := client.DialParams{
 			Service:    addr,
