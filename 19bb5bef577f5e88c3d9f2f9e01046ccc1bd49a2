@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479e4f42_b318d5fa",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-11-08T06:30:48Z",
+      "side": 1,
+      "message": "is it comment?\nor need this line literally in .isolate file?",
+      "revId": "19bb5bef577f5e88c3d9f2f9e01046ccc1bd49a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4fea448_7ade1676",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-11-08T06:30:48Z",
+      "side": 1,
+      "message": "is it comment?",
+      "revId": "19bb5bef577f5e88c3d9f2f9e01046ccc1bd49a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4cc6773_eb386d83",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-11-08T06:30:48Z",
+      "side": 1,
+      "message": "gyp?",
+      "revId": "19bb5bef577f5e88c3d9f2f9e01046ccc1bd49a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6619f0_261ee236",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-11-08T06:30:48Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromium/src/+/HEAD/docs/workflow/debugging-with-swarming.md ?\n\nneed to read https://dev.chromium.org/developers/testing/isolated-testing/for-swes too?",
+      "revId": "19bb5bef577f5e88c3d9f2f9e01046ccc1bd49a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "840ce619_98d158a3",
+        "filename": "client/cmd/isolate/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-11-08T06:30:48Z",
+      "side": 1,
+      "message": "luci-py?",
+      "revId": "19bb5bef577f5e88c3d9f2f9e01046ccc1bd49a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
