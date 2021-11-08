@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03d3e87_d03e8344",
+        "filename": "milo/frontend/resultui/src/models/test_history_loader.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-08T23:10:56Z",
+      "side": 1,
+      "message": "Perhaps put a comment to explain this variable, as it is not very self-explanatory.",
+      "revId": "cf30e1d77ca701105452e40b7c6b8960a01a0913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483ae0f5_f23ee336",
+        "filename": "milo/frontend/resultui/src/models/test_history_loader.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-08T23:10:56Z",
+      "side": 1,
+      "message": "were created?",
+      "range": {
+        "startLine": 98,
+        "startChar": 27,
+        "endLine": 98,
+        "endChar": 30
+      },
+      "revId": "cf30e1d77ca701105452e40b7c6b8960a01a0913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
