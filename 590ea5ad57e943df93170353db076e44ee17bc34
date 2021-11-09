@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa9cab0_3e099fc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-09T22:13:24Z",
+      "side": 1,
+      "message": "I don\u0027t think this CL is correct. It is not harmful, just adhoc.",
+      "revId": "590ea5ad57e943df93170353db076e44ee17bc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "840625cb_e0309deb",
+        "filename": "auth/integration/localauth/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-09T22:13:24Z",
+      "side": 1,
+      "message": "This googleapi.Error here is accidental (the particular implementation of TokenGenerator interface just happened to return it unwrapped). This happens only for the implementation based on IAM Service Account Credentials API (which is used for -act-as-service-account but nothing else, in particular it is not used in production). TokenGenerator interface doesn\u0027t document that this error is recognized.",
+      "range": {
+        "startLine": 351,
+        "startChar": 21,
+        "endLine": 351,
+        "endChar": 37
+      },
+      "revId": "590ea5ad57e943df93170353db076e44ee17bc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
