@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b37260_d281f968",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-09T05:48:03Z",
+      "side": 1,
+      "message": "SG, I\u0027ll keep it at per-CIPDPackage-level. Will add a global default in SettingsCfg proto in a follow-up CL.",
+      "parentUuid": "e9ce4a0f_cc3ee880",
+      "range": {
+        "startLine": 503,
+        "startChar": 2,
+        "endLine": 503,
+        "endChar": 8
+      },
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cd33f18_b5539da3",
@@ -153,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d1aa82_b89f1047",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-09T05:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bde6da2_47385951",
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28224d65_696b1fe0",
@@ -166,6 +208,24 @@
       "writtenOn": "2021-11-04T02:45:03Z",
       "side": 1,
       "message": "Maybe remove this comment here and clarify at the comment for \"resolved_data\". Here \"Input data\" has no meaning.",
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd470209_a20648ec",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-09T05:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28224d65_696b1fe0",
       "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +267,30 @@
       "side": 1,
       "message": "How is this duplicated?",
       "parentUuid": "47cdf53f_168579bf",
+      "range": {
+        "startLine": 434,
+        "startChar": 3,
+        "endLine": 434,
+        "endChar": 49
+      },
+      "revId": "872ed9cb0547cdce79645a984163ce9f97757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7317cc6a_c1fa5914",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-09T05:48:03Z",
+      "side": 1,
+      "message": "Chatted offline.",
+      "parentUuid": "08b8127f_9ff50fac",
       "range": {
         "startLine": 434,
         "startChar": 3,
