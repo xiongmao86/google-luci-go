@@ -16,43 +16,24 @@ package rpc
 
 import (
 	"context"
-	"fmt"
 
-	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/server/auth"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/appengine/tasks"
 	taskdefs "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
-	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 func buildCreated(ctx context.Context, b *model.Build) {
-	var ua string
-	for _, tag := range b.Tags {
-		if k, v := strpair.Parse(tag); k == "user_agent" {
-			ua = v
-			break
-		}
-	}
-	mV1.buildCountCreated.Add(ctx, 1, legacyBucketName(b.Proto.Builder), b.Proto.Builder.Builder, ua)
+	metrics.BuildCreated(ctx, b)
 }
 
 func buildStarted(ctx context.Context, b *model.Build) {
 	logging.Infof(ctx, "Build %d: started", b.ID)
-	mV1.buildCountStarted.Add(
-		ctx, 1,
-		legacyBucketName(b.Proto.Builder), b.Proto.Builder.Builder, b.Proto.Canary,
-	)
-	if b.Proto.GetStartTime() != nil {
-		startT := b.Proto.StartTime.AsTime()
-		mV1.buildDurationScheduling.Add(
-			ctx, startT.Sub(b.CreateTime).Seconds(),
-			legacyBucketName(b.Proto.Builder), b.Proto.Builder.Builder, "", "", "", b.Proto.Canary,
-		)
-	}
+	metrics.BuildStarted(ctx, b)
 }
 
 func buildStarting(ctx context.Context, b *model.Build) error {
@@ -60,24 +41,8 @@ func buildStarting(ctx context.Context, b *model.Build) error {
 }
 
 func buildCompleted(ctx context.Context, b *model.Build) {
-	r, fr, cr := getLegacyMetricFields(b)
-	logging.Infof(ctx, "Build %d: completed by %q with status %q", b.ID, auth.CurrentIdentity(ctx), r)
-	mV1.buildCountCompleted.Add(
-		ctx, 1,
-		legacyBucketName(b.Proto.Builder), b.Proto.Builder.Builder, r, fr, cr, b.Proto.Canary)
-
-	endT := b.Proto.EndTime.AsTime()
-	mV1.buildDurationCycle.Add(
-		ctx, endT.Sub(b.CreateTime).Seconds(),
-		legacyBucketName(b.Proto.Builder), b.Proto.Builder.Builder, r, fr, cr, b.Proto.Canary,
-	)
-	if b.Proto.StartTime != nil {
-		startT := b.Proto.StartTime.AsTime()
-		mV1.buildDurationRun.Add(
-			ctx, endT.Sub(startT).Seconds(),
-			legacyBucketName(b.Proto.Builder), b.Proto.Builder.Builder, r, fr, cr, b.Proto.Canary,
-		)
-	}
+	logging.Infof(ctx, "Build %d: completed by %q with status %q", b.ID, auth.CurrentIdentity(ctx), b.Status)
+	metrics.BuildCompleted(ctx, b)
 }
 
 func buildCompleting(ctx context.Context, b *model.Build) error {
@@ -88,10 +53,4 @@ func buildCompleting(ctx context.Context, b *model.Build) error {
 		tks <- func() error { return tasks.ExportBigQuery(ctx, bqTask) }
 		tks <- func() error { return tasks.FinalizeResultDB(ctx, invTask) }
 	})
-}
-
-// legacyBucketName returns the V1 luci bucket name.
-// e.g., "luci.chromium.try".
-func legacyBucketName(bid *pb.BuilderID) string {
-	return fmt.Sprintf("luci.%s.%s", bid.Project, bid.Bucket)
 }
