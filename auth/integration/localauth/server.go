@@ -29,6 +29,7 @@ import (
 	"time"
 
 	"golang.org/x/oauth2"
+	"google.golang.org/api/googleapi"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/integration/localauth/rpcs"
@@ -343,6 +344,12 @@ func (h *protocolHandler) ServeHTTP(rw http.ResponseWriter, r *http.Request) {
 	// *protocolError are sent as HTTP errors.
 	if pErr, _ := err.(*protocolError); pErr != nil {
 		http.Error(rw, pErr.Message, pErr.Status)
+		return
+	}
+
+	// *googleapi.Error are sent as HTTP errors.
+	if gErr, ok := err.(*googleapi.Error); ok {
+		http.Error(rw, gErr.Message, gErr.Code)
 		return
 	}
 
