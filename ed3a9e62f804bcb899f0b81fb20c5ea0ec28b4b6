@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d004e91d_d3f240e3",
+        "filename": "buildbucket/appengine/monitor/app.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-09T22:05:20Z",
+      "side": 1,
+      "message": "this is not needed, the existing fake app.yaml should be sufficient",
+      "revId": "ed3a9e62f804bcb899f0b81fb20c5ea0ec28b4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f408ec6a_0111cad5",
+        "filename": "buildbucket/appengine/monitor/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-09T22:05:20Z",
+      "side": 1,
+      "message": "tq module is not registered, this is unnecessary",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "ed3a9e62f804bcb899f0b81fb20c5ea0ec28b4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b02b0fa1_7cdcf709",
+        "filename": "buildbucket/appengine/monitor/service-monitor.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-09T22:05:20Z",
+      "side": 1,
+      "message": "The corresponding server module is not registered, this flag is undefined, the server will fail to start.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "ed3a9e62f804bcb899f0b81fb20c5ea0ec28b4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
