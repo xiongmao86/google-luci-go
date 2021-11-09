@@ -16,6 +16,23 @@
       "message": "Demo: https://10624-ddee7fb-tainted-weiweilin-render-axis-dot-luci-milo-dev.appspot.com/ui/test/chromium:ci/ninja%3A%2F%2Fchrome%2Ftest%3Aunit_tests%2FFileOpeningJobTest.MaxThreadsFlag\n",
       "revId": "0d0d14db7cf83c12cfd089fc3695faa1e852f607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1fb46a_647670e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-09T22:59:01Z",
+      "side": 1,
+      "message": "I don\u0027t know d3, but is there any way to get rid of the half ticks at the beginning and end of the axis?\n\nAlso, tooltips with the full dates might be nice, but can be considered very optional, only do it now if it is easy, we can come back to it later.",
+      "revId": "0d0d14db7cf83c12cfd089fc3695faa1e852f607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
