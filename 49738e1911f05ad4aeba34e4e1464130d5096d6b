@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "004685fc_9b998973",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "02462fb5_4fc48213",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75a9cee9_fe192ab6",
@@ -119,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "899481f7_6c13751c",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "Done. Thanks for the write-up.",
+      "parentUuid": "7cae386f_b2ab5cdd",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 61
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc8b9f17_0eff64f7",
@@ -132,6 +180,30 @@
       "writtenOn": "2021-10-29T20:36:36Z",
       "side": 1,
       "message": "nit-nit: instead of documenting, I\u0027d just name it \"testOnReceive\". This has added benefit that it stands out in production code, hence it\u0027s less likely to be used by mistake.",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8844a379_e93abb2d",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc8b9f17_0eff64f7",
       "range": {
         "startLine": 60,
         "startChar": 1,
@@ -200,6 +272,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab7c7f21_9c33e722",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "122f23a3_2e91997b",
+      "range": {
+        "startLine": 71,
+        "startChar": 48,
+        "endLine": 71,
+        "endChar": 49
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "964fe3e5_3ddbac76",
@@ -213,6 +309,30 @@
       "writtenOn": "2021-10-29T20:36:36Z",
       "side": 1,
       "message": "pedantic nit: limits\n\n(since we don\u0027t guarantee that these many are processed)",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21585ae3_20c26cf8",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "964fe3e5_3ddbac76",
       "range": {
         "startLine": 75,
         "startChar": 17,
@@ -276,6 +396,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63505dc_5c4ff2dc",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t dig into the implementation enough to realize that this would introduce a delay. Removed.",
+      "parentUuid": "71d07da3_b5fb2b7e",
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26bf6e00_d5be6453",
@@ -289,6 +427,30 @@
       "writtenOn": "2021-10-29T20:36:36Z",
       "side": 1,
       "message": "since this param should really be at least senders * MaxBatchSize, why even allow it as configuration option instead of automatically deriving it based on Senders and MaxBatchSize?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 30
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840abc0b_7ef1786d",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26bf6e00_d5be6453",
       "range": {
         "startLine": 92,
         "startChar": 0,
@@ -322,6 +484,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3a9b13_222330ff",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2560868d_f7a34710",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 13
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3a2d344_60f8551d",
@@ -335,6 +521,30 @@
       "writtenOn": "2021-10-29T20:36:36Z",
       "side": 1,
       "message": "nit: should be",
+      "range": {
+        "startLine": 109,
+        "startChar": 51,
+        "endLine": 109,
+        "endChar": 59
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b15b73_6feb6310",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3a2d344_60f8551d",
       "range": {
         "startLine": 109,
         "startChar": 51,
@@ -416,6 +626,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08c04415_c7371fb6",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "I see. Makes sense.",
+      "parentUuid": "dca0e77e_76473f66",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 3
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54419680_68598d00",
@@ -429,6 +663,30 @@
       "writtenOn": "2021-10-29T20:36:36Z",
       "side": 1,
       "message": "nit-nit: to avoid accidental mis-use, i\u0027d name it receiveCtx, since our aim is to limit .Receive() call only and not affect process of items already in the dispatcher.Channel.",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 5
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8825d7_c8fa7eaa",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54419680_68598d00",
       "range": {
         "startLine": 159,
         "startChar": 1,
@@ -500,6 +758,30 @@
       "side": 1,
       "message": "how about \"PubSub .Receive() failed\" ?😊",
       "parentUuid": "b29cd939_d4f74055",
+      "range": {
+        "startLine": 169,
+        "startChar": 38,
+        "endLine": 169,
+        "endChar": 45
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "084a2d12_c1dda972",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e55f08f_3e9a4a51",
       "range": {
         "startLine": 169,
         "startChar": 38,
@@ -628,6 +910,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7215db0f_ed5af3e5",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48e9a8a0_91952a28",
+      "range": {
+        "startLine": 172,
+        "startChar": 32,
+        "endLine": 172,
+        "endChar": 34
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bbaf82b_ae828868",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "see below",
+      "parentUuid": "e91cefd6_2a49a70f",
+      "range": {
+        "startLine": 172,
+        "startChar": 47,
+        "endLine": 172,
+        "endChar": 48
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "853ff215_d7f284ce",
@@ -676,6 +1006,30 @@
       "writtenOn": "2021-10-29T20:36:36Z",
       "side": 1,
       "message": "since it modifies input, which itself is defined in this very package, better to:\n\nfunc (opts *Options) normalizeOptions(){",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 38
+      },
+      "revId": "49738e1911f05ad4aeba34e4e1464130d5096d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a1e5f4_a7031fbf",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10a8076a_1117185f",
       "range": {
         "startLine": 180,
         "startChar": 0,

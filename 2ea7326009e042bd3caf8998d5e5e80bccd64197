@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49a2acc_8b311603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-09T22:18:39Z",
+      "side": 1,
+      "message": "I tried really hard to make the tests work with batches larger than 1, but advancing the time upon sending a message to the channel was not enough, as batches remained unsent.\nWhen I resorted to advancing the time in separate places (and combinations thereof), none of them resulted in a behavior consistent with the intention (process exactly 10 messages per execution of the .Process() method)",
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
