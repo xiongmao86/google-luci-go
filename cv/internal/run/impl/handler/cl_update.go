@@ -45,6 +45,7 @@ func (impl *Impl) OnCLsUpdated(ctx context.Context, rs *state.RunState, clids co
 	case run.IsEnded(status):
 		logging.Debugf(ctx, "skipping OnCLUpdated because Run is %s", status)
 		return &Result{State: rs}, nil
+		// Perserve if triggers cancellation is ongoing.
 	}
 	clids.Dedupe()
 

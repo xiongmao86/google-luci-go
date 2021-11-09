@@ -50,6 +50,10 @@ func (impl *Impl) OnLongOpCompleted(ctx context.Context, rs *state.RunState, res
 	switch w := op.GetWork().(type) {
 	case *run.OngoingLongOps_Op_PostStartMessage:
 		return impl.onCompletedPostStartMessage(ctx, rs, op, result)
+	case *run.OngoingLongOps_Op_CancelTriggers:
+
+		// TODO(crbug/1227363): handle various statuses.
+		return &Result{State: rs}, nil
 	default:
 		logging.Errorf(ctx, "Unknown long operation %q work type %T finished with:\n%s", result.GetOperationId(), w, result)
 		// Remove the long op from the Run anyway, and move on.
