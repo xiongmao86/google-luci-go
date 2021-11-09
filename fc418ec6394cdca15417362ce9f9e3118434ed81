@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7af0e0c_a49358aa",
+        "filename": "milo/frontend/resultui/src/models/test_history_loader.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-09T22:36:22Z",
+      "side": 1,
+      "message": "does this mean that all of history is already loaded when the class is initialized?  I think you might have the comment above reversed.",
+      "range": {
+        "startLine": 36,
+        "startChar": 39,
+        "endLine": 36,
+        "endChar": 73
+      },
+      "revId": "fc418ec6394cdca15417362ce9f9e3118434ed81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d290e151_aaea0c69",
+        "filename": "milo/frontend/resultui/src/models/test_history_loader.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-09T22:36:22Z",
+      "side": 1,
+      "message": "the at least is confusing.\n\njust \"loadedTime is less/more than targetTime\" (I can\u0027t work out which it should be from the existing text)",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "fc418ec6394cdca15417362ce9f9e3118434ed81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359d3ffd_a3fef2d0",
+        "filename": "milo/frontend/resultui/src/models/test_history_loader.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-09T22:36:22Z",
+      "side": 1,
+      "message": "Can you comment on what this resolve function is for?  It is not obvious.",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "fc418ec6394cdca15417362ce9f9e3118434ed81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
