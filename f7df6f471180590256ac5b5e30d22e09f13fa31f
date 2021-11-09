@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aceedaf3_3a919bc9",
+        "filename": "milo/frontend/resultui/src/pages/test_history_page/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-09T23:16:18Z",
+      "side": 1,
+      "message": "I can\u0027t see anywhere here that the re-render is triggered when new entries are loaded.  Am I misunderstanding part of the control flow, or is that not in this CL?",
+      "revId": "f7df6f471180590256ac5b5e30d22e09f13fa31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
