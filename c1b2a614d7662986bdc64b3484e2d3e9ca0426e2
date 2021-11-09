@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "263df3d7_81c5513f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-09T22:08:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c1b2a614d7662986bdc64b3484e2d3e9ca0426e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0504dbfd_01527b2d",
+        "filename": "buildbucket/appengine/rpc/build_events.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-09T22:08:33Z",
+      "side": 1,
+      "message": "these functions seem pretty vestigial at this point... should they be removed?",
+      "revId": "c1b2a614d7662986bdc64b3484e2d3e9ca0426e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
