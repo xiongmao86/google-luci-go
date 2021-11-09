@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0132e303_25feb024",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-09T04:39:23Z",
+      "side": 1,
+      "message": "Actually I found this comment misleading, we are not exactly returning the list of keys that \"uniquely identify each variant\" (like the second test in your test file - key2 does not uniquely identify each variant). We are returning the keys that matter to be displayed in the UI.",
+      "revId": "2509cb9d3763fa187e5fdabff09f5a3a3244e527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cafe59b_df2196b8",
+        "filename": "milo/frontend/resultui/src/services/resultdb_test.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-09T04:39:23Z",
+      "side": 1,
+      "message": "are",
+      "range": {
+        "startLine": 192,
+        "startChar": 31,
+        "endLine": 192,
+        "endChar": 33
+      },
+      "revId": "2509cb9d3763fa187e5fdabff09f5a3a3244e527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
