@@ -1,0 +1,9 @@
+# This directory contains implementation of the "monitor" service for
+# Buildbucket (see service-monitor.yaml). However, gae.py requires
+# app.yaml to exist in order to upload any service. This is a dummy app.yaml
+# file, the real file and the complete Buildbucket implementation are here:
+# https://chromium.googlesource.com/infra/infra/+/HEAD/appengine/cr-buildbucket/
+#
+# Upload only "monitor" service:
+# gae.py upload monitor
+ignore: me
