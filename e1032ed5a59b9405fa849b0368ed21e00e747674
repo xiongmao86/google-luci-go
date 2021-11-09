@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa91240f_8207a3a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-09T23:25:55Z",
+      "side": 1,
+      "message": "looks nice, what exactly do the numbers mean - is it unexpected results?  It confused me initially seeing a 1 box which is mostly green.  I guess a tooltip with exact counts of each status would greatly help with this.",
+      "revId": "e1032ed5a59b9405fa849b0368ed21e00e747674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
