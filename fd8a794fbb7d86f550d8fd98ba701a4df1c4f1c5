@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f737a82e_0ab3b3b3",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-10T18:21:41Z",
+      "side": 1,
+      "message": "How do you decide the order of reasons?\n\nIntuitively I was think all global related reasons should be close with each other.",
+      "revId": "fd8a794fbb7d86f550d8fd98ba701a4df1c4f1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
