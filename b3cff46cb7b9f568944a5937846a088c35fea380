@@ -37,6 +37,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6758d800_d851d432",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-10T20:02:35Z",
+      "side": 1,
+      "message": "I think this is actually just a bug; bbagent and kitchen shouldn\u0027t show up in Bbagent.Input at all I don\u0027t think",
+      "parentUuid": "f1356859_d767fe93",
+      "revId": "b3cff46cb7b9f568944a5937846a088c35fea380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f98f78d_fbadb777",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-10T20:02:35Z",
+      "side": 1,
+      "message": "note that this is the default value for this enum, so you can omit this",
+      "revId": "b3cff46cb7b9f568944a5937846a088c35fea380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61f10510_908784fe",
         "filename": "buildbucket/proto/build.proto",
         "patchSetId": 7
