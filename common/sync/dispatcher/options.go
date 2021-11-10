@@ -131,7 +131,7 @@ type Options struct {
 	Buffer buffer.Options
 
 	// Debug output for tests.
-	testingDbg func(string, ...interface{})
+	TestingDbg func(string, ...interface{})
 }
 
 func defaultDropFnFactory(ctx context.Context, fullBehavior buffer.FullBehavior) func(*buffer.Batch, bool) {

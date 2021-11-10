@@ -63,7 +63,7 @@ func TestChannelConstruction(t *testing.T) {
 		Convey(`construction`, func() {
 
 			Convey(`success`, func() {
-				ch, err := NewChannel(ctx, &Options{testingDbg: dbg}, dummySendFn)
+				ch, err := NewChannel(ctx, &Options{TestingDbg: dbg}, dummySendFn)
 				So(err, ShouldBeNil)
 				ch.Close()
 				<-ch.DrainC
@@ -114,7 +114,7 @@ func TestSerialSenderWithoutDrops(t *testing.T) {
 				BatchItemsMax: 1,
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 10},
 			},
-			testingDbg: dbg,
+			TestingDbg: dbg,
 		}, func(batch *buffer.Batch) (err error) {
 			cvctx.So(batch.Data, ShouldHaveLength, 1)
 			str := batch.Data[0].Item.(string)
@@ -189,7 +189,7 @@ func TestContextShutdown(t *testing.T) {
 				BatchItemsMax: 1,
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 2},
 			},
-			testingDbg: dbg,
+			TestingDbg: dbg,
 		}, func(batch *buffer.Batch) (err error) {
 			sentBatches = append(sentBatches, batch.Data[0].Item.(string))
 			<-cctx.Done()
@@ -232,7 +232,7 @@ func TestQPSLimit(t *testing.T) {
 				BatchItemsMax: 1,
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 20},
 			},
-			testingDbg: dbg,
+			TestingDbg: dbg,
 		}, func(batch *buffer.Batch) (err error) {
 			sentBatches = append(sentBatches, batch.Data[0].Item.(int))
 			return
@@ -273,7 +273,7 @@ func TestQPSLimitParallel(t *testing.T) {
 				BatchItemsMax: 1,
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 20},
 			},
-			testingDbg: dbg,
+			TestingDbg: dbg,
 		}, func(batch *buffer.Batch) (err error) {
 			lock.Lock()
 			sentBatches = append(sentBatches, batch.Data[0].Item.(int))
@@ -323,7 +323,7 @@ func TestExplicitDrops(t *testing.T) {
 				BatchItemsMax: 1,
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 20},
 			},
-			testingDbg: dbg,
+			TestingDbg: dbg,
 		}, func(batch *buffer.Batch) (err error) {
 			itm := batch.Data[0].Item.(int)
 			if itm%2 == 0 {
@@ -361,7 +361,7 @@ func TestImplicitDrops(t *testing.T) {
 				BatchItemsMax: 1,
 				FullBehavior:  &buffer.DropOldestBatch{MaxLiveItems: 1},
 			},
-			testingDbg: dbg,
+			TestingDbg: dbg,
 		}, func(batch *buffer.Batch) (err error) {
 			sentBatches = append(sentBatches, batch.Data[0].Item.(int))
 			<-sendBlocker
@@ -403,7 +403,7 @@ func TestContextCancel(t *testing.T) {
 				BatchItemsMax: 1,
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 20},
 			},
-			testingDbg: dbg,
+			TestingDbg: dbg,
 		}, func(batch *buffer.Batch) (err error) {
 			// doesn't matter :)
 			return
@@ -443,7 +443,7 @@ func TestDrainedFn(t *testing.T) {
 
 		ch, err := NewChannel(ctx, &Options{
 			DrainedFn:  func() { amDrained = true },
-			testingDbg: dbg,
+			TestingDbg: dbg,
 		}, func(batch *buffer.Batch) (err error) {
 			// doesn't matter :)
 			return
@@ -477,7 +477,7 @@ func TestCloseDeadlockRegression(t *testing.T) {
 			holdSendFn := make(chan struct{})
 
 			ch, err := NewChannel(ctx, &Options{
-				testingDbg: dbg,
+				TestingDbg: dbg,
 				Buffer: buffer.Options{
 					MaxLeases:     1,
 					BatchItemsMax: 1,
@@ -538,7 +538,7 @@ func TestCorrectTimerUsage(t *testing.T) {
 				BatchAgeMax:   time.Second,
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 15},
 			},
-			testingDbg: dbg,
+			TestingDbg: dbg,
 		}, func(batch *buffer.Batch) (err error) {
 			// Add randomish delays.
 			timer := clock.NewTimer(clock.Tag(ctx, "test-itself"))
@@ -595,7 +595,7 @@ func TestSizeBasedChannel(t *testing.T) {
 		var errs []error
 
 		opts := &Options{
-			testingDbg: dbg,
+			TestingDbg: dbg,
 			ItemSizeFunc: func(itm interface{}) int {
 				return len(itm.(string))
 			},

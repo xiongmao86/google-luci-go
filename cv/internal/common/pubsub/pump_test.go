@@ -26,6 +26,7 @@ import (
 	pubsubpb "google.golang.org/genproto/googleapis/pubsub/v1"
 
 	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 
@@ -52,8 +53,8 @@ func TestPullingBatchProcessor(t *testing.T) {
 			AckDeadlineSeconds: 100,
 		})
 
-		quant := time.Second
-		runTime := 10 * quant
+		const quant = time.Second
+		const runTime = 10 * quant
 		processed := make(chan string, 100)
 		defer close(processed)
 		// Use this to inject errors.
@@ -64,9 +65,11 @@ func TestPullingBatchProcessor(t *testing.T) {
 			ProcessBatch: func(ctx context.Context, msgs []*pubsub.Message) error {
 				for _, msg := range msgs {
 					processed <- string(msg.Data)
+					logging.Debugf(ctx, "Processed %q (batch has %d msgs)", msg.Data, len(msgs))
 				}
 				select {
 				case err := <-batchErrChan:
+					logging.Debugf(ctx, "Failing batch with %d msgs with %s", len(msgs), err)
 					return err
 				default:
 					return nil
@@ -76,22 +79,26 @@ func TestPullingBatchProcessor(t *testing.T) {
 			SubID:     subID,
 			Options: Options{
 				ProcessDuration: runTime,
-				MaxBatchSize:    1,
+				MaxBatchSize:    4,
 			},
 			// Every time a message is written to the dispatcher channel,
 			// advance the clock.
 			testOnReceive: func() {
+				logging.Debugf(ctx, "testOnReceive start")
 				ct.Clock.Add(quant)
+				logging.Debugf(ctx, "testOnReceive   end")
 			},
 		}
 		So(pump.Validate(), ShouldBeNil)
 
 		publish := func(n int) stringset.Set {
+			logging.Debugf(ctx, "=== Publishing %d messages === ", n)
 			out := stringset.New(n)
 			for i := 0; i < n; i++ {
-				msgStr := fmt.Sprintf("msg%03d", i)
+				msgStr := fmt.Sprintf("msg%03d", i+1)
 				out.Add(msgStr)
 				psSrv.Publish(topicName, []byte(msgStr), nil)
+				logging.Debugf(ctx, "Published %q", msgStr)
 			}
 			return out
 		}
@@ -134,36 +141,23 @@ func TestPullingBatchProcessor(t *testing.T) {
 		Convey("Three batches: two full plus one.", func() {
 			sent := publish(21)
 
-			// Process execution 1 - full.
+			logging.Debugf(ctx, "=== Process #1: all should be OK ===")
 			processErr := <-startProcess()
 			So(processErr, ShouldBeNil)
 			received := receiveAvailable(processed)
 			So(len(received), ShouldEqual, 10)
 
-			processErrAssertion := ShouldBeNil
-			expectedRetries := 0
-			Convey("No errors", func() {
-			})
-			Convey("Transient error", func() {
-				batchErrChan <- transient.Tag.Apply(fmt.Errorf("transient error"))
-				// Nacked message should be re-delivered on the last batch.
-				expectedRetries = 1
-			})
-			Convey("Permanent error", func() {
-				batchErrChan <- fmt.Errorf("permanent error")
-				// The batch with a permanent error should surface the error.
-				//
-				// s.t. e.g. a cron request fails with 5XX and metrics/alerts
-				// know about it.
-				processErrAssertion = ShouldBeError
-			})
+			logging.Debugf(ctx, "=== Process #2: a transient error on the first batch ===")
+			batchErrChan <- transient.Tag.Apply(fmt.Errorf("transient error"))
+			// Nacked message should be re-delivered at the end.
+			expectedRetries := 1
 
-			// Process execution 2 - first batch will return error depending on
-			// active Convey path.
 			processErr = <-startProcess()
-			So(processErr, processErrAssertion)
+			So(processErr, ShouldBeNil)
+			// Ther
 			received2 := receiveAvailable(processed)
 			So(len(received2), ShouldEqual, 10)
+			So(received2.Intersect(received), ShouldBeEmpty)
 
 			// Process execution 3 - single message.
 			done := startProcess()

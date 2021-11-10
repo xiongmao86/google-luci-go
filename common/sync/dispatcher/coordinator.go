@@ -49,8 +49,8 @@ type workerResult struct {
 }
 
 func (state *coordinatorState) dbg(msg string, args ...interface{}) {
-	if state.opts.testingDbg != nil {
-		state.opts.testingDbg(msg, args...)
+	if state.opts.TestingDbg != nil {
+		state.opts.TestingDbg(msg, args...)
 	}
 }
 

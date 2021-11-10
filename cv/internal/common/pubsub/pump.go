@@ -128,6 +128,7 @@ func (pbp *PullingBatchProcessor) Process(ctx context.Context) error {
 
 	sub := client.Subscription(pbp.SubID)
 	sub.ReceiveSettings.Synchronous = true
+	sub.ReceiveSettings.NumGoroutines = 1
 	// Only lease as many messages from pubsub as we can concurrently send.
 	sub.ReceiveSettings.MaxOutstandingMessages = pbp.Options.MaxBatchSize * concurrentSenders
 
@@ -136,10 +137,16 @@ func (pbp *PullingBatchProcessor) Process(ctx context.Context) error {
 
 	dc, err := dispatcher.NewChannel(ctx, &dispatcher.Options{
 		Buffer: buffer.Options{
+			// We don't want any waiting, but dispacher channel expects to wait at
+			// least a bit.
+			BatchAgeMax:   time.Nanosecond,
 			BatchItemsMax: pbp.Options.MaxBatchSize,
 			// Configure the buffer to lease up to `concurrentSenders` batches
 			// at any given time.
 			MaxLeases: concurrentSenders,
+		},
+		TestingDbg: func(fmt string, args ...interface{}) {
+			logging.Debugf(ctx, "   DC: "+fmt, args...)
 		},
 	}, func(data *buffer.Batch) error {
 		switch status, err := pbp.onBatch(ctx, data); status {
@@ -161,16 +168,11 @@ func (pbp *PullingBatchProcessor) Process(ctx context.Context) error {
 	receiveCtx, receiveCancel := clock.WithTimeout(ctx, pbp.Options.ProcessDuration)
 	defer receiveCancel()
 
+	logging.Debugf(ctx, "PullingBatchProcessor: starting receiving PubSub messages")
 	err = sub.Receive(receiveCtx, func(ctx context.Context, msg *pubsub.Message) {
-		select {
-		case <-ctx.Done():
-			// If the receive context has already been cancelled, nack all
-			// unprocessed messages s.t. sub.Receive() returns.
-			msg.Nack()
-			return
-		case dc.C <- msg:
-		}
-
+		logging.Debugf(ctx, "onReceive %q start", msg.Data)
+		dc.C <- msg
+		logging.Debugf(ctx, "onReceive %q   end", msg.Data)
 		if pbp.testOnReceive != nil {
 			pbp.testOnReceive()
 		}
@@ -179,9 +181,10 @@ func (pbp *PullingBatchProcessor) Process(ctx context.Context) error {
 		// Receive exitted due to something other than timeout or cancellation, i.e. non-retryable service error.
 		return errors.Annotate(err, "failed call to pubsub receive").Err()
 	}
+	logging.Debugf(ctx, "PullingBatchProcessor: stopped receiving PubSub messages, cleaning up...")
 	dc.CloseAndDrain(ctx)
 
-	logging.Debugf(ctx, "Processed: %d batches with transient and %d with permanent errors", transientErrorCount, permanentErrorCount)
+	logging.Debugf(ctx, "PullingBatchProcessor: error stats: %d batches with transient and %d with permanent errors", transientErrorCount, permanentErrorCount)
 
 	if permanentErrorCount > 0 {
 		select {
@@ -221,6 +224,7 @@ func (pbp *PullingBatchProcessor) Validate() error {
 }
 
 func (pbp *PullingBatchProcessor) onBatch(ctx context.Context, batch *buffer.Batch) (batchErrKind, error) {
+	logging.Debugf(ctx, "PullingBatchProcessor: onBatch [%d]", len(batch.Data))
 	msgs := make([]*pubsub.Message, len(batch.Data))
 	for i := range batch.Data {
 		msgs[i] = batch.Data[i].Item.(*pubsub.Message)
