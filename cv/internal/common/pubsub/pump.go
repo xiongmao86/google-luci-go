@@ -18,6 +18,7 @@ package pubsub
 
 import (
 	"context"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -27,8 +28,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
-	"go.chromium.org/luci/common/sync/dispatcher"
-	"go.chromium.org/luci/common/sync/dispatcher/buffer"
 	"go.chromium.org/luci/cv/internal/common"
 )
 
@@ -110,12 +109,6 @@ const concurrentSenders = 5
 // It creates the pubsub client and processes notifications for up to
 // Options.CronRunTime.
 func (pbp *PullingBatchProcessor) Process(ctx context.Context) error {
-	// These are atomically incremented when batch processing results in either
-	// kind of error.
-	//
-	// Process() will return an error if there's one or more permanent errors.
-	var permanentErrorCount, transientErrorCount int32
-
 	client, err := pubsub.NewClient(ctx, pbp.ProjectID)
 	if err != nil {
 		return err
@@ -132,68 +125,60 @@ func (pbp *PullingBatchProcessor) Process(ctx context.Context) error {
 	// Only lease as many messages from pubsub as we can concurrently send.
 	sub.ReceiveSettings.MaxOutstandingMessages = pbp.Options.MaxBatchSize * concurrentSenders
 
-	// Get the first permanent error for surfacing details.
-	firstPermErr := make(chan error, 1)
-
-	dc, err := dispatcher.NewChannel(ctx, &dispatcher.Options{
-		Buffer: buffer.Options{
-			// We don't want any waiting, but dispacher channel expects to wait at
-			// least a bit.
-			BatchAgeMax:   time.Nanosecond,
-			BatchItemsMax: pbp.Options.MaxBatchSize,
-			// Configure the buffer to lease up to `concurrentSenders` batches
-			// at any given time.
-			MaxLeases: concurrentSenders,
-		},
-		TestingDbg: func(fmt string, args ...interface{}) {
-			logging.Debugf(ctx, "   DC: "+fmt, args...)
-		},
-	}, func(data *buffer.Batch) error {
-		switch status, err := pbp.onBatch(ctx, data); status {
-		case perm:
-			atomic.AddInt32(&permanentErrorCount, 1)
-			select {
-			case firstPermErr <- err:
-			default:
+	// Receive pubsub messages, placing them into a channel.
+	ch := make(chan *pubsub.Message)
+	var receiveErr error
+	go func() {
+		defer close(ch)
+		receiveCtx, receiveCancel := clock.WithTimeout(ctx, pbp.Options.ProcessDuration)
+		defer receiveCancel()
+		logging.Debugf(ctx, "PullingBatchProcessor: starting receiving PubSub messages")
+		receiveErr = sub.Receive(receiveCtx, func(ctx context.Context, msg *pubsub.Message) {
+			logging.Debugf(ctx, "onReceive %q start", msg.Data)
+			ch <- msg
+			logging.Debugf(ctx, "onReceive %q   end", msg.Data)
+			if pbp.testOnReceive != nil {
+				pbp.testOnReceive()
 			}
-		case trans:
-			atomic.AddInt32(&transientErrorCount, 1)
-		}
-		return nil
-	})
-	if err != nil {
-		// Only expected if cannot allocate a buffer.
-		panic(err)
-	}
-	receiveCtx, receiveCancel := clock.WithTimeout(ctx, pbp.Options.ProcessDuration)
-	defer receiveCancel()
+		})
+		logging.Debugf(ctx, "PullingBatchProcessor: stopped receiving PubSub messages")
+	}()
 
-	logging.Debugf(ctx, "PullingBatchProcessor: starting receiving PubSub messages")
-	err = sub.Receive(receiveCtx, func(ctx context.Context, msg *pubsub.Message) {
-		logging.Debugf(ctx, "onReceive %q start", msg.Data)
-		dc.C <- msg
-		logging.Debugf(ctx, "onReceive %q   end", msg.Data)
-		if pbp.testOnReceive != nil {
-			pbp.testOnReceive()
-		}
-	})
-	if err != nil {
-		// Receive exitted due to something other than timeout or cancellation, i.e. non-retryable service error.
-		return errors.Annotate(err, "failed call to pubsub receive").Err()
+	// Process the messages in at most concurrentSenders goroutines,
+	// batching as possible.
+	var permanentErrorCount, transientErrorCount int32
+	var firstPermErr error
+	var wg sync.WaitGroup
+	wg.Add(concurrentSenders)
+	for sender := 0; sender < concurrentSenders; sender++ {
+		go func() {
+			defer wg.Done()
+			for {
+				batch := nextBatch(ch, pbp.Options.MaxBatchSize)
+				if len(batch) == 0 {
+					return // channel is closed, all done.
+				}
+				switch status, err := pbp.onBatch(ctx, batch); status {
+				case perm:
+					if atomic.AddInt32(&permanentErrorCount, 1) == 1 {
+						firstPermErr = err
+					}
+				case trans:
+					atomic.AddInt32(&transientErrorCount, 1)
+				}
+			}
+		}()
 	}
-	logging.Debugf(ctx, "PullingBatchProcessor: stopped receiving PubSub messages, cleaning up...")
-	dc.CloseAndDrain(ctx)
+	wg.Wait()
+
+	if receiveErr != nil {
+		// Receive exitted due to something other than timeout or cancellation, i.e. non-retryable service error.
+		return errors.Annotate(receiveErr, "failed call to pubsub receive").Err()
+	}
 
 	logging.Debugf(ctx, "PullingBatchProcessor: error stats: %d batches with transient and %d with permanent errors", transientErrorCount, permanentErrorCount)
-
 	if permanentErrorCount > 0 {
-		select {
-		case firstErr := <-firstPermErr:
-			return errors.Reason("Process had non-transient errors. E.g. %q. Review logs for more details.", firstErr).Err()
-		default:
-			logging.Errorf(ctx, "Unable to get first permanent error in the batch")
-			return errors.New("Process had non-transient errors. Review logs for details.")
-		}
+		return errors.Reason("Process had non-transient errors. E.g. %q. Review logs for more details.", firstPermErr).Err()
 	}
 	return nil
 }
@@ -223,19 +208,15 @@ func (pbp *PullingBatchProcessor) Validate() error {
 	return nil
 }
 
-func (pbp *PullingBatchProcessor) onBatch(ctx context.Context, batch *buffer.Batch) (batchErrKind, error) {
-	logging.Debugf(ctx, "PullingBatchProcessor: onBatch [%d]", len(batch.Data))
-	msgs := make([]*pubsub.Message, len(batch.Data))
-	for i := range batch.Data {
-		msgs[i] = batch.Data[i].Item.(*pubsub.Message)
-	}
+func (pbp *PullingBatchProcessor) onBatch(ctx context.Context, batch []*pubsub.Message) (batchErrKind, error) {
+	logging.Debugf(ctx, "PullingBatchProcessor: onBatch [%d]", len(batch))
 
 	// Do not rely on msgs after passing them to ProcessBatch, as it could have
 	// changed them; instead use the batch itself to ack or nack the messages.
 	//
 	// Also note that ProcessBatch is allowed to ack/nack messages itself,
 	// for those messages, our acking/nacking below will have no effect.
-	err := pbp.ProcessBatch(ctx, msgs)
+	err := pbp.ProcessBatch(ctx, batch)
 	switch {
 	case transient.Tag.In(err):
 		// Ask for re-delivery later.
@@ -252,14 +233,42 @@ func (pbp *PullingBatchProcessor) onBatch(ctx context.Context, batch *buffer.Bat
 	}
 }
 
-func ackAll(batch *buffer.Batch) {
-	for _, bi := range batch.Data {
-		bi.Item.(*pubsub.Message).Ack()
+func ackAll(batch []*pubsub.Message) {
+	for _, msg := range batch {
+		msg.Ack()
 	}
 }
 
-func nackAll(batch *buffer.Batch) {
-	for _, bi := range batch.Data {
-		bi.Item.(*pubsub.Message).Nack()
+func nackAll(batch []*pubsub.Message) {
+	for _, msg := range batch {
+		msg.Nack()
 	}
+}
+
+// nextBatch takes at least 1 item from the channel and at most maxSize.
+//
+// Waits for either 1 item to be available or channel to be closed.
+// If channel has >= 1 item, doesn't block on fetching maxSize.
+//
+// If returned batch has size of 0, it means that channel is closed.
+func nextBatch(ch chan *pubsub.Message, maxSize int) []*pubsub.Message {
+	msg, stillOpen := <-ch
+	if !stillOpen {
+		return nil
+	}
+	out := make([]*pubsub.Message, 1, maxSize)
+	out[0] = msg
+	for len(out) < maxSize {
+		select {
+		case msg, stillOpen = <-ch:
+			if !stillOpen {
+				return out
+			}
+			out = append(out, msg)
+		default:
+			// No more items
+			return out
+		}
+	}
+	return out
 }
