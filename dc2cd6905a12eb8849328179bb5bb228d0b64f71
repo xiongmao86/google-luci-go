@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7009f114_e91696db",
+        "filename": "tools/cmd/fakecas/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-10T11:17:19Z",
+      "side": 1,
+      "message": "I will change the default to \"\" or 0 after I fix local_smoke_test.py.",
+      "range": {
+        "startLine": 33,
+        "startChar": 26,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "dc2cd6905a12eb8849328179bb5bb228d0b64f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
