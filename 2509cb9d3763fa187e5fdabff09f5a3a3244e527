@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3bad36_af7ce246",
+        "filename": "milo/frontend/resultui/src/services/resultdb.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-10T12:26:16Z",
+      "side": 1,
+      "message": "updated the comment slightly.\nThe keys should be able to uniquely identify each unique variant in the list.",
+      "parentUuid": "0132e303_25feb024",
+      "revId": "2509cb9d3763fa187e5fdabff09f5a3a3244e527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cafe59b_df2196b8",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-09T04:39:23Z",
       "side": 1,
       "message": "are",
+      "range": {
+        "startLine": 192,
+        "startChar": 31,
+        "endLine": 192,
+        "endChar": 33
+      },
+      "revId": "2509cb9d3763fa187e5fdabff09f5a3a3244e527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbc8773_6d2c02f8",
+        "filename": "milo/frontend/resultui/src/services/resultdb_test.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-10T12:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cafe59b_df2196b8",
       "range": {
         "startLine": 192,
         "startChar": 31,
