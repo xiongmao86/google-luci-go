@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa76164f_04099b79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-10T17:43:02Z",
+      "side": 1,
+      "message": "on tests: I got curious what\u0027s going on, so I\u0027ve added a ton of debug statements \nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3272734\n\nObservations:\n\n[O1]. The dispatcher channel always waits before cutting a batch, defaulting to 10s.\nThis is why batch size of 1 made tests \"work\".\nOne can\u0027t make waiting to be 0, sadly.\n\n[O2] The pubsub subscription.Receive(ctx, callback) actually executes many concurrent callbacks. NumGoroutines, which is 1 for sync mode, actually controls the internal transport worker goroutines, not the callback executions.\n\n\n\nConclusions:\n\n[C1]: From [O1] + prior discussion, it follows that dispatcher isn\u0027t very useful for us. In fact, it\u0027s trivial to replace it with a 10x simpler code which doesn\u0027t rely on time at all: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3272737\n\n[C2]: from [O2], tests set up has to be reworked, since in practice we can expect all outstanding messages to be \"callback\"-ed at once. So, it\u0027d be better not to rely on anything about pubsub fake impl, unlike my original suggestion.\n\nOne way, among many, to do this for the \"happy path\":\n * publish(0..N-1) messages\n    * choose N s.t. N*quant \u003d\u003d Process duration\n    * assert N-1 messages were processed\n    * assert process() is still running\n    * publish(N-1, N) message (ie just 1)\n    * assert process() completed, and N-th msg is also executed\n * again publish(N..2*N) messages\n    * same as before + ensure we processed 2*N unique messages overall\n  \nFor unhappy path with transient errors, I\u0027d:\n * publish N messages\n   * choose N s.t. N*quant \u003d\u003d Process duration\n   * fail each onBatch with a transient error\n   * assert first Process() terminated\n   * record processed1msgs\n   * stop failing onBatch\n   * call Process() #2\n   * record processed2msgs\n   * assert processed2msgs contains all messages\n   ",
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c4f05d5_cb7a54ef",
