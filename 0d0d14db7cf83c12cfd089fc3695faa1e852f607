@@ -33,6 +33,24 @@
       "message": "I don\u0027t know d3, but is there any way to get rid of the half ticks at the beginning and end of the axis?\n\nAlso, tooltips with the full dates might be nice, but can be considered very optional, only do it now if it is easy, we can come back to it later.",
       "revId": "0d0d14db7cf83c12cfd089fc3695faa1e852f607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a8081c_60d4f313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-10T11:22:50Z",
+      "side": 1,
+      "message": "I think half ticks are Ok. It will look better once we added other control elements. (or at least we can leave them as is until then).\n\nWe will render full dates in a later CL.",
+      "parentUuid": "1b1fb46a_647670e4",
+      "revId": "0d0d14db7cf83c12cfd089fc3695faa1e852f607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
