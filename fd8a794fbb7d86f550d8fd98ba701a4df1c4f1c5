@@ -34,6 +34,24 @@
       "parentUuid": "f737a82e_0ab3b3b3",
       "revId": "fd8a794fbb7d86f550d8fd98ba701a4df1c4f1c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16cff9b_ffe97669",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-10T20:10:34Z",
+      "side": 1,
+      "message": "Got it. Thanks.",
+      "parentUuid": "f7910d9a_c9ec8886",
+      "revId": "fd8a794fbb7d86f550d8fd98ba701a4df1c4f1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
