@@ -16,6 +16,150 @@
       "message": "I tried really hard to make the tests work with batches larger than 1, but advancing the time upon sending a message to the channel was not enough, as batches remained unsent.\nWhen I resorted to advancing the time in separate places (and combinations thereof), none of them resulted in a behavior consistent with the intention (process exactly 10 messages per execution of the .Process() method)",
       "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "708311b4_87290eb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-10T03:32:35Z",
+      "side": 1,
+      "message": "I think the reason your test has a lot of complication is because you combined various scenarios in one test suite. For example, you defined one single PBP/Process function which simulates different scenarios based on a value read from a channel, this is certainly racy and error prone. \n\nI think we should focus on what are the main units of the functionalities of PBP and test it separately. I\u0027d organize test as follows\n\n\n```\n// test setup including initialize pubsub client and topic creation\n\nConvey(\"PBP can handle ok batch\", func() {\n  // initialize a PBP with infinite maxRunTime and ProcessBatch function that\n  //   1. log all processed messages.\n  //   2. return nil error\n  //.  3. increase the processedBatch number by 1\n  // run PBP and in a separate goroutine, publish X messages (I think X must be divisible by your batchsize)\n  // cancel the run until the size of processed messages reaches X or say 1 minute  in real clock has passed which we should fail the test in this case because the test take too long to run.\n  // assert that the processed message are the same as published one and processed batch \u003d\u003d X/batchsize\n  // assert that subscription is empty by now, this can be achieved by calling receive in test again I believe.\n})\n\nConvey(\"PBP can handle transient batch\", func() {\n  // initialize a set\n  // initialize a PBP with infinite maxRunTime and ProcessBatch function that\n  //.  1. log the processed messages\n  //.  2. if message isn\u0027t present in set, add it to set.\n  //.  3. if message is present in set. ack the message.\n  //.  4. return transient failure if any message is added to the set in this batch.  \n // run PBP and in a separate goroutine, publish X messages(I think X must be divisible by your batchsize)\n // cancel the run until the size processed messages reaches 2*X or say 1 minute in real clock has passed which we should fail the test in this case because the test take too long to run.\n  // assert for each messages it should show up twice in the processed messages.\n  // assert that subscription is empty by now, this can be achieved by calling receive in test again I believe.\n})\n\n\nConvey(\"PBP can handle permanent batch\", func() {\n  // similar to okay one but returning the non-transient error.\n})\n\nConvey(\"PBP can enforce maxRunTime\", func() {\n  // initialize a PBP with maxRunTime equals to Y and with Process function:\n  //.  1. log the processed message\n  //   2. advance clock by maxRunTime.\n  //.  3. return nil\n  // run it and in a separate goroutine, publish X messages where X\u003ebatch*concurrency\n  // expect only at most batch*concurrency of message is processed.\n})\n```",
+      "parentUuid": "f49a2acc_8b311603",
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4f05d5_cb7a54ef",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-10T03:32:35Z",
+      "side": 1,
+      "message": "I think this should go to Options so that it allows customization in test.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f028d3e_10568c6c",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-10T03:32:35Z",
+      "side": 1,
+      "message": "I think we can make `firstPermErr` an error instead of a channel of error if we modify this code to\n\n```\nif newCount :\u003d atomic.AddInt32(\u0026permanentErrorCount, 1); newCount \u003d 1 {\n  firstPermErr \u003d err\n}\n```",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 4
+      },
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9afa11_c65c274a",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-10T03:32:35Z",
+      "side": 1,
+      "message": "nit: defer psSrv.Close()",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09a169a_fa0f374f",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-10T03:32:35Z",
+      "side": 1,
+      "message": "does this work? i.e. does the client correctly connected to this test server after you set the env var? I don\u0027t see it mentioned anywhere in https://pkg.go.dev/cloud.google.com/go/pubsub/pstest\n\nNote that setting the env_var will prevent us running test in parallel. It maybe okay here but it is not acceptable for e2e test (I\u0027m assuming this setup code will be upstreamed to our e2e testing setup code later).\n\n\n\nMy proposal, PBP should take pubsub.Client as a property instead of initializing pubsub.Client based on the given project name. Creation of pubsub.Client can be offloaded to whoever construct PBP. Therefore, we can pass test pubsub.Client via dependency injection like\n\n\n```\n\t// Connect to the server without using TLS.\n\tconn, err :\u003d grpc.Dial(psSrv.Addr, grpc.WithInsecure())\n\tif err !\u003d nil {\n\t\t// TODO: Handle error.\n\t}\n\tdefer conn.Close()\n\t// Use the connection when creating a pubsub client.\n\tclient, err :\u003d pubsub.NewClient(ctx, \"project\", option.WithGRPCConn(conn))\n\tif err !\u003d nil {\n\t\t// TODO: Handle error.\n\t}\n\tdefer client.Close()\n\tpump :\u003d \u0026PullingBatchProcessor{\n\t  // ...\n\t  PubSubClient: client,\n\t}\n\t\n```",
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129ab443_e92290f1",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-10T03:32:35Z",
+      "side": 1,
+      "message": "The doc says \"GServer is the underlying service implementor. It is not intended to be used directly.\" \n\nIf you adopt my suggestion above, you can use the test client to create topic and subscription.\n\n\nref: https://pkg.go.dev/cloud.google.com/go/pubsub/pstest#GServer",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 4
+      },
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1f0f80_033340cc",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-10T03:32:35Z",
+      "side": 1,
+      "message": "note that publish is async. We need to check the result to make sure the message is published.\n\nhttps://pkg.go.dev/cloud.google.com/go/pubsub#Topic.Publish",
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
