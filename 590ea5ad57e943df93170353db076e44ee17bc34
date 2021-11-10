@@ -39,6 +39,30 @@
       },
       "revId": "590ea5ad57e943df93170353db076e44ee17bc34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9accff3f_03fe3be0",
+        "filename": "auth/integration/localauth/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-10T03:07:14Z",
+      "side": 1,
+      "message": "Converted to protocolError in different place. Does this look good?",
+      "parentUuid": "840625cb_e0309deb",
+      "range": {
+        "startLine": 351,
+        "startChar": 21,
+        "endLine": 351,
+        "endChar": 37
+      },
+      "revId": "590ea5ad57e943df93170353db076e44ee17bc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
