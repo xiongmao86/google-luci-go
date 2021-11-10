@@ -29,6 +29,7 @@ import (
 	"time"
 
 	"golang.org/x/oauth2"
+	"google.golang.org/api/googleapi"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/integration/localauth/rpcs"
@@ -460,6 +461,12 @@ func (h *protocolHandler) handleGetOAuthToken(req *rpcs.GetOAuthTokenRequest) (*
 	// Note: this may produce ErrorWithCode.
 	tok, err := generator.GenerateOAuthToken(h.ctx, sortedScopes, minTokenLifetime)
 	if err != nil {
+		if gerr, ok := err.(*googleapi.Error); ok {
+			return nil, &protocolError{
+				Status:  gerr.Code,
+				Message: fmt.Sprintf("Error from GenerateOAuthToken: %s", gerr.Message),
+			}
+		}
 		return nil, err
 	}
 	return &rpcs.GetOAuthTokenResponse{
@@ -483,6 +490,12 @@ func (h *protocolHandler) handleGetIDToken(req *rpcs.GetIDTokenRequest) (*rpcs.G
 	// Note: this may produce ErrorWithCode.
 	tok, err := generator.GenerateIDToken(h.ctx, req.Audience, minTokenLifetime)
 	if err != nil {
+		if gerr, ok := err.(*googleapi.Error); ok {
+			return nil, &protocolError{
+				Status:  gerr.Code,
+				Message: fmt.Sprintf("Error from GenerateIDToken: %s", gerr.Message),
+			}
+		}
 		return nil, err
 	}
 	return &rpcs.GetIDTokenResponse{
