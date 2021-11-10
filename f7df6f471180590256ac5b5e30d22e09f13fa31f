@@ -16,6 +16,24 @@
       "message": "I can\u0027t see anywhere here that the re-render is triggered when new entries are loaded.  Am I misunderstanding part of the control flow, or is that not in this CL?",
       "revId": "f7df6f471180590256ac5b5e30d22e09f13fa31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "933c42a6_c5e96778",
+        "filename": "milo/frontend/resultui/src/pages/test_history_page/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-10T00:02:20Z",
+      "side": 1,
+      "message": "MiloBaseElement subclasses MobxLitElement, which re-renders the component when any observable property accessed during the rendering cycle is updated.\nAs long as all properties are correctly marked with @observerable, we don\u0027t care about the re-rendering. It will just work most of the time.",
+      "parentUuid": "aceedaf3_3a919bc9",
+      "revId": "f7df6f471180590256ac5b5e30d22e09f13fa31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
