@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "561b19bc_218bc70d",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-10T17:46:26Z",
+      "side": 1,
+      "message": "+100, and I\u0027d name it concurrentBatches",
+      "parentUuid": "7c4f05d5_cb7a54ef",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f028d3e_10568c6c",
         "filename": "cv/internal/common/pubsub/pump.go",
         "patchSetId": 10
@@ -124,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8084d085_79876ce9",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-10T17:46:26Z",
+      "side": 1,
+      "message": "but this ignores the _ implicitly, vs explicitly like in Roberto\u0027s code. I think the latter is better for various linters",
+      "parentUuid": "8e9afa11_c65c274a",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e09a169a_fa0f374f",
         "filename": "cv/internal/common/pubsub/pump_test.go",
         "patchSetId": 10
@@ -135,6 +183,24 @@
       "writtenOn": "2021-11-10T03:32:35Z",
       "side": 1,
       "message": "does this work? i.e. does the client correctly connected to this test server after you set the env var? I don\u0027t see it mentioned anywhere in https://pkg.go.dev/cloud.google.com/go/pubsub/pstest\n\nNote that setting the env_var will prevent us running test in parallel. It maybe okay here but it is not acceptable for e2e test (I\u0027m assuming this setup code will be upstreamed to our e2e testing setup code later).\n\n\n\nMy proposal, PBP should take pubsub.Client as a property instead of initializing pubsub.Client based on the given project name. Creation of pubsub.Client can be offloaded to whoever construct PBP. Therefore, we can pass test pubsub.Client via dependency injection like\n\n\n```\n\t// Connect to the server without using TLS.\n\tconn, err :\u003d grpc.Dial(psSrv.Addr, grpc.WithInsecure())\n\tif err !\u003d nil {\n\t\t// TODO: Handle error.\n\t}\n\tdefer conn.Close()\n\t// Use the connection when creating a pubsub client.\n\tclient, err :\u003d pubsub.NewClient(ctx, \"project\", option.WithGRPCConn(conn))\n\tif err !\u003d nil {\n\t\t// TODO: Handle error.\n\t}\n\tdefer client.Close()\n\tpump :\u003d \u0026PullingBatchProcessor{\n\t  // ...\n\t  PubSubClient: client,\n\t}\n\t\n```",
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143c3fe4_ddf867bf",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-10T17:46:26Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "e09a169a_fa0f374f",
       "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
