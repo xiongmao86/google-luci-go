@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5058f2ac_4b3ab7a2",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-10T01:00:07Z",
+      "side": 1,
+      "message": "Add doc, mention that it mutates build, mention which params must be set (see setCIPDPackages doc for example).",
+      "revId": "b3cff46cb7b9f568944a5937846a088c35fea380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1356859_d767fe93",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-10T01:00:07Z",
+      "side": 1,
+      "message": "Seems error-prone since packages can have arbitrary names. Also why aren\u0027t you adding bbagent or kitchen here? Can you add a comment explaining this?",
+      "revId": "b3cff46cb7b9f568944a5937846a088c35fea380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f10510_908784fe",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-10T01:00:07Z",
+      "side": 1,
+      "message": "Are these restrictions validated anywhere?",
+      "revId": "b3cff46cb7b9f568944a5937846a088c35fea380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
