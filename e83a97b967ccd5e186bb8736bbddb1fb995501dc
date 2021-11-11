@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3986f38b_c998dc2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2021-11-11T21:46:34Z",
+      "side": 1,
+      "message": "Hi Yiwei, how can I generate the appropriate go files? I wasn\u0027t able to figure my way around protoc/go here",
+      "revId": "e83a97b967ccd5e186bb8736bbddb1fb995501dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
