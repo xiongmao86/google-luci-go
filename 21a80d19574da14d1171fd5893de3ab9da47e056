@@ -1,0 +1,229 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3866dd_a2b261d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-11T16:00:57Z",
+      "side": 1,
+      "message": "(sorry, didn\u0027t finish reviewing tests, but posting what I have so far)",
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a8a65b_49a0ee6f",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-11T16:00:57Z",
+      "side": 1,
+      "message": "processor or PullingBatchProcessor",
+      "range": {
+        "startLine": 68,
+        "startChar": 34,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3582670e_e17e54e9",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-11T16:00:57Z",
+      "side": 1,
+      "message": "😊",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df4869a_c26fde30",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-11T16:00:57Z",
+      "side": 1,
+      "message": "eh, you are mutating pbp again, which isn\u0027t good. Pass client as an arg to process()",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 12
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae39d7e_3be1dd1d",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-11T16:00:57Z",
+      "side": 1,
+      "message": "1. Can Nacks affecting throughput of other pull subscriptions? If yes, we should avoid them.\n\n2. Regardless, why is this code *necessary*?\nIf the `ctx` is still valid, why can and should process this event.\nIf you want to truly obey the processDuration, we could allocate 10s gap for post-receive processing, e.g. set timeout of 4min50s for the receiveCtx and have timeout of 5m for the high level `ctx`.",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 9
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27af9399_8cce3b6f",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-11T16:00:57Z",
+      "side": 1,
+      "message": "the err!\u003dnil above will leak workItems channel. This is why I used a func() + defer to avoid this, though I also launched it in a new goroutine which I agree isn\u0027t necessary.\n\nI think for correctness, L210 if cond must be moved after close() and wg.Wait(),\npreferably with a commnet to make it clear *why* for future refactorings",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 17
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94f387e_6529c165",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-11T16:00:57Z",
+      "side": 1,
+      "message": "robust 😊",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 67
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7727d2c9_2bfbac19",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-11T16:00:57Z",
+      "side": 1,
+      "message": "why? returning nil is more efficient, and takes the same amount of code",
+      "range": {
+        "startLine": 285,
+        "startChar": 35,
+        "endLine": 285,
+        "endChar": 67
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed2c1898_4f768fa3",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-11T16:00:57Z",
+      "side": 1,
+      "message": "Does this really work? I\u0027d expect nMessages to be 21 in all 4 tests.\n\nIMO, better to be clearer despite copy-pasta:\n  Convey(\"a single msg\", func(){ nMessages \u003d 1})\n  Convey(\"almost full batch\", func(){ nMessages \u003d 19})\n  ...",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5f1fc2_6b285334",
+        "filename": "cv/internal/common/pubsub/test_util.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-11T16:00:57Z",
+      "side": 1,
+      "message": "\u003e Error return value of `ret.Close` is not checked\n\nPlease fix.",
+      "parentUuid": "f673231e_4bb76079",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
