@@ -103,6 +103,11 @@ message Build {
     //
     // More docs: https://chromium.googlesource.com/infra/luci/recipes-py/+/HEAD/doc/old_user_guide.md#Setting-properties
     //
+    // If your project uses Quick Run/RTS, you can surface the Quick Run icon
+    // for builds in Gerrit by setting the "rts_was_used" property to true. For
+    // more information, see the Gerrit plugin docs at
+    // https://chromium.googlesource.com/infra/gerrit-plugins/buildbucket/+/refs/heads/main/README.md
+    //
     // V1 equivalent: corresponds to "properties" key in
     // "result_details_json".
     // In V1 output properties are not populated until build ends.
