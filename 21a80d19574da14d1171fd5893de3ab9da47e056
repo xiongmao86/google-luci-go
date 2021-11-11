@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26c58929_b117c6cd",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "3df4869a_c26fde30",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 12
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ae39d7e_3be1dd1d",
         "filename": "cv/internal/common/pubsub/pump.go",
         "patchSetId": 13
@@ -229,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7930a362_15e0a68d",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "27af9399_8cce3b6f",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 17
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b94f387e_6529c165",
@@ -301,6 +349,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "531b4922_2ed530f8",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "an hour sounds really really long, is that necessary? Maybe 1 minutes?",
+      "range": {
+        "startLine": 35,
+        "startChar": 36,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed2c1898_4f768fa3",
         "filename": "cv/internal/common/pubsub/pump_test.go",
         "patchSetId": 13
@@ -348,6 +419,156 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d49ce44e_1cf03080",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "TBH, unless you set concurrency to 1, I don\u0027t think this test is adding much value, because the worker will contend those messages and none of them can make a full batch.",
+      "parentUuid": "ed2c1898_4f768fa3",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56bd7b7c_5fbf7ec7",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "nit: I think this should be a slice instead of a set. we do want to ensure there\u0027s no duplicate in the processed messages.",
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdb0d7e4_186dd475",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "this will wait forever if something goes wrong, I think we should exit after we waiting long enough. What do you think:\n```\nfor len(received) \u003c expected{\n  select {\n  case msg :\u003d \u003c- processed:\n    received \u003d append(received, msg)\n  case \u003c-time.After(1*time.Minute):\n    panic(fmt.Errorf(\"took too long to receive %d messages\", received))\n  }\n}\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 4
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63f7c702_363b54e0",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "we should sort both send and received and then compare. I don\u0027t think Pub/Sub guarantees ordered delivery. Even if the test server guarantees it, we shouldn\u0027t rely on that imo.",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5324d1ce_f018e457",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "the process function adds the message to error regardless of the err. I think we are still expecting 2 here since you\u0027ve published 2 messages.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 16
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a33be6_8527b0df",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "This will be flaky because by the time pump figure that the deadline has been exceeded, it may processed more than 1 message already. I think we should replace it with So(len(received), ShouldLessThan, MESSAGE_PUBLISHED).",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 36
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae8c232_ec61b764",
+        "filename": "cv/internal/common/pubsub/test_util.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "I\u0027d just add after this line instead of manually close at every places.\n```\ndefer func(){\n  if err !\u003d nil {\n    closeErr :\u003d ret.Close()\n    if closeErr !\u003d nil {\n      logging.Errorf(ctx, \"Error closing mock pubsub server: %s\", closeErr)\n    }  \n  }\n```",
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d5f1fc2_6b285334",
         "filename": "cv/internal/common/pubsub/test_util.go",
         "patchSetId": 13
@@ -389,6 +610,98 @@
         "startChar": 0,
         "endLine": 57,
         "endChar": 0
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60957242_34ded657",
+        "filename": "cv/internal/common/pubsub/test_util.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "nil",
+      "range": {
+        "startLine": 89,
+        "startChar": 13,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b54efce_e5d3be59",
+        "filename": "cv/internal/common/pubsub/test_util.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "len(mps.closer) + 1",
+      "range": {
+        "startLine": 95,
+        "startChar": 36,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06a007a_8fbd695a",
+        "filename": "cv/internal/common/pubsub/test_util.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "nit: len(mps.closers) \u003e 0",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 22
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72d18d0_8ba75a50",
+        "filename": "cv/internal/common/pubsub/test_util.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T23:12:15Z",
+      "side": 1,
+      "message": "I think this will always return error because it check length of errs and err is always added to errs even if it\u0027s nil. So you need errs.MaybeAdd(...).",
+      "range": {
+        "startLine": 102,
+        "startChar": 13,
+        "endLine": 102,
+        "endChar": 22
       },
       "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
