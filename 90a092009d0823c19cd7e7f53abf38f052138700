@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2871b1_784259c8",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-11T20:56:15Z",
+      "side": 1,
+      "message": "So a couple things:\n\n1) This is the Build proto, which is _mostly_ viewed as output. Typically this sort of change would add:\n  * Something to the Builder message (the project-level configuration)\n  * Something here in Build (probably in the Infra.Buildbucket message) which indicates that this setting was enabled (or not)\n  * (optionally) A way to also control this via ScheduleBuildRequest\n\n2) This needs to be significantly more detailed; If users turn this on, they should understand exactly what the implications are. I\u0027m semi familiar with this and I actually don\u0027t know what \"mount the cache\" means here :(.",
+      "revId": "90a092009d0823c19cd7e7f53abf38f052138700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
