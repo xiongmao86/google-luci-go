@@ -16,6 +16,41 @@
       "message": "Hi Yiwei, how can I generate the appropriate go files? I wasn\u0027t able to figure my way around protoc/go here",
       "revId": "e83a97b967ccd5e186bb8736bbddb1fb995501dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484611c2_448fe1fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T22:17:13Z",
+      "side": 1,
+      "message": "I believe you\u0027ll need to run through the steps described here first[1] (especially \n`eval ./env.py` that will install cproto for you). Then you can run `go generate` under the directory that build.proto file is in.\n\n\n[1]: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/#get-the-code",
+      "parentUuid": "3986f38b_c998dc2b",
+      "revId": "e83a97b967ccd5e186bb8736bbddb1fb995501dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877d69d5_b65fcbd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-11T22:17:13Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the ideal place for this documentation:\n  1. build.proto is supposed to be general and scoped to buildbucket concept only. However, Quick Run/RTS is a more of a concept in LUCI CV or actual recipe execution which is either one layer up or down from buidlbucket.\n  2. If I\u0027m changing my recipe/code to use rts, it\u0027s unlikely for me to look at the documentation of output.properties of build proto since I know it\u0027s a generic concept that is open for anyone\u0027s consumption.\n  \nI would add those doc to one of the following three places instead(maybe all):\n  1. docstring for mode in cq: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/cq.proto;l\u003d178-200;drc\u003de47b2d74e53d61e1185e1b7bc9b50c5046c3757b\n  2. doc for CQ.QUICK_RUN_MODE in lucicfg: https://screenshot.googleplex.com/GuNwByRAaYjuorz\n  3. rts recipe module if there is one, otherwise, the cq module could also be an option: https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/cq/api.py;l\u003d30;drc\u003dfad480e7fcd5488354eae43591b125d354454f0b",
+      "revId": "e83a97b967ccd5e186bb8736bbddb1fb995501dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
