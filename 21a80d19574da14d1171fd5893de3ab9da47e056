@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "996b91fc_950ab2a7",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T21:01:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "21a8a65b_49a0ee6f",
+      "range": {
+        "startLine": 68,
+        "startChar": 34,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3582670e_e17e54e9",
         "filename": "cv/internal/common/pubsub/pump.go",
         "patchSetId": 13
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d70d19e_8f4f5a76",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T21:01:15Z",
+      "side": 1,
+      "message": "Dang. I appreciate the patience. Done.",
+      "parentUuid": "3df4869a_c26fde30",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 12
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ae39d7e_3be1dd1d",
@@ -110,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50b4267_e46706fb",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T21:01:15Z",
+      "side": 1,
+      "message": "1. No.\n\n2. It isn\u0027t now that I think about it. I was having trouble with the tests before and at the time this made sense.\n\nWhat I was trying to do is to limit the number of messages that need to be processed after the time is up. What should control this (and I think is already being done) is the max outstanding messages setting. Given that we compute this based on the concurrent batches and their number of unprocessed items, the moment receive\u0027s context times out, there should be at most one batch\u0027s worth of unprocessed messages (per concurrent batch).\n\nReserving time may not be very useful as we can\u0027t know how long the processing function will take. Better to state that `.Process()` will receive messages for the configured amount of time, and that after such time, it will only process messages already received. So the grace period is responsibility of the caller.\n\nRemoved the select in favor of a naked channel send.",
+      "parentUuid": "3ae39d7e_3be1dd1d",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 9
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27af9399_8cce3b6f",
@@ -123,6 +195,30 @@
       "writtenOn": "2021-11-11T16:00:57Z",
       "side": 1,
       "message": "the err!\u003dnil above will leak workItems channel. This is why I used a func() + defer to avoid this, though I also launched it in a new goroutine which I agree isn\u0027t necessary.\n\nI think for correctness, L210 if cond must be moved after close() and wg.Wait(),\npreferably with a commnet to make it clear *why* for future refactorings",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 17
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11ca502_c638e1f1",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T21:01:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27af9399_8cce3b6f",
       "range": {
         "startLine": 214,
         "startChar": 0,
@@ -179,6 +275,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7103db6e_6ea42d24",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T21:01:15Z",
+      "side": 1,
+      "message": "No good reason. Fixed.",
+      "parentUuid": "7727d2c9_2bfbac19",
+      "range": {
+        "startLine": 285,
+        "startChar": 35,
+        "endLine": 285,
+        "endChar": 67
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed2c1898_4f768fa3",
@@ -192,6 +312,30 @@
       "writtenOn": "2021-11-11T16:00:57Z",
       "side": 1,
       "message": "Does this really work? I\u0027d expect nMessages to be 21 in all 4 tests.\n\nIMO, better to be clearer despite copy-pasta:\n  Convey(\"a single msg\", func(){ nMessages \u003d 1})\n  Convey(\"almost full batch\", func(){ nMessages \u003d 19})\n  ...",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13114142_7e590ea2",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T21:01:15Z",
+      "side": 1,
+      "message": "It doesn\u0027t. I made a dumb refactor at some point.",
+      "parentUuid": "ed2c1898_4f768fa3",
       "range": {
         "startLine": 61,
         "startChar": 0,
@@ -216,6 +360,30 @@
       "side": 1,
       "message": "\u003e Error return value of `ret.Close` is not checked\n\nPlease fix.",
       "parentUuid": "f673231e_4bb76079",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "950f1f1c_5414affb",
+        "filename": "cv/internal/common/pubsub/test_util.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T21:01:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d5f1fc2_6b285334",
       "range": {
         "startLine": 57,
         "startChar": 0,

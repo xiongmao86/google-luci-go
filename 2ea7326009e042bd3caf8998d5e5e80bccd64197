@@ -213,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b34ad3_6c7fc7cf",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T21:01:15Z",
+      "side": 1,
+      "message": "Duh. I misread the code.  I somehow thought that `newCount \u003d\u003d 1` was doing `permanentErrorCount \u003d\u003d 1` i.e. the extra variable confused me because I expected \n```\nif atomic.AddInt32(\u0026permanentErrorCount, 1) \u003d\u003d 1 {\n    firstPermErr \u003d err\n}\n```\n\nDone.",
+      "parentUuid": "7469df39_80c18315",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 4
+      },
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e9afa11_c65c274a",
