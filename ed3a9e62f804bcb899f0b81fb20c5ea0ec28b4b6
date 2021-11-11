@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6c15f2_6e2fa98b",
+        "filename": "buildbucket/appengine/monitor/app.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-11T00:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d004e91d_d3f240e3",
+      "revId": "ed3a9e62f804bcb899f0b81fb20c5ea0ec28b4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f408ec6a_0111cad5",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f572b09_7ee61fdb",
+        "filename": "buildbucket/appengine/monitor/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-11T00:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f408ec6a_0111cad5",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "ed3a9e62f804bcb899f0b81fb20c5ea0ec28b4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b02b0fa1_7cdcf709",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-11-09T22:05:20Z",
       "side": 1,
       "message": "The corresponding server module is not registered, this flag is undefined, the server will fail to start.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "ed3a9e62f804bcb899f0b81fb20c5ea0ec28b4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5646f60_0001e00c",
+        "filename": "buildbucket/appengine/monitor/service-monitor.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-11T00:52:14Z",
+      "side": 1,
+      "message": "Removed; thanks for catching this. If there is a need for this binary to read project configs, I will add it back.",
+      "parentUuid": "b02b0fa1_7cdcf709",
       "range": {
         "startLine": 26,
         "startChar": 2,
