@@ -33,6 +33,24 @@
       "message": "these functions seem pretty vestigial at this point... should they be removed?",
       "revId": "c1b2a614d7662986bdc64b3484e2d3e9ca0426e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8f6a90_0c4778b0",
+        "filename": "buildbucket/appengine/rpc/build_events.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-11T00:29:28Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "0504dbfd_01527b2d",
+      "revId": "c1b2a614d7662986bdc64b3484e2d3e9ca0426e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
