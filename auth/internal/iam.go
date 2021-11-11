@@ -36,6 +36,18 @@ type iamTokenProvider struct {
 	cacheKey  CacheKey
 }
 
+type errorWithCode struct {
+	gerr *googleapi.Error
+}
+
+func (e *errorWithCode) Error() string {
+	return e.gerr.Error()
+}
+
+func (e *errorWithCode) Code() int {
+	return e.gerr.Code
+}
+
 // NewIAMTokenProvider returns TokenProvider that uses generateAccessToken IAM
 // API to grab tokens belonging to some service account.
 func NewIAMTokenProvider(ctx context.Context, actAs string, scopes []string, audience string, transport http.RoundTripper) (TokenProvider, error) {
@@ -111,7 +123,7 @@ func (p *iamTokenProvider) MintToken(ctx context.Context, base *Token) (*Token, 
 
 	// Any 4** HTTP response is a fatal error. Everything else is transient.
 	if apiErr, _ := err.(*googleapi.Error); apiErr != nil && apiErr.Code < 500 {
-		return nil, err
+		return nil, &errorWithCode{apiErr}
 	}
 	return nil, transient.Tag.Apply(err)
 }
