@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf7ff08_b8f91eb7",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-11T03:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5058f2ac_4b3ab7a2",
+      "revId": "b3cff46cb7b9f568944a5937846a088c35fea380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1356859_d767fe93",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b22a87_bc32ce14",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-11T03:01:30Z",
+      "side": 1,
+      "message": "Deleted from Bbagent.Input. They are not used anywhere right now. And in future, build.infra.agent_executable is the one to capture bbagent or kitchen info.  I added a comment on agent_executable proto.",
+      "parentUuid": "6758d800_d851d432",
+      "revId": "b3cff46cb7b9f568944a5937846a088c35fea380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f98f78d_fbadb777",
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a212e70_ae32e7de",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-11T03:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f98f78d_fbadb777",
+      "revId": "b3cff46cb7b9f568944a5937846a088c35fea380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61f10510_908784fe",
@@ -83,6 +137,24 @@
       "writtenOn": "2021-11-10T01:00:07Z",
       "side": 1,
       "message": "Are these restrictions validated anywhere?",
+      "revId": "b3cff46cb7b9f568944a5937846a088c35fea380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9025be81_bbb6e135",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-11T03:01:30Z",
+      "side": 1,
+      "message": "Added a TODO to validate after we allow users set CIPD package and path on builder level.\nFor now, the chain is settingCfg -\u003e build.Infra.Bbagent.Input -\u003e build.Infra.buildbucket.agent. Users don\u0027\u0027t have the flexibility to set parent directory paths.",
+      "parentUuid": "61f10510_908784fe",
       "revId": "b3cff46cb7b9f568944a5937846a088c35fea380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
