@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca3ff25_70781157",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T04:03:35Z",
+      "side": 1,
+      "message": "Done, PTAL",
+      "parentUuid": "708311b4_87290eb1",
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c4f05d5_cb7a54ef",
@@ -100,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee8dcb2_5780903c",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T04:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "561b19bc_218bc70d",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f028d3e_10568c6c",
@@ -113,6 +155,30 @@
       "writtenOn": "2021-11-10T03:32:35Z",
       "side": 1,
       "message": "I think we can make `firstPermErr` an error instead of a channel of error if we modify this code to\n\n```\nif newCount :\u003d atomic.AddInt32(\u0026permanentErrorCount, 1); newCount \u003d 1 {\n  firstPermErr \u003d err\n}\n```",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 4
+      },
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04d4d128_9220b95e",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T04:03:35Z",
+      "side": 1,
+      "message": "I considered this, but isn\u0027t it still racy?\nThere is a gap between the atomic increment and the if condition. Two threads could do the incr one after another, and then both see `newCount \u003d\u003d 2`",
+      "parentUuid": "0f028d3e_10568c6c",
       "range": {
         "startLine": 147,
         "startChar": 0,
@@ -170,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f43027e_54660e49",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T04:03:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8084d085_79876ce9",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e09a169a_fa0f374f",
@@ -205,6 +295,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32d3d5d4_42a6a248",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T04:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "143c3fe4_ddf867bf",
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "129ab443_e92290f1",
@@ -228,6 +336,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bafa5bc_8e6a7ed8",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T04:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "129ab443_e92290f1",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 4
+      },
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f1f0f80_033340cc",
@@ -241,6 +373,24 @@
       "writtenOn": "2021-11-10T03:32:35Z",
       "side": 1,
       "message": "note that publish is async. We need to check the result to make sure the message is published.\n\nhttps://pkg.go.dev/cloud.google.com/go/pubsub#Topic.Publish",
+      "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11e41a0_290a2ce1",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-11T04:03:35Z",
+      "side": 1,
+      "message": "This is just a method provided by the test pubsub server, https://pkg.go.dev/cloud.google.com/go/pubsub/pstest#Server.Publish\nIt only returns the ID of the message. If the publishing fails it panics.\n\nI believe your comment is accurate for the real Topic.Publish (which this isn\u0027t)",
+      "parentUuid": "6f1f0f80_033340cc",
       "revId": "2ea7326009e042bd3caf8998d5e5e80bccd64197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
