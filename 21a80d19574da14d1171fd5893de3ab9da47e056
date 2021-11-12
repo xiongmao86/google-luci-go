@@ -621,6 +621,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffaab480_6fb74d91",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-12T19:50:17Z",
+      "side": 1,
+      "message": "\u003e Line 35 does more or less this (now that it\u0027s been updated to time.Minute) so it shouldn\u0027t be necessary to do here.\n\nL35 control the overall timeout of the test. While it may be enough functionality wise, but I think if, unfortunately, test fails because it is waiting too long here, then the test will just give a vague top-level timeout message. The dev will need extra effort to check where goes wrong. However, the way I purpose will give the dev clear reason on why test fails.\n\nIf the overall test timeout is set to 1 minute. then I would just wait for 30s here and bail if it is exceeded.",
+      "parentUuid": "6e4203d9_aa0c9e86",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 4
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63f7c702_363b54e0",
         "filename": "cv/internal/common/pubsub/pump_test.go",
         "patchSetId": 13
