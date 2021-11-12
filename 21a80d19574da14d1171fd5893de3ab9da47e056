@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "716493be_38721076",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26c58929_b117c6cd",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 12
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ae39d7e_3be1dd1d",
@@ -279,6 +303,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "df7e1df3_7af358b8",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7930a362_15e0a68d",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 17
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b94f387e_6529c165",
         "filename": "cv/internal/common/pubsub/pump.go",
         "patchSetId": 13
@@ -370,6 +418,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4789fbfa_451035ac",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "531b4922_2ed530f8",
+      "range": {
+        "startLine": 35,
+        "startChar": 36,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed2c1898_4f768fa3",
@@ -441,6 +513,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fb9a5f_ae263bfa",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "Good point! Instead of testing several amounts of messages, I will test 21 messages with concurrentBatches \u003d 5, and concurrentBatches \u003d 1",
+      "parentUuid": "d49ce44e_1cf03080",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56bd7b7c_5fbf7ec7",
@@ -458,6 +554,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b6501e_7080a5e5",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "pubsub guarantees at least once delivery, which means that it will occasionally send the same message more than once (the pstest server even simulates this) there is no deduplication in this design. (Also see my reply to the message on line 73)",
+      "parentUuid": "56bd7b7c_5fbf7ec7",
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdb0d7e4_186dd475",
@@ -471,6 +585,30 @@
       "writtenOn": "2021-11-11T23:12:15Z",
       "side": 1,
       "message": "this will wait forever if something goes wrong, I think we should exit after we waiting long enough. What do you think:\n```\nfor len(received) \u003c expected{\n  select {\n  case msg :\u003d \u003c- processed:\n    received \u003d append(received, msg)\n  case \u003c-time.After(1*time.Minute):\n    panic(fmt.Errorf(\"took too long to receive %d messages\", received))\n  }\n}\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 4
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4203d9_aa0c9e86",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "Line 35 does more or less this (now that it\u0027s been updated to time.Minute) so it shouldn\u0027t be necessary to do here.\n\nAlso note that we check the number of elements in the set rather than the number of receptions, this part used to be flaky because I didn\u0027t realize that pstest server occasionally re-delivers some messages.",
+      "parentUuid": "cdb0d7e4_186dd475",
       "range": {
         "startLine": 71,
         "startChar": 0,
@@ -504,6 +642,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2056bdd_eb1bbeec",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "Since received and sent are sets, shouldresemble does the right thing and compares that every element of one is in the other and viceversa. No need to sort.\npstest server by default scrambles the order of messages delivered, so this test does not rely on order.",
+      "parentUuid": "63f7c702_363b54e0",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5324d1ce_f018e457",
@@ -517,6 +679,30 @@
       "writtenOn": "2021-11-11T23:12:15Z",
       "side": 1,
       "message": "the process function adds the message to error regardless of the err. I think we are still expecting 2 here since you\u0027ve published 2 messages.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 16
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d23714_4e867996",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "Done.\nChanged it to check total number of message deliveries, that way we can ensure that transient failure is retried. PTAL",
+      "parentUuid": "5324d1ce_f018e457",
       "range": {
         "startLine": 99,
         "startChar": 4,
@@ -550,6 +736,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7c61ba_9189d5f2",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a33be6_8527b0df",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 36
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ae8c232_ec61b764",
@@ -563,6 +773,24 @@
       "writtenOn": "2021-11-11T23:12:15Z",
       "side": 1,
       "message": "I\u0027d just add after this line instead of manually close at every places.\n```\ndefer func(){\n  if err !\u003d nil {\n    closeErr :\u003d ret.Close()\n    if closeErr !\u003d nil {\n      logging.Errorf(ctx, \"Error closing mock pubsub server: %s\", closeErr)\n    }  \n  }\n```",
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20783b36_bc750a84",
+        "filename": "cv/internal/common/pubsub/test_util.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ae8c232_ec61b764",
       "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -638,6 +866,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "236ff651_1dab14a8",
+        "filename": "cv/internal/common/pubsub/test_util.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60957242_34ded657",
+      "range": {
+        "startLine": 89,
+        "startChar": 13,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b54efce_e5d3be59",
@@ -651,6 +903,30 @@
       "writtenOn": "2021-11-11T23:12:15Z",
       "side": 1,
       "message": "len(mps.closer) + 1",
+      "range": {
+        "startLine": 95,
+        "startChar": 36,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42aa9a87_dcb2ff5e",
+        "filename": "cv/internal/common/pubsub/test_util.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b54efce_e5d3be59",
       "range": {
         "startLine": 95,
         "startChar": 36,
@@ -684,6 +960,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07ba436_631a0195",
+        "filename": "cv/internal/common/pubsub/test_util.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "actually I removed this check. The for loop will not run even once if mps.closers is nil||has zero length.",
+      "parentUuid": "a06a007a_8fbd695a",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 22
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a72d18d0_8ba75a50",
@@ -697,6 +997,30 @@
       "writtenOn": "2021-11-11T23:12:15Z",
       "side": 1,
       "message": "I think this will always return error because it check length of errs and err is always added to errs even if it\u0027s nil. So you need errs.MaybeAdd(...).",
+      "range": {
+        "startLine": 102,
+        "startChar": 13,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "21a80d19574da14d1171fd5893de3ab9da47e056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a53d6bba_933ea79b",
+        "filename": "cv/internal/common/pubsub/test_util.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T01:54:03Z",
+      "side": 1,
+      "message": "eek!\nDone.",
+      "parentUuid": "a72d18d0_8ba75a50",
       "range": {
         "startLine": 102,
         "startChar": 13,
