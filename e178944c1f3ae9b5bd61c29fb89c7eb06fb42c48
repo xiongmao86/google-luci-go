@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "788a7abd_c49e67a8",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T20:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66e1efff_8631afb7",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "e178944c1f3ae9b5bd61c29fb89c7eb06fb42c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf5925c4_c6c913ae",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-12T19:50:17Z",
       "side": 1,
       "message": "nit-nit: request (not specific to cron)",
+      "range": {
+        "startLine": 92,
+        "startChar": 56,
+        "endLine": 92,
+        "endChar": 60
+      },
+      "revId": "e178944c1f3ae9b5bd61c29fb89c7eb06fb42c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86354fc5_8c83091b",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T20:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf5925c4_c6c913ae",
       "range": {
         "startLine": 92,
         "startChar": 56,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6121947_84160e25",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T20:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d1593f_4d6a1704",
+      "revId": "e178944c1f3ae9b5bd61c29fb89c7eb06fb42c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc1185d4_d1ae4129",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85659c55_f2bba15c",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T20:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc1185d4_d1ae4129",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "e178944c1f3ae9b5bd61c29fb89c7eb06fb42c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dca06b7b_6a4e2c92",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-11-12T19:50:17Z",
       "side": 1,
       "message": "ShouldHaveLength, nMessages)",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 28
+      },
+      "revId": "e178944c1f3ae9b5bd61c29fb89c7eb06fb42c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "018d403b_b5bcd2ac",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T20:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dca06b7b_6a4e2c92",
       "range": {
         "startLine": 67,
         "startChar": 12,
@@ -198,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb216d1_2ad2d735",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T20:59:45Z",
+      "side": 1,
+      "message": "Thanks! Changed it to panic if ctx.Done() closes in this case and the one above (#73).",
+      "parentUuid": "c14de43d_1776170f",
+      "range": {
+        "startLine": 165,
+        "startChar": 10,
+        "endLine": 165,
+        "endChar": 39
+      },
+      "revId": "e178944c1f3ae9b5bd61c29fb89c7eb06fb42c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a35cfb2_9dbf8784",
@@ -211,6 +349,30 @@
       "writtenOn": "2021-11-12T19:50:17Z",
       "side": 1,
       "message": "nit-nit: I think generally in Go, it goes as \n\n```\nif closeErr :\u003d ret.Close(); closeErr !\u003d nil {\n  // log\n}\n```\nto reduce the scope of a variable to its minimum",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "e178944c1f3ae9b5bd61c29fb89c7eb06fb42c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c83e12_ce8b5555",
+        "filename": "cv/internal/common/pubsub/test_util.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-12T20:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a35cfb2_9dbf8784",
       "range": {
         "startLine": 54,
         "startChar": 3,
