@@ -176,6 +176,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c14de43d_1776170f",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-12T19:57:59Z",
+      "side": 1,
+      "message": "well, I\u0027ve already attached to the physical clock in cvtesting/util.go:\n  https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/cvtesting/util.go;l\u003d253;drc\u003d1a9397f4c99166d1d662104568125523cede7e23\n  \nSo, it\u0027s probably better to just wait on ctx.Done(), which will happen once the cvtesting/util.go expires the top-level context.",
+      "parentUuid": "6905c342_82309ec8",
+      "range": {
+        "startLine": 165,
+        "startChar": 10,
+        "endLine": 165,
+        "endChar": 39
+      },
+      "revId": "e178944c1f3ae9b5bd61c29fb89c7eb06fb42c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a35cfb2_9dbf8784",
         "filename": "cv/internal/common/pubsub/test_util.go",
         "patchSetId": 15
