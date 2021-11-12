@@ -16,7 +16,6 @@ package tsmon
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 	"net/url"
 	"sync"
@@ -54,24 +53,8 @@ type State struct {
 	// Target is lazily called to initialize default metrics target.
 	//
 	// The target identifies the collection of homogeneous processes that together
-	// implement the service. Each individual process in the collection is
-	// additionally identified by a task number, later (optionally) dynamically
-	// assigned via TaskNumAllocator based on unique InstanceID.
+	// implement the service.
 	Target func(c context.Context) target.Task
-
-	// InstanceID returns a unique (within the scope of the service) identifier of
-	// this particular process.
-	//
-	// It will be used to assign a free task number via TaskNumAllocator.
-	//
-	// If nil, instance ID will be set to "". Useful when TaskNumAllocator is nil
-	// too (then instance ID is not important).
-	InstanceID func(c context.Context) string
-
-	// TaskNumAllocator knows how to dynamically map instance ID to a task number.
-	//
-	// If nil, 0 will be used as task number regardless of instance ID.
-	TaskNumAllocator TaskNumAllocator
 
 	// CustomMonitor, if not nil, is used to flush accumulated metrics instead of
 	// the default monitor (which is constructed on the fly based on current
@@ -101,7 +84,6 @@ type State struct {
 	state        *tsmon.State
 	lastSettings Settings
 
-	instanceID  string        // cached result of InstanceID() call
 	flushingNow bool          // true if some goroutine is flushing right now
 	nextFlush   time.Time     // next time we should do the flush
 	lastFlush   time.Time     // last successful flush
@@ -234,13 +216,10 @@ func (s *State) checkSettings(c context.Context) (*tsmon.State, *Settings) {
 // Called with 's.lock' locked.
 func (s *State) enableTsMon(c context.Context) {
 	t := s.Target(c)
-	t.TaskNum = -1 // will be assigned later via TaskNumAllocator
-
 	s.state.SetStore(store.NewInMemory(&t))
 
-	// Request the flush to be executed ASAP, so it registers a claim for a task
-	// number via NotifyTaskIsAlive. Also reset 'lastFlush', so that we don't get
-	// invalid logging that the last flush was long time ago.
+	// Request the flush to be executed ASAP, and reset 'lastFlush', so that
+	// we don't get invalid logging that the last flush was long time ago.
 	s.nextFlush = clock.Now(c)
 	s.lastFlush = s.nextFlush
 	// Set initial value for retry delay.
@@ -285,10 +264,6 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 	// Need to flush. Update flushingNow. Redo the check under write lock, as well
 	// as do a bunch of other calls while we hold the lock. Will be useful later.
 	s.lock.Lock()
-	if s.instanceID == "" && s.InstanceID != nil {
-		s.instanceID = s.InstanceID(c)
-	}
-	instanceID := s.instanceID
 	lastFlush := s.lastFlush
 	nextFlush = s.nextFlush
 	skip = s.flushingNow || now.Add(epsilonT).Before(nextFlush)
@@ -322,13 +297,11 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 		s.lock.Lock()
 		defer s.lock.Unlock()
 		s.flushingNow = false
-		if err == nil || err == ErrNoTaskNumber {
+		if err == nil {
 			// Reset retry delay.
 			s.flushRetry = flushInitialRetry
 			s.nextFlush = now.Add(time.Duration(settings.FlushIntervalSec) * time.Second)
-			if err == nil {
-				s.lastFlush = now
-			}
+			s.lastFlush = now
 		} else {
 			// Flush has failed, back off the next flush.
 			if s.flushRetry < flushMaxRetry {
@@ -339,63 +312,16 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 		nextFlush = s.nextFlush
 	}()
 
-	err = s.ensureTaskNumAndFlush(c, instanceID, state, settings)
+	err = s.doFlush(c, state, settings)
 	if err != nil {
-		if err == ErrNoTaskNumber {
-			logging.Warningf(c, "Skipping the tsmon flush: no task number assigned yet")
-		} else {
-			logging.WithError(err).Errorf(c, "Failed to flush tsmon metrics (tried to act as %q)", settings.ProdXAccount)
-		}
+		logging.WithError(err).Errorf(c, "Failed to flush tsmon metrics (tried to act as %q)", settings.ProdXAccount)
 		if sinceLastFlush := now.Sub(lastFlush); sinceLastFlush > noFlushErrorThreshold {
 			logging.Errorf(c, "No successful tsmon flush for %s", sinceLastFlush)
-			if s.TaskNumAllocator != nil {
-				logging.Errorf(c, "Is /internal/cron/ts_mon/housekeeping running?")
-			}
 		}
 	}
 
 	// 'nextFlush' return value is constructed in the defer.
 	return
-}
-
-// ensureTaskNumAndFlush gets a task number assigned to the process and flushes
-// the metrics.
-//
-// Returns ErrNoTaskNumber if the task wasn't assigned a task number yet.
-func (s *State) ensureTaskNumAndFlush(c context.Context, instanceID string, state *tsmon.State, settings *Settings) error {
-	var task target.Task
-	defTarget := state.Store().DefaultTarget()
-	if t, ok := defTarget.(*target.Task); ok {
-		task = *t
-	} else {
-		return fmt.Errorf("default tsmon target is not a Task (%T): %v", defTarget, defTarget)
-	}
-
-	// Notify the task number allocator that we are still alive and grab the
-	// TaskNum assigned to us. Use 0 if TaskNumAllocator is nil.
-	var assignedTaskNum int
-	var err error
-	if s.TaskNumAllocator != nil {
-		assignedTaskNum, err = s.TaskNumAllocator.NotifyTaskIsAlive(c, &task, instanceID)
-		if err != nil && err != ErrNoTaskNumber {
-			return fmt.Errorf("failed to get task number assigned for %q - %s", instanceID, err)
-		}
-	}
-
-	// Don't do the flush if we still haven't got a task number.
-	if err == ErrNoTaskNumber {
-		if task.TaskNum >= 0 {
-			logging.Warningf(c, "The task was inactive for too long and lost its task number, clearing cumulative metrics")
-			state.ResetCumulativeMetrics(c)
-		}
-		task.TaskNum = -1
-		state.Store().SetDefaultTarget(&task)
-		return ErrNoTaskNumber
-	}
-
-	task.TaskNum = int32(assignedTaskNum)
-	state.Store().SetDefaultTarget(&task)
-	return s.doFlush(c, state, settings)
 }
 
 // doFlush actually sends the metrics to the monitor.
