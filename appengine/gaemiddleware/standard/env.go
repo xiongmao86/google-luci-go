@@ -18,7 +18,6 @@ package standard
 import (
 	"context"
 	"net/http"
-	"strings"
 
 	"google.golang.org/appengine"
 
@@ -26,6 +25,7 @@ import (
 	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/config/appengine/gaeconfig"
 	"go.chromium.org/luci/config/validation"
+	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authdb"
 	"go.chromium.org/luci/server/middleware"
@@ -41,7 +41,6 @@ import (
 	gaetsmon "go.chromium.org/luci/appengine/tsmon"
 
 	"go.chromium.org/luci/gae/impl/prod"
-	"go.chromium.org/luci/gae/service/info"
 )
 
 var (
@@ -68,20 +67,7 @@ var (
 
 	// globalTsMonState holds configuration and state related to time series
 	// monitoring.
-	globalTsMonState = &tsmon.State{
-		CustomMonitor: tsmonDebugMonitor(),
-		Target: func(ctx context.Context) target.Task {
-			return target.Task{
-				DataCenter:  "appengine",
-				ServiceName: info.AppID(ctx),
-				JobName:     info.ModuleName(ctx),
-				HostName:    strings.SplitN(info.VersionID(ctx), ".", 2)[0],
-			}
-		},
-		InstanceID:        info.InstanceID,
-		TaskNumAllocator:  gaetsmon.DatastoreTaskNumAllocator{},
-		FlushInMiddleware: true,
-	}
+	globalTsMonState = newTSMonState()
 )
 
 // tsmonDebugMonitor returns debug monitor when running on dev server.
@@ -90,6 +76,25 @@ func tsmonDebugMonitor() monitor.Monitor {
 		return monitor.NewDebugMonitor("")
 	}
 	return nil
+}
+
+// newTSMonState creates a tsmon.State for a GAE server.
+func newTSMonState() *tsmon.State {
+	o := server.Options{}
+	o.FromGAEEnv()
+	return &tsmon.State{
+		CustomMonitor: tsmonDebugMonitor(),
+		Target: func(ctx context.Context) target.Task {
+			return target.Task{
+				DataCenter:  "appengine",
+				ServiceName: o.TsMonServiceName,
+				JobName:     o.TsMonJobName,
+				HostName:    o.Hostname,
+				TaskNum:     0,
+			}
+		},
+		FlushInMiddleware: true,
+	}
 }
 
 // classicEnv is an AppEngine Classic GAE environment configuration. This is the
