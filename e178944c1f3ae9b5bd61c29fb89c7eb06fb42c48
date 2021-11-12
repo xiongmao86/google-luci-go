@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e1efff_8631afb7",
+        "filename": "cv/internal/common/pubsub/pump.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-12T06:50:02Z",
+      "side": 1,
+      "message": "can be deleted now, which is nice!",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "e178944c1f3ae9b5bd61c29fb89c7eb06fb42c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2e10ec_15ba4e02",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-12T06:50:02Z",
+      "side": 1,
+      "message": "don\u0027t use physical clock, even in tests. Use clock.After\nhttps://pkg.go.dev/go.chromium.org/luci/common/clock#After",
+      "range": {
+        "startLine": 165,
+        "startChar": 10,
+        "endLine": 165,
+        "endChar": 39
+      },
+      "revId": "e178944c1f3ae9b5bd61c29fb89c7eb06fb42c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
