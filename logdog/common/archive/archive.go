@@ -52,6 +52,13 @@ const (
 	maxTagSum = 96 * 1024
 )
 
+// truncatedMessage is a LogEntry indicating that the stream was truncated.
+var truncated = &logpb.LogEntry{
+	Content: &logpb.LogEntry_Text{
+		Text: &logpb.Text{Lines: []*logpb.Text_Line{{Value: []byte(" (...truncated)")}}},
+	},
+}
+
 // CLLogger is a general interface for CloudLogging logger and intended to enable
 // unit tests and stub out CloudLogging.
 type CLLogger interface {
@@ -173,6 +180,11 @@ func Archive(m Manifest) error {
 				switch err {
 				case nil:
 				case io.EOF:
+					return nil
+				case io.ErrShortBuffer:
+					if m.Desc.StreamType == logpb.StreamType_TEXT {
+						logC <- truncated
+					}
 					return nil
 				default:
 					return err

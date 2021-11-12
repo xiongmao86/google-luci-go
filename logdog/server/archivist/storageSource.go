@@ -41,13 +41,13 @@ type storageSource struct {
 
 func (s *storageSource) bufferEntries(start types.MessageIndex) error {
 	bytes := 0
-
 	req := storage.GetRequest{
 		Project: s.project,
 		Path:    s.path,
 		Index:   start,
 	}
-	return s.st.Get(s, req, func(e *storage.Entry) bool {
+	reachedSizeLimit := false
+	err := s.st.Get(s, req, func(e *storage.Entry) bool {
 		le, err := e.GetLogEntry()
 		if err != nil {
 			log.WithError(err).Errorf(s, "Failed to unmarshal LogEntry.")
@@ -57,19 +57,28 @@ func (s *storageSource) bufferEntries(start types.MessageIndex) error {
 
 		// Stop loading if we've reached or exceeded our buffer size.
 		bytes += len(e.D)
-		return bytes < storageBufferSize
+		reachedSizeLimit = bytes >= storageBufferSize
+		return !reachedSizeLimit
 	})
+	if reachedSizeLimit {
+		return io.ErrShortBuffer
+	}
+	return err
 }
 
 func (s *storageSource) NextLogEntry() (*logpb.LogEntry, error) {
 	if len(s.buf) == 0 {
 		s.buf = s.buf[:0]
-		if err := s.bufferEntries(s.lastIndex + 1); err != nil {
-			if err == storage.ErrDoesNotExist {
-				log.Warningf(s, "Archive target stream does not exist in intermediate storage.")
-				return nil, io.EOF
-			}
-
+		switch err := s.bufferEntries(s.lastIndex + 1); err {
+		case nil:
+			// good
+		case storage.ErrDoesNotExist:
+			log.Warningf(s, "Archive target stream does not exist in intermediate storage.")
+			return nil, io.EOF
+		case io.ErrShortBuffer:
+			log.Warningf(s, "Reached the storage buffer limit; stop reading further content.")
+			return nil, err
+		default:
 			log.WithError(err).Errorf(s, "Failed to retrieve log stream from storage.")
 			return nil, err
 		}
