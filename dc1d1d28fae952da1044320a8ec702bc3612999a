@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6f1376_e744ace1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-12T05:06:22Z",
+      "side": 1,
+      "message": "It has been tested with cr-buildbucket-dev.",
+      "revId": "dc1d1d28fae952da1044320a8ec702bc3612999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
