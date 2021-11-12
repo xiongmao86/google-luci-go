@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0e1438_228dc706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-12T19:02:06Z",
+      "side": 1,
+      "message": "WDYT of killing the tasknum allocator?\nIf this LGTM, I will update monitoring configs to remove the alerts, and then land this CL afterwards.",
+      "revId": "ad389a553a5746d601eb1859e8127607f163ad9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
