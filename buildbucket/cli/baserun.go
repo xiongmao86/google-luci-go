@@ -43,6 +43,18 @@ var expectedCodeRPCOption = prpc.ExpectedCode(
 
 const defaultPageSize = 100
 
+// Per crbug/1030156, default of 5 retries isn't good enough.
+func DefaultBBRetryIterator() retry.Iterator {
+	return &retry.ExponentialBackoff{
+		Limited: retry.Limited{
+			Delay:   time.Second,
+			Retries: 10,
+		},
+		Multiplier: 2.0,
+		MaxDelay:   5 * time.Minute,
+	}
+}
+
 func doc(doc string) string {
 	return text.Doc(doc)
 }
@@ -111,17 +123,7 @@ func (r *baseCommandRun) initClients(ctx context.Context) error {
 		return err
 	}
 	rpcOpts.UserAgent = fmt.Sprintf("buildbucket CLI, instanceID=%q", info.InstanceID)
-	// Per crbug/1030156, default of 5 retries isn't good enough.
-	rpcOpts.Retry = func() retry.Iterator {
-		return &retry.ExponentialBackoff{
-			Limited: retry.Limited{
-				Delay:   time.Second,
-				Retries: 10,
-			},
-			Multiplier: 2.0,
-			MaxDelay:   5 * time.Minute,
-		}
-	}
+	rpcOpts.Retry = DefaultBBRetryIterator
 	r.buildsClient = pb.NewBuildsPRPCClient(&prpc.Client{
 		C:       r.httpClient,
 		Host:    r.host,
