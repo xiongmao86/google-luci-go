@@ -15,15 +15,27 @@
 package tsmon
 
 import (
+	"context"
 	"testing"
 
+	"go.chromium.org/luci/appengine/gaetesting"
+	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/monitor"
 	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/target"
+	"go.chromium.org/luci/gae/service/datastore"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
+
+func buildGAETestContext() (context.Context, testclock.TestClock) {
+	c := gaetesting.TestingContext()
+	c, clock := testclock.UseTime(c, testclock.TestTimeUTC)
+	datastore.GetTestable(c).Consistent(true)
+	c, _, _ = tsmon.WithFakes(c)
+	return c, clock
+}
 
 func TestGlobalMetrics(t *testing.T) {
 	t.Parallel()

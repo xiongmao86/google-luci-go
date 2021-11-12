@@ -15,15 +15,14 @@
 package tsmon
 
 import (
-	"net/http"
-
 	"go.chromium.org/luci/appengine/gaemiddleware"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/server/router"
 )
 
 // InstallHandlers installs HTTP handlers for tsmon routes.
+//
+// Deprecated: don't use. This cron is no longer required.
 func InstallHandlers(r *router.Router, base router.MiddlewareChain) {
 	r.GET(
 		"/internal/cron/ts_mon/housekeeping",
@@ -34,11 +33,7 @@ func InstallHandlers(r *router.Router, base router.MiddlewareChain) {
 // housekeepingHandler performs task number assignments and runs global metric
 // callbacks.
 //
-// See DatastoreTaskNumAllocator and AssignTaskNumbers.
+// Deprecated: don't use.
 func housekeepingHandler(c *router.Context) {
-	tsmon.GetState(c.Context).RunGlobalCallbacks(c.Context)
-	if err := AssignTaskNumbers(c.Context); err != nil {
-		logging.WithError(err).Errorf(c.Context, "Task number assigner failed")
-		c.Writer.WriteHeader(http.StatusInternalServerError)
-	}
+	logging.Debugf(c.Context, "Skip tsmon.housekeeping")
 }
