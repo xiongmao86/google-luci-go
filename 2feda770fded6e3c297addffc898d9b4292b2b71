@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b509a3_d6dff849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-12T07:56:51Z",
+      "side": 1,
+      "message": "PTAL.\n\nCurrently there are 2 copies of SpannerTestMain and SpannerTestContext in ResultDB and Weetbix respectively. And I need these functions again when test the spanner lessor. So I decide to move them to common/spantest to be shareable.",
+      "revId": "2feda770fded6e3c297addffc898d9b4292b2b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
