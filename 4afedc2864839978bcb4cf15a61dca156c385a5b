@@ -69,6 +69,24 @@
       "parentUuid": "5bebbc50_7653cbb5",
       "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6cfad6_882e47e4",
+        "filename": "appengine/tsmon/housekeeping.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-13T07:30:47Z",
+      "side": 1,
+      "message": "Yeah; I\u0027d guess this is a pretty easy refactor for Go tho (just rm it, and then rm anything that references it)",
+      "parentUuid": "7a7a905b_7361eab4",
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
