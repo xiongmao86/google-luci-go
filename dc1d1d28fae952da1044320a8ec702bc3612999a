@@ -16,6 +16,80 @@
       "message": "It has been tested with cr-buildbucket-dev.",
       "revId": "dc1d1d28fae952da1044320a8ec702bc3612999a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c66e40_624b0d7c",
+        "filename": "buildbucket/cli/baserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-13T00:47:34Z",
+      "side": 1,
+      "message": "Out of scope of this CL, but this bug is from 2019 and still references beefy service. Do we still need to retry 10 times even with RPCs served by Go?",
+      "range": {
+        "startLine": 47,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "dc1d1d28fae952da1044320a8ec702bc3612999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964d5857_ccb20dc0",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-13T00:47:34Z",
+      "side": 1,
+      "message": "You know the size in advance so you don\u0027t have to append, which may need to resize the slice. idxMap \u003d make([]int, len(res)), then in the loop set idxMap[i] \u003d i.",
+      "revId": "dc1d1d28fae952da1044320a8ec702bc3612999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532bae37_62c0ec5f",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-13T00:47:34Z",
+      "side": 1,
+      "message": "make([]*pb.BatchRequest_Request, 0, len(req.Requests)) can give an upper bound on the size of the slice, which may prevent overallocation during resize on append. Same for the []int.",
+      "revId": "dc1d1d28fae952da1044320a8ec702bc3612999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda9f9e5_bb6b1bab",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-13T00:47:34Z",
+      "side": 1,
+      "message": "Could you add some tests for this logic?",
+      "revId": "dc1d1d28fae952da1044320a8ec702bc3612999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
