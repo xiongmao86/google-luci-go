@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f86566b_d9fc2334",
+        "filename": "appengine/gaemiddleware/standard/env.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-13T06:43:01Z",
+      "side": 1,
+      "message": "o.FromGAEEnv() at L84 sets the {service,job,host}name, based on the GAE vars.\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/server/server.go;l\u003d549",
+      "parentUuid": "e26850a1_7731bb70",
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bebbc50_7653cbb5",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-13T01:08:45Z",
       "side": 1,
       "message": "I assume removal of this in a follow-up CL?",
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7a905b_7361eab4",
+        "filename": "appengine/tsmon/housekeeping.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-13T06:43:01Z",
+      "side": 1,
+      "message": "Yes, but I\u0027d ask/help teams update all apps to stop using this cron first, and then remove this cron afterwards to avoid unexpected broken builds?",
+      "parentUuid": "5bebbc50_7653cbb5",
       "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
