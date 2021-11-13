@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e26850a1_7731bb70",
+        "filename": "appengine/gaemiddleware/standard/env.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-13T01:08:45Z",
+      "side": 1,
+      "message": "where does uniqueGAEHostname come into the picture?",
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bebbc50_7653cbb5",
+        "filename": "appengine/tsmon/housekeeping.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-13T01:08:45Z",
+      "side": 1,
+      "message": "I assume removal of this in a follow-up CL?",
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
