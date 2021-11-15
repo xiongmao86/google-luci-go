@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de0f1cf_5f63583a",
+        "filename": "client/isolate/format.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-15T04:23:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08e49165_5ac88a4e",
+      "revId": "d97d3a24799b0f6128e23cdf9138bb068c6e2dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b2a8e86_035686dc",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-15T01:55:25Z",
       "side": 1,
       "message": "The test case is unnecessarily long. Can you make it simple if possible?",
+      "range": {
+        "startLine": 518,
+        "startChar": 48,
+        "endLine": 518,
+        "endChar": 958
+      },
+      "revId": "d97d3a24799b0f6128e23cdf9138bb068c6e2dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "809c4690_d54c3f94",
+        "filename": "client/isolate/format_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-15T04:23:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b2a8e86_035686dc",
       "range": {
         "startLine": 518,
         "startChar": 48,
