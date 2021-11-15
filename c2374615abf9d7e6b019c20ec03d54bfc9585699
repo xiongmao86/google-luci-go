@@ -34,6 +34,24 @@
       "parentUuid": "654056e9_23b5237b",
       "revId": "c2374615abf9d7e6b019c20ec03d54bfc9585699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "317e895f_da239b64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-15T03:35:23Z",
+      "side": 1,
+      "message": "By scale key, do you mean something like this?\nhttps://screenshot.googleplex.com/3Gphp52qRotMBq4\n\nIt\u0027s included in the next CL.\nI\u0027ll add tooltips in a later CL.",
+      "parentUuid": "1a65db7f_0f8c9e50",
+      "revId": "c2374615abf9d7e6b019c20ec03d54bfc9585699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
