@@ -16,6 +16,29 @@
       "message": "Demo: https://10648-1545890-weiweilin-duration-scale-dot-luci-milo-dev.appspot.com/ui/test/chromium:ci/ninja%3A%2F%2Fchrome%2Ftest%3Aunit_tests%2FFileOpeningJobTest.MaxThreadsFlag\n\nThe position of the color scale is a bit off on a wide screen.\nI\u0027ll fix this in a later CL.",
       "revId": "a5bca7e32218937ddb7d41a9de2d6ea621ab8f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaee70c0_a64d84b6",
+        "filename": "milo/frontend/resultui/src/pages/test_history_page/duration_scale.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-15T02:52:48Z",
+      "side": 1,
+      "message": "nit: maybe constants for these numbers?",
+      "range": {
+        "startLine": 67,
+        "startChar": 47,
+        "endLine": 67,
+        "endChar": 54
+      },
+      "revId": "a5bca7e32218937ddb7d41a9de2d6ea621ab8f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
