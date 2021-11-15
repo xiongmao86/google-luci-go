@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1f14567_684570ce",
+        "filename": "server/tq/txn/spanner/init.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48119286_96e3f409",
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3a94342_8a86fc4e",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-11-15T19:15:27Z",
       "side": 1,
       "message": "please update docs https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/server/tq/doc.go#59",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660d1cb4_db27dc85",
+        "filename": "server/tq/txn/spanner/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3a94342_8a86fc4e",
       "range": {
         "startLine": 16,
         "startChar": 3,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b391aa82_557e0b68",
+        "filename": "server/tq/txn/spanner/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f09e8f46_f96c1633",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27195d7a_f3723949",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-11-15T19:15:27Z",
       "side": 1,
       "message": "ID",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81de55f_419e1ac7",
+        "filename": "server/tq/txn/spanner/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27195d7a_f3723949",
       "range": {
         "startLine": 25,
         "startChar": 9,
@@ -145,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad6f76f0_82bfdac5",
+        "filename": "server/tq/txn/spanner/lessor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53381fbe_009dc882",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7618e054_d07dd7f6",
@@ -169,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "689b5742_c90f808f",
+        "filename": "server/tq/txn/spanner/lessor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7618e054_d07dd7f6",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4494e582_0b1b8528",
@@ -182,6 +320,30 @@
       "writtenOn": "2021-11-15T19:15:27Z",
       "side": 1,
       "message": "this function never returns any errors, can be simplified",
+      "range": {
+        "startLine": 107,
+        "startChar": 122,
+        "endLine": 107,
+        "endChar": 129
+      },
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1dc086_9be9609c",
+        "filename": "server/tq/txn/spanner/lessor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4494e582_0b1b8528",
       "range": {
         "startLine": 107,
         "startChar": 122,
@@ -216,6 +378,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2885123c_eccf9a1e",
+        "filename": "server/tq/txn/spanner/lessor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f6017ac_dff1c0d0",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 0
+      },
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cfde2fd_a6dc6c64",
@@ -229,6 +415,30 @@
       "writtenOn": "2021-11-15T19:15:27Z",
       "side": 1,
       "message": "please rename to `remove` to avoid clashing with built-in `delete` https://pkg.go.dev/builtin#delete",
+      "range": {
+        "startLine": 147,
+        "startChar": 16,
+        "endLine": 147,
+        "endChar": 22
+      },
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64cb5134_dd2dd204",
+        "filename": "server/tq/txn/spanner/lessor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cfde2fd_a6dc6c64",
       "range": {
         "startLine": 147,
         "startChar": 16,
@@ -263,6 +473,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "061c27c8_78399399",
+        "filename": "server/tq/txn/spanner/lessor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a650c1d_8d55cdd2",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 0
+      },
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f49585b_fc0485fb",
+        "filename": "server/tq/txn/spanner/lessor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a650c1d_8d55cdd2",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 0
+      },
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f023f96_183d4f1c",
@@ -276,6 +534,30 @@
       "writtenOn": "2021-11-15T19:15:27Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 240,
+        "startChar": 5,
+        "endLine": 240,
+        "endChar": 11
+      },
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de597af_a2d3305b",
+        "filename": "server/tq/txn/spanner/lessor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f023f96_183d4f1c",
       "range": {
         "startLine": 240,
         "startChar": 5,
@@ -309,6 +591,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d6d279_9746a645",
+        "filename": "server/tq/txn/spanner/lessor_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "No it\u0027s not. Removed.",
+      "parentUuid": "f2c77e02_a155ad54",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 23
+      },
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ace66d19_bd758a35",
@@ -322,6 +628,24 @@
       "writtenOn": "2021-11-15T19:15:27Z",
       "side": 1,
       "message": "please rename the file to span_test.go, so it gets compiled only when running tests. Or just move this stuff to main_test.go.",
+      "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13048ffc_9666d718",
+        "filename": "server/tq/txn/spanner/spantest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ace66d19_bd758a35",
       "revId": "c415a33229457f9d3a0bf32a70ae9d86b615fdbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
