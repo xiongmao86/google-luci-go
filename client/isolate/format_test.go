@@ -512,6 +512,22 @@ func TestConfigSettingsUnionRight(t *testing.T) {
 	})
 }
 
+func TestParseIsolate(t *testing.T) {
+	t.Parallel()
+	Convey("test parseIsolate", t, func() {
+		content := []byte(`{"variables": {"command": ["src/ios/build/bots/scripts/run.py", "--app", "<(app_path)", "--host-app", "<(host_app_path)", "--args-json", "{\"test_args\": <(test_args), \"xctest\": <(xctest), \"test_cases\": <(test_cases), \"restart\": <(restart), \"xcode_parallelization\": <(xcode_parallelization), \"xcodebuild_device_runner\": <(xcodebuild_device_runner)}", "--out-dir", "${ISOLATED_OUTDIR}", "--retries", "3", "--shards", "<(shards)", "--xcode-build-version", "<(xcode_version)", "--mac-toolchain-cmd", "./mac_toolchain", "--xcode-path", "Xcode.app", "--wpr-tools-path", "<(wpr_tools_path)", "--replay-path", "<(replay_path)", "--iossim", "src/out/Debug-iphonesimulator/iossim", "--platform", "<(platform)", "--version", "<(version)"], "files": ["<(app_path)/", "<(additional_app_path)/", "src/ios/build/bots/scripts/", "src/testing/scripts/variations_seed_access_helper.py", "src/.vpython", "src/out/Debug-iphonesimulator/iossim"]}}`)
+		iso, err := parseIsolate(content)
+		So(err, ShouldBeNil)
+		So(iso, ShouldResemble, &isolate{
+			Variables: variables{
+				Files: []string{
+					"<(app_path)/", "<(additional_app_path)/", "src/ios/build/bots/scripts/", "src/testing/scripts/variations_seed_access_helper.py", "src/.vpython", "src/out/Debug-iphonesimulator/iossim",
+				},
+			},
+		})
+	})
+}
+
 // Helper functions.
 
 // absToOS converts a POSIX path to OS specific format.
