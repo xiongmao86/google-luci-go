@@ -54,7 +54,7 @@ type SweepTask struct {
 	// Identifies a registered Lessor implementation to grab leases through.
 	LessorId string `protobuf:"bytes,3,opt,name=lessor_id,json=lessorId,proto3" json:"lessor_id,omitempty"`
 	// Identifier of a lease section ID to grab leases on sub-partitions through.
-	LeaseSectionId string `protobuf:"bytes,4,opt,name=lease_section_id,json=leaseSectionId,proto3" json:"lease_section_id,omitempty"`
+	LeaseSectionID string `protobuf:"bytes,4,opt,name=lease_section_id,json=leaseSectionID,proto3" json:"lease_section_id,omitempty"`
 	// Total number of shards used when this task was generated.
 	//
 	// Used FYI only in logs.
@@ -138,9 +138,9 @@ func (x *SweepTask) GetLessorId() string {
 	return ""
 }
 
-func (x *SweepTask) GetLeaseSectionId() string {
+func (x *SweepTask) GetLeaseSectionID() string {
 	if x != nil {
-		return x.LeaseSectionId
+		return x.LeaseSectionID
 	}
 	return ""
 }

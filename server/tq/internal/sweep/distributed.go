@@ -101,7 +101,7 @@ func (d *Distributed) ExecSweepTask(ctx context.Context, task *tqpb.SweepTask) e
 	}()
 	go func() {
 		defer wg.Done()
-		count, err := d.processReminders(ctx, lessor, task.LeaseSectionId, db, reminders, int(task.KeySpaceBytes))
+		count, err := d.processReminders(ctx, lessor, task.LeaseSectionID, db, reminders, int(task.KeySpaceBytes))
 		if count > 0 { // don't spam log with zeros
 			logging.Infof(ctx, "Successfully processed %d reminder(s)", count)
 		}

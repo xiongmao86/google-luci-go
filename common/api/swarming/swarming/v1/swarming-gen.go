@@ -345,7 +345,7 @@ type SwarmingRpcsBotInfo struct {
 
 	LeaseExpirationTs string `json:"lease_expiration_ts,omitempty"`
 
-	LeaseId string `json:"lease_id,omitempty"`
+	LeaseID string `json:"lease_id,omitempty"`
 
 	LeasedIndefinitely bool `json:"leased_indefinitely,omitempty"`
 

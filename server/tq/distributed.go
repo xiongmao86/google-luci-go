@@ -168,7 +168,7 @@ func (s *distributedSweeper) sweep(ctx context.Context, _ Submitter, reminderKey
 					Db:                  kind,
 					Partition:           part.String(),
 					LessorId:            lessorID,
-					LeaseSectionId:      fmt.Sprintf("%s_%d_%d", kind, shard, len(partitions)),
+					LeaseSectionID:      fmt.Sprintf("%s_%d_%d", kind, shard, len(partitions)),
 					ShardCount:          int32(len(partitions)),
 					ShardIndex:          int32(shard),
 					Level:               0,

@@ -75,7 +75,7 @@ func TestDistributed(t *testing.T) {
 				Db:                  db.Kind(),
 				Partition:           partition.FromInts(low, high).String(),
 				LessorId:            "fakeLessor",
-				LeaseSectionId:      "section_id",
+				LeaseSectionID:      "section_id",
 				ShardCount:          1111, // not really used
 				ShardIndex:          111,  // not really used
 				Level:               int32(level),
