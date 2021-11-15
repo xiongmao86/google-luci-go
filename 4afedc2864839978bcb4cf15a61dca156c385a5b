@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28b18e09_2c2130a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-15T19:55:15Z",
+      "side": 1,
+      "message": "something is wrong in this sentence. How can it report both \"binary version\" and \"unique hostname\" in the same task.Hostname field?",
+      "range": {
+        "startLine": 18,
+        "startChar": 59,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c227b070_f665b682",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-15T19:55:15Z",
+      "side": 1,
+      "message": "That\u0027s not the primary reason IMO. The primary reason is \"traffic per version\" graph (e.g. https://screenshot.googleplex.com/BPThrNktWqwv3Jn) which is super useful when rolling out canary versions.\n\nluci/server reports \"server/version\" string-valued metric as a replacement. This CL doesn\u0027t, so this functionality will break for GAEv1 apps.",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100d59ea_88da267e",
+        "filename": "appengine/gaemiddleware/standard/env.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-15T19:55:15Z",
+      "side": 1,
+      "message": "please remove this dependency, this is spaghettification\nold GAE stuff should not depend on new code\njust generate required values explicitly using GAE APIs",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e26850a1_7731bb70",
         "filename": "appengine/gaemiddleware/standard/env.go",
         "patchSetId": 4
@@ -32,6 +101,29 @@
       "side": 1,
       "message": "o.FromGAEEnv() at L84 sets the {service,job,host}name, based on the GAE vars.\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/server/server.go;l\u003d549",
       "parentUuid": "e26850a1_7731bb70",
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a676ceae_1ebbbb17",
+        "filename": "appengine/tsmon/globalmetrics_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-15T19:55:15Z",
+      "side": 1,
+      "message": "Datastore should not be needed now?",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 42
+      },
       "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +195,29 @@
       "side": 1,
       "message": "yeah. I will do.",
       "parentUuid": "de6cfad6_882e47e4",
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08f7866_0d872465",
+        "filename": "server/tsmon/middleware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-15T19:55:15Z",
+      "side": 1,
+      "message": "is it still? Or should it now identify a concrete process?",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 65
+      },
       "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
