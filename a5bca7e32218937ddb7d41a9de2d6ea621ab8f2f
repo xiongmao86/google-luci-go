@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb97e8ee_8b163b7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-15T02:44:45Z",
+      "side": 1,
+      "message": "Demo: https://10648-1545890-weiweilin-duration-scale-dot-luci-milo-dev.appspot.com/ui/test/chromium:ci/ninja%3A%2F%2Fchrome%2Ftest%3Aunit_tests%2FFileOpeningJobTest.MaxThreadsFlag\n\nThe position of the color scale is a bit off on a wide screen.\nI\u0027ll fix this in a later CL.",
+      "revId": "a5bca7e32218937ddb7d41a9de2d6ea621ab8f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
