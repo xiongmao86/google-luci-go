@@ -56,7 +56,7 @@ func TestLeasing(t *testing.T) {
 			So(len(active)+len(expired), ShouldEqual, 0)
 		})
 
-		// Save 3 leases with 1, 2, 3 minutes expirty, respectively.
+		// Save 3 leases with 1, 2, 3 minutes expiry, respectively.
 		l1, err := save(ctx, sectionA, epoch.Add(time.Minute), partition.SortedPartitions{
 			partition.FromInts(10, 15),
 		})
@@ -110,7 +110,7 @@ func TestLeasing(t *testing.T) {
 				partition.FromInts(25, 30),
 			})
 
-			Convey("WithLease may lease no partitons", func() {
+			Convey("WithLease may lease no partitions", func() {
 				i := inLease{}
 				err = lessor.WithLease(ctx, sectionA, partition.FromInts(13, 15), time.Minute, i.clbk)
 				So(err, ShouldBeNil)

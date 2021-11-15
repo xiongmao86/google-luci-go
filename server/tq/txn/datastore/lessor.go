@@ -47,7 +47,7 @@ func (l *dsLessor) WithLease(ctx context.Context, sectionID string, part *partit
 	if err != nil {
 		return err
 	}
-	defer lease.delete(ctx) // failure to delete is logged & ignored.
+	defer lease.remove(ctx) // failure to remove is logged & ignored.
 
 	lctx, cancel := clock.WithDeadline(ctx, lease.ExpiresAt)
 	defer cancel()
@@ -71,7 +71,7 @@ func (*dsLessor) acquire(ctx context.Context, sectionID string, desired *partiti
 				expired = expired[:50]
 			}
 			if err = ds.Delete(ctx, expired); err != nil {
-				return errors.Annotate(err, "failed to delete %d expired leases", len(expired)).Err()
+				return errors.Annotate(err, "failed to remove %d expired leases", len(expired)).Err()
 			}
 			deletedExpired = len(expired)
 		}
@@ -133,14 +133,14 @@ func save(ctx context.Context, sectionID string, expiresAt time.Time, parts part
 	return l, nil
 }
 
-func (l *lease) delete(ctx context.Context) {
+func (l *lease) remove(ctx context.Context) {
 	if l.Id == 0 {
 		return // noop leases are not saved.
 	}
 	if err := ds.Delete(ctx, l); err != nil {
 		// Log only. Once lease expires, it'll garbage-collected next time a new
 		// lease is acquired for the same sectionID.
-		logging.Warningf(ctx, "failed to delete lease %v", l)
+		logging.Warningf(ctx, "failed to remove lease %v", l)
 	}
 }
 
