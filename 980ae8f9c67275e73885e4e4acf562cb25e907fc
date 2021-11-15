@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99036816_66a65760",
+        "filename": "common/api/swarming/swarming/v1/swarming-gen.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T22:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a5cdaff_c79655d0",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 8
+      },
+      "revId": "980ae8f9c67275e73885e4e4acf562cb25e907fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "110d1fc0_b8eb2973",
@@ -82,6 +106,30 @@
         "id": 1157909
       },
       "writtenOn": "2021-11-15T22:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "110d1fc0_b8eb2973",
+      "range": {
+        "startLine": 171,
+        "startChar": 5,
+        "endLine": 171,
+        "endChar": 19
+      },
+      "revId": "980ae8f9c67275e73885e4e4acf562cb25e907fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b0076c_1e098986",
+        "filename": "server/tq/distributed.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-15T22:12:24Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "110d1fc0_b8eb2973",
