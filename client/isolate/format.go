@@ -614,6 +614,11 @@ func convertIsolateToJSON5(content []byte) io.Reader {
 
 func parseIsolate(content []byte) (*isolate, error) {
 	isolate := &isolate{}
+
+	if err := json5.Unmarshal(content, &isolate); err == nil {
+		return isolate, nil
+	}
+
 	// TODO(tandrii): figure out why decoding directly into isolate
 	// doesn't work.
 	// if err := json5.NewDecoder(json5src).Decode(isolate); err != nil {
