@@ -16,6 +16,24 @@
       "message": "LGTM, just one comment not related to this CL: I found the duration legend too far away to the right from the main graph that I didn\u0027t notice it at first: https://screenshot.googleplex.com/9boLA2cGgzJSJ3g. Could we bring it closer?",
       "revId": "ef2ef8aa48ad6825343d91d4f6c9ece54c2057a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ad2895_8b2d32e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-16T03:08:57Z",
+      "side": 1,
+      "message": "My plan is to make the graph scale with the width of the page.\nhttps://10654-f882b1a-weiweilin-responsive-layout-dot-luci-milo-dev.appspot.com/ui/test/chromium:ci/ninja%3A%2F%2Fchrome%2Ftest%3Aunit_tests%2FFileOpeningJobTest.MaxThreadsFlag\n\nWDYT?",
+      "parentUuid": "b9dddcff_82489262",
+      "revId": "ef2ef8aa48ad6825343d91d4f6c9ece54c2057a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
