@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c30564bb_ebc4996a",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T20:24:22Z",
+      "side": 1,
+      "message": "this is actually wrong, i bet the test is actually flaky and should fail in L200. Have you tried running it with \n`go test -test.count 10000 -test.failfast`\n?\n\n\nReason: the ProcessBatch, created via makeTestProcessBatch(processed, batchErrChan), is ultimately inserting into a `processed` channel, which is buffered. This means that \n  \"// As soon as the first message is processed\"\nisn\u0027t guaranteed. Even if you make processed unbuffered, by the time L187 is executed, the second call to ProcessBatch may be running already, so this comment needs to be updated even with non-buffered chan.\n\nI think this test can be much simpler if you define new ProcessBatch func inline:\n\n\nsent :\u003d psSrv.PublishTestMessages(100)\nreceived :\u003d make(stringset.Set, len(sent))\npump.Options.ConcurrentBatches \u003d 1\npump.Options.MaxBatchSize \u003d 1\npump.ProcessBatch \u003d func(ctx context.Context, msgs []*pubsub.Message) error {\n   // Move the clock past the runTime deadline immediately.\n   ct.Clock.Add(pump.Options.ReceiveDuration)\n   for _, msg :\u003d range msgs {\n\treceived.Add(string(msg.Data)) // OK because ConcurrentBatches\u003d\u003d1\n   }\n   return nil\n}\nSo(pump.Validate(), ShouldBeNil)\nerr :\u003d \u003c- runProcessAsync(ctx, psSrv.Client, pump.process)\nSo(err, ShouldBeNil)\nSo(len(received), ShouldBeLessThan, len(sent))",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 33
+      },
+      "revId": "8d3e6645e3720f34f25f9eb2da70cef12b21ef7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a4f7b73_5f52330d",
         "filename": "cv/internal/common/pubsub/pump_test.go",
         "patchSetId": 18
