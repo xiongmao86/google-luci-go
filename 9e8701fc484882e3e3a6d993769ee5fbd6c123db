@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54048d67_8fec3d06",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T21:23:43Z",
+      "side": 1,
+      "message": "could you elaborate more on this?\n\nRequirement is what has to happen to verify a given Run.\nStagingRequirement will be promoted to requirement. Thus, StagingRequirement is another requirement that should happen to verify a given Run? Does it mean that it is another requirement that will be evaulated before Requirement?",
+      "range": {
+        "startLine": 247,
+        "startChar": 5,
+        "endLine": 247,
+        "endChar": 56
+      },
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c268d2_f29f6ac9",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T21:23:43Z",
+      "side": 1,
+      "message": "It\u0027d be great if this includes an example of this scenario. I don\u0027t grasp how and why this would be blocked by *cancelling* of the execution of existing requirement.",
+      "range": {
+        "startLine": 249,
+        "startChar": 5,
+        "endLine": 250,
+        "endChar": 17
+      },
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6cc2e64_5a6a4465",
         "filename": "cv/internal/tryjob/storage.proto",
         "patchSetId": 8
@@ -19,6 +65,52 @@
         "startChar": 49,
         "endLine": 51,
         "endChar": 54
+      },
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183174ad_02f9de39",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T21:23:43Z",
+      "side": 1,
+      "message": "s/are/is\nI think field names are treated as a singular noun?",
+      "range": {
+        "startLine": 55,
+        "startChar": 17,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22effbd_bcf444bc",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T21:23:43Z",
+      "side": 1,
+      "message": "nit; If nil, no retry ....",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 28
       },
       "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -49,6 +141,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a28d0f55_28c6b1b0",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T21:23:43Z",
+      "side": 1,
+      "message": "nit; \"each time\" may be more intuitive.\nQ. Does it start with 0 or 1? I\u0027d document it.",
+      "range": {
+        "startLine": 62,
+        "startChar": 29,
+        "endLine": 62,
+        "endChar": 33
+      },
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d8f0c9c_7b5261c8",
         "filename": "cv/internal/tryjob/storage.proto",
         "patchSetId": 8
@@ -60,6 +175,29 @@
       "writtenOn": "2021-11-16T21:19:51Z",
       "side": 1,
       "message": "I thought Requirement and ExecutionState don\u0027t belong to cv.tryjob package as too specific to a Run. At least that\u0027s why I defined them this way in my prior CL. I was hoping that \n \ncv/internal/tryjob/* \n  abstracts out searching/scheduling/updating/canceling over the specific backend\ncv/internal/run/*\n  focus on ensuring tryjobs are created, waited for and retried if necessary.\n\nIt seems you disagree, mind saying why?",
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe44911_ec7bc715",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T21:23:43Z",
+      "side": 1,
+      "message": "If this is expected to be equal to sum(a.used_quota for a in attempts), then could this field be removed?",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 29
+      },
       "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
