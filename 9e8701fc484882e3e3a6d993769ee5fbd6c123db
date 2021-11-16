@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45a1fde0_7af6d2ca",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T23:28:33Z",
+      "side": 1,
+      "message": "If there is a one to one relationship between `Tryjobs` and `ExecutionState` it might be worth explaining why they are separate and not the same message.",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 46
+      },
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6cc2e64_5a6a4465",
         "filename": "cv/internal/tryjob/storage.proto",
         "patchSetId": 8
@@ -175,6 +198,29 @@
       "writtenOn": "2021-11-16T21:19:51Z",
       "side": 1,
       "message": "I thought Requirement and ExecutionState don\u0027t belong to cv.tryjob package as too specific to a Run. At least that\u0027s why I defined them this way in my prior CL. I was hoping that \n \ncv/internal/tryjob/* \n  abstracts out searching/scheduling/updating/canceling over the specific backend\ncv/internal/run/*\n  focus on ensuring tryjobs are created, waited for and retried if necessary.\n\nIt seems you disagree, mind saying why?",
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97e50c1a_6f604e90",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T23:28:33Z",
+      "side": 1,
+      "message": "... wasn\u0027t triggered for this run specifically. And it may have been triggered by something other than CV.",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 15
+      },
       "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
