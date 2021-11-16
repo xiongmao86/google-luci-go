@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "744f46faf0ae8d70cca4610012ae8bc0a9015350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fa07bc4_89b4198b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:27:31Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "744f46faf0ae8d70cca4610012ae8bc0a9015350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92272fa8_789cce88",
+        "filename": "cv/internal/run/impl/handler/requirement.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:27:31Z",
+      "side": 1,
+      "message": "why is this required?",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "744f46faf0ae8d70cca4610012ae8bc0a9015350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ee914f_09c4c040",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:27:31Z",
+      "side": 1,
+      "message": "can and should be done concurrently with GetProjectConfig on L60, we can use errGroup for that 😊",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "744f46faf0ae8d70cca4610012ae8bc0a9015350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c071098f_ff082439",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:27:31Z",
+      "side": 1,
+      "message": "nit: I\u0027d inline just to avoid cognitive overhead of yet another \"r.\" variable, even though it\u0027d look a tad ugly",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "revId": "744f46faf0ae8d70cca4610012ae8bc0a9015350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
