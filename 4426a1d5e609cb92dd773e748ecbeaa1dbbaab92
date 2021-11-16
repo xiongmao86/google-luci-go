@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7bb4a5d_878e8c28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-16T19:19:10Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure it would cause GCE Provider outage. There are ~30 GCE-Provider processes running. Right now each minute *one of them* (the one which handles the cron job) executes the callback to collect the global metrics and sends them. After this CL *all 30 of them* will be doing that every minute.\n\nI believe we should just keep working on migrating GAE v1 apps to luci/server. We\u0027ll need to do it anyhow. Once it is done, all GAE v1 stuff (including appengine/tsmon) can be deleted. What is the motivation to touch tsmon sooner? Is it making something else complicated?",
+      "revId": "4426a1d5e609cb92dd773e748ecbeaa1dbbaab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
