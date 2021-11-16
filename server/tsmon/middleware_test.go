@@ -18,6 +18,7 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -37,7 +38,7 @@ var testMetric = metric.NewCounter("test_metric", "", nil)
 func TestMiddleware(t *testing.T) {
 	t.Parallel()
 
-	runMiddlware := func(c context.Context, state *State, cb func(*router.Context)) {
+	runMiddleware := func(c context.Context, state *State, cb func(*router.Context)) {
 		rec := httptest.NewRecorder()
 		router.RunMiddleware(
 			&router.Context{Context: c, Writer: rec, Request: &http.Request{}},
@@ -66,7 +67,7 @@ func TestMiddleware(t *testing.T) {
 
 			// Do the flush.
 			state.nextFlush = clock.Now()
-			runMiddlware(c, state, incrMetric)
+			runMiddleware(c, state, incrMetric)
 
 			// Called the allocator.
 			So(allocator.instanceIDs, ShouldHaveLength, 1)
@@ -79,7 +80,7 @@ func TestMiddleware(t *testing.T) {
 
 			// Do the flush again.
 			state.nextFlush = clock.Now()
-			runMiddlware(c, state, incrMetric)
+			runMiddleware(c, state, incrMetric)
 
 			// Flushed stuff this time.
 			So(monitor.Cells, ShouldHaveLength, 1)
@@ -91,7 +92,7 @@ func TestMiddleware(t *testing.T) {
 		Convey("Resets cumulative metrics", func() {
 			// Do the flush.
 			state.nextFlush = clock.Now()
-			runMiddlware(c, state, incrMetric)
+			runMiddleware(c, state, incrMetric)
 
 			// Flushed stuff.
 			So(monitor.Cells, ShouldHaveLength, 1)
@@ -105,7 +106,7 @@ func TestMiddleware(t *testing.T) {
 
 			// Do the flush again.
 			state.nextFlush = clock.Now()
-			runMiddlware(c, state, incrMetric)
+			runMiddleware(c, state, incrMetric)
 
 			// No stuff is sent, and cumulative metrics are reset.
 			So(monitor.Cells, ShouldHaveLength, 0)
@@ -114,13 +115,13 @@ func TestMiddleware(t *testing.T) {
 
 		Convey("Dynamic enable and disable works", func() {
 			// Enabled. Store is not nil.
-			runMiddlware(c, state, func(c *router.Context) {
+			runMiddleware(c, state, func(c *router.Context) {
 				So(store.IsNilStore(tsmon.Store(c.Context)), ShouldBeFalse)
 			})
 
 			// Disabled. Store is nil.
 			state.Settings.Enabled = false
-			runMiddlware(c, state, func(c *router.Context) {
+			runMiddleware(c, state, func(c *router.Context) {
 				So(store.IsNilStore(tsmon.Store(c.Context)), ShouldBeTrue)
 			})
 		})
@@ -128,21 +129,45 @@ func TestMiddleware(t *testing.T) {
 		Convey("Check error backoff", func() {
 			// Flush now.
 			state.nextFlush = clock.Now()
-			runMiddlware(c, state, incrMetric)
+			runMiddleware(c, state, incrMetric)
 			// Break the monitor.
 			monitor.SendErr = http.ErrServerClosed
 			clock.Add(time.Minute)
 			flushTime := clock.Now()
 			lastRetry := state.flushRetry
 			state.nextFlush = flushTime
-			runMiddlware(c, state, incrMetric)
+			runMiddleware(c, state, incrMetric)
 			// lastFlush should not have changed.
 			So(state.lastFlush, ShouldNotEqual, flushTime)
 			So(state.flushRetry, ShouldEqual, lastRetry*2)
 			clock.Add(time.Minute)
-			runMiddlware(c, state, incrMetric)
+			runMiddleware(c, state, incrMetric)
 			// Check retry is doubling.
 			So(state.flushRetry, ShouldEqual, lastRetry*4)
+		})
+
+		Convey("Calls global callbacks", func() {
+			state.InvokeGlobalCallbacksOnFlush = false
+			var called int32
+
+			// Middleware actually uses the global state in tsmon, but
+			// in this test, we use the state installedy by tsmon.WithFake().
+			// Hence, tsmon.RegisterGlobalCallbackIn() should be used instead
+			// of tsmon.RegisterGlobalCallback() to pass the context.
+			tsmon.RegisterGlobalCallbackIn(c, func(ctx context.Context) {
+				atomic.StoreInt32(&called, 1)
+			}, testMetric)
+
+			// Flush now.
+			state.nextFlush = clock.Now()
+			runMiddleware(c, state, incrMetric)
+			So(atomic.LoadInt32(&called), ShouldEqual, 0)
+
+			// Enable it, and then flush it again.
+			state.InvokeGlobalCallbacksOnFlush = true
+			clock.Add(2 * time.Minute)
+			runMiddleware(c, state, incrMetric)
+			So(atomic.LoadInt32(&called), ShouldEqual, 1)
 		})
 	})
 }
