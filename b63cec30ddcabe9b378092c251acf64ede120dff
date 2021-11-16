@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "320a2f45_4b5fbd94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-16T06:19:00Z",
+      "side": 1,
+      "message": "PTAL.\n\nIt\u0027ll be used in https://chromium-review.googlesource.com/c/infra/infra/+/3284332",
+      "revId": "b63cec30ddcabe9b378092c251acf64ede120dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
