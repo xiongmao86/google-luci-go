@@ -17,11 +17,16 @@ package standard
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"fmt"
 	"net/http"
-	"strings"
+	"os"
 
 	"google.golang.org/appengine"
 
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/monitor"
 	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/config/appengine/gaeconfig"
@@ -38,10 +43,9 @@ import (
 	gaeauth "go.chromium.org/luci/appengine/gaeauth/server"
 	"go.chromium.org/luci/appengine/gaeauth/server/gaesigner"
 	"go.chromium.org/luci/appengine/gaemiddleware"
-	gaetsmon "go.chromium.org/luci/appengine/tsmon"
 
 	"go.chromium.org/luci/gae/impl/prod"
-	"go.chromium.org/luci/gae/service/info"
+	"go.chromium.org/luci/gae/service/module"
 )
 
 var (
@@ -68,20 +72,12 @@ var (
 
 	// globalTsMonState holds configuration and state related to time series
 	// monitoring.
-	globalTsMonState = &tsmon.State{
-		CustomMonitor: tsmonDebugMonitor(),
-		Target: func(ctx context.Context) target.Task {
-			return target.Task{
-				DataCenter:  "appengine",
-				ServiceName: info.AppID(ctx),
-				JobName:     info.ModuleName(ctx),
-				HostName:    strings.SplitN(info.VersionID(ctx), ".", 2)[0],
-			}
-		},
-		InstanceID:        info.InstanceID,
-		TaskNumAllocator:  gaetsmon.DatastoreTaskNumAllocator{},
-		FlushInMiddleware: true,
-	}
+	globalTsMonState = newTSMonState()
+
+	defaultVersion = metric.NewString(
+		"appengine/default_version",
+		"Name of the version currently marked as default.",
+		nil)
 )
 
 // tsmonDebugMonitor returns debug monitor when running on dev server.
@@ -90,6 +86,30 @@ func tsmonDebugMonitor() monitor.Monitor {
 		return monitor.NewDebugMonitor("")
 	}
 	return nil
+}
+
+// newTSMonState creates a tsmon.State for a GAE server.
+func newTSMonState() *tsmon.State {
+	// GAE_INSTANCE is huge, hash it to get a small reasonably unique string.
+	id := sha256.Sum256([]byte(os.Getenv("GAE_INSTANCE")))
+	hn := fmt.Sprintf(
+		"%s-%s-%s", os.Getenv("GAE_SERVICE"), os.Getenv("GAE_DEPLOYMENT_ID"),
+		hex.EncodeToString(id[:])[:16],
+	)
+	return &tsmon.State{
+		CustomMonitor: tsmonDebugMonitor(),
+		Target: func(ctx context.Context) target.Task {
+			return target.Task{
+				DataCenter:  "appengine",
+				ServiceName: os.Getenv("GOOGLE_CLOUD_PROJECT"),
+				JobName:     os.Getenv("GAE_SERVICE"),
+				HostName:    hn,
+				TaskNum:     0,
+			}
+		},
+		FlushInMiddleware:            true,
+		InvokeGlobalCallbacksOnFlush: true,
+	}
 }
 
 // classicEnv is an AppEngine Classic GAE environment configuration. This is the
@@ -113,10 +133,25 @@ var classicEnv = gaemiddleware.Environment{
 
 	ExtraHandlers: func(r *router.Router, base router.MiddlewareChain) {
 		gaeauth.InstallHandlers(r, base)
-		gaetsmon.InstallHandlers(r, base)
+		// TODO(ddoman): remove this once all cron.yaml have been updated.
+		r.GET(
+			"/internal/cron/ts_mon/housekeeping",
+			base.Extend(gaemiddleware.RequireCron),
+			func(c *router.Context) {},
+		)
 		portal.InstallHandlers(r, base, &gaeauth.UsersAPIAuthMethod{})
 		gaeconfig.InstallValidationHandlers(r, base, &validation.Rules)
 		pprof.InstallHandlers(r, base)
+	},
+
+	Prepare: func(ctx context.Context) {
+		version, err := module.DefaultVersion(ctx, "")
+		if err != nil {
+			logging.Errorf(ctx, "Error getting default appengine version: %s", err)
+			defaultVersion.Set(ctx, "(unknown)")
+		} else {
+			defaultVersion.Set(ctx, version)
+		}
 	},
 }
 
