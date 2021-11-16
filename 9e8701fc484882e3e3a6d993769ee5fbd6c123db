@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6cc2e64_5a6a4465",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:19:51Z",
+      "side": 1,
+      "message": "specific \n\n(since no Run is given here)",
+      "range": {
+        "startLine": 51,
+        "startChar": 49,
+        "endLine": 51,
+        "endChar": 54
+      },
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635d29a0_d75a30ab",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:19:51Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 62,
+        "startChar": 57,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8f0c9c_7b5261c8",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:19:51Z",
+      "side": 1,
+      "message": "I thought Requirement and ExecutionState don\u0027t belong to cv.tryjob package as too specific to a Run. At least that\u0027s why I defined them this way in my prior CL. I was hoping that \n \ncv/internal/tryjob/* \n  abstracts out searching/scheduling/updating/canceling over the specific backend\ncv/internal/run/*\n  focus on ensuring tryjobs are created, waited for and retried if necessary.\n\nIt seems you disagree, mind saying why?",
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
