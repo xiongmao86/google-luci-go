@@ -45,6 +45,30 @@
       },
       "revId": "8d3e6645e3720f34f25f9eb2da70cef12b21ef7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5bc8422_24b532bc",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T20:31:05Z",
+      "side": 1,
+      "message": "There is a \"detected\" race. I am not sure how the race detector works, but since this thread could access received at any time (the detector doesn\u0027t know that `processed` will always block after `done` is closed) I \"fixed\" it by making sure that this thread is gone by the time we access received in L200.\n\nI don\u0027t think polling from done is an issue because here we are not reading anything from it, only waiting for the channel to be ready: whether by the channel being closed, or having an value ready to be received. L196 will always be the one getting the error returned by pump.process. (unless I understand channels wrong, which is quite possible)",
+      "parentUuid": "8a4f7b73_5f52330d",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 40
+      },
+      "revId": "8d3e6645e3720f34f25f9eb2da70cef12b21ef7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
