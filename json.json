@@ -1,0 +1,95 @@
+{
+    "buildbucket": {
+        "bbagent_args": {
+            "payload_path": "kitchen-checkout",
+            "build": {
+                "builder": {
+                    "project": "chromium",
+                    "bucket": "ci",
+                    "builder": "luci-py-try-presubmit"
+                },
+                "input": {
+                    "properties": {
+                        "recipe": "engine_tests/comprehensive_ui"
+                    },
+                    "experiments": [
+                        "luci.buildbucket.use_bbagent",
+                        "luci.use_realms"
+                    ]
+                },
+                "infra": {
+                    "buildbucket": {
+                    },
+                    "swarming": {
+                        "hostname": "chromium-swarm-dev.appspot.com",
+                        "task_service_account": "chromium-ci-builder-dev@chops-service-accounts.iam.gserviceaccount.com",
+                        "priority": 40,
+                        "task_dimensions": [
+                            {
+                            "key": "cpu",
+                            "value": "x86-64"
+                        },
+                            {
+                            "key": "os",
+                            "value": "Ubuntu-18.04"
+                        },
+                            {
+                            "key": "pool",
+                            "value": "luci.chromium.ci"
+                        }
+                        ],
+                        "caches": [
+                            {
+                            "name": "builder_97b5aac5952a87c40de67de208666ddeed1ecf96e116b26134e855a477816f7c_v2",
+                            "path": "builder",
+                            "wait_for_warm_cache": "240s"
+                        }
+                        ]
+                    },
+                    "logdog": {
+                        "hostname": "luci-logdog-dev.appspot.com",
+                        "project": "chromium"
+                    }
+                },
+                "exe": {
+                    "cipd_package": "infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py",
+                    "cipd_version": "refs/heads/main",
+                    "cmd": [
+                        "luciexe"
+                    ]
+                },
+                "scheduling_timeout": "21600s",
+                "execution_timeout": "2700s"
+            }
+        },
+        "cipd_packages": [
+            {
+            "package_name": "infra/tools/luci/bbagent/${platform}",
+            "version": "git_revision:60be805bf35a766cdf7d80bdf0a066dce30691e8",
+            "dest_path": "."
+        },
+            {
+            "package_name": "infra/tools/luci/vpython/${platform}",
+            "version": "git_revision:a058ec28ee4f76d255fdc3e1676a8eb2e39479b6",
+            "dest_path": "cipd_bin_packages"
+        },
+            {
+            "package_name": "infra/3pp/tools/cpython/${platform}",
+            "version": "version:2@2.7.18.chromium.39",
+            "dest_path": "cipd_bin_packages/cpython"
+        }
+        ],
+        "env_prefixes": [
+            {
+            "key": "PATH",
+            "values": [
+                "cipd_bin_packages",
+                "cipd_bin_packages/cpython",
+                "cipd_bin_packages/cpython/bin"
+            ]
+        }
+        ],
+        "name": "led: get-build 8832231581840405985",
+        "final_build_proto_path": "build.proto.json"
+    }
+}
