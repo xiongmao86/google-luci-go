@@ -91,6 +91,14 @@ type State struct {
 	// a background goroutine. Otherwise metrics won't be sent.
 	FlushInMiddleware bool
 
+	// InvokeGlobalCallbacksOnFlush tells if the registered global callbacks
+	// should be called before each flush.
+	//
+	// It's the best to avoid use global callbacks. Ideally, flush should just
+	// flush data, and global callbacks can possibly cause flush functions
+	// to get timed out.
+	InvokeGlobalCallbacksOnFlush bool
+
 	// Settings, if non nil, are static preset settings to use.
 	//
 	// If nil, settings will be loaded dynamically through 'settings' module.
@@ -213,6 +221,7 @@ func (s *State) checkSettings(c context.Context) (*tsmon.State, *Settings) {
 	if s.state == nil {
 		s.state = state
 		s.state.SetMonitor(monitor.NewNilMonitor()) // doFlush uses its own monitor
+		// doFlush handles global callbacks by itself
 		s.state.InhibitGlobalCallbacksOnFlush()
 	} else if state != s.state {
 		panic("tsmon state in the context was unexpectedly changed between requests")
@@ -403,6 +412,9 @@ func (s *State) doFlush(c context.Context, state *tsmon.State, settings *Setting
 	var mon monitor.Monitor
 	var err error
 
+	if s.InvokeGlobalCallbacksOnFlush {
+		state.RunGlobalCallbacks(c)
+	}
 	if s.CustomMonitor != nil {
 		mon = s.CustomMonitor
 	} else if settings.ProdXAccount == "" {
