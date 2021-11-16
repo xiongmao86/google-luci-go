@@ -111,7 +111,7 @@ type settingsPage struct {
 	banner   string // displayed on top if readOnly != nil
 }
 
-// Make some aspects of the UI configurable by external packages.
+// PortalPage makes some aspects of the UI configurable by external packages.
 var PortalPage interface {
 	// SetReadOnlySettings switches the portal page to always display the given
 	// settings instead of attempting to fetch them from the settings store.
@@ -177,9 +177,7 @@ func (p *settingsPage) Fields(c context.Context) ([]portal.Field, error) {
 			Help: `If not enabled, all metrics manipulations are ignored and the ` +
 				`monitoring has zero runtime overhead. If enabled, will keep track of metrics ` +
 				`values in memory and will periodically flush them to tsmon backends (if the flush method ` +
-				`is configured, see below) or GAE log (if not configured). Note that enabling ` +
-				`this field requires an active housekeeping cron task to be installed. See ` +
-				`<a href="https://godoc.org/go.chromium.org/luci/appengine/tsmon">the tsmon doc</a> for more information.`,
+				`is configured, see below) or GAE log (if not configured).`,
 		}),
 		{
 			ID:       "ProdXAccount",

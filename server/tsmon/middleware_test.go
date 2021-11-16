@@ -53,65 +53,9 @@ func TestMiddleware(t *testing.T) {
 		tsmon.Store(c.Context).Incr(c.Context, testMetric, time.Time{}, []interface{}{}, int64(1))
 	}
 
-	readMetric := func(c context.Context) interface{} {
-		return tsmon.Store(c).Get(c, testMetric, time.Time{}, []interface{}{})
-	}
-
 	Convey("With fakes", t, func() {
 		c, clock := buildTestContext()
-		state, monitor, allocator := buildTestState()
-
-		Convey("Pings TaskNumAllocator and waits for number", func() {
-			So(allocator.instanceIDs, ShouldHaveLength, 0)
-			allocator.taskNum = -1 // no number yet
-
-			// Do the flush.
-			state.nextFlush = clock.Now()
-			runMiddleware(c, state, incrMetric)
-
-			// Called the allocator.
-			So(allocator.instanceIDs, ShouldHaveLength, 1)
-			// Shouldn't flush since the instance entity doesn't have a task number yet.
-			So(monitor.Cells, ShouldHaveLength, 0)
-
-			// Wait until next expected flush.
-			clock.Add(time.Minute)
-			allocator.taskNum = 0 // got the number!
-
-			// Do the flush again.
-			state.nextFlush = clock.Now()
-			runMiddleware(c, state, incrMetric)
-
-			// Flushed stuff this time.
-			So(monitor.Cells, ShouldHaveLength, 1)
-
-			// The value should still be set.
-			So(readMetric(c), ShouldEqual, int64(2))
-		})
-
-		Convey("Resets cumulative metrics", func() {
-			// Do the flush.
-			state.nextFlush = clock.Now()
-			runMiddleware(c, state, incrMetric)
-
-			// Flushed stuff.
-			So(monitor.Cells, ShouldHaveLength, 1)
-			monitor.Cells = nil
-
-			// The value is set.
-			So(readMetric(c), ShouldEqual, int64(1))
-
-			// Lost the task number.
-			allocator.taskNum = -1
-
-			// Do the flush again.
-			state.nextFlush = clock.Now()
-			runMiddleware(c, state, incrMetric)
-
-			// No stuff is sent, and cumulative metrics are reset.
-			So(monitor.Cells, ShouldHaveLength, 0)
-			So(readMetric(c), ShouldEqual, nil)
-		})
+		state, monitor := buildTestState()
 
 		Convey("Dynamic enable and disable works", func() {
 			// Enabled. Store is not nil.
@@ -182,9 +126,8 @@ func buildTestContext() (context.Context, testclock.TestClock) {
 	return c, clock
 }
 
-func buildTestState() (*State, *monitor.Fake, *fakeNumAllocator) {
+func buildTestState() (*State, *monitor.Fake) {
 	mon := &monitor.Fake{}
-	allocator := &fakeNumAllocator{}
 	return &State{
 		Target: func(c context.Context) target.Task {
 			return target.Task{
@@ -194,26 +137,11 @@ func buildTestState() (*State, *monitor.Fake, *fakeNumAllocator) {
 				HostName:    "12345-version",
 			}
 		},
-		InstanceID:        func(c context.Context) string { return "some.id" },
-		TaskNumAllocator:  allocator,
 		FlushInMiddleware: true,
 		CustomMonitor:     mon,
 		Settings: &Settings{
 			Enabled:          true,
 			FlushIntervalSec: 60,
 		},
-	}, mon, allocator
-}
-
-type fakeNumAllocator struct {
-	taskNum     int
-	instanceIDs []string
-}
-
-func (a *fakeNumAllocator) NotifyTaskIsAlive(c context.Context, task *target.Task, instanceID string) (int, error) {
-	a.instanceIDs = append(a.instanceIDs, instanceID)
-	if a.taskNum == -1 {
-		return 0, ErrNoTaskNumber
-	}
-	return a.taskNum, nil
+	}, mon
 }
