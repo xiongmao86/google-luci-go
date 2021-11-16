@@ -16,6 +16,57 @@
       "message": "resolved the comments. PTAL again, thanks.",
       "revId": "619f60aa2a7f89b970a0401c5479585fa19fe4c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbfabe9_6b98fd8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-16T06:00:11Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "619f60aa2a7f89b970a0401c5479585fa19fe4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88caf0b2_533f7d35",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-16T06:00:11Z",
+      "side": 1,
+      "message": "wdyt about making the error \"NN/MM batch subrequests failed\"",
+      "revId": "619f60aa2a7f89b970a0401c5479585fa19fe4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519c66cc_b1413d0a",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-16T06:00:11Z",
+      "side": 1,
+      "message": "and then this can have\n\n   NN/MM batch subrequests failed: retrying them in %s  \n\n?",
+      "revId": "619f60aa2a7f89b970a0401c5479585fa19fe4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
