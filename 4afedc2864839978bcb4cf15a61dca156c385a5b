@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b445b5_ef40b6f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T17:43:09Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "28b18e09_2c2130a3",
+      "range": {
+        "startLine": 18,
+        "startChar": 59,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c227b070_f665b682",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5ccab5_bd7bb05d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T17:43:09Z",
+      "side": 1,
+      "message": "I added appengine/version.",
+      "parentUuid": "c227b070_f665b682",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "100d59ea_88da267e",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-15T19:55:15Z",
       "side": 1,
       "message": "please remove this dependency, this is spaghettification\nold GAE stuff should not depend on new code\njust generate required values explicitly using GAE APIs",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76087aaf_9d5cc852",
+        "filename": "appengine/gaemiddleware/standard/env.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T17:43:09Z",
+      "side": 1,
+      "message": "done with os.getenv()\n\nclassicEnv is declared as the global variable. Is GAE API available at the time of package import? It\u0027s probably safer to use os.env, just like uniqueHostname().",
+      "parentUuid": "100d59ea_88da267e",
       "range": {
         "startLine": 28,
         "startChar": 1,
@@ -118,6 +190,30 @@
       "writtenOn": "2021-11-15T19:55:15Z",
       "side": 1,
       "message": "Datastore should not be needed now?",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "546a0894_723f561c",
+        "filename": "appengine/tsmon/globalmetrics_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T17:43:09Z",
+      "side": 1,
+      "message": "removed this file.",
+      "parentUuid": "a676ceae_1ebbbb17",
       "range": {
         "startLine": 33,
         "startChar": 1,
@@ -199,6 +295,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2333a75_d681bd56",
+        "filename": "appengine/tsmon/housekeeping.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T17:43:09Z",
+      "side": 1,
+      "message": "I found that luci/appengine/gaemiddleware/standard is the only place calling this function in infra and infra_internal repo. Also, in this CL, standard no longer calls this function. Hence, it\u0027s safe to remove, I think.\n\nWe will have to clean up cron.yaml to remove unnecessary HTTP calls, though.",
+      "parentUuid": "2d2878ff_7ba67fc1",
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e08f7866_0d872465",
@@ -212,6 +326,30 @@
       "writtenOn": "2021-11-15T19:55:15Z",
       "side": 1,
       "message": "is it still? Or should it now identify a concrete process?",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 65
+      },
+      "revId": "4afedc2864839978bcb4cf15a61dca156c385a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e8934f_83901c75",
+        "filename": "server/tsmon/middleware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T17:43:09Z",
+      "side": 1,
+      "message": "I moved the changes of server/tsmon/middleware.go into a child CL. Please diff ps#0 and ps#8 to see the changes on server/tsmon/middleware.go",
+      "parentUuid": "e08f7866_0d872465",
       "range": {
         "startLine": 55,
         "startChar": 26,

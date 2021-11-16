@@ -22,6 +22,30 @@
       },
       "revId": "589df2d332429d86644d0c607b5c972b86f595a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3339b4c5_41b9fe47",
+        "filename": "appengine/tsmon/housekeeping.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T17:43:09Z",
+      "side": 0,
+      "message": "ah, good catch. I didn\u0027t notice housekeeping invokes Global callback. I added an option to enable global callbacks in server/tsmon.",
+      "parentUuid": "211c9761_8700a98f",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 56
+      },
+      "revId": "589df2d332429d86644d0c607b5c972b86f595a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
