@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6201cce1_816c2b31",
+        "filename": "cv/internal/common/pubsub/pump_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T20:58:25Z",
+      "side": 1,
+      "message": "Nice! Done.",
+      "parentUuid": "c30564bb_ebc4996a",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 33
+      },
+      "revId": "8d3e6645e3720f34f25f9eb2da70cef12b21ef7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a4f7b73_5f52330d",
