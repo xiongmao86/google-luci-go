@@ -227,11 +227,17 @@ func (rs *RunState) RemoveCompletedLongOp(opID string) {
 // Don't use for adding a complicated info formatted into the message string,
 // use a specialized LogEntry type instead.
 func (rs *RunState) LogInfo(ctx context.Context, label, message string) {
-	rs.LogInfoAt(label, message, clock.Now(ctx))
+	rs.LogInfoAt(clock.Now(ctx), label, message)
+}
+
+// LogInfof is like LogInfo but formats the message according to format
+// specifier.
+func (rs *RunState) LogInfof(ctx context.Context, label, format string, args ...interface{}) {
+	rs.LogInfo(ctx, label, fmt.Sprintf(format, args...))
 }
 
 // LogInfoAt is LogInfo with a custom timestamp.
-func (rs *RunState) LogInfoAt(label, message string, at time.Time) {
+func (rs *RunState) LogInfoAt(at time.Time, label, message string) {
 	rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
 		Time: timestamppb.New(at),
 		Kind: &run.LogEntry_Info_{
@@ -241,4 +247,10 @@ func (rs *RunState) LogInfoAt(label, message string, at time.Time) {
 			},
 		},
 	})
+}
+
+// LogInfofAt is like LogInfoAt but formats the message according to format
+// specifier.
+func (rs *RunState) LogInfofAt(at time.Time, label, format string, args ...interface{}) {
+	rs.LogInfoAt(at, label, fmt.Sprintf(format, args...))
 }
