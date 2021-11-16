@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e36dee_eaed7b18",
+        "filename": "buildbucket/cli/baserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-16T04:32:47Z",
+      "side": 1,
+      "message": "After double checking, the constraints due to the beefy service no longer exists. default-go can auto scale. I\u0027ve removed it.",
+      "parentUuid": "19c66e40_624b0d7c",
+      "range": {
+        "startLine": 47,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "dc1d1d28fae952da1044320a8ec702bc3612999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "964d5857_ccb20dc0",
@@ -93,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f626b9e_d525df22",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-16T04:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d2b8e2_324e6b0c",
+      "revId": "dc1d1d28fae952da1044320a8ec702bc3612999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "532bae37_62c0ec5f",
@@ -110,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b49c709_cef0b797",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-16T04:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "532bae37_62c0ec5f",
+      "revId": "dc1d1d28fae952da1044320a8ec702bc3612999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dda9f9e5_bb6b1bab",
@@ -123,6 +183,24 @@
       "writtenOn": "2021-11-13T00:47:34Z",
       "side": 1,
       "message": "Could you add some tests for this logic?",
+      "revId": "dc1d1d28fae952da1044320a8ec702bc3612999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61bf404b_2cacaecc",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-16T04:32:47Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "dda9f9e5_bb6b1bab",
       "revId": "dc1d1d28fae952da1044320a8ec702bc3612999a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
