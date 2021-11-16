@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfb81e71_ce67ded8",
+        "filename": "cv/internal/tryjob/bbwatcher/watcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:54:24Z",
+      "side": 1,
+      "message": "how about this:\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3286843",
+      "parentUuid": "33e3d7e2_a0218ca7",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9c91200_8ecb9c78",
         "filename": "cv/internal/tryjob/bbwatcher/watcher.go",
         "patchSetId": 12
