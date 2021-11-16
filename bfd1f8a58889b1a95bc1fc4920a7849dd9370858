@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae6a451_706303b4",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c496423_66c42ae0",
+      "range": {
+        "startLine": 21,
+        "startChar": 48,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1119124a_10a6ba3a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30caac15_b27ecdcc",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1119124a_10a6ba3a",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2ef330b_21c88695",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-27T16:27:57Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "348cc0f1_1bafffa4",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2ef330b_21c88695",
       "range": {
         "startLine": 29,
         "startChar": 7,
@@ -117,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "002358db_7667e95e",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "888cd537_7cc8bcaa",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c107b05_fa7375d7",
@@ -130,6 +226,30 @@
       "writtenOn": "2021-10-27T16:27:57Z",
       "side": 1,
       "message": "B",
+      "range": {
+        "startLine": 15,
+        "startChar": 52,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0323161_5e550ab7",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c107b05_fa7375d7",
       "range": {
         "startLine": 15,
         "startChar": 52,
@@ -163,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55aafd46_a039a1f8",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ea89c9_77579812",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ac130a_5e5caac3",
@@ -176,6 +320,30 @@
       "writtenOn": "2021-10-27T16:27:57Z",
       "side": 1,
       "message": "nit: v1pb",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9996814f_6ee766da",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0ac130a_5e5caac3",
       "range": {
         "startLine": 28,
         "startChar": 1,
@@ -209,6 +377,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d799f0_ad90d27f",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "removed context variable",
+      "parentUuid": "c619b554_815ab88a",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe7a1f8c_09925c0a",
@@ -226,6 +418,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6725921b_bc95a24c",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe7a1f8c_09925c0a",
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04c2cfd5_8d7eeae8",
@@ -239,6 +449,30 @@
       "writtenOn": "2021-10-27T06:51:10Z",
       "side": 1,
       "message": "Errorf",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8340ba_82f39dec",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04c2cfd5_8d7eeae8",
       "range": {
         "startLine": 125,
         "startChar": 11,
@@ -280,6 +514,24 @@
       "side": 1,
       "message": "I think we can still leverage redis to get the tryjob id and enqueue the tq task without first doing any datastore operations.\n\nInstead of calling `SET key(externalID) tryjob_id` we can call `SADD key(externalID) tryjob_id`\n\nThat would add the tryjob id to a set (or a new one would be created).\n\nThen, instead of doing an `MGET` with all the keys in the batch, all we have to do is a `SUNION` with the whole batch. This would give us the tryjob_ids for all the externalids (though we wouldn\u0027t be able to tell which tryjob id matches which external id with this approach, though this shouldn\u0027t be a problem, as the tq task will know this when doing the ds query)",
       "parentUuid": "6cd9699a_728d2bf4",
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d116c57_6dd993bf",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "Changed this to a ds query.",
+      "parentUuid": "86403514_65b5914d",
       "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -339,6 +591,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f5c1eb2b_48e85460",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "Changed approach, PTAL",
+      "parentUuid": "60cf6532_1cab86bb",
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "941ea3dd_fea90b76",
         "filename": "cv/internal/tryjob/watcher/watcher.go",
         "patchSetId": 10
@@ -383,6 +653,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d04971a8_e561559a",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af41ec36_e44cf910",
+      "range": {
+        "startLine": 170,
+        "startChar": 23,
+        "endLine": 170,
+        "endChar": 53
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46dff3a1_1834b59e",
@@ -396,6 +690,30 @@
       "writtenOn": "2021-10-27T16:27:57Z",
       "side": 1,
       "message": "remove\n\nplease don\u0027t trust external to CV data, so better error rather panic.",
+      "range": {
+        "startLine": 172,
+        "startChar": 15,
+        "endLine": 172,
+        "endChar": 19
+      },
+      "revId": "bfd1f8a58889b1a95bc1fc4920a7849dd9370858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5472901c_57a084ef",
+        "filename": "cv/internal/tryjob/watcher/watcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-16T01:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46dff3a1_1834b59e",
       "range": {
         "startLine": 172,
         "startChar": 15,
