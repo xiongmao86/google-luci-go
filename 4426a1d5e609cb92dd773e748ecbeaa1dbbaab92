@@ -16,6 +16,24 @@
       "message": "I\u0027m pretty sure it would cause GCE Provider outage. There are ~30 GCE-Provider processes running. Right now each minute *one of them* (the one which handles the cron job) executes the callback to collect the global metrics and sends them. After this CL *all 30 of them* will be doing that every minute.\n\nI believe we should just keep working on migrating GAE v1 apps to luci/server. We\u0027ll need to do it anyhow. Once it is done, all GAE v1 stuff (including appengine/tsmon) can be deleted. What is the motivation to touch tsmon sooner? Is it making something else complicated?",
       "revId": "4426a1d5e609cb92dd773e748ecbeaa1dbbaab92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9204ba50_200de49b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-16T19:56:02Z",
+      "side": 1,
+      "message": "dang; yeah, this will break it. At the beginning, I was adding FlushNow() to server/tsmon to be used by buildbucket/monitor for manual flush. I wasn\u0027t aware of appengine/tsmon, and I thought that TaskNumAllocator could be removed from server/tsmon......\n\nok, I will abandon this..:( thanks for reviews, Vadim.",
+      "parentUuid": "b7bb4a5d_878e8c28",
+      "revId": "4426a1d5e609cb92dd773e748ecbeaa1dbbaab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
