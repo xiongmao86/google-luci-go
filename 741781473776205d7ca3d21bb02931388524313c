@@ -1,0 +1,291 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e3d7e2_a0218ca7",
+        "filename": "cv/internal/tryjob/bbwatcher/watcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:05:39Z",
+      "side": 1,
+      "message": "this package is `bbwatcher`, but it registers a generic `tryjob-update` handler. I think we should separate concerns. WDYT about this structure:\n\ntryjob/updater:\n  register TQ task class\n  handle the TQ class:\n    load Tryjob entity, check if update is even necessary, and if so, \n    delegate update to respective backend handler based on ExternalID.\n    today, this is just BB, so for simplicity, we can just call:\n        cv.tryjob.buildbucket.Update(ctx, tryjobEntity)\n    \ntryjob/buildbucket:\n  implements Update() per above\n  also installs a pubsub listener via the pump (ie this code)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c91200_8ecb9c78",
+        "filename": "cv/internal/tryjob/bbwatcher/watcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:05:39Z",
+      "side": 1,
+      "message": "I don\u0027t get why this is needed if tjms is a slice in exact same order as msgs.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7757b6a_0031a7e3",
+        "filename": "cv/internal/tryjob/bbwatcher/watcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:05:39Z",
+      "side": 1,
+      "message": "Better to encapsulate dealing with tryjobMap inside tryjob package. What this package needs is a high level func to be used like this:\n\n  ids, err :\u003d tryjob.ResolveExternalIDs(externalIDs...)\n  if err !\u003d nil {\n    // Can let pump handle acks/nacks depending on transiency.\n    return err \n  }\n  for i, eid :\u003d range externalIDs{\n     if ids[i] \u003d\u003d 0 { // not found, hence not interesting\n       msgs[i].ack()\n       continue\n     }\n     // update\n  }\n  \n  \n(see prior art https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/util.go;l\u003d69;drc\u003d07315228cc4d752d07183f6392a911777df4a8a2)",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a296dbc8_606a66cb",
+        "filename": "cv/internal/tryjob/bbwatcher/watcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:05:39Z",
+      "side": 1,
+      "message": "this is an RPC, parallelize. You\u0027ll also get multierror for free, so I\u0027d inline your doneWithMessage here, smth like\n\nerrs :\u003d parallel.WorkPool(min(len(msgs), 16), func (...){\n  for i :\u003d range externalIDs {\n    msg, id, eid :\u003d msg, ids[i], externalIDs[i]\n    if id !\u003d 0 {\n      work \u003c- func() error {\n        switch err :\u003d tqd.AddTask(...);{\n        case err\u003d\u003dnil:\n          return nil\n        case transient.Tag.In(err):\n          msg.nack()\n          return nil\n        case:\n          msg.ack()\n          return err\n        }\n      }\n    }\n  }\n})",
+      "range": {
+        "startLine": 97,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 5
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc7a837_2ab9e646",
+        "filename": "cv/internal/tryjob/bbwatcher/watcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:05:39Z",
+      "side": 1,
+      "message": "multiErrors are very hard to work with correctly; in CV we avoid returning them unless absolutely necessary. Here it\u0027s not necessary, so we\u0027d use:\n\nreturn common.MostSevereError(errs)",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 19
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51522d6e_c4243d9b",
+        "filename": "cv/internal/tryjob/bbwatcher/watcher_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:05:39Z",
+      "side": 1,
+      "message": "t.Parallel() \n\nand same in other tests",
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac82bb6_0c3f3b2b",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:05:39Z",
+      "side": 1,
+      "message": "IMO, doc for this entity is 10x more useful than doc for each of its fields, which can be glanced at by looking at Tryjob entity.",
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b2945a1_673802ea",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:05:39Z",
+      "side": 1,
+      "message": "why public? It\u0027s an impl detail of this package to ensure 1:1 mapping.\n\n(see https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/model.go;l\u003d77;drc\u003dd125e8ee2f26d72c4ad7f55e0a9b4e53d7dc7296 for prior art)",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6d4403_4293e131",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:05:39Z",
+      "side": 1,
+      "message": "TryjobMap",
+      "range": {
+        "startLine": 31,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8e318a_eaf30e8a",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:05:39Z",
+      "side": 1,
+      "message": "please update.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d90df473_58c9ed8c",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:05:39Z",
+      "side": 1,
+      "message": "please, definite the queue in queues.yaml in a separate CL and land it asap\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/appengine/queue.yaml\n\nthis way rolling back *this* CL won\u0027t suddenly disable the queue itself.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954800b8_5cac66f6",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:05:39Z",
+      "side": 1,
+      "message": "so you\u0027d need to document what the payload is for each backend.\nBetter, say that this is the tryjob.ExternalID, which is what the name implies already. Then, reader would just to go and read doc for https://pkg.go.dev/go.chromium.org/luci/cv/internal/tryjob#ExternalID to figure out what the format is.",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f5f711_932857aa",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-16T21:05:39Z",
+      "side": 1,
+      "message": "same as above, just `id` and don\u0027t mention \"index\".\n\nThis proto is internal to CV. Hence, ID here is tryjob\u0027s ID a.k.a common.TryjobID (https://pkg.go.dev/go.chromium.org/luci/cv/internal/common#TryjobID).\n\nAs for \"index\", when it comes to Datastore, \"index\" is rarely referring to the primary index a.k.a. the key of the entity; index is usually about an secondary index a.k.a. index on a entity\u0027s field.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 66
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
