@@ -15,7 +15,10 @@
 package longops
 
 import (
+	"context"
 	"errors"
+
+	"go.chromium.org/luci/cv/internal/changelist"
 )
 
 // errCancelHonored is used inside this package to differentiate graceful honoring
@@ -23,6 +26,11 @@ import (
 //
 // It must never be returned outside this package.
 var errCancelHonored = errors.New("cancel request was honored")
+
+// CLUpdater encapsulates interaction with CL Updater by the long op.
+type CLUpdater interface {
+	ScheduleBatch(ctx context.Context, luciProject string, cls []*changelist.CL) error
+}
 
 func min(i, j int) int {
 	if i < j {
