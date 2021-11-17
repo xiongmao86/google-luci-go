@@ -33,6 +33,24 @@
       "message": "Please bump https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/version.go#27",
       "revId": "0a8345ab8977ad263a922b603f3e8103138fb22d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c4dabf6_0e6a2b73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-17T19:02:17Z",
+      "side": 1,
+      "message": "oops.. missed that.",
+      "parentUuid": "29f6e358_b86f85e7",
+      "revId": "0a8345ab8977ad263a922b603f3e8103138fb22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
