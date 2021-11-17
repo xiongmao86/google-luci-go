@@ -317,7 +317,7 @@ export class OverviewTabElement extends MobxLitElement {
         htmlTemplates.push(html`
           <milo-test-variant-entry
             .variant=${testVariant}
-            .columnGetters=${this.invocationState.displayedColumnGetters}
+            .columnGetters=${this.invocationState.columnGetters}
           ></milo-test-variant-entry>
         `);
       }
