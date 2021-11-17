@@ -472,8 +472,8 @@ func writeHTMLHeader(ctx *router.Context, data logData) {
 	}
 }
 
-// writeOKHeaders writes the http response headers in accordence with the
-// log stream type and user options.  The error is passed through.
+// writeOKHeaders writes the HTTP response headers in accordance with the log
+// stream type and user options. The error is passed through.
 func writeOKHeaders(ctx *router.Context, data logData) {
 	// Tell nginx not to buffer anything.
 	ctx.Writer.Header().Set("X-Accel-Buffering", "no")
@@ -485,6 +485,8 @@ func writeOKHeaders(ctx *router.Context, data logData) {
 		// Only text/html is supported for HTML mode.
 		contentType = "text/html"
 	}
+	// All logs are utf-8; specifying this prevents mojibake, see crbug/1083852.
+	contentType += "; charset=utf-8"
 	ctx.Writer.Header().Set("Content-Type", contentType)
 	ctx.Writer.WriteHeader(http.StatusOK)
 	if data.options.isHTML() {
