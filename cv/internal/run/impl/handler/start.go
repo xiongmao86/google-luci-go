@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"time"
 
+	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
@@ -39,12 +40,14 @@ const (
 	// maxPostStartMessageDuration is the max time that a Run will be waiting for
 	// the starting message to be posted on every CL.
 	maxPostStartMessageDuration = 10 * time.Minute
-
-	logEntryLabelPostStartMessage = "Posting Starting Message"
+	// maxInitialTryjobExecutionDuration is the max time that a Run will be
+	// waiting for the initial Tryjob execution.
+	maxInitialTryjobExecutionDuration = 5 * time.Minute
+	logEntryLabelPostStartMessage     = "Posting Starting Message"
 )
 
 // Start implements Handler interface.
-func (*Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error) {
+func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error) {
 	switch status := rs.Status; {
 	case status == run.Status_STATUS_UNSPECIFIED:
 		err := errors.Reason("CRITICAL: can't start a Run %q with unspecified status", rs.ID).Err()
@@ -55,8 +58,18 @@ func (*Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error) {
 		return &Result{State: rs}, nil
 	}
 
-	cg, err := prjcfg.GetConfigGroup(ctx, rs.ID.LUCIProject(), rs.ConfigGroupID)
-	if err != nil {
+	var cg *prjcfg.ConfigGroup
+	var runCLs []*run.RunCL
+	eg, ectx := errgroup.WithContext(ctx)
+	eg.Go(func() (err error) {
+		cg, err = prjcfg.GetConfigGroup(ectx, rs.ID.LUCIProject(), rs.ConfigGroupID)
+		return err
+	})
+	eg.Go(func() (err error) {
+		runCLs, err = run.LoadRunCLs(ectx, rs.ID, rs.CLs)
+		return err
+	})
+	if err := eg.Wait(); err != nil {
 		return nil, err
 	}
 
@@ -70,12 +83,29 @@ func (*Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error) {
 			Started: &run.LogEntry_Started{},
 		},
 	})
-	rs.EnqueueLongOp(&run.OngoingLongOps_Op{
-		Deadline: timestamppb.New(now.Add(maxPostStartMessageDuration)),
-		Work: &run.OngoingLongOps_Op_PostStartMessage{
-			PostStartMessage: true,
-		},
-	})
+
+	switch requirement, err := computeRequirement(ctx, requirementInput{
+		cg:      cg,
+		owner:   rs.Owner,
+		cls:     runCLs,
+		options: rs.Options,
+	}); {
+	case err == nil:
+		rs.EnqueueLongOp(&run.OngoingLongOps_Op{
+			Deadline: timestamppb.New(now.Add(maxPostStartMessageDuration)),
+			Work: &run.OngoingLongOps_Op_PostStartMessage{
+				PostStartMessage: true,
+			},
+		})
+		rs.Tryjobs = &run.Tryjobs{
+			Requirement: requirement,
+		}
+		// TODO(crbug/1227363): enqueue long op to execute requirement.
+	case isInvalidRequirementErr(err):
+		// TODO(crbug/1227363): enqueue long op to cancel triggers
+	default:
+		return nil, errors.Annotate(err, "failed to compute tryjob requirement").Err()
+	}
 	recordPickupLatency(ctx, &(rs.Run), cg)
 	return &Result{State: rs}, nil
 }
