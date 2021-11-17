@@ -138,6 +138,13 @@ func (rm *RunManager) doLongOperationWithDeadline(ctx context.Context, opBase *l
 			Env:      rm.env,
 			GFactory: rm.gFactory,
 		}
+	case *run.OngoingLongOps_Op_CancelTriggers:
+		action = &longops.CancelTriggersOp{
+			Base:              opBase,
+			GFactory:          rm.gFactory,
+			CLUpdater:         rm.clUpdater,
+			CancelConcurrency: 8,
+		}
 	default:
 		logging.Errorf(ctx, "unknown LongOp work %T", w)
 		// Fail task quickly for backwards compatibility in case of a rollback during
@@ -147,7 +154,7 @@ func (rm *RunManager) doLongOperationWithDeadline(ctx context.Context, opBase *l
 	return action.Do(ctx)
 }
 
-// longOpCancellationChecker asynchroneously checks whether the given operation
+// longOpCancellationChecker asynchronously checks whether the given operation
 // was requested to be cancelled by the Run Manager.
 type longOpCancellationChecker struct {
 	// Options.
