@@ -436,6 +436,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89cf788b_824bceb7",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-17T17:38:07Z",
+      "side": 1,
+      "message": "OK this is also reasonable.",
+      "parentUuid": "735ca0f9_f1ec8870",
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97e50c1a_6f604e90",
