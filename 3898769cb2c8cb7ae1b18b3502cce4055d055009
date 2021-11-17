@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2bf03ff_8541276e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-17T02:15:49Z",
+      "side": 1,
+      "message": "Fore context, find (2) from http://shortn/_NHGZnzU9Je.\nThe recipes of Task and NetworkDevice schema(s) don\u0027t have a predicate for is_tsmon, and shouldn\u0027t be affected by this CL.\n\nJust to be safe, I will land this during business hours, and double check metrics with Task and NetworkDevice(s).",
+      "revId": "3898769cb2c8cb7ae1b18b3502cce4055d055009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
