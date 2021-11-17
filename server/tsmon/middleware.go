@@ -449,5 +449,10 @@ func (s *State) FlushNow(c context.Context) error {
 	}
 	c, cancel := clock.WithTimeout(c, time.Duration(timeout)*time.Second)
 	defer cancel()
+	// report per-process statistic.
+	versions.Report(c)
+	if settings.ReportRuntimeStats {
+		runtimestats.Report(c)
+	}
 	return s.doFlush(c, state, settings)
 }
