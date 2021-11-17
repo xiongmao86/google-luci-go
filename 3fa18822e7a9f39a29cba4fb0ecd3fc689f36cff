@@ -16,6 +16,23 @@
       "message": "This looks like a hack. utf-8 should be specified at the source of the log (and propagate through ContentType metadata). Generally Logdog supports any content types and \"logs\" aren\u0027t necessary texts.",
       "revId": "3fa18822e7a9f39a29cba4fb0ecd3fc689f36cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4668d451_506e8501",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-17T23:13:35Z",
+      "side": 1,
+      "message": "This looks like a hack. utf-8 should be specified at the source of the log (and propagate through ContentType metadata). Generally Logdog supports any content types and \"logs\" aren\u0027t necessary texts.",
+      "revId": "3fa18822e7a9f39a29cba4fb0ecd3fc689f36cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
