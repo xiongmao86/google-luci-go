@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c09007_ffbe2cc9",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-17T01:55:10Z",
+      "side": 1,
+      "message": "these need to be Public, because package `rpc` will have to implement integration tests metrics.Builder for bb-v2 metrics.\n\ne.g., https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/update_build_test.go;l\u003d630-631",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "d17fec5dd6ec8b095f67122baa1829f61718c14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
