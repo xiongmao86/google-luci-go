@@ -288,10 +288,13 @@ def _generate_custom_role(impl, role):
         permissions = role.props.permissions,
     )
 
-realms = struct(
-    # LUCI Realms integration is hidden behind an experiment for now.
-    experiment = experiments.register("crbug.com/1085650"),
+# This used to be "LUCI Realms integration" experiment which is always on now.
+# TODO(vadimsh): Remove once most project configs no longer reference this
+# experiment (removing it sooner will cause warnings when generating configs
+# that refer to the experiment).
+experiments.register("crbug.com/1085650")
 
+realms = struct(
     # Internal API to reuse realms generator logic outside of lucicfg stdlib.
     implementation_api = _implementation_api,
     default_impl = _default_impl,
