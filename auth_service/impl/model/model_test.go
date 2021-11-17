@@ -107,6 +107,22 @@ func testAuthGroup(ctx context.Context, name string, members []string) *AuthGrou
 	}
 }
 
+func testAuthGroupNested(ctx context.Context, name string, members []string, nested []string) *AuthGroup {
+	return &AuthGroup{
+		Kind:                     "AuthGroup",
+		ID:                       name,
+		Parent:                   RootKey(ctx),
+		AuthVersionedEntityMixin: testAuthVersionedEntityMixin(),
+		Members:                  members,
+		Globs:                    []string{"user:*@example.com"},
+		Nested:                   nested,
+		Description:              fmt.Sprintf("This is a test auth group %q.", name),
+		Owners:                   "owners-" + name,
+		CreatedTS:                testCreatedTS,
+		CreatedBy:                "user:test-creator@example.com",
+	}
+}
+
 func testIPAllowlist(ctx context.Context, name string, subnets []string) *AuthIPAllowlist {
 	if subnets == nil {
 		subnets = []string{
