@@ -33,6 +33,24 @@
       "message": "why not just let the warnings go? If the warning says \"this experiment is no longer needed, please remove from your configs\", I bet folks will do it.",
       "revId": "57309589ca04661cd810f8eb886a960562972ad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e63e48_40045eb2",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/realms.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-17T21:07:19Z",
+      "side": 1,
+      "message": "Hm, good point. Updated the warning message to be more actionable.",
+      "parentUuid": "6c5af523_3a163193",
+      "revId": "57309589ca04661cd810f8eb886a960562972ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
