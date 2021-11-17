@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e955b8_f3a0a014",
+        "filename": "auth_service/impl/model/graph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-11-17T22:29:40Z",
+      "side": 1,
+      "message": "In the future I think I\u0027ll change this a bit to have the AdjList represent the whole group graph and maybe have a different graph that is returned for the subgraph on lookup. That way it can be used for detecting cycles when adding groups to the group graph.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "fea38e67700b5c9da99a4fe8b12e33a66d065d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
