@@ -147,7 +147,7 @@ func TestMiddleware(t *testing.T) {
 	})
 }
 
-func TestFlush(t *testing.T) {
+func TestFlushNow(t *testing.T) {
 	t.Parallel()
 
 	incrMetric := func(ctx context.Context) {
