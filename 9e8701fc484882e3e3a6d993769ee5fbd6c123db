@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb78a7f8_6a821c08",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-17T17:01:51Z",
+      "side": 1,
+      "message": "The scenario helped me understand the usage of this field. thanks.",
+      "parentUuid": "7e1bf4d4_7208121b",
+      "range": {
+        "startLine": 247,
+        "startChar": 5,
+        "endLine": 247,
+        "endChar": 56
+      },
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0c268d2_f29f6ac9",
@@ -472,6 +496,30 @@
       "writtenOn": "2021-11-16T21:23:43Z",
       "side": 1,
       "message": "If this is expected to be equal to sum(a.used_quota for a in attempts), then could this field be removed?",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 29
+      },
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b27103_d30edd9c",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-17T17:01:51Z",
+      "side": 1,
+      "message": "bump, in case it was missed.",
+      "parentUuid": "7fe44911_ec7bc715",
       "range": {
         "startLine": 211,
         "startChar": 2,

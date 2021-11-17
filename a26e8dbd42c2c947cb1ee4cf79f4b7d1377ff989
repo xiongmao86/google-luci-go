@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f05a29_51ab57d2",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-17T17:01:51Z",
+      "side": 1,
+      "message": "I\u0027d remove \"a new requirement is available\". T1 already describes that a new requirement became available as a result of a new config ingestion.\n\ni.e.,\nT0: Run starts, and a long op task is executing the requirement.\nT1: a new config is ingested and results in a new requirement. RM ...",
+      "range": {
+        "startLine": 251,
+        "startChar": 10,
+        "endLine": 252,
+        "endChar": 46
+      },
+      "revId": "a26e8dbd42c2c947cb1ee4cf79f4b7d1377ff989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00ffc7a_3809ed88",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-17T17:01:51Z",
+      "side": 1,
+      "message": "s/,/.",
+      "range": {
+        "startLine": 256,
+        "startChar": 48,
+        "endLine": 256,
+        "endChar": 49
+      },
+      "revId": "a26e8dbd42c2c947cb1ee4cf79f4b7d1377ff989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e59e7a3_5daff2c8",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-17T17:01:51Z",
+      "side": 1,
+      "message": "the long",
+      "range": {
+        "startLine": 256,
+        "startChar": 10,
+        "endLine": 256,
+        "endChar": 14
+      },
+      "revId": "a26e8dbd42c2c947cb1ee4cf79f4b7d1377ff989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
