@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 // Graph is used to run subgraph queries with a given principal
@@ -116,6 +117,72 @@ func (g *Graph) initializeNestedIndexes() {
 	}
 }
 
+// checkAuthGroup checks that an authGroup is present. Uses the g.NodesByName map
+// to check if the group was present when all the groups were pulled from the datastore
+// initially.
+//
+// returns an error, datastore.ErrNoSuchEntity if the group was not found in the map.
+func (g *Graph) checkAuthGroup(groupName string) (*AuthGroup, error) {
+	if _, ok := g.NodesByName[groupName]; !ok {
+		return nil, errors.Annotate(datastore.ErrNoSuchEntity, "group %v not found", groupName).Err()
+	}
+	return g.Groups[g.NodesByName[groupName]], nil
+}
+
+// Traverse is a BFS starting from the Neighbors
+// that the principal is directly included in. If the
+// principal is a user then there will be groups that the
+// user was found in, while if the principal is a group
+// then the starting point will just be that group.
+func (g *Graph) traverse(ctx context.Context, din []string) {
+	// Initialize variables that we'll use.
+	visited := make(map[string]bool)
+	queue := make([]string, 0)
+	var visiting string
+
+	// Append immediate neighbors
+	queue = append(queue, din...)
+
+	// Basic BFS
+	for len(queue) != 0 {
+		// Currently looking at...
+		visiting = queue[0]
+
+		// Skip if we've already visited
+		if visited[visiting] {
+			logging.Infof(ctx, "group has already been visited: %v", visiting)
+			queue = queue[1:]
+			continue
+		}
+
+		// Mark as visited
+		visited[visiting] = true
+
+		// Group that got added to queue is not present in datastore.
+		_, err := g.checkAuthGroup(visiting)
+		if err != nil {
+			logging.Infof(ctx, "group %v is not present in datastore.", visiting)
+			queue = queue[1:]
+			continue
+		}
+
+		// Check neighbors
+		for _, neighbor := range g.NestedIndexes[visiting] {
+			vIndex := g.NodesByName[visiting]
+			_, err := g.checkAuthGroup(neighbor)
+
+			if err == nil {
+				nIndex := g.NodesByName[neighbor]
+				g.addEdge(vIndex, nIndex)
+				queue = append(queue, neighbor)
+			}
+		}
+
+		// dequeue
+		queue = queue[1:]
+	}
+}
+
 ////////////////////////////////////////////////////////////////////////////////////////
 
 // InitializeGraph creates all nodes that are available in the graph.
@@ -154,6 +221,48 @@ func InitializeGraph(ctx context.Context, principal string) (*Graph, error) {
 	graph.initializeNestedIndexes()
 
 	return graph, nil
+}
+
+// RetrieveSubgraph is used to fetch the subgraph that the principal
+// is included in (directly and indirectly).
+// See https://chrome-infra-auth.appspot.com/auth/lookup for the functionality in use.
+//
+// Returns a Graph on succesful completion with the nodes created that the principal
+// was related to.
+// Returns a datastore error if unsuccessful.
+func RetrieveSubgraph(ctx context.Context, principal string) (*Graph, error) {
+	graph, _ := InitializeGraph(ctx, principal)
+	graph.AdjList = make([][]NodeIndex, len(graph.Nodes))
+
+	// startingGroups
+	var startingGroups []string
+
+	if graph.Kind == identity.User {
+		memberMap := buildMemberMap(graph.Groups)
+		startingGroups = memberMap[principal]
+		for _, neighbor := range startingGroups {
+			graph.addEdge(graph.NodesByName[principal], graph.NodesByName[neighbor])
+		}
+	} else {
+		startingGroups = append(make([]string, 0), principal)
+	}
+
+	graph.traverse(ctx, startingGroups)
+
+	return graph, nil
+}
+
+// buildMemberMap builds the map of what groups a member belongs to
+// where map k => member name, v => []string of groups member was found in.
+// This is used to determine what groups a user is directly included in.
+func buildMemberMap(groups []*AuthGroup) map[string][]string {
+	memberMap := make(map[string][]string)
+	for _, group := range groups {
+		for _, mem := range group.Members {
+			memberMap[mem] = append(memberMap[mem], group.ID)
+		}
+	}
+	return memberMap
 }
 
 // contains checks if the corresponding target node is present
