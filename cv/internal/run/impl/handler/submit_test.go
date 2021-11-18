@@ -558,7 +558,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 							reqs := selfSetReviewRequests()
 							So(reqs, ShouldHaveLength, 1)
 							So(reqs[0].GetNumber(), ShouldEqual, ci2.GetNumber())
-							// The gerrit request is set with NOTIFY_ONWER, and
+							// The gerrit request is set with NOTIFY_OWNER, and
 							// the NotifyDetails only includes the voters' IDs w/o
 							// the owner's ID. Hence, [100 and 101]
 							//
@@ -848,7 +848,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 						reqs := selfSetReviewRequests()
 						So(reqs, ShouldHaveLength, 2) // each for CL1 and CL2
 						So(reqs[0].GetNumber(), ShouldEqual, ci1.GetNumber())
-						// The gerrit request is set with NOTIFY_ONWER, and
+						// The gerrit request is set with NOTIFY_OWNER, and
 						// the NotifyDetails only includes the voters' IDs w/o
 						// the owner's ID. Hence, [100 and 101]
 						//
