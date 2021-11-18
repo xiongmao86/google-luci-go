@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca57d80_5ba8997f",
+        "filename": "cv/internal/run/impl/handler/requirement.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-18T15:29:22Z",
+      "side": 1,
+      "message": "ah, makes sense. I keep forgetting it.",
+      "parentUuid": "2fdc7228_b47a0505",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "744f46faf0ae8d70cca4610012ae8bc0a9015350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38ee914f_09c4c040",
