@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88c560e_c1cd996a",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-18T11:06:34Z",
+      "side": 1,
+      "message": "sure, done.",
+      "parentUuid": "7c81840f_60e2ee86",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95e5e38f_d656ef04",
@@ -38,6 +62,30 @@
       "writtenOn": "2021-11-17T22:13:43Z",
       "side": 1,
       "message": "return nil, err",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 60
+      },
+      "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e710aa_7a4f78e2",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-18T11:06:34Z",
+      "side": 1,
+      "message": "no, it should not return nil, err. Instead, it should cancel the trigger on the CLs with the message clearly stated why the requirement is invalid. Of course, any error occured during cancellation should be returned. This long op is currently reviewed in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3271580",
+      "parentUuid": "95e5e38f_d656ef04",
       "range": {
         "startLine": 105,
         "startChar": 2,
