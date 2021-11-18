@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894ea479_f24d38b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-18T23:49:54Z",
+      "side": 1,
+      "message": "The intention is to let FlushNow() wait for the other flushing to be finished w/o blocking checkSettings().",
+      "revId": "44636ec2180fae382f207a31f705abfb9bb3b7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
