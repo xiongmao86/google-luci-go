@@ -16,6 +16,75 @@
       "message": "ptal",
       "revId": "a109e47b708edde21d058310f567b16f18b67a82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52cbd5e4_073aaba3",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-18T18:31:01Z",
+      "side": 1,
+      "message": "E.lower()",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "a109e47b708edde21d058310f567b16f18b67a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fdab221_33f0879b",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-18T18:31:01Z",
+      "side": 1,
+      "message": "Will business logic use cancelled_at and failure_message to find the status of a Result?\n\ne.g.,\n\nswitch {\ncase r.cancelled_at !\u003d nil:\n  printf(\"it was cancelled\")\ncase r.failure_message !\u003d \"\":\n  printf(\"it was failed, because the message was not an empty string?\")\ndefault:\n  printf(\"It must be a success, as the failure message was empty and no cancel time\")\n}\n\nIf so, then I think it may be cleaner to add a status field.\ne.g.,\n\nmessage Result {\n   // the time when Result was determined.\n   google.protobuf.Timestamp ts \u003d 4;\n   // indicates the result of the cancellation.\n   // FAILED | SUCCEEDED | CANCELLED\n   something status \u003d 5;\n   // the message, explaining the reason of the determined status.\n   string message \u003d 6;\n}",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 58
+      },
+      "revId": "a109e47b708edde21d058310f567b16f18b67a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6512487b_19aa831f",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-18T18:31:01Z",
+      "side": 1,
+      "message": "E.lower()",
+      "range": {
+        "startLine": 79,
+        "startChar": 18,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "a109e47b708edde21d058310f567b16f18b67a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
