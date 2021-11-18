@@ -34,6 +34,24 @@
       "parentUuid": "ffd98644_cdc94ea4",
       "revId": "36e5d621687eba72e20b1d16f43e57a6a1102ec1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "499075c9_222b3beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-18T21:20:03Z",
+      "side": 1,
+      "message": "\"It\" was fixing my Gerrit account configuration in an earlier draft of the message.",
+      "parentUuid": "ad36fe3a_e020d659",
+      "revId": "36e5d621687eba72e20b1d16f43e57a6a1102ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
