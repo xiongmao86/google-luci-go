@@ -288,7 +288,6 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 	// Need to flush. Update flushingNow. Redo the check under write lock, as well
 	// as do a bunch of other calls while we hold the lock. Will be useful later.
 	s.lock.Lock()
-	lastFlush := s.lastFlush
 	nextFlush = s.nextFlush
 	skip = s.flushingNow || now.Add(epsilonT).Before(nextFlush)
 	if !skip {
@@ -297,20 +296,6 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 	s.lock.Unlock()
 	if skip {
 		return
-	}
-
-	// The flush must be fast. Limit it by some timeout.
-	timeout := settings.FlushTimeoutSec
-	if timeout == 0 {
-		timeout = defaultSettings.FlushTimeoutSec
-	}
-	c, cancel := clock.WithTimeout(c, time.Duration(timeout)*time.Second)
-	defer cancel()
-
-	// Report per-process statistic.
-	versions.Report(c)
-	if settings.ReportRuntimeStats {
-		runtimestats.Report(c)
 	}
 
 	// Unset 'flushingNow' no matter what (even on panics).
@@ -325,9 +310,6 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 			// Reset retry delay.
 			s.flushRetry = flushInitialRetry
 			s.nextFlush = now.Add(time.Duration(settings.FlushIntervalSec) * time.Second)
-			if err == nil {
-				s.lastFlush = now
-			}
 		} else {
 			// Flush has failed, back off the next flush.
 			if s.flushRetry < flushMaxRetry {
@@ -345,7 +327,7 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 		} else {
 			logging.WithError(err).Errorf(c, "Failed to flush tsmon metrics (tried to act as %q)", settings.ProdXAccount)
 		}
-		if sinceLastFlush := now.Sub(lastFlush); sinceLastFlush > noFlushErrorThreshold {
+		if sinceLastFlush := now.Sub(s.lastFlush); sinceLastFlush > noFlushErrorThreshold {
 			logging.Errorf(c, "No successful tsmon flush for %s", sinceLastFlush)
 			if s.TaskNumAllocator != nil {
 				logging.Errorf(c, "Is /internal/cron/ts_mon/housekeeping running?")
@@ -362,6 +344,14 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 //
 // Returns ErrNoTaskNumber if the task wasn't assigned a task number yet.
 func (s *State) ensureTaskNumAndFlush(c context.Context, state *tsmon.State, settings *Settings) error {
+	// The flush must be fast. Limit it by some timeout.
+	timeout := settings.FlushTimeoutSec
+	if timeout == 0 {
+		timeout = defaultSettings.FlushTimeoutSec
+	}
+	c, cancel := clock.WithTimeout(c, time.Duration(timeout)*time.Second)
+	defer cancel()
+
 	if s.TaskNumAllocator != nil {
 		// Notify the task number allocator that we are still alive and grab
 		// the TaskNum assigned to us.
@@ -383,7 +373,17 @@ func (s *State) ensureTaskNumAndFlush(c context.Context, state *tsmon.State, set
 			return errors.Annotate(err, "failed to get a new task num for %q", s.instanceID).Err()
 		}
 	}
-	return s.doFlush(c, state, settings)
+
+	// report per-process statistic.
+	versions.Report(c)
+	if settings.ReportRuntimeStats {
+		runtimestats.Report(c)
+	}
+	if err := s.doFlush(c, state, settings); err != nil {
+		return err
+	}
+	s.lastFlush = clock.Now(c)
+	return nil
 }
 
 // doFlush actually sends the metrics to the monitor.
@@ -420,4 +420,21 @@ func (s *State) doFlush(c context.Context, state *tsmon.State, settings *Setting
 	}
 
 	return nil
+}
+
+// FlushNow flushes all the metric data in the store.
+//
+// This flushes metric data asap regardless of settings.FlushIntervalSec.
+func (s *State) FlushNow(c context.Context) (err error) {
+	state, settings := s.checkSettings(c)
+	if !settings.Enabled {
+		return nil
+	}
+
+	s.lock.Lock()
+	s.flushingNow = true
+	defer func() {
+		s.lock.Unlock()
+	}()
+	return s.ensureTaskNumAndFlush(c, state, settings)
 }

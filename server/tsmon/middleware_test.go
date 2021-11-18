@@ -147,6 +147,41 @@ func TestMiddleware(t *testing.T) {
 	})
 }
 
+func TestFlushNow(t *testing.T) {
+	t.Parallel()
+
+	incrMetric := func(ctx context.Context) {
+		So(store.IsNilStore(tsmon.Store(ctx)), ShouldBeFalse)
+		tsmon.Store(ctx).Incr(ctx, testMetric, time.Time{}, []interface{}{}, int64(1))
+	}
+
+	Convey("With fakes", t, func() {
+		ctx, _ := buildTestContext()
+		state, mon, _ := buildTestState()
+
+		Convey("Ignore Interval", func() {
+			state.Settings.FlushIntervalSec = 60 * 60 * 24
+			state.Activate(ctx)
+			ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+			defer cancel()
+
+			So(mon.Cells, ShouldBeNil)
+			incrMetric(ctx)
+			So(state.FlushNow(ctx), ShouldBeNil)
+			So(mon.Cells, ShouldNotBeNil)
+		})
+
+		Convey("Noop if disabled", func() {
+			state.Settings.Enabled = false
+			state.Activate(ctx)
+
+			incrMetric(ctx)
+			So(state.FlushNow(ctx), ShouldBeNil)
+			So(mon.Cells, ShouldBeNil)
+		})
+	})
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 
 func buildTestContext() (context.Context, testclock.TestClock) {
