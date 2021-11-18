@@ -19,6 +19,7 @@ import (
 	"net/http"
 	"net/url"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"go.chromium.org/luci/common/clock"
@@ -67,6 +68,7 @@ type State struct {
 	// If nil, instance ID will be set to "". Useful when TaskNumAllocator is nil
 	// too (then instance ID is not important).
 	InstanceID func(c context.Context) string
+	instanceID string // cached result of InstanceID() call
 
 	// TaskNumAllocator knows how to dynamically map instance ID to a task number.
 	//
@@ -96,13 +98,14 @@ type State struct {
 	// If nil, settings will be loaded dynamically through 'settings' module.
 	Settings *Settings
 
-	lock sync.RWMutex
-
+	// settingsLock protects access to state and settings.
+	settingsLock sync.RWMutex
 	state        *tsmon.State
 	lastSettings Settings
 
-	instanceID  string        // cached result of InstanceID() call
-	flushingNow bool          // true if some goroutine is flushing right now
+	// flushLock protects access to flush related fields.
+	flushLock   sync.Mutex
+	flushingNow int32         // 1 if flushing is in progress. 0, otherwise.
 	nextFlush   time.Time     // next time we should do the flush
 	lastFlush   time.Time     // last successful flush
 	flushRetry  time.Duration // flush retry delay
@@ -182,8 +185,8 @@ func (s *State) FlushPeriodically(c context.Context) {
 // checkSettings fetches tsmon settings and initializes, reinitializes or
 // deinitializes tsmon, as needed.
 //
-// Returns current tsmon state and settings. Panics if the context is using
-// unexpected tsmon state.
+// Returns the current tsmon state and a copy of the settings.
+// Panics if the context is using unexpected tsmon state.
 func (s *State) checkSettings(c context.Context) (*tsmon.State, *Settings) {
 	state := tsmon.GetState(c)
 
@@ -197,17 +200,17 @@ func (s *State) checkSettings(c context.Context) (*tsmon.State, *Settings) {
 	// Read the values used when handling previous request. In most cases they
 	// are identical to current ones and we can skip grabbing a heavier write
 	// lock.
-	s.lock.RLock()
+	s.settingsLock.RLock()
 	if s.state == state && s.lastSettings == settings {
-		s.lock.RUnlock()
+		s.settingsLock.RUnlock()
 		return state, &settings
 	}
-	s.lock.RUnlock()
+	s.settingsLock.RUnlock()
 
 	// 'settings' or 'state' has changed. Reinitialize tsmon as needed under
 	// the write lock.
-	s.lock.Lock()
-	defer s.lock.Unlock()
+	s.settingsLock.Lock()
+	defer s.settingsLock.Unlock()
 
 	// First call to 'checkSettings' ever?
 	if s.state == nil {
@@ -221,6 +224,8 @@ func (s *State) checkSettings(c context.Context) (*tsmon.State, *Settings) {
 		panic("tsmon state in the context was unexpectedly changed between requests")
 	}
 
+	s.lockFlush()
+	defer s.unlockFlush()
 	switch {
 	case !bool(s.lastSettings.Enabled) && bool(settings.Enabled):
 		s.enableTsMon(c)
@@ -234,7 +239,7 @@ func (s *State) checkSettings(c context.Context) (*tsmon.State, *Settings) {
 
 // enableTsMon puts in-memory metrics store in the context's tsmon state.
 //
-// Called with 's.lock' locked.
+// Should be called with state.settingsLock and state.flushLock acquired.
 func (s *State) enableTsMon(c context.Context) {
 	t := s.Target(c)
 	t.TaskNum = -1 // will be assigned later via TaskNumAllocator
@@ -252,7 +257,7 @@ func (s *State) enableTsMon(c context.Context) {
 
 // disableTsMon puts nil metrics store in the context's tsmon state.
 //
-// Called with 's.lock' locked.
+// Should be called with state.settingsLock acquired.
 func (s *State) disableTsMon(c context.Context) {
 	s.state.SetStore(store.NewNilStore())
 }
@@ -275,27 +280,14 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 
 	now := clock.Now(c)
 
-	// Most of the time the flush is not needed and we can get away with
-	// lightweight RLock.
-	s.lock.RLock()
-	nextFlush = s.nextFlush
-	skip := s.flushingNow || now.Add(epsilonT).Before(nextFlush)
-	s.lock.RUnlock()
-	if skip {
+	// Skip if another goroutine is flushing
+	if s.tryLockFlush() == false {
 		return
 	}
+	defer s.unlockFlush()
 
-	// Need to flush. Update flushingNow. Redo the check under write lock, as well
-	// as do a bunch of other calls while we hold the lock. Will be useful later.
-	s.lock.Lock()
-	lastFlush := s.lastFlush
-	nextFlush = s.nextFlush
-	skip = s.flushingNow || now.Add(epsilonT).Before(nextFlush)
-	if !skip {
-		s.flushingNow = true
-	}
-	s.lock.Unlock()
-	if skip {
+	// Too early?
+	if now.Add(epsilonT).Before(s.nextFlush) {
 		return
 	}
 
@@ -313,21 +305,14 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 		runtimestats.Report(c)
 	}
 
-	// Unset 'flushingNow' no matter what (even on panics).
-	// If flush has failed, retry with back off to avoid
-	// hammering the receiver.
 	var err error
 	defer func() {
-		s.lock.Lock()
-		defer s.lock.Unlock()
-		s.flushingNow = false
+		// If flush has failed, retry with back off to avoid
+		// hammering the receiver.
 		if err == nil || err == ErrNoTaskNumber {
 			// Reset retry delay.
 			s.flushRetry = flushInitialRetry
 			s.nextFlush = now.Add(time.Duration(settings.FlushIntervalSec) * time.Second)
-			if err == nil {
-				s.lastFlush = now
-			}
 		} else {
 			// Flush has failed, back off the next flush.
 			if s.flushRetry < flushMaxRetry {
@@ -345,7 +330,7 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 		} else {
 			logging.WithError(err).Errorf(c, "Failed to flush tsmon metrics (tried to act as %q)", settings.ProdXAccount)
 		}
-		if sinceLastFlush := now.Sub(lastFlush); sinceLastFlush > noFlushErrorThreshold {
+		if sinceLastFlush := now.Sub(s.lastFlush); sinceLastFlush > noFlushErrorThreshold {
 			logging.Errorf(c, "No successful tsmon flush for %s", sinceLastFlush)
 			if s.TaskNumAllocator != nil {
 				logging.Errorf(c, "Is /internal/cron/ts_mon/housekeeping running?")
@@ -361,6 +346,7 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 // the metrics.
 //
 // Returns ErrNoTaskNumber if the task wasn't assigned a task number yet.
+// Should be called with state.flushLock acquired.
 func (s *State) ensureTaskNumAndFlush(c context.Context, state *tsmon.State, settings *Settings) error {
 	if s.TaskNumAllocator != nil {
 		// Notify the task number allocator that we are still alive and grab
@@ -383,7 +369,11 @@ func (s *State) ensureTaskNumAndFlush(c context.Context, state *tsmon.State, set
 			return errors.Annotate(err, "failed to get a new task num for %q", s.instanceID).Err()
 		}
 	}
-	return s.doFlush(c, state, settings)
+	if err := s.doFlush(c, state, settings); err != nil {
+		return err
+	}
+	s.lastFlush = clock.Now(c)
+	return nil
 }
 
 // doFlush actually sends the metrics to the monitor.
@@ -420,4 +410,22 @@ func (s *State) doFlush(c context.Context, state *tsmon.State, settings *Setting
 	}
 
 	return nil
+}
+
+func (s *State) lockFlush() {
+	s.flushLock.Lock()
+	s.flushingNow = 1
+}
+
+func (s *State) unlockFlush() {
+	s.flushingNow = 0
+	s.flushLock.Unlock()
+}
+
+func (s *State) tryLockFlush() bool {
+	if atomic.CompareAndSwapInt32(&s.flushingNow, 0, 1) == false {
+		return false
+	}
+	s.flushLock.Lock()
+	return true
 }
