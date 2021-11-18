@@ -142,6 +142,30 @@
       },
       "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f65850_9518483c",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-18T21:46:05Z",
+      "side": 1,
+      "message": "drive by notes:\n D1: this is internal to CV metric. We can make it be whatever we want.\n D2: thus, occasional dupes are fine. If we really want accuracy, we can run BQ query to compute exact amount with grouping as we see fit.\n D3: updating tsmon metrics ~impossible to do atomically with change of app state -- they aren\u0027t part of DS transaction.\n D4: I agree we should increment the metric whether requirement is valid OR erroneous (non-transient error).\n \nThus, I\u0027d just move the recordPickup latency as soon as it can be done, namely as soon as config group is loaded, and perhaps add a comment that duplicate reporting are inevitable on transient failures.",
+      "parentUuid": "04d111d0_885d70d2",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 60
+      },
+      "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
