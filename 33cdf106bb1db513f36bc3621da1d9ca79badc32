@@ -94,6 +94,30 @@
       },
       "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9aaaad8_d85eb5a2",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-18T17:51:50Z",
+      "side": 1,
+      "message": "recordPickupLatency() updates metricPickupLatencyS [1], and here is the description\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/metrics.go;l\u003d29\n\u003e\u003e \"Time between triggering CV and when CV processing actually starts\"\n\nIn other words, the metric claims that it\u0027s the latency delay for successfully triggered runs only. Please make either of the following changes.\n\n- defer recordPickupLatency(), so that it\u0027s called even if this function exits at L105. (and update the metric description)\nOR\n- return nil, nil",
+      "parentUuid": "67e710aa_7a4f78e2",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 60
+      },
+      "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
