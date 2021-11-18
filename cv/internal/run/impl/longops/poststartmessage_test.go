@@ -239,7 +239,7 @@ func TestPostStartMessage(t *testing.T) {
 			})
 
 			Convey("later retry", func() {
-				ct.Clock.Add(staleCLAgeThreshold)
+				ct.Clock.Add(10 * time.Second)
 				res, err := opRetry.Do(ctx)
 				So(err, ShouldBeNil)
 				So(res.GetStatus(), ShouldEqual, eventpb.LongOpCompleted_SUCCEEDED)
