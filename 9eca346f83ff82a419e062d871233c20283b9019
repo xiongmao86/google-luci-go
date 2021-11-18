@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6460de6_e18c8722",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-18T19:00:01Z",
+      "side": 1,
+      "message": "This sentence seems incomplete, and contains \u003e 72 characters. Can you make it shorter.\n\ne.g.,\ncv: add utility functions for posting message\n\nThis CL generalizes the logic of PostingMessage and move it to\na separate package, so that abc.",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 75
+      },
+      "revId": "9eca346f83ff82a419e062d871233c20283b9019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1d0c3541_02bdfeff",
@@ -31,6 +54,29 @@
       "writtenOn": "2021-11-18T15:25:51Z",
       "side": 1,
       "message": "👍",
+      "revId": "9eca346f83ff82a419e062d871233c20283b9019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a37c77_a2575744",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-18T19:00:01Z",
+      "side": 1,
+      "message": "The existing code was calling op.isAlreadyPosted(), and this error message makes sense. However, it\u0027s now calling util.IsActionTaskOnGerritCL(), and it can fail for a number of different reasons.",
+      "range": {
+        "startLine": 180,
+        "startChar": 42,
+        "endLine": 180,
+        "endChar": 87
+      },
       "revId": "9eca346f83ff82a419e062d871233c20283b9019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
