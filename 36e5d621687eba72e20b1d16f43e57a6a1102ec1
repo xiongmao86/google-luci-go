@@ -16,6 +16,24 @@
       "message": "(note: `git cl upload -r gregorynisbet` picks your chromium account. I\u0027m not sure how to fix that)",
       "revId": "36e5d621687eba72e20b1d16f43e57a6a1102ec1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad36fe3a_e020d659",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-18T21:18:56Z",
+      "side": 1,
+      "message": "I\u0027ll take a look. I haven\u0027t gotten around to doing it yet. I also only ever add reviewers though the UI, thanks for telling me about `-r [name of person]`.",
+      "parentUuid": "ffd98644_cdc94ea4",
+      "revId": "36e5d621687eba72e20b1d16f43e57a6a1102ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
