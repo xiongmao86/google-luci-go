@@ -37,8 +37,7 @@ type Tryjob struct {
 	ID common.TryjobID `gae:"$id"`
 	// ExternalID is a Tryjob ID in external system, e.g. Buildbucket.
 	//
-	// There can be several Tryjobs with the same ExternalID,
-	// though typically just 1.
+	// There can be at most one Tryjob with a given ExternalID.
 	//
 	// Indexed.
 	ExternalID ExternalID

@@ -1,0 +1,32 @@
+// Copyright 2021 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package cv.internal.tryjob;
+
+option go_package = "go.chromium.org/luci/cv/internal/tryjob;tryjob";
+
+// UpdateTryjobTask checks the status of a tryjob and notifies the appropriate
+// RunManager.
+//
+// Queue: "tryjob-update".
+message UpdateTryjobTask {
+    // external_id is the id that identifies the tryjob in the backend.
+    // e.g. in the case of buildbucket, it's the build id.
+    string external_id = 1;
+
+    // tryjob_id is the index of the tryjob entity internal to CV.
+    int64 tryjob_id = 2;
+}
