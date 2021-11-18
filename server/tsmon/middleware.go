@@ -433,3 +433,26 @@ func (s *State) doFlush(c context.Context, state *tsmon.State, settings *Setting
 
 	return nil
 }
+
+// FlushNow flushes all the metric data in the store.
+//
+// This flushes metric data asap regardless of settings.FlushIntervalSec.
+func (s *State) FlushNow(c context.Context) error {
+	state, settings := s.checkSettings(c)
+	if !settings.Enabled {
+		return nil
+	}
+	// The flush must be fast. Limit it by some timeout.
+	timeout := settings.FlushTimeoutSec
+	if timeout == 0 {
+		timeout = defaultSettings.FlushTimeoutSec
+	}
+	c, cancel := clock.WithTimeout(c, time.Duration(timeout)*time.Second)
+	defer cancel()
+	// report per-process statistic.
+	versions.Report(c)
+	if settings.ReportRuntimeStats {
+		runtimestats.Report(c)
+	}
+	return s.doFlush(c, state, settings)
+}
