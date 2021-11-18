@@ -546,6 +546,30 @@
       },
       "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed2cbe7_326088d3",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-18T11:06:24Z",
+      "side": 1,
+      "message": "This is actually a good point. They are indeed the same. Even though it does bring advantage that we can save some computation, I guess the cost is trivial enough. I\u0027ll remove it for now and we\u0027ll see if we need it later.",
+      "parentUuid": "f5b27103_d30edd9c",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 29
+      },
+      "revId": "9e8701fc484882e3e3a6d993769ee5fbd6c123db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
