@@ -16,6 +16,29 @@
       "message": "Fore context, find (2) from http://shortn/_NHGZnzU9Je.\nThe recipes of Task and NetworkDevice schema(s) don\u0027t have a predicate for is_tsmon, and shouldn\u0027t be affected by this CL.\n\nJust to be safe, I will land this during business hours, and double check metrics with Task and NetworkDevice(s).",
       "revId": "3898769cb2c8cb7ae1b18b3502cce4055d055009",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfb328f_b08a0938",
+        "filename": "common/tsmon/target/populate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-18T00:01:14Z",
+      "side": 1,
+      "message": "why not add it here (and below)?",
+      "range": {
+        "startLine": 27,
+        "startChar": 22,
+        "endLine": 27,
+        "endChar": 50
+      },
+      "revId": "3898769cb2c8cb7ae1b18b3502cce4055d055009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
