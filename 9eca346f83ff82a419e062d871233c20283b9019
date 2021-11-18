@@ -16,6 +16,93 @@
       "message": "ptal",
       "revId": "9eca346f83ff82a419e062d871233c20283b9019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "339105f4_9683a45a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-18T15:25:51Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "9eca346f83ff82a419e062d871233c20283b9019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106a5600_6ad13c54",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-18T15:25:51Z",
+      "side": 1,
+      "message": "either notPosted like before or remove notPosted entirely",
+      "range": {
+        "startLine": 213,
+        "startChar": 10,
+        "endLine": 213,
+        "endChar": 21
+      },
+      "revId": "9eca346f83ff82a419e062d871233c20283b9019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1e094b_0e97ba31",
+        "filename": "cv/internal/run/impl/util/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-18T15:25:51Z",
+      "side": 1,
+      "message": "\u003e ST1022: comment on exported const StaleCLAgeThreshold should be of the form \"StaleCLAgeThreshold ...\"\n\nPlease fix.",
+      "parentUuid": "e01df9d3_f6f6ac75",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "9eca346f83ff82a419e062d871233c20283b9019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50482f38_ccdc315a",
+        "filename": "cv/internal/run/impl/util/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-18T15:25:51Z",
+      "side": 1,
+      "message": "nit: outdated",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 56
+      },
+      "revId": "9eca346f83ff82a419e062d871233c20283b9019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
