@@ -118,6 +118,30 @@
       },
       "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04d111d0_885d70d2",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-18T20:46:37Z",
+      "side": 1,
+      "message": "That\u0027s a totally valid concern. I think we need alignment on what pickup latency stands for. I think pick up latency should be the latency from user voting on CQ label to Run Manager acknowledge the Run and actually start processing the Run. Requirement computation is part of Run processing so it should *NOT* be part of the pick up latency (this aligns with CQDaemon).\n\nBut this change doesn\u0027t look like so and let me explain why I organize the code this way. Since publishing metric and computing requirement is the same operation (`Start` function) we need to think about the atomicity of these operations. I initially want to implement the logic in following way:\n  \n  1. set the status to STARTED, add log entries and etc.\n  2. record pick latency\n  3  load runcls\n  3. compute requirement.\n  4. return result\n\nThis works perfectly if there\u0027s no error. However, this may introduce a bug of duplicate metric publishing, for example:\n  T1: pick up latency is recorded.\n  T2: requirement computation failed (not because invalid requirement, but some other random transient error)\n  T3: task is retried\n  T4;:pick up latency is recorded again for the same Run !! (WRONG)\n  \n  \nThat\u0027s the reason why I move record pick latency to this line because it should mitigate the problem I described above. However, this comes with the price that requirement computation latency is falsely introduced into the pickup latency. Back then, I think it\u0027s trivial so I don\u0027t pay too much attention. Now thinking of this more, I think we can have the logic as follows.\n\n  1. set the status to STARTED, add log entries and etc.\n  2. compute the pickup latency (don\u0027t record)\n  3. compute the requirement, same logic as today.\n  4. if no error (meaning that most likely task won\u0027t be retried), record the latency.\n\nWDYT?",
+      "parentUuid": "e9aaaad8_d85eb5a2",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 60
+      },
+      "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
