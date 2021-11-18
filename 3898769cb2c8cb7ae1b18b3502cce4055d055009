@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06c9ab3_b3613f57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-18T01:05:04Z",
+      "side": 1,
+      "message": "marking as done.",
+      "parentUuid": "a2bf03ff_8541276e",
+      "revId": "3898769cb2c8cb7ae1b18b3502cce4055d055009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecfb328f_b08a0938",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "It\u0027s a special label added by tsmon. It\u0027s simpler to auto-add it inside tsmon, so that target schemas don\u0027t have to add the label by themselves? If tsmon doesn\u0027t auto-add it, then I need to declare a constant for the special label name, and document that adding a label is required in schema(s) with the reason. Is there any concern to auto-add the label?",
       "parentUuid": "ecfb328f_b08a0938",
+      "range": {
+        "startLine": 27,
+        "startChar": 22,
+        "endLine": 27,
+        "endChar": 50
+      },
+      "revId": "3898769cb2c8cb7ae1b18b3502cce4055d055009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64988bfe_bcd8c994",
+        "filename": "common/tsmon/target/populate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-18T01:05:04Z",
+      "side": 1,
+      "message": "marking as done.",
+      "parentUuid": "d6c64635_f064e95d",
       "range": {
         "startLine": 27,
         "startChar": 22,
