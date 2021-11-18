@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a32ed4ed_db7d2acf",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-18T21:31:19Z",
+      "side": 1,
+      "message": "Updated comment.\n\nNote that I don\u0027t intend to expose updateBackend publicly, hence comment for it won\u0027t show up in the godoc.\nHowever, I do anticipate that we\u0027ll have \"Backend\" interface public, which will contain updateBackend as a sub-interface. That said, maybe we\u0027ll upgrade \"Updater\" to smth that handles more than just updates -- i don\u0027t want to generalize more than we have use cases for just yet.",
+      "parentUuid": "f08cb636_dbfc15e8",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 48
+      },
+      "revId": "3cdd011c181150fa222d867191091bf82aca5dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96d9d599_25abb08f",
         "filename": "cv/internal/tryjob/updater.go",
         "patchSetId": 2
@@ -88,6 +112,30 @@
       "writtenOn": "2021-11-18T20:18:14Z",
       "side": 1,
       "message": "crbug.com/1227363, but yes I\u0027ll implement it.",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "3cdd011c181150fa222d867191091bf82aca5dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62133429_099f8c90",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-18T21:31:19Z",
+      "side": 1,
+      "message": "updated 😊",
+      "parentUuid": "96d9d599_25abb08f",
       "range": {
         "startLine": 56,
         "startChar": 9,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce32b3fc_2e8f6bd4",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-18T21:31:19Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "80989eb2_3ea21695",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "3cdd011c181150fa222d867191091bf82aca5dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fcc2ec3_b01653a7",
@@ -134,6 +206,30 @@
       "writtenOn": "2021-11-18T18:13:42Z",
       "side": 1,
       "message": "It\u0027d be helpful to show what the backend was. Also, The callsite can annotate the returned error with the tryjob ID, if necessary.\n\nHence, `return errors.Reason(\"unregistered backend %s\", kind)`",
+      "range": {
+        "startLine": 106,
+        "startChar": 28,
+        "endLine": 106,
+        "endChar": 65
+      },
+      "revId": "3cdd011c181150fa222d867191091bf82aca5dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ec0506_a1b7e0da",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-18T21:31:19Z",
+      "side": 1,
+      "message": "backend is part of the External ID, e.g. \"buildbucket/123\", but you are right, we can let callers annotate with more stuff.",
+      "parentUuid": "9fcc2ec3_b01653a7",
       "range": {
         "startLine": 106,
         "startChar": 28,
