@@ -291,20 +291,6 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 		return
 	}
 
-	// The flush must be fast. Limit it by some timeout.
-	timeout := settings.FlushTimeoutSec
-	if timeout == 0 {
-		timeout = defaultSettings.FlushTimeoutSec
-	}
-	c, cancel := clock.WithTimeout(c, time.Duration(timeout)*time.Second)
-	defer cancel()
-
-	// Report per-process statistic.
-	versions.Report(c)
-	if settings.ReportRuntimeStats {
-		runtimestats.Report(c)
-	}
-
 	var err error
 	defer func() {
 		// If flush has failed, retry with back off to avoid
@@ -348,6 +334,14 @@ func (s *State) flushIfNeededImpl(c context.Context, state *tsmon.State, setting
 // Returns ErrNoTaskNumber if the task wasn't assigned a task number yet.
 // Should be called with state.flushLock acquired.
 func (s *State) ensureTaskNumAndFlush(c context.Context, state *tsmon.State, settings *Settings) error {
+	// The flush must be fast. Limit it by some timeout.
+	timeout := settings.FlushTimeoutSec
+	if timeout == 0 {
+		timeout = defaultSettings.FlushTimeoutSec
+	}
+	c, cancel := clock.WithTimeout(c, time.Duration(timeout)*time.Second)
+	defer cancel()
+
 	if s.TaskNumAllocator != nil {
 		// Notify the task number allocator that we are still alive and grab
 		// the TaskNum assigned to us.
@@ -368,6 +362,12 @@ func (s *State) ensureTaskNumAndFlush(c context.Context, state *tsmon.State, set
 		default:
 			return errors.Annotate(err, "failed to get a new task num for %q", s.instanceID).Err()
 		}
+	}
+
+	// report per-process statistic.
+	versions.Report(c)
+	if settings.ReportRuntimeStats {
+		runtimestats.Report(c)
 	}
 	if err := s.doFlush(c, state, settings); err != nil {
 		return err
@@ -428,4 +428,17 @@ func (s *State) tryLockFlush() bool {
 	}
 	s.flushLock.Lock()
 	return true
+}
+
+// FlushNow flushes all the metric data in the store.
+//
+// This flushes metric data asap regardless of settings.FlushIntervalSec.
+func (s *State) FlushNow(c context.Context) (err error) {
+	state, settings := s.checkSettings(c)
+	if !settings.Enabled {
+		return nil
+	}
+	s.lockFlush()
+	defer s.unlockFlush()
+	return s.ensureTaskNumAndFlush(c, state, settings)
 }
