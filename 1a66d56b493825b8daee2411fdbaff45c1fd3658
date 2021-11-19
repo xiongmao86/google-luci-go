@@ -22,6 +22,29 @@
       },
       "revId": "1a66d56b493825b8daee2411fdbaff45c1fd3658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed492a2_e8cd4781",
+        "filename": "cv/appengine/queue.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-19T16:17:26Z",
+      "side": 1,
+      "message": "I think we should bump this to 500/s -- there many more tryjobs than Runs, so we ought to handle cases of mass tryjob termination (e.g. due to trooper actions) as quickly as possible.\n\nit\u0027s fine to leave a TODO to ramp it up iff you want to take things slowly and avoid burning $$$ like I did last year 😄",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 12
+      },
+      "revId": "1a66d56b493825b8daee2411fdbaff45c1fd3658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
