@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2868e2f6_2e1a2688",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-19T16:26:15Z",
+      "side": 1,
+      "message": "Strictly speaking, Gerrit doesn\u0027t guarantee that \n  isSorted(msg.Date for msg in change.messages)\n  \nis always true. But it\u0027s mostly true in practice, and for our best-effort de-dup this is good enough",
+      "range": {
+        "startLine": 948,
+        "startChar": 2,
+        "endLine": 948,
+        "endChar": 59
+      },
+      "revId": "69b68c912839c9b70c8d31a60a4edf33317865ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
