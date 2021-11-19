@@ -190,6 +190,30 @@
       },
       "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51cd514_5890b3d8",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-19T00:29:32Z",
+      "side": 1,
+      "message": "Thanks for thoughtful responses, Yiwei. I like Yiwei\u0027s proposal, which is\n1) compute the latency on each pick up\n2) record the latency, the run started.\n\nPlease feel free to fix it in a separate CL.",
+      "parentUuid": "94b7d4f8_0ad7de44",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 60
+      },
+      "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
