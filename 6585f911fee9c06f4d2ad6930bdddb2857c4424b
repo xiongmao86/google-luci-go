@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb98fe6_a7ff603c",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-19T23:27:42Z",
+      "side": 1,
+      "message": "Please drop: use aliases only when there\u0027s a naming collision or if package name doesn\u0027t match the directory name. The only exception is \"pb\" packages to indicate they contain generated protobufs (so tsmonpb is fine).",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeac5166_97c2f64c",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-19T23:27:42Z",
+      "side": 1,
+      "message": "why are these relevant?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af532ee3_03e5b04c",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-19T23:27:42Z",
+      "side": 1,
+      "message": "why InstanceID is not here?",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 2
+      },
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a41ff08_b7c9e7f0",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-19T23:27:42Z",
+      "side": 1,
+      "message": "these are cryptic, please use readable names in public functions when there are some many of arguments",
+      "range": {
+        "startLine": 89,
+        "startChar": 47,
+        "endLine": 89,
+        "endChar": 60
+      },
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a6b5b3_2c6a3f7d",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-19T23:27:42Z",
+      "side": 1,
+      "message": "it would be better to use https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20211119213017-796e978ad1ec/gae/service/datastore#Run or even https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20211119213017-796e978ad1ec/gae/service/datastore#RunBatch.\n\nTrying to buffer all builders in memory before processing them may be slow/expensive.",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 66
+      },
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
