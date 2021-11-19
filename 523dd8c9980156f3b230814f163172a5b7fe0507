@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32cc594_581055e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-19T09:25:45Z",
+      "side": 1,
+      "message": "It seems the deleted files are listed as changed files, so the linter is trying to check the package which doesn\u0027t exist now.\nhttps://source.chromium.org/chromium/infra/infra/+/main:recipes/recipes/luci_go.py;l\u003d50?q\u003dfile:recipes%2Fluci_go.py\n\nWill fix that next week.",
+      "revId": "523dd8c9980156f3b230814f163172a5b7fe0507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
