@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2927e7_52c3fc63",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-19T16:14:01Z",
+      "side": 1,
+      "message": "So, this is *probably* a good idea.\n\nFull disclosure: I considered using RW, but I recalled that RW mutex is substantially heavier than just Mutex, so I opted for simpler and probably good enough Mutex.\n\nHowever, I did look up actual impl of RWMutex and its RLock/RUnlock are actually just 1 atomic in a fast path, which is always the case if there are no writes [1]. So, RWMutex for this use-case is actually faster than Mutex, but at the cost of 16 bytes of extra RAM [2]. Since the Updater{} object is a singleton, 16 bytes are totally worth paying for 😊\n\n[1] https://cs.opensource.google/go/go/+/refs/tags/go1.17.3:src/sync/rwmutex.go;l\u003d56-88;drc\u003drefs%2Ftags%2Fgo1.17.3\n[2] https://cs.opensource.google/go/go/+/refs/tags/go1.17.3:src/sync/rwmutex.go;l\u003d29-33;drc\u003drefs%2Ftags%2Fgo1.17.3",
+      "parentUuid": "696626d2_f786e135",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "8f5207356f44711c9c14332d6fe8ab1783380bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b417c748_ef5dd064",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-19T01:21:50Z",
       "side": 1,
       "message": "nit: I think updaterBackend should self-report the kind it can take care of. i.e. can we add `Kind() String` to updaterBackend interface?",
+      "range": {
+        "startLine": 66,
+        "startChar": 34,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "8f5207356f44711c9c14332d6fe8ab1783380bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d5eddf_2e453055",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-19T16:14:01Z",
+      "side": 1,
+      "message": "yeah, i thought of that but was lazy, so done now.",
+      "parentUuid": "b417c748_ef5dd064",
       "range": {
         "startLine": 66,
         "startChar": 34,
