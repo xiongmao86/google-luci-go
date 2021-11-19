@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c3de94_09184b8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-19T03:01:01Z",
+      "side": 1,
+      "message": "Usage of atomics in combination with mutex looks sketchy to me. Is this CL really needed? In your final CL you use two separate states, they won\u0027t block each other anyhow. And if two `report_builder_metrics` handler calls happen to overlap, skipping one flush in favor of another is no less valid than blocking one on another. ",
+      "revId": "c7d83e6cd5a0d5d5bc79006d51debeca451c061b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
