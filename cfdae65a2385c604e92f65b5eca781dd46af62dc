@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec545c0_37930671",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-19T01:04:22Z",
+      "side": 1,
+      "message": "I think it does more than just checking, right? it updates the internal record of the Tryjob to the latest.",
+      "range": {
+        "startLine": 21,
+        "startChar": 20,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "cfdae65a2385c604e92f65b5eca781dd46af62dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ede49c9_dbb1b861",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-19T01:04:22Z",
+      "side": 1,
+      "message": "I think we use 2 spaces instead of 4 spaces for indent.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 4
+      },
+      "revId": "cfdae65a2385c604e92f65b5eca781dd46af62dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8add387_083af0cd",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-19T01:04:22Z",
+      "side": 1,
+      "message": "id",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "cfdae65a2385c604e92f65b5eca781dd46af62dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbff8e2b_b49b12d8",
+        "filename": "cv/internal/tryjob/updater/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-19T01:04:22Z",
+      "side": 1,
+      "message": "it is likely tryjobMap is used by other components in tryjob like executor. I would tentatively put it into the top-level tryjob package.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "cfdae65a2385c604e92f65b5eca781dd46af62dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7caaa459_fae1b590",
+        "filename": "cv/internal/tryjob/updater/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-19T01:04:22Z",
+      "side": 1,
+      "message": "TryjobMap. we already have Tryjob kind",
+      "range": {
+        "startLine": 28,
+        "startChar": 26,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "cfdae65a2385c604e92f65b5eca781dd46af62dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e052e8c1_ffebd2fb",
+        "filename": "cv/internal/tryjob/updater/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-19T01:04:22Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "cfdae65a2385c604e92f65b5eca781dd46af62dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b2af2b_dcc460f3",
+        "filename": "cv/internal/tryjob/updater/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-19T01:04:22Z",
+      "side": 1,
+      "message": "in the *external* backend or in the *tryjob* backend.\n\nBecause build is just a type of tryjob.",
+      "range": {
+        "startLine": 30,
+        "startChar": 39,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "cfdae65a2385c604e92f65b5eca781dd46af62dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
