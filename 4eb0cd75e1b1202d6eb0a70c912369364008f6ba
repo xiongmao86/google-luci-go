@@ -39,6 +39,30 @@
       },
       "revId": "4eb0cd75e1b1202d6eb0a70c912369364008f6ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d4468c_6c28fa47",
+        "filename": "buildbucket/appengine/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-19T04:03:07Z",
+      "side": 1,
+      "message": "Yes to port the global metrics from PyBB to GoBB.\nhttps://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/metrics.py;l\u003d320\n\nThey are being reported acquisitions.Task, and the Target should be copied to report the legacy metrics from this service.\n\ne.g.,\nfunc reportMaxAgeScheduled(...) {\n   maxAge :\u003d computeMaxAge()\n\n   // This metric will create a tsmon.types.Cell{} with\n   // the data, field values, and the Task target set in the context.\n   // The metric itself knows what type of tsmon.types.Target it should\n   // look for.\n   v1.MaxAgeScheduled(ctx, maxAge, prj, legacyFormat(bkt, builder))\n   // This metric will create a tsmon.types.Cell{} with\n   // the data and the luci.Builder target set in the context.\n   v2.MaxAgeSCheduled(ctx, maxAge)\n}",
+      "parentUuid": "9f643deb_a5642bad",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 84
+      },
+      "revId": "4eb0cd75e1b1202d6eb0a70c912369364008f6ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
