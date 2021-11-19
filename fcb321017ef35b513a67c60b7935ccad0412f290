@@ -51,6 +51,24 @@
       "message": "Given that go/luci-cv-tryjobs decided to go tryjob scheduling via a long-op, we don\u0027t need the new TQ task.",
       "revId": "fcb321017ef35b513a67c60b7935ccad0412f290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6d9834_3f634029",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-19T01:22:43Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "2f5f1f09_a19d213e",
+      "revId": "fcb321017ef35b513a67c60b7935ccad0412f290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
