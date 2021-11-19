@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6499a63_2ce05462",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-19T00:14:44Z",
+      "side": 1,
+      "message": "Makes sense. LGTM",
+      "parentUuid": "a32ed4ed_db7d2acf",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 48
+      },
+      "revId": "3cdd011c181150fa222d867191091bf82aca5dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96d9d599_25abb08f",
