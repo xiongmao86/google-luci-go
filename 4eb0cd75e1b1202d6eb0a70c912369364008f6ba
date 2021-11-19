@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b13a52_da96cfed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-19T03:10:33Z",
+      "side": 1,
+      "message": "I think trying to reuse server/tsmon.State (designed to report server *process* metrics) is a wrong approach. It leads to a mess with multiple concurrent states,  and task num assigner, and \"// srv.state.FlushPeriodically will report the runtimestats\", and confusion related to locks and concurrent flushes.\n\nI think all you really need from server/tsmon.State is this bit of code: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/server/tsmon/middleware.go#411\n\nSo just extract it and then use common/tsmon library directly, controlling *exactly* what and when is flushed.",
+      "revId": "4eb0cd75e1b1202d6eb0a70c912369364008f6ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f643deb_a5642bad",
+        "filename": "buildbucket/appengine/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-19T03:10:33Z",
+      "side": 1,
+      "message": "is this even relevant at all?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 84
+      },
+      "revId": "4eb0cd75e1b1202d6eb0a70c912369364008f6ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
