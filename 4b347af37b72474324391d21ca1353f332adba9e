@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db4d868_d6d2b6a1",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-19T19:26:39Z",
+      "side": 1,
+      "message": "I\u0027d prefer a clearer name such as \u0027Audience\u0027 as \u0027Whom\u0027 is too vague. But since this is a copy, then I guess there\u0027s value in keeping it as is.",
+      "range": {
+        "startLine": 335,
+        "startChar": 11,
+        "endLine": 335,
+        "endChar": 15
+      },
+      "revId": "4b347af37b72474324391d21ca1353f332adba9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04079f94_be1a39ff",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-19T19:26:39Z",
+      "side": 1,
+      "message": "I feel a bit weird about using the reserved word \u0027message\u0027 as a field name. Would you consider calling this \u0027reason\u0027?",
+      "range": {
+        "startLine": 347,
+        "startChar": 15,
+        "endLine": 347,
+        "endChar": 22
+      },
+      "revId": "4b347af37b72474324391d21ca1353f332adba9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
