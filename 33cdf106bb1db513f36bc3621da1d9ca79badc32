@@ -166,6 +166,30 @@
       },
       "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b7d4f8_0ad7de44",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-19T00:03:24Z",
+      "side": 1,
+      "message": "Actually, I just realize that recordPickupLatency is using the run.StartTime-run.CreatTime. I previously thought it was now-run.CreateTime. Then I think it works exactly the same as what I propose earlier and he price that requirement computation latency is falsely introduced into the pickup latency is no longer valid.\n\n\u003e Thus, I\u0027d just move the recordPickup latency as soon as it can be done, namely as soon as config group is loaded, and perhaps add a comment that duplicate reporting are inevitable on transient failures.\n\nI agree duplicate reporting is inevitable since it may fail later on in the state transition. However, if we can reduce the likelihood of duplicate reporting with very small effort. Why not just do it then? To give an extreme example, if there\u0027s a bad change which cause computeRequirement error out every time, the pickup latency metric would be skewed. However, in the current way, it won\u0027t,",
+      "parentUuid": "55f65850_9518483c",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 60
+      },
+      "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
