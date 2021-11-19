@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e85e436_cef20466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-19T16:20:15Z",
+      "side": 1,
+      "message": "(also, my CL is landing now and will clash with yours since I defined the tasks.proto, too \nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3286843\n)",
+      "revId": "cfdae65a2385c604e92f65b5eca781dd46af62dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ec545c0_37930671",
@@ -83,6 +100,30 @@
       "writtenOn": "2021-11-19T01:04:22Z",
       "side": 1,
       "message": "it is likely tryjobMap is used by other components in tryjob like executor. I would tentatively put it into the top-level tryjob package.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "cfdae65a2385c604e92f65b5eca781dd46af62dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "269fafa9_3ada1a1e",
+        "filename": "cv/internal/tryjob/updater/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-19T16:20:15Z",
+      "side": 1,
+      "message": "+1. The type itself doesn\u0027t need to be public though, but the API on it (e.g. Resolve or CreateIfNotExists) will be used by more than just Updater.",
+      "parentUuid": "fbff8e2b_b49b12d8",
       "range": {
         "startLine": 15,
         "startChar": 0,
