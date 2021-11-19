@@ -35,9 +35,8 @@ func (c *Flags) Init(f *flag.FlagSet) {
 
 // Parse applies changes specified by command line flags.
 func (c *Flags) Parse() error {
-	if c.Instance == "" {
-		// -cas-instance is optional for now
-		return nil
+	if c.Instance == "" && c.Addr == AddrProd {
+		return errors.Reason("CAS instance or local CAS address must be specified").Err()
 	}
 	ins, err := parseCASInstance(c.Instance)
 	if err != nil {
