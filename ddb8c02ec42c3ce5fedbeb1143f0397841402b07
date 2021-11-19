@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca6a0bb_75696e9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-11-19T00:10:15Z",
+      "side": 1,
+      "message": "PTAL again, thanks",
+      "revId": "ddb8c02ec42c3ce5fedbeb1143f0397841402b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29347703_e3f72fd1",
+        "filename": "logdog/appengine/coordinator/flex/logs/http.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-11-19T00:10:15Z",
+      "side": 1,
+      "message": "I also wouldn\u0027t mind leaving this one alone.\n\nUTF-8 is indeed always used for HTML mode, but browsers already interpret it correctly because of the meta charset tag in the HTML itself.",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 42
+      },
+      "revId": "ddb8c02ec42c3ce5fedbeb1143f0397841402b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

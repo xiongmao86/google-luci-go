@@ -33,6 +33,24 @@
       "message": "This looks like a hack. utf-8 should be specified at the source of the log (and propagate through ContentType metadata). Generally Logdog supports any content types and \"logs\" aren\u0027t necessary texts.",
       "revId": "3fa18822e7a9f39a29cba4fb0ecd3fc689f36cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6fe68b_55f3ab79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-11-19T00:10:15Z",
+      "side": 1,
+      "message": "Good point, thanks.\n\nNow, looking through the code now, it seems that, as far as I understand it:\n\n - Logs are streamed with `logdog_butler stream` and there is a -content-type flag, which defaults to \"text/plain\". [1][2]\n - In practice, utf-8 is generally used for text logs. Setting the default to \"text/plain; charset\u003dutf-8\" is unlikely to cause problems. If someone wants to upload a log of a different encoding, they could/should invoke logdog_butler with a different \"-content-type\" flag value.\n \nSo, my proposed solution is:\n\n - Change the default content type for text to \"text/plain; charset\u003dutf-8\".\n - Continue to use the ContentType from the logStream descriptor when serving\n   raw logs. As I understand it, if someone specified a different encoding,\n   it should be propgated through. Encoding for historical logs will still not\n   be specified by HTTP headers.\n \n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/logdog/client/cmd/logdog_butler/stream.go;l\u003d32\n[2] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/logdog/common/types/types.go;l\u003d25",
+      "parentUuid": "4668d451_506e8501",
+      "revId": "3fa18822e7a9f39a29cba4fb0ecd3fc689f36cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
