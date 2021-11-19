@@ -69,6 +69,7 @@ func TestHTTP(t *testing.T) {
 			})
 			So(serve(c, data, resp), ShouldBeNil)
 			So(resp.Body.String(), ShouldResemble, "log entry #0\n")
+			So(resp.Header().Get("Content-Type"), ShouldEqual, "text/plain; charset=utf-8")
 		})
 
 		Convey(`Single Log full HTML`, func() {
@@ -87,6 +88,7 @@ func TestHTTP(t *testing.T) {
 			So(body, ShouldContainSubstring, `<div class="line" id="L0_0">`)
 			So(body, ShouldContainSubstring, `data-timestamp="1454472306000"`)
 			So(body, ShouldContainSubstring, `log entry #1`)
+			So(resp.Header().Get("Content-Type"), ShouldEqual, "text/html; charset=utf-8")
 		})
 
 		Convey(`Single error, full HTML`, func() {
