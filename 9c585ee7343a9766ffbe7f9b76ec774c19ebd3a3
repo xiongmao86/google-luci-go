@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e273e2_e6314c26",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-19T16:29:42Z",
+      "side": 1,
+      "message": "\u003e S1003: should use strings.ContainsRune(kind, \u0027/\u0027) instead\n\nNice, done: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3293402",
+      "parentUuid": "48a27f45_7a50b9ee",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "9c585ee7343a9766ffbe7f9b76ec774c19ebd3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
