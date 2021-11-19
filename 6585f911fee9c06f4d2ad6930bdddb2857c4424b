@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afb3cc8f_43138d31",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-19T23:29:05Z",
+      "side": 1,
+      "message": "wait... isn\u0027t this a proto?",
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeac5166_97c2f64c",
         "filename": "buildbucket/appengine/internal/metrics/builder.go",
         "patchSetId": 8
@@ -43,6 +60,23 @@
         "endLine": 48,
         "endChar": 18
       },
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3edcd531_a11db63b",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-19T23:29:05Z",
+      "side": 1,
+      "message": "I think formatting and then feeding this to h is going to allocate unnecessary garbage (vs just calling h.Write a bunch of times)",
       "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +145,29 @@
         "startChar": 1,
         "endLine": 95,
         "endChar": 66
+      },
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e87ab5_270496a6",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-19T23:29:05Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 22,
+        "startChar": 45,
+        "endLine": 22,
+        "endChar": 47
       },
       "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
