@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696626d2_f786e135",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-19T01:21:50Z",
+      "side": 1,
+      "message": "I would use sync.RWMutex instead because I think write only happens once in main.go when Buildbucket backend is registered. However, read will happen very frequently whenever updater is invoked to update some Tryjobs.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "8f5207356f44711c9c14332d6fe8ab1783380bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b417c748_ef5dd064",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-19T01:21:50Z",
+      "side": 1,
+      "message": "nit: I think updaterBackend should self-report the kind it can take care of. i.e. can we add `Kind() String` to updaterBackend interface?",
+      "range": {
+        "startLine": 66,
+        "startChar": 34,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "8f5207356f44711c9c14332d6fe8ab1783380bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
