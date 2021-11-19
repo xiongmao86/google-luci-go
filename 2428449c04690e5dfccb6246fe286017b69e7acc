@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "94a39ef6_cffae44e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-19T00:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77ee4ce8_8305b5ad",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "2428449c04690e5dfccb6246fe286017b69e7acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a7c0a6ff_30cc58b5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-18T19:07:19Z",
       "side": 1,
       "message": "why does this iterate the messages in the reverse order?",
+      "range": {
+        "startLine": 948,
+        "startChar": 2,
+        "endLine": 957,
+        "endChar": 4
+      },
+      "revId": "2428449c04690e5dfccb6246fe286017b69e7acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "462f7928_af98af7d",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-19T00:02:55Z",
+      "side": 1,
+      "message": "Added a comment to explain, but also copy it here\n\n  // messages are ordered by time from earliest to latest. So iterating\n  // in the reverse order because it\u0027s more likely the desired message\n  // is posted recently. Also don\u0027t visit any messages before the run\n  // trigger as those messages should belong to previous Runs.",
+      "parentUuid": "68239210_fc3a9ad1",
       "range": {
         "startLine": 948,
         "startChar": 2,
