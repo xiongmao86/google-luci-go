@@ -45,6 +45,30 @@
       },
       "revId": "4b347af37b72474324391d21ca1353f332adba9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ecfcd09_19c2e402",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-19T19:40:25Z",
+      "side": 1,
+      "message": "(fwiw, I was also concerned, but upon checking code, it apperas to be fine to have in protobufs, see this code by the super important g3 code http://shortn/_xk4NR2Rs50)",
+      "parentUuid": "04079f94_be1a39ff",
+      "range": {
+        "startLine": 347,
+        "startChar": 15,
+        "endLine": 347,
+        "endChar": 22
+      },
+      "revId": "4b347af37b72474324391d21ca1353f332adba9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
