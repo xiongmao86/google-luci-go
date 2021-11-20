@@ -386,6 +386,21 @@ message BuildInfra {
     // and then update Agent.output.
     message Agent {
       message Input {
+        // Mapping of platform to a DataRef where the TaskBackend should
+        // obtain the agent from.
+        //
+        // Currently only supports CIPD as a source, but could be expanded
+        // later to allow CAS (this potentially adds some complexity to
+        // Buildbucket's URL generation for RunTaskRequest). It must
+        // have a fully-expanded package name (i.e. no ${platform}).
+        //
+        // The Buildbucket service account must have read access to these
+        // packages, or build creation will fail with INFRA_FAILURE.
+        //
+        // NOTE: This is not really "input to the agent", and so it's
+        // somewhat out of place in this message, but it seemed like a
+        // reasonable compromise.
+        map<string, InputDataRef> agent_executable = 1;
 
         // maps relative-to-root directory to the data
         //
@@ -395,17 +410,24 @@ message BuildInfra {
         //
         // TODO(crbug.com/1266060): Enforce the above constraints in a later phase.
         // Currently users don't have the flexibility to set the parent directory path.
-        map<string, InputDataRef> data = 1;
+        map<string, InputDataRef> data = 2;
       }
       message Output {
+        // The version of the agent executable which was actually used on
+        // the machine.
+        //
+        // Note: this may actually be really tricky for the agent to
+        // report...
+        ResolvedDataRef agent_executable = 1;
+
         // maps relative-to-root directory to the fully-resolved ref.
         //
         // This will always have 1:1 mapping to Agent.Input.data
-        map<string, ResolvedDataRef> resolved_data = 1;
+        map<string, ResolvedDataRef> resolved_data = 2;
 
-        Status status = 2;
-        StatusDetails status_details = 3;
-        string summary_html = 4;
+        Status status = 3;
+        StatusDetails status_details = 4;
+        string summary_html = 5;
       }
       Input input = 1;
       Output output = 2;
@@ -468,11 +490,6 @@ message BuildInfra {
     // the experiment should be set. If you see this, then please remove it
     // from your configuration and/or requests.
     map<string, ExperimentReason> experiment_reasons = 8;
-
-    // The agent binary (bbagent or kitchen) resolutions Buildbucket made for this build.
-    // This includes all agent_executable references supplied to
-    // the TaskBackend in "original" (CIPD) form, to facilitate debugging.
-    map<string, ResolvedDataRef> agent_executable = 9;
 
     Agent agent = 10;
 

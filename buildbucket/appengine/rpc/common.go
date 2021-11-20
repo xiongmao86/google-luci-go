@@ -17,6 +17,8 @@ package rpc
 import (
 	"context"
 	"crypto/subtle"
+	"encoding/json"
+	"net/http"
 	"regexp"
 	"strings"
 	"time"
@@ -26,6 +28,7 @@ import (
 	"google.golang.org/grpc/metadata"
 
 	"go.chromium.org/luci/auth/identity"
+	cipdpd "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -33,8 +36,11 @@ import (
 	"go.chromium.org/luci/common/trace"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/bqlog"
+	"go.chromium.org/luci/server/caching"
+	"go.chromium.org/luci/server/caching/layered"
 
 	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
@@ -70,6 +76,41 @@ var (
 	gitilesCommitRegex = regexp.MustCompile(`^commit/gitiles/([^/]+)/(.+?)/\+/([a-f0-9]{40})$`)
 	gerritCLRegex      = regexp.MustCompile(`^patch/gerrit/([^/]+)/(\d+)/(\d+)$`)
 )
+
+const agentExeRefCacheExpiration = time.Hour
+
+// agentExeRefCache is used to cache DescribeBootstrapBundleResponse.
+// in order to retain the platform, hash, size, etc. info used by multiple places.
+//
+// The key format is ${bbagent_cipd_pkg_prefix}-${version}
+var agentExeRefCache = &layered.Cache{
+	ProcessLRUCache: caching.RegisterLRUCache(0),
+	GlobalNamespace: "__buildbucket_bbagent_exe_ref__",
+	Marshal:         json.Marshal,
+	Unmarshal: func(blob []byte) (interface{}, error) {
+		res := &cipdpd.DescribeBootstrapBundleResponse{}
+		err := json.Unmarshal(blob, res)
+		return res, err
+	},
+}
+
+var mockCipdRepositoryClientKey = "used in tests only for setting the mock repository client"
+
+func newCipdRepositoryClient(ctx context.Context, host string) (cipdpd.RepositoryClient, error) {
+	if mockClient, ok := ctx.Value(&mockCipdRepositoryClientKey).(*cipdpd.MockRepositoryClient); ok {
+		return mockClient, nil
+	}
+
+	t, err := auth.GetRPCTransport(ctx, auth.AsSelf)
+	if err != nil {
+		return nil, err
+	}
+	return cipdpd.NewRepositoryClient(
+		&prpc.Client{
+			C:    &http.Client{Transport: t},
+			Host: host,
+		}), nil
+}
 
 func init() {
 	bqlog.RegisterSink(bqlog.Sink{

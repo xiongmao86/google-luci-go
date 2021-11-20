@@ -21,20 +21,26 @@ import (
 	"testing"
 	"time"
 
+	"github.com/golang/mock/gomock"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	cipdpd "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/proto"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/tq"
 
 	// TODO(crbug/1242998): Remove once safe get becomes datastore default.
@@ -389,8 +395,14 @@ func TestScheduleBuild(t *testing.T) {
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
-		store := tsmon.Store(ctx)
+		ctx = caching.WithEmptyProcessCache(ctx)
+		ctl := gomock.NewController(t)
+		defer ctl.Finish()
+		mockRepoClient := cipdpd.NewMockRepositoryClient(ctl)
+		ctx = context.WithValue(ctx, &mockCipdRepositoryClientKey, mockRepoClient)
+		mockRepoClient.EXPECT().DescribeBootstrapBundle(gomock.Any(), gomock.Any()).AnyTimes().Return(&cipdpd.DescribeBootstrapBundleResponse{}, nil)
 
+		store := tsmon.Store(ctx)
 		globalCfg := &pb.SettingsCfg{
 			Resultdb: &pb.ResultDBSettings{
 				Hostname: "rdbHost",
@@ -4715,6 +4727,13 @@ func TestScheduleBuild(t *testing.T) {
 		ctx = auth.WithState(ctx, &authtest.FakeState{
 			Identity: "user:caller@example.com",
 		})
+		ctx = caching.WithEmptyProcessCache(ctx)
+		ctl := gomock.NewController(t)
+		defer ctl.Finish()
+		mockRepoClient := cipdpd.NewMockRepositoryClient(ctl)
+		ctx = context.WithValue(ctx, &mockCipdRepositoryClientKey, mockRepoClient)
+		mockRepoClient.EXPECT().DescribeBootstrapBundle(gomock.Any(), gomock.Any()).AnyTimes().Return(&cipdpd.DescribeBootstrapBundleResponse{}, nil)
+
 		So(config.SetTestSettingsCfg(ctx, &pb.SettingsCfg{
 			Resultdb: &pb.ResultDBSettings{
 				Hostname: "rdbHost",
@@ -5099,6 +5118,12 @@ func TestScheduleBuild(t *testing.T) {
 		ctx = auth.WithState(ctx, &authtest.FakeState{
 			Identity: "user:caller@example.com",
 		})
+		ctx = caching.WithEmptyProcessCache(ctx)
+		ctl := gomock.NewController(t)
+		defer ctl.Finish()
+		mockRepoClient := cipdpd.NewMockRepositoryClient(ctl)
+		ctx = context.WithValue(ctx, &mockCipdRepositoryClientKey, mockRepoClient)
+		mockRepoClient.EXPECT().DescribeBootstrapBundle(gomock.Any(), gomock.Any()).AnyTimes().Return(&cipdpd.DescribeBootstrapBundleResponse{}, nil)
 		globalCfg := &pb.SettingsCfg{
 			Resultdb: &pb.ResultDBSettings{
 				Hostname: "rdbHost",
@@ -5986,6 +6011,123 @@ func TestScheduleBuild(t *testing.T) {
 				},
 				Output: &pb.BuildInfra_Buildbucket_Agent_Output{},
 			})
+		})
+	})
+
+	Convey("setInfraAgentExecutable", t, func() {
+		ctx := caching.WithEmptyProcessCache(context.Background())
+		ctl := gomock.NewController(t)
+		defer ctl.Finish()
+		mockRepoClient := cipdpd.NewMockRepositoryClient(ctl)
+		ctx = context.WithValue(ctx, &mockCipdRepositoryClientKey, mockRepoClient)
+
+		s := &pb.SettingsCfg{
+			Swarming: &pb.SwarmingSettings{
+				BbagentPackage: &pb.SwarmingSettings_Package{
+					PackageName: "infra/tools/luci/bbagent/${platform}",
+					Version:     "bbagent-version",
+				},
+			},
+		}
+		Convey("success", func() {
+			b1 := &pb.Build{
+				Infra: &pb.BuildInfra{
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Agent: &pb.BuildInfra_Buildbucket_Agent{
+							Input:  &pb.BuildInfra_Buildbucket_Agent_Input{},
+							Output: &pb.BuildInfra_Buildbucket_Agent_Output{},
+						},
+					},
+				},
+			}
+			expected := &pb.BuildInfra_Buildbucket_Agent_Input{
+				AgentExecutable: map[string]*pb.InputDataRef{
+					"linux-amd64": {
+						DataType: &pb.InputDataRef_Cipd{Cipd: &pb.InputDataRef_CIPD{
+							Server: "chrome-infra-packages.appspot.com",
+							Specs: []*pb.InputDataRef_CIPD_PkgSpec{
+								{Package: "infra/tools/luci/bbagent/linux-amd64", Version: "bbagent-version"},
+							}}},
+					},
+					"windows-amd64": {
+						DataType: &pb.InputDataRef_Cipd{Cipd: &pb.InputDataRef_CIPD{
+							Server: "chrome-infra-packages.appspot.com",
+							Specs: []*pb.InputDataRef_CIPD_PkgSpec{
+								{Package: "infra/tools/luci/bbagent/windows-amd64", Version: "bbagent-version"},
+							}}},
+					},
+				},
+			}
+
+			// First call should go to cipd server.
+			mockRepoClient.EXPECT().DescribeBootstrapBundle(ctx, proto.MatcherEqual(&cipdpd.DescribeBootstrapBundleRequest{
+				Prefix:  "infra/tools/luci/bbagent",
+				Version: "bbagent-version",
+			})).Return(&cipdpd.DescribeBootstrapBundleResponse{
+				Files: []*cipdpd.DescribeBootstrapBundleResponse_BootstrapFile{
+					{
+						Package: "infra/tools/luci/bbagent/linux-amd64",
+						Name:    "bbagent",
+					},
+					{
+						Package: "infra/tools/luci/bbagent/windows-amd64",
+						Name:    "bbagent.exe",
+					},
+				},
+			}, nil)
+			err := setInfraAgentExecutable(ctx, b1, s)
+			So(err, ShouldBeNil)
+			So(b1.Infra.Buildbucket.Agent.Input, ShouldResembleProto, expected)
+
+			b2 := &pb.Build{
+				Infra: &pb.BuildInfra{
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Agent: &pb.BuildInfra_Buildbucket_Agent{
+							Input:  &pb.BuildInfra_Buildbucket_Agent_Input{},
+							Output: &pb.BuildInfra_Buildbucket_Agent_Output{},
+						},
+					},
+				},
+			}
+			// Should hit the cache.
+			mockRepoClient.EXPECT().DescribeBootstrapBundle(gomock.Any(), gomock.Any()).Times(0)
+			err = setInfraAgentExecutable(ctx, b2, s)
+			So(err, ShouldBeNil)
+			So(b2.Infra.Buildbucket.Agent.Input, ShouldResembleProto, expected)
+		})
+
+		Convey("error", func() {
+			b := &pb.Build{
+				Infra: &pb.BuildInfra{
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Agent: &pb.BuildInfra_Buildbucket_Agent{
+							Input:  &pb.BuildInfra_Buildbucket_Agent_Input{},
+							Output: &pb.BuildInfra_Buildbucket_Agent_Output{},
+						},
+					},
+				},
+			}
+
+			mockRepoClient.EXPECT().DescribeBootstrapBundle(gomock.Any(), gomock.Any()).Return(nil, status.Error(codes.NotFound, "not found"))
+			err := setInfraAgentExecutable(ctx, b, s)
+			So(b.Infra.Buildbucket.Agent.Input.AgentExecutable, ShouldBeNil)
+			So(err, ShouldErrLike, "not found")
+		})
+
+		Convey("no bbagent cfg", func() {
+			b := &pb.Build{
+				Infra: &pb.BuildInfra{
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Agent: &pb.BuildInfra_Buildbucket_Agent{
+							Input:  &pb.BuildInfra_Buildbucket_Agent_Input{},
+							Output: &pb.BuildInfra_Buildbucket_Agent_Output{},
+						},
+					},
+				},
+			}
+			err := setInfraAgentExecutable(ctx, b, &pb.SettingsCfg{})
+			So(err, ShouldBeNil)
+			So(b.Infra.Buildbucket.Agent.Input.AgentExecutable, ShouldBeNil)
 		})
 	})
 }

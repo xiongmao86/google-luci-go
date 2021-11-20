@@ -31,12 +31,14 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	cipdpd "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/cipd/common"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/gae/service/info"
@@ -486,13 +488,6 @@ func setCIPDPackages(build *pb.Build, globalCfg *pb.SettingsCfg) {
 		return
 	}
 
-	getVersion := func(p *pb.SwarmingSettings_Package, b *pb.Build) string {
-		if b.Canary && p.VersionCanary != "" {
-			return p.VersionCanary
-		}
-		return p.Version
-	}
-
 	// Exe + UserPackages.
 	// TODO(yuanjun): Set a global default CIPD server in SettingsCfg proto and fetch from it.
 	packages := make([]*pb.BuildInfra_BBAgent_Input_CIPDPackage, 0, 3+len(swarming.UserPackages))
@@ -514,7 +509,7 @@ func setCIPDPackages(build *pb.Build, globalCfg *pb.SettingsCfg) {
 		packages = append(packages, &pb.BuildInfra_BBAgent_Input_CIPDPackage{
 			Name:    p.PackageName,
 			Path:    path,
-			Version: getVersion(p, build),
+			Version: extractCipdVersion(p, build),
 		})
 	}
 	sort.Slice(packages, func(i, j int) bool {
@@ -1023,10 +1018,14 @@ func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest,
 	setInput(req, cfg, b)
 	setTags(req, b)
 	setTimeouts(req, cfg, b)
-	setExperiments(ctx, req, cfg, globalCfg, b) // Requires setExecutable, setInfra, setInput.
-	setCIPDPackages(b, globalCfg)               // Requires setExecutable, setInfra, setExperiments.
-	setInfraAgent(b)                            // Requires setInfra, setCIPDPackages
-	setInfraAgentExecutable(b, globalCfg)       // Requires setInfra
+	setExperiments(ctx, req, cfg, globalCfg, b)                        // Requires setExecutable, setInfra, setInput.
+	setCIPDPackages(b, globalCfg)                                      // Requires setExecutable, setInfra, setExperiments.
+	setInfraAgent(b)                                                   // Requires setInfra, setCIPDPackages
+	if err := setInfraAgentExecutable(ctx, b, globalCfg); err != nil { // Requires setInfra
+		// TODO(crbug.com/1266060) bubble up the error after TaskBackend workflow is ready.
+		// The current ScheduleBuild doesn't need this info. Swallow it to not interrupt the normal workflow.
+		logging.Warningf(ctx, "Failed to set agent_executable for build %d: %s", b.Id, err)
+	}
 	return
 }
 
@@ -1062,9 +1061,55 @@ func setInfraAgent(build *pb.Build) {
 	}
 }
 
-// setInfraAgentExecutable resolve agent binaries for all platforms and set into infra.Buildbucket.agentExecutable.
-func setInfraAgentExecutable(build *pb.Build, globalCfg *pb.SettingsCfg) {
-	// TODO(crbug.com/1266060) set agentExecutable.
+// setInfraAgentExecutable extracts bbagent ref from the given settings and expands ${platform}.
+// In future, the bbagent ref can be also from per-builder-level or per-request-level.
+// Mutates the given *pb.Build. The build.Canary, and build.Infra.Buildbucket.Agent.Input must be set
+func setInfraAgentExecutable(ctx context.Context, build *pb.Build, globalCfg *pb.SettingsCfg) error {
+	bbagent := globalCfg.GetSwarming().GetBbagentPackage()
+	if bbagent == nil {
+		return nil
+	}
+
+	agentExeMap := make(map[string]*pb.InputDataRef)
+	version := extractCipdVersion(bbagent, build)
+	prefix := strings.TrimSuffix(bbagent.PackageName, "/${platform}")
+
+	key := fmt.Sprintf("%s-%s", prefix, version)
+	res, err := agentExeRefCache.GetOrCreate(ctx, key, func() (interface{}, time.Duration, error) {
+		// TODO(yuanjun): fetch cipd hostname from settingCfg.
+		client, err := newCipdRepositoryClient(ctx, "chrome-infra-packages.appspot.com")
+		if err != nil {
+			return nil, 0, err
+		}
+		res, err := client.DescribeBootstrapBundle(ctx, &cipdpd.DescribeBootstrapBundleRequest{
+			Prefix:  prefix,
+			Version: version,
+		})
+		if err != nil {
+			return nil, 0, err
+		}
+		return res, agentExeRefCacheExpiration, nil
+	})
+
+	if err != nil {
+		return err
+	}
+	for _, file := range res.(*cipdpd.DescribeBootstrapBundleResponse).Files {
+		platform := file.GetPackage()[strings.LastIndex(file.GetPackage(), "/")+1:]
+		agentExeMap[platform] = &pb.InputDataRef{
+			DataType: &pb.InputDataRef_Cipd{
+				Cipd: &pb.InputDataRef_CIPD{
+					Server: "chrome-infra-packages.appspot.com", // TODO(yuanjun): fetch cipd hostname from settingCfg.
+					Specs: []*pb.InputDataRef_CIPD_PkgSpec{{
+						Package: file.GetPackage(),
+						Version: version,
+					}},
+				},
+			},
+		}
+	}
+	build.Infra.Buildbucket.Agent.Input.AgentExecutable = agentExeMap
+	return nil
 }
 
 // setExperimentsFromProto sets experiments in the model (see model/build.go).
@@ -1483,4 +1528,11 @@ func getValidBlds(blds []*model.Build, origErrs errors.MultiError, idxMapBlds []
 		}
 	}
 	return validBlds, idxMap
+}
+
+func extractCipdVersion(p *pb.SwarmingSettings_Package, b *pb.Build) string {
+	if b.Canary && p.VersionCanary != "" {
+		return p.VersionCanary
+	}
+	return p.Version
 }
