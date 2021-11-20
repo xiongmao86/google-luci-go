@@ -35,7 +35,7 @@ cron:
 - description: report builder metrics
   target: monitor
   url: /internal/cron/buildbucket/report_builder_metrics
-  schedule: every 1 minute
+  schedule: every 1 minutes
 
 ### ereporter2
 
