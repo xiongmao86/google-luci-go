@@ -19,17 +19,17 @@ import { styleMap } from 'lit-html/directives/style-map';
 import { observable } from 'mobx';
 
 import '../drag_tracker';
+import { consumeInvocationState, InvocationState } from '../../context/invocation_state';
 import { consumer } from '../../libs/context';
 import commonStyle from '../../styles/common_style.css';
 import { DragEvent } from '../drag_tracker';
-import { consumeTestVariantTableState, TestVariantTableState } from './context';
 
 @customElement('milo-tvt-column-header')
 @consumer
 export class TestVariantsTableColumnHeader extends MobxLitElement {
   @observable.ref
-  @consumeTestVariantTableState()
-  tableState!: TestVariantTableState;
+  @consumeInvocationState()
+  invocationState!: InvocationState;
 
   // Setting the colIndex also makes the column resizable.
   @observable.ref colIndex?: number;
@@ -43,7 +43,7 @@ export class TestVariantsTableColumnHeader extends MobxLitElement {
 
   @observable.ref private menuIsOpen = false;
 
-  private removeKey(oldKeys: readonly string[]): string[] {
+  private removeKey(oldKeys: string[]): string[] {
     const keys = oldKeys.slice();
     const i = keys.findIndex((k) => k === this.propKey || k === '-' + this.propKey);
     if (i > -1) {
@@ -53,28 +53,28 @@ export class TestVariantsTableColumnHeader extends MobxLitElement {
   }
 
   sortColumn(ascending: boolean) {
-    const newSortingKeys = this.removeKey(this.tableState.sortingKeys);
+    const newSortingKeys = this.removeKey(this.invocationState.sortingKeys);
     newSortingKeys.unshift((ascending ? '' : '-') + this.propKey);
-    this.tableState.setSortingKeys(newSortingKeys);
+    this.invocationState.sortingKeysParam = newSortingKeys;
   }
 
   groupRows() {
     this.hideColumn();
-    const newGroupingKeys = this.removeKey(this.tableState.groupingKeys);
+    const newGroupingKeys = this.removeKey(this.invocationState.groupingKeys);
     newGroupingKeys.push(this.propKey);
-    this.tableState.setGroupingKeys(newGroupingKeys);
+    this.invocationState.groupingKeysParam = newGroupingKeys;
   }
 
   hideColumn() {
-    const newColumnKeys = this.removeKey(this.tableState.columnKeys);
-    this.tableState.setColumnKeys(newColumnKeys);
+    const newColumnKeys = this.removeKey(this.invocationState.displayedColumns);
+    this.invocationState.columnsParam = newColumnKeys;
   }
 
   private renderResizer() {
     if (this.colIndex === undefined) {
       return html``;
     }
-    const startWidth = this.tableState.columnWidths[this.colIndex];
+    const startWidth = this.invocationState.columnWidths[this.colIndex];
     let currentWidth = startWidth;
     return html`
       <milo-drag-tracker

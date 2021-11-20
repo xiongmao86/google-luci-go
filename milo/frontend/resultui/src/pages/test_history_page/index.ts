@@ -19,7 +19,7 @@ import { observable, reaction } from 'mobx';
 import '../../components/status_bar';
 import './date_axis';
 import './duration_graph';
-import './duration_legend';
+import './duration_scale';
 import './graph_config';
 import './status_graph';
 import './variant_def_table';
@@ -110,7 +110,7 @@ export class TestHistoryPageElement extends MiloBaseElement implements BeforeEnt
           }
         })()}
         ${this.pageState.graphType === GraphType.DURATION
-          ? html`<milo-th-duration-legend id="extra"></milo-th-duration-legend>`
+          ? html`<milo-th-duration-scale id="extra"></milo-th-duration-scale>`
           : ''}
       </div>
     `;
@@ -122,7 +122,6 @@ export class TestHistoryPageElement extends MiloBaseElement implements BeforeEnt
       :host {
         display: grid;
         width: 100%;
-        min-width: 800px;
         grid-template-rows: auto auto 1fr;
       }
 
@@ -142,7 +141,6 @@ export class TestHistoryPageElement extends MiloBaseElement implements BeforeEnt
 
       #main {
         display: grid;
-        margin: 0 5px;
         grid-template-columns: auto 1fr auto;
         grid-template-rows: auto 1fr;
         grid-template-areas:

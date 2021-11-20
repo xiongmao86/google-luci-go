@@ -19,6 +19,7 @@ load("@stdlib//internal/lucicfg.star", "lucicfg")
 load("@stdlib//internal/validate.star", "validate")
 load("@stdlib//internal/luci/common.star", "keys", "kinds")
 load("@stdlib//internal/luci/lib/acl.star", "aclimpl")
+load("@stdlib//internal/luci/lib/realms.star", "realms")
 load("@stdlib//internal/luci/rules/binding.star", "binding")
 load("@stdlib//internal/luci/rules/realm.star", "realm")
 
@@ -32,13 +33,12 @@ def _bucket(ctx, *, name = None, acls = None, extends = None, bindings = None):
     Args:
       ctx: the implicit rule context, see lucicfg.rule(...).
       name: name of the bucket, e.g. `ci` or `try`. Required.
-      acls: list of acl.entry(...) objects. Being gradually replaced by
-        luci.binding(...) in `bindings`.
+      acls: list of acl.entry(...) objects.
       extends: a reference or a list of references to realms to inherit
         permission from. Note that buckets themselves are realms for this
         purpose. Optional. Default (and implicit) is `@root`.
       bindings: a list of luci.binding(...) to add to the bucket's realm.
-        Will eventually replace `acls`.
+        Experimental. Will eventually replace `acls`.
     """
     name = validate.string("name", name)
     if name.startswith("luci."):
@@ -51,19 +51,23 @@ def _bucket(ctx, *, name = None, acls = None, extends = None, bindings = None):
     })
     graph.add_edge(keys.project(), key)
 
-    # Convert legacy `acls` entries into binding(...) too.
-    bindings = bindings[:] if bindings else []
-    bindings.extend([binding(**d) for d in aclimpl.binding_dicts(acls)])
+    # Each bucket also has an associated realm with the matching name.
+    if realms.experiment.is_enabled():
+        # Convert legacy `acls` entries into binding(...) too.
+        bindings = bindings[:] if bindings else []
+        bindings.extend([binding(**d) for d in aclimpl.binding_dicts(acls)])
 
-    # Define the realm and grab its keyset.
-    realm_ref = realm(
-        name = name,
-        extends = extends,
-        bindings = bindings,
-    )
+        # Define the realm and grab its keyset.
+        realm_ref = realm(
+            name = name,
+            extends = extends,
+            bindings = bindings,
+        )
 
-    # Return both the bucket and the realm keys, so callers can pick the one
-    # they need based on its kind.
-    return graph.keyset(key, realm_ref.get(kinds.REALM))
+        # Return both the bucket and the realm keys, so callers can pick the one
+        # they need based on its kind.
+        return graph.keyset(key, realm_ref.get(kinds.REALM))
+
+    return graph.keyset(key)
 
 bucket = lucicfg.rule(impl = _bucket)
