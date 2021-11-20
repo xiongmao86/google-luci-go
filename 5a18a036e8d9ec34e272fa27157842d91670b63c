@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd7ec8b_6c286890",
+        "filename": "build/gae/base.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-20T01:26:57Z",
+      "side": 1,
+      "message": "I realized that for repos we don\u0027t directly control I\u0027ll need to add an allow-list for allowed destinations defined in the builder config (which we do control). Can be added later though, since luci-py and luci-go are owned by us. (The use case I have in mind is that some v8 folks wanted to use LUCI CD too).",
+      "range": {
+        "startLine": 5,
+        "startChar": 13,
+        "endLine": 5,
+        "endChar": 47
+      },
+      "revId": "5a18a036e8d9ec34e272fa27157842d91670b63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
