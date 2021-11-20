@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e190534_8ba5ce56",
+        "filename": "cv/internal/tryjob/bbwatcher/watcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T01:53:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dfb81e71_ce67ded8",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9c91200_8ecb9c78",
@@ -61,6 +85,30 @@
       "writtenOn": "2021-11-16T21:05:39Z",
       "side": 1,
       "message": "I don\u0027t get why this is needed if tjms is a slice in exact same order as msgs.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba2bf38_78552e1c",
+        "filename": "cv/internal/tryjob/bbwatcher/watcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T01:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9c91200_8ecb9c78",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -94,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a54b53_dfed3745",
+        "filename": "cv/internal/tryjob/bbwatcher/watcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T01:53:04Z",
+      "side": 1,
+      "message": "PTAL latest patch.",
+      "parentUuid": "b7757b6a_0031a7e3",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a296dbc8_606a66cb",
@@ -107,6 +179,30 @@
       "writtenOn": "2021-11-16T21:05:39Z",
       "side": 1,
       "message": "this is an RPC, parallelize. You\u0027ll also get multierror for free, so I\u0027d inline your doneWithMessage here, smth like\n\nerrs :\u003d parallel.WorkPool(min(len(msgs), 16), func (...){\n  for i :\u003d range externalIDs {\n    msg, id, eid :\u003d msg, ids[i], externalIDs[i]\n    if id !\u003d 0 {\n      work \u003c- func() error {\n        switch err :\u003d tqd.AddTask(...);{\n        case err\u003d\u003dnil:\n          return nil\n        case transient.Tag.In(err):\n          msg.nack()\n          return nil\n        case:\n          msg.ack()\n          return err\n        }\n      }\n    }\n  }\n})",
+      "range": {
+        "startLine": 97,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 5
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc21d3d0_ea85e247",
+        "filename": "cv/internal/tryjob/bbwatcher/watcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T01:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a296dbc8_606a66cb",
       "range": {
         "startLine": 97,
         "startChar": 3,
@@ -140,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d330ac7_7f97c4c5",
+        "filename": "cv/internal/tryjob/bbwatcher/watcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T01:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc7a837_2ab9e646",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 19
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51522d6e_c4243d9b",
@@ -153,6 +273,24 @@
       "writtenOn": "2021-11-16T21:05:39Z",
       "side": 1,
       "message": "t.Parallel() \n\nand same in other tests",
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d84cd9_e8a509dd",
+        "filename": "cv/internal/tryjob/bbwatcher/watcher_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T01:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51522d6e_c4243d9b",
       "revId": "741781473776205d7ca3d21bb02931388524313c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +312,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d880192_c6e44b2e",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T01:53:04Z",
+      "side": 1,
+      "message": "Done in separate CL",
+      "parentUuid": "4ac82bb6_0c3f3b2b",
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b2945a1_673802ea",
@@ -187,6 +343,30 @@
       "writtenOn": "2021-11-16T21:05:39Z",
       "side": 1,
       "message": "why public? It\u0027s an impl detail of this package to ensure 1:1 mapping.\n\n(see https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/model.go;l\u003d77;drc\u003dd125e8ee2f26d72c4ad7f55e0a9b4e53d7dc7296 for prior art)",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55c11bd_e940fe39",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T01:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b2945a1_673802ea",
       "range": {
         "startLine": 30,
         "startChar": 5,
@@ -220,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d257bc7_e91f02d0",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T01:53:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc6d4403_4293e131",
+      "range": {
+        "startLine": 31,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b8e318a_eaf30e8a",
@@ -243,6 +447,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b0cd0c_6f94cfac",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T01:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b8e318a_eaf30e8a",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d90df473_58c9ed8c",
@@ -256,6 +484,30 @@
       "writtenOn": "2021-11-16T21:05:39Z",
       "side": 1,
       "message": "please, definite the queue in queues.yaml in a separate CL and land it asap\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/appengine/queue.yaml\n\nthis way rolling back *this* CL won\u0027t suddenly disable the queue itself.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88de8c10_450ce495",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T01:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90df473_58c9ed8c",
       "range": {
         "startLine": 24,
         "startChar": 0,
