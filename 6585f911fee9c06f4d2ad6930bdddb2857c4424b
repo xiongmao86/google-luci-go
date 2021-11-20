@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "979e0fb7_6057a1ba",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-20T00:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb98fe6_a7ff603c",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afb3cc8f_43138d31",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-11-19T23:29:05Z",
       "side": 1,
       "message": "wait... isn\u0027t this a proto?",
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3989ffcc_0586d157",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-20T00:35:48Z",
+      "side": 1,
+      "message": "prodxmon (and tsmon) no longer require protos. It used to accept a target proto, like the acqusitions schema(s). However, prodxmon deprecated those targets, and it now accepts a series of string pairs, aka labels.\n\nTherefore, even if buildbucket defines a proto, it cannot be used as an input of prodxmon reqs. If we wanted to use this metric target over RPC between LUCI services, then yes, we could define a proto, but I don\u0027t think we will ever do it.",
+      "parentUuid": "afb3cc8f_43138d31",
       "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba625b3b_fda223c1",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-20T00:35:48Z",
+      "side": 1,
+      "message": "Unfortunately, we still need to embed those information to each target. For example, we need\n- ServiceName to distinguish metrics populated from bb-prod and bb-dev\n- JobName to distinguish the data, in case the metric data could be populated from multiple jobs, like default, default-go, backend.\n- InstanceID to help monarch correctly handle cumulative metrics, in case they  could be reported by multiple instances.",
+      "parentUuid": "aeac5166_97c2f64c",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3edcd531_a11db63b",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "646f073f_5b8c001d",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-20T00:35:48Z",
+      "side": 1,
+      "message": "+1. thanks for a good point.",
+      "parentUuid": "3edcd531_a11db63b",
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af532ee3_03e5b04c",
@@ -94,6 +178,30 @@
       "writtenOn": "2021-11-19T23:27:42Z",
       "side": 1,
       "message": "why InstanceID is not here?",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 2
+      },
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3c749c_cefd4603",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-20T00:35:48Z",
+      "side": 1,
+      "message": "Fixed\n\nIt\u0027s because I missed it during copy\u0026paste 😞\nIt didn\u0027t matter in practice, as there is only single instance ID in a process. That said, this should have been done.\n\nI was thinking of using struct annotation, like below, to remove all theses craps.\ne.g.,\n\ntype struct Builder {\n  _typeID string `tsmon:buildbucket.Builder`\n\n  Project string `tsmon:project`\n  Bucket  string `tsmon:bucket`\n  ...\n}\n\nThen, each tsmon.target wouldn\u0027t have to implement PopulateProto(), Hash(), and Type(). WDYT? would it be a good use case of annotation?",
+      "parentUuid": "af532ee3_03e5b04c",
       "range": {
         "startLine": 70,
         "startChar": 1,
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8311f906_84dd8546",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-20T00:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a41ff08_b7c9e7f0",
+      "range": {
+        "startLine": 89,
+        "startChar": 47,
+        "endLine": 89,
+        "endChar": 60
+      },
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a6b5b3_2c6a3f7d",
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc96d549_77e8be12",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-20T00:35:48Z",
+      "side": 1,
+      "message": "great point. done",
+      "parentUuid": "97a6b5b3_2c6a3f7d",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 66
+      },
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5e87ab5_270496a6",
@@ -163,6 +319,30 @@
       "writtenOn": "2021-11-19T23:29:05Z",
       "side": 1,
       "message": "?",
+      "range": {
+        "startLine": 22,
+        "startChar": 45,
+        "endLine": 22,
+        "endChar": 47
+      },
+      "revId": "6585f911fee9c06f4d2ad6930bdddb2857c4424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f08bf872_94f37d2e",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-20T00:35:48Z",
+      "side": 1,
+      "message": "😄 fixed",
+      "parentUuid": "c5e87ab5_270496a6",
       "range": {
         "startLine": 22,
         "startChar": 45,
