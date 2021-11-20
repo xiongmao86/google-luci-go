@@ -100,6 +100,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92011b56_0387e58f",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T00:36:23Z",
+      "side": 1,
+      "message": "Consider documenting that it returns the first permanent error, or the first transient if there are no permanent errors.",
+      "revId": "86953a5e78da1b6f42ae5699110d71f9ef9af594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0dc42ed_96cba661",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T00:36:23Z",
+      "side": 1,
+      "message": "nit-nit: refreshCLs. (forceRefresh sounds like it\u0027s a bool)",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "86953a5e78da1b6f42ae5699110d71f9ef9af594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0e1bbbe_9baa8985",
         "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
         "patchSetId": 4
@@ -226,6 +266,30 @@
       "writtenOn": "2021-11-18T17:26:06Z",
       "side": 1,
       "message": "hm, but right now it\u0027s busy waiting, burning CPU, so we must optimize now.\n\nHow about this:\n* introduce channel for retryItems, instead of pushing into heap directly from the workers\n -\u003e no need for mutex, heap is now entirely modified by the \"controller\" goroutine (\u003d runs the for loop)\n -\u003e no need for peak/push/pop funcs either, each is a one-liner in controller\n​* each worker goroutine adds either nil or retryItem into the channel\n -\u003e no need for `remaining` via atomics\n* controller can now wait on a channel\n -\u003e no more busy waiting!\n \n* downside is complexity in controller func:\n -\u003e it must close the channel after all workers are done.\n    * so add defer before the for loop on \n       defer(){\n         // context.Background is important s.t. it doesn\u0027t get cancelled.\n         _ \u003d sem.Acquire(context.Background(), len(inputs))\n         close(resultsChannel)\n       }\n       \n -\u003e unfortunately, using timer correctly is very tricky, one has to reset it properly, and we must handle waiting in case of either empty heap and not yet ready root. This is easily ~25 LoC of fragile code.... but I definitely saw it written already....\n \nGuess what, it\u0027s the `dispatcher.Channel` [1]\n  * accepts custom retry iterators, so you can control retry start time\n  * limits # of concurrent \"senders\"\n  * respects context\n  \nSo, my ultimate suggestion is to through each cancelItem into dispatcher.Channel,\nwith max batch size of 1 and give it your custom iterator + maybe custom errorFn (not sure). It should simplify this code greatly and maybe you can delete some tests, which aimed at ensuring heap works correctly.\n\n\n[1] https://chromium.googlesource.com/infra/luci/luci-go/+/79821bc403f8/common/sync/dispatcher/buffer/buffer.go#69",
+      "range": {
+        "startLine": 303,
+        "startChar": 3,
+        "endLine": 303,
+        "endChar": 73
+      },
+      "revId": "86953a5e78da1b6f42ae5699110d71f9ef9af594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2b8ca3_22915136",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-20T00:36:23Z",
+      "side": 1,
+      "message": "Is the first suggestion something like this?\n```\n...\ngo func(){\n    semaphore.Acquire(bgCtx, len(inputs))\n    close(retryItem)\n}\ngo func() {\nloop:\n    for {\n        next :\u003d heap.Peek()\n        if next !\u003d nil{\n        select {\n            case workChan \u003c- next:\n                _ :\u003d heap.Pop()\n            case retryItem, stillOpen :\u003d \u003c- retryChan:\n                if !stillOpen:\n                    break loop\n                heap.Push(retryItem)\n        }\n        } else {\n            retryItem, stillOpen :\u003d \u003c- retryChan\n            if !stillOpen:\n                break loop\n            heap.Push(retryItem)\n        }\n    }\n}\n...\n```\n\nIf so, I think it makes sense. My experience with dispatcher channel is that it may be too fancy for some corner cases.",
+      "parentUuid": "5043e745_acb871f8",
       "range": {
         "startLine": 303,
         "startChar": 3,
