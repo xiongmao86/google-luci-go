@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f507f853_75074262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-22T20:20:59Z",
+      "side": 1,
+      "message": "Thanks for this docco!\nLGTM % Scott\u0027s feedback.",
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63fc133b_8d9c760b",
