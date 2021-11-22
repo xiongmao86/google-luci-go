@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "42fe8901_f4a9ea15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-22T16:50:57Z",
+      "side": 1,
+      "message": "marking as resolved. I didn\u0027t mean to block the submission.",
+      "parentUuid": "0ec43080_4f7a83d8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "ae3a08b8dc4d2a4700ef6296fe379786c12b93cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bcd1013d_5c2e4032",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
