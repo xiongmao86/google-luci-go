@@ -238,6 +238,30 @@
       },
       "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc5d60b_0188240f",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-22T22:22:16Z",
+      "side": 1,
+      "message": "Resolving because the current PS does exactly what I propose.",
+      "parentUuid": "d01abd97_ee3e7045",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 60
+      },
+      "revId": "33cdf106bb1db513f36bc3621da1d9ca79badc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
