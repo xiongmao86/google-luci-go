@@ -117,6 +117,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "effd4e99_16ce69b9",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-22T12:42:11Z",
+      "side": 1,
+      "message": "fwiw, this is typical for LUCI CV codebase when we deal with N things. In practice, it\u0027s extremely rare to need to return a multi-error -- the only places I know of are checking ds.Get(ctx, manyObjects) result.\n\nSo, I wrote this: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3295603",
+      "parentUuid": "92011b56_0387e58f",
+      "revId": "86953a5e78da1b6f42ae5699110d71f9ef9af594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0dc42ed_96cba661",
         "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
         "patchSetId": 4
@@ -290,6 +308,30 @@
       "side": 1,
       "message": "Is the first suggestion something like this?\n```\n...\ngo func(){\n    semaphore.Acquire(bgCtx, len(inputs))\n    close(retryItem)\n}\ngo func() {\nloop:\n    for {\n        next :\u003d heap.Peek()\n        if next !\u003d nil{\n        select {\n            case workChan \u003c- next:\n                _ :\u003d heap.Pop()\n            case retryItem, stillOpen :\u003d \u003c- retryChan:\n                if !stillOpen:\n                    break loop\n                heap.Push(retryItem)\n        }\n        } else {\n            retryItem, stillOpen :\u003d \u003c- retryChan\n            if !stillOpen:\n                break loop\n            heap.Push(retryItem)\n        }\n    }\n}\n...\n```\n\nIf so, I think it makes sense. My experience with dispatcher channel is that it may be too fancy for some corner cases.",
       "parentUuid": "5043e745_acb871f8",
+      "range": {
+        "startLine": 303,
+        "startChar": 3,
+        "endLine": 303,
+        "endChar": 73
+      },
+      "revId": "86953a5e78da1b6f42ae5699110d71f9ef9af594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5de2db3_97ddbc6e",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-22T12:42:11Z",
+      "side": 1,
+      "message": "Yes, something like this, but there are lots of gotchas there:\n\n1. sema.Acquire(ctx, len(...))\nmay do so even before all items are procesed -- e.g. at the very beginning OR in the middle if all remaining CLs are still leased by something.\n\n2. You didn\u0027t list any code dealing with waiting for time, there is devil in details there. One easy way out is to wait inside individual worker before inserting the item into retryChan, which I guess is what your idea is above given the code.\nThis way we don\u0027t need a heap, each each worker will wake up whenever the item is ready for retry (well, we rely on heap inside Go\u0027s builtin scheduler 😊)\nHowever, it\u0027s inefficient, as now it\u0027s O(n) timers instead of O(1), and each clock.Timer is ~3 channels and I think 2 background goroutines 😞\n\n\n\nAs for dispatcher, I think using it isn\u0027t hard. But testing with it is hard, though it\u0027s not because of a dispatcher itself, but because testing concurrent code which deals with many situations (e.g. context cancellation) is just hard.\nIn this case, using dispatcher does seem like a simplification of at least prod code, but probably also our tests.",
+      "parentUuid": "0b2b8ca3_22915136",
       "range": {
         "startLine": 303,
         "startChar": 3,
