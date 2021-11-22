@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29768c23_c2afddb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-22T22:24:42Z",
+      "side": 1,
+      "message": "It was missing \"buildbucket\" in path. 😞\nI tested with a tainted version: http://shortn/_vMlD7wxRon",
+      "revId": "7a26a6c4d6ea386c20dc85b9ae2576cb4807f865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
