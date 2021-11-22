@@ -47,7 +47,70 @@ TODO(crbug.com/1225047): update this doc.
      - [internal/rpc](./internal/rpc) pRPC handlers, including "admin" API not
        exposed in public `api` dir.
 
-## Developer Guide.
+## Developer Guide
+
+### Error handling guide
+
+
+Like all other LUCI go code:
+
+  * **SHOULD** use Go standard error handling.
+
+  * **SHOULD** wrap errors with
+    [`errors.Annotate`](https://pkg.go.dev/go.chromium.org/luci/common/errors#Annotate)
+    to provide additional context and **unlike other wrapping error-wrapping
+    packages** capture the call stack.
+
+  * **SHOULD** return the error instead of log + ignore, unless it's
+    justified via a comment to ignore the error.
+      * When logging, consider using `common.LogError(ctx, err)` which packs
+        entire stack into as few log entries as possible, leading to a better
+        debugging experience with Cloud Logging (vs vanilla
+        `errors.Log(ctx, err)`).
+
+LUCI CV also follows the following conventions, which isn't shared by the rest
+of LUCI Go code:
+  
+  * Tag the error with `transient.Tag` if the function call can succeed on a
+    retry. For example, most Datastore errors different from NoSuchEntity
+    **SHOULD** be thus tagged.
+
+    The top level handler functions, e.g. TQ handler, interpret the
+    lack of transient.Tag to produce a permanent error, preventing retries.
+
+  * **SHOULD** use [`common.TQifyError`
+    ](https://pkg.go.dev/go.chromium.org/luci/cv/internal/common#TQifyError)
+    or its custom version `common.TQIfy{...}.Error(ctx, err)` before returning
+    from a TQ task handler. This func logs the error with appropriate severity
+    and with stack trace as necessary (via `common.LogError`). Additionally,
+    it converts the error to an appropriate `server/tq` tag as needed.
+    The custom `common.TQIfy` **MAY** and **SHOULD** be used to reduce noise in
+    logs and oncall alerting from the frequent errors during normal operation,
+    e.g. "ErrStaleGerritData".
+
+  * **MAY** panic when a function precondition fails, e.g. sqrt(x) may panic if
+    x is negative. This is like an assert in Python / C / C++, which is contrary
+    to Go's standard guidance.
+
+  * **MUST** return a singular error from a function instead of
+    `errors.MultiError` or similar multi-error holders unless all of the below
+    hold true, which was so far very rare in CV code:
+
+      * the function signature clearly states that a multi-error is returned,
+        e.g., `func loadMany(clids ... int64) ([]*CL, errors.MultiError)`;
+      * the caller must examine each individual error, e.g. choosing to create
+        missing CLs based loadMany() errors;
+      * no transient.Tag or annotation attached to the mutli-error itself, though
+        an individual sub-error may have them.
+
+  * **SHOULD** use [`common.MostSevereError`
+    ](https://pkg.go.dev/go.chromium.org/luci/cv/internal/common#MostSevereError)
+    on a multi-error before returning. For example, a common pattern to choose 1
+    error after parallelizing is
+    `return common.MostSevereError(parallel.FanOut(...))`;
+      * Individual errors which are thus ignored **MAY** be logged. This isn't
+        required because in practice most such errors are usually correlated,
+        and the most severe one is thus typically sufficient for debugging.
 
 ### Full end to end testing of new features
 
