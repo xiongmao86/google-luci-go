@@ -541,6 +541,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fdaac11_19f8a015",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-22T22:50:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "954800b8_5cac66f6",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6f5f711_932857aa",
@@ -554,6 +578,30 @@
       "writtenOn": "2021-11-16T21:05:39Z",
       "side": 1,
       "message": "same as above, just `id` and don\u0027t mention \"index\".\n\nThis proto is internal to CV. Hence, ID here is tryjob\u0027s ID a.k.a common.TryjobID (https://pkg.go.dev/go.chromium.org/luci/cv/internal/common#TryjobID).\n\nAs for \"index\", when it comes to Datastore, \"index\" is rarely referring to the primary index a.k.a. the key of the entity; index is usually about an secondary index a.k.a. index on a entity\u0027s field.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 66
+      },
+      "revId": "741781473776205d7ca3d21bb02931388524313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf080338_352b53a6",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-22T22:50:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6f5f711_932857aa",
       "range": {
         "startLine": 30,
         "startChar": 6,
