@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6ed1f1f1_f43f379e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-22T16:56:20Z",
+      "side": 1,
+      "message": "ah, the reason I played is because I *previously* thought RW mutex is heavier than just mutex, since typical implementation use actual mutex behind the scenes AND have to also avoid starvation of the writer (which most naive impl. overlook).\nBut since I was told to consider RW mutex, I did look at its impl and realized that when there are only readers, RW mutex is actually faster than a mutex, though costs 16 bytes of extra RAM.",
+      "parentUuid": "42fe8901_f4a9ea15",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "ae3a08b8dc4d2a4700ef6296fe379786c12b93cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bcd1013d_5c2e4032",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
