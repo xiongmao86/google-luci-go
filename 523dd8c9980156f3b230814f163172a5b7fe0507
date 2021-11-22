@@ -34,6 +34,24 @@
       "parentUuid": "f32cc594_581055e8",
       "revId": "523dd8c9980156f3b230814f163172a5b7fe0507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7055d627_b34d4c16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-22T01:31:51Z",
+      "side": 1,
+      "message": "Oh, i see. It seems a different issue from what I thought.",
+      "parentUuid": "30b1e4f4_ae3b01f6",
+      "revId": "523dd8c9980156f3b230814f163172a5b7fe0507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
