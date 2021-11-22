@@ -133,6 +133,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af256a5f_09155920",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-22T21:25:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "effd4e99_16ce69b9",
+      "revId": "86953a5e78da1b6f42ae5699110d71f9ef9af594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0dc42ed_96cba661",
@@ -332,6 +350,30 @@
       "side": 1,
       "message": "Yes, something like this, but there are lots of gotchas there:\n\n1. sema.Acquire(ctx, len(...))\nmay do so even before all items are procesed -- e.g. at the very beginning OR in the middle if all remaining CLs are still leased by something.\n\n2. You didn\u0027t list any code dealing with waiting for time, there is devil in details there. One easy way out is to wait inside individual worker before inserting the item into retryChan, which I guess is what your idea is above given the code.\nThis way we don\u0027t need a heap, each each worker will wake up whenever the item is ready for retry (well, we rely on heap inside Go\u0027s builtin scheduler 😊)\nHowever, it\u0027s inefficient, as now it\u0027s O(n) timers instead of O(1), and each clock.Timer is ~3 channels and I think 2 background goroutines 😞\n\n\n\nAs for dispatcher, I think using it isn\u0027t hard. But testing with it is hard, though it\u0027s not because of a dispatcher itself, but because testing concurrent code which deals with many situations (e.g. context cancellation) is just hard.\nIn this case, using dispatcher does seem like a simplification of at least prod code, but probably also our tests.",
       "parentUuid": "0b2b8ca3_22915136",
+      "range": {
+        "startLine": 303,
+        "startChar": 3,
+        "endLine": 303,
+        "endChar": 73
+      },
+      "revId": "86953a5e78da1b6f42ae5699110d71f9ef9af594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e316aac1_0599beef",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-22T21:25:01Z",
+      "side": 1,
+      "message": "For 2: We could wait for each item grabbed from the heap to be ready for its next attempt before putting it into the work channel in the main thread, but this may prevent us from noticing any retries that may be due sooner.\n\nMy idea was to have each worker check if their item was ready as they got it from the work channel, if it wasn\u0027t, then wait. So each worker will need a timer for each task it receives that isn\u0027t ready. (I truly have no idea how inefficient this can get)\n\nFor 1: agreed. I did this mostly as an exercise to see if I was following your suggestion, and also see if I could think of the \u0027simplest\u0027 possible solution (working on taming the over-engineer that lives in my head)",
+      "parentUuid": "c5de2db3_97ddbc6e",
       "range": {
         "startLine": 303,
         "startChar": 3,
