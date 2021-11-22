@@ -136,9 +136,7 @@ export class TestResultsTabElement extends MiloBaseElement {
       ${this.invocationState.warning
         ? html`<div id="test-results-tab-warning">${this.invocationState.warning}</div>`
         : ''}
-      <milo-test-variants-table
-        style="--columns: ${this.invocationState.columnWidths.map((width) => width + 'px').join(' ')}"
-      ></milo-test-variants-table>
+      <milo-test-variants-table></milo-test-variants-table>
     `;
   }
 
@@ -174,7 +172,6 @@ export class TestResultsTabElement extends MiloBaseElement {
         position: sticky;
         top: 0px;
         background: white;
-        border-bottom: 1px solid var(--divider-color);
         z-index: 3;
       }
       milo-test-search-filter {
@@ -201,6 +198,10 @@ export class TestResultsTabElement extends MiloBaseElement {
         height: 24px;
         line-height: 24px;
         text-align: center;
+      }
+
+      milo-test-variants-table {
+        --top-offset: 38px;
       }
     `,
   ];
