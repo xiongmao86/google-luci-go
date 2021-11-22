@@ -45,6 +45,8 @@ export class TestVariantsTableElement extends MiloBaseElement {
   @observable.ref @consumeConfigsStore() configsStore!: UserConfigsStore;
   @observable.ref @consumeTestVariantTableState() tableState!: TestVariantTableState;
 
+  @observable.ref hideTestName = false;
+
   @computed private get columnGetters() {
     return this.tableState.columnKeys.map((col) => createTVPropGetter(col));
   }
@@ -123,6 +125,7 @@ export class TestVariantsTableElement extends MiloBaseElement {
             .variant=${v}
             .columnGetters=${this.columnGetters}
             .expanded=${this.tableState.testVariantCount === 1}
+            .hideTestName=${this.hideTestName}
           ></milo-test-variant-entry>
         `
       );
@@ -166,6 +169,7 @@ export class TestVariantsTableElement extends MiloBaseElement {
             .variant=${v}
             .columnGetters=${this.columnGetters}
             .expanded=${this.tableState.testVariantCount === 1}
+            .hideTestName=${this.hideTestName}
           ></milo-test-variant-entry>
         `
       )}
@@ -227,7 +231,13 @@ export class TestVariantsTableElement extends MiloBaseElement {
               .label=${getPropKeyLabel(col)}
             ></milo-tvt-column-header>`
           )}
-          <milo-tvt-column-header .propKey=${'name'} .label=${'Name'} .canHide=${false} .canGroup=${false}>
+          <milo-tvt-column-header
+            style=${styleMap({ display: this.hideTestName ? 'none' : '' })}
+            .propKey=${'name'}
+            .label=${'Name'}
+            .canHide=${false}
+            .canGroup=${false}
+          >
           </milo-tvt-column-header>
         </div>
         <div id="test-variant-list" tabindex="0">${this.renderAllVariants()}</div>
