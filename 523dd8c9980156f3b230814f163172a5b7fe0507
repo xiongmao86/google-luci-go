@@ -52,6 +52,24 @@
       "parentUuid": "30b1e4f4_ae3b01f6",
       "revId": "523dd8c9980156f3b230814f163172a5b7fe0507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "665c7f48_91f25c7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-22T02:21:50Z",
+      "side": 1,
+      "message": "Made https://crrev.com/c/3295120 to exclude deleted files from lint check.\nWill wait it to be rolled out.",
+      "parentUuid": "7055d627_b34d4c16",
+      "revId": "523dd8c9980156f3b230814f163172a5b7fe0507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
