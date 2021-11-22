@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e06d7de1_71af1cdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-22T17:18:41Z",
+      "side": 1,
+      "message": "actually, ptal all -- this is a tiny doc CL to ensure we use errors consistently in CV code.",
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
