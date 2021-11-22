@@ -70,6 +70,24 @@
       "parentUuid": "7055d627_b34d4c16",
       "revId": "523dd8c9980156f3b230814f163172a5b7fe0507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b0ba0d_925b54f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-22T03:16:49Z",
+      "side": 1,
+      "message": "The change list for lint check looks good now.\nhttps://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8829897219430983201/+/u/get_change_list/change_list\n\n client/cmd/cas/lib/archive.go\n client/cmd/cas/lib/archive_test.go\n client/cmd/cas/lib/scattergather.go\n client/cmd/cas/lib/scattergather_test.go",
+      "parentUuid": "665c7f48_91f25c7f",
+      "revId": "523dd8c9980156f3b230814f163172a5b7fe0507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
