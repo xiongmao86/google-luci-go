@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec43080_4f7a83d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-22T16:48:46Z",
+      "side": 1,
+      "message": "No, if I was meaning to suggest that, I would have explicitly said so w/o a stamp. This CL LGTM. I was just curious about the motivation of the playing with rw vs mutex.",
+      "parentUuid": "9bf93812_2c366873",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "ae3a08b8dc4d2a4700ef6296fe379786c12b93cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bcd1013d_5c2e4032",
