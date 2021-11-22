@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4554e158_0e9d4f31",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-22T22:42:08Z",
+      "side": 1,
+      "message": "To clarify, by existing patchset, do you mean PS 4 or the latest PS?",
+      "parentUuid": "67d47b0b_e8079d93",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 58
+      },
+      "revId": "a109e47b708edde21d058310f567b16f18b67a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6512487b_19aa831f",
         "filename": "cv/internal/run/eventpb/longop.proto",
         "patchSetId": 4

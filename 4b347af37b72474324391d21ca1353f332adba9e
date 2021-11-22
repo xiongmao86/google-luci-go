@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e386ec0a_0022a209",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-22T22:42:08Z",
+      "side": 1,
+      "message": "ah, audience sounds like a good one. I will keep that as a refactoring idea. I tend to move these enums to gerrit pkg in CV.",
+      "parentUuid": "9db4d868_d6d2b6a1",
+      "range": {
+        "startLine": 335,
+        "startChar": 11,
+        "endLine": 335,
+        "endChar": 15
+      },
+      "revId": "4b347af37b72474324391d21ca1353f332adba9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04079f94_be1a39ff",
