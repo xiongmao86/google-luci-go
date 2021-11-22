@@ -16,6 +16,144 @@
       "message": "actually, ptal all -- this is a tiny doc CL to ensure we use errors consistently in CV code.",
       "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63fc133b_8d9c760b",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-22T19:19:11Z",
+      "side": 1,
+      "message": "What do you mean by \"Go *standard* error handling\"?",
+      "range": {
+        "startLine": 57,
+        "startChar": 15,
+        "endLine": 57,
+        "endChar": 46
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe9478e_41239dfa",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-22T19:19:11Z",
+      "side": 1,
+      "message": "nit; I don\u0027t think this bold is necessary.",
+      "range": {
+        "startLine": 61,
+        "startChar": 76,
+        "endLine": 61,
+        "endChar": 78
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10aa9eaf_300e2e50",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-22T19:19:11Z",
+      "side": 1,
+      "message": "Put the claim and reason in a separate sentence.\n\n**SHOULD wrap errors with errors.Annotate to provide additional context.\nUnlike other error-wrapping packages, It captures the call stack.",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6150616e_e4c15fd8",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-22T19:19:11Z",
+      "side": 1,
+      "message": "I\u0027d say\n\n```\n- **SHOULD** avoid ignoring errors\nor\n- **SHOULD NOT** ignore errors.\n\nIf it\u0027s justified, add a code comment, and log the error if necessary. If it\u0027s an error that may happen during normal operations, consider tagging it with transient, instead.\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec615ac_beaa55f8",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-22T19:19:11Z",
+      "side": 1,
+      "message": "I\u0027d disagree.\n\nLet\u0027s say that one justified that a given error should be ignored. For example, a gerrit stale data can possibly ignored in some code paths. In other words, its\u0027 an tolerable error. Logging the call stack with error in severity will generate generate noises.\n\nIf it was an error that should not have been ignored, it is just a bug to fix.\n\nI think you are referring to certain errors that\n- should NOT happen, but\n- can actually be ignored just because it can be covered by something else, but\n- it\u0027d be still suspicious enough if such an error happened\n\nIf so, then please change the current description and claim. It sounds too general.",
+      "range": {
+        "startLine": 66,
+        "startChar": 37,
+        "endLine": 66,
+        "endChar": 64
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd2325f_dc9afb73",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-22T19:19:11Z",
+      "side": 1,
+      "message": "MAY and SHOULD sound contradict w/ each other. If it\u0027s MAY, it shouldn\u0027t be SHOULD, and vice versa. What about the following?\n\nUse of the custom `common.TQify` *SHOULD* be considered, if the error can occur during normal operations frequently, and does not critically harm the service reliability. It can help reduce unnecessary noise and alerts. e.g., ErrStateGerritData",
+      "range": {
+        "startLine": 84,
+        "startChar": 30,
+        "endLine": 84,
+        "endChar": 52
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
