@@ -16,6 +16,24 @@
       "message": "Scott, ptal one last time, and submit if LGTM.",
       "revId": "b0c83f35cbd3ff5c21e1d13d32fa78d7e6b28cf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c63dd8_87208f70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-23T15:43:05Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "2c1868fb_9710b7fe",
+      "revId": "b0c83f35cbd3ff5c21e1d13d32fa78d7e6b28cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
