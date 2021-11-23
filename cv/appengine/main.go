@@ -61,6 +61,7 @@ import (
 	rpcv0 "go.chromium.org/luci/cv/internal/rpc/v0"
 	"go.chromium.org/luci/cv/internal/run"
 	runimpl "go.chromium.org/luci/cv/internal/run/impl"
+	"go.chromium.org/luci/cv/internal/tryjob/buildbucket"
 	"go.chromium.org/luci/cv/internal/userhtml"
 )
 
@@ -152,6 +153,14 @@ func main() {
 		// The service has no general-use UI, so just redirect to the RPC Explorer.
 		srv.Routes.GET("/", nil, func(c *router.Context) {
 			http.Redirect(c.Writer, c.Request, "/rpcexplorer/", http.StatusFound)
+		})
+
+		tryjobWatcher, err := buildbucket.NewBuildbucketListener(&tq.Default, srv.Options.CloudProject, "all-bb-builds")
+		if err != nil {
+			return err
+		}
+		cron.RegisterHandler("tryjob-poller", func(ctx context.Context) error {
+			return tryjobWatcher.Process(ctx)
 		})
 
 		userhtml.InstallHandlers(srv)
