@@ -34,6 +34,24 @@
       "parentUuid": "db1bb2c6_f1063c7d",
       "revId": "9a6610fead97e8362b203a7f1aecf8a2386590c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48dafd6c_7c61ddd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-23T14:15:16Z",
+      "side": 1,
+      "message": "Hm, but I still see `tqd.RegisterTaskClass(tq.TaskClass{` in this CL, which is highly unexpected.",
+      "parentUuid": "d886f873_922674d8",
+      "revId": "9a6610fead97e8362b203a7f1aecf8a2386590c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
