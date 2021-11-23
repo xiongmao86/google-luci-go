@@ -16,6 +16,24 @@
       "message": "Should you remove the element entirely rather than leaving it with display:none?",
       "revId": "37e8a407843385a45f4ba4a797d5e91bc717644b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e817481c_e372f197",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-23T03:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7405e11_f95b4fcb",
+      "revId": "37e8a407843385a45f4ba4a797d5e91bc717644b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
