@@ -34,6 +34,24 @@
       "parentUuid": "d54ecfa1_3b488d7d",
       "revId": "ac40b0ad8f0f6d3829a638bb6d84ca9c43fc9af1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1413846a_6363488a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-23T04:58:03Z",
+      "side": 1,
+      "message": "I\u0027ll add those details in a following CL.",
+      "parentUuid": "c8bdc72e_8aea0f42",
+      "revId": "ac40b0ad8f0f6d3829a638bb6d84ca9c43fc9af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
