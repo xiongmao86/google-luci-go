@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2131ae51_8cd13205",
+        "filename": "cv/appengine/queue.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T02:28:08Z",
+      "side": 1,
+      "message": "Isn\u0027t this reviewed in https://crrev.com/c/3292121?",
+      "revId": "59f2e1a6f0b3c9b4e99685ee70bc467cd30630ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "374449c2_7749433c",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T02:28:08Z",
+      "side": 1,
+      "message": "Don\u0027t return the tryjobMap entities. They are unexported so they are not supposed to be consumed outside this package. Return []InternalID instead.",
+      "range": {
+        "startLine": 113,
+        "startChar": 11,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "59f2e1a6f0b3c9b4e99685ee70bc467cd30630ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5c86678_e0c9c6fe",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T02:28:08Z",
+      "side": 1,
+      "message": "I actually like the semantic of https://pkg.go.dev/go.chromium.org/luci/cv/internal/changelist#Lookup better. The current PS requires user to check whether an error is datastore.NoSuchEntity error to decide whether an external ID is not yet known to CV. However, this doesn\u0027t make too much sense once we change the return value to be []common.TryjobID because it\u0027s not obvious from the method signature that it\u0027s a datastore operation.\n\nMaybe we can create something similar to https://pkg.go.dev/go.chromium.org/luci/cv/internal/changelist#Lookup here.",
+      "revId": "59f2e1a6f0b3c9b4e99685ee70bc467cd30630ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e8ea17c_094b6ba5",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T02:28:08Z",
+      "side": 1,
+      "message": "The task didn\u0027t checks the status of a Tryjob\u0027s execution. The task checks the status of a Tryjob in the external backend (e.g. Buildbucket). It is the Tryjob Executor\u0027s responsibility to check the status of a Tryjob\u0027s execution and decide what\u0027s the next step. \n\nTherefore, I would just say checks the status of a *Tryjob* and updates *its* corresponding datastore entity, ....",
+      "range": {
+        "startLine": 21,
+        "startChar": 42,
+        "endLine": 21,
+        "endChar": 61
+      },
+      "revId": "59f2e1a6f0b3c9b4e99685ee70bc467cd30630ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f468f7_1caf26b0",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T02:28:08Z",
+      "side": 1,
+      "message": "Del or change to \"notify RunManager(s) that care about this Tryjob to decide the next step\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 65,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "59f2e1a6f0b3c9b4e99685ee70bc467cd30630ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
