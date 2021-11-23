@@ -16,6 +16,24 @@
       "message": "Demo: https://10697-4040766-weiweilin-render-entries-dot-luci-milo-dev.appspot.com/ui/test/chromium:ci/ninja%3A%2F%2Fchrome%2Ftest%3Aunit_tests%2FFileOpeningJobTest.MaxThreadsFlag",
       "revId": "ac40b0ad8f0f6d3829a638bb6d84ca9c43fc9af1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8bdc72e_8aea0f42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-23T02:26:46Z",
+      "side": 1,
+      "message": "nit: I think you need context on the popup as to which square you clicked on to get to the overlay.  The builder name is already in the table, so probably only need a date.\n\nHaving a next/previous day button next to the date would be nice too, but not really necessary.",
+      "parentUuid": "d54ecfa1_3b488d7d",
+      "revId": "ac40b0ad8f0f6d3829a638bb6d84ca9c43fc9af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
