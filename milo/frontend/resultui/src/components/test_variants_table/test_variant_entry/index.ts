@@ -48,6 +48,7 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
 
   @observable.ref variant!: TestVariant;
   @observable.ref columnGetters: Array<(v: TestVariant) => unknown> = [];
+  @observable.ref hideTestName = false;
 
   @observable.ref private _expanded = false;
   @computed get expanded() {
@@ -235,7 +236,7 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
             ${VARIANT_STATUS_ICON_MAP[this.variant.status]}
           </mwc-icon>
           ${this.columnValues.map((v) => html`<div title=${v}>${v}</div>`)}
-          <div id="test-name">
+          <div id="test-name" style=${styleMap({ display: this.hideTestName ? 'none' : '' })}>
             <span title=${this.longName}>${this.shortName}</span>
             <milo-copy-to-clipboard
               .textToCopy=${this.longName}
