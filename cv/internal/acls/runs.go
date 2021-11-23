@@ -42,7 +42,7 @@ func CheckRunAccess(ctx context.Context, r *run.Run) (bool, error) {
 	return false, nil
 }
 
-// NewRunReadChecker returns an object to check read premission when loading
+// NewRunReadChecker returns an object to check read permission when loading
 // Runs.
 //
 // If current identity lacks read permission, ensures an appopriate appstatus
