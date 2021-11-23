@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e37aad_a47ee6e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2021-11-23T20:56:38Z",
+      "side": 1,
+      "message": "This is not true, there is still a package that references it:\nhttp://cs/chromium_infra/go/src/infra/chromeperf/pinpoint/cli/artifacts.go;l\u003d38;rcl\u003db05122fb69a96ec5865a07dd51e93da81bd7e551\n\nThis broke the luci-go -\u003e infra roller: crrev.com/c/3299129",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "87820fd2ce673da415fb62dd7ba20464171c9497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
