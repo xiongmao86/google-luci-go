@@ -1,0 +1,236 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebbf6f33_4d649d58",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T20:26:16Z",
+      "side": 1,
+      "message": "\u003e ST1000: package comment should be of the form \"Package buildbucket ...\"\n\nPlease fix.",
+      "parentUuid": "24795eea_5a3d11bc",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "69c05cd53bf7697297a75dfdb88416a005afb55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c67ae54_92bd20c2",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T20:26:16Z",
+      "side": 1,
+      "message": "I expect this package doing stuff more than what\u0027s described here. Specifically, I would expect all the build scheduling and searching logic will be inside this package.\n\nTherefore, I suggest to create doc.go and change the package doc smth like \"Package buildbucket contains buildbucket specific implementation of CV Tryjob backend.\"",
+      "range": {
+        "startLine": 15,
+        "startChar": 23,
+        "endLine": 16,
+        "endChar": 75
+      },
+      "revId": "69c05cd53bf7697297a75dfdb88416a005afb55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc5a0ec_fdbe5aef",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T20:26:16Z",
+      "side": 1,
+      "message": "nit: NewListener is enough imo. At the callsite, it\u0027ll look like `buildbucket.NewListener()` which is pretty obvious it\u0027s a buildbucket listener.",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "69c05cd53bf7697297a75dfdb88416a005afb55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f8545c0_5098cd37",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T20:26:16Z",
+      "side": 1,
+      "message": "nit-nit: I\u0027d change it to \n\n```\nif err :\u003d listner.Validate(); err !\u003d nil {\n  return nil, err\n}\nreturn listener\n```\n\nMore verbose? yes. But that will prevent the caller from using invalid listener accidentally (if they don\u0027t follow the best practice to check error first).",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "69c05cd53bf7697297a75dfdb88416a005afb55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e1bd7de_89d365a6",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T20:26:16Z",
+      "side": 1,
+      "message": "exceeding 80 chars, move to next line",
+      "range": {
+        "startLine": 59,
+        "startChar": 72,
+        "endLine": 59,
+        "endChar": 96
+      },
+      "revId": "69c05cd53bf7697297a75dfdb88416a005afb55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8bf6905_80829c18",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T20:26:16Z",
+      "side": 1,
+      "message": "nil",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "69c05cd53bf7697297a75dfdb88416a005afb55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0a7816_1de2708d",
+        "filename": "cv/internal/tryjob/updater/watcher.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T20:26:16Z",
+      "side": 1,
+      "message": "\u003e ST1000: package comment should be of the form \"Package updater ...\"\n\nPlease fix.",
+      "parentUuid": "3721f9c7_5efa3a1a",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "69c05cd53bf7697297a75dfdb88416a005afb55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e78148_547b9aec",
+        "filename": "cv/internal/tryjob/updater/watcher.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T20:26:16Z",
+      "side": 1,
+      "message": "next line",
+      "range": {
+        "startLine": 43,
+        "startChar": 81,
+        "endLine": 43,
+        "endChar": 89
+      },
+      "revId": "69c05cd53bf7697297a75dfdb88416a005afb55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a12f6a_126e1a5b",
+        "filename": "cv/internal/tryjob/updater/watcher.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T20:26:16Z",
+      "side": 1,
+      "message": "MAJOR: I think these should *NOT* be the responsibility of Updater. Reason: This assumes updater is only called only in the context of receiving Pubsub notification. \n\nBut in reality this is not true, it could be called anywhere, for example,\n  1. Run Manager can call update every 5 minutes for all the open Tryjobs to ensure they don\u0027t stuck.\n  2. We can expose an admin API to force refresh certain Tryjob when something goes wrong.\n  \nOf course, we can work around it by providing a no-op function. But I think it\u0027ll be much cleaner if we leave the responsibility to ACK or NACK to the buildbucket listener.\n\nTherefore, I propose following structure:\n\n```\n// in updater pkg.\n\n// Updater fetches Gerrit Change details and stores them as CV CLs in Datastore.\ntype Updater struct {\n  tqd *tq.Dispatcher\n}\n\nfunc New(tqd *tq.Dispatcher) *Updater {\n  tqd.RegisterTaskClass(...)\n  return \u0026Updater{tqd}\n}\n\nvar NoSuchTryjobErr \u003d errrors.New(\"no such Tryjob\")\n\n// ScheduleExternalIDs schedules a task to update Tryjob based on the provided id\n//\n// Must provide either id or externalid. id takes precedence if both are provided, \n//\n// Return NoSuchTryjobErr if the provided external Id is not present inside CV.\nfunc (*updater) Schedule(ctx context.Context, id common.TryjobID, externalID tryjob.ExternalID) error {\n\n}\n\n\n// in buildbucket process function.\n\n\nfunc(ctx context.Context, msgs []*pubsub.Message) error {\n  errs :\u003d make(errors.MultiError, len(msgs)\n  parallel.WorkPool(min(8, len(msgs), func(work chan\u003c- func() error{\n    for i, msg :\u003d range msgs{\n      i, msg :\u003d i , msg\n      work \u003c- func() {\n        eid :\u003d getBuildbucketExternalID(msg)\n        switch err :\u003d updater.Schedule(ctx,\"\", eid); {\n        case err \u003d\u003d nil:\n          msg.Ack()\n        case err \u003d\u003d updater.NoSuchTryjob:\n          msg.Ack()\n        case transient.Tag.In(err):\n          // log\n          errs[i] \u003d err\n          msg.Nack()\n        default:\n          errs[i] \u003d err\n          // log\n          msg.Ack()\n        }\n        return nil\n      }\n    }\n  }\n  return common.MostServeError(errors)\n}\n\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "69c05cd53bf7697297a75dfdb88416a005afb55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a751fd_99184f0a",
+        "filename": "cv/internal/tryjob/updater/watcher.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T20:26:16Z",
+      "side": 1,
+      "message": "This makes setInternalIDs does more than what the doc describes. I suggest to move this to the callsite (~L68)",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "69c05cd53bf7697297a75dfdb88416a005afb55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
