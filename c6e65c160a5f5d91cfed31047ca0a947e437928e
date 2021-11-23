@@ -16,6 +16,24 @@
       "message": "i think you\u0027ve accidentally ignored our comments. I don\u0027t expect the follow up CL, but it\u0027d be great if you ACK them",
       "revId": "c6e65c160a5f5d91cfed31047ca0a947e437928e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3adaf73f_782d5e07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-23T22:42:05Z",
+      "side": 1,
+      "message": "I apologize. Yes. The intention is to bump this up to 500 when we enable it. IIUC this would be enough to prevent a rollback from deleting the queue. Dos that sound right to you?",
+      "parentUuid": "8affd37f_3aaf3b7e",
+      "revId": "c6e65c160a5f5d91cfed31047ca0a947e437928e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
