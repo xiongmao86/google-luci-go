@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89c4dab6_a9362b67",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T01:59:33Z",
+      "side": 1,
+      "message": "Should we also cover using appstatus lib in rpc package?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63fc133b_8d9c760b",
         "filename": "cv/README.md",
         "patchSetId": 2
@@ -94,6 +117,30 @@
       "writtenOn": "2021-11-22T19:19:11Z",
       "side": 1,
       "message": "Put the claim and reason in a separate sentence.\n\n**SHOULD wrap errors with errors.Annotate to provide additional context.\nUnlike other error-wrapping packages, It captures the call stack.",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da87b217_f0e7077c",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T01:59:33Z",
+      "side": 1,
+      "message": "maybe a sub bullet point.",
+      "parentUuid": "10aa9eaf_300e2e50",
       "range": {
         "startLine": 59,
         "startChar": 4,
@@ -168,6 +215,29 @@
         "startChar": 30,
         "endLine": 84,
         "endChar": 52
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3f45f9_c8f295c0",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-23T01:59:33Z",
+      "side": 1,
+      "message": "based on",
+      "range": {
+        "startLine": 99,
+        "startChar": 20,
+        "endLine": 99,
+        "endChar": 25
       },
       "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
