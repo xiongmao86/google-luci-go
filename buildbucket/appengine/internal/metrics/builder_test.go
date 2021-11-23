@@ -58,6 +58,15 @@ func TestReportBuilderMetrics(t *testing.T) {
 				ctx,
 				&model.Bucket{Parent: model.ProjectKey(ctx, prj), ID: bk},
 				&model.Builder{Parent: model.BucketKey(ctx, prj, bk), ID: bu},
+				&model.BuilderStat{ID: prj + ":" + bk + ":" + bu},
+			)
+		}
+		deleteBuilder := func(prj, bk, bu string) error {
+			return datastore.Delete(
+				ctx,
+				&model.Bucket{Parent: model.ProjectKey(ctx, prj), ID: bk},
+				&model.Builder{Parent: model.BucketKey(ctx, prj, bk), ID: bu},
+				&model.BuilderStat{ID: prj + ":" + bk + ":" + bu},
 			)
 		}
 
@@ -70,7 +79,7 @@ func TestReportBuilderMetrics(t *testing.T) {
 			So(store.Get(target("cr", "ci", "b3"), V2.BuilderPresence, time.Time{}, nil), ShouldBeNil)
 
 			Convey("w/o removed builder", func() {
-				So(datastore.Delete(ctx, model.BuilderKey(ctx, "cr", "ci", "b1")), ShouldBeNil)
+				So(deleteBuilder("cr", "ci", "b1"), ShouldBeNil)
 				So(ReportBuilderMetrics(ctx, sn, jn, insID), ShouldBeNil)
 				So(store.Get(target("cr", "ci", "b1"), V2.BuilderPresence, time.Time{}, nil), ShouldBeNil)
 				So(store.Get(target("cr", "ci", "b2"), V2.BuilderPresence, time.Time{}, nil), ShouldEqual, true)
