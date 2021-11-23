@@ -69,6 +69,69 @@
       "parentUuid": "2f5f1f09_a19d213e",
       "revId": "fcb321017ef35b513a67c60b7935ccad0412f290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e57612d_796ad270",
+        "filename": "cv/internal/tryjob/executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-23T19:37:21Z",
+      "side": 1,
+      "message": "nit-nit: Should there be TODO here with a bug?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "fcb321017ef35b513a67c60b7935ccad0412f290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edaba228_02676c04",
+        "filename": "cv/internal/tryjob/executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-23T19:37:21Z",
+      "side": 1,
+      "message": "Should this be merged with the registration of the update tryjob task?\nOr should these be separate?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 56
+      },
+      "revId": "fcb321017ef35b513a67c60b7935ccad0412f290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca254e97_4fee5389",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-23T19:37:21Z",
+      "side": 1,
+      "message": "nit: indent.",
+      "revId": "fcb321017ef35b513a67c60b7935ccad0412f290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
