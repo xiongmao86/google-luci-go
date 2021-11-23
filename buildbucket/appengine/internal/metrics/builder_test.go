@@ -89,11 +89,11 @@ func TestReportBuilderMetrics(t *testing.T) {
 			Convey("w/o inactive builder", func() {
 				// Let's pretend that b1 was inactive for 4 weeks, and
 				// got unregistered from the BuilderStat.
-				So(datastore.Delete(ctx, &model.BuilderStat{ID: "cr:ci:b1"}), ShouldBeNil)
-				So(ReportBuilderMetrics(ctx, sn, jn, insID), ShouldBeNil)
+				So(datastore.Delete(ctx, &model.BuilderStat{ID: prj + ":" + bkt + ":b1"}), ShouldBeNil)
+				So(ReportBuilderMetrics(ctx, service, job, ins), ShouldBeNil)
 				// b1 should no longer be reported in the presence metric.
-				So(store.Get(target("cr", "ci", "b1"), V2.BuilderPresence, time.Time{}, nil), ShouldBeNil)
-				So(store.Get(target("cr", "ci", "b2"), V2.BuilderPresence, time.Time{}, nil), ShouldEqual, true)
+				So(store.Get(target("b1"), V2.BuilderPresence, time.Time{}, nil), ShouldBeNil)
+				So(store.Get(target("b2"), V2.BuilderPresence, time.Time{}, nil), ShouldEqual, true)
 			})
 		})
 	})
