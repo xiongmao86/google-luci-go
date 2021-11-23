@@ -19,6 +19,10 @@ import (
 	"hash/fnv"
 	"reflect"
 
+	"golang.org/x/sync/errgroup"
+
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/target"
 	tsmonpb "go.chromium.org/luci/common/tsmon/ts_mon_proto"
@@ -26,6 +30,8 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/buildbucket/appengine/model"
+	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
 // Builder is a metric target that represents a LUCI Builder.
@@ -82,23 +88,86 @@ func (b *Builder) PopulateProto(d *tsmonpb.MetricsCollection) {
 	}
 }
 
+// reportMaxAge computes and reports the age of the oldest build w/ SCHEDULED.
+func reportMaxAge(ctx context.Context, project, legacyBucket, bucket, builder string) error {
+	var oldLeased, oldNeverLeased []*model.Build
+	q := datastore.NewQuery(model.BuildKind)
+	q = q.Eq("bucket_id", protoutil.FormatBucketID(project, bucket)).
+		Eq("tags", "builder:"+builder).
+		Eq("status", pb.Status_SCHEDULED).
+		Eq("experimental", false)
+
+	eg, ctx := errgroup.WithContext(ctx)
+	eg.Go(func() error {
+		return datastore.GetAll(
+			ctx, q.Eq("never_leased", false).Order("create_time").Limit(1), &oldLeased,
+		)
+	})
+	eg.Go(func() error {
+		return datastore.GetAll(
+			ctx, q.Eq("never_leased", true).Order("create_time").Limit(1), &oldNeverLeased,
+		)
+	})
+	if err := eg.Wait(); err != nil {
+		return err
+	}
+
+	now := clock.Now(ctx)
+	var leasedMaxAge, neverLeasedMaxAge float64
+	if len(oldLeased) > 0 {
+		leasedMaxAge = now.Sub(oldLeased[0].CreateTime).Seconds()
+	}
+	if len(oldNeverLeased) > 0 {
+		neverLeasedMaxAge = now.Sub(oldNeverLeased[0].CreateTime).Seconds()
+	}
+	V1.MaxAgeScheduled.Set(ctx, leasedMaxAge, legacyBucket, builder, false /*must_be_never_leased*/)
+	V1.MaxAgeScheduled.Set(ctx, neverLeasedMaxAge, legacyBucket, builder, true /*must_be_never_leased*/)
+
+	max := leasedMaxAge
+	if neverLeasedMaxAge > max {
+		max = neverLeasedMaxAge
+	}
+	V2.MaxAgeScheduled.Set(ctx, max)
+	return nil
+}
+
 // ReportBuilderMetrics computes and reports Builder metrics.
 func ReportBuilderMetrics(ctx context.Context, serviceName, jobName, insID string) error {
 	// Reset the metric to stop reporting no-longer-existing builders.
 	tsmon.GetState(ctx).Store().Reset(ctx, V2.BuilderPresence)
+	return parallel.RunMulti(ctx, 128, func(mr parallel.MultiRunner) error {
+		return mr.RunMulti(func(taskC chan<- func() error) {
+			taskC <- func() error {
+				q := datastore.NewQuery(model.BuilderKind).KeysOnly(true)
+				return datastore.RunBatch(ctx, 256, q, func(bk *datastore.Key) error {
+					project := bk.Parent().Parent().StringID()
+					bucket := bk.Parent().StringID()
+					builder := bk.StringID()
+					// V1 metrics format the bucket name in "luci.$project.$bucket"
+					// if the bucket config has a swarming config.
+					//
+					// TODO(ddoman): use the original bucket name, if bucket.swarming != nil
+					legacy := legacyBucketName(project, bucket)
 
-	q := datastore.NewQuery(model.BuilderKind).KeysOnly(true)
-	return datastore.RunBatch(ctx, 256, q, func(bk *datastore.Key) error {
-		tctx := target.Set(ctx, &Builder{
-			Project: bk.Parent().Parent().StringID(),
-			Bucket:  bk.Parent().StringID(),
-			Builder: bk.StringID(),
+					tctx := target.Set(ctx, &Builder{
+						Project: project,
+						Bucket:  bucket,
+						Builder: builder,
 
-			ServiceName: serviceName,
-			JobName:     jobName,
-			InstanceID:  insID,
+						ServiceName: serviceName,
+						JobName:     jobName,
+						InstanceID:  insID,
+					})
+					V2.BuilderPresence.Set(tctx, true)
+
+					return mr.RunMulti(func(taskC chan<- func() error) {
+						taskC <- func() error {
+							return reportMaxAge(tctx, project, legacy, bucket, builder)
+						}
+					})
+					return nil
+				})
+			}
 		})
-		V2.BuilderPresence.Set(tctx, true)
-		return nil
 	})
 }

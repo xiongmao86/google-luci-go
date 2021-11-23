@@ -31,31 +31,37 @@ func BuildCreated(ctx context.Context, b *model.Build) {
 			break
 		}
 	}
-	V1.BuildCountCreated.Add(ctx, 1, legacyBucketName(b.Proto.Builder), b.Proto.Builder.Builder, ua)
+	V1.BuildCountCreated.Add(
+		ctx, 1, legacyBucketName(b.Proto.Builder.Project, b.Proto.Builder.Bucket),
+		b.Proto.Builder.Builder, ua)
 }
 
 // BuildStarted updates metrics for a build start event.
 func BuildStarted(ctx context.Context, b *model.Build) {
-	lbkn, bn := legacyBucketName(b.Proto.Builder), b.Proto.Builder.Builder
-	isCan := b.Proto.Canary
+	bucket := legacyBucketName(b.Proto.Builder.Project, b.Proto.Builder.Bucket)
+	builder, isCan := b.Proto.Builder.Builder, b.Proto.Canary
 
-	V1.BuildCountStarted.Add(ctx, 1, lbkn, bn, isCan)
+	V1.BuildCountStarted.Add(ctx, 1, bucket, builder, isCan)
+
 	if b.Proto.GetStartTime() != nil {
 		startT := b.Proto.StartTime.AsTime()
-		V1.BuildDurationScheduling.Add(ctx, startT.Sub(b.CreateTime).Seconds(), lbkn, bn, "", "", "", isCan)
+		V1.BuildDurationScheduling.Add(
+			ctx, startT.Sub(b.CreateTime).Seconds(), bucket, builder,
+			"", "", "", isCan)
 	}
 }
 
 // BuildCompleted updates metrics for a build completion event.
 func BuildCompleted(ctx context.Context, b *model.Build) {
 	r, fr, cr := getLegacyMetricFields(b)
-	lbkn, bn := legacyBucketName(b.Proto.Builder), b.Proto.Builder.Builder
+	bucket := legacyBucketName(b.Proto.Builder.Project, b.Proto.Builder.Bucket)
+	builder := b.Proto.Builder.Builder
 	endT, isCan := b.Proto.EndTime.AsTime(), b.Proto.Canary
 
-	V1.BuildCountCompleted.Add(ctx, 1, lbkn, bn, r, fr, cr, isCan)
-	V1.BuildDurationCycle.Add(ctx, endT.Sub(b.CreateTime).Seconds(), lbkn, bn, r, fr, cr, isCan)
+	V1.BuildCountCompleted.Add(ctx, 1, bucket, builder, r, fr, cr, isCan)
+	V1.BuildDurationCycle.Add(ctx, endT.Sub(b.CreateTime).Seconds(), bucket, builder, r, fr, cr, isCan)
 	if b.Proto.StartTime != nil {
 		startT := b.Proto.StartTime.AsTime()
-		V1.BuildDurationRun.Add(ctx, endT.Sub(startT).Seconds(), lbkn, bn, r, fr, cr, isCan)
+		V1.BuildDurationRun.Add(ctx, endT.Sub(startT).Seconds(), bucket, builder, r, fr, cr, isCan)
 	}
 }
