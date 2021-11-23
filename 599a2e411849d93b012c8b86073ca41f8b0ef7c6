@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4655f40a_30020033",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-23T13:53:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89c4dab6_a9362b67",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63fc133b_8d9c760b",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5f95e8_e31cd7bd",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-23T13:53:50Z",
+      "side": 1,
+      "message": "I meant the usual \"if err !\u003d nil {return err}\" boilerplate and the error forwarding func calls, but I realize that readers of this readme would already be familiar with this, so deleted.",
+      "parentUuid": "63fc133b_8d9c760b",
+      "range": {
+        "startLine": 57,
+        "startChar": 15,
+        "endLine": 57,
+        "endChar": 46
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fe9478e_41239dfa",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-11-22T19:19:11Z",
       "side": 1,
       "message": "nit; I don\u0027t think this bold is necessary.",
+      "range": {
+        "startLine": 61,
+        "startChar": 76,
+        "endLine": 61,
+        "endChar": 78
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9279880d_5b148cc3",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-23T13:53:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fe9478e_41239dfa",
       "range": {
         "startLine": 61,
         "startChar": 76,
@@ -151,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a8cae5_41f9da85",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-23T13:53:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da87b217_f0e7077c",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6150616e_e4c15fd8",
@@ -164,6 +260,30 @@
       "writtenOn": "2021-11-22T19:19:11Z",
       "side": 1,
       "message": "I\u0027d say\n\n```\n- **SHOULD** avoid ignoring errors\nor\n- **SHOULD NOT** ignore errors.\n\nIf it\u0027s justified, add a code comment, and log the error if necessary. If it\u0027s an error that may happen during normal operations, consider tagging it with transient, instead.\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d83e02b_b2fab84d",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-23T13:53:50Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "parentUuid": "6150616e_e4c15fd8",
       "range": {
         "startLine": 64,
         "startChar": 4,
@@ -197,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f531208_2cdb8351",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-23T13:53:50Z",
+      "side": 1,
+      "message": "You are guessed what I had in mind exactly right.\nIn fact, this common.LogError was moved here by accident as I was re-arranging the LUCI CV section, where it belongs.",
+      "parentUuid": "cec615ac_beaa55f8",
+      "range": {
+        "startLine": 66,
+        "startChar": 37,
+        "endLine": 66,
+        "endChar": 64
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbd2325f_dc9afb73",
@@ -220,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea4bcfc_20ab71c1",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-23T13:53:50Z",
+      "side": 1,
+      "message": "Again you got it right. Updated.",
+      "parentUuid": "fbd2325f_dc9afb73",
+      "range": {
+        "startLine": 84,
+        "startChar": 30,
+        "endLine": 84,
+        "endChar": 52
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f3f45f9_c8f295c0",
@@ -233,6 +401,30 @@
       "writtenOn": "2021-11-23T01:59:33Z",
       "side": 1,
       "message": "based on",
+      "range": {
+        "startLine": 99,
+        "startChar": 20,
+        "endLine": 99,
+        "endChar": 25
+      },
+      "revId": "599a2e411849d93b012c8b86073ca41f8b0ef7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1459bb1e_81291258",
+        "filename": "cv/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-23T13:53:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f3f45f9_c8f295c0",
       "range": {
         "startLine": 99,
         "startChar": 20,
