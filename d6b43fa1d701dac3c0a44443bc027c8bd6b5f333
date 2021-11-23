@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0531ad2b_d91a9587",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-23T01:17:50Z",
+      "side": 1,
+      "message": "you might want to prefix the name as this pollutes the shadow-dom of child components, ie --tvt-columns or something",
+      "range": {
+        "startLine": 185,
+        "startChar": 20,
+        "endLine": 185,
+        "endChar": 27
+      },
+      "revId": "d6b43fa1d701dac3c0a44443bc027c8bd6b5f333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
