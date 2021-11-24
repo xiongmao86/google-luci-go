@@ -16,6 +16,24 @@
       "message": "Meaning \"Go should exclude inactive builders, too\"?",
       "revId": "19df4491885df10092330414ebe097e6faa0f095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21453619_1977a469",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-24T05:34:14Z",
+      "side": 1,
+      "message": "Yes. Updated this sentence to be clearer.",
+      "parentUuid": "e8f8fdce_fc3b65e2",
+      "revId": "19df4491885df10092330414ebe097e6faa0f095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
