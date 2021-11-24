@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b3eea1_024cb537",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-24T05:32:43Z",
+      "side": 1,
+      "message": "End with \".\" and move \"set\" to the next line (80 chars).",
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e74ce0_f56b76e3",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-24T05:32:43Z",
+      "side": 1,
+      "message": "Do CIPD package names only allow ${platform} as the last component?",
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c89fde_1f332e16",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-11-24T05:32:43Z",
+      "side": 1,
+      "message": "Why can\u0027t we let this be resolved at runtime and then reported to Buildbucket in Agent.Output? It has to be fetched at runtime anyway, so what\u0027s the difference between:\nfetch agent/linux-amd64\nfetch agent/${platform} and letting the CIPD client s/${platform}/linux-amd64/",
+      "range": {
+        "startLine": 395,
+        "startChar": 18,
+        "endLine": 395,
+        "endChar": 45
+      },
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
