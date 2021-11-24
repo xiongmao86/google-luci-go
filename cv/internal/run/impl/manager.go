@@ -65,6 +65,7 @@ type RunManager struct {
 	tqDispatcher *tq.Dispatcher
 	env          *common.Env
 	gFactory     gerrit.Factory
+	clUpdater    handler.CLUpdater
 	handler      handler.Handler
 
 	testDoLongOperationWithDeadline func(context.Context, *longops.Base) (*eventpb.LongOpCompleted, error)
@@ -87,6 +88,7 @@ func New(
 		tqDispatcher: n.TasksBinding.TQDispatcher,
 		env:          env,
 		gFactory:     g,
+		clUpdater:    u,
 		handler: &handler.Impl{
 			PM:         pm,
 			RM:         n,
