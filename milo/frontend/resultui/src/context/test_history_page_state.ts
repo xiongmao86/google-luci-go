@@ -86,6 +86,8 @@ export class TestHistoryPageState implements TestVariantTableState {
     return getCriticalVariantKeys(this.testHistoryLoader.variants.map(([_, v]) => v));
   }
 
+  readonly showHistoryLink = false;
+
   @observable.ref private customColumnKeys?: readonly string[];
   @computed get defaultColumnKeys(): readonly string[] {
     return this.criticalVariantKeys.map((k) => 'v.' + k);
