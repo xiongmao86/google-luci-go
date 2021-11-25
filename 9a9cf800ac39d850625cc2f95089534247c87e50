@@ -16,6 +16,24 @@
       "message": "Demo: https://10717-0a272e7-weiweilin-show-invocation-time-dot-luci-milo-dev.appspot.com/ui/test/chromium:ci/ninja%3A%2F%2Fchrome%2Ftest%3Aunit_tests%2FFileOpeningJobTest.MaxThreadsFlag",
       "revId": "9a9cf800ac39d850625cc2f95089534247c87e50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c8cee4_ff247ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-25T05:45:42Z",
+      "side": 1,
+      "message": "The transparency makes it hard to read on the status graph, but otherwise looks fantastic.",
+      "parentUuid": "8b33d7b3_f4bec3bc",
+      "revId": "9a9cf800ac39d850625cc2f95089534247c87e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
