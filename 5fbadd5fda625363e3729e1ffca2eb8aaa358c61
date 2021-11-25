@@ -16,6 +16,23 @@
       "message": "Demo: https://10717-0a272e7-weiweilin-show-invocation-time-dot-luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/linux-rel-swarming/20818/test-results",
       "revId": "5fbadd5fda625363e3729e1ffca2eb8aaa358c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b32ade5d_0c6deb9f",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/context.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-25T05:48:47Z",
+      "side": 1,
+      "message": "Before we release this, can you add a banner explaining that it is a beta release and performance is being worked on?",
+      "revId": "5fbadd5fda625363e3729e1ffca2eb8aaa358c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
