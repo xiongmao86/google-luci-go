@@ -16,6 +16,24 @@
       "message": "Demo: https://10722-3be4116-tainted-weiweilin-free-scroll-dot-luci-milo-dev.appspot.com/ui/test/chromium:ci/ninja%3A%2F%2Fchrome%2Ftest%3Aunit_tests%2FFileOpeningJobTest.MaxThreadsFlag",
       "revId": "3502ddc432862cb94b6e169a3b00b5b75267f8e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926c0a16_83e25df7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-26T00:29:58Z",
+      "side": 1,
+      "message": "New demo: https://10723-d39f2ff-tainted-weiweilin-free-scroll-dot-luci-milo-dev.appspot.com/ui/test/chromium:ci/ninja%3A%2F%2Fchrome%2Ftest%3Aunit_tests%2FFileOpeningJobTest.MaxThreadsFlag",
+      "parentUuid": "b23a7d27_d9f3b354",
+      "revId": "3502ddc432862cb94b6e169a3b00b5b75267f8e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
