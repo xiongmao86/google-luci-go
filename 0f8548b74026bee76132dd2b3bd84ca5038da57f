@@ -16,6 +16,24 @@
       "message": "Since the type is \u0027unknown\u0027, give an example in the comment.",
       "revId": "0f8548b74026bee76132dd2b3bd84ca5038da57f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a17d248_46a349df",
+        "filename": "milo/frontend/resultui/src/context/app_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-26T01:55:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff10bc49_81ecde17",
+      "revId": "0f8548b74026bee76132dd2b3bd84ca5038da57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
