@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff10bc49_81ecde17",
+        "filename": "milo/frontend/resultui/src/context/app_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-26T00:58:19Z",
+      "side": 1,
+      "message": "Since the type is \u0027unknown\u0027, give an example in the comment.",
+      "revId": "0f8548b74026bee76132dd2b3bd84ca5038da57f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
