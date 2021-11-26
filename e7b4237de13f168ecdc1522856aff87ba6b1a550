@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b27fc8_b9221d7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-26T01:08:50Z",
+      "side": 1,
+      "message": "Minor unrelated nit: I think you probably need a bit of whitespace or titles or something between the navbar and the graph.  It is too compressed at the moment.",
+      "revId": "e7b4237de13f168ecdc1522856aff87ba6b1a550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
