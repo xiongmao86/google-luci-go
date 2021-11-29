@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c635a13_122bf27e",
+        "filename": "cv/internal/gerrit/gobmap/map.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-29T22:19:24Z",
+      "side": 1,
+      "message": "different",
+      "range": {
+        "startLine": 89,
+        "startChar": 44,
+        "endLine": 89,
+        "endChar": 53
+      },
+      "revId": "c8dc44d3109bbb04bfc714dad886d668d048c233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
