@@ -92,7 +92,6 @@ var (
 			&types.MetricMetadata{Units: types.Seconds},
 			// Bucketer for 1s..48h range
 			distribution.GeometricBucketer(math.Pow(10, 0.053), 100),
-			field.String("status"),
 			field.String("experiment"),
 		),
 
