@@ -34,6 +34,24 @@
       "parentUuid": "6f954180_7790158a",
       "revId": "f895742e2e079711f1b82c591c08d957818f8ff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "febb5f86_9bef1091",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-29T09:04:54Z",
+      "side": 1,
+      "message": "Could you copy the test too then?",
+      "parentUuid": "727b3ac9_ce11af78",
+      "revId": "f895742e2e079711f1b82c591c08d957818f8ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
