@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f5af98_cdef8e0c",
+        "filename": "common/api/isolate/isolateservice/v1/isolateservice-gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-30T08:51:00Z",
+      "side": 0,
+      "message": "update generate.go too?",
+      "revId": "f1b22ab30cfc688e9b077b3c487be08001f080e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
