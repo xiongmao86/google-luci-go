@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "805a2a5e_23d94f86",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-30T05:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b3eea1_024cb537",
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0e74ce0_f56b76e3",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-24T05:32:43Z",
       "side": 1,
       "message": "Do CIPD package names only allow ${platform} as the last component?",
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6cb71cc_4d03d397",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-30T05:17:53Z",
+      "side": 1,
+      "message": "I see we only use ${platform} for bbagent field in settings.cfg and the value is under control when updating config. But yeah, we can apply a stricter validation now. It can benefit when we allow the value from per-request level in future.",
+      "parentUuid": "b0e74ce0_f56b76e3",
       "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +117,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced5d3b4_d90324c1",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-30T05:17:53Z",
+      "side": 1,
+      "message": "In future, bbagent executable will use Build.Infra.BBagent.Input to download cipd packages (those packages are downloaded by swarming right now). Build.Infra.Buildbucket.Agent.Input is a reflection of BBagent.Input and also contains some extra info like agent_executable, on_path. Agent.Input is informational and also is for in contrast with Agent.Output . In later phase, we\u0027ll have Milo to display the Input+Output info.",
+      "parentUuid": "bdcbfb92_96110fc9",
+      "range": {
+        "startLine": 385,
+        "startChar": 58,
+        "endLine": 385,
+        "endChar": 71
+      },
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e173bdf1_ccdd8419",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-30T05:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ebe5255_a0fef837",
+      "range": {
+        "startLine": 385,
+        "startChar": 22,
+        "endLine": 385,
+        "endChar": 25
+      },
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00c89fde_1f332e16",
@@ -106,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8592f50e_b41110fc",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-30T05:17:53Z",
+      "side": 1,
+      "message": "Because in future we may accept other forms of input (e.g RBE-CAS, raw google storage URLs) in Agent.Input.AgentExecutable. It will need a way to provide platform mapping info anyway. `${platform}` only works for cipd. Considering be compatible with the above situations, we take a step forward here to expand it to make it a become a mapping: \n```\n\"inux-amd64\": dataRef1,\n\"mac-amd64\": dataRef2,\n ...\n```",
+      "parentUuid": "00c89fde_1f332e16",
+      "range": {
+        "startLine": 395,
+        "startChar": 18,
+        "endLine": 395,
+        "endChar": 45
+      },
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee73e2ed_09f21327",
         "filename": "buildbucket/proto/build.proto",
         "patchSetId": 3
@@ -117,6 +225,30 @@
       "writtenOn": "2021-11-29T22:17:57Z",
       "side": 1,
       "message": "Nit: seems to be?",
+      "range": {
+        "startLine": 401,
+        "startChar": 57,
+        "endLine": 401,
+        "endChar": 68
+      },
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35017e1_682e8179",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-11-30T05:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee73e2ed_09f21327",
       "range": {
         "startLine": 401,
         "startChar": 57,
