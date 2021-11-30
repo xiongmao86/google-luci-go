@@ -218,7 +218,7 @@ message UpdateBuildRequest {
 
 // A request message for ScheduleBuild rpc.
 //
-// Next ID: 21.
+// Next ID: 22.
 message ScheduleBuildRequest {
   // ** STRONGLY RECOMMENDED **.
   // A unique string id used for detecting duplicate requests.
@@ -395,6 +395,20 @@ message ScheduleBuildRequest {
   // Does not cause side-effects. When batching, all requests must specify the
   // same value for dry_run.
   bool dry_run = 20;
+
+  // Specifies the wrapper command that will be invoked
+  //
+  // The original task executable will be passed to this wrapper
+  // as a parameter.
+  message WrapperCmd {
+    // The path to the wrapper command
+    //
+    // If set, this will supersede the original task executable.
+    // If the wrapper command does not exist, the task will fail.
+    string cmd_path = 1;
+  }
+  // The wrapper command
+  WrapperCmd wrapper_cmd = 21;
 }
 
 // A request message for CancelBuild rpc.
