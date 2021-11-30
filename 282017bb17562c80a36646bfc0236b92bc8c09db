@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6809752b_a350bdbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-11-30T21:54:34Z",
+      "side": 1,
+      "message": "Uploading just a proto change here for discussion before starting on implementation",
+      "revId": "282017bb17562c80a36646bfc0236b92bc8c09db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
