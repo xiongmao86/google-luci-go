@@ -18,8 +18,16 @@ package cv.internal.tryjob;
 
 option go_package = "go.chromium.org/luci/cv/internal/tryjob;tryjob";
 
-// TODO(crbug.com/1227363): document.
+// UpdateTryjobTask checks the status of a Tryjob's execution and updates it in
+// the corresponding datastore entity, also notifying RunManager to continue
+// processing the Run(s) that care about such tryjob.
+//
+// Queue: "tryjob-update".
 message UpdateTryjobTask {
+  // id is the Tryjob entity datastore id. Internal to CV.
   int64 id = 1;
+
+  // external_id is the id that identifies the tryjob in the backend.
+  // e.g. in the case of buildbucket, it's the build id.
   string external_id = 2;
 }
