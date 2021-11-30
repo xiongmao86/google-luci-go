@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9988ff8_2437878f",
+        "filename": "cv/api/v1/runs_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T22:49:57Z",
+      "side": 1,
+      "message": "Any reason we start with v1 instead of baking it in v0?\n\nand if there is a good reason, then this should also include GetRun, which already exists in v0 and getting API signature of which correctly is a pre-requisite for getting SearchRuns done.",
+      "revId": "a2ec0b264a4f274d1ec681fce6bdb5667cd11498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad2ddb1_b407b69a",
+        "filename": "cv/api/v1/runs_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T22:49:57Z",
+      "side": 1,
+      "message": "I think the default and max must be much smaller, at least for now.\n\nFirst, CV has many 100 to 1000x fewer Runs than BB has builds. So, fetching 1K Runs is unlikely to be required.\n\nSecond, which i forgot during today\u0027s meeting when Scott brought up field mask + separate entities of Buildbucket: for each Run, CV needs to load not just the Run entity itself, but also all its RunCLs in order to resolve Run.CLs (internal integer CL IDs) into their ExternalID before returning to the user.\nThus, if this is ChromeOS with multi-CL attempts, 1K Runs may easily become 50K RunCL entities loaded. 50K CLs, if loaded at the same time, can occupy ~100-200MB of RAM, which may lead to frequent instance death.\n\nin admin API, I chose 50 Runs default and I think ~100 Runs max. IMO, we should continue with this, until we have a strong use-case for larger batches.",
+      "revId": "a2ec0b264a4f274d1ec681fce6bdb5667cd11498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41050351_1012aca2",
+        "filename": "cv/api/v1/runs_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T22:49:57Z",
+      "side": 1,
+      "message": "Btw, why is this requirement important?",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "a2ec0b264a4f274d1ec681fce6bdb5667cd11498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
