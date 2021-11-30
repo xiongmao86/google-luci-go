@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36c2ad17_d1334818",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-30T07:12:32Z",
+      "side": 1,
+      "message": "unlimited seems maybe too much? let\u0027s start with 128 or something?",
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76b3eea1_024cb537",
         "filename": "buildbucket/appengine/rpc/schedule_build.go",
         "patchSetId": 3
@@ -201,6 +218,30 @@
       "writtenOn": "2021-11-30T05:17:53Z",
       "side": 1,
       "message": "Because in future we may accept other forms of input (e.g RBE-CAS, raw google storage URLs) in Agent.Input.AgentExecutable. It will need a way to provide platform mapping info anyway. `${platform}` only works for cipd. Considering be compatible with the above situations, we take a step forward here to expand it to make it a become a mapping: \n```\n\"inux-amd64\": dataRef1,\n\"mac-amd64\": dataRef2,\n ...\n```",
+      "parentUuid": "00c89fde_1f332e16",
+      "range": {
+        "startLine": 395,
+        "startChar": 18,
+        "endLine": 395,
+        "endChar": 45
+      },
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "064d9555_c42d7789",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-30T07:12:32Z",
+      "side": 1,
+      "message": "(my mental cache on this is ~weeks old at this point, and I feel like I\u0027m forgetting something...)\n\nYeah, what Yuanjun said here was my argument for why this should be a map (namely, this ${platform} trick only works for CIPD).\n\nHowever, practically speaking, it\u0027s going to be cipd-only for the time being, and having the map at the top here is currently unnecessary and confusing (as both of you have now correctly suggested). \n\n99.9% of builds are going to use a fixed cipd package for this, and for the 0.1% of builds not using the prod bbagent package, it\u0027s going to be us experimenting with new bbagent versions... in which case I think it should be fine to just have experimental/bbagent/${platform} or whatever be a common cipd package that\u0027s cooked into led and has the \u0027is a bootstrap client\u0027 setting in the global cipd config. Originally I was thinking that we should make led flow work the way it does today (namely by putting the `bbagent` binary into CAS), but this isn\u0027t really necessary.\n\nI\u0027ve updated the doc (yet again) with another simplification for this which moves the map from a top-level field here to a \"to be added later\" comment within an Agent.Source message.",
       "parentUuid": "00c89fde_1f332e16",
       "range": {
         "startLine": 395,
