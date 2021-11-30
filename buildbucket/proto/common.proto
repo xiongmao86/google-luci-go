@@ -93,6 +93,20 @@ message Executable {
   //
   // Optional. If omitted, defaults to `['luciexe']`.
   repeated string cmd = 3;
+
+  // Specifies the wrapper command that will be invoked
+  //
+  // The original task executable will be passed to this wrapper
+  // as a parameter.
+  message WrapperCmd {
+    // The path to the wrapper command
+    //
+    // If set, this will supersede the original task executable.
+    // If the wrapper command is set but does not exist on the host, the task will fail.
+    repeated string cmd_path = 1;
+  }
+  // The wrapper command
+  WrapperCmd wrapper_cmd = 4;
 }
 
 // Machine-readable details of a status.
