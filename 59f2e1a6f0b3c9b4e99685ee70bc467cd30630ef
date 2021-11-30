@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1030c05_a32e318a",
+        "filename": "cv/appengine/queue.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-30T21:29:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2131ae51_8cd13205",
+      "revId": "59f2e1a6f0b3c9b4e99685ee70bc467cd30630ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "374449c2_7749433c",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-23T02:28:08Z",
       "side": 1,
       "message": "Don\u0027t return the tryjobMap entities. They are unexported so they are not supposed to be consumed outside this package. Return []InternalID instead.",
+      "range": {
+        "startLine": 113,
+        "startChar": 11,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "59f2e1a6f0b3c9b4e99685ee70bc467cd30630ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb02304_d14b0679",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-30T21:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "374449c2_7749433c",
       "range": {
         "startLine": 113,
         "startChar": 11,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07c740b_55edd75c",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-30T21:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5c86678_e0c9c6fe",
+      "revId": "59f2e1a6f0b3c9b4e99685ee70bc467cd30630ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e8ea17c_094b6ba5",
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e33137_8b05a159",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-30T21:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e8ea17c_094b6ba5",
+      "range": {
+        "startLine": 21,
+        "startChar": 42,
+        "endLine": 21,
+        "endChar": 61
+      },
+      "revId": "59f2e1a6f0b3c9b4e99685ee70bc467cd30630ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04f468f7_1caf26b0",
@@ -94,6 +178,30 @@
       "writtenOn": "2021-11-23T02:28:08Z",
       "side": 1,
       "message": "Del or change to \"notify RunManager(s) that care about this Tryjob to decide the next step\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 65,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "59f2e1a6f0b3c9b4e99685ee70bc467cd30630ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e049be5_8ef987e3",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-11-30T21:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04f468f7_1caf26b0",
       "range": {
         "startLine": 22,
         "startChar": 65,
