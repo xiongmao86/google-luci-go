@@ -18,7 +18,6 @@ import (
 	"context"
 	"time"
 
-	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/cv/internal/common"
@@ -110,22 +109,28 @@ type tryjobMap struct {
 	InternalID common.TryjobID `gae:",noindex"` // int64. Indexed in Tryjob entities.
 }
 
-// GetMaps gets the tryjobMap entities from datastore that correspond to the
-// given external tryjob ids.
+// FromExternalID retrieves the internal id for the tryjob that has the given
+// external id.
 //
-// It always returns a MultiError along with the slice of pointers to entities.
-func GetMaps(ctx context.Context, ids ...ExternalID) ([]*tryjobMap, errors.MultiError) {
-	tjms := make([]*tryjobMap, len(ids))
-	for i, id := range ids {
-		tjms[i] = &tryjobMap{ExternalID: id}
+// If the given external id does not correspond to a known tryjob, a zeroed
+// tryjobid and a nil error will be returned.
+func FromExternalID(ctx context.Context, eid ExternalID) (common.TryjobID, error) {
+	tjm := &tryjobMap{ExternalID: eid}
+	if err := datastore.Get(ctx, tjm); err != datastore.ErrNoSuchEntity {
+		return tjm.InternalID, err
 	}
-	dsErr := datastore.Get(ctx, tjms)
-	errs, isMulti := dsErr.(errors.MultiError)
-	if !isMulti {
-		errs = make(errors.MultiError, len(tjms))
-		for i := range errs {
-			errs[i] = dsErr
-		}
+	return 0, nil
+}
+
+// ExternalIDFromTryjobID retrieves the external id of a tryjob given its
+// internal id.
+//
+// If the tryjob given does not exist, and empty externalid and a nil error
+// will be returned.
+func ExternalIDFromTryjobID(ctx context.Context, id common.TryjobID) (ExternalID, error) {
+	t := &Tryjob{ID: id}
+	if err := datastore.Get(ctx, t); err != datastore.ErrNoSuchEntity {
+		return t.ExternalID, err
 	}
-	return tjms, errs
+	return "", nil
 }
