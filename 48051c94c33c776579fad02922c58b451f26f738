@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982630e1_0242eafa",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T21:58:55Z",
+      "side": 1,
+      "message": "any reason you prefer \"tryjob.FromExternalID(ctx, eid)\" to \"eid.Load(ctx)\" at callsites?",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 19
+      },
+      "revId": "48051c94c33c776579fad02922c58b451f26f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44327351_17140b9b",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T21:58:55Z",
+      "side": 1,
+      "message": "Please, annotate DS errors before returning, for consistency with the rest of CV code.",
+      "range": {
+        "startLine": 120,
+        "startChar": 25,
+        "endLine": 120,
+        "endChar": 28
+      },
+      "revId": "48051c94c33c776579fad02922c58b451f26f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb90890_665ea563",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T21:58:55Z",
+      "side": 1,
+      "message": "TBH, I\u0027m against having such a function because:\n1) it somewhat obscures the fact that this operation isn\u0027t cheap, but a DS lookup (though `ctx` does hint at it).\n2) it doesn\u0027t reduce boilerplate at callsites significantly, compare:\n\nswitch t, err :\u003d tryjob.FromExternalID(ctx, eid);{\ncase err !\u003d nil:\n  return err\ncase t \u003d\u003d nil:\n  // Handle not yet exists\ndefault:\n  // use t.ID as well as anything else `t` has\n}\n\nwith \n\nswitch id, err :\u003d tryjob.ExternalIDFromTryjobID(ctx, eid);{\ncase err !\u003d nil:\n  return err\ncase id \u003d\u003d 0:\n  // Handle not yet exists\ndefault:\n  // use id\n}\n\n\nThat said, I think it\u0027d be reasonable to have a batch version like\n\n    func ResolveExternalIDs(context.Context, ids ... common.TryjobID)([]ExternalID, error)\n    \nas it\u0027d take care of annoying boilerplate handling potential but not guaranteed MultiErrors and guarantee that a singular error.  But it\u0027s only worth doing if it\u0027s already needed.",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 27
+      },
+      "revId": "48051c94c33c776579fad02922c58b451f26f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42cbd548_b0fd5216",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T21:58:55Z",
+      "side": 1,
+      "message": "nit: Datastore\n\n(fwiw, I tried to capialize Datastore in comments everywhere, but I bet I\u0027m still failing 😄)",
+      "range": {
+        "startLine": 21,
+        "startChar": 66,
+        "endLine": 21,
+        "endChar": 74
+      },
+      "revId": "48051c94c33c776579fad02922c58b451f26f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9edd512a_6bdfa997",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T21:58:55Z",
+      "side": 1,
+      "message": "nit: if you are going this far, then add an important aspect: \"and notifies Runs which care about this Tryjob\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "48051c94c33c776579fad02922c58b451f26f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
