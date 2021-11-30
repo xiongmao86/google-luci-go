@@ -16,6 +16,23 @@
       "message": "First pass?",
       "revId": "fc511c6d1d4fbc0c65b4b750712b5e1cc8864dec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60098c20_a81469cc",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-30T23:27:33Z",
+      "side": 1,
+      "message": "this should be in the builder configuration, not ScheduleBuildRequest; should be part of the Executable message I think",
+      "revId": "fc511c6d1d4fbc0c65b4b750712b5e1cc8864dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
