@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ee6f77_c3ae0936",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-30T00:42:08Z",
+      "side": 1,
+      "message": "`npm audit` still gives 9 warnings after this CL.\nWe will need to upgrade webpack. But that may affect build reproducibility.\nWe will upgrade it in a separate CL at a later date (so it\u0027s easy to be rolled back individually).",
+      "revId": "20976ae1ce9dfa3c5e005623c8090c1f4a127ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
