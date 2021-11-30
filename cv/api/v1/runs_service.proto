@@ -1,0 +1,70 @@
+// Copyright 2021 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package cv.v1;
+
+option go_package = "go.chromium.org/luci/cv/api/v1;cvpb";
+
+import "go.chromium.org/luci/cv/api/v1/build.proto";
+
+// Manages and queries Runs.
+service Runs {
+  // Searches for Runs.
+  rpc SearchRuns(SearchRunsRequest) returns (SearchRunsResponse) {};
+}
+
+// A request message for SearchRuns RPC.
+message SearchRunsRequest {
+  // Returned builds must satisfy this predicate. Required.
+  RunPredicate predicate = 1;
+
+  // What portion of the Run message to return.
+  //
+  // If not set, the default mask is used, see Run message comments for the
+  // list of fields returned by default.
+  RunMask mask = 101;
+
+  // Number of builds to return.
+  // Defaults to 100.
+  // Any value >1000 is interpreted as 1000.
+  int32 page_size = 102;
+
+  // Value of SearchRunsResponse.next_page_token from the previous response.
+  // Use it to continue searching.
+  // The predicate and page_size in this request MUST be exactly same as in the
+  // previous request.
+  string page_token = 103;
+}
+
+// A response message for SearchRuns RPC.
+message SearchRunsResponse {
+  // Search results.
+  //
+  // Ordered by Run ID.
+  repeated Run runs = 1;
+
+  // Value for SearchRunsRequest.page_token to continue searching.
+  string next_page_token = 100;
+}
+
+// Defines a subset of Run fields to return.
+message RunMask {
+  // Fields of the Run proto to include.
+  //
+  // Follows the standard FieldMask semantics as documented at e.g.
+  // https://pkg.go.dev/google.golang.org/protobuf/types/known/fieldmaskpb.
+  google.protobuf.FieldMask fields = 1;
+}
