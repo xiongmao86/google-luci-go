@@ -16,6 +16,551 @@
       "message": "hmm, looks like the test failure is caused by the usage of fast clock but I can\u0027t reproduce it locally, I will continue debug once I come back (next Monday).",
       "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d9110b_e90e630c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "Sorry for slow review, my last week was a complete disaster productivity-wise.\n\nAlso, despite lots of comments, I think this CL is really good -- I just had lots of ideas, which I thought was worth mentioning (or maybe i feel too productive)\n",
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87d8d05_44aeccd1",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "qq: why not refreshCL unconditionally? We\u0027d want to refresh CLs anyway after any mutation just in case.\n\nDid we or you give this thought before? ( I can\u0027t recall anything)",
+      "range": {
+        "startLine": 112,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 38
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36af4e64_c5c02ef0",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "consider moving this copy-pasta above the switch and focus switch on setting `.Detail`",
+      "range": {
+        "startLine": 116,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 38
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da728b4c_ed6d2cf8",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "nit: strictly speaking, not necessary. It doesn\u0027t matter if we return first or last non-transient error.\n\nalso consider using 2 vars, which to me looks slightly more readable with fewer Transient.In() traversals:\n\nvar lastTrans, lastPerm error\nfor ... {\n  switch{\n  ...\n  default:\n    ...\n    if transient.Tag.In(err){\n      lastTrans \u003d err\n    } else {\n      lastPerm \u003d err\n    }\n  }\n}\n\nret :\u003d \u0026eventpb.LongOpCompleted{\n ...\n}\nswitch{\ncase lastPerm !\u003d nil:\n  return ret, lastPerm\ncase lastTrans !\u003d nil:\n  // Don\u0027t return a transient error to prevent long op from retrying.\n  // It should have been retried many times in this long op.\n  return ret, transent.Tag.Off().APply(lastTrans)\ndefault:\n  return ret, nil\n}",
+      "range": {
+        "startLine": 126,
+        "startChar": 24,
+        "endLine": 126,
+        "endChar": 51
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74984d1f_1e7f4075",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 44
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bcaf9c7_e9b2b6cf",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "I forgot already that the event is actually used on permanent errors by the long op handler. Do you think it\u0027s worth adding a comment here about that?",
+      "range": {
+        "startLine": 146,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 2
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55adbcf1_53b309c0",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "consider instead to have `triggers map[common.CLID]*run.Trigger`, as this is the only remaining use of RunCLs.",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 14
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636a6bc9_ae09f75e",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "nit: since you are avoiding copy-pasta already, might as well just use `cl` 😄",
+      "range": {
+        "startLine": 196,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 12
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99793c1_3dd1523e",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "I don\u0027t see value in this struct. If you want to avoid passing `cancelInputs` as an argument to func calls (like you do with `results` already), then just add `cancelInput` into the CancelTriggerOp struct, since CancelTriggersOp is already a single-use object (this is actually one of the reasons for making Base a single-use object).\n\nThus, I think there are 2 self-consistent ways:\n *  neither inputs nor results  are stored in a struct, but always explicitly passed, thus `cancellator` is useless\n * both are stored in the struct, but then it might as well be the Op.\n \n\nMy preference is for the latter, simplifying func signatures, s.t. top-level do() becomes like this:\n\n\nfunc (op *...)do(){\n  // Compute .inputs.\n  if err :\u003d op.loadInputs(ctx); err !\u003d nil {\n    return err\n  }\n  // Compute .results, which also contains any errors encountered.\n  op.execInParallel(ctx)\n  // Analyze \u0026 convert .results into long op result \u0026 high-level error.\n  ...\n}\n\n\nwhere execInParallel is the current code\u0027s cancellator.run()",
+      "range": {
+        "startLine": 231,
+        "startChar": 3,
+        "endLine": 231,
+        "endChar": 14
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc9fe9a_6043eda9",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "nit: `inputs`",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 234,
+        "endChar": 13
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "667865dd_69f4a4da",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "So, this is basically dc.CloseAndDrain() but returning ctx.Err().\nHence, you clearly thought about something, but I don\u0027t grasp what it is you are trying to accomplish.\n\nIf you want ctx.Err() returned, then why not simpler code:\n\n  dc.Close()\n  \u003c-ds.DrainC\n  return results, ctx.Err()\n\nMore generally, why would you want to avoid draining at all iff the Send function respects the context lifetime?\n\nMy own philosophy on this has changed over time, and now I default to Drain, unless individual Send() isn\u0027t respecting of context, in which case I must take care to avoid resource leaks (e.g. RAM usage by stuck Send() goroutines) in some other way.\n\nOf course, one can\u0027t truly wait for the goroutine to complete, but we can wait on the very last user instruction to be executed via \n  go func(){defer workGroup.Done()} \n  workGroup.wait()\n, which is *mostly* good enough.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 2
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6cd7c7_eaa98933",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "avoid memory fragmentation \u0026 unnecessary memory de-reference by:\n  results []cancelResult  \ninstead of \n  results []*cancelResult  \n\nand use here:\n  result :\u003d \u0026results[ci.index]",
+      "range": {
+        "startLine": 295,
+        "startChar": 2,
+        "endLine": 295,
+        "endChar": 29
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2bfeab_d25ac9e4",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "nit: del \n\n(this empty space tricked me into expecting the func to continue, creating cognitive dissonance with the `return`",
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d226629_b0cd2a1e",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "this Java feeling, the factory of factories 😄",
+      "range": {
+        "startLine": 309,
+        "startChar": 22,
+        "endLine": 309,
+        "endChar": 38
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99a3618_2fc7066d",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "nit: its own block",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 53
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "def0c53c_6048e19e",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "1) wow, that\u0027s excessive for a unittest.\n2) how would you debug a specific combo which fails?\n\nConsider this instead:\n\ntestHappyPath :\u003d func(clCount, concurrency int, suffix string) {\n  Convey(fmt.Sprintf(\"%s [%d CLs with concurrency %d]\", ...), func(){\n    \u003csame as now\u003e\n  })\n}\ntestHappyPath(\"single\", 1, 1)\ntestHappyPath(\"serial\", 4, 1)\ntestHappyPath(\"concurrent\", 200, 8)",
+      "range": {
+        "startLine": 150,
+        "startChar": 35,
+        "endLine": 150,
+        "endChar": 38
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d932990b_6d7710f4",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a5a927_7d4ba779",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "might remove this, since L178 already covers it",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 45
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfcb14c9_170d1877",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "TBH, this isn\u0027t a business requirement, even though the current impl does expect this. I\u0027d remove this assertion (but while writing \u0026 debuging this code, I\u0027d probably check for this anyway to ensure my own sanity)",
+      "range": {
+        "startLine": 173,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 7
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd40e04_03ea70d0",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "nit: I\u0027d just leave L184 as more important to test here -- for the rest we expect gerrit/cancel package to do its job. But if you want to assert that trigger was deleted, how about\n  So(trigger.Find(changeInfo, configGroup), ShouldBeNil)\n?",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 7
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e4f5d1_27690a13",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "IIUC, the only reason you needed physical clock was for this test case, right?\n\nIf so, I\u0027d consider 3 approaches:\n\n0) just delete the test. It\u0027s not super important.\n\n1) make the test only run on demand and with physical clock. In practice, this will be close to (0), as few would opt-in, unless you set up a post-commit builder.\n\n2) use normal test clock, but add a test callback every time channel\u0027s batch is executed, from which you bump test clock time by 1 minutes.\n(you can also abuse gf.ACLs for this, see my other comment)\nSince half the CLs don\u0027t have leases, once they are all executed, testclock time will be at least N/2 minutes after the start, by which point more some leases must expire, pushing time forward, and so on.",
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87c902b_24623dda",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "FYI/FWIW: I abused the gf.ACL machinery to simulate arbitrary errors (e.g. gerrit/updater package, iirc). I wish i had time to refactor gf.ACLs into into something like gf.SideEffect with a saner signature, whereby ACLs are just one possible thing to add there.",
+      "range": {
+        "startLine": 233,
+        "startChar": 1,
+        "endLine": 234,
+        "endChar": 29
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34ffb82_08f752ae",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "re physical clock: this will definitely be flaky",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 125
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bff924a_96b1146c",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e985887_29fd0f2f",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "i think you should just make a helper function\n    assertTriggerRemoved(ct.Gfake, result.ExternalID)\n    \n(this also asserts gHost is correct indirectly, since you are only populating changes from the one gHost into gFake)",
+      "range": {
+        "startLine": 284,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 99
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

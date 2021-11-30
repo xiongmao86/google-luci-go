@@ -666,6 +666,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8108f2_6f973dcf",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "I didn\u0027t check tests yet, but in general:\n1) using physical clock in *unittest* almost guarantees the flakiness on over-subscribed bots.\n2) The physical clock is fine for blackbox testing with sufficient resources in both CPU \u0026 time to execute the system as if in production.\n3) This is why I didn\u0027t actually use physical clock in any CV test run in CQ -- one has to opt-in into running these tests manually \n\n(speaking of (3), ideally we\u0027d have a Post-commit (CI) builder to run CQ tests with simulated DS flakiness and perhaps with a physical clock)",
+      "parentUuid": "dd03a664_eb9a8c86",
+      "range": {
+        "startLine": 303,
+        "startChar": 3,
+        "endLine": 303,
+        "endChar": 73
+      },
+      "revId": "86953a5e78da1b6f42ae5699110d71f9ef9af594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe08851f_511edb2c",
@@ -703,6 +727,30 @@
       "side": 1,
       "message": "I think my statement here is somewhat misleading. My logic is like\n\n  delay :\u003d exponentialBackoffRetryItertor.Next()\n  if now + delay \u003c lease_expiry_time:\n    return delay\n  else:\n    return lease_expiry_time - now\n    \nBut I don\u0027t know what will be a better way to express that. any better ideas?",
       "parentUuid": "fe08851f_511edb2c",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 43
+      },
+      "revId": "86953a5e78da1b6f42ae5699110d71f9ef9af594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c71a18_a918c72e",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-11-30T20:56:45Z",
+      "side": 1,
+      "message": "ah, yeah, this makes sense. I didn\u0027t even bother reading the logic the first time, sorry. How about:\n\nIf the error is alreadyInLease, this iterator returns the earliest time of the lease expiry and the inner\u0027s iterator next retry.",
+      "parentUuid": "ec546811_6cbe0d4e",
       "range": {
         "startLine": 397,
         "startChar": 0,
