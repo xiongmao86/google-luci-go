@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0002ba_284f543d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T03:02:56Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "740b70f1fa05c739210c3c18eb13df4a97c08a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d85835d_5f6a7480",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T03:02:56Z",
+      "side": 1,
+      "message": "nit: i\u0027d put it or above aggregator, s.t. crons are next to each other.",
+      "revId": "740b70f1fa05c739210c3c18eb13df4a97c08a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
