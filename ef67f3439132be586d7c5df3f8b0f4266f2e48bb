@@ -182,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc3037fc_68acff82",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-01T04:59:39Z",
+      "side": 1,
+      "message": "I\u0027d like to correct the above statement. After chatting with Robbie again, it seems like those two are a dup. We can definitely get rid of Build.Infra.BBagent.Input as it\u0027s not been used anywhere yet. \n\nAs for Build.Infra.BBagent, it\u0027s a substitute of bbagentArgs. It is designed for the transition phase and should be removed eventually. It was intended to used in get_build experiment but hasn\u0027t rolled out to Prod yet. Now that we\u0027ve started to have new fields which overlaps with Build.Infra.BBagent. We can skip this transitionary Infra.BBagent and remove the entire message. I\u0027ll dig into it a bit more to see if we can safely get rid of it.",
+      "parentUuid": "ced5d3b4_d90324c1",
+      "range": {
+        "startLine": 385,
+        "startChar": 58,
+        "endLine": 385,
+        "endChar": 71
+      },
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00c89fde_1f332e16",
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "(my mental cache on this is ~weeks old at this point, and I feel like I\u0027m forgetting something...)\n\nYeah, what Yuanjun said here was my argument for why this should be a map (namely, this ${platform} trick only works for CIPD).\n\nHowever, practically speaking, it\u0027s going to be cipd-only for the time being, and having the map at the top here is currently unnecessary and confusing (as both of you have now correctly suggested). \n\n99.9% of builds are going to use a fixed cipd package for this, and for the 0.1% of builds not using the prod bbagent package, it\u0027s going to be us experimenting with new bbagent versions... in which case I think it should be fine to just have experimental/bbagent/${platform} or whatever be a common cipd package that\u0027s cooked into led and has the \u0027is a bootstrap client\u0027 setting in the global cipd config. Originally I was thinking that we should make led flow work the way it does today (namely by putting the `bbagent` binary into CAS), but this isn\u0027t really necessary.\n\nI\u0027ve updated the doc (yet again) with another simplification for this which moves the map from a top-level field here to a \"to be added later\" comment within an Agent.Source message.",
       "parentUuid": "00c89fde_1f332e16",
+      "range": {
+        "startLine": 395,
+        "startChar": 18,
+        "endLine": 395,
+        "endChar": 45
+      },
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0592098d_7d8e82c5",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-01T04:59:39Z",
+      "side": 1,
+      "message": "Updates:\nchatted offline with Robbie. Instead of using `Agent.Input.agent_executable` and `Agent.Output.agent_executable`, it\u0027s changed to be `Agent.source`. This is more reasonable as they are not really bbagent input/output.  We\u0027ll also have an Agent.Output.agent_platform field to indicate which platform it runs on. The `Source` structure also be changed from a mapping to a message structure, where it contains cipd with `${platform}` suffix. In future, the `Source` can be extended to include a mapping of RBE-CAS as well,  in case it needs to support the `platform-to-CAS` agent binary spec.  The design doc now should have the final version of this proto under `message Source` section of https://docs.google.com/document/d/15Xr-tWunCFOylQFzHXByR2c2ppkTlHR3mATeGLGDvhI/edit#heading\u003dh.1xqwlaa0a93 \n\nThen, the bbagent cipd only needs to be resolved once in CreateBuild. I\u0027ll also move the DescribeBootstrapBundle cache code in this CL into a new create_build.go file in a follow-up CL.",
+      "parentUuid": "064d9555_c42d7789",
       "range": {
         "startLine": 395,
         "startChar": 18,
