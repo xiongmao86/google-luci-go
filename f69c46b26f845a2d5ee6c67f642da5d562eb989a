@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6a5fc7_819e2b60",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-01T20:08:17Z",
+      "side": 1,
+      "message": "nit: datastore.Count implies KeysOnly(true)",
+      "range": {
+        "startLine": 246,
+        "startChar": 42,
+        "endLine": 246,
+        "endChar": 50
+      },
+      "revId": "f69c46b26f845a2d5ee6c67f642da5d562eb989a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
