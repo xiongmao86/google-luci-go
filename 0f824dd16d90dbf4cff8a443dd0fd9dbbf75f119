@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b809b7_443439cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-01T18:13:32Z",
+      "side": 1,
+      "message": "responded in the other comment. PTAL",
+      "parentUuid": "45d24d6c_293b8a53",
+      "revId": "0f824dd16d90dbf4cff8a443dd0fd9dbbf75f119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c1feb49_bf04a941",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-12-01T08:01:00Z",
       "side": 1,
       "message": "this seems a bit weird; shouldn\u0027t `reportMaxAge` and `reportBuildCount` both observe \u0026 return context termination errors?",
+      "revId": "0f824dd16d90dbf4cff8a443dd0fd9dbbf75f119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94acf99_58d63f3a",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-01T18:13:32Z",
+      "side": 1,
+      "message": "There are 3 group(s) of goroutines.\n\n(1) The main goroutine running datastore.RunBatch() at L156\n(2) The goroutine running this generator function\n(3) The goroutine(s) processing the generated task(s) via reportMaxAge() and reportBuildCount().\n\nYes, reportMaxAge() and reportBuildCount() are expected to terminate themselves when context cancelled, so that (3) goroutines can terminate on context cancellation.\n\nThis select{} and logging are for (2). Even if (3) started returning context termination errors, (2) would still continue generating tasks for (3), until it exhausts all the items from workC at L104.\n\nThat said, I realized that it\u0027d be simpler to check the context at L104. I made a patch. PTAL.",
+      "parentUuid": "4c1feb49_bf04a941",
       "revId": "0f824dd16d90dbf4cff8a443dd0fd9dbbf75f119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
