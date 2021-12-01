@@ -21,6 +21,8 @@ import (
 	"sync"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/cv/internal/common"
@@ -86,11 +88,29 @@ func (u *Updater) RegisterBackend(b updaterBackend) {
 //
 // At least one ID must be given.
 func (u *Updater) Schedule(ctx context.Context, id common.TryjobID, eid ExternalID) error {
-	// TODO(crbug.com/1227363): implement.
-	return nil
+	var err error
+	tryjob := &Tryjob{ID: id}
+	switch {
+	case id == 0 && eid == "":
+		return errors.New("At least one of the tryjob's IDs must be given.")
+	case eid == "":
+		err = datastore.Get(ctx, tryjob)
+		eid = tryjob.ExternalID
+	case id == 0:
+		tryjob, err = eid.Load(ctx)
+		if errors.Unwrap(err) == datastore.ErrNoSuchEntity {
+			logging.Infof(ctx, "Ignoring irrelevant build %s", eid)
+			return nil
+		}
+		id = tryjob.ID
+	}
+	if err != nil {
+		return err
+	}
+	return u.tqd.AddTask(ctx, &tq.Task{
+		Payload: &UpdateTryjobTask{ExternalId: string(eid), Id: int64(id)},
+	})
 }
-
-// implementation details.
 
 func (u *Updater) handleTask(ctx context.Context, task *UpdateTryjobTask) error {
 	// TODO(crbug.com/1227363): implement.
