@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4fe68c_97babb74",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T01:49:03Z",
+      "side": 1,
+      "message": "please document\n\nalso, it\u0027s better to return `nil, nil` iff a map entry doesn\u0027t exist\n(there is precedent for this in CV, e.g. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/model.go;l\u003d117;drc\u003da677eb38886c5733f5a13758b5baa0a02aa9d0a8).\nRational: it\u0027s easier to check for non-existent entity than having to unwrap the error and check for datastore.NoSuchEntityError.\n(but I wasn\u0027t always this smart, so see this horror \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/model.go;l\u003d121;drc\u003d79821bc403f827be274a9218c0bda919943894a9\n)\n\nAlso, if map exists, but not Tryjob entity, that\u0027s extremely unlikely (someone must be removing the old entities) and it\u0027s fine to return a *transient* error, see \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/model.go;l\u003d132-139;drc\u003d79821bc403f827be274a9218c0bda919943894a9",
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "327b01e5_3bb63cb3",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T01:49:03Z",
+      "side": 1,
+      "message": "nit-nit: strictly speaking, you don\u0027t need to allocate this in the heap, so \u0026 isn\u0027t necessary here. This is what I prefer as it indicates my intent that the object won\u0027t outlive the function duration.\n\nThat said, I guess Go compiler is free to allocate it on the heap anyway, if Go compiler can\u0027t rule out potential escaping of the reference to this object off the lifetime of the function body.",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83d6b348_87d7023c",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T01:49:03Z",
+      "side": 1,
+      "message": "transient, here and also below.",
+      "range": {
+        "startLine": 106,
+        "startChar": 85,
+        "endLine": 106,
+        "endChar": 90
+      },
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d94776cd_d70160e4",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T01:49:03Z",
+      "side": 1,
+      "message": "%q\n\neasier to spot if e.g. e\u003d\u003d\u0027\u0027 or something similar.",
+      "range": {
+        "startLine": 106,
+        "startChar": 59,
+        "endLine": 106,
+        "endChar": 60
+      },
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e6430a_2f4fa858",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T01:49:03Z",
+      "side": 1,
+      "message": "nit: T\n\n(to indicate it\u0027s a Tryjob entity, as opposed to a tryjob)",
+      "range": {
+        "startLine": 111,
+        "startChar": 47,
+        "endLine": 111,
+        "endChar": 48
+      },
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5d2373_d45b9c71",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T01:49:03Z",
+      "side": 1,
+      "message": "nit-imo: ExternalID is better, as it\u0027s discoverable with brute search, but I admit I am not always consistent.",
+      "range": {
+        "startLine": 111,
+        "startChar": 59,
+        "endLine": 111,
+        "endChar": 70
+      },
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
