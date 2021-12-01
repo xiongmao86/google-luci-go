@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a74ed27_40d25641",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-01T19:47:54Z",
+      "side": 1,
+      "message": "entity. Returns nil Tryjob if the given externalID doesn\u0027t exist in LUCI CV.",
+      "range": {
+        "startLine": 104,
+        "startChar": 31,
+        "endLine": 104,
+        "endChar": 32
+      },
+      "revId": "a913af8478ae33872b931a6042cd8b9d6ed2c079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86d5db66_0faaf32d",
         "filename": "cv/internal/tryjob/external_id.go",
         "patchSetId": 9
