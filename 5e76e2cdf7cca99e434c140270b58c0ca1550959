@@ -261,6 +261,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "792c9947_688af9d5",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-01T21:46:21Z",
+      "side": 1,
+      "message": "I seriously considered this. What I was worried about is Resolve returning a non transient error due to a small percentage of the eids, and us unintentionally dismissing the whole batch of notifications.\n\nI couldn\u0027t think of a non-transient error that Resolve could return, but it seemed like an unsafe assumption.\n\nWDYT?",
+      "parentUuid": "9a328bdf_50f7a68c",
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cbe9262_58134a1e",
         "filename": "cv/internal/tryjob/external_id.go",
         "patchSetId": 25
