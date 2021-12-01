@@ -22,6 +22,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/gae/service/datastore"
 )
 
@@ -121,4 +122,37 @@ func (e ExternalID) Load(ctx context.Context) (*Tryjob, error) {
 	}
 
 	return res, nil
+}
+
+// Resolve converts ExternalIDs to internal TryjobIDs.
+//
+// It retuns a slice of TryjobIDs and a MultiError, both the same length as
+// eids.
+func Resolve(ctx context.Context, eids ...ExternalID) ([]common.TryjobID, errors.MultiError) {
+	tjms := make([]tryjobMap, len(eids))
+	for i, eid := range eids {
+		tjms[i].ExternalID = eid
+	}
+	me := make(errors.MultiError, len(eids))
+	errs := datastore.Get(ctx, tjms)
+	if errs != nil {
+		var isMulti bool
+		me, isMulti = errs.(errors.MultiError)
+		if !isMulti {
+			// This can happen when a single tryjobMap is given to .Get().
+			me = errors.NewMultiError(errs)
+		}
+		for i := range me {
+			if me[i] == datastore.ErrNoSuchEntity {
+				// Swallow this error, let the zero-val TryjobID be returned
+				// for this eid, to indicate that there is no match.
+				me[i] = nil
+			}
+		}
+	}
+	ret := make([]common.TryjobID, len(eids))
+	for i, tjm := range tjms {
+		ret[i] = tjm.InternalID
+	}
+	return ret, me
 }
