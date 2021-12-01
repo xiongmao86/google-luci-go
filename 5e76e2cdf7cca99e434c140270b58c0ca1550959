@@ -374,6 +374,24 @@
       "parentUuid": "348c227a_5712714b",
       "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "184b3f33_57cc39e2",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-01T22:40:48Z",
+      "side": 1,
+      "message": "huh.. Gerrit cut off my second paragraph.\n\nI think I\u0027m proposing just validate at least one of ids is provided here and offload the resolving Internal ID thing to `handleTask`.",
+      "parentUuid": "e48cbc0d_43410dcb",
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
