@@ -18,6 +18,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef064744_d7464978",
+        "filename": "cv/internal/changelist/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T03:00:12Z",
+      "side": 1,
+      "message": "\u003e ST1016: methods on the same type should have the same receiver name (seen 2x \"eid\", 3x \"e\")\n\nha, ok: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3310097",
+      "parentUuid": "a10ec201_5e54f032",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "84c694bcdad0c600872f6cc6cdb44a0e3d4d3f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae17c65f_50a4ba71",
