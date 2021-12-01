@@ -19,5 +19,26 @@ var common = (function () {
     }
   };
 
+  // Adds the active class to the selected element,
+  // highlighting the group clicked in the scroller.
+  exports.setSelection = (name, element, elementClass) => {
+    const selectionChangedEvent = new CustomEvent('selectionChanged', {
+      bubble: true,
+      detail: {
+        selected: name,
+      }
+    });
+    const selectorElements = Array.from(document.getElementsByClassName(elementClass));
+  
+    selectorElements.forEach((currentSelection) => {
+      if (currentSelection.dataset.name === name) {
+        currentSelection.classList.add('active');
+      } else {
+        currentSelection.classList.remove('active');
+      }
+    });
+    element.dispatchEvent(selectionChangedEvent);
+  }
+
   return exports;
 })();
