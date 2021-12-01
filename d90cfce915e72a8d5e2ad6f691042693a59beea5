@@ -16,6 +16,24 @@
       "message": "nit: you could put this order and limit on q above; clauses on the query builder aren\u0027t ordered like in SQL.",
       "revId": "d90cfce915e72a8d5e2ad6f691042693a59beea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31400bfc_6f229d30",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-01T20:13:40Z",
+      "side": 1,
+      "message": "ah, TIL. crrev.com/c/3311763. thanks",
+      "parentUuid": "15718209_0ff38ed6",
+      "revId": "d90cfce915e72a8d5e2ad6f691042693a59beea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
