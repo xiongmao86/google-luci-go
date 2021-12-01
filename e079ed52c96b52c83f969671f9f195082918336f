@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc53917f_2dd1a2d4",
+        "filename": "cv/internal/changelist/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T02:24:28Z",
+      "side": 0,
+      "message": "this was just inefficient, as it loaded map entity again for not good reason.\nLuckily, this was just a test func.",
+      "range": {
+        "startLine": 160,
+        "startChar": 3,
+        "endLine": 160,
+        "endChar": 25
+      },
+      "revId": "e079ed52c96b52c83f969671f9f195082918336f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
