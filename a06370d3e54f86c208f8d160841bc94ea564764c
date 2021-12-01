@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87a7a060_c3ebbcaa",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T02:24:38Z",
+      "side": 1,
+      "message": "fixing my own horror: https://crrev.com/c/3306631",
+      "parentUuid": "ee4fe68c_97babb74",
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "327b01e5_3bb63cb3",
         "filename": "cv/internal/tryjob/external_id.go",
         "patchSetId": 7
