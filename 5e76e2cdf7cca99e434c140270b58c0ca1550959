@@ -279,6 +279,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2057227_abd66e22",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T22:31:19Z",
+      "side": 1,
+      "message": "very good thought! So, here is a simple trick to make the assumption safe:\n  after checking for specialized ErrNoSuchEntity, we always annotate + tag DS errors with transient.Tag, e.g. the Lookup i meantioned before does:\n  \n    return nil, errors.Annotate(err, \"failed to load clMap\").Tag(transient.Tag).Err()\n\nOur assumption is that on hard DS failure, there isn\u0027t really anything we can do but retry, sooner or later, hence we don\u0027t care to distinguish if it\u0027s a misconfiguration (e.g. we messed terraform config) or a temporary network fluke.\n\n\n(speaking of which, you\u0027ve forgotten to annotate/tag the errors here and I didn\u0027t notice till now)",
+      "parentUuid": "792c9947_688af9d5",
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cbe9262_58134a1e",
         "filename": "cv/internal/tryjob/external_id.go",
         "patchSetId": 25
