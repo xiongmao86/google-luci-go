@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf9b53d_ef7ee5db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T02:57:31Z",
+      "side": 1,
+      "message": "sorry, this is not efficient, so I left suggestion, but unfortunately it\u0027d mean rewriting some of the tests",
+      "revId": "fc1d096df8746abda99704adbd1cac23fdc4a613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9566f4e_aefc6cc5",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T02:57:31Z",
+      "side": 1,
+      "message": "nit/fwiw, we now copy-pasta min func around most CV packges for readability of exactly this construct, e.g.:\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/mutator.go;l\u003d448;drc\u003d670eefd28d376c6ea384cd00cc3ed0d21fc9545f",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "fc1d096df8746abda99704adbd1cac23fdc4a613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e4a04e_5a180b24",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T02:57:31Z",
+      "side": 1,
+      "message": "This outsourcing of checking if a build is watched by CV to Schedule func will result in:\n  100% * N datastore.Get calls to load map entry\n  ~1% * N datastore.Get calls to load \u0026\u0026immediately discard tryjob entity for watched builds\n  ~99%*N of log entries to report skipped schedule for unwatched build\n  \n(see also comment in Schedule about not resolving `eid`)\n\n\nBetter to do just 1 datastore.Get and no log entries for skipped builds:\n\n  // First, extract all externalIDs from all messages, sequentially.\n  // Second, batch resolve all external to internalIDs with 1 DS RPC\n  ids, err :\u003d tryjob.Resolve(ctx, eids...) \n  // Third, parallelize updater.Schedule calls, each just doing tq.AddTask",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 6
+      },
+      "revId": "fc1d096df8746abda99704adbd1cac23fdc4a613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "947b9e2a_41df4d08",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T02:57:31Z",
+      "side": 1,
+      "message": "poolErr\n\nif this actually panics, i\u0027d rather see what happened than why it shouldn\u0027t have",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 85
+      },
+      "revId": "fc1d096df8746abda99704adbd1cac23fdc4a613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87dd0038_d6a40af0",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T02:57:31Z",
+      "side": 1,
+      "message": "better to offload this resolution to the handler and check here only for at least 1 being specified.\n\nreason: consider happy path.\nTQ handler will have to load a tryjob entity anyway.\nThus, in total, the code as load Tryjob entity from DS twice (% Redis caching, but Redis will be asked twice for sure)\nOTOH, doing this only in handler means only 1 load.",
+      "revId": "fc1d096df8746abda99704adbd1cac23fdc4a613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
