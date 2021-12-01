@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adf5b544_d999f253",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T02:27:16Z",
+      "side": 1,
+      "message": "indeed, done % it\u0027s still important to document semantics of when (nil, nil) is returned",
+      "parentUuid": "87a7a060_c3ebbcaa",
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "327b01e5_3bb63cb3",
         "filename": "cv/internal/tryjob/external_id.go",
         "patchSetId": 7
