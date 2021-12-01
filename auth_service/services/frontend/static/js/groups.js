@@ -66,7 +66,7 @@ class GroupChooser {
         var description = clone.querySelector('small');
 
         // Modify contents and append to parent.
-        listEl.setAttribute('data-group-name', group.name);
+        listEl.setAttribute('data-name', group.name);
         name.textContent = group.name;
         description.textContent = trimGroupDescription(group.description);
         this.element.appendChild(clone);
@@ -76,7 +76,7 @@ class GroupChooser {
         console.error('Unable to load HTML template element, not supported.')
       }
       listEl.addEventListener('click', () => {
-        this.setSelection(group.name);
+        common.setSelection(group.name, this.element, 'list-group-item');
       });
     };
 
@@ -85,33 +85,11 @@ class GroupChooser {
     });
   }
 
-  // Adds the active class to the selected element,
-  // highlighting the group clicked in the scroller.
-  setSelection(name) {
-    let selectionMade = false;
-    const selectionChangedEvent = new CustomEvent('selectionChanged', {
-      bubble: true,
-      detail: {
-        group: name,
-      }
-    });
-    const groupElements = Array.from(document.getElementsByClassName('list-group-item'));
-
-    groupElements.forEach((currentGroup) => {
-      if (currentGroup.dataset.groupName === name) {
-        currentGroup.classList.add('active');
-      } else {
-        currentGroup.classList.remove('active');
-      }
-    });
-    this.element.dispatchEvent(selectionChangedEvent);
-  }
-
   // Selects first group available.
   selectDefault() {
     let elements = document.getElementsByClassName('list-group-item');
     if (elements.length) {
-      this.setSelection(elements[0].dataset.groupName);
+      common.setSelection(elements[0].dataset.name, this.element, 'list-group-item');
     }
   }
 
@@ -211,10 +189,10 @@ window.onload = () => {
   };
 
   groupChooser.element.addEventListener('selectionChanged', (event) => {
-    if (event.detail.group === null) {
+    if (event.detail.selected === null) {
       console.log('new group flow');
     } else {
-      startEditGroupFlow(event.detail.group);
+      startEditGroupFlow(event.detail.selected);
     }
   });
 
