@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb166066_939f0e0b",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-01T02:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee4fe68c_97babb74",
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "327b01e5_3bb63cb3",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-12-01T01:49:03Z",
       "side": 1,
       "message": "nit-nit: strictly speaking, you don\u0027t need to allocate this in the heap, so \u0026 isn\u0027t necessary here. This is what I prefer as it indicates my intent that the object won\u0027t outlive the function duration.\n\nThat said, I guess Go compiler is free to allocate it on the heap anyway, if Go compiler can\u0027t rule out potential escaping of the reference to this object off the lifetime of the function body.",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a653f5_b2b833b3",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-01T02:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "327b01e5_3bb63cb3",
       "range": {
         "startLine": 104,
         "startChar": 8,
@@ -87,6 +129,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "579a4156_e1e0b860",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-01T02:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d94776cd_d70160e4",
+      "range": {
+        "startLine": 106,
+        "startChar": 59,
+        "endLine": 106,
+        "endChar": 60
+      },
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7098490_eaac424e",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-01T02:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83d6b348_87d7023c",
+      "range": {
+        "startLine": 106,
+        "startChar": 85,
+        "endLine": 106,
+        "endChar": 90
+      },
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76e6430a_2f4fa858",
@@ -123,6 +213,54 @@
       "writtenOn": "2021-12-01T01:49:03Z",
       "side": 1,
       "message": "nit-imo: ExternalID is better, as it\u0027s discoverable with brute search, but I admit I am not always consistent.",
+      "range": {
+        "startLine": 111,
+        "startChar": 59,
+        "endLine": 111,
+        "endChar": 70
+      },
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b310266_2e4b7c42",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-01T02:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76e6430a_2f4fa858",
+      "range": {
+        "startLine": 111,
+        "startChar": 47,
+        "endLine": 111,
+        "endChar": 48
+      },
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e27fe68_c302743d",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-01T02:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d5d2373_d45b9c71",
       "range": {
         "startLine": 111,
         "startChar": 59,
