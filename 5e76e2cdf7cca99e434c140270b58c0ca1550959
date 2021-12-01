@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6b9028_131f9e81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T16:29:30Z",
+      "side": 1,
+      "message": "much better 👍\nyet sorry, still comments, the only important one is about empty eids being resolved and the long comment about what is being tested.",
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77b5ac6a_2fa80272",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T16:29:30Z",
+      "side": 1,
+      "message": "consider this to reduce indentation / indirection in this func by moving \"factorization\" to L47:\n\nlistener :\u003d ...{\n  ProcessBatch: func(ctx context.Context, msgs []*pubsub.Message) error {\n    return processNotificationsBatch(ctx, updater, msgs)\n  },\n  ...\n}\n\n\nand here func is more natural:\nfunc processNotificationsBatch(ctx context.Context, updater scheduler, msgs []*pubsub.Message) error {\n\n}",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 65
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d4676d_f9f0c674",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T16:29:30Z",
+      "side": 1,
+      "message": "jFYI, when you expect no errors, you could use https://pkg.go.dev/go.chromium.org/luci/common/errors#NewLazyMultiError\n\nIn this case, always allocating the slice is probably faster and definitely cleaner code, so no AI.",
+      "range": {
+        "startLine": 59,
+        "startChar": 10,
+        "endLine": 59,
+        "endChar": 44
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e449da_93ec262d",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T16:29:30Z",
+      "side": 1,
+      "message": "this passes *all* eids for resolving, even if err[i] !\u003d nil, this is sub-optimal.\n\nIn fact, from my PoV, tryjob.Resolve in the future may be refactored to explicitly require passed externalIDs to be not \"\", and maybe even panic iff any one is \"\".\n\nConsider handling pubSub msg parsing errors first, even before the workpool. \n\nI suspect you might have chosen to keep eids same length as msgs to avoid messing with indexes, which is a fair concern, so consider this alternative:\n\neids :\u003d make([]tryjob.ExternalID, 0, len(msgs))\nremainingMsgs :\u003d make([]*Message, 0, len(msgs))\n// ALT but more fragile: remainingMsgs :\u003d msgs[:0],\n// since Message Pump is already safe wrt to msg slice modification 😊\nvar lastPermError error\nfor _, msg :\u003d range msgs {\n  switch eid, err :\u003d getBuildIDFromPubsubMessage(ctx, msg);{\n  case err !\u003dnil:\n    // Definitely permanent.\n    lastPermError \u003d err\n    msg.Ack()\n  default:\n    eids \u003d append(eids, eid)\n    remainingMsgs \u003d append(remainingMsgs, msg)\n  }\n}\n\n// Now, eid[i] is !\u003d \"\" and corresponds to remainingMsgs[i].",
+      "range": {
+        "startLine": 66,
+        "startChar": 30,
+        "endLine": 66,
+        "endChar": 51
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d49e3a_9000ae67",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T16:29:30Z",
+      "side": 1,
+      "message": "ha, just as I guessed -- matching IDs like this are unrealistic.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1f2791_773d5d7d",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T16:29:30Z",
+      "side": 1,
+      "message": "nit: i\u0027d const-ify it above.",
+      "range": {
+        "startLine": 120,
+        "startChar": 49,
+        "endLine": 120,
+        "endChar": 77
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cbed1b1_0b83769f",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T16:29:30Z",
+      "side": 1,
+      "message": "What part of prod code does this really test?\nI think this is testing the test setup itself while providing some coverage but no assertions to the prod codepath.\n\nIMO, what testUpdater should really do is record which tryjob IDs were tried to be scheduled, possibly grouped by success/failure. I\u0027d record only the external IDs for simplicity of assertions s.t. test code itself don\u0027t need to worry about specific internal IDs.\nThen, the test itself should assert that set of scheduled tryjobs IDs matches the set you expected.\n\nConcretely, i suggest:\n\ntestUpdater{\n  mutex\n  results map[schedulingResult]stringset.Set // of ExternalIDs\n}\n\nand in test code you compute \n  expectedSuccessIDs stringset.Set\nwhile you are creating PubSub messages + populating tryjobs into Datastore.\ns.t. at the end you assert\n  So(expectedSuccessIDs.SortedSlice(), ShouldResemble, updater.results[ok])\n \n \n(this also applies to other tests).",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 75
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62155d63_f58f9440",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T16:29:30Z",
+      "side": 1,
+      "message": "style-nit: this is normally done via iota, but here I don\u0027t really care.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 46
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a3e319f_6b2febb6",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T16:29:30Z",
+      "side": 1,
+      "message": "smart 😊\n\n(I\u0027d personally inject it into the backend\u0027s hostname, s.t. you can freely increase batch size to say 500, in some test in the future)",
+      "range": {
+        "startLine": 151,
+        "startChar": 38,
+        "endLine": 151,
+        "endChar": 41
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f511fcda_2becb7ac",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T16:29:30Z",
+      "side": 1,
+      "message": "nit: sepearate block",
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a328bdf_50f7a68c",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T16:29:30Z",
+      "side": 1,
+      "message": "I do like the idea of exactly one error per tryjob ID, as this makes things simpler at call sites vs having to handle both singular and mutlieErrors, like the callers of raw datastore.Get calls.\n\nHowever, consider the chance that the returned mutliError will have a mix of nils and non-nils. I think it\u0027s very small, as it requires Datastore to be generally working, except for all replicas of a specific shard (\u003drange) of the keyspace.\nI think there is much higher likelyhood of the DS being entirely unavailable, e.g. due to network issues.\n\nThus, what are pros/cons for the caller of this func to have dedicated logic for handling such a mix of nil and non-nil errors?\n + allows to make some progress for available map entities, while retrying later those which were unavailable\n - more complexity, more bugs\n \nFor CV, I think this incremental progress isn\u0027t crucial, as we aren\u0027t targeting 99.99%+ SLOs, so I\u0027d rather avoid complexity at call sites if possible.\nThis is why I chose changelist.Lookup() to always return a singular error s.t. callsites are trivial to write/read:\n\nids, err :\u003d changelist.Lookup(ctx, eids...)\nif err !\u003d nil {\n  return err\n}\n\n(e.g. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/model.go;l\u003d212;drc\u003d259a85dd70ad602f77dd82d93385dc432ffd03cd)\n\n\nNow, I do see that the only caller of this func *so far* is indeed achiving the partial progress, which is admirable. But, there might be other users later, which would propagate complicated multierror handling to more places.\n\nSo, I *suggest*, but don\u0027t insist, to follow the changelist.Lookup choice as a better trade off.",
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbe9262_58134a1e",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T16:29:30Z",
+      "side": 1,
+      "message": "Are you sure? I thought a slice of size 1 still results in a multiError of size 1.\n\nEither way, one should handle the case of a singular error returned even for N tryjobs because some obscure code path in DS library might actually do this (if not now, then maybe in the future after some refactoring) while *this* func claims to return the multiError of size N *always*.\n\nSee this code for the prior art: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/load.go;l\u003d164-180;drc\u003df74c001c3979891feb889e3fd2a97c632e4c9953",
+      "range": {
+        "startLine": 142,
+        "startChar": 3,
+        "endLine": 143,
+        "endChar": 34
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc0b828_62bf75fe",
+        "filename": "cv/internal/tryjob/testing.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T16:29:30Z",
+      "side": 1,
+      "message": "Frankly, I don\u0027t like this as this encourages writing unrealistic tests, e.g. where  external ID \"x/1\" and \"x/2\" correspond to internal IDs 1 and 2, which is highly unlikely in practice and may hide subtle bugs.\n\nFor CLs, I think we\u0027ve been mostly happy in tests with  https://pkg.go.dev/go.chromium.org/luci/cv/internal/changelist#ExternalID.MustCreateIfNotExists\n\nand if batch-creation is necessary, we just created local helper in test file which calls MustCreateIfNotExists for each CL to be created.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 87
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
