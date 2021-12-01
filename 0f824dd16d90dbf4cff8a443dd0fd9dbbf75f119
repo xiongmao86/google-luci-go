@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d24d6c_293b8a53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-01T08:01:00Z",
+      "side": 1,
+      "message": "lgtm (but context timeout change doesn\u0027t make sense to me)",
+      "revId": "0f824dd16d90dbf4cff8a443dd0fd9dbbf75f119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c1feb49_bf04a941",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-01T08:01:00Z",
+      "side": 1,
+      "message": "this seems a bit weird; shouldn\u0027t `reportMaxAge` and `reportBuildCount` both observe \u0026 return context termination errors?",
+      "revId": "0f824dd16d90dbf4cff8a443dd0fd9dbbf75f119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
