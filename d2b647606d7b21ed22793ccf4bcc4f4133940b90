@@ -46,6 +46,30 @@
       },
       "revId": "d2b647606d7b21ed22793ccf4bcc4f4133940b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c52e612_4f598644",
+        "filename": "buildbucket/appengine/internal/metrics/context.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-01T18:47:33Z",
+      "side": 1,
+      "message": "Still lgtm.",
+      "parentUuid": "b4b04c8d_04a1d9f8",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "d2b647606d7b21ed22793ccf4bcc4f4133940b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
