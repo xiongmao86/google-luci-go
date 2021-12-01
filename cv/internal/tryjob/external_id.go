@@ -15,11 +15,13 @@
 package tryjob
 
 import (
+	"context"
 	"fmt"
 	"strconv"
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/gae/service/datastore"
 )
 
 // ExternalID is a unique ID deterministically constructed to identify tryjobs.
@@ -96,4 +98,18 @@ func (e ExternalID) kind() (string, error) {
 		return "", errors.Reason("invalid ExternalID: %q", s).Err()
 	}
 	return s[:idx], nil
+}
+
+func (e ExternalID) Load(ctx context.Context) (*Tryjob, error) {
+	tjm := &tryjobMap{ExternalID: e}
+	if err := datastore.Get(ctx, tjm); err != nil {
+		return nil, errors.Annotate(err, "resolving external id %s to a tryjob entity", e).Err()
+	}
+
+	res := &Tryjob{ID: tjm.InternalID}
+	if err := datastore.Get(ctx, res); err != nil {
+		return nil, errors.Annotate(err, "retrieving tryjob with external id %s", e).Err()
+	}
+
+	return res, nil
 }
