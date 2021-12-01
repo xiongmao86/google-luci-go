@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b4f23ae_cb49c544",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T02:22:30Z",
+      "side": 1,
+      "message": "this also helps with showing off *all* places where this was used.",
+      "revId": "84c694bcdad0c600872f6cc6cdb44a0e3d4d3f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae17c65f_50a4ba71",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T02:22:30Z",
+      "side": 1,
+      "message": "yup, this err wans\u0027t annotated before by mistake.",
+      "revId": "84c694bcdad0c600872f6cc6cdb44a0e3d4d3f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
