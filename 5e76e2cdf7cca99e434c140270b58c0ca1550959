@@ -356,6 +356,24 @@
       "message": "nit: If we always resolve external id to internal id before scheduling, then is it really necessary to include external id in the task payload? The task handler will anyway get it when loading the Tryjob entity from datastore.",
       "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48cbc0d_43410dcb",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-01T22:33:31Z",
+      "side": 1,
+      "message": "I think it\u0027s handy for debugging / \"manhole\" operation via admin API, e.g. triggering task when you know just the BB ID.",
+      "parentUuid": "348c227a_5712714b",
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
