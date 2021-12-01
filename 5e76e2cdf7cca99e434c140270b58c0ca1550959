@@ -87,6 +87,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b05518c6_2e39fe81",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-01T20:17:17Z",
+      "side": 1,
+      "message": "nit: blanket line after",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 1
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "53d49e3a_9000ae67",
@@ -278,6 +301,23 @@
         "endLine": 29,
         "endChar": 87
       },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348c227a_5712714b",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-01T20:17:17Z",
+      "side": 1,
+      "message": "nit: If we always resolve external id to internal id before scheduling, then is it really necessary to include external id in the task payload? The task handler will anyway get it when loading the Tryjob entity from datastore.",
       "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
