@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e1f8b06_6066568e",
+        "filename": "buildbucket/appengine/internal/metrics/context.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-01T11:17:26Z",
+      "side": 1,
+      "message": "I think you should use \u0026serviceInfoCtxKey (may have to change const to var). By using the memory address it can\u0027t be accidentally overwritten if some other function in some other package stores something in the context with the same value.\n\nI thought golint would warn about this. Does setting the type to serviceInfoCtxKeyType circumvent the warning? If so, you can also get rid of serviceInfoCtxKeyType and just use a string, as long as you\u0027re using \u0026serviceInfoCtxKey here.",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "d2b647606d7b21ed22793ccf4bcc4f4133940b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
