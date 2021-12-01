@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2d4525_fbd194fb",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-01T01:28:59Z",
+      "side": 1,
+      "message": "Just didn\u0027t think of it. Done.",
+      "parentUuid": "982630e1_0242eafa",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 19
+      },
+      "revId": "48051c94c33c776579fad02922c58b451f26f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44327351_17140b9b",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-30T21:58:55Z",
       "side": 1,
       "message": "Please, annotate DS errors before returning, for consistency with the rest of CV code.",
+      "range": {
+        "startLine": 120,
+        "startChar": 25,
+        "endLine": 120,
+        "endChar": 28
+      },
+      "revId": "48051c94c33c776579fad02922c58b451f26f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f713c4c_d4916683",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-01T01:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44327351_17140b9b",
       "range": {
         "startLine": 120,
         "startChar": 25,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d8dcfc_06b9006b",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-01T01:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbb90890_665ea563",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 27
+      },
+      "revId": "48051c94c33c776579fad02922c58b451f26f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42cbd548_b0fd5216",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2b79cd_08a311ec",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-01T01:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42cbd548_b0fd5216",
+      "range": {
+        "startLine": 21,
+        "startChar": 66,
+        "endLine": 21,
+        "endChar": 74
+      },
+      "revId": "48051c94c33c776579fad02922c58b451f26f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9edd512a_6bdfa997",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-11-30T21:58:55Z",
       "side": 1,
       "message": "nit: if you are going this far, then add an important aspect: \"and notifies Runs which care about this Tryjob\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "48051c94c33c776579fad02922c58b451f26f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd9f70f_fb0180df",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-01T01:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9edd512a_6bdfa997",
       "range": {
         "startLine": 22,
         "startChar": 9,
