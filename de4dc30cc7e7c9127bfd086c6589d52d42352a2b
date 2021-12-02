@@ -16,6 +16,24 @@
       "message": "this is a bit confusing; I think the doc here should make it clear how the wrapper will be used.\n\nMaybe:\n\n   // Wrapper is a command and its args which will be used to \u0027wrap\u0027 the execution\n   // of `cmd`.\n   //\n   // Given:\n   //    wrapper \u003d [\u0027/some/exe\u0027, \u0027--arg\u0027]\n   //    cmd \u003d [\u0027my_exe\u0027, \u0027--other-arg\u0027]\n   //\n   // Buildbucket\u0027s agent will invoke:\n   //\n   //    /some/exe --arg -- /path/to/task/root/dir/my_exe --other-arg\n   //\n   // Note that \u0027--\u0027 is always inserted between the wrapper and the target\n   // cmd.\n   //\n   // The wrapper program MUST maintain all the invariants specified in \n   // go.chromium.org/luci/luciexe (likely by passing-through\n   // most of this responsibility to `cmd`).\n   //\n   // It is allowed for wrapper[0] to be an absolute path; In this case it\n   // is your responsibility to ensure the target binary is correctly deployed\n   // on any machine where the Build might run (by whatever means you use to\n   // prepare/adjust your system image).\n   //\n   // If wrapper[0] is a bare file name (no leading \u0027/\u0027 or drive for windows),\n   // it will be looked for in $PATH (and the same rules apply for pre-distribution\n   // as in the absolute path case).\n   //  \n   // If wrapper[0] starts with \u0027./\u0027 or contains a \u0027/\u0027 then it\u0027s considered \n   // relative to the task root (and you\u0027d want to supply it via CIPD).\n   repeated string wrapper \u003d 4;\n\nOr something like that.\n\nI\u0027m not sure why the WrapperCmd message is needed though?",
       "revId": "de4dc30cc7e7c9127bfd086c6589d52d42352a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f41d8a3_1db7651f",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-12-02T18:10:16Z",
+      "side": 1,
+      "message": "My thought on WrapperCmd is that the path/to/wrapper is specified in parts so we can construct it in an os-appropriate way (for windows), and the args are specified in a separate map.",
+      "parentUuid": "26b10c9a_e46be3dc",
+      "revId": "de4dc30cc7e7c9127bfd086c6589d52d42352a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
