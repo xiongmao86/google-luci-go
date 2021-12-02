@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52a97c0_804ab37b",
+        "filename": "tokenserver/api/admin/v1/admin.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-02T23:24:23Z",
+      "side": 0,
+      "message": "worth leaving a comment like \"the following RPCs used to exist: X Y (crbug.com/...)\"\n\nSo when someone sees them in a log they get a breadcrumb?",
+      "revId": "f7994e168d57074a9e1e42849d294bebc9223aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
