@@ -67,6 +67,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e512bd92_1c090060",
+        "filename": "buildbucket/appengine/tasks/bq_export.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-02T02:36:18Z",
+      "side": 1,
+      "message": "Oh also strictly speaking it needs auth.GetRPCTransport(...) stuff as in the example above. It will probably work without it, but inconsistently (e.g. it won\u0027t work when you run this stuff locally outside of GAE).",
+      "range": {
+        "startLine": 48,
+        "startChar": 18,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68735c77_fe92447c",
         "filename": "buildbucket/appengine/tasks/bq_export.go",
         "patchSetId": 2
