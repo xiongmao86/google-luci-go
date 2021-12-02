@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a54ef1_be267cb6",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-02T20:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc5bda8_f9e6d05b",
+      "revId": "8343106b3468a170b39cbb38ff0577ae400ccb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb69ac2a_2f31c2d0",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-12-02T19:50:19Z",
       "side": 1,
       "message": "hm... I\u0027m not sure I understand this part; IIUC it\u0027s saying\n\n  if err !\u003d nil {\n    return # nothing\n  } else {\n    return # nothing\n  }\n\n?\n\nI would consider just doing:\n\n   err :\u003d parallel.WorkPool(..., func(taskC \u003c-func()error) {\n      generatorErr :\u003d datastore...(...)\n      if generatorErr !\u003d nil {\n        taskC \u003c- func() {return generatorErr}\n      }\n   }\n   \nAnd then you\u0027ll see both taskErr and generatorErr as a multierror (if they both happen)",
+      "revId": "8343106b3468a170b39cbb38ff0577ae400ccb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14927178_9f84ae65",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-02T20:09:20Z",
+      "side": 1,
+      "message": "You are right. Corrected.",
+      "parentUuid": "fb69ac2a_2f31c2d0",
       "revId": "8343106b3468a170b39cbb38ff0577ae400ccb9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
