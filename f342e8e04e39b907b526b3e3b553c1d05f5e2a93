@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30642f23_44ea1a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-02T04:35:05Z",
+      "side": 1,
+      "message": "So I think if I add a pubsub based handler, and then also make a legacy handler to drain existing tasks (during migration) then that should work?",
+      "parentUuid": "c9cb83c4_87a3bbc6",
+      "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "746970f0_74438952",
@@ -314,6 +332,30 @@
       "side": 1,
       "message": "Why not keep the python code around for a while until all \"old\" tasks are drained?",
       "parentUuid": "c8ea2d1b_ee8a4a3a",
+      "range": {
+        "startLine": 109,
+        "startChar": 13,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ba2152a_438fc386",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-02T04:35:05Z",
+      "side": 1,
+      "message": "The problem (at least on dev) is that the python impl of proto-\u003eBQ is busted and can\u0027t correctly encode the schema produced by bqschemahelper :/",
+      "parentUuid": "ca9f9a10_e6e3319b",
       "range": {
         "startLine": 109,
         "startChar": 13,
