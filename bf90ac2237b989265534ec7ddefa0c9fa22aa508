@@ -16,6 +16,75 @@
       "message": "I _think_ this is all that\u0027s needed? (and a dispatch.yaml change).\n\nIt seems that the \"cron\" implementation for BQ exports is now defunct (?), so I don\u0027t need to worry about that, meaning that this code is super straight-forward compared to the python version.\n\nAnyone have good ideas on how to implement meaningful tests for this?",
       "revId": "bf90ac2237b989265534ec7ddefa0c9fa22aa508",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95941fb3_bbf7a0ae",
+        "filename": "buildbucket/appengine/tasks/bq_export.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-02T00:26:39Z",
+      "side": 1,
+      "message": "What cases could this happen? I thought we don\u0027t remove Build(s). If it should return nil to prevent alerts from misfiring for this, could logging severity be Warning?\n\nAlso, it\u0027d be great to add an inline comment to explain the intent.\ne.g.,\n```\n// return nil to ignore this error, as this could happen during normal operations.\n```",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "bf90ac2237b989265534ec7ddefa0c9fa22aa508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ce8101_5473fbf5",
+        "filename": "buildbucket/appengine/tasks/bq_export.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-02T00:26:39Z",
+      "side": 1,
+      "message": "ToProto() could fail due to permanent or transient errors.\nIsn\u0027t ToProto() itself supposed to tag the error with transient as necessary?",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "bf90ac2237b989265534ec7ddefa0c9fa22aa508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e88faa_9c4df43d",
+        "filename": "buildbucket/appengine/tasks/bq_export.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-02T00:26:39Z",
+      "side": 1,
+      "message": "Maybe, it\u0027d be better to move this to the beginning before DS query. e.g., L45",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "bf90ac2237b989265534ec7ddefa0c9fa22aa508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
