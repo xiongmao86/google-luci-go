@@ -16,6 +16,46 @@
       "message": "Made a change according to the latest design doc. PTAL, thanks.",
       "revId": "2ba0bb099a0ecbc6815e0502275b5736c15af4a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01dcdadb_f31daa92",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-02T16:50:15Z",
+      "side": 1,
+      "message": "Combine above.",
+      "revId": "2ba0bb099a0ecbc6815e0502275b5736c15af4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f749840b_ed0dda6b",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-02T16:50:15Z",
+      "side": 1,
+      "message": "inputData[path].Cipd.Specs, since inputData[path] is definitely not nil (unless Get is required for oneofs).",
+      "range": {
+        "startLine": 1045,
+        "startChar": 18,
+        "endLine": 1045,
+        "endChar": 25
+      },
+      "revId": "2ba0bb099a0ecbc6815e0502275b5736c15af4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
