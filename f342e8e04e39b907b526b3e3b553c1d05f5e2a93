@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a63e2701_10e692a9",
+        "filename": "buildbucket/appengine/tasks/bq_export.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-02T02:30:34Z",
+      "side": 1,
+      "message": "Just so the logs are easier to find; users would report \"builder X isn\u0027t showing up in BQ\"; otherwise we\u0027d have to do a bunch of cross-referencing.\n\nThat\u0027s the theory at least 😊",
+      "parentUuid": "68735c77_fe92447c",
+      "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04959876_d483e1ba",
         "filename": "buildbucket/appengine/tasks/bq_export.go",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2021-12-02T01:56:35Z",
       "side": 1,
       "message": "Is the bq table schema always the same as Build proto?\n\nWe update Build proto sometimes, will those updates break bq export without ensuring schema?",
+      "range": {
+        "startLine": 88,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8510cdb_6a7a9e61",
+        "filename": "buildbucket/appengine/tasks/bq_export.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-02T02:30:34Z",
+      "side": 1,
+      "message": "Yes it\u0027s the same as Build proto, and yes we need to (manually) push BQ schema when we update it.\n\nSee TODO at top of the function to add this functionality (later CL; wanna focus on just porting existing functionality from python first)",
+      "parentUuid": "04959876_d483e1ba",
       "range": {
         "startLine": 88,
         "startChar": 12,
