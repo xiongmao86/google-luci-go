@@ -19,10 +19,10 @@ import (
 	net_mail "net/mail"
 	"reflect"
 
-	"google.golang.org/appengine/mail"
+	"google.golang.org/appengine/v2/mail"
 )
 
-// Attachment is a mimic of https://godoc.org/google.golang.org/appengine/mail#Attachment
+// Attachment is a mimic of https://godoc.org/google.golang.org/appengine/v2/mail#Attachment
 //
 // It's provided here for convenience, and is compile-time checked to be
 // identical.
@@ -35,7 +35,7 @@ type Attachment struct {
 
 var _ Attachment = (Attachment)(mail.Attachment{})
 
-// Message is a mimic of https://godoc.org/google.golang.org/appengine/mail#Message
+// Message is a mimic of https://godoc.org/google.golang.org/appengine/v2/mail#Message
 //
 // It's provided here for convenience, and is init-time checked to be identical
 // (not statically because []Attachement prevents static casting).

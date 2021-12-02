@@ -21,7 +21,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"google.golang.org/appengine"
+	appengine "google.golang.org/appengine/v2"
 
 	"go.chromium.org/luci/gae/service/info"
 

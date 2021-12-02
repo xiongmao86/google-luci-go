@@ -17,7 +17,7 @@ package taskqueue
 import (
 	"net/http"
 
-	"google.golang.org/appengine/taskqueue"
+	"google.golang.org/appengine/v2/taskqueue"
 )
 
 // TODO(vadimsh): Use real type aliases once GAE is on 1.9?

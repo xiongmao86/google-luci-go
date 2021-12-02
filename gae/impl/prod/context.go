@@ -18,7 +18,7 @@ import (
 	"context"
 	"net/http"
 
-	"google.golang.org/appengine"
+	appengine "google.golang.org/appengine/v2"
 )
 
 var (
@@ -26,7 +26,7 @@ var (
 	probeCacheKey = "contains the current *infoProbeCache"
 )
 
-// getAEContext retrieves the raw "google.golang.org/appengine" compatible
+// getAEContext retrieves the raw appengine "google.golang.org/appengine/v2" compatible
 // Context.
 //
 // This is an independent Context chain from `c`. In an attempt to maintain user

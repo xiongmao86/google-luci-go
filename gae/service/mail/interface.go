@@ -21,7 +21,7 @@ import (
 // RawInterface is the interface for all of the mail methods.
 //
 // These replicate the methods found here:
-// https://godoc.org/google.golang.org/appengine/mail
+// https://godoc.org/google.golang.org/appengine/v2/mail
 type RawInterface interface {
 	Send(msg *Message) error
 	SendToAdmins(msg *Message) error

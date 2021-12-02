@@ -19,7 +19,7 @@
 package memcache
 
 import (
-	orig "google.golang.org/appengine/memcache"
+	orig "google.golang.org/appengine/v2/memcache"
 )
 
 // These are pass-through versions from the managed-VM SDK. All implementations

@@ -27,7 +27,7 @@ import (
 
 	secretmanager "cloud.google.com/go/secretmanager/apiv1"
 	"google.golang.org/api/option"
-	"google.golang.org/appengine"
+	appengine "google.golang.org/appengine/v2"
 	secretmanagerpb "google.golang.org/genproto/googleapis/cloud/secretmanager/v1"
 
 	"github.com/google/tink/go/aead"

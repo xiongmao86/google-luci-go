@@ -18,7 +18,7 @@ import (
 	"context"
 
 	gae_mail "go.chromium.org/luci/gae/service/mail"
-	"google.golang.org/appengine/mail"
+	"google.golang.org/appengine/v2/mail"
 )
 
 // useMail adds a mail service implementation to context, accessible

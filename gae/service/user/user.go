@@ -14,9 +14,9 @@
 
 package user
 
-import "google.golang.org/appengine/user"
+import "google.golang.org/appengine/v2/user"
 
-// User is a mimic of https://godoc.org/google.golang.org/appengine/user#User
+// User is a mimic of https://godoc.org/google.golang.org/appengine/v2/user#User
 //
 // It's provided here for convenience, and is compile-time checked to be
 // identical.

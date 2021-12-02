@@ -23,9 +23,9 @@ import (
 	"net/url"
 	"sync"
 
-	"google.golang.org/appengine"
-	"google.golang.org/appengine/log"
-	"google.golang.org/appengine/urlfetch"
+	appengine "google.golang.org/appengine/v2"
+	"google.golang.org/appengine/v2/log"
+	"google.golang.org/appengine/v2/urlfetch"
 )
 
 var devAccountCache struct {

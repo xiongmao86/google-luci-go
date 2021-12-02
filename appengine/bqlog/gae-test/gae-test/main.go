@@ -26,7 +26,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
-	"google.golang.org/appengine"
+	appengine "google.golang.org/appengine/v2"
 
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/common/clock"

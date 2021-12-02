@@ -27,7 +27,7 @@ import (
 	mc "go.chromium.org/luci/gae/service/memcache"
 
 	"go.chromium.org/luci/common/logging"
-	"google.golang.org/appengine/aetest"
+	"google.golang.org/appengine/v2/aetest"
 
 	. "github.com/smartystreets/goconvey/convey"
 )

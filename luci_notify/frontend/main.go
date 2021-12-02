@@ -22,7 +22,7 @@ import (
 	"strings"
 
 	cloudtasks "cloud.google.com/go/cloudtasks/apiv2"
-	"google.golang.org/appengine"
+	appengine "google.golang.org/appengine/v2"
 	taskspb "google.golang.org/genproto/googleapis/cloud/tasks/v2"
 
 	"go.chromium.org/luci/appengine/gaemiddleware"

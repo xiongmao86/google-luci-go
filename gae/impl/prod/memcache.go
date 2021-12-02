@@ -19,8 +19,8 @@ import (
 	"time"
 
 	mc "go.chromium.org/luci/gae/service/memcache"
-	"google.golang.org/appengine"
-	"google.golang.org/appengine/memcache"
+	appengine "google.golang.org/appengine/v2"
+	"google.golang.org/appengine/v2/memcache"
 )
 
 // useMC adds a gae.Memcache implementation to context, accessible

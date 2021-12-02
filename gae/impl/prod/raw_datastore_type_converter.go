@@ -22,8 +22,8 @@ import (
 
 	bs "go.chromium.org/luci/gae/service/blobstore"
 	ds "go.chromium.org/luci/gae/service/datastore"
-	"google.golang.org/appengine"
-	"google.golang.org/appengine/datastore"
+	appengine "google.golang.org/appengine/v2"
+	"google.golang.org/appengine/v2/datastore"
 )
 
 type typeFilter struct {

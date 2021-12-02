@@ -19,7 +19,7 @@ import (
 	"net/http"
 
 	uf "go.chromium.org/luci/gae/service/urlfetch"
-	"google.golang.org/appengine/urlfetch"
+	"google.golang.org/appengine/v2/urlfetch"
 )
 
 // useURLFetch adds a http.RoundTripper implementation to the context.

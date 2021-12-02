@@ -20,7 +20,7 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 
-	"google.golang.org/appengine/log"
+	"google.golang.org/appengine/v2/log"
 )
 
 // useLogging adds a logging.Logger implementation to the context which logs to

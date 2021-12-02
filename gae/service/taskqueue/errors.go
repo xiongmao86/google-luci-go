@@ -15,7 +15,7 @@
 package taskqueue
 
 import (
-	"google.golang.org/appengine/taskqueue"
+	"google.golang.org/appengine/v2/taskqueue"
 )
 
 // ErrTaskAlreadyAdded is the error returned when a named task is added to a

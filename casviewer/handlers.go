@@ -25,7 +25,7 @@ import (
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/digest"
 	"github.com/dustin/go-humanize"
 	"github.com/julienschmidt/httprouter"
-	"google.golang.org/appengine"
+	appengine "google.golang.org/appengine/v2"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/grpcutil"

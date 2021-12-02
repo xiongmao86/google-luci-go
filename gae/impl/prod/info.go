@@ -19,8 +19,8 @@ import (
 	"time"
 
 	"go.chromium.org/luci/gae/service/info"
-	"google.golang.org/appengine"
-	"google.golang.org/appengine/datastore"
+	appengine "google.golang.org/appengine/v2"
+	"google.golang.org/appengine/v2/datastore"
 )
 
 // useGI adds a gae.GlobalInfo implementation to context, accessible

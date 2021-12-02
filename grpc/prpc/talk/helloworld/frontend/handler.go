@@ -17,7 +17,7 @@ package main
 import (
 	"net/http"
 
-	"google.golang.org/appengine"
+	appengine "google.golang.org/appengine/v2"
 
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/server/router"

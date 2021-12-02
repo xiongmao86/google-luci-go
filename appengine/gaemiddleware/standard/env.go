@@ -20,7 +20,7 @@ import (
 	"net/http"
 	"strings"
 
-	"google.golang.org/appengine"
+	appengine "google.golang.org/appengine/v2"
 
 	"go.chromium.org/luci/common/tsmon/monitor"
 	"go.chromium.org/luci/common/tsmon/target"

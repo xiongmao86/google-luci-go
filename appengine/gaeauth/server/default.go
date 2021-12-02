@@ -17,7 +17,7 @@ package server
 import (
 	"context"
 
-	"google.golang.org/appengine"
+	appengine "google.golang.org/appengine/v2"
 
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/deprecated"

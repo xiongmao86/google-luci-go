@@ -19,8 +19,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	ds "go.chromium.org/luci/gae/service/datastore"
-	"google.golang.org/appengine"
-	"google.golang.org/appengine/datastore"
+	appengine "google.golang.org/appengine/v2"
+	"google.golang.org/appengine/v2/datastore"
 )
 
 // dsR2F (DS real-to-fake) converts an SDK Key to a ds.Key

@@ -22,7 +22,7 @@ package main
 import (
 	"net/http"
 
-	"google.golang.org/appengine"
+	appengine "google.golang.org/appengine/v2"
 
 	logsPb "go.chromium.org/luci/logdog/api/endpoints/coordinator/logs/v1"
 	registrationPb "go.chromium.org/luci/logdog/api/endpoints/coordinator/registration/v1"

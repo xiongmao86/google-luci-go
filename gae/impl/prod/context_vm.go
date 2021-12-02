@@ -19,7 +19,7 @@ package prod
 import (
 	"context"
 
-	"google.golang.org/appengine"
+	appengine "google.golang.org/appengine/v2"
 )
 
 // UseBackground is the same as Use except that it activates production

@@ -18,7 +18,7 @@ import (
 	"context"
 
 	"go.chromium.org/luci/gae/service/module"
-	aeModule "google.golang.org/appengine/module"
+	aeModule "google.golang.org/appengine/v2/module"
 )
 
 // useModule adds a Module implementation to context.

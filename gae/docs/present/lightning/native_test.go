@@ -17,12 +17,12 @@
 package demo
 
 import "testing"
-import "google.golang.org/appengine/aetest"
+import "google.golang.org/appengine/v2/aetest"
 import . "github.com/smartystreets/goconvey/convey"
 
 // START OMIT
 
-import "google.golang.org/appengine/datastore" // HL
+import "google.golang.org/appengine/v2/datastore" // HL
 
 func TestNative(t *testing.T) {
 	type Model struct{ A, B int } // HL

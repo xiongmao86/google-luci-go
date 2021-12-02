@@ -21,8 +21,8 @@ import (
 	ds "go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/common/errors"
-	"google.golang.org/appengine"
-	"google.golang.org/appengine/datastore"
+	appengine "google.golang.org/appengine/v2"
+	"google.golang.org/appengine/v2/datastore"
 )
 
 // useRDS adds a gae.RawDatastore implementation to context, accessible

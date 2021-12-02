@@ -18,7 +18,7 @@ import (
 	"context"
 
 	gae_user "go.chromium.org/luci/gae/service/user"
-	"google.golang.org/appengine/user"
+	"google.golang.org/appengine/v2/user"
 )
 
 // useUser adds a user service implementation to context, accessible
