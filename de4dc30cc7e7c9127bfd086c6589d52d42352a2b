@@ -52,6 +52,24 @@
       "parentUuid": "0f41d8a3_1db7651f",
       "revId": "de4dc30cc7e7c9127bfd086c6589d52d42352a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6288907_7af17ab5",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2021-12-02T21:03:45Z",
+      "side": 1,
+      "message": "That\u0027s fair. I mostly don\u0027t trust people updating configs to do the right thing by path construction in like.. non *nix OS. I\u0027ll update to not have the WrapperCmd.",
+      "parentUuid": "410ec9eb_e145dbba",
+      "revId": "de4dc30cc7e7c9127bfd086c6589d52d42352a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
