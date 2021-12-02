@@ -34,6 +34,24 @@
       "parentUuid": "26b10c9a_e46be3dc",
       "revId": "de4dc30cc7e7c9127bfd086c6589d52d42352a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410ec9eb_e145dbba",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-02T19:43:56Z",
+      "side": 1,
+      "message": "Ah... This seems pretty complicated to me :/.\n\nWhat\u0027s the benefit of transforming the path or the args as opposed to just using a verbatim arg array?",
+      "parentUuid": "0f41d8a3_1db7651f",
+      "revId": "de4dc30cc7e7c9127bfd086c6589d52d42352a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
