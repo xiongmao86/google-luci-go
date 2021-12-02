@@ -56,6 +56,23 @@
       },
       "revId": "2ba0bb099a0ecbc6815e0502275b5736c15af4a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eeb4420_f19eb6e4",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-12-02T22:29:26Z",
+      "side": 1,
+      "message": "Maybe make it \nmap\u003cstring, string\u003e resolved_instances \u003d 4 [(google.api.field_behavior) \u003d OUTPUT_ONLY];\n\nSee https://google.aip.dev/203#output-only",
+      "revId": "2ba0bb099a0ecbc6815e0502275b5736c15af4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
