@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9cb83c4_87a3bbc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-02T02:32:04Z",
+      "side": 1,
+      "message": "Consider using PubSub instead of Cloud Tasks, since it has significantly higher throughput and reliability. I\u0027ve been using PubSub for the similar purpose in CIPD and Token Server.\n\nWe had to use Cloud Tasks before because PubSub doesn\u0027t support transactional enqueuing. But on GAE Second Gen Cloud Tasks don\u0027t support it either. Our home-grown mechanism to bring it back works equally well (or unwell) for Cloud Tasks and PubSub.",
+      "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "746970f0_74438952",
+        "filename": "buildbucket/appengine/tasks/bq_export.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-02T02:32:04Z",
+      "side": 1,
+      "message": "I don\u0027t think this would work. go.chromium.org/luci/gae/service/info is not implemented on GAEv2. Elsewhere I\u0027ve been constructing BigQueryEventLogger struct *once* during startup (using srv.Options.CloudProject) and then reusing it across handlers: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cipd/appengine/impl/model/events.go;l\u003d247?q\u003dHandlePubSubPush\u0026ss\u003dchromium\n\n(This is also an example of using PubSub instead of Task Queues).",
+      "range": {
+        "startLine": 48,
+        "startChar": 42,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68735c77_fe92447c",
@@ -78,6 +118,29 @@
         "startChar": 12,
         "endLine": 88,
         "endChar": 17
+      },
+      "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e401d16_624055a8",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-02T02:32:04Z",
+      "side": 1,
+      "message": "This will never be called. If you want it to be called, then remove \"Custom\" section above. With \"Custom\" section, the task is prepared as Python code wants it (and it completely bypasses server/tq routing layer). Without \"Custom\" section server/tq would prepare the task in a way the library itself understands (but Python doesn\u0027t), and it will be routed correctly to the registered handler.\n\nYou\u0027ll need to add a dispatch.yaml change first to route /internal/tasks/* (notice plural) to default-go. This is the default prefix for server/tq tasks. Otherwise it would go to Python which will be very confused.",
+      "range": {
+        "startLine": 109,
+        "startChar": 13,
+        "endLine": 109,
+        "endChar": 27
       },
       "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
