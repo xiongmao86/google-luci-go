@@ -106,7 +106,7 @@ func init() {
 				RelativeURI: fmt.Sprintf("/internal/task/bq/export/%d", task.BuildId),
 			}, nil
 		},
-		Handler:   rejectionHandler("export-bigquery"),
+		Handler:   HandleBqExport,
 		Kind:      tq.Transactional,
 		Prototype: (*taskdefs.ExportBigQuery)(nil),
 		Queue:     "backend-default",

@@ -203,10 +203,10 @@ func (s *BuildSteps) FromProto(stp []*pb.Step) error {
 	buf := &bytes.Buffer{}
 	w := zlib.NewWriter(buf)
 	if _, err := w.Write(b); err != nil {
-		return errors.Annotate(err, "error zipping").Err()
+		return errors.Annotate(err, "zipping").Err()
 	}
 	if err := w.Close(); err != nil {
-		return errors.Annotate(err, "error closing writer").Err()
+		return errors.Annotate(err, "closing writer").Err()
 	}
 	s.Bytes = buf.Bytes()
 	s.IsZipped = true
@@ -219,19 +219,19 @@ func (s *BuildSteps) ToProto(ctx context.Context) ([]*pb.Step, error) {
 	if s.IsZipped {
 		r, err := zlib.NewReader(bytes.NewReader(s.Bytes))
 		if err != nil {
-			return nil, errors.Annotate(err, "error creating reader for %q", datastore.KeyForObj(ctx, s)).Err()
+			return nil, errors.Annotate(err, "creating reader for %q", datastore.KeyForObj(ctx, s)).Err()
 		}
 		b, err = ioutil.ReadAll(r)
 		if err != nil {
-			return nil, errors.Annotate(err, "error reading %q", datastore.KeyForObj(ctx, s)).Err()
+			return nil, errors.Annotate(err, "reading %q", datastore.KeyForObj(ctx, s)).Err()
 		}
 		if err := r.Close(); err != nil {
-			return nil, errors.Annotate(err, "error closing reader for %q", datastore.KeyForObj(ctx, s)).Err()
+			return nil, errors.Annotate(err, "closing reader for %q", datastore.KeyForObj(ctx, s)).Err()
 		}
 	}
 	p := &pb.Build{}
 	if err := proto.Unmarshal(b, p); err != nil {
-		return nil, errors.Annotate(err, "error unmarshalling %q", datastore.KeyForObj(ctx, s)).Err()
+		return nil, errors.Annotate(err, "unmarshalling %q", datastore.KeyForObj(ctx, s)).Err()
 	}
 	return p.Steps, nil
 }

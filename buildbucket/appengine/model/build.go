@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	bb "go.chromium.org/luci/buildbucket"
@@ -265,6 +266,8 @@ func (b *Build) Save(withMeta bool) (datastore.PropertyMap, error) {
 }
 
 // ToProto returns the *pb.Build representation of this build.
+//
+// Will tag the error with transient.Tag if it can be retried later.
 func (b *Build) ToProto(ctx context.Context, m *BuildMask) (*pb.Build, error) {
 	build := b.ToSimpleBuildProto(ctx)
 	if err := LoadBuildDetails(ctx, m, build); err != nil {
@@ -328,7 +331,9 @@ func LoadBuildDetails(ctx context.Context, m *BuildMask, builds ...*pb.Build) er
 	}
 
 	if err := GetIgnoreMissing(ctx, dets); err != nil {
-		return errors.Annotate(err, "error fetching build details").Err()
+		// We assume that datastore errors which are not NoSuchEntity are all
+		// transient.
+		return errors.Annotate(err, "fetching build details").Tag(transient.Tag).Err()
 	}
 
 	var err error
@@ -344,10 +349,10 @@ func LoadBuildDetails(ctx context.Context, m *BuildMask, builds ...*pb.Build) er
 		p.Output.Properties = &out[i].Proto.Struct
 		p.Steps, err = stp[i].ToProto(ctx)
 		if err != nil {
-			return errors.Annotate(err, "error fetching steps for build %q", p).Err()
+			return errors.Annotate(err, "rendering step proto for build %q", p).Err()
 		}
 		if err = m.Trim(p); err != nil {
-			return errors.Annotate(err, "error trimming fields for %q", p).Err()
+			return errors.Annotate(err, "trimming fields for %q", p).Err()
 		}
 	}
 	return nil
