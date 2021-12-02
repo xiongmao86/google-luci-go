@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "976db42c_97651087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-12-02T03:54:31Z",
+      "side": 1,
+      "message": "I don\u0027t have further comments. ",
+      "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "746970f0_74438952",
@@ -147,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79014abd_ae3fb774",
+        "filename": "buildbucket/appengine/tasks/bq_export.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-12-02T03:54:31Z",
+      "side": 1,
+      "message": "Got it. Thanks.",
+      "parentUuid": "a63e2701_10e692a9",
+      "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04959876_d483e1ba",
@@ -184,6 +219,30 @@
       "side": 1,
       "message": "Yes it\u0027s the same as Build proto, and yes we need to (manually) push BQ schema when we update it.\n\nSee TODO at top of the function to add this functionality (later CL; wanna focus on just porting existing functionality from python first)",
       "parentUuid": "04959876_d483e1ba",
+      "range": {
+        "startLine": 88,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6660deb4_af3199ec",
+        "filename": "buildbucket/appengine/tasks/bq_export.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-12-02T03:54:31Z",
+      "side": 1,
+      "message": "SG.",
+      "parentUuid": "b8510cdb_6a7a9e61",
       "range": {
         "startLine": 88,
         "startChar": 12,
