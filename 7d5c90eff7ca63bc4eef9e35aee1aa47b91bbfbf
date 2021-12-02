@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32307093_c94eba05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-02T00:17:36Z",
+      "side": 1,
+      "message": "Thanks for feedback! -- I\u0027ll continue to address unresolved comments and upload another patchset later.",
+      "revId": "7d5c90eff7ca63bc4eef9e35aee1aa47b91bbfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
