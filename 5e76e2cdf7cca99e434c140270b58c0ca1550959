@@ -320,6 +320,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6c7b24d_c3c815bf",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-02T01:39:13Z",
+      "side": 1,
+      "message": "I haven\u0027t tested it. But this https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/service/datastore/interface.go;drc\u003d680d73a0a1f2f9d6c86d11009305d5f1a7bd5955;l\u003d672\n\nand this https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/service/datastore/interface.go;drc\u003d680d73a0a1f2f9d6c86d11009305d5f1a7bd5955;l\u003d826\n\nis what led me to claim this.",
+      "parentUuid": "6cbe9262_58134a1e",
+      "range": {
+        "startLine": 142,
+        "startChar": 3,
+        "endLine": 143,
+        "endChar": 34
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcc0b828_62bf75fe",
         "filename": "cv/internal/tryjob/testing.go",
         "patchSetId": 25
