@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9b81a43_28e9aef0",
+        "filename": "buildbucket/appengine/tasks/bq_export.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-02T02:34:10Z",
+      "side": 1,
+      "message": "Ah, perfect; I like that a lot better too. Will do.",
+      "parentUuid": "746970f0_74438952",
+      "range": {
+        "startLine": 48,
+        "startChar": 42,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68735c77_fe92447c",
         "filename": "buildbucket/appengine/tasks/bq_export.go",
         "patchSetId": 2
@@ -136,6 +160,30 @@
       "writtenOn": "2021-12-02T02:32:04Z",
       "side": 1,
       "message": "This will never be called. If you want it to be called, then remove \"Custom\" section above. With \"Custom\" section, the task is prepared as Python code wants it (and it completely bypasses server/tq routing layer). Without \"Custom\" section server/tq would prepare the task in a way the library itself understands (but Python doesn\u0027t), and it will be routed correctly to the registered handler.\n\nYou\u0027ll need to add a dispatch.yaml change first to route /internal/tasks/* (notice plural) to default-go. This is the default prefix for server/tq tasks. Otherwise it would go to Python which will be very confused.",
+      "range": {
+        "startLine": 109,
+        "startChar": 13,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "f342e8e04e39b907b526b3e3b553c1d05f5e2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ea2d1b_ee8a4a3a",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-02T02:34:10Z",
+      "side": 1,
+      "message": "Hm... I was hoping that the new handler would be able to handle existing stuck (in -dev) tasks with the new implementation. I guess I could add an ad-hoc handler for this custom endpoint as well?",
+      "parentUuid": "1e401d16_624055a8",
       "range": {
         "startLine": 109,
         "startChar": 13,
