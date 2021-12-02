@@ -93,6 +93,43 @@ message Executable {
   //
   // Optional. If omitted, defaults to `['luciexe']`.
   repeated string cmd = 3;
+
+  // Specifies the wrapper command that will be invoked
+  //
+  // The original task executable will be passed to this wrapper
+  // as a parameter.
+  message WrapperCmd {
+    // Wrapper is a command and its args which will be used to 'wrap' the
+    // execution of `cmd`.
+    // Given:
+    //  wrapper = ['/some', 'exe']
+    //  wrapper_args = { param1: args }
+    //  cmd = [''my_exe', '--other-arg']
+    // Buildbucekt's agent will invoke
+    //  /some/exe --param1 args -- /path/to/task/root/dir/my_exe --other-arg
+    // Note that '--' is always inserted between the wrapper and the target
+    // cmd
+    //
+    // The wrapper program MUST maintain all the invariants specified in
+    // go.chromium.org/luci/luciexe (likely by passing-through
+    // most of this responsibility to `cmd`).
+    //
+    // If wrapper[0] begins with '/', it will be interpreted as an absolute
+    // path. In this case, it is your responsibility to ensure that the target
+    // binary is correctly deployed an any machine where the Build might run (by
+    // whatever means you use to prepare/adjust your system image).
+    //
+    // If wrapper[0] starts with './' or does not contain a '/', then it is
+    // considered relative to the task root (and you'd want to supply it via
+    // CIPD).
+    repeated string wrapper = 1;
+
+    // If specified, the args to pass to the wrapper in the form
+    // <param, arg>
+    map<string, string> wrapper_args = 2;
+  }
+  // The wrapper command
+  WrapperCmd wrapper_cmd = 4;
 }
 
 // Machine-readable details of a status.
