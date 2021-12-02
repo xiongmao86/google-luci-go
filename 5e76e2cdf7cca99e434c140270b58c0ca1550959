@@ -344,6 +344,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db1404ab_edded904",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-02T03:16:59Z",
+      "side": 1,
+      "message": "I read that code differently:\n  // Datastore lib:\n  func Get(c context.Context, dst ... interface{})\n    ..\n    return maybeSingleError(err, dst)\n  }\n  // Your code:\n  datastore.Get(ctx, tjms)\n\nthus, maybeSingleErorr is always called on []interface{tjms}, which is always of size 1, so maybeSIngleError will indeed unpack the top-level MultiError.\n\nHowever, the top level mutlierror itself contains an inner multi error for your entire tjms struct. Since maybSingleError isn\u0027t recursive, the inner multiError is ultimately passed to your code as `error`.\n\n(FWIW, I also think this the only correct way to impl the generic datastore.Get() call)",
+      "parentUuid": "a6c7b24d_c3c815bf",
+      "range": {
+        "startLine": 142,
+        "startChar": 3,
+        "endLine": 143,
+        "endChar": 34
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcc0b828_62bf75fe",
         "filename": "cv/internal/tryjob/testing.go",
         "patchSetId": 25
