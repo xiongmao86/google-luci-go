@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3046c88_92b66e2c",
+        "filename": "buildbucket/cmd/bbagent/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-12-03T06:14:22Z",
+      "side": 1,
+      "message": "if it needs to rename, better to use it for package name?\ngo/go-style/decisions#import-renaming\ngood package names should not require renaming",
+      "revId": "63adbc36299255eb7293ab7c380624274165e31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0b2303_3c1c1d7a",
+        "filename": "client/cmd/cas/impl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-12-03T06:14:22Z",
+      "side": 1,
+      "message": "fix package comment",
+      "revId": "63adbc36299255eb7293ab7c380624274165e31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7d5b73_ce9e34ab",
+        "filename": "client/cmd/isolate/impl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-12-03T06:14:22Z",
+      "side": 1,
+      "message": "fix package comment",
+      "revId": "63adbc36299255eb7293ab7c380624274165e31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d783e76_e7ab3fc9",
+        "filename": "client/cmd/swarming/impl/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-12-03T06:14:22Z",
+      "side": 1,
+      "message": "fix package comment",
+      "revId": "63adbc36299255eb7293ab7c380624274165e31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
