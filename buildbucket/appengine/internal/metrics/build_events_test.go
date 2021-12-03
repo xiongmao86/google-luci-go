@@ -49,7 +49,11 @@ func TestBuildEvents(t *testing.T) {
 
 	Convey("Works", t, func() {
 		ctx, _ := tsmon.WithDummyInMemory(context.Background())
+		ctx = WithServiceInfo(ctx, "svc", "job", "ins")
+		ctx = WithBuilder(ctx, "project", "bucket", "builder")
 		store := tsmon.Store(ctx)
+		noExp := []interface{}{noExperiments}
+		exp1, exp2 := []interface{}{"exp1"}, []interface{}{"exp2"}
 
 		b := &model.Build{
 			ID: 1,
@@ -69,14 +73,23 @@ func TestBuildEvents(t *testing.T) {
 			b.Tags = []string{"os:linux"}
 			BuildCreated(ctx, b)
 			So(store.Get(ctx, V1.BuildCountCreated, time.Time{}, fv("")), ShouldEqual, 1)
+			So(store.Get(ctx, V2.BuildCountCreated, time.Time{}, noExp), ShouldEqual, 1)
 
+			// user_agent
 			b.Tags = []string{"user_agent:gerrit"}
 			BuildCreated(ctx, b)
 			So(store.Get(ctx, V1.BuildCountCreated, time.Time{}, fv("gerrit")), ShouldEqual, 1)
+
+			// experiments
+			b.Experiments = []string{"exp1", "exp2"}
+			BuildCreated(ctx, b)
+			So(store.Get(ctx, V2.BuildCountCreated, time.Time{}, exp1), ShouldEqual, 1)
+			So(store.Get(ctx, V2.BuildCountCreated, time.Time{}, exp2), ShouldEqual, 1)
 		})
 
 		Convey("buildStarted", func() {
 			Convey("build/started", func() {
+				// canary
 				b.Proto.Canary = false
 				BuildStarted(ctx, b)
 				So(store.Get(ctx, V1.BuildCountStarted, time.Time{}, fv(false)), ShouldEqual, 1)
@@ -84,6 +97,13 @@ func TestBuildEvents(t *testing.T) {
 				b.Proto.Canary = true
 				BuildStarted(ctx, b)
 				So(store.Get(ctx, V1.BuildCountStarted, time.Time{}, fv(true)), ShouldEqual, 1)
+				So(store.Get(ctx, V2.BuildCountStarted, time.Time{}, noExp), ShouldEqual, 2)
+
+				// experiments
+				b.Experiments = []string{"exp1", "exp2"}
+				BuildStarted(ctx, b)
+				So(store.Get(ctx, V2.BuildCountStarted, time.Time{}, exp1), ShouldEqual, 1)
+				So(store.Get(ctx, V2.BuildCountStarted, time.Time{}, exp2), ShouldEqual, 1)
 			})
 
 			Convey("build/scheduling_durations", func() {
@@ -92,6 +112,16 @@ func TestBuildEvents(t *testing.T) {
 				BuildStarted(ctx, b)
 				val := store.Get(ctx, V1.BuildDurationScheduling, time.Time{}, fields)
 				So(val.(*distribution.Distribution).Sum(), ShouldEqual, 33)
+				val = store.Get(ctx, V2.BuildDurationScheduling, time.Time{}, noExp)
+				So(val.(*distribution.Distribution).Sum(), ShouldEqual, 33)
+
+				// experiments
+				b.Experiments = []string{"exp1", "exp2"}
+				BuildStarted(ctx, b)
+				val = store.Get(ctx, V2.BuildDurationScheduling, time.Time{}, exp1)
+				So(val.(*distribution.Distribution).Sum(), ShouldEqual, 33)
+				val = store.Get(ctx, V2.BuildDurationScheduling, time.Time{}, exp2)
+				So(val.(*distribution.Distribution).Sum(), ShouldEqual, 33)
 			})
 		})
 
@@ -99,34 +129,64 @@ func TestBuildEvents(t *testing.T) {
 			Convey("builds/completed", func() {
 				b.Status = pb.Status_FAILURE
 				BuildCompleted(ctx, b)
-				fields := fv(model.Failure.String(), model.BuildFailure.String(), "", true)
-				So(store.Get(ctx, V1.BuildCountCompleted, time.Time{}, fields), ShouldEqual, 1)
+				v1fs := fv(model.Failure.String(), model.BuildFailure.String(), "", true)
+				So(store.Get(ctx, V1.BuildCountCompleted, time.Time{}, v1fs), ShouldEqual, 1)
+				v2fs := []interface{}{"FAILURE", noExperiments}
+				So(store.Get(ctx, V2.BuildCountCompleted, time.Time{}, v2fs), ShouldEqual, 1)
 
 				b.Status = pb.Status_CANCELED
 				BuildCompleted(ctx, b)
-				fields = fv(model.Canceled.String(), "", model.ExplicitlyCanceled.String(), true)
-				So(store.Get(ctx, V1.BuildCountCompleted, time.Time{}, fields), ShouldEqual, 1)
+				v1fs = fv(model.Canceled.String(), "", model.ExplicitlyCanceled.String(), true)
+				So(store.Get(ctx, V1.BuildCountCompleted, time.Time{}, v1fs), ShouldEqual, 1)
+				v2fs = []interface{}{"CANCELED", noExperiments}
+				So(store.Get(ctx, V2.BuildCountCompleted, time.Time{}, v2fs), ShouldEqual, 1)
 
 				b.Status = pb.Status_INFRA_FAILURE
 				BuildCompleted(ctx, b)
-				fields = fv(model.Failure.String(), model.InfraFailure.String(), "", true)
-				So(store.Get(ctx, V1.BuildCountCompleted, time.Time{}, fields), ShouldEqual, 1)
+				v1fs = fv(model.Failure.String(), model.InfraFailure.String(), "", true)
+				So(store.Get(ctx, V1.BuildCountCompleted, time.Time{}, v1fs), ShouldEqual, 1)
+				v2fs = []interface{}{"INFRA_FAILURE", noExperiments}
+				So(store.Get(ctx, V2.BuildCountCompleted, time.Time{}, v2fs), ShouldEqual, 1)
 
 				// timeout
 				b.Status = pb.Status_INFRA_FAILURE
 				b.Proto.StatusDetails = &pb.StatusDetails{Timeout: &pb.StatusDetails_Timeout{}}
 				BuildCompleted(ctx, b)
-				fields = fv(model.Failure.String(), model.InfraFailure.String(), "", true)
-				So(store.Get(ctx, V1.BuildCountCompleted, time.Time{}, fields), ShouldEqual, 1)
+				v1fs = fv(model.Failure.String(), model.InfraFailure.String(), "", true)
+				So(store.Get(ctx, V1.BuildCountCompleted, time.Time{}, v1fs), ShouldEqual, 1)
+				v2fs = []interface{}{"INFRA_FAILURE", noExperiments}
+				So(store.Get(ctx, V2.BuildCountCompleted, time.Time{}, v2fs), ShouldEqual, 2)
+
+				// experiments
+				b.Status = pb.Status_SUCCESS
+				b.Experiments = []string{"exp1", "exp2"}
+				BuildCompleted(ctx, b)
+				v2fs = []interface{}{"SUCCESS", "exp1"}
+				So(store.Get(ctx, V2.BuildCountCompleted, time.Time{}, v2fs), ShouldEqual, 1)
+				v2fs = []interface{}{"SUCCESS", "exp2"}
+				So(store.Get(ctx, V2.BuildCountCompleted, time.Time{}, v2fs), ShouldEqual, 1)
 			})
 
 			b.Status = pb.Status_SUCCESS
-			fields := fv(model.Success.String(), "", "", true)
+			v1fs := fv(model.Success.String(), "", "", true)
+			v2fs := []interface{}{"SUCCESS", noExperiments}
 
 			Convey("builds/cycle_durations", func() {
 				b.Proto.EndTime = pbTS(b.CreateTime.Add(33 * time.Second))
 				BuildCompleted(ctx, b)
-				val := store.Get(ctx, V1.BuildDurationCycle, time.Time{}, fields)
+				val := store.Get(ctx, V1.BuildDurationCycle, time.Time{}, v1fs)
+				So(val.(*distribution.Distribution).Sum(), ShouldEqual, 33)
+				val = store.Get(ctx, V2.BuildDurationCycle, time.Time{}, v2fs)
+				So(val.(*distribution.Distribution).Sum(), ShouldEqual, 33)
+
+				// experiments
+				b.Experiments = []string{"exp1", "exp2"}
+				BuildCompleted(ctx, b)
+				v2fs[1] = "exp1"
+				val = store.Get(ctx, V2.BuildDurationCycle, time.Time{}, v2fs)
+				So(val.(*distribution.Distribution).Sum(), ShouldEqual, 33)
+				v2fs[1] = "exp2"
+				val = store.Get(ctx, V2.BuildDurationCycle, time.Time{}, v2fs)
 				So(val.(*distribution.Distribution).Sum(), ShouldEqual, 33)
 			})
 
@@ -135,7 +195,19 @@ func TestBuildEvents(t *testing.T) {
 				b.Proto.EndTime = pbTS(b.CreateTime.Add(33 * time.Second))
 
 				BuildCompleted(ctx, b)
-				val := store.Get(ctx, V1.BuildDurationRun, time.Time{}, fields)
+				val := store.Get(ctx, V1.BuildDurationRun, time.Time{}, v1fs)
+				So(val.(*distribution.Distribution).Sum(), ShouldEqual, 30)
+				val = store.Get(ctx, V2.BuildDurationRun, time.Time{}, v2fs)
+				So(val.(*distribution.Distribution).Sum(), ShouldEqual, 30)
+
+				// experiments
+				b.Experiments = []string{"exp1", "exp2"}
+				BuildCompleted(ctx, b)
+				v2fs[1] = "exp1"
+				val = store.Get(ctx, V2.BuildDurationRun, time.Time{}, v2fs)
+				So(val.(*distribution.Distribution).Sum(), ShouldEqual, 30)
+				v2fs[1] = "exp2"
+				val = store.Get(ctx, V2.BuildDurationRun, time.Time{}, v2fs)
 				So(val.(*distribution.Distribution).Sum(), ShouldEqual, 30)
 			})
 		})
