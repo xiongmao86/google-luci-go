@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d280ced_60e25362",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-03T01:43:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01dcdadb_f31daa92",
+      "revId": "2ba0bb099a0ecbc6815e0502275b5736c15af4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f749840b_ed0dda6b",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94532360_67a4a9f7",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-03T01:43:58Z",
+      "side": 1,
+      "message": "yep, Get is required for oneofs.",
+      "parentUuid": "f749840b_ed0dda6b",
+      "range": {
+        "startLine": 1045,
+        "startChar": 18,
+        "endLine": 1045,
+        "endChar": 25
+      },
+      "revId": "2ba0bb099a0ecbc6815e0502275b5736c15af4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eeb4420_f19eb6e4",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-12-02T22:29:26Z",
       "side": 1,
       "message": "Maybe make it \nmap\u003cstring, string\u003e resolved_instances \u003d 4 [(google.api.field_behavior) \u003d OUTPUT_ONLY];\n\nSee https://google.aip.dev/203#output-only",
+      "revId": "2ba0bb099a0ecbc6815e0502275b5736c15af4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb35b4b_945c07aa",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-03T01:43:58Z",
+      "side": 1,
+      "message": "thanks. TIL - OUTPUT_ONLY",
+      "parentUuid": "0eeb4420_f19eb6e4",
       "revId": "2ba0bb099a0ecbc6815e0502275b5736c15af4a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

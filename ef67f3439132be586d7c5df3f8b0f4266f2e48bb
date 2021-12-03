@@ -319,6 +319,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e90b0a0_fe884070",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-03T01:43:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0592098d_7d8e82c5",
+      "range": {
+        "startLine": 395,
+        "startChar": 18,
+        "endLine": 395,
+        "endChar": 45
+      },
+      "revId": "ef67f3439132be586d7c5df3f8b0f4266f2e48bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee73e2ed_09f21327",
