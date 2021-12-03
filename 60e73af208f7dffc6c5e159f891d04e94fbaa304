@@ -16,6 +16,23 @@
       "message": "experiments?\n\n(plural)\n\nOr would this be duplicately-reported for each experiment?",
       "revId": "60e73af208f7dffc6c5e159f891d04e94fbaa304",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79751385_eae06362",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-03T23:38:50Z",
+      "side": 1,
+      "message": "Just curious how do you derive 10^.053 for a range of values between 1s and 48h?",
+      "revId": "60e73af208f7dffc6c5e159f891d04e94fbaa304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
