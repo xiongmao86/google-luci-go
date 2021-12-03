@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e7ffbb_a3dd46e8",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-03T22:47:12Z",
+      "side": 1,
+      "message": "This states that RunIDs will be ordered in ascending, and the following implication as the result.\n\n- Projects will be ordered in ascending lexicographic order\n- RunIDs in each project will be ordered from newest to oldest\n\nIt makes sense that projects are ordered in lexicographic order. However, if RunIDs within each project are ordered from newest to oldest, does it mean that the smaller RunID is, the newer RunID it is?\n\nI thought we increment RunIDs each time we create a new build. Thus, isn\u0027t a bigger RunID a newer RunID?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "2666b725c04ee4d92c38b54970632189d0c1d881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
