@@ -885,9 +885,8 @@ type Tryjob struct {
 	// If ture, indicates this tryjob must pass in order for the Run to be
 	// considered succeess.
 	//
-	// It is typically true when the tryjob is experimental and not included
-	// via git footer.
-	// As of Dec 2021, this criticality is reported by CQDaemon.
+	// It is typically true when the tryjob is NOT experimental or triggered
+	// because of `Cq-Include-TryBot` git footer.
 	Critical bool `protobuf:"varint,9,opt,name=critical,proto3" json:"critical,omitempty"`
 	// Result of the tryjob.
 	Result *tryjob.Result `protobuf:"bytes,7,opt,name=result,proto3" json:"result,omitempty"`
