@@ -16,6 +16,63 @@
       "message": "ptal",
       "revId": "e1bfe1b3892bffe08d2513ea3b7753dd746b191c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4cebbe1_84d50271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-03T21:34:10Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "e1bfe1b3892bffe08d2513ea3b7753dd746b191c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e3feb7_56207063",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-03T21:34:10Z",
+      "side": 1,
+      "message": "nit: typo for true and success (or successful)",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 4
+      },
+      "revId": "e1bfe1b3892bffe08d2513ea3b7753dd746b191c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80522b55_9a52f6d8",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-03T21:34:10Z",
+      "side": 1,
+      "message": "Thanks for explanation comment",
+      "revId": "e1bfe1b3892bffe08d2513ea3b7753dd746b191c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
