@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c189cb6_54edb13d",
+        "filename": "client/cmd/swarming/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-12-03T07:27:50Z",
+      "side": 1,
+      "message": "\u003e Error return value of `os.Unsetenv` is not checked\n\nFixed",
+      "parentUuid": "b7ef14e6_769e0b9c",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "cf2b8a2ae4751e7150ed6a8d73c88731dce79fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
