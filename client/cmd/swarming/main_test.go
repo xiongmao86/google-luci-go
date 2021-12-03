@@ -18,6 +18,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"io/ioutil"
+	"log"
 	"os"
 	"path/filepath"
 	"testing"
@@ -37,7 +38,11 @@ const IntegrationTestEnvVar = "INTEGRATION_TESTS"
 func init() {
 	// Unset SWARMING_TASK_ID environment variable, otherwise task trigger may
 	// fail for parent task association.
-	os.Unsetenv(lib.TaskIDEnvVar)
+	err := os.Unsetenv(lib.TaskIDEnvVar)
+	if err != nil {
+		log.Printf("Failed to unset env %v", err)
+		os.Exit(1)
+	}
 }
 
 // runIntegrationTests true if integration tests should run.
