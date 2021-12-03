@@ -25,7 +25,7 @@ import (
 	"github.com/maruel/subcommands"
 	. "github.com/smartystreets/goconvey/convey"
 
-	"go.chromium.org/luci/client/cmd/swarming/lib"
+	"go.chromium.org/luci/client/cmd/swarming/impl"
 	"go.chromium.org/luci/common/api/swarming/swarming/v1"
 )
 
@@ -37,7 +37,7 @@ const IntegrationTestEnvVar = "INTEGRATION_TESTS"
 func init() {
 	// Unset SWARMING_TASK_ID environment variable, otherwise task trigger may
 	// fail for parent task association.
-	os.Unsetenv(lib.TaskIDEnvVar)
+	os.Unsetenv(impl.TaskIDEnvVar)
 }
 
 // runIntegrationTests true if integration tests should run.
@@ -106,11 +106,11 @@ func triggerTask(t *testing.T, args []string) *swarming.SwarmingRpcsTaskRequestM
 }
 
 // readTriggerResults reads TriggerResults from output json file.
-func readTriggerResults(jsonPath string) *lib.TriggerResults {
+func readTriggerResults(jsonPath string) *impl.TriggerResults {
 	resultsJSON, err := ioutil.ReadFile(jsonPath)
 	So(err, ShouldBeNil)
 
-	results := &lib.TriggerResults{}
+	results := &impl.TriggerResults{}
 	err = json.Unmarshal(resultsJSON, results)
 	So(err, ShouldBeNil)
 
