@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ccc9a447_97a5fde6",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-03T00:48:59Z",
+      "side": 1,
+      "message": "I wasn\u0027t smart enough not to be clever this time. done.",
+      "parentUuid": "77b5ac6a_2fa80272",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 65
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "04d4676d_f9f0c674",
         "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
         "patchSetId": 25
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3297fe39_3a6afafb",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-03T00:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e449da_93ec262d",
+      "range": {
+        "startLine": 66,
+        "startChar": 30,
+        "endLine": 66,
+        "endChar": 51
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b05518c6_2e39fe81",
@@ -100,6 +148,30 @@
       "writtenOn": "2021-12-01T20:17:17Z",
       "side": 1,
       "message": "nit: blanket line after",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 1
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20d7baf_97d330b6",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-03T00:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b05518c6_2e39fe81",
       "range": {
         "startLine": 117,
         "startChar": 0,
@@ -156,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94415c35_8f07f98c",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-03T00:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f1f2791_773d5d7d",
+      "range": {
+        "startLine": 120,
+        "startChar": 49,
+        "endLine": 120,
+        "endChar": 77
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cbed1b1_0b83769f",
@@ -179,6 +275,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b1687da_3ce87e3d",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-03T00:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cbed1b1_0b83769f",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 75
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62155d63_f58f9440",
@@ -192,6 +312,30 @@
       "writtenOn": "2021-12-01T16:29:30Z",
       "side": 1,
       "message": "style-nit: this is normally done via iota, but here I don\u0027t really care.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 46
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15b5e37_b1fbb980",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-03T00:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62155d63_f58f9440",
       "range": {
         "startLine": 139,
         "startChar": 0,
@@ -238,6 +382,24 @@
       "writtenOn": "2021-12-01T16:29:30Z",
       "side": 1,
       "message": "nit: sepearate block",
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51cbf28_33767018",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-03T00:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f511fcda_2becb7ac",
       "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -291,6 +453,24 @@
       "side": 1,
       "message": "very good thought! So, here is a simple trick to make the assumption safe:\n  after checking for specialized ErrNoSuchEntity, we always annotate + tag DS errors with transient.Tag, e.g. the Lookup i meantioned before does:\n  \n    return nil, errors.Annotate(err, \"failed to load clMap\").Tag(transient.Tag).Err()\n\nOur assumption is that on hard DS failure, there isn\u0027t really anything we can do but retry, sooner or later, hence we don\u0027t care to distinguish if it\u0027s a misconfiguration (e.g. we messed terraform config) or a temporary network fluke.\n\n\n(speaking of which, you\u0027ve forgotten to annotate/tag the errors here and I didn\u0027t notice till now)",
       "parentUuid": "792c9947_688af9d5",
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1142c51f_bc3f4513",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-03T00:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2057227_abd66e22",
       "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -366,6 +546,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d08095f_395ee294",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-03T00:48:59Z",
+      "side": 1,
+      "message": "Thanks for the guidance. This makes sense. Done.",
+      "parentUuid": "db1404ab_edded904",
+      "range": {
+        "startLine": 142,
+        "startChar": 3,
+        "endLine": 143,
+        "endChar": 34
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcc0b828_62bf75fe",
@@ -379,6 +583,30 @@
       "writtenOn": "2021-12-01T16:29:30Z",
       "side": 1,
       "message": "Frankly, I don\u0027t like this as this encourages writing unrealistic tests, e.g. where  external ID \"x/1\" and \"x/2\" correspond to internal IDs 1 and 2, which is highly unlikely in practice and may hide subtle bugs.\n\nFor CLs, I think we\u0027ve been mostly happy in tests with  https://pkg.go.dev/go.chromium.org/luci/cv/internal/changelist#ExternalID.MustCreateIfNotExists\n\nand if batch-creation is necessary, we just created local helper in test file which calls MustCreateIfNotExists for each CL to be created.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 87
+      },
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c85c0e6_ccd5f0d5",
+        "filename": "cv/internal/tryjob/testing.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-03T00:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcc0b828_62bf75fe",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -456,6 +684,24 @@
       "side": 1,
       "message": "ah, yeah. I actually thought Roberto already did this, at least I suggested the same thing earlier...",
       "parentUuid": "184b3f33_57cc39e2",
+      "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e25c88_c6dbb922",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-03T00:48:59Z",
+      "side": 1,
+      "message": "Got lost in rebase. Re-did.",
+      "parentUuid": "1854a679_6b75bdac",
       "revId": "5e76e2cdf7cca99e434c140270b58c0ca1550959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
