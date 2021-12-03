@@ -309,6 +309,14 @@ message Tryjob {
   //  * tryjob was triggered by non-CV.
   bool reused = 6;
 
+  // If ture, indicates this tryjob must pass in order for the Run to be
+  // considered succeess.
+  //
+  // It is typically true when the tryjob is experimental and not included
+  // via git footer.
+  // As of Dec 2021, this criticality is reported by CQDaemon.
+  bool critical = 9;
+
   // Result of the tryjob.
   cv.internal.tryjob.Result result = 7;
 
