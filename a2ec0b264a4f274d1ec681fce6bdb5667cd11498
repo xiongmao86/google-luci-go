@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be8f118_6fd03229",
+        "filename": "cv/api/v1/runs_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-03T21:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82fe2712_2364efc9",
+      "revId": "a2ec0b264a4f274d1ec681fce6bdb5667cd11498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c071fa51_b6f645aa",
@@ -202,6 +220,30 @@
       "side": 1,
       "message": "I copied this from SearchBuilds without thinking about it yet -- I can see how predicate should stay the same, not sure yet about page_size.",
       "parentUuid": "41050351_1012aca2",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "a2ec0b264a4f274d1ec681fce6bdb5667cd11498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841f63d7_4701e951",
+        "filename": "cv/api/v1/runs_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-03T21:44:45Z",
+      "side": 1,
+      "message": "(removed/rephrased this the comment about this requirement)",
+      "parentUuid": "7b0ab27e_af68eb0e",
       "range": {
         "startLine": 47,
         "startChar": 19,
