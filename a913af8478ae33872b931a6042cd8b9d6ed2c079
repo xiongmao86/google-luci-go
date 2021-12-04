@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf5a71f_c0c7dcdd",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-04T01:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a74ed27_40d25641",
+      "range": {
+        "startLine": 104,
+        "startChar": 31,
+        "endLine": 104,
+        "endChar": 32
+      },
+      "revId": "a913af8478ae33872b931a6042cd8b9d6ed2c079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86d5db66_0faaf32d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-01T02:27:16Z",
       "side": 1,
       "message": "nit: prefer switch with 1 level of indents instead of 2 levels",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 39
+      },
+      "revId": "a913af8478ae33872b931a6042cd8b9d6ed2c079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "081adebf_f417ce10",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-04T01:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86d5db66_0faaf32d",
       "range": {
         "startLine": 107,
         "startChar": 1,

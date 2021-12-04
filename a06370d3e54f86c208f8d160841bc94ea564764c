@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f28bfe_0526b93e",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-04T01:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf5b544_d999f253",
+      "revId": "a06370d3e54f86c208f8d160841bc94ea564764c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "327b01e5_3bb63cb3",
