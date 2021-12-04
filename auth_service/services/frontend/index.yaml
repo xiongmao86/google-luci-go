@@ -1,0 +1,14 @@
+indexes:
+
+- kind: AuthDBChange
+  ancestor: yes
+  properties:
+  - name: __key__
+    direction: desc
+
+- kind: AuthDBChange
+  ancestor: yes
+  properties:
+  - name: target
+  - name: __key__
+    direction: desc
