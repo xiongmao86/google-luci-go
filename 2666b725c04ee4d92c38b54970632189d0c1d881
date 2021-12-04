@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72b74b8a_bbc7005f",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-04T07:37:58Z",
+      "side": 1,
+      "message": "I\u0027d add a TODO to specify the default page size once we\u0027ve decided in case we forget about it in the future.",
+      "range": {
+        "startLine": 52,
+        "startChar": 29,
+        "endLine": 52,
+        "endChar": 30
+      },
+      "revId": "2666b725c04ee4d92c38b54970632189d0c1d881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37e7ffbb_a3dd46e8",
         "filename": "cv/api/v0/service_runs.proto",
         "patchSetId": 5
@@ -19,6 +42,99 @@
         "startChar": 0,
         "endLine": 66,
         "endChar": 35
+      },
+      "revId": "2666b725c04ee4d92c38b54970632189d0c1d881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50c0c22_b8668bd9",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-04T07:37:58Z",
+      "side": 1,
+      "message": "PTAL the doc for RunID: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/common/run.go;l\u003d28-46;drc\u003d9c204b027615bafb2b007bbea3126c455e2cce41\n\nMost importantly, the second segment is an inverse timestamp that ensures the smaller the RunID with in a Project, the newer the Run is.",
+      "parentUuid": "37e7ffbb_a3dd46e8",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "2666b725c04ee4d92c38b54970632189d0c1d881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4735aa5_c203c996",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-04T07:37:58Z",
+      "side": 1,
+      "message": "What do you mean? do you mean a Run will generally have one build or user will generally supply one build? If it\u0027s the latter, I don\u0027t think this comment is adding much value because we are asserting how user are consuming this API.",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 58
+      },
+      "revId": "2666b725c04ee4d92c38b54970632189d0c1d881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c7be89_6f39b488",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-04T07:37:58Z",
+      "side": 1,
+      "message": "This should be named buildbucket_build if we don\u0027t want to have one message that allow for multi tryjob backend.",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "2666b725c04ee4d92c38b54970632189d0c1d881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b9bae97_62ebf970",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-04T07:37:58Z",
+      "side": 1,
+      "message": "1. make it repeated like gerrit_changes.\n2. ID is not enough, we also need buildbucket host. Therefore, we need to create a message like GerritChange.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 7
       },
       "revId": "2666b725c04ee4d92c38b54970632189d0c1d881",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
