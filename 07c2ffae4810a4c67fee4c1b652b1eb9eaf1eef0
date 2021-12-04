@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc2b199_2c227f73",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-04T01:29:38Z",
+      "side": 1,
+      "message": "In dev, some in-progress builds may use this field when doing UpdateBuild or GetBuild. Will make it a reserved field after this CL is deployed a while.\n\n(btw, Prod is still on a very old version and none of new Agent fields were deployed)",
+      "range": {
+        "startLine": 523,
+        "startChar": 54,
+        "endLine": 523,
+        "endChar": 73
+      },
+      "revId": "07c2ffae4810a4c67fee4c1b652b1eb9eaf1eef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99078a12_f6571953",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-04T01:29:38Z",
+      "side": 1,
+      "message": "same as above.",
+      "range": {
+        "startLine": 725,
+        "startChar": 21,
+        "endLine": 725,
+        "endChar": 39
+      },
+      "revId": "07c2ffae4810a4c67fee4c1b652b1eb9eaf1eef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
