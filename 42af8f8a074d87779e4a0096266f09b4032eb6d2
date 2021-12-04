@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57fbc778_e6f7895c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-04T03:25:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "42af8f8a074d87779e4a0096266f09b4032eb6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8272090f_df84d243",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-04T03:25:20Z",
+      "side": 1,
+      "message": "Actually; we shouldn\u0027t need this; bbagent already has this information in build.Exe, and should internally decide how/where to unpack this.\n\n(So, just drop this kitchen-checkout entry altogether)",
+      "revId": "42af8f8a074d87779e4a0096266f09b4032eb6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c25617_6a512e3f",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-04T03:25:20Z",
+      "side": 1,
+      "message": "this should be asserted in the config validation code too (I think that\u0027s still in python 😞)",
+      "revId": "42af8f8a074d87779e4a0096266f09b4032eb6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42481862_7c20c757",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-04T03:25:20Z",
+      "side": 1,
+      "message": "👍\ngood doc callout",
+      "revId": "42af8f8a074d87779e4a0096266f09b4032eb6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "165c25e4_4c6ad1ee",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-04T03:25:20Z",
+      "side": 1,
+      "message": "ugh, so... we may need to fix BQ export before this is populated. It\u0027s fine to land the proto though.",
+      "revId": "42af8f8a074d87779e4a0096266f09b4032eb6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
