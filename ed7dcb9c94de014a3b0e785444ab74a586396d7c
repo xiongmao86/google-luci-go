@@ -1,6 +1,138 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a46f2a9_59d9e0eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T21:37:53Z",
+      "side": 1,
+      "message": "lgtm % nits and suggestion to remove notification interface.",
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a34bf4b6_d134fc26",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T21:37:53Z",
+      "side": 1,
+      "message": "nit: move this to L81 as it is not used from this line to L80.\n\nI\u0027d also consider rename it to errMutex or lastPermErrMu for readability. `lpe` is something I can\u0027t parse at the very begining.",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b01286_f6431964",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T21:37:53Z",
+      "side": 1,
+      "message": "Add common.LogError(ctx, err) before this line.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 19
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f09990_e0a73f79",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T21:37:53Z",
+      "side": 1,
+      "message": "nit: ids",
+      "range": {
+        "startLine": 82,
+        "startChar": 41,
+        "endLine": 82,
+        "endChar": 45
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8a73348_d0237026",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T21:37:53Z",
+      "side": 1,
+      "message": "nit: switch err :\u003d updater.Schedule(ctx, ids[i], eids[i]); {",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a40f98_3494f99d",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T21:37:53Z",
+      "side": 1,
+      "message": "minor: I\u0027m wondering if interfacing pubsub message is really necessary. In other word, why can\u0027t we just use pubsub.Message as the function signature for `processNotificationsBatch`?",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 0
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "877a80dc_764990d9",
@@ -26,6 +158,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa6bac76_db7f81e8",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T21:37:53Z",
+      "side": 1,
+      "message": "nit: better assert err \u003d\u003d nil or panic on err",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98ead90_a5fb0b24",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T21:37:53Z",
+      "side": 1,
+      "message": "nit: I would ensure the func doesn\u0027t fail for any other reason by So(err, ShouldErrLike, \"missing build details\")\n\nYou\u0027ll also need to import `. \"go.chromium.org/luci/common/testing/assertions\"`",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09e7055_c81a5b17",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T21:37:53Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a4ece3e_fb70efc8",
         "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
         "patchSetId": 32
@@ -37,6 +232,30 @@
       "writtenOn": "2021-12-06T15:51:09Z",
       "side": 1,
       "message": "1) don\u0027t export them, they are for test only\n2) use .example.com domain since we are in tests (just a good habit, less accidental load on the real thing if an actual URL fetch happens in tests)",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c712f0_341fcbfe",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T21:37:53Z",
+      "side": 1,
+      "message": "3) I\u0027d move them into the TestProcessNotificationBatch as well. I notice that `SuccessHost` is used in TestGetBuildIDFromPubsubMessage, I think we can define another const there.",
+      "parentUuid": "6a4ece3e_fb70efc8",
       "range": {
         "startLine": 63,
         "startChar": 0,
@@ -82,6 +301,52 @@
         "startChar": 5,
         "endLine": 138,
         "endChar": 6
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "264b7bb3_ca3d2867",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T21:37:53Z",
+      "side": 1,
+      "message": "Why omitting error? I think we should assert err is nil here. Same for the line below",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 12
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a958a96_ba4e4c2c",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T21:37:53Z",
+      "side": 1,
+      "message": "nit: move to default block in the switch statement.",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 198,
+        "endChar": 11
       },
       "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
