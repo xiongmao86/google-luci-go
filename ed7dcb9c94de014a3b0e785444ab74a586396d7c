@@ -253,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8822c0dc_a8c0b67c",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T23:12:21Z",
+      "side": 1,
+      "message": "hmm.. I think you can override it through the constructor: https://pkg.go.dev/cloud.google.com/go/internal/pubsub#NewMessage",
+      "parentUuid": "0bce21fa_b32f96df",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 0
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "877a80dc_764990d9",
@@ -619,6 +643,30 @@
       "side": 1,
       "message": "We do this a hundred times in one of the tests. How about instead of calling a So() assertion, I check err and panic if it\u0027s not nil.",
       "parentUuid": "264b7bb3_ca3d2867",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 12
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b113029e_ded39e10",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-06T23:12:21Z",
+      "side": 1,
+      "message": "sure, I\u0027d create a helper method like PanicOnError in common package so that we can reuse it.",
+      "parentUuid": "76c12f33_311ee5de",
       "range": {
         "startLine": 170,
         "startChar": 11,
