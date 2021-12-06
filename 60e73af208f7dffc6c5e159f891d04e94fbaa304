@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "050bd408_c99059f8",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-06T19:00:04Z",
+      "side": 1,
+      "message": "Good question! If you look at the child CL at crrev.com/c/3307578/, I actually implemented with iterating each of the experiments, but later realized that it would generate multiple data points for a single build event.\n\nYes, it has to be experiments, and I am planning to just sort, join(\",\"), and then report the generated string in this field. I uploaded a new patchset to make the field name plural",
+      "parentUuid": "dfb110f8_1c87df61",
+      "revId": "60e73af208f7dffc6c5e159f891d04e94fbaa304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79751385_eae06362",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-12-03T23:38:50Z",
       "side": 1,
       "message": "Just curious how do you derive 10^.053 for a range of values between 1s and 48h?",
+      "revId": "60e73af208f7dffc6c5e159f891d04e94fbaa304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "448b2bd4_3fa13616",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-06T19:00:04Z",
+      "side": 1,
+      "message": "Added a comment to show how it was calculate.\n\nIt\u0027s originally from https://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/metrics.py;l\u003d62\n\nI realized that 0.0524 would generate more accurate numbers, but we need to update all python and go. Maybe, 0.053 is good enough.",
+      "parentUuid": "79751385_eae06362",
       "revId": "60e73af208f7dffc6c5e159f891d04e94fbaa304",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
