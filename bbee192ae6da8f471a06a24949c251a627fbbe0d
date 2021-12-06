@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39132643_d5d4ca2e",
+        "filename": "auth_service/impl/model/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-06T22:12:53Z",
+      "side": 1,
+      "message": "please move it into a dedicated package `graph` (under `model`), since there\u0027ll be a bunch of structs (and some of them have generic names like Node).",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a82524_99931745",
+        "filename": "auth_service/impl/model/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-06T22:12:53Z",
+      "side": 1,
+      "message": "This makes it have two responsibilities: representing the full group graph AND representing a specific query. It would be better to have two separate structs: one that represents the full group graph (and only it), and another that represents a query and its result.\n\n(In Python code the graph is represented by a bunch of fields in AuthDB class, and the query results are represented by Graph class).\n\nThis CL should concentrate on building a traversable graph representation of groups (Graph). The query part will likely need a different graph structure represented by to-be-written Subgraph struct (it has different requirements, like being able to serialize into JSON for the public API).",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1773c4ec_5bc299ed",
+        "filename": "auth_service/impl/model/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-06T22:12:53Z",
+      "side": 1,
+      "message": "This seems complicated.\n\nWe\u0027ll need this graph for two purposes:\n\n1. Implementing list_group: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/components/components/auth/api.py#622 This is the in-depth traversal of the group graph. For it we need a fast way given an *AuthGroup find all other *AuthGroup directly included by it. The simplest way would be to have a field `groups map[string]*AuthGroup`.\n\n2. Implementing get_relevant_subgraph: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/components/components/auth/api.py#687 For that we need \"reverse inclusion\" relations: given a group, an identity string or a glob, find a list of groups that directly include it. To make get_relevant_subgraph deterministic, we also need to keep the list of globs ordered (see Python code for details why). This suggests following fields:\n  \n  // Group names that directly include the given identity.\n  membersIndex map[identity.Identity][]string\n  // Group names that directly include the given glob.\n  globsIndex map[identity.Glob][]string\n  // Group names that directly include the given group.\n  groupsIndex map[string][]string\n  // All knowns globs sorted alphabetically.\n  globs []identity.Glob\n\n---  \n\nThis would work, but traversing these structures would require doing a lot of indirections though map[string]... to resolve group names into pointers to things. An improvement worth doing may be:\n\n  type groupNode struct {\n    group *model.AuthGroup\n    \n    includes []*groupNode // groups directly included by this group\n    included []*groupNode // groups that directly include this group\n  }\n  \nAnd the final list of fields would be:\n\n  groups map[string]*groupNode\n  globs []identity.Glob\n  membersIndex map[identity.Identity][]*groupNode\n  globsIndex map[identity.Glob][]*groupNode\n  \nThen during the traversal of the graph we no longer need to go through a hash map and can just follow pointers in `groupNode`. We still need map[string]... when building this structure, but it is a one-time operation (the graph will be cached in memory across requests).\n\nAlso notice I used lowercase for all fields. Please keep public interface as minimal as possible. Users of Graph should not know how it is structured internally. All they\u0027ll need to use is call ListGroup and GetRelevantSubgraph.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 69
+      },
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e82a85f_001b42a5",
+        "filename": "auth_service/impl/model/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-06T22:12:53Z",
+      "side": 1,
+      "message": "This is not necessary. Existing Python and Go code to deal with AuthDB is designed to consume as little memory as possible because it is a part of the client library that runs in many-many services which may already be under memory pressure.\n\nThis new graph implementation will be running in the dedicated Auth service which has plenty of memory. Better to keep code simple and fast and use plain pointers (which take 8 bytes) instead of complicating it with indirection through 2 byte array indexes.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e771ad_a003a59c",
+        "filename": "auth_service/impl/model/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-06T22:12:53Z",
+      "side": 1,
+      "message": "nit: NewGraph per conventions how to name constructor-like functions in Go",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 121,
+        "endChar": 18
+      },
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54f19c5_2fa4d3b0",
+        "filename": "auth_service/impl/model/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-06T22:12:53Z",
+      "side": 1,
+      "message": "It should be just\n\n  func NewGroup(groups []*model.AuthGroup) (*Graph, error)\n  \nThat way it no longer depends on datastore and tests can be made simpler.\nAlso it no longer needs `ctx`, since it doesn\u0027t make any RPCs.\n\nErrors should be returned as is and logged by the caller.",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 77
+      },
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93143bf_61c94022",
+        "filename": "auth_service/impl/model/graph_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-06T22:12:53Z",
+      "side": 1,
+      "message": "I know it is very frustrating to write tests and then rewrite them because I ask to make big changes to the core logic of the CL.\n\nIf you prefer, you can delay writing tests until I approve the main logic (so we\u0027ll have at least two rounds in the CL: review of the main logic, and review of tests).",
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
