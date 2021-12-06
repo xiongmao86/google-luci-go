@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1d2ee2_993663d4",
+        "filename": "common/tsmon/monitor/grpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-06T20:04:59Z",
+      "side": 1,
+      "message": "I don\u0027t find where this is called anywhere under common/tsmon.\nWhoever calls NewGRPCMonitor() will have to call conn.Close(), if necessary.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 1
+      },
+      "revId": "403f18983963f3b1552b1fa43f92b241cef3f4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
