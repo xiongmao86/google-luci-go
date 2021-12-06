@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "877a80dc_764990d9",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-06T15:51:09Z",
+      "side": 1,
+      "message": "TODO is when code doesn\u0027t know or can\u0027t yet use the proper context (https://pkg.go.dev/context#TODO), neither of which is the case here\n\nUse Background() here instead.",
+      "range": {
+        "startLine": 42,
+        "startChar": 56,
+        "endLine": 42,
+        "endChar": 60
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4ece3e_fb70efc8",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-06T15:51:09Z",
+      "side": 1,
+      "message": "1) don\u0027t export them, they are for test only\n2) use .example.com domain since we are in tests (just a good habit, less accidental load on the real thing if an actual URL fetch happens in tests)",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c48fa8_9b312085",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-06T15:51:09Z",
+      "side": 1,
+      "message": "nit: this name is misleading.\n\nThe perm failure is much more likely due Unparseable, as the tq.AddTask auto-tags error with transient.Tag in all production cases (except a code bug in CV, e.g. Task proto isn\u0027t registered with tq lib, which ought to be caught by tests elsewhere).\n\n\nConsider grouping tests like this:\n\nSuccesss:\n  single relevant\n  single irrelevant\n  mixed batch\n  \nTransient\n  schedule failes\n\nPermanent\n  Unparseable\n  schedule fails",
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a137df_879e06f7",
+        "filename": "cv/internal/tryjob/buildbucket/notification_listener_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-06T15:51:09Z",
+      "side": 1,
+      "message": "nit: not necessary. It\u0027s not an error, so it\u0027s fine to \"silent-ignore\" the output of this func",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 6
+      },
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380c713f_4ca9c28a",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-06T15:51:09Z",
+      "side": 1,
+      "message": "nit: document, noting it\u0027s for testing.",
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65441f11_6f2911eb",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-06T15:51:09Z",
+      "side": 1,
+      "message": "plz add a test to cover 3 case:\n * all not existing\n * some exist\n * all exist\n\nthis will also provide test coverage for MustCreatIfnotExists",
+      "revId": "ed7dcb9c94de014a3b0e785444ab74a586396d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
