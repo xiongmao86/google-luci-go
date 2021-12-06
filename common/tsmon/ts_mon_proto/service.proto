@@ -5,18 +5,24 @@ syntax = "proto3";
 
 option go_package = "go.chromium.org/luci/common/tsmon/ts_mon_proto";
 
-package ts_mon.proto;
+package google.internal.prodx.mon.v1;
 
 import "google/rpc/status.proto";
+import "google/api/annotations.proto";
 import "go.chromium.org/luci/common/tsmon/ts_mon_proto/metrics.proto";
 
 service MonitoringService {
-  rpc Insert(MonitoringInsertRequest) returns (MonitoringInsertResponse);
+  rpc Insert(MonitoringInsertRequest) returns (MonitoringInsertResponse) {
+    option (google.api.http) = {
+      post: "/v1:insert"
+      body: "*"
+    };
+  }
 }
 
 message MonitoringInsertRequest {
   reserved 1;  // deprecated
-  MetricsPayload payload = 2;
+  ts_mon.proto.MetricsPayload payload = 2;
 }
 
 message MonitoringInsertResponse {

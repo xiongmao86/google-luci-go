@@ -17,8 +17,6 @@ package main
 
 import (
 	"context"
-	"net/http"
-	"net/url"
 	"time"
 
 	"go.chromium.org/luci/common/clock"
@@ -28,6 +26,7 @@ import (
 	"go.chromium.org/luci/common/tsmon/monitor"
 	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/target"
+	"go.chromium.org/luci/grpc/grpcmon"
 
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
@@ -45,19 +44,24 @@ import (
 const prodXEndpoint = "https://prodxmon-pa.googleapis.com/v1:insert"
 
 func newMonitor(ctx context.Context, acc string) (monitor.Monitor, error) {
-	tr, err := auth.GetRPCTransport(
+	cred, err := auth.GetPerRPCCredentials(
 		ctx, auth.AsActor,
 		auth.WithServiceAccount(acc),
-		auth.WithScopes(monitor.ProdxmonScopes...),
+		auth.WithScopes(prodXEndpoint),
 	)
 	if err != nil {
-		return nil, nil
+		return nil, errors.Annotate(err, "failed to get per RPC credentials").Err()
 	}
-	ep, err := url.Parse(prodXEndpoint)
+	conn, err := grpc.Dial(
+		"prodxmon-pa.googleapis.com:443",
+		grpc.WithTransportCredentials(credentials.NewTLS(nil)),
+		grpc.WithPerRPCCredentials(cred),
+		grpcmon.WithClientRPCStatsMonitor(),
+	)
 	if err != nil {
-		return nil, nil
+		return nil, errors.Annotate(err, "failed to dial ProdX service at %s", prodXEndpoint).Err()
 	}
-	return monitor.NewHTTPMonitor(ctx, &http.Client{Transport: tr}, ep)
+	return monitor.NewGRPCMonitor(ctx, conn), nil
 }
 
 func main() {
