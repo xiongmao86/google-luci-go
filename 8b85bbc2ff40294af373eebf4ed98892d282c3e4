@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "260ed3e4_0a496bdd",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-06T23:40:53Z",
+      "side": 1,
+      "message": "just a reminder that `` is nice even in single-line cases 😊",
+      "range": {
+        "startLine": 324,
+        "startChar": 64,
+        "endLine": 324,
+        "endChar": 67
+      },
+      "revId": "8b85bbc2ff40294af373eebf4ed98892d282c3e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
