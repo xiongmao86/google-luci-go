@@ -19,5 +19,5 @@ then run:
 
 ## Contributing
 
-Contributing uses the same flow as [Chromium
+Contribute uses the same flow as [Chromium
 contributions](https://www.chromium.org/developers/contributing-code).
