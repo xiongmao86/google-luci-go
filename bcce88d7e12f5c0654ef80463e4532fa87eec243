@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d963afc_e3d3cb1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-07T01:35:38Z",
+      "side": 1,
+      "message": "only concern is that the abbreviations might make it difficult for new people looking at the code base.  Not sure if there is an easy way to address this though, as a glossary or anything else will quickly become out of date.",
+      "revId": "bcce88d7e12f5c0654ef80463e4532fa87eec243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
