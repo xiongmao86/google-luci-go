@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "50a8bed4b7aa0a4ed4f0426df9b2b70f9d539ef3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a0a74c_f6014d59",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-07T09:08:07Z",
+      "side": 1,
+      "message": "Just to clarify that this only includes immediate child_ids, right? Otherwise, children\u0027s can_outlive_parent will be messed up.",
+      "range": {
+        "startLine": 285,
+        "startChar": 17,
+        "endLine": 285,
+        "endChar": 26
+      },
+      "revId": "50a8bed4b7aa0a4ed4f0426df9b2b70f9d539ef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
