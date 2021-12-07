@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0bd6b56_2176a3da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-07T22:25:22Z",
+      "side": 1,
+      "message": "Demo: https://10786-1354604-weiweilin-use-variant-loader-dot-luci-milo-dev.appspot.com/ui/test/chromium%3Aci/ninja%3A%2F%2Fchrome%2Ftest%3Aunit_tests%2FCartHandlerNtpModuleDiscountFastPathTest.TestAppendUtmSourceToPartnerMerchant",
+      "revId": "c6b2c45beed13704910df5ec272a6f1b511e1ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
