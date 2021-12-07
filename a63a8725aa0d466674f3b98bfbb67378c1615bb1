@@ -66,6 +66,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0f4b8fa_7cdacefe",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-07T22:18:35Z",
+      "side": 1,
+      "message": "Yes; the settings.cfg file here is the global config input; It has pins for both packages.",
+      "parentUuid": "0f59b4e9_e1750e2f",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 2
+      },
+      "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f86bc7_fbb123f0",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-07T22:18:35Z",
+      "side": 1,
+      "message": "oof, looks like I forgot to assert value ranges for DefaultValue and MinimumValue:\n\n  * DefaultValue must be in [0,100]\n  * MinimumValue must be in [DefaultValue,100]\n  * if Inactive is true, DefaultValue and MinimumValue must both be 0.\n\n(I can also do this as a follow-up)",
+      "range": {
+        "startLine": 117,
+        "startChar": 57,
+        "endLine": 117,
+        "endChar": 86
+      },
+      "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee5ba729_11a336fe",
         "filename": "buildbucket/appengine/internal/config/config_test.go",
         "patchSetId": 2
