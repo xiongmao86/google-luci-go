@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b2b6ae7_fffe5b91",
+        "filename": "buildbucket/cmd/bbagent/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-12-07T02:20:11Z",
+      "side": 1,
+      "message": "WDYT about impl vs swarmingimpl ?",
+      "parentUuid": "72d96b1d_60c5b7bd",
+      "revId": "63adbc36299255eb7293ab7c380624274165e31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb0b2303_3c1c1d7a",
         "filename": "client/cmd/cas/impl/doc.go",
         "patchSetId": 1
