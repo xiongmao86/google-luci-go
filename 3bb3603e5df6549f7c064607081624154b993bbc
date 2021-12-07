@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "590a483f_cd1858c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-07T01:44:20Z",
+      "side": 1,
+      "message": "I have no idea what I am doing, could you take a quick look at the questions I have here, and maybe point me to some code/doc I should RTFM on?",
+      "revId": "3bb3603e5df6549f7c064607081624154b993bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef62c690_5f20c16d",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-07T01:44:20Z",
+      "side": 1,
+      "message": "ignore.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "3bb3603e5df6549f7c064607081624154b993bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
