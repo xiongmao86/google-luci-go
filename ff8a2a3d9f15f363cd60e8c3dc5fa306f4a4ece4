@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a0dcc4_e264208c",
+        "filename": "milo/frontend/resultui/src/libs/queries/th_filter_query.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-07T02:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f0a0b5_892e5831",
+      "range": {
+        "startLine": 35,
+        "startChar": 25,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "ff8a2a3d9f15f363cd60e8c3dc5fa306f4a4ece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a4c3891_d57d12ee",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4061040_833ef5b4",
+        "filename": "milo/frontend/resultui/src/libs/queries/th_filter_query.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-07T02:28:48Z",
+      "side": 1,
+      "message": "Done. Renamed to queryType",
+      "parentUuid": "5a4c3891_d57d12ee",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "ff8a2a3d9f15f363cd60e8c3dc5fa306f4a4ece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94104214_3f6fe52f",
@@ -60,6 +108,24 @@
       "writtenOn": "2021-12-07T01:54:53Z",
       "side": 1,
       "message": "from",
+      "revId": "ff8a2a3d9f15f363cd60e8c3dc5fa306f4a4ece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a48dda_4b1c6f9b",
+        "filename": "milo/frontend/resultui/src/libs/queries/th_filter_query.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-07T02:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94104214_3f6fe52f",
       "revId": "ff8a2a3d9f15f363cd60e8c3dc5fa306f4a4ece4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
