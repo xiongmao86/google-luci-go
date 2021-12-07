@@ -39,6 +39,144 @@
       },
       "revId": "3bb3603e5df6549f7c064607081624154b993bbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30332adc_e9cc3983",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-07T02:59:05Z",
+      "side": 1,
+      "message": "id, status, output (specifically field \u0027$recipe_engine/cq/output\u0027), create_time, update_time, basically, everything you\u0027ve accessed here.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 37
+      },
+      "revId": "3bb3603e5df6549f7c064607081624154b993bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d143e34e_9d6507b3",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-07T02:59:05Z",
+      "side": 1,
+      "message": "b.UpdateTime",
+      "range": {
+        "startLine": 46,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "3bb3603e5df6549f7c064607081624154b993bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6fc0893_dc17cc1b",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-07T02:59:05Z",
+      "side": 1,
+      "message": "It is written to build output properties under key \u0027$recipe_engine/cq/output\u0027 [1].\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/cq/api.py;l\u003d256;drc\u003dfad480e7fcd5488354eae43591b125d354454f0b\n\n\nThe parsing code will look like:\n\n```\nfunc parseProperties(props *structpb.Struct) (*recipepb.Output, error) {\n  outputVal, ok :\u003d  props.GetFields[\u0027$recipe_engine/cq/output\u0027]\n  if !ok {\n    return nil, nil\n  }\n  outputJson, err :\u003d protojson.Marshal(outputVal)\n  if err !\u003d nil {\n    return nil, err\n  }\n  ret :\u003d \u0026recipepb.Output{}\n  if err :\u003d protojson.UnMarshal(outputJson, ert); err !\u003d nil {\n    return nil, err\n  }\n  return ret, nil\n}\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 42
+      },
+      "revId": "3bb3603e5df6549f7c064607081624154b993bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4abeaa0_338b620a",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-07T02:59:05Z",
+      "side": 1,
+      "message": "I think so, this is the existing CQDaemon behavior.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 21
+      },
+      "revId": "3bb3603e5df6549f7c064607081624154b993bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b964d50_c4eae328",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-07T02:59:05Z",
+      "side": 1,
+      "message": "I think tryjob_status \u003d\u003d CANCELLED indicates this Tryjob is cancelled by LUCI CV. In that case, we should never call `Update` because all info should be already be finalized by the time LUCI CV cancels the tryjobs. Even though LUCI CV gets the notification, it should simply omit the notification.\n\nHowever, there is another possible scenario where LUCI CV should consider CANCELLED notification. Imagine a scenario when user manually cancels a build launched by LUCI CV. LUCI CV has no intention to cancel so LUCI CV should retry the build later if quota allows. So I think the correct return here should be tryjobStatus \u003d ENDED and resultStatus \u003d CANCELLED (this is currently not a status for result_status, I think you should add it in this CL). Also, I think you can assert saved_tryjob.status !\u003d CANCELLED at the beginning of the Update func.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "3bb3603e5df6549f7c064607081624154b993bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6edc1965_6bb47233",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-07T02:59:05Z",
+      "side": 1,
+      "message": "yep",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "3bb3603e5df6549f7c064607081624154b993bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
