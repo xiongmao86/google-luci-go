@@ -15,7 +15,7 @@
 """Top-level presubmit script.
 
 See https://dev.chromium.org/developers/how-tos/depottools/presubmit-scripts for
-details on the presubmit API built into depot_tools.
+details on the presubmit api built into depot_tools.
 """
 
 import os
