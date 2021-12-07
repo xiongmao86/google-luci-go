@@ -40,7 +40,7 @@ import "go.chromium.org/luci/swarming/proto/api/swarming.proto";
 // represents a state of a build at completion time and does not change after
 // that. All fields are included.
 //
-// Next id: 30.
+// Next id: 33.
 message Build {
   // Defines what to build/test.
   //
@@ -271,6 +271,18 @@ message Build {
   // If set, swarming was requested to wait until it sees at least one bot
   // report a superset of the build's requested dimensions.
   bool wait_for_capacity = 28;
+
+  // Flag to control if the build can outlive its parent.
+  // If the value is false, it means that the build must reach a terminal status
+  // (SUCCESS, FAILURE, INFRA_FAILURE or CANCELED) before its parent.
+  // A build that can outlive its parent can also outlive its ancestors.
+  bool can_outlive_parent = 30;
+
+  // Ids of the build’s ancestors.
+  repeated int64 ancestor_ids = 31 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Ids of the build’s immediate children.
+  repeated int64 child_ids = 32 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
 message InputDataRef {
