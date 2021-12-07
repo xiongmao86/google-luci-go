@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae63166b_cbd2a0a3",
+        "filename": "buildbucket/cmd/bbagent/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-12-07T03:18:57Z",
+      "side": 1,
+      "message": "I think we don\u0027t care so much in redundancy in package path (e.g. io/ioutil).\n\npackage renaming makes it a little harder to find code by grep etc.",
+      "parentUuid": "ed08e14f_4be8d33a",
+      "revId": "63adbc36299255eb7293ab7c380624274165e31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb0b2303_3c1c1d7a",
         "filename": "client/cmd/cas/impl/doc.go",
         "patchSetId": 1
