@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f59b4e9_e1750e2f",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-12-07T20:48:15Z",
+      "side": 1,
+      "message": "Question: is it allowed to specify both bbagent and kitchen?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 2
+      },
+      "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee5ba729_11a336fe",
         "filename": "buildbucket/appengine/internal/config/config_test.go",
         "patchSetId": 2
