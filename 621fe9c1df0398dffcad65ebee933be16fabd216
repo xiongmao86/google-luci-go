@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a35b0f7a_58ad4a84",
+        "filename": "buildbucket/appengine/internal/perm/perm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-07T23:03:11Z",
+      "side": 1,
+      "message": "👍 (also avoids awkward configuration change problems)\n\nDo we need to purge this cache when ingesting new configs?",
+      "range": {
+        "startLine": 136,
+        "startChar": 28,
+        "endLine": 136,
+        "endChar": 44
+      },
+      "revId": "621fe9c1df0398dffcad65ebee933be16fabd216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
