@@ -22,6 +22,30 @@
       },
       "revId": "621fe9c1df0398dffcad65ebee933be16fabd216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad5f9e4c_73bfeede",
+        "filename": "buildbucket/appengine/internal/perm/perm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-07T23:08:19Z",
+      "side": 1,
+      "message": "It is not possible to purge this cache easily. It lives in all individual process memories (thus such small expiration time).",
+      "parentUuid": "a35b0f7a_58ad4a84",
+      "range": {
+        "startLine": 136,
+        "startChar": 28,
+        "endLine": 136,
+        "endChar": 44
+      },
+      "revId": "621fe9c1df0398dffcad65ebee933be16fabd216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
