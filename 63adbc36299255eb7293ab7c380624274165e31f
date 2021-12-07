@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8119bf1d_4de1c3cd",
+        "filename": "buildbucket/cmd/bbagent/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-12-07T07:39:46Z",
+      "side": 1,
+      "message": "Thanks.\nI renamed them to {swarming,cas,isolate}impl.",
+      "parentUuid": "ae63166b_cbd2a0a3",
+      "revId": "63adbc36299255eb7293ab7c380624274165e31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb0b2303_3c1c1d7a",
