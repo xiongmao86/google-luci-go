@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03366457_4358d6cf",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-07T22:19:43Z",
+      "side": 1,
+      "message": "I think dispatch.yaml will need to be updated for this, probably?",
+      "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5768c6e9_56370a02",
         "filename": "buildbucket/appengine/internal/config/config.go",
         "patchSetId": 2
