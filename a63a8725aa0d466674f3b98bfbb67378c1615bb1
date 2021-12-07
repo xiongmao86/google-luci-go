@@ -16,6 +16,75 @@
       "message": "PTAL, thanks",
       "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5768c6e9_56370a02",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-07T12:34:42Z",
+      "side": 1,
+      "message": "Why have this function return anything? All paths return nil anyway.",
+      "range": {
+        "startLine": 46,
+        "startChar": 61,
+        "endLine": 46,
+        "endChar": 66
+      },
+      "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee5ba729_11a336fe",
+        "filename": "buildbucket/appengine/internal/config/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-07T12:34:42Z",
+      "side": 1,
+      "message": "parenthesis",
+      "range": {
+        "startLine": 121,
+        "startChar": 25,
+        "endLine": 121,
+        "endChar": 35
+      },
+      "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c198e70_161bf0f9",
+        "filename": "buildbucket/appengine/internal/config/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-07T12:34:42Z",
+      "side": 1,
+      "message": "Maybe declare it in the OK test since it\u0027s not used anywhere else.",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 9
+      },
+      "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
