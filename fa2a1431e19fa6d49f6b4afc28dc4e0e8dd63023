@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd362c3_f450784f",
+        "filename": "buildbucket/appengine/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-08T19:17:45Z",
+      "side": 1,
+      "message": "this will be fixed by rebase",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 46
+      },
+      "revId": "fa2a1431e19fa6d49f6b4afc28dc4e0e8dd63023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
