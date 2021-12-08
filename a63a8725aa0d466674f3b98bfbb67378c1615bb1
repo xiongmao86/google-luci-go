@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d118728_bdf91eca",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-08T09:43:50Z",
+      "side": 1,
+      "message": "Yep. updated in this cl - https://chromium-review.googlesource.com/c/infra/infra/+/3320848",
+      "parentUuid": "03366457_4358d6cf",
+      "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5768c6e9_56370a02",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-12-07T12:34:42Z",
       "side": 1,
       "message": "Why have this function return anything? All paths return nil anyway.",
+      "range": {
+        "startLine": 46,
+        "startChar": 61,
+        "endLine": 46,
+        "endChar": 66
+      },
+      "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c8738b_a77a8c55",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-08T09:43:50Z",
+      "side": 1,
+      "message": "It must implement the validation.Func which is \n```\ntype Func func(ctx *Context, configSet, path string, content []byte) error\n```\n\nUpdated the docstring to clarify.",
+      "parentUuid": "5768c6e9_56370a02",
       "range": {
         "startLine": 46,
         "startChar": 61,
@@ -105,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0439895_9cca337c",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-08T09:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0f4b8fa_7cdacefe",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 2
+      },
+      "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7f86bc7_fbb123f0",
@@ -118,6 +184,30 @@
       "writtenOn": "2021-12-07T22:18:35Z",
       "side": 1,
       "message": "oof, looks like I forgot to assert value ranges for DefaultValue and MinimumValue:\n\n  * DefaultValue must be in [0,100]\n  * MinimumValue must be in [DefaultValue,100]\n  * if Inactive is true, DefaultValue and MinimumValue must both be 0.\n\n(I can also do this as a follow-up)",
+      "range": {
+        "startLine": 117,
+        "startChar": 57,
+        "endLine": 117,
+        "endChar": 86
+      },
+      "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32bd85e4_07ec851e",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-08T09:43:50Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "b7f86bc7_fbb123f0",
       "range": {
         "startLine": 117,
         "startChar": 57,
@@ -151,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c2907e_6f1391a3",
+        "filename": "buildbucket/appengine/internal/config/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-08T09:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee5ba729_11a336fe",
+      "range": {
+        "startLine": 121,
+        "startChar": 25,
+        "endLine": 121,
+        "endChar": 35
+      },
+      "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c198e70_161bf0f9",
@@ -164,6 +278,30 @@
       "writtenOn": "2021-12-07T12:34:42Z",
       "side": 1,
       "message": "Maybe declare it in the OK test since it\u0027s not used anywhere else.",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 9
+      },
+      "revId": "a63a8725aa0d466674f3b98bfbb67378c1615bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "081d182a_0a7c11fa",
+        "filename": "buildbucket/appengine/internal/config/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-08T09:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c198e70_161bf0f9",
       "range": {
         "startLine": 132,
         "startChar": 4,
