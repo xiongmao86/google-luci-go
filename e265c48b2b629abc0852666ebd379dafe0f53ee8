@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edbb3477_0c9d488a",
+        "filename": "buildbucket/appengine/monitor/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-08T19:55:34Z",
+      "side": 1,
+      "message": "This will be called early during the server startup.\n\nserver.Main(...) calls the callback and launches the run loop later. The callback is not hanging around forever. It is executed during startup to configure the server.\n\nConsidering Close() doesn\u0027t do anything, IMO it is not worth adding complexity of calling it. Consider removing it from Monitor interface. IIRC none of the monitors actually implement it.",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 7
+      },
+      "revId": "e265c48b2b629abc0852666ebd379dafe0f53ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
