@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe935294_e70035e3",
+        "filename": "milo/frontend/resultui/src/context/invocation_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-08T03:05:19Z",
+      "side": 1,
+      "message": "just curious: why do we start parameter names with an underscore?\n\nAlso, why do we pass it if we do not use it?",
+      "range": {
+        "startLine": 66,
+        "startChar": 32,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "b683371d8f7bca1217fef2bd2f6939d59afe7e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
