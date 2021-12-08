@@ -137,6 +137,9 @@ message Result {
     // for the failure.
     // TODO(crbug/1227363): consider removing transiency aspect if possible.
     FAILED_TRANSIENTLY = 4;
+    // CANCELLED means that the Tryjob's execution was cancelled (not by CV)
+    // before it reached a conclusion.
+    CANCELLED = 5;
   }
 
   // When the tryjob was created in the backend.
