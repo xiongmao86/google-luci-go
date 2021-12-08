@@ -141,7 +141,7 @@ export class TestHistoryLoader {
    * If the entries associated with the specified variant hash and time slot
    * hasn't been loaded yet, return null.
    */
-  getEntries(variantHash: string, time: DateTime, noLoading = false): TestVariantHistoryEntry[] | null {
+  getEntries(variantHash: string, time: DateTime, noLoading = false): readonly TestVariantHistoryEntry[] | null {
     const vLoader = computed(() => this.loaders.get(variantHash)).get();
     if (!vLoader) {
       return null;

@@ -182,7 +182,7 @@ export class TestHistoryVariantLoader {
    * If the entries associated with the time slot hasn't been loaded yet, return
    * null.
    */
-  getEntries(time: DateTime, noLoading = false): TestVariantHistoryEntry[] | null {
+  getEntries(time: DateTime, noLoading = false): readonly TestVariantHistoryEntry[] | null {
     const timeStr = this.resolve(time);
     const loaded = computed(() => time > this.loadedTime && this.loadedTimeStr !== timeStr).get();
     if (!loaded) {
