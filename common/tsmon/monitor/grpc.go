@@ -27,6 +27,7 @@ import (
 )
 
 type grpcMonitor struct {
+	conn      *grpc.ClientConn
 	client    pb.MonitoringServiceClient
 	chunkSize int
 }
@@ -71,5 +72,5 @@ func (m *grpcMonitor) Send(ctx context.Context, cells []types.Cell) error {
 }
 
 func (m *grpcMonitor) Close() error {
-	return nil
+	return m.conn.Close()
 }
