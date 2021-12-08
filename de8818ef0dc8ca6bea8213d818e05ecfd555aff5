@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed7b36f_b283af5c",
+        "filename": "milo/frontend/resultui/src/libs/utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-08T07:54:45Z",
+      "side": 1,
+      "message": "Maybe rename the file to highlight this as well? sw_safe_utils.ts?",
+      "revId": "de8818ef0dc8ca6bea8213d818e05ecfd555aff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
