@@ -83,6 +83,12 @@ func main() {
 		if err != nil {
 			srv.Fatal(errors.Annotate(err, "initiating tsmon").Err())
 		}
+		defer func() {
+			err := mon.Close()
+			if err != nil {
+				log.Errorf(ctx, "failed to close grpc connection: %s", err)
+			}
+		}()
 
 		cron.RegisterHandler("report_builder_metrics", func(_ context.Context) error {
 			// allow at most 10 mins to run.
