@@ -83,6 +83,7 @@ func main() {
 		if err != nil {
 			srv.Fatal(errors.Annotate(err, "initiating tsmon").Err())
 		}
+		defer mon.Close()
 
 		cron.RegisterHandler("report_builder_metrics", func(_ context.Context) error {
 			// allow at most 10 mins to run.
