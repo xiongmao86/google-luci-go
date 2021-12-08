@@ -67,6 +67,7 @@ class GroupChooser {
 
         // Modify contents and append to parent.
         listEl.setAttribute('data-group-name', group.name);
+        // listEl.style = ""
         name.textContent = group.name;
         description.textContent = trimGroupDescription(group.description);
         this.element.appendChild(clone);
@@ -109,10 +110,29 @@ class GroupChooser {
 
   // Selects first group available.
   selectDefault() {
-    let elements = document.getElementsByClassName('list-group-item');
-    if (elements.length) {
-      this.setSelection(elements[0].dataset.groupName);
+    let elements = Array.from(document.getElementsByClassName('list-group-item'));
+    const available = elements.filter(element => element.style.display === "");
+
+    if (available.length) {
+      this.setSelection(available[0].dataset.groupName);
     }
+  }
+
+  filterSearch(query) {
+    var li, i, txtValue, filter
+
+    filter = query.value.toUpperCase();
+    li = this.element.getElementsByTagName('li');
+
+    const groupElements = Array.from(document.getElementsByClassName('list-group-item'));
+
+    groupElements.forEach((currentGroup) => {
+      if (currentGroup.dataset.groupName.toUpperCase().indexOf(filter) > -1) {
+        currentGroup.style.display = "";
+      }  else {
+        currentGroup.style.display = "none";
+      }
+    });
   }
 
 }
@@ -201,9 +221,23 @@ class EditGroupForm extends GroupForm {
 
 }
 
+class SearchBox {
+  
+  constructor(element) {
+    this.element = document.querySelector(element);
+  }
+
+}
+
 window.onload = () => {
   // Setup global UI elements.
   var groupChooser = new GroupChooser('group-chooser');
+  var searchBox = new SearchBox('#search-box');
+
+  searchBox.element.addEventListener('keyup', (event) => {
+    groupChooser.filterSearch(searchBox.element.querySelector('input'));
+    groupChooser.selectDefault()
+  })
 
   const startEditGroupFlow = (groupName) => {
     let form = new EditGroupForm(groupName);
