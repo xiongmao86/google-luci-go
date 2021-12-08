@@ -109,10 +109,27 @@ class GroupChooser {
 
   // Selects first group available.
   selectDefault() {
-    let elements = document.getElementsByClassName('list-group-item');
-    if (elements.length) {
-      this.setSelection(elements[0].dataset.groupName);
+    let elements = Array.from(document.getElementsByClassName('list-group-item'));
+    const available = elements.filter(element => element.style.display === "");
+
+    if (available.length) {
+      this.setSelection(available[0].dataset.groupName);
     }
+  }
+
+  // filterSearch takes in a query and filters the list of 'list-group-item' in groupChooser
+  // to hide if the query is not found in the group name.
+  filterSearch(query) {
+    let filter = query.value.toUpperCase();
+    const groupElements = Array.from(document.getElementsByClassName('list-group-item'));
+
+    groupElements.forEach((currentGroup) => {
+      if (currentGroup.dataset.groupName.toUpperCase().indexOf(filter) > -1) {
+        currentGroup.style.display = "";
+      }  else {
+        currentGroup.style.display = "none";
+      }
+    });
   }
 
 }
@@ -201,9 +218,26 @@ class EditGroupForm extends GroupForm {
 
 }
 
+////////////////////////////////////////////////////////////////////////////////
+// Input form that is used for searching groups.
+class SearchBox {
+  constructor(element) {
+    this.element = document.querySelector(element);
+  }
+
+}
+
 window.onload = () => {
   // Setup global UI elements.
+  // TODO(cjacomet): Fix inconsistency between getElementByID vs. querySelector
   var groupChooser = new GroupChooser('group-chooser');
+  var searchBox = new SearchBox('#search-box');
+
+  // TODO(cjacomet): Add another listener for the 'x' button to reset the search properly
+  searchBox.element.addEventListener('keyup', (event) => {
+    groupChooser.filterSearch(searchBox.element.querySelector('input'));
+    groupChooser.selectDefault()
+  })
 
   const startEditGroupFlow = (groupName) => {
     let form = new EditGroupForm(groupName);
