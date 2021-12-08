@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ae0dc0_b75ab724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-08T19:17:08Z",
+      "side": 1,
+      "message": "tested in dev - http://shortn/_INb6jGdLcJ\nI believe that we can double up the chunk size, as it seems smaller than the sweet spot (40k).\n\n",
+      "revId": "d61cf7916b01d49c6d2c66d0fa88d89eeb7071cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
