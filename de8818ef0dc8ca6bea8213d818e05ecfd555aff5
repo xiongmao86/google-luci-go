@@ -16,6 +16,24 @@
       "message": "Maybe rename the file to highlight this as well? sw_safe_utils.ts?",
       "revId": "de8818ef0dc8ca6bea8213d818e05ecfd555aff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2f9629_95763122",
+        "filename": "milo/frontend/resultui/src/libs/utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-08T23:12:07Z",
+      "side": 1,
+      "message": "Hmm. That\u0027s a good suggestion. But since this file is imported in a lot of places, I find it weird to to see \u0027sw_safe\u0027 in non-service-worker environment.\n\nI think having a caveat here should be good enough. the service worker is not critical, the page will continue to function without it (just slower).\nalso, if there\u0027s an import in the file, it will be next to the caveat, making it hard to miss.\n\nIn the future, if this problem comes out more often, we can try to use a different tsconfig file for the service worker to catch this bug at compile time (not sure if this is a valid approach, need to do more research, but this is low-priority).",
+      "parentUuid": "6ed7b36f_b283af5c",
+      "revId": "de8818ef0dc8ca6bea8213d818e05ecfd555aff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
