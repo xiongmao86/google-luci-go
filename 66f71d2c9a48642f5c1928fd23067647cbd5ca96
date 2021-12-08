@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d04ce284_b90976be",
+        "filename": "common/tsmon/monitor/grpc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-08T19:47:50Z",
+      "side": 1,
+      "message": "I didn\u0027t make this change in the first place, because monitor.Close() doesn\u0027t seem to be called anywhere in tsmon. That said, this seems to be still useful, if an application owns the monitor.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "66f71d2c9a48642f5c1928fd23067647cbd5ca96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
