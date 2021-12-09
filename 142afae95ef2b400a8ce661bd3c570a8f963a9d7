@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc2e8b26_b6a685f4",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-09T23:04:25Z",
+      "side": 1,
+      "message": "It\u0027s possible and not hard. I personal feel that it\u0027s not intuitive enough, as I showed in the screenshot, there is no label indicating that red line is for builds w/o experiments.\n\nAlso, an empty string won\u0027t play well with the filtering panel on the right-side.\nhttps://screenshot.googleplex.com/4x5U2xZey6N9t2D",
+      "parentUuid": "a2fa9722_48134244",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "142afae95ef2b400a8ce661bd3c570a8f963a9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35ff96a5_828befcc",
         "filename": "buildbucket/appengine/internal/metrics/build_events.go",
         "patchSetId": 9
