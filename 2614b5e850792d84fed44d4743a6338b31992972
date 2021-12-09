@@ -16,6 +16,24 @@
       "message": "If this happens, you\u0027ll need to manually complete the migration on-schedule\nin order to have your LUCI project continue to function.",
       "revId": "2614b5e850792d84fed44d4743a6338b31992972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ab7280_22c61ecb",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/project.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-09T21:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2388c208_e4be0d3c",
+      "revId": "2614b5e850792d84fed44d4743a6338b31992972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
