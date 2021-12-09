@@ -306,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2983f70_ed426148",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader_test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-09T01:54:44Z",
+      "side": 1,
+      "message": "this should be \u0027page2\u0027, because it\u0027s a new request with a new `.timeRange.latest`.\n\nMove the line to locate more closely with the actual function call to make this more obvious.",
+      "parentUuid": "de7299dc_98298abc",
+      "range": {
+        "startLine": 126,
+        "startChar": 73,
+        "endLine": 126,
+        "endChar": 78
+      },
+      "revId": "a2c04b934aae6bd18795df0c6f998678628c3eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2b30f47_bf500450",
@@ -319,6 +343,30 @@
       "writtenOn": "2021-12-09T00:33:16Z",
       "side": 1,
       "message": "page5?",
+      "range": {
+        "startLine": 127,
+        "startChar": 73,
+        "endLine": 127,
+        "endChar": 78
+      },
+      "revId": "a2c04b934aae6bd18795df0c6f998678628c3eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e7a8b9_2c522438",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader_test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-09T01:54:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2b30f47_bf500450",
       "range": {
         "startLine": 127,
         "startChar": 73,
