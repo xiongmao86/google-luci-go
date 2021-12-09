@@ -722,6 +722,11 @@ func setExperiments(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.B
 		}
 		build.Input.Experiments = append(build.Input.Experiments, exp)
 	}
+
+	// build event functions in internal/metrics assume that experiments
+	// are always sorted. If not, it could increase metric cardinality
+	// to be increased unnecessarily. i.e., experiments has to be kept
+	// in sorted.
 	sort.Strings(build.Input.Experiments)
 
 	if len(er) > 0 {
