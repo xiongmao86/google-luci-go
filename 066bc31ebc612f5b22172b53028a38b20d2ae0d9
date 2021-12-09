@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0bdcaa_b3d1f8ec",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-09T22:20:30Z",
+      "side": 1,
+      "message": "b.Experiments is more things than what you want (I think?)\n\nIn particular, it will include both positive and negative experiments. I think for this we should just capture the positive experiments without the \"+\"\n\nIt\u0027s already sorted though.\n\nI think I\u0027d add an \"ExperimentsString() string\" method on model.Build which returns the enabled experiments with the \"+\" stripped off the front and joined together (it looks like this block of code is copied in three places in this file already anyhow)\n\nI\u0027d also consider using \"|\" to join. This is already used as a separator in Buildbucket (for step names), and is highly unlikely to ever be allowed in the experiment alphabet. \u0027,\u0027 is also unlikely, but more likely than \u0027|\u0027. Maybe update the validation regex for experiments to mention that | is used as a separator in metrics and must never be allowed in the experiment alphabet?",
+      "revId": "066bc31ebc612f5b22172b53028a38b20d2ae0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
