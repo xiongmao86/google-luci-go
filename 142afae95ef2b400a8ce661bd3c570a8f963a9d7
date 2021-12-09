@@ -22,6 +22,87 @@
       },
       "revId": "142afae95ef2b400a8ce661bd3c570a8f963a9d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea031d9_e4bb8ede",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-09T18:20:58Z",
+      "side": 1,
+      "message": "Empty label where? Do you have an example? Can we make sure the graph show the metric field name and value together? Something like \"experiments: \" seems clear. I think having a dummy value for the benefit of the presentation layer seems odd.",
+      "parentUuid": "dc6b2007_bad8dff7",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "142afae95ef2b400a8ce661bd3c570a8f963a9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ff96a5_828befcc",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-09T18:20:58Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s harmful to ensure they\u0027re sorted here, even if it\u0027s redundant. Same below.",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "142afae95ef2b400a8ce661bd3c570a8f963a9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b794d843_75e8ad9a",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-09T18:20:58Z",
+      "side": 1,
+      "message": "What\u0027s schD and why is it 9? Is there a const or some enum value to use here? Same for runD below.",
+      "revId": "142afae95ef2b400a8ce661bd3c570a8f963a9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e4dc83_7bd435ea",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-09T18:20:58Z",
+      "side": 1,
+      "message": "I\u0027d remove this comment and just have those functions sort explicitly. This seems harder to maintain.",
+      "revId": "142afae95ef2b400a8ce661bd3c570a8f963a9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
