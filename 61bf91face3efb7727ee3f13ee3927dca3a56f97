@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8745819c_152e4106",
+        "filename": "milo/frontend/resultui/src/models/test_history_loader.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-09T01:47:18Z",
+      "side": 1,
+      "message": "\u003e\u003e What is the feasibility of a QueryTestVariants API?\n\nThis is exactly what I planed to do.\nBut before we have that, we need to use this trick. Otherwise showing the first batch of test history entires will take incredibly long (2 slow sequential test history RPC calls).\n\nThis does create tight coupling between TestHistoryLoader and TestHistoryVariantLoader. But I think this is acceptable since this is only temporary.\nI added code comments and TODOs in the other CL to document the rational and situation.",
+      "parentUuid": "049f136f_7326460b",
+      "range": {
+        "startLine": 92,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "61bf91face3efb7727ee3f13ee3927dca3a56f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cd68932_1ba548b8",
         "filename": "milo/frontend/resultui/src/models/test_history_loader_test.ts",
         "patchSetId": 3
