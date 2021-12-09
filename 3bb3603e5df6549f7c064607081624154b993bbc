@@ -278,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81db69e4_5e73607c",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-09T15:37:06Z",
+      "side": 1,
+      "message": "I agree with everything Yiwei wrote % 1 thing:\n\ntryjob.Result.Status purpose isn\u0027t to objectively describe all possible outcomes of a tryjob, but only to categorize them from perspective of evaluating CL(s) correctness. From this PoV, how is CANCELLED different from FAILED_TRANSIENTLY?\n\n    // FAILED_TRANSIENTLY means that Run\u0027s CLs are most likely not to blame\n    // for the failure.\n    // TODO(crbug/1227363): consider removing transiency aspect if possible.\n    FAILED_TRANSIENTLY \u003d 4;\n\n\nie, I think Run Manager actions will be exactly the same for the case of CANCELLED and FAILED_TRANSIENTLY, and thus I don\u0027t see a good reason to separate the two. So, I suggest you don\u0027t add CANCELLED state.\n\n\n\u003d\u003d\u003d\n\nThat said, there was a feature request for CQDaemon to not retry iff a tryjob was manually cancelled, which is useful in case there was a mass-cancellation of the tryjobs during some outage. This may suggest that CV should track richer details of the builds. However,\n 1) We don\u0027t need to do so inside the Tryjob.Result.Status. We can and already do store extra details in backend-specific section. This helps separate concerns of verifying a Run and backend-specific retry smartness.\n 2) I don\u0027t think we should treat manual cancellation differently from just large number of INFRA_FAILUREs. IMO, what really matters is that we limit # of build *retries* within a project scope. And this can already be achieved with existing protobuf spec.",
+      "parentUuid": "46f51dde_335a6c84",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "3bb3603e5df6549f7c064607081624154b993bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6edc1965_6bb47233",
         "filename": "cv/internal/tryjob/buildbucket/updater.go",
         "patchSetId": 1

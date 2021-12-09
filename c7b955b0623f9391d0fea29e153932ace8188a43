@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a6fbf7_805d4163",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-09T15:37:06Z",
+      "side": 1,
+      "message": "should be the newer google.golang.org package instead",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76be195_d3ecb98d",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-09T15:37:06Z",
+      "side": 1,
+      "message": "nit: separate block",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 53
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f714bc1_e43ffab4",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-09T15:37:06Z",
+      "side": 1,
+      "message": "docuemnt",
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0635a56_b7277277",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-09T15:37:06Z",
+      "side": 1,
+      "message": "should take LUCI project, too (see comemnt at the end of this file)",
+      "range": {
+        "startLine": 59,
+        "startChar": 37,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42015c1f_97b01408",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-09T15:37:06Z",
+      "side": 1,
+      "message": "see cqdaemon\u0027s code in buildbucket_util.py\n\nThere are some legacy fields, e.g. `triggered_builds`, which are top-level props, and which ought to be intelligently merged into the recipe.Output.\n\nAdditionally, this func really *must* be tested on actual recent builds, fetching actual build proto from BB and storing it inside some testdata/ folder here for regression testing (see also various test .json files inside CQDaemon\u0027s source code).\n\nFinally, this part of CV has to be very defensive, basically try to imagine all kind of \"shouldn\u0027t happen\" things and then actually deal with them here... because this shit happens all the time 😞  For instance, we should be able to deal with malformed output, absence of such property as well as weird \"null\" values.\n\nThus, I recommend you shrink this func to just \n  `return \u0026recipe.Output{}, nil`\nin this CL and send a separate CL or even CLs focused on this func.",
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68aa6cc5_8b70c78c",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-09T15:37:06Z",
+      "side": 1,
+      "message": "annotate\n\nbut also, see my point about malformed output earlier.",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 17
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c78c14_5a77e86a",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-09T15:37:06Z",
+      "side": 1,
+      "message": "style: prefer to avoid named return args, unless it brings clarity and/or for purposes of reading/modifying returned values in `defer ...` blocks.\n\nin this case, I think it\u0027ll actually be clearer with L89 and L90 having `:\u003d` in them",
+      "range": {
+        "startLine": 88,
+        "startChar": 44,
+        "endLine": 88,
+        "endChar": 92
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc156f6_9c333f6a",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-09T15:37:06Z",
+      "side": 1,
+      "message": "why transient? do you expect the retry to help?",
+      "range": {
+        "startLine": 122,
+        "startChar": 81,
+        "endLine": 122,
+        "endChar": 94
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacd79a8_e6ca557d",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-09T15:37:06Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 122,
+        "startChar": 66,
+        "endLine": 122,
+        "endChar": 75
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf2a21c2_05dce369",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-09T15:37:06Z",
+      "side": 1,
+      "message": "yes, but won\u0027t suffice. You also need to set the LUCI project into context for this to work.\n\nplease see go/luci-cv-tryjobs about how project isolation is done...\nWe should somehow store LUCI project \"owning\" the tryjob inside the Tryjob entity.",
+      "range": {
+        "startLine": 128,
+        "startChar": 38,
+        "endLine": 128,
+        "endChar": 52
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d347dc_63733c8f",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-09T15:37:06Z",
+      "side": 1,
+      "message": "see my response to your earlier comment thread.\ntl;dr I am against adding it here.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 18
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
