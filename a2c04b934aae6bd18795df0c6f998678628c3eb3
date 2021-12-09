@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f9d2c1_aa86393a",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-09T00:33:16Z",
+      "side": 1,
+      "message": "nit: In general, usually not a fan of including the type name in the variable name. \ndisplayTargetTime?",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "a2c04b934aae6bd18795df0c6f998678628c3eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a77cf90_1f464a65",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-09T00:33:16Z",
+      "side": 1,
+      "message": "Would be nice to have a comment explaining what this method does. It looks like it formats the time in some way. If so, maybe it should be called formatTime?",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 49
+      },
+      "revId": "a2c04b934aae6bd18795df0c6f998678628c3eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade8014f_a29b8d5a",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-09T00:33:16Z",
+      "side": 1,
+      "message": "would be nice to have a comment explaining if this is an inclusive or exclusive bound.",
+      "range": {
+        "startLine": 63,
+        "startChar": 27,
+        "endLine": 63,
+        "endChar": 43
+      },
+      "revId": "a2c04b934aae6bd18795df0c6f998678628c3eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e867b8_732a0b51",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-09T00:33:16Z",
+      "side": 1,
+      "message": "should this be at the top of the loop? (is there a case where we start not needing to load anything?)",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 7
+      },
+      "revId": "a2c04b934aae6bd18795df0c6f998678628c3eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498271e4_46c8bac9",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-09T00:33:16Z",
+      "side": 1,
+      "message": "clar: in which situation should this be used?\n\nIt seems like it requires significant coordination to ensure precisely no overlap with what the worker has loaded.",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 17
+      },
+      "revId": "a2c04b934aae6bd18795df0c6f998678628c3eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28a866d6_def9cecf",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-09T00:33:16Z",
+      "side": 1,
+      "message": "nit: move down to line 160?\n\nshould this be called `shouldLoadMore` / what does \u0027skip\u0027 mean?",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 56
+      },
+      "revId": "a2c04b934aae6bd18795df0c6f998678628c3eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7299dc_98298abc",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader_test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-09T00:33:16Z",
+      "side": 1,
+      "message": "page4?",
+      "range": {
+        "startLine": 126,
+        "startChar": 73,
+        "endLine": 126,
+        "endChar": 78
+      },
+      "revId": "a2c04b934aae6bd18795df0c6f998678628c3eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b30f47_bf500450",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader_test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-09T00:33:16Z",
+      "side": 1,
+      "message": "page5?",
+      "range": {
+        "startLine": 127,
+        "startChar": 73,
+        "endLine": 127,
+        "endChar": 78
+      },
+      "revId": "a2c04b934aae6bd18795df0c6f998678628c3eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
