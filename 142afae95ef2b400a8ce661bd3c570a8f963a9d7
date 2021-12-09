@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2fa9722_48134244",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-09T22:20:35Z",
+      "side": 1,
+      "message": "IIUC this is because querying for an empty experiments field is hard/impossible?",
+      "parentUuid": "6aba8c2a_1f046884",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "142afae95ef2b400a8ce661bd3c570a8f963a9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35ff96a5_828befcc",
         "filename": "buildbucket/appengine/internal/metrics/build_events.go",
         "patchSetId": 9
