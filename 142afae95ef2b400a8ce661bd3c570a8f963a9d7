@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6aba8c2a_1f046884",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-09T19:42:16Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/4UJrS7LGDbyjpsD\n\n(Viceroy actually put a space between fields, like \"Field1 Field2\" instead of \"Field1,Field2\")\n(In the snapshot, I mocked the graphs with \":\" and \",\", but I think it will be fine to join experiments with \",\")",
+      "parentUuid": "4ea031d9_e4bb8ede",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "142afae95ef2b400a8ce661bd3c570a8f963a9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35ff96a5_828befcc",
         "filename": "buildbucket/appengine/internal/metrics/build_events.go",
         "patchSetId": 9
@@ -61,6 +85,30 @@
       "writtenOn": "2021-12-09T18:20:58Z",
       "side": 1,
       "message": "I don\u0027t think it\u0027s harmful to ensure they\u0027re sorted here, even if it\u0027s redundant. Same below.",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "142afae95ef2b400a8ce661bd3c570a8f963a9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afe43e8_7e6fdd18",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-09T19:42:16Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "35ff96a5_828befcc",
       "range": {
         "startLine": 48,
         "startChar": 21,
@@ -88,6 +136,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f303a8f_54e84762",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-09T19:42:16Z",
+      "side": 1,
+      "message": "Ah, it\u0027s typo for 0, but it didn\u0027t matter. The reason why schD and runD are declared here to let V1 and V2 report the exact same value.\n\nFor example,\nL63 calculates the value of schD if bp.StartTime !\u003d nil.\nL76 will use and report the same value, if bp.StartTime !\u003d nil.\n\nI change them to be just `var xx float64`",
+      "parentUuid": "b794d843_75e8ad9a",
+      "revId": "142afae95ef2b400a8ce661bd3c570a8f963a9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73e4dc83_7bd435ea",
@@ -101,6 +167,24 @@
       "writtenOn": "2021-12-09T18:20:58Z",
       "side": 1,
       "message": "I\u0027d remove this comment and just have those functions sort explicitly. This seems harder to maintain.",
+      "revId": "142afae95ef2b400a8ce661bd3c570a8f963a9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd661e2_35435c4e",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-09T19:42:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73e4dc83_7bd435ea",
       "revId": "142afae95ef2b400a8ce661bd3c570a8f963a9d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
