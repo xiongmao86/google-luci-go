@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb18c1a1_63ff95e8",
+        "filename": "milo/frontend/resultui/src/context/test_history_page_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-09T01:42:17Z",
+      "side": 1,
+      "message": "clar: why three pages? how big is a page?",
+      "range": {
+        "startLine": 141,
+        "startChar": 21,
+        "endLine": 141,
+        "endChar": 28
+      },
+      "revId": "61bf91face3efb7727ee3f13ee3927dca3a56f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f68bbaa_d57e3b73",
+        "filename": "milo/frontend/resultui/src/context/test_history_page_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-09T01:42:17Z",
+      "side": 1,
+      "message": "not sure I can review this bit, not familiar with reactions ...",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 7
+      },
+      "revId": "61bf91face3efb7727ee3f13ee3927dca3a56f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049f136f_7326460b",
+        "filename": "milo/frontend/resultui/src/models/test_history_loader.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-09T01:42:17Z",
+      "side": 1,
+      "message": "If I understand correctly, test variants are being enumerated using the same API as test results. You are trying to be efficient by providing test results obtained using the first API usage (used to enumerate variants) to the variant-specific loaders.\n\nA general observation about this approach is that it creates additional coupling between the TestHistoryLoader and TestHistoryVariantLoader, and increase the complexity of the implementation. There is no longer a clean encapsulation of one in the other, or separation of functionality between the two.\n\nI am not sure if you can do anything about it, though. (What is the feasibility of a QueryTestVariants API?).",
+      "range": {
+        "startLine": 92,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "61bf91face3efb7727ee3f13ee3927dca3a56f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd68932_1ba548b8",
+        "filename": "milo/frontend/resultui/src/models/test_history_loader_test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-09T01:42:17Z",
+      "side": 1,
+      "message": "optional: I see you are mocking the QueryTestHistory API a lot. You could consider implementing a fake rather than a mock, which will make you less dependent on the exact way that your code interacts with the API (and also check the correct nextPageToken is passed).\n\ngo/choose-test-double",
+      "range": {
+        "startLine": 187,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 83
+      },
+      "revId": "61bf91face3efb7727ee3f13ee3927dca3a56f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
