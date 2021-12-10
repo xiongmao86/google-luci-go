@@ -22,6 +22,7 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	bb "go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -452,6 +453,30 @@ func TestBuild(t *testing.T) {
 						Value: "v1",
 					},
 				},
+			})
+		})
+
+		Convey("ExperimentsString", func() {
+			b := &Build{}
+			check := func(exps []string, enabled, disabled string) {
+				b.Experiments = exps
+				e, d := b.ExperimentsStrings()
+				So(e, ShouldEqual, enabled)
+				So(d, ShouldEqual, disabled)
+			}
+
+			Convey("Returns None", func() {
+				check([]string{}, "None", "None")
+			})
+
+			Convey("With +luci.non_production", func() {
+				exp := bb.ExperimentNonProduction
+				check([]string{"+" + exp}, exp, "None")
+			})
+
+			Convey("Sorted", func() {
+				exps := []string{"+exp4", "-exp3", "+exp1", "-exp10"}
+				check(exps, "exp1|exp4", "exp10|exp3" /* it's alphabetic order */)
 			})
 		})
 	})

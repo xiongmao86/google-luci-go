@@ -48,14 +48,16 @@ var (
 			(&Builder{}).Type(),
 			"Build creation",
 			nil,
-			field.String("experiments"),
+			field.String("experiments_enabled"),
+			field.String("experiments_disabled"),
 		),
 		BuildCountStarted: metric.NewCounterWithTargetType(
 			"buildbucket/v2/builds/started",
 			(&Builder{}).Type(),
 			"Build start",
 			nil,
-			field.String("experiments"),
+			field.String("experiments_enabled"),
+			field.String("experiments_disabled"),
 		),
 		BuildCountCompleted: metric.NewCounterWithTargetType(
 			"buildbucket/v2/builds/completed",
@@ -63,7 +65,8 @@ var (
 			"Build completion, including success, failure and cancellation",
 			nil,
 			field.String("status"),
-			field.String("experiments"),
+			field.String("experiments_enabled"),
+			field.String("experiments_disabled"),
 		),
 		BuildDurationCycle: metric.NewCumulativeDistributionWithTargetType(
 			"buildbucket/v2/builds/cycle_durations",
@@ -76,7 +79,8 @@ var (
 			// 55.42395319358006
 			distribution.GeometricBucketer(math.Pow(10, 0.053), 100),
 			field.String("status"),
-			field.String("experiments"),
+			field.String("experiments_enabled"),
+			field.String("experiments_disabled"),
 		),
 		BuildDurationRun: metric.NewCumulativeDistributionWithTargetType(
 			"buildbucket/v2/builds/run_durations",
@@ -86,7 +90,8 @@ var (
 			// Bucketer for 1s..48h range
 			distribution.GeometricBucketer(math.Pow(10, 0.053), 100),
 			field.String("status"),
-			field.String("experiments"),
+			field.String("experiments_enabled"),
+			field.String("experiments_disabled"),
 		),
 		BuildDurationScheduling: metric.NewCumulativeDistributionWithTargetType(
 			"buildbucket/v2/builds/scheduling_durations",
@@ -95,9 +100,9 @@ var (
 			&types.MetricMetadata{Units: types.Seconds},
 			// Bucketer for 1s..48h range
 			distribution.GeometricBucketer(math.Pow(10, 0.053), 100),
-			field.String("experiments"),
+			field.String("experiments_enabled"),
+			field.String("experiments_disabled"),
 		),
-
 		BuilderPresence: metric.NewBoolWithTargetType(
 			"buildbucket/v2/builder/presence",
 			(&Builder{}).Type(),

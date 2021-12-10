@@ -17,6 +17,8 @@ package model
 import (
 	"context"
 	"fmt"
+	"sort"
+	"strings"
 	"time"
 
 	"google.golang.org/protobuf/proto"
@@ -183,6 +185,44 @@ func (b *Build) IterExperiments(cb func(enabled bool, exp string) bool) {
 	if !hadNonProd {
 		cb(false, bb.ExperimentNonProduction)
 	}
+}
+
+// ExperimentsStrings joins the experiments with "|", and returns the joined
+// strings for enabled and disabled experiments.
+//
+// If there aren't enabled or disabled experiments, "None" is returned instead.
+func (b *Build) ExperimentsStrings() (enabled string, disabled string) {
+	enabled = "None"
+	disabled = "None"
+	if len(b.Experiments) == 0 {
+		return
+	}
+
+	enables := make([]string, 0, len(b.Experiments))
+	disables := make([]string, 0, len(b.Experiments))
+	b.IterExperiments(func(isEnabled bool, name string) bool {
+		switch {
+		// skip -bb.ExperimentNonProduction, which was likely
+		// added by IterExperiments.
+		case name == bb.ExperimentNonProduction && !isEnabled:
+			return true
+		case isEnabled:
+			enables = append(enables, name)
+		default:
+			disables = append(disables, name)
+		}
+		return true
+	})
+
+	if len(enables) > 0 {
+		sort.Strings(enables)
+		enabled = strings.Join(enables, "|")
+	}
+	if len(disables) > 0 {
+		sort.Strings(disables)
+		disabled = strings.Join(disables, "|")
+	}
+	return
 }
 
 // Load overwrites this representation of a build by reading the given
