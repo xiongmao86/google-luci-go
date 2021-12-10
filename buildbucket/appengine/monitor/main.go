@@ -65,7 +65,7 @@ func newMonitor(ctx context.Context, acc string) (monitor.Monitor, error) {
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to dial ProdX service(%s)", prodXGRPCTarget).Err()
 	}
-	return monitor.NewGRPCMonitorWithChunkSize(ctx, 1024, conn), nil
+	return monitor.NewGRPCMonitorWithChunkSize(ctx, 2048, conn), nil
 }
 
 func main() {
@@ -103,7 +103,7 @@ func main() {
 			}
 			logging.Infof(ctx, "computing builder metrics took %s", clock.Since(ctx, start))
 			start = clock.Now(ctx)
-			if err := state.Flush(ctx, mon); err != nil {
+			if err := state.ParallelFlush(ctx, mon, 8); err != nil {
 				return errors.Annotate(err, "flushing builder metrics").Err()
 			}
 			logging.Infof(ctx, "flushing builder metrics took %s", clock.Since(ctx, start))
