@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85857c2_1b99e37a",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-10T01:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58a6fbf7_805d4163",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c76be195_d3ecb98d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-09T15:37:06Z",
       "side": 1,
       "message": "nit: separate block",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 53
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c08ac3a_92cdb35d",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-10T01:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c76be195_d3ecb98d",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e9e27d_e3bbbef3",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-10T01:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f714bc1_e43ffab4",
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0635a56_b7277277",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-12-09T15:37:06Z",
       "side": 1,
       "message": "should take LUCI project, too (see comemnt at the end of this file)",
+      "range": {
+        "startLine": 59,
+        "startChar": 37,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0696fab0_c24f31fb",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-10T01:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0635a56_b7277277",
       "range": {
         "startLine": 59,
         "startChar": 37,
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7396daf7_f49e916f",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-10T01:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42015c1f_97b01408",
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68aa6cc5_8b70c78c",
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda7b9a0_32c2d889",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-10T01:15:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68aa6cc5_8b70c78c",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 17
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99c78c14_5a77e86a",
@@ -140,6 +272,30 @@
       "writtenOn": "2021-12-09T15:37:06Z",
       "side": 1,
       "message": "style: prefer to avoid named return args, unless it brings clarity and/or for purposes of reading/modifying returned values in `defer ...` blocks.\n\nin this case, I think it\u0027ll actually be clearer with L89 and L90 having `:\u003d` in them",
+      "range": {
+        "startLine": 88,
+        "startChar": 44,
+        "endLine": 88,
+        "endChar": 92
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e773a7_e7a03555",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-10T01:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99c78c14_5a77e86a",
       "range": {
         "startLine": 88,
         "startChar": 44,
@@ -196,6 +352,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "207f3ab5_69b21d6c",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-10T01:15:50Z",
+      "side": 1,
+      "message": "I thought about this. This should be loud, so removing transient tag.",
+      "parentUuid": "5fc156f6_9c333f6a",
+      "range": {
+        "startLine": 122,
+        "startChar": 81,
+        "endLine": 122,
+        "endChar": 94
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27519952_6eac74f5",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-10T01:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aacd79a8_e6ca557d",
+      "range": {
+        "startLine": 122,
+        "startChar": 66,
+        "endLine": 122,
+        "endChar": 75
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf2a21c2_05dce369",
@@ -219,6 +423,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7bd4078_d4d74b44",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-10T01:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf2a21c2_05dce369",
+      "range": {
+        "startLine": 128,
+        "startChar": 38,
+        "endLine": 128,
+        "endChar": 52
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7d347dc_63733c8f",
@@ -232,6 +460,30 @@
       "writtenOn": "2021-12-09T15:37:06Z",
       "side": 1,
       "message": "see my response to your earlier comment thread.\ntl;dr I am against adding it here.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 18
+      },
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58284881_970a4d84",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-10T01:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7d347dc_63733c8f",
       "range": {
         "startLine": 140,
         "startChar": 0,

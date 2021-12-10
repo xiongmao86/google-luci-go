@@ -300,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c4c738_f347a8a0",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-10T01:15:50Z",
+      "side": 1,
+      "message": "Since they would be functionally identical from the perspective of RM, I\u0027ll remove CANCELLED state. \n\nHowever, I can imagine a farfetched scenario where a tryjob recipe is buggy in a way that it\u0027ll never finish executing and will hold a certain resource busy. Outside of waiting for the tryjob to time out, there is no direct way of stopping CV from retrying every time it\u0027s manually cancelled, is there? Or is this one of those scenarios where we\u0027d have to manually call the special admin RPCs, i.e. manually sending a cv.internal.run.eventpb.Event_Cancel?",
+      "parentUuid": "81db69e4_5e73607c",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "3bb3603e5df6549f7c064607081624154b993bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6edc1965_6bb47233",
