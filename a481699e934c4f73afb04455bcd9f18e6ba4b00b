@@ -43,6 +43,92 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cdbf8e6_245516ea",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-10T09:48:56Z",
+      "side": 1,
+      "message": "oh, right, this is also missing the legacy properties, but I expect you\u0027d fix this in a follow up CL.",
+      "revId": "a481699e934c4f73afb04455bcd9f18e6ba4b00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b391793e_c2f7c981",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-10T09:48:56Z",
+      "side": 1,
+      "message": "IMO, this should encapsulated inside the func on Tryjob.LUCIProject():\n1) it\u0027s complicated and benefits from the doc\n2) not specific to buildbucket\n3) can return just the LUCI project name and thus save on allocation of a slice\n\nAdditionally, I wonder why would ever have a Tryjob w/o any Runs associated with it. THis Tryjob w/o Runs is an invariant we can enforce, then the func will never return an error, which simplifies logic here.",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "a481699e934c4f73afb04455bcd9f18e6ba4b00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ccc21d6_5a760abd",
+        "filename": "cv/internal/tryjob/buildbucket/updater_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-10T09:48:56Z",
+      "side": 1,
+      "message": "plz fix import blocks",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 45
+      },
+      "revId": "a481699e934c4f73afb04455bcd9f18e6ba4b00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d77098_d38be492",
+        "filename": "cv/internal/tryjob/buildbucket/updater_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-10T09:48:56Z",
+      "side": 1,
+      "message": "i realize this is a smart way to avoid copy-pasta, which I can relate to, as this is still my biggest personal gripe about Go,\n\nbut I think it\u0027s objectively better to copy-pasta this assertion after each toTryjobStatusAndResult call:\n * easier to move tests around in the future\n * during future refactoringss, imagine toTryjobStatusAndResult starts returning error in all cases. How will test fail? \n   Right now, they\u0027d fail with incorrect status value\n   With copy-pasta, they\u0027d fail on Err !\u003d nil, which will speed up debugging",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 22
+      },
+      "revId": "a481699e934c4f73afb04455bcd9f18e6ba4b00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "998885fd_7fa50312",
         "filename": "cv/internal/tryjob/model.go",
         "patchSetId": 6
@@ -54,6 +140,30 @@
       "writtenOn": "2021-12-10T08:44:41Z",
       "side": 1,
       "message": "naming-nit: maybe getWatchingRunIds to make it more readable at callsite?",
+      "range": {
+        "startLine": 120,
+        "startChar": 17,
+        "endLine": 120,
+        "endChar": 26
+      },
+      "revId": "a481699e934c4f73afb04455bcd9f18e6ba4b00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b53afc2_cf61c8cb",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-10T09:48:56Z",
+      "side": 1,
+      "message": "+1\nand drop \"Get\"\n\nalso, I don\u0027t think it needs to be public.",
+      "parentUuid": "998885fd_7fa50312",
       "range": {
         "startLine": 120,
         "startChar": 17,

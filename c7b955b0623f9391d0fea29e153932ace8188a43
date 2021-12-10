@@ -230,6 +230,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26392bfd_7bc06ec9",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-10T09:48:56Z",
+      "side": 1,
+      "message": "we should use legacy if and only if the new one isn\u0027t set.\nI think this is also how I coded it in CQDaemon.",
+      "parentUuid": "209d529e_03259f34",
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68aa6cc5_8b70c78c",
