@@ -212,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "209d529e_03259f34",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-10T08:44:41Z",
+      "side": 1,
+      "message": "hmmm... I also saw triggered_build_ids here: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/recipe/v1/cq.proto;l\u003d70;drc\u003d9c19d2d92066e4ffaf3a04c36bada2e7abaa766e\n\nWill they be set together?",
+      "parentUuid": "7396daf7_f49e916f",
+      "revId": "c7b955b0623f9391d0fea29e153932ace8188a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68aa6cc5_8b70c78c",

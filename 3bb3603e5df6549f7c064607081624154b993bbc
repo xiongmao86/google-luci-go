@@ -324,6 +324,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62aab446_341ec42b",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-10T08:44:41Z",
+      "side": 1,
+      "message": "\u003e That said, there was a feature request for CQDaemon to not retry iff a tryjob was manually cancelled, which is useful in case there was a mass-cancellation of the tryjobs during some outage. \n\nThis is the exact reason I suggest the additional status. But you\u0027ve written also make sense, we don\u0027t really need the additional CANCELLED status to support this functionality.\n\n\u003e However, I can imagine a farfetched scenario where a tryjob recipe is buggy in a way that it\u0027ll never finish executing and will hold a certain resource busy. Outside of waiting for the tryjob to time out, there is no direct way of stopping CV from retrying every time it\u0027s manually cancelled, is there? Or is this one of those scenarios where we\u0027d have to manually call the special admin RPCs, i.e. manually sending a cv.internal.run.eventpb.Event_Cancel?\n\nI think this is where the protobuf spec Andrii mentioned come to help, see [1]. LUCI CV should have finite amount of retries. However, if the project doesn\u0027t configure that, in the current situation, the manual cancellation will be retried \"forever\" I guess. But technically, user could just unvote to cancel the Run if they see the Run last for hours long and a builder is retired many times.\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/cq.proto;l\u003d579-612;drc\u003de47b2d74e53d61e1185e1b7bc9b50c5046c3757b",
+      "parentUuid": "28c4c738_f347a8a0",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "3bb3603e5df6549f7c064607081624154b993bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6edc1965_6bb47233",

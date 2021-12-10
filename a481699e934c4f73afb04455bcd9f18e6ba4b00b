@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4503d3a9_54b4c9d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-10T08:44:41Z",
+      "side": 1,
+      "message": "overall lgtm with nits.",
+      "revId": "a481699e934c4f73afb04455bcd9f18e6ba4b00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f24476_cd06a000",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-10T08:44:41Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "a481699e934c4f73afb04455bcd9f18e6ba4b00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "998885fd_7fa50312",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-10T08:44:41Z",
+      "side": 1,
+      "message": "naming-nit: maybe getWatchingRunIds to make it more readable at callsite?",
+      "range": {
+        "startLine": 120,
+        "startChar": 17,
+        "endLine": 120,
+        "endChar": 26
+      },
+      "revId": "a481699e934c4f73afb04455bcd9f18e6ba4b00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
