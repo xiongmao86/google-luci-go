@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4837108_77151043",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-10T20:47:56Z",
+      "side": 1,
+      "message": "Changed to \"None\". None doesn\u0027t conform to the RE at https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/schedule_build.go;l\u003d236.\n\ni.e., no valid exps will ever be named as \"None\".\n\nLet me know if you have better ideas/names.",
+      "parentUuid": "fc2e8b26_b6a685f4",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "142afae95ef2b400a8ce661bd3c570a8f963a9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35ff96a5_828befcc",

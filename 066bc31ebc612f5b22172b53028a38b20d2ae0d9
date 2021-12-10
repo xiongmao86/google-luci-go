@@ -52,6 +52,24 @@
       "parentUuid": "9877232f_ddbb8caf",
       "revId": "066bc31ebc612f5b22172b53028a38b20d2ae0d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d082a1fc_3cee1602",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-10T20:47:56Z",
+      "side": 1,
+      "message": "done. PTAL",
+      "parentUuid": "08a0c9cd_0df75d01",
+      "revId": "066bc31ebc612f5b22172b53028a38b20d2ae0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
