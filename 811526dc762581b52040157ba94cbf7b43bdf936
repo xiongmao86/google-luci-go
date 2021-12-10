@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af829b93_6ee4025e",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-12-10T21:10:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6b803ea_7a27fa7f",
+      "range": {
+        "startLine": 31,
+        "startChar": 57,
+        "endLine": 31,
+        "endChar": 66
+      },
+      "revId": "811526dc762581b52040157ba94cbf7b43bdf936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88cabb40_25dc766d",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6520e5_7176bb1a",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-12-10T21:10:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88cabb40_25dc766d",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 78
+      },
+      "revId": "811526dc762581b52040157ba94cbf7b43bdf936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2269091e_a0a7a87e",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-12-08T20:27:11Z",
       "side": 1,
       "message": "nit: Could you add some different change types here? Or in a future CL.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 76
+      },
+      "revId": "811526dc762581b52040157ba94cbf7b43bdf936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b097d1_d803d98d",
+        "filename": "auth_service/impl/model/changelog_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-12-10T21:10:30Z",
+      "side": 1,
+      "message": "I\u0027ve tried implement this but I feel it would be easier if I can do this in future CLs when I\u0027ll have functions to convert AuthDBChange to a specific type of change? I\u0027ve added a TODO item for this.",
+      "parentUuid": "2269091e_a0a7a87e",
       "range": {
         "startLine": 73,
         "startChar": 2,
