@@ -16,6 +16,29 @@
       "message": "https://paste.googleplex.com/5201983611863040\n\nparallel 2048 seems to be the winner from my workstation to prodxmon, but I kept 1024 just to be conservative...",
       "revId": "96efecf630b3139ff7efc4eada9677f4133384e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "297c731e_03cc0d01",
+        "filename": "common/tsmon/state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-11T00:00:32Z",
+      "side": 1,
+      "message": "I considered to skip parallel.WorkPool, if nParallelReqs \u003d\u003d 1 to avoid the overhead of spawning and waiting for a new goroutine, but flush is expected to be called only once a minute. This is not a big deal?",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 197,
+        "endChar": 74
+      },
+      "revId": "96efecf630b3139ff7efc4eada9677f4133384e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
