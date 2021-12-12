@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "776097f8_f98cd426",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-12T07:03:24Z",
+      "side": 1,
+      "message": "IMO we should just return the concatenation of \"enabled\" experiment values; Builds should be testing the presence of an experiment, not the absence of an experiment (and I think it\u0027s possible to do a \"does not match\" query on the field?).\n\nMy rationale is that the proper interface for finding experiments on a Build is \"Build.input.experiments\" which is just a list of enabled experiments.",
+      "revId": "a27277f387391fa69eaaed65d8ae7572d7a14580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afeca8fe_d5ea2b29",
         "filename": "buildbucket/appengine/model/build.go",
         "patchSetId": 12
@@ -14,6 +31,30 @@
       "writtenOn": "2021-12-10T20:47:56Z",
       "side": 1,
       "message": "WDYT of this?",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 30
+      },
+      "revId": "a27277f387391fa69eaaed65d8ae7572d7a14580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11fc11f_3f97124f",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-12T07:03:24Z",
+      "side": 1,
+      "message": "If we only include enabled experiments, then I think this question also goes away 😊",
+      "parentUuid": "afeca8fe_d5ea2b29",
       "range": {
         "startLine": 205,
         "startChar": 2,
