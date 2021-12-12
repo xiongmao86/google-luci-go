@@ -39,6 +39,30 @@
       },
       "revId": "96efecf630b3139ff7efc4eada9677f4133384e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c166109b_ccc107a7",
+        "filename": "common/tsmon/state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-12T07:12:58Z",
+      "side": 1,
+      "message": "Hm... I\u0027m not sure... it would also avoid the overhead (and potential garbage) of the closures too. It seems like it would be trivial to do though, right?\n\nMaybe abstract the preparation bits of this function into a private helper, and then have separate implementations for Flush and ParallelFlush?\n\nActually... wdyt about hiding this implementation detail and having Flush just pick the right strategy given `len(cells)`?",
+      "parentUuid": "297c731e_03cc0d01",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 197,
+        "endChar": 74
+      },
+      "revId": "96efecf630b3139ff7efc4eada9677f4133384e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
