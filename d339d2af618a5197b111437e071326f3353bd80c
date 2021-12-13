@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ecc469_b7cd3a36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-13T06:03:46Z",
+      "side": 1,
+      "message": "Does the load more button do anything (conceptually)?  Won\u0027t just waiting until moer data is loaded show any new variants automatically?",
+      "revId": "d339d2af618a5197b111437e071326f3353bd80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52bf3df9_904052bc",
+        "filename": "milo/frontend/resultui/src/context/test_history_page_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-13T06:03:46Z",
+      "side": 1,
+      "message": "This is kind of awkward.  Is it possible to cancel the previous request instead?  It is less than ideal to wait for a full variant discovery if you immediately paste a variant and another (faster?) request is made.",
+      "revId": "d339d2af618a5197b111437e071326f3353bd80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
