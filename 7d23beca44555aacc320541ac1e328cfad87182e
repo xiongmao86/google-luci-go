@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e77360_8563498d",
+        "filename": "milo/frontend/resultui/src/context/invocation_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-13T05:52:23Z",
+      "side": 1,
+      "message": "what is the unused parameter for?",
+      "range": {
+        "startLine": 66,
+        "startChar": 32,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "7d23beca44555aacc320541ac1e328cfad87182e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
