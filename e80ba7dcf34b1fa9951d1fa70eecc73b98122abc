@@ -16,6 +16,24 @@
       "message": "This seems like it will fail to load new results?  Or do I have it the wrong way around?\n\nload 1 at t1: loads all results t1 and older\nload 2 at t2: loads all results from t1 and older from cache, loaded time set to 0, no new results will ever be loaded",
       "revId": "e80ba7dcf34b1fa9951d1fa70eecc73b98122abc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13935823_712a8794",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-13T04:58:29Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t get what you mean here.\n\nThis function doesn\u0027t trigger loading at all.\nThe only thing it does is to populate the cache with externally provided entries and update the this.loadedTime.\n\nIf this.loadedTime is set to 0, then yes, no other results will be ever be loaded.\nThis is intended behaviour.\nThe caller should only call this.populateEntries(entries, DateTime.fromMillis(0)) if it is confident that all entries in existence are already loaded or provided.",
+      "parentUuid": "9f94d746_ad4fd8d8",
+      "revId": "e80ba7dcf34b1fa9951d1fa70eecc73b98122abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
