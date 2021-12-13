@@ -16,9 +16,12 @@ package tsmon
 
 import (
 	"context"
-	"errors"
+	"fmt"
 	"sync"
 	"sync/atomic"
+
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/sync/parallel"
 
 	"go.chromium.org/luci/common/tsmon/monitor"
 	"go.chromium.org/luci/common/tsmon/registry"
@@ -159,12 +162,26 @@ func (s *State) RunGlobalCallbacks(ctx context.Context) {
 //
 // Uses given monitor if not nil, otherwise the State's current monitor.
 func (s *State) Flush(ctx context.Context, mon monitor.Monitor) error {
+	return s.ParallelFlush(ctx, mon, 1)
+}
+
+// ParallelFlush is similar to Flush, but sends multiple requests in parallel.
+//
+// This can be useful to optimize the total duration of flushing for an excessive
+// number of cells.
+//
+// Panics if nParallel < 1.
+func (s *State) ParallelFlush(ctx context.Context, mon monitor.Monitor, nParallel int) error {
 	if mon == nil {
 		mon = s.Monitor()
 	}
 
 	if mon == nil {
 		return errors.New("no tsmon Monitor is configured")
+	}
+
+	if nParallel < 1 {
+		panic(fmt.Errorf("tsmon.ParallelFlush: invalid nParallel(%d)", nParallel))
 	}
 
 	// Run any callbacks that have been registered to populate values in callback
@@ -185,19 +202,39 @@ func (s *State) Flush(ctx context.Context, mon monitor.Monitor) error {
 		chunkSize = len(cells)
 	}
 
-	var lastErr error
-	for s := 0; s < len(cells); s += chunkSize {
-		e := s + chunkSize
-		if e > len(cells) {
-			e = len(cells)
-		}
-		if err := mon.Send(ctx, cells[s:e]); err != nil {
-			lastErr = err
+	mErr := errors.MultiError(nil)
+	generator := func(taskC chan<- func() error) {
+		for s := 0; s < len(cells); s += chunkSize {
+			start, end := s, s+chunkSize
+			if end > len(cells) {
+				end = len(cells)
+			}
+
+			switch nParallel {
+			case 1:
+				mErr.MaybeAdd(mon.Send(ctx, cells[start:end]))
+			default:
+				taskC <- func() error {
+					return mon.Send(ctx, cells[start:end])
+				}
+			}
+
 		}
 	}
-	s.resetGlobalCallbackMetrics(ctx)
 
-	return lastErr
+	// Skip parallel.WorkPool to avoid overhead from handling goroutines and
+	// clousures, if nParallel == 1.
+	var err error
+	switch nParallel {
+	case 1:
+		generator(nil)
+		err = mErr
+	default:
+		err = parallel.WorkPool(nParallel, generator)
+	}
+
+	s.resetGlobalCallbackMetrics(ctx)
+	return err
 }
 
 // resetGlobalCallbackMetrics resets metrics produced by global callbacks.
