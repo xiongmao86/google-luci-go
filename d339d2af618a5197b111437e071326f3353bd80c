@@ -33,6 +33,24 @@
       "message": "This is kind of awkward.  Is it possible to cancel the previous request instead?  It is less than ideal to wait for a full variant discovery if you immediately paste a variant and another (faster?) request is made.",
       "revId": "d339d2af618a5197b111437e071326f3353bd80c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf94a1e3_63120b8c",
+        "filename": "milo/frontend/resultui/src/context/test_history_page_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-13T12:17:54Z",
+      "side": 1,
+      "message": "Cancelling the previous request is potentially wasteful since the server probably already made some progress. Also, I think it will be more complicated to implement since we can\u0027t cancel a promise in JS, we need a flag somewhere to decide whether we want to process the response.\n\nInternally, `discoverVariants` advances a generator, so the 2nd request will never resolve before the 1st request.\n\nEven if we changed the implementation of `discoverVariants` in the future, the problem you described is less of a concern since the entire codebase is reactive. The new data will be rendered immediately even if this method takes a while to resolve.\n\nFor the user perspective, the only downside is that the loading spinner will spin longer if the 2nd request resolves faster than the first request (which will never happen anyway).",
+      "parentUuid": "52bf3df9_904052bc",
+      "revId": "d339d2af618a5197b111437e071326f3353bd80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
