@@ -87,6 +87,30 @@
       },
       "revId": "96efecf630b3139ff7efc4eada9677f4133384e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f07b155_c93df68d",
+        "filename": "common/tsmon/state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-13T23:53:37Z",
+      "side": 1,
+      "message": "in case Vadim missed this thread.",
+      "parentUuid": "1eb46de1_0737da77",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 197,
+        "endChar": 74
+      },
+      "revId": "96efecf630b3139ff7efc4eada9677f4133384e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

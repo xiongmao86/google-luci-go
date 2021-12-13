@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "158a9c26_14846948",
+        "filename": "common/tsmon/state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-13T23:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c774f0a8_af9235ee",
+      "range": {
+        "startLine": 174,
+        "startChar": 72,
+        "endLine": 174,
+        "endChar": 81
+      },
+      "revId": "c69c943e5c5bd1041a8b87923e9179375a36c6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc5eed36_e83a6f2b",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-13T23:22:40Z",
       "side": 1,
       "message": "IMO this not worth the complexity, considering this function is called like once a minute. In particular `mErr` stuff looks hacky.",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 33
+      },
+      "revId": "c69c943e5c5bd1041a8b87923e9179375a36c6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d249f78f_572f67aa",
+        "filename": "common/tsmon/state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-13T23:53:37Z",
+      "side": 1,
+      "message": "wdyt Robbie? I am slightly leaning on this..?",
+      "parentUuid": "fc5eed36_e83a6f2b",
       "range": {
         "startLine": 225,
         "startChar": 4,
