@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c774f0a8_af9235ee",
+        "filename": "common/tsmon/state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-13T23:22:40Z",
+      "side": 1,
+      "message": "just `parallel` or `workers`\n\nnParallel is not idiomatic Go naming. This is important because when we import code into google3, some readability reviewers overzealously review it, despite it being \"third_party\", asking whoever imports the code to fix it (e.g. https://chromium.googlesource.com/infra/luci/luci-go/+/7b67a1b99a3e176f891e8fbde07d1b434a1ddf86).\n\nSo it would be better for everyone to stick with standard Go naming conventions. Go doesn\u0027t use hungarian notation.",
+      "range": {
+        "startLine": 174,
+        "startChar": 72,
+        "endLine": 174,
+        "endChar": 81
+      },
+      "revId": "c69c943e5c5bd1041a8b87923e9179375a36c6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc5eed36_e83a6f2b",
+        "filename": "common/tsmon/state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-13T23:22:40Z",
+      "side": 1,
+      "message": "IMO this not worth the complexity, considering this function is called like once a minute. In particular `mErr` stuff looks hacky.",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 33
+      },
+      "revId": "c69c943e5c5bd1041a8b87923e9179375a36c6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
