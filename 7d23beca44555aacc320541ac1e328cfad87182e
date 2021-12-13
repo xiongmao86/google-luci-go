@@ -22,6 +22,30 @@
       },
       "revId": "7d23beca44555aacc320541ac1e328cfad87182e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbdd114f_c8e1fd81",
+        "filename": "milo/frontend/resultui/src/context/invocation_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-13T12:08:10Z",
+      "side": 1,
+      "message": "Because this param is mandated by the TestVariantTableState interface.\nThe reason I made TestVariantTableState requiring this param is because it will be useful in the future once we have the improved RPC.\nI could\u0027ve added it later but I figured it would be easier to change it at once since this is an interface method rather than just a class method.",
+      "parentUuid": "37e77360_8563498d",
+      "range": {
+        "startLine": 66,
+        "startChar": 32,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "7d23beca44555aacc320541ac1e328cfad87182e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
