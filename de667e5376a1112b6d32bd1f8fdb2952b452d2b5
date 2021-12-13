@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da17c3f_3a63cf64",
+        "filename": "auth_service/impl/model/graph/graph_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-12-13T22:14:58Z",
+      "side": 1,
+      "message": "These helper functions were copy pasted from the model_test.go since I couldn\u0027t access the private methods from here. If there\u0027s a different preferred way, I have no problem changing it.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "de667e5376a1112b6d32bd1f8fdb2952b452d2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

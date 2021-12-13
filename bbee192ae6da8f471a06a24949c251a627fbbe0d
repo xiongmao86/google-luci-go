@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44be8bd6_195c5985",
+        "filename": "auth_service/impl/model/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-12-13T22:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39132643_d5d4ca2e",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6a82524_99931745",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-06T22:12:53Z",
       "side": 1,
       "message": "This makes it have two responsibilities: representing the full group graph AND representing a specific query. It would be better to have two separate structs: one that represents the full group graph (and only it), and another that represents a query and its result.\n\n(In Python code the graph is represented by a bunch of fields in AuthDB class, and the query results are represented by Graph class).\n\nThis CL should concentrate on building a traversable graph representation of groups (Graph). The query part will likely need a different graph structure represented by to-be-written Subgraph struct (it has different requirements, like being able to serialize into JSON for the public API).",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7e1d7b_47a4a787",
+        "filename": "auth_service/impl/model/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-12-13T22:14:58Z",
+      "side": 1,
+      "message": "Done. Went for minimal traversable graph.",
+      "parentUuid": "c6a82524_99931745",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7e039f_cb89e528",
+        "filename": "auth_service/impl/model/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-12-13T22:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1773c4ec_5bc299ed",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 69
+      },
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e82a85f_001b42a5",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-12-06T22:12:53Z",
       "side": 1,
       "message": "This is not necessary. Existing Python and Go code to deal with AuthDB is designed to consume as little memory as possible because it is a part of the client library that runs in many-many services which may already be under memory pressure.\n\nThis new graph implementation will be running in the dedicated Auth service which has plenty of memory. Better to keep code simple and fast and use plain pointers (which take 8 bytes) instead of complicating it with indirection through 2 byte array indexes.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "691799bb_7ae515a3",
+        "filename": "auth_service/impl/model/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-12-13T22:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e82a85f_001b42a5",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "047ef883_9c136402",
+        "filename": "auth_service/impl/model/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-12-13T22:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32e771ad_a003a59c",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 121,
+        "endChar": 18
+      },
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e54f19c5_2fa4d3b0",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-12-06T22:12:53Z",
       "side": 1,
       "message": "It should be just\n\n  func NewGroup(groups []*model.AuthGroup) (*Graph, error)\n  \nThat way it no longer depends on datastore and tests can be made simpler.\nAlso it no longer needs `ctx`, since it doesn\u0027t make any RPCs.\n\nErrors should be returned as is and logged by the caller.",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 77
+      },
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "454769dc_b9eb950d",
+        "filename": "auth_service/impl/model/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-12-13T22:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e54f19c5_2fa4d3b0",
       "range": {
         "startLine": 130,
         "startChar": 0,
