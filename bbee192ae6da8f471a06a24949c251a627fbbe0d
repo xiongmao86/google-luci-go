@@ -298,6 +298,24 @@
       "message": "I know it is very frustrating to write tests and then rewrite them because I ask to make big changes to the core logic of the CL.\n\nIf you prefer, you can delay writing tests until I approve the main logic (so we\u0027ll have at least two rounds in the CL: review of the main logic, and review of tests).",
       "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51c9b00_b6ed3ba6",
+        "filename": "auth_service/impl/model/graph_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-12-13T22:16:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a93143bf_61c94022",
+      "revId": "bbee192ae6da8f471a06a24949c251a627fbbe0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
