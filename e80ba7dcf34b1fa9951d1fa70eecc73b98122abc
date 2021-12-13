@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f94d746_ad4fd8d8",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-13T04:23:57Z",
+      "side": 1,
+      "message": "This seems like it will fail to load new results?  Or do I have it the wrong way around?\n\nload 1 at t1: loads all results t1 and older\nload 2 at t2: loads all results from t1 and older from cache, loaded time set to 0, no new results will ever be loaded",
+      "revId": "e80ba7dcf34b1fa9951d1fa70eecc73b98122abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
