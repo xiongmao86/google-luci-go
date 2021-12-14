@@ -84,6 +84,25 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 		return nil, err
 	}
 
+	switch err := checkGerritCQAbility(ctx, cg, &(rs.Run), runCLs); {
+	case err == nil:
+		// good
+	case isGerritCQAbilityErr(err):
+		// TODO(crbug/1268574): use long op to cancel triggers.
+		msgPrefix, attentionReason := usertext.OnRunFailed(rs.Mode)
+		meta := reviewInputMeta{
+			notify:    cancel.OWNER | cancel.VOTERS,
+			attention: cancel.OWNER | cancel.VOTERS,
+			reason:    attentionReason,
+			message:   msgPrefix + "\n\n" + err.Error(),
+		}
+		if err := impl.cancelTriggers(ctx, rs, meta); err != nil {
+			return nil, err
+		}
+	default:
+		return nil, errors.Annotate(err, "failed to check GerritCQAbility").Err()
+	}
+
 	switch requirement, err := computeRequirement(ctx, requirementInput{
 		cg:      cg,
 		owner:   rs.Owner,
