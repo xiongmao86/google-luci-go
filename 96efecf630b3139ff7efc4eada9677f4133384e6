@@ -111,6 +111,30 @@
       },
       "revId": "96efecf630b3139ff7efc4eada9677f4133384e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131732f0_cbde9992",
+        "filename": "common/tsmon/state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-14T18:28:24Z",
+      "side": 1,
+      "message": "marked as done. I will probably update server/tsmon and common/tsmon next year.",
+      "parentUuid": "0f07b155_c93df68d",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 197,
+        "endChar": 74
+      },
+      "revId": "96efecf630b3139ff7efc4eada9677f4133384e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

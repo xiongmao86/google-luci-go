@@ -141,6 +141,30 @@
       },
       "revId": "c69c943e5c5bd1041a8b87923e9179375a36c6db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8c6db3_0f052cf7",
+        "filename": "common/tsmon/state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-14T18:28:24Z",
+      "side": 1,
+      "message": "I chose to use parallel.WorkPool unconditionally.... (:",
+      "parentUuid": "943133b0_72b578dc",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 33
+      },
+      "revId": "c69c943e5c5bd1041a8b87923e9179375a36c6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
