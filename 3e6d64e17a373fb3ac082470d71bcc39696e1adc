@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e298702e_492fb051",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-14T20:44:58Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "3e6d64e17a373fb3ac082470d71bcc39696e1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201cad43_46dda962",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-14T20:44:58Z",
+      "side": 1,
+      "message": "I would replace the entire document string with just \"DEPRECATED\"",
+      "revId": "3e6d64e17a373fb3ac082470d71bcc39696e1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21003c98_2176c20e",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-14T20:44:58Z",
+      "side": 1,
+      "message": "same",
+      "revId": "3e6d64e17a373fb3ac082470d71bcc39696e1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c11507c_b60016ff",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-14T20:44:58Z",
+      "side": 1,
+      "message": "same",
+      "revId": "3e6d64e17a373fb3ac082470d71bcc39696e1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
