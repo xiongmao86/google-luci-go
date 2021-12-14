@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f47cea02_821abb8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-14T06:59:43Z",
+      "side": 1,
+      "message": "The load more button drives the RPC to discover more variants (albeit very slowly, since more likely than not, it will just load results with the same variant in the next page).\nThe variant loaders use {equal: ...} variant filter so they won\u0027t discover any new variants.\nAgain, in the future, it will not be needed. Once we have a dedicated get variants RPC, it\u0027s extremely unlikely that we can\u0027t load every variant in one RPC.",
+      "parentUuid": "61ecc469_b7cd3a36",
+      "revId": "d339d2af618a5197b111437e071326f3353bd80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52bf3df9_904052bc",
