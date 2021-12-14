@@ -44,7 +44,7 @@ func TestOwnerIdentity(t *testing.T) {
 
 		Convey("no preferred email set", func() {
 			// Yes, this happens if no preferred email is set. See crbug/1175771.
-			ci.Owner.Email = ""
+			ci.Owner.Email = "I am trying to make this patch unappliable to test something out"
 			_, err = s.OwnerIdentity()
 			So(err, ShouldErrLike, "CL x-review.example.com/101 owner email of account 1 is unknown")
 		})
