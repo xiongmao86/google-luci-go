@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9ef47a_0f1e7258",
+        "filename": "buildbucket/appengine/internal/config/project_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-14T02:15:47Z",
+      "side": 1,
+      "message": "Due to the complexity of project validation logic, most test data is copied from Py tests to make sure the functionality is identical.",
+      "revId": "4f2ccf429604622a494346082c15d92d03af59e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
