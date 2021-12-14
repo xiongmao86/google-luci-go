@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59902d4_b1f1754b",
+        "filename": "milo/frontend/resultui/src/context/test_history_page_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-14T02:42:35Z",
+      "side": 1,
+      "message": "3 is kind of arbitrary number I picked. That seems to be enough to fetch all variants in most cases.\n\nThis is changed in a later CL to just one page. Because we added a dedicated load more button for loading variants.",
+      "parentUuid": "eb18c1a1_63ff95e8",
+      "range": {
+        "startLine": 141,
+        "startChar": 21,
+        "endLine": 141,
+        "endChar": 28
+      },
+      "revId": "61bf91face3efb7727ee3f13ee3927dca3a56f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f68bbaa_d57e3b73",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-09T01:42:17Z",
       "side": 1,
       "message": "not sure I can review this bit, not familiar with reactions ...",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 7
+      },
+      "revId": "61bf91face3efb7727ee3f13ee3927dca3a56f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3736e882_c1edfbca",
+        "filename": "milo/frontend/resultui/src/context/test_history_page_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-14T02:42:35Z",
+      "side": 1,
+      "message": "Ack. If you are interested, you can take a look here.https://mobx.js.org/README.html\nand specifically\nhttps://mobx.js.org/reactions.html\n\nIn short, the 2nd function gets triggered whenever the 1st function returns a different value compared to the last run (which will always be true, since it\u0027s constructing a new array instance every time).\nThe 1st function gets triggered whenever any observable property it visited was updated. i.e. it will rerun when `this.testHistoryLoader` and/or `this.variantPredicate` was updated.\n\nSo, you can read this code as, \"whenever we have a new test history loader or a new variant predicate, make the test history loader discover more variants\".",
+      "parentUuid": "3f68bbaa_d57e3b73",
       "range": {
         "startLine": 143,
         "startChar": 4,
