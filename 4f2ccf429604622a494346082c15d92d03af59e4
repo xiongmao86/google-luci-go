@@ -75,6 +75,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc2fe65_cebae77e",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-14T08:47:16Z",
+      "side": 1,
+      "message": "That\u0027ll be great! I just realized a simple `proto.Merge` isn\u0027t enough at Line #135 because it needs special treatment for dimensions, properties, etc.  Double checked  builder_defaults is not in use. I\u0027ll make it a forbidden branch which can largely reduce the code complexity.",
+      "parentUuid": "7611e659_73bf643e",
+      "revId": "4f2ccf429604622a494346082c15d92d03af59e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8c9ef47a_0f1e7258",
