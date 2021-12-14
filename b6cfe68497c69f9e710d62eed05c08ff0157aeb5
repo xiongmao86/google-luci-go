@@ -33,6 +33,24 @@
       "message": "nit: `if taskC \u003d\u003d nil { doit } else { send }`",
       "revId": "b6cfe68497c69f9e710d62eed05c08ff0157aeb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b3c007_96198386",
+        "filename": "common/tsmon/state.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-14T18:28:58Z",
+      "side": 1,
+      "message": "mark as resolved",
+      "parentUuid": "af269678_7db71773",
+      "revId": "b6cfe68497c69f9e710d62eed05c08ff0157aeb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
