@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa903b8c_384484c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-14T10:05:29Z",
+      "side": 1,
+      "message": "Ahh. Do you mean we should just keep loading until we all variants are loaded instead of asking users to do it?\n\nThat\u0027s possible. However, we will need to essentially query all the data in the specified date range twice. Personally, I think that\u0027s a bit excessive.\n\nThe problem becomes worse when filters are applied. When a filter is applied, we apply that filter to the variant discovery RPC call. Doing so can speed up the variant discovery call. However, users can update the filter and the variant discovery RPC will be changed accordingly. We don\u0027t want to load everything from start to finish again when a new filter is applied.",
+      "parentUuid": "f47cea02_821abb8c",
+      "revId": "d339d2af618a5197b111437e071326f3353bd80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52bf3df9_904052bc",
