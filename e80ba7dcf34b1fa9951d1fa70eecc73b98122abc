@@ -34,6 +34,24 @@
       "parentUuid": "9f94d746_ad4fd8d8",
       "revId": "e80ba7dcf34b1fa9951d1fa70eecc73b98122abc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53af26d8_c4c0fe34",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-14T05:19:49Z",
+      "side": 1,
+      "message": "I think I had misunderstood the use case here, it is not caching between pageloads, but only feeding in the results from the variant discovery code.",
+      "parentUuid": "13935823_712a8794",
+      "revId": "e80ba7dcf34b1fa9951d1fa70eecc73b98122abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
