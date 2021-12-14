@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "af6755a6_0c5cfa36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-14T05:29:32Z",
+      "side": 1,
+      "message": "(added vadim to double-check the acl validation code)",
+      "revId": "4f2ccf429604622a494346082c15d92d03af59e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4bb22b91_557883bf",
         "filename": "buildbucket/appengine/internal/config/project.go",
         "patchSetId": 3
