@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b46139f_c21e95ee",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-14T09:54:04Z",
+      "side": 1,
+      "message": "this is so inefficient *for an internal impl detail*: allocating a slice, copying stuff just to check if there is at least one element in it 😞\n\nI\u0027d recommend to remove watchingRunIDs entirely and add the slice-copying thing only if when really needed.",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "ef665498bbb80f3305dd834cc66a9b01e299789e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
