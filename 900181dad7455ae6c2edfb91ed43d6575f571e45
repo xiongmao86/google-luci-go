@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f0542fa_270afd3f",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-14T18:18:51Z",
+      "side": 1,
+      "message": "I would just early return whenever an error is encountered. Reason:\n\n  1. The callsite code can\u0027t proceed in the failure case.\n  2. Even if we collect all errors, it is not that useful because the `Error` implementation [1] will only show the very first error and omit the others\n  \n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/errors/multierror.go;l\u003d33-44;drc\u003de1b6ed571f8bddeb0ac693d38af23158aab4310a\n\n\nIf you are using the validation.Context proposed by Andrii, that\u0027s also fine. The error handling at the top-level code will look nicer and cleaner",
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "335e31c7_3d947e7a",
         "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
         "patchSetId": 1
@@ -31,6 +48,29 @@
       "writtenOn": "2021-12-14T14:41:01Z",
       "side": 1,
       "message": "👍 for comment, but is it always so?\n\nI suspect in practice it is so, but I\u0027d go defensive here and support both numeric and str cases",
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c839c89_7b967166",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-14T18:18:51Z",
+      "side": 1,
+      "message": "This is not not sustainable. If recipe.Output gain a new field tomorrow. Someone needs to remember to add that new field here. Consider parsing recipe.Output first and then go through the legacy field only if the data is not available in the recipe.Output.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 5
+      },
       "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
