@@ -151,6 +151,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dd76f0e_b4aee990",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-14T14:53:43Z",
+      "side": 1,
+      "message": "Update: actually, both link \u0026\u0026 bb invocation are not a good thing because the field mask can easily get out of sync. How about below?\n \n \nvar downloadBuildFlag \u003d flag.Int(\"download-build\", 0, \"Fetches \u0026 stores test data for a given build ID.\\n\\nFor internal builds, run inside luci-auth context, but  beware of confidental data\")\n\nfunc TestDownloadBuild(){\n  if *downloadBuildFlag \u003e 0 {\n    So(downloadFixture(context.Background(), *downloadBuildFlag), ShouldBeNil)\n  }\n}\n\nfunc downloadFixture(ctx, buildID) error {\n}",
+      "parentUuid": "9dc24567_155e4663",
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce48c0db_7aa2e354",
         "filename": "cv/internal/tryjob/buildbucket/updater.go",
         "patchSetId": 1
