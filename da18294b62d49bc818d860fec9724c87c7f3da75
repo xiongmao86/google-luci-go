@@ -68,6 +68,24 @@
       "parentUuid": "4cfe4286_d1f1ff05",
       "revId": "da18294b62d49bc818d860fec9724c87c7f3da75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0015d221_a00cf11d",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-14T05:49:57Z",
+      "side": 1,
+      "message": "Yeah; unfortunately Go is kind of bad at this sort of encapsulation :(.\n\nThat said! We DO have a static source analyzer test in buildbucket already (for the *Time) fields... it could be extended to also assert that nothing directly assigns the Experiments field (except for a method in model.go)",
+      "parentUuid": "c1446e53_9be1c032",
+      "revId": "da18294b62d49bc818d860fec9724c87c7f3da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
