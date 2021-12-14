@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88dec583_ab9ddef7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-14T20:53:09Z",
+      "side": 1,
+      "message": "Sorry, last minute nits.",
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1cf79e4_56d1cd29",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-14T20:53:09Z",
+      "side": 1,
+      "message": "godoc nit:\n  TriggeredBy is the Run ...",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 12
+      },
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34efb48e_71909fe8",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-14T20:53:09Z",
+      "side": 1,
+      "message": "since you are panicing in LUCIProject(), then how about:\n\nMay be unset if the Tryjob was not triggered by CV, in which case ReusedBy has at least one Run.",
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c7163e_3b0603a9",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-14T20:53:09Z",
+      "side": 1,
+      "message": "godoc nit:\nReusedBy are Runs ...",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 8
+      },
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0378027d_985341c7",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-14T20:53:09Z",
+      "side": 1,
+      "message": "nit: I think we should be more precise here, since it\u0027s about security.\nHow about:\n\n\u003d\u003d\u003d\nLUCIProject() returns the project in the context of which the Tryjob is updated,\nand which is thus allowed to \"read\" the Tryjob.\n\nIn case of Buildbucket, this may be different from the LUCI project to which the corresponding build belongs. For example, consider a \"v8\" project with configuration saying to trigger \"chromium/try/linux_rel\" builder. When CV triggers a new tryjob T for a \"v8\" Run, T.LUCIProject() will be \"v8\" even though build itself will be in \"chromium/try\" Buildbucket bucket.\n\nIn general, a Run of project P must not re-use tryjob T if T.LUCIProject() !\u003d P, until it has been verified with tryjob backed that P has access to T.\n\u003d\u003d\u003d",
+      "range": {
+        "startLine": 119,
+        "startChar": 32,
+        "endLine": 119,
+        "endChar": 42
+      },
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b97bbb07_808a196f",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-14T20:53:09Z",
+      "side": 1,
+      "message": "nit-nit: returns",
+      "range": {
+        "startLine": 119,
+        "startChar": 15,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd5050f_959ce5e5",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-14T20:53:09Z",
+      "side": 1,
+      "message": "nit: this reads like impl detail, not a doc to be read by those, who use this func. I\u0027d delete entirely, since it\u0027s obvious from the code below.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 71
+      },
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd9c457_2046666a",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-14T20:53:09Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
