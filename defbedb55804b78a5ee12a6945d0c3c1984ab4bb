@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86e0d05_6edabe42",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-14T21:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1cf79e4_56d1cd29",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 12
+      },
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34efb48e_71909fe8",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4342aa9b_5602603e",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-14T21:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34efb48e_71909fe8",
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54c7163e_3b0603a9",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-12-14T20:53:09Z",
       "side": 1,
       "message": "godoc nit:\nReusedBy are Runs ...",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 8
+      },
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13b921d_313d0678",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-14T21:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54c7163e_3b0603a9",
       "range": {
         "startLine": 98,
         "startChar": 4,
@@ -127,6 +193,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeac9eb7_eba61880",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-14T21:51:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b97bbb07_808a196f",
+      "range": {
+        "startLine": 119,
+        "startChar": 15,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1edde923_886994e6",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-14T21:51:08Z",
+      "side": 1,
+      "message": "Done. And thank you for the write-up.",
+      "parentUuid": "0378027d_985341c7",
+      "range": {
+        "startLine": 119,
+        "startChar": 32,
+        "endLine": 119,
+        "endChar": 42
+      },
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cd5050f_959ce5e5",
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63357e77_5d4b62fb",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-14T21:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cd5050f_959ce5e5",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 71
+      },
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbd9c457_2046666a",
@@ -163,6 +301,30 @@
       "writtenOn": "2021-12-14T20:53:09Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "defbedb55804b78a5ee12a6945d0c3c1984ab4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77dae923_a99ef0c5",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-14T21:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbd9c457_2046666a",
       "range": {
         "startLine": 125,
         "startChar": 9,
