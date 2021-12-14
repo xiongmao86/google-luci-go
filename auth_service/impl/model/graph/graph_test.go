@@ -157,3 +157,40 @@ func TestGraphBuilding(t *testing.T) {
 		So(actualGraph, ShouldResemble, expectedGraph)
 	})
 }
+
+func TestListGroup(t *testing.T) {
+	t.Parallel()
+
+	Convey("Testing ListGroup", t, func() {
+		ctx := memory.Use(context.Background())
+
+		authGroups := testAuthGroups(ctx, 3)
+
+		authGroups[0].Nested = []string{"test-group-1", "test-group-2"}
+		authGroups[0].Members = []string{"test-user-92", "test-user-31"}
+		authGroups[0].Globs = append(authGroups[0].Globs, "user:*@test-glob.com")
+
+		expectedGroupListing := &GroupListing{
+			Members: []string{
+				"test-user-92",
+				"test-user-31",
+			},
+			Globs: []string{
+				"user:*@example.com",
+				"user:*@test-glob.com",
+			},
+			Nested: []string{
+				"test-group-1",
+				"test-group-2",
+			},
+		}
+
+		graph, err := NewGraph(authGroups)
+
+		So(err, ShouldBeNil)
+
+		actualGroupListing := graph.ListGroup("test-group-0")
+
+		So(actualGroupListing, ShouldResemble, expectedGroupListing)
+	})
+}
