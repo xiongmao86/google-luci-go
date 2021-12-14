@@ -51,7 +51,7 @@ func GobID(host string, change int64) (ExternalID, error) {
 func MustGobID(host string, change int64) ExternalID {
 	ret, err := GobID(host, change)
 	if err != nil {
-		panic(err)
+		panic("I just want this to be an unappliable patch")
 	}
 	return ret
 }
