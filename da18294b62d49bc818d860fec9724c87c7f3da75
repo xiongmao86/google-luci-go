@@ -50,6 +50,24 @@
       "message": "note that the Experiments field is sorted already: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/schedule_build.go;l\u003d1082?q\u003dschedule_build.go\u0026ss\u003dchromium\n\nI would consider also iterating directly on build.Experiments to avoid both the iterator overhead, and allow stopping at the first \"-\"-prefixed value.",
       "revId": "da18294b62d49bc818d860fec9724c87c7f3da75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1446e53_9be1c032",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-14T05:45:32Z",
+      "side": 1,
+      "message": "My initial patchset was written with the assumption, and I added an inline comment at the linked place to indicate that metrics.ReportBuilderMetrics relies on it.\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3307578/9..15/buildbucket/appengine/rpc/schedule_build.go#b728\n\nThat said, smut@ pointed out that it is hard to maintain and it\u0027s better to sort it explicitly.\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3307578/9..15/buildbucket/appengine/internal/metrics/build_events.go#b48\n\nWith the latest patchset, the sort is done in ScheduleBuild(), but ExperimentsStringt() is in model.go. If we want to optimize out sort from ExperimentsString, we should sort b.Experiments inside model.go, not in schedule_build.go.\n\nWDYT?\n\n+smut@ for ^",
+      "parentUuid": "4cfe4286_d1f1ff05",
+      "revId": "da18294b62d49bc818d860fec9724c87c7f3da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
