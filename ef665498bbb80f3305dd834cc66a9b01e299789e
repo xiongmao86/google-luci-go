@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3760936e_39e34bae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-14T20:08:15Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "ef665498bbb80f3305dd834cc66a9b01e299789e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7267ba4_06840e2a",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-14T20:08:15Z",
+      "side": 1,
+      "message": "Optionally capitalize Buildbucket",
+      "range": {
+        "startLine": 57,
+        "startChar": 24,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "ef665498bbb80f3305dd834cc66a9b01e299789e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a3f837b_e6b418de",
+        "filename": "cv/internal/tryjob/buildbucket/updater_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-14T20:08:15Z",
+      "side": 1,
+      "message": "Optionally, be more verbose in the Convey test titles. IMO I like it when they read like sentences (or at least partial sentences or phrases), e.g.\n\n   Convey(\"Invalid input cases\" ...\n     Convey(\"Returns error given a bad status value\" ...",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "ef665498bbb80f3305dd834cc66a9b01e299789e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b46139f_c21e95ee",
