@@ -196,6 +196,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1a9d190_571d8eb3",
+        "filename": "cv/internal/tryjob/buildbucket/updater_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-14T09:51:10Z",
+      "side": 1,
+      "message": "(2) please, for consistency https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/model_test.go;l\u003d18-32;drc\u003d259a85dd70ad602f77dd82d93385dc432ffd03cd\n\n\nFWIW, I *personally* find (2) the most appealing, as we don\u0027t use dot imports *except* for brevity of `So ... Should... `, hence they are a familiar occurrence there, but dot import anywhere else is weird.\n\nHowever, if you strongly prefer a different formatting approach, I think it\u0027s fine to change it but across entire CV at once. Ideally, of course, we have a tool like go imports to actually format it in the expected way *automatically* so we stop worrying about this in code review... but who has time for that? 😞",
+      "parentUuid": "376619de_12f0bb70",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 45
+      },
+      "revId": "a481699e934c4f73afb04455bcd9f18e6ba4b00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70d77098_d38be492",
         "filename": "cv/internal/tryjob/buildbucket/updater_test.go",
         "patchSetId": 6
