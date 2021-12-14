@@ -218,6 +218,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a9867b_f1c9b592",
+        "filename": "cv/internal/tryjob/buildbucket/updater_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-14T20:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1a9d190_571d8eb3",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 45
+      },
+      "revId": "a481699e934c4f73afb04455bcd9f18e6ba4b00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70d77098_d38be492",
