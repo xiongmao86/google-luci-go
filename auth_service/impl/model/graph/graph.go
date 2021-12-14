@@ -41,6 +41,12 @@ type groupNode struct {
 	included []*groupNode // groups that directly include this group.
 }
 
+type GroupListing struct {
+	Members []string
+	Globs   []string
+	Nested  []string
+}
+
 // addNode adds a groupNode to the Graph.
 func (g *Graph) addNode(group *model.AuthGroup) {
 	g.groups[group.ID] = &groupNode{
@@ -71,6 +77,14 @@ func (g *Graph) initializeNodes(groups []*model.AuthGroup) {
 			g.membersIndex[memberIdentity] = append(g.membersIndex[memberIdentity], group.ID)
 		}
 	}
+	for _, group := range groups {
+		for _, nestedGroup := range group.Nested {
+			if _, ok := g.groups[nestedGroup]; ok {
+				g.groups[group.ID].includes = append(g.groups[group.ID].includes, g.groups[nestedGroup])
+				g.groups[nestedGroup].included = append(g.groups[group.ID].included, g.groups[group.ID])
+			}
+		}
+	}
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////
@@ -88,4 +102,13 @@ func NewGraph(groups []*model.AuthGroup) (*Graph, error) {
 	graph.initializeNodes(groups)
 
 	return graph, nil
+}
+
+func (g *Graph) ListGroup(groupName string) *GroupListing {
+	node := g.groups[groupName]
+	return &GroupListing{
+		Members: node.group.Members,
+		Globs:   node.group.Globs,
+		Nested:  node.group.Nested,
+	}
 }
