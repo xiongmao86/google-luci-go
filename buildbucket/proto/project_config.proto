@@ -325,6 +325,7 @@ message Builder {
   // OTHER
   //
   // Circular references are prohibited.
+  // DEPRECATED.
   repeated string mixins = 10;
 
   // Builder category. Will be used for visual grouping, for example in Code Review.
@@ -337,19 +338,13 @@ message Builder {
 
   // A requirement for a bot to execute the build.
   //
-  // Supports 3 forms:
-  // - "<key>:" - exclude the defaults for the key.
-  //   Mutually exclusive with other forms.
+  // Supports 2 forms:
   // - "<key>:<value>" - require a bot with this dimension.
   //   This is a shortcut for "0:<key>:<value>", see below.
   // - "<expiration_secs>:<key>:<value>" - wait for up to expiration_secs.
   //   for a bot with the dimension.
   //   Supports multiple values for different keys and expiration_secs.
   //   expiration_secs must be a multiple of 60.
-  //
-  // When merging a set of dimensions S1 into S2, all dimensions in S1 with a
-  // key K replace all dimensions in S2 with K. This logic is used when applying
-  // builder mixins and dimensions specified in a build request.
   //
   // If this builder is defined in a bucket, dimension "pool" is defaulted
   // to the name of the bucket. See Bucket message below.
@@ -545,6 +540,7 @@ message Swarming {
   string url_format = 2;
 
   // Defines default values for builders.
+  // DEPRECATED.
   Builder builder_defaults = 3;
 
   // Configuration for each builder.
@@ -583,6 +579,7 @@ message BuildbucketCfg {
   // A list of builder mixin definitions.
   // A mixin can be referenced in any builder defined within the BuildbucketCfg.
   // See also Buider.mixins field.
+  // DEPRECATED.
   repeated Builder builder_mixins = 3;
 }
 

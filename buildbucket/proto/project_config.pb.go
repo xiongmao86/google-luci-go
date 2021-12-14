@@ -403,6 +403,7 @@ type Builder struct {
 	// OTHER
 	//
 	// Circular references are prohibited.
+	// DEPRECATED.
 	Mixins []string `protobuf:"bytes,10,rep,name=mixins,proto3" json:"mixins,omitempty"`
 	// Builder category. Will be used for visual grouping, for example in Code Review.
 	Category string `protobuf:"bytes,6,opt,name=category,proto3" json:"category,omitempty"`
@@ -412,19 +413,13 @@ type Builder struct {
 	SwarmingTags []string `protobuf:"bytes,2,rep,name=swarming_tags,json=swarmingTags,proto3" json:"swarming_tags,omitempty"`
 	// A requirement for a bot to execute the build.
 	//
-	// Supports 3 forms:
-	// - "<key>:" - exclude the defaults for the key.
-	//   Mutually exclusive with other forms.
+	// Supports 2 forms:
 	// - "<key>:<value>" - require a bot with this dimension.
 	//   This is a shortcut for "0:<key>:<value>", see below.
 	// - "<expiration_secs>:<key>:<value>" - wait for up to expiration_secs.
 	//   for a bot with the dimension.
 	//   Supports multiple values for different keys and expiration_secs.
 	//   expiration_secs must be a multiple of 60.
-	//
-	// When merging a set of dimensions S1 into S2, all dimensions in S1 with a
-	// key K replace all dimensions in S2 with K. This logic is used when applying
-	// builder mixins and dimensions specified in a build request.
 	//
 	// If this builder is defined in a bucket, dimension "pool" is defaulted
 	// to the name of the bucket. See Bucket message below.
@@ -819,6 +814,7 @@ type Swarming struct {
 	// https://{swarming_hostname}/user/task/{task_id}
 	UrlFormat string `protobuf:"bytes,2,opt,name=url_format,json=urlFormat,proto3" json:"url_format,omitempty"`
 	// Defines default values for builders.
+	// DEPRECATED.
 	BuilderDefaults *Builder `protobuf:"bytes,3,opt,name=builder_defaults,json=builderDefaults,proto3" json:"builder_defaults,omitempty"`
 	// Configuration for each builder.
 	// Swarming tasks are created only for builds for builders that are not
@@ -990,6 +986,7 @@ type BuildbucketCfg struct {
 	// A list of builder mixin definitions.
 	// A mixin can be referenced in any builder defined within the BuildbucketCfg.
 	// See also Buider.mixins field.
+	// DEPRECATED.
 	BuilderMixins []*Builder `protobuf:"bytes,3,rep,name=builder_mixins,json=builderMixins,proto3" json:"builder_mixins,omitempty"`
 }
 
