@@ -50,6 +50,24 @@
       "message": "floats, in general, make me nervous... shouldn\u0027t an int64 be sufficient for all uses we have in mind? Even if we want to account for, e.g., fleet CPU in millicpus, it should still be fine (this would still let us make a single policy for 9e15 CPUs and change)",
       "revId": "faff8b7cfa50008427534f5c556cc06f999f0151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed13daa_11cb12c7",
+        "filename": "server/quota/proto/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-15T19:39:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a0f8f9f_62fbda7b",
+      "revId": "faff8b7cfa50008427534f5c556cc06f999f0151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
