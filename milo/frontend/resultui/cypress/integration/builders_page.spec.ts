@@ -48,4 +48,10 @@ describe('Builders Page', () => {
       .should('have.class', 'failure-cell');
     cy.get('#loading-row').contains('Showing 9 builders.');
   });
+
+  it('should render pending/running builds', () => {
+    cy.visit('/ui/p/chromium/builders');
+    cy.get('milo-builders-page-row:first-child').get('.stats-badge.pending-cell').contains(0);
+    cy.get('milo-builders-page-row:first-child').get('.stats-badge.running-cell').contains(31);
+  });
 });
