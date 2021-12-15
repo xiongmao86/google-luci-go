@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6496330_f5c0091e",
+        "filename": "milo/backend/list_builders.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-15T00:09:01Z",
+      "side": 1,
+      "message": "that\u0027s a great question.\n\nFor the most part, this CL is just mirroring the implementation in view_builders.go\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/frontend/view_builders.go\n\nImplementation wise, it\u0027s because luci-milo.cfg only records builders that are included in at least one console. To get the full list of builders in a project (including builders that are not included in any consoles), we need to query buildbucket. But to get the full list of builders in a console, we can rely on the config.\n\nDesign wise, I\u0027m not sure what\u0027s preventing us from including all the builders in a project in the luci-milo.cfg directly. May be this is something we can change in the future.",
+      "parentUuid": "3ec3291c_75b50623",
+      "range": {
+        "startLine": 167,
+        "startChar": 30,
+        "endLine": 167,
+        "endChar": 47
+      },
+      "revId": "ee9716e3a7ae3e53e93e499c80f4fbf7d59435fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fdb2763_29a70be6",
         "filename": "milo/backend/list_builders.go",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-14T20:55:12Z",
       "side": 1,
       "message": "This is an unusual name for this, perhaps validateListBuilderRequest?  It might make sense to move the page token checks into parseListBuildersPageToken as well and call that function directly rather than transitively.",
+      "range": {
+        "startLine": 246,
+        "startChar": 5,
+        "endLine": 246,
+        "endChar": 31
+      },
+      "revId": "ee9716e3a7ae3e53e93e499c80f4fbf7d59435fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d08c43_1bc8cc36",
+        "filename": "milo/backend/list_builders.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-15T00:09:01Z",
+      "side": 1,
+      "message": "renamed to validateListBuilderRequest.\nmoved page token checks to validateListBuildersPageToken.\n\nI don\u0027t want to put the page token validation logic into parseListBuildersPageToken\nbecause it relies on the request object to validate the token. Moving it to parseListBuildersPageToken will break the symmetry between parseListBuildersPageToken and serializeListBuildersPageToken",
+      "parentUuid": "3fdb2763_29a70be6",
       "range": {
         "startLine": 246,
         "startChar": 5,
@@ -60,6 +108,24 @@
       "writtenOn": "2021-12-14T20:55:12Z",
       "side": 1,
       "message": "Is this expensive?  It is currently called on every request, and could easily be reused between requests.",
+      "revId": "ee9716e3a7ae3e53e93e499c80f4fbf7d59435fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69cae1eb_0875cb50",
+        "filename": "milo/frontend/appengine/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-15T00:09:01Z",
+      "side": 1,
+      "message": "It should be cheap most of the time.\nThe only thing can be potentially expensive is the `common.GetSettings` call. But it should be cheap as long as the cache is still valid.\n\nReusing the instance might be possible, but we will need a separate mechanism to handle setting update. And I\u0027m not sure if `auth.GetRPCTransport` will still work correctly.\n\nNote that we already create a separate instance for each request on existing HTML routes. Albeit the RPC has the potentially of being hit several times for rendering a single page.\n\nIf we do want to reuse the instance, that will be in another CL.",
+      "parentUuid": "24c43814_ff40b10c",
       "revId": "ee9716e3a7ae3e53e93e499c80f4fbf7d59435fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
