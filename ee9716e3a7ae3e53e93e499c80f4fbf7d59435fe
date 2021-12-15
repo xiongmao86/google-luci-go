@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5075dfef_64c02a0b",
+        "filename": "milo/backend/list_builders.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-15T01:09:47Z",
+      "side": 1,
+      "message": "Yes. Group/console is only defined in luci-milo(-dev).cfg.\nA group is basically implemented as a special console.",
+      "parentUuid": "07592974_4fd91e31",
+      "range": {
+        "startLine": 167,
+        "startChar": 30,
+        "endLine": 167,
+        "endChar": 47
+      },
+      "revId": "ee9716e3a7ae3e53e93e499c80f4fbf7d59435fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fdb2763_29a70be6",
