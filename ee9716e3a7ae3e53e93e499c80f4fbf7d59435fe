@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07592974_4fd91e31",
+        "filename": "milo/backend/list_builders.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-15T00:42:30Z",
+      "side": 1,
+      "message": "So a group is purely a MILO concept and is not part of buildbucket?",
+      "parentUuid": "e6496330_f5c0091e",
+      "range": {
+        "startLine": 167,
+        "startChar": 30,
+        "endLine": 167,
+        "endChar": 47
+      },
+      "revId": "ee9716e3a7ae3e53e93e499c80f4fbf7d59435fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fdb2763_29a70be6",
         "filename": "milo/backend/list_builders.go",
         "patchSetId": 5
@@ -126,6 +150,24 @@
       "side": 1,
       "message": "It should be cheap most of the time.\nThe only thing can be potentially expensive is the `common.GetSettings` call. But it should be cheap as long as the cache is still valid.\n\nReusing the instance might be possible, but we will need a separate mechanism to handle setting update. And I\u0027m not sure if `auth.GetRPCTransport` will still work correctly.\n\nNote that we already create a separate instance for each request on existing HTML routes. Albeit the RPC has the potentially of being hit several times for rendering a single page.\n\nIf we do want to reuse the instance, that will be in another CL.",
       "parentUuid": "24c43814_ff40b10c",
+      "revId": "ee9716e3a7ae3e53e93e499c80f4fbf7d59435fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f441bcf5_162098e3",
+        "filename": "milo/frontend/appengine/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-15T00:42:30Z",
+      "side": 1,
+      "message": "OK, sounds good.  No need to reuse the instance then.",
+      "parentUuid": "69cae1eb_0875cb50",
       "revId": "ee9716e3a7ae3e53e93e499c80f4fbf7d59435fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
