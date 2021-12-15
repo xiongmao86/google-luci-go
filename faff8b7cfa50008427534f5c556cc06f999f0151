@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1021c152_a0083813",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-15T00:25:34Z",
+      "side": 1,
+      "message": "Per recent chat thread, I think we can move forward with roughly the design described at go/luci-quota, so long as implementation isn\u0027t backed by Datastore.",
+      "revId": "faff8b7cfa50008427534f5c556cc06f999f0151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7f0440_28fcccd4",
+        "filename": "server/quota/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-15T00:25:34Z",
+      "side": 1,
+      "message": "Per doc, will add more methods later.",
+      "revId": "faff8b7cfa50008427534f5c556cc06f999f0151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
