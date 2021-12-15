@@ -35,4 +35,17 @@ describe('Builders Page', () => {
     cy.get('milo-builders-page-row').contains('chromium/ci/android-marshmallow-arm64-rel-swarming');
     cy.get('#loading-row').contains('Showing 9 builders.');
   });
+
+  it('should render recent builds', () => {
+    cy.visit('/ui/p/chromium/builders');
+    cy.get('milo-builders-page-row:first-child')
+      .get('#builds')
+      .get('a:first-child')
+      .should('have.class', 'success-cell');
+    cy.get('milo-builders-page-row:nth-child(2)')
+      .get('#builds')
+      .get('a:nth-child(9)')
+      .should('have.class', 'failure-cell');
+    cy.get('#loading-row').contains('Showing 9 builders.');
+  });
 });
