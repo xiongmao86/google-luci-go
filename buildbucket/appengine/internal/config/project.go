@@ -17,12 +17,16 @@ package config
 import (
 	"fmt"
 	"regexp"
+	"strconv"
 	"strings"
 
+	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/encoding/prototext"
+	"google.golang.org/protobuf/types/known/structpb"
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/config/validation"
 
@@ -33,7 +37,23 @@ import (
 var (
 	aclSetNameRegex    = regexp.MustCompile(`^[a-z0-9_]+$`)
 	authGroupNameRegex = regexp.MustCompile(`^([a-z\-]+/)?[0-9a-z_\-\.@]{1,100}$`)
-	bucketRegex        = regexp.MustCompile(`^[a-z0-9\-_.]{1,100}$`)
+
+	bucketRegex  = regexp.MustCompile(`^[a-z0-9\-_.]{1,100}$`)
+	builderRegex = regexp.MustCompile(`^[a-zA-Z0-9\-_.\(\) ]{1,128}$`)
+
+	serviceAccountRegex = regexp.MustCompile(`^[0-9a-zA-Z_\-\.\+\%]+@[0-9a-zA-Z_\-\.]+$`)
+
+	dimensionKeyRegex = regexp.MustCompile(`^[a-zA-Z\_\-]+$`)
+
+	// cacheNameRegex is copied from
+	// https://chromium.googlesource.com/infra/luci/luci-py/+/f60b298f9057f19ddd7ffe26ec4c81cf8a9fa594/appengine/swarming/server/task_request.py#129
+	// Keep it synchronized.
+	cacheNameRegex = regexp.MustCompile(`^[a-z0-9_]{1,}$`)
+	// cacheNameMaxLength cannot be added into the above cacheNameRegex as Golang
+	// regex expression can only specify a maximum repetition count below 1000.
+	cacheNameMaxLength = 4096
+
+	experimentNameRE = regexp.MustCompile(`^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*$`)
 )
 
 // validateProjectCfg implements validation.Func and validates the content of
@@ -118,7 +138,7 @@ func validateProjectSwarming(ctx *validation.Context, s *pb.Swarming, wellKnownE
 
 	builderNames := stringset.New(len(s.Builders))
 	for i, b := range s.Builders {
-		ctx.Enter("builders #%d", i)
+		ctx.Enter("builders #%d - %s", i, b.Name)
 		validateBuilderCfg(ctx, b, wellKnownExperiments)
 		if builderNames.Has(b.Name) {
 			ctx.Errorf("name: duplicate")
@@ -166,5 +186,242 @@ func validateAcls(ctx *validation.Context, acls []*pb.Acl) {
 
 // validateBuilderCfg validate a Builder config message.
 func validateBuilderCfg(ctx *validation.Context, b *pb.Builder, wellKnownExperiments stringset.Set) {
-	// TODO(yuanjunh): validate builder config.
+	// name
+	if !builderRegex.MatchString(b.Name) {
+		ctx.Errorf("name must match %s", builderRegex)
+	}
+
+	validateHostname(ctx, "swarming_host", b.SwarmingHost)
+
+	// swarming_tags
+	for i, swarmingTag := range b.SwarmingTags {
+		ctx.Enter("swarming_tags #%d", i)
+		if swarmingTag != "vpython:native-python-wrapper" {
+			ctx.Errorf("Deprecated. Used only to enable \"vpython:native-python-wrapper\"")
+		}
+		ctx.Exit()
+	}
+
+	validateDimensions(ctx, b.Dimensions)
+
+	// resultdb
+	if b.Resultdb.GetHistoryOptions().GetCommit() != nil {
+		ctx.Errorf("resultdb.history_options.commit must be unset")
+	}
+
+	validateCaches(ctx, b.Caches)
+
+	// exe and recipe
+	switch {
+	case (b.Exe == nil && b.Recipe == nil) || (b.Exe != nil && b.Recipe != nil):
+		ctx.Errorf("exactly one of exe or recipe must be specified")
+	case b.Exe != nil && b.Exe.CipdPackage == "":
+		ctx.Errorf("exe.cipd_package: unspecified")
+	case b.Recipe != nil:
+		if b.Properties != "" {
+			ctx.Errorf("recipe and properties cannot be set together")
+		}
+		ctx.Enter("recipe")
+		validateBuilderRecipe(ctx, b.Recipe)
+		ctx.Exit()
+	}
+
+	// priority
+	if (b.Priority != 0) && (b.Priority < 20 || b.Priority > 255) {
+		ctx.Errorf("priority: must be in [20, 255] range; got %d", b.Priority)
+	}
+
+	// properties
+	if b.Properties != "" {
+		msg := &structpb.Struct{}
+		if err := protojson.Unmarshal([]byte(b.Properties), msg); err != nil {
+			ctx.Errorf("invalid properties: %s", err)
+		}
+	}
+
+	// service_account
+	if b.ServiceAccount != "" && b.ServiceAccount != "bot" && !serviceAccountRegex.MatchString(b.ServiceAccount) {
+		ctx.Errorf("service_account %q doesn't match %q", b.ServiceAccount, serviceAccountRegex)
+	}
+
+	// experiments
+	for expName, percent := range b.Experiments {
+		ctx.Enter("experiments %q", expName)
+		if err := ValidateExperimentName(expName, wellKnownExperiments); err != nil {
+			ctx.Error(err)
+		}
+		if percent < 0 || percent > 100 {
+			ctx.Errorf("value must be in [0, 100]")
+		}
+		ctx.Exit()
+	}
+
+	// mixins
+	if len(b.Mixins) > 0 {
+		ctx.Errorf("mixin is not allowed any more, use go/lucicfg")
+	}
+}
+
+func validateBuilderRecipe(ctx *validation.Context, recipe *pb.Builder_Recipe) {
+	if recipe.Name == "" {
+		ctx.Errorf("name: unspecified")
+	}
+	if recipe.CipdPackage == ""{
+		ctx.Errorf("cipd_package: unspecified")
+	}
+
+	seenKeys := make(stringset.Set)
+	validateProps := func(field string, props []string, isJson bool) {
+		for i, prop := range props {
+			ctx.Enter("%s #%d - %s", field, i, prop)
+			if !strings.Contains(prop,":") {
+				ctx.Errorf("doesn't have a colon")
+				ctx.Exit()
+				continue
+			}
+			switch k, v := strpair.Parse(prop); {
+			case k == "":
+				ctx.Errorf("key not specified")
+			case seenKeys.Has(k):
+				ctx.Errorf("duplicate property")
+			case k == "buildbucket":
+				ctx.Errorf("reserved property")
+			case k == "$recipe_engine/runtime":
+				msg := &structpb.Struct{}
+				if err := protojson.Unmarshal([]byte(v), msg); err != nil {
+					ctx.Errorf("not a JSON object: %s", err)
+				}
+				for key := range msg.Fields {
+					if key == "is_luci" || key == "is_experimental" {
+						ctx.Errorf("key %q: reserved key", key)
+					}
+				}
+			case isJson:
+				msg := &structpb.Struct{}
+				s := fmt.Sprintf("{\"%s\": %s}", k, v)
+				if err := protojson.Unmarshal([]byte(s), msg); err != nil {
+					ctx.Errorf("not a JSON object: %s", err)
+				}
+			default:
+				seenKeys.Add(k)
+			}
+			ctx.Exit()
+		}
+	}
+
+	validateProps("properties", recipe.Properties, false)
+	validateProps("properties_j", recipe.PropertiesJ, true)
+}
+
+// validateDimensions validates dimensions in project configs.
+// A dimension supports 2 forms -
+// "<key>:<value>" and "<expiration_secs>:<key>:<value>" .
+func validateDimensions(ctx *validation.Context, dimensions []string) {
+	expirations := make(stringset.Set, len(dimensions))
+
+	for i, dim := range dimensions {
+		ctx.Enter("dimensions #%d - %q", i, dim)
+		if !strings.Contains(dim, ":") {
+			ctx.Errorf("%q does not have ':'", dim)
+			ctx.Exit()
+			continue
+		}
+		key, value := strpair.Parse(dim)
+
+		// For <expiration_secs>:<key>:<value>
+		if expiration, err := strconv.Atoi(key); err == nil {
+			key, value = strpair.Parse(value)
+			switch {
+			case expiration < 0 || expiration > 21*24*60*60:
+				ctx.Errorf("expiration_secs is outside valid range; up to 21 days")
+			case expiration%60 != 0:
+				ctx.Errorf("expiration_secs must be a multiple of 60 seconds")
+			default:
+				expirations.Add(strconv.Itoa(expiration))
+			}
+		}
+
+		switch {
+		case key == "":
+			ctx.Errorf("missing key")
+		case key == "caches":
+			ctx.Errorf("dimension key must not be 'caches'; caches must be declared via caches field")
+		case !dimensionKeyRegex.MatchString(key):
+			ctx.Errorf("key %q does not match pattern %q", key, dimensionKeyRegex)
+		case value == "":
+			ctx.Errorf("missing value")
+		}
+
+		if len(expirations) >= 6 {
+			ctx.Errorf("at most 6 different expiration_secs values can be used")
+		}
+		ctx.Exit()
+	}
+}
+
+func validateCaches(ctx *validation.Context, caches []*pb.Builder_CacheEntry) {
+	cacheNames := stringset.New(len(caches))
+	cachePaths := stringset.New(len(caches))
+	fallbackSecs := stringset.New(len(caches))
+	for i, cache := range caches {
+		ctx.Enter("caches #%d", i)
+		validateCacheEntry(ctx, cache)
+		if cache.Name != "" && cacheNames.Has(cache.Name) {
+			ctx.Errorf("duplicate name")
+		}
+		if cache.Path != "" && cachePaths.Has(cache.Path) {
+			ctx.Errorf("duplicate path")
+		}
+		cacheNames.Add(cache.Name)
+		cachePaths.Add(cache.Path)
+		switch secs := cache.WaitForWarmCacheSecs; {
+		case secs == 0:
+		case secs < 60:
+			ctx.Errorf("wait_for_warm_cache_secs must be at least 60 seconds")
+		case secs%60 != 0:
+			ctx.Errorf("wait_for_warm_cache_secs must be rounded on 60 seconds")
+		default:
+			fallbackSecs.Add(strconv.FormatInt(int64(secs), 10))
+		}
+		ctx.Exit()
+	}
+
+	if len(fallbackSecs) > 7 {
+		// There can only be 8 task_slices.
+		ctx.Errorf("'too many different (%d) wait_for_warm_cache_secs values; max 7", len(fallbackSecs))
+	}
+}
+
+func validateCacheEntry(ctx *validation.Context, entry *pb.Builder_CacheEntry) {
+	switch name := entry.Name; {
+	case name == "":
+		ctx.Errorf("name: required")
+	case !cacheNameRegex.MatchString(name):
+		ctx.Errorf("name: %q does not match %q", name, cacheNameRegex)
+	case len(name) > cacheNameMaxLength:
+		ctx.Errorf("name: length should be less than %d", cacheNameMaxLength)
+	}
+
+	ctx.Enter("path")
+	switch path := entry.Path; {
+	case path == "":
+		ctx.Errorf("required")
+	case strings.Contains(path, "\\"):
+		ctx.Errorf("cannot contain \\. On Windows forward-slashes will be replaced with back-slashes.")
+	case strings.Contains(path, ".."):
+		ctx.Errorf("cannot contain '..'")
+	case strings.HasPrefix(path, "/"):
+		ctx.Errorf("cannot start with '/'")
+	}
+	ctx.Exit()
+}
+
+func ValidateExperimentName(expName string, wellKnownExperiments stringset.Set) error {
+	switch {
+	case !experimentNameRE.MatchString(expName):
+		return errors.Reason("does not match %q", experimentNameRE).Err()
+	case strings.HasPrefix(expName, "luci.") && !wellKnownExperiments.Has(expName):
+		return errors.New(`unknown experiment has reserved prefix "luci."`)
+	}
+	return nil
 }
