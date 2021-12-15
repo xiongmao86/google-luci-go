@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9304e2f_c3dc8f37",
+        "filename": "vpython/python/interpreter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-12-15T03:21:04Z",
+      "side": 1,
+      "message": "As we discussed on chat, this may not always be the arch of the python binary (in case of a non-universal binary), but it works for this purpose. Could you expand the comment here to make this clear?",
+      "revId": "57412c3198914ed10fe384324484b94e6bab1b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
