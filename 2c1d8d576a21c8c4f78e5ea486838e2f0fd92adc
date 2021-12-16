@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f33de0_8c97893a",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-16T07:24:10Z",
+      "side": 1,
+      "message": "nit: I suggest either put both of them in a struct or create two separate function like `parseRecipeOutput` and `parseIsTransientFailure` to make the function signature looks cleaner.",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 78
+      },
+      "revId": "2c1d8d576a21c8c4f78e5ea486838e2f0fd92adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05bff473_9fedc830",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-16T07:24:10Z",
+      "side": 1,
+      "message": "I think we can just blindly logging.Warningf here because all possible errors are malformed errors which we are swallowing anyway.\n\nAlso I think at some point, we need to pass the error back because we want to store the error in the tryjob entity so that RM may emit a log entry to display the error message when processing the update of this Tryjob.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "2c1d8d576a21c8c4f78e5ea486838e2f0fd92adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcccb820_e5e674c7",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-16T07:24:10Z",
+      "side": 1,
+      "message": "I guess this is okay since output properties are not required?",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 58
+      },
+      "revId": "2c1d8d576a21c8c4f78e5ea486838e2f0fd92adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38302249_df709ce5",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-16T07:24:10Z",
+      "side": 1,
+      "message": "nit-nit: default",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "2c1d8d576a21c8c4f78e5ea486838e2f0fd92adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "859e5810_ff4523ad",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-16T07:24:10Z",
+      "side": 1,
+      "message": "Del",
+      "revId": "2c1d8d576a21c8c4f78e5ea486838e2f0fd92adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af876a72_5f968b74",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-16T07:24:10Z",
+      "side": 1,
+      "message": "there should be another test case for transient failure is set to true.",
+      "revId": "2c1d8d576a21c8c4f78e5ea486838e2f0fd92adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
