@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53650353_3548aede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-16T03:06:35Z",
+      "side": 1,
+      "message": "lucicfg doesn\u0027t generate `acl_sets`.  So also mark them as deprecated.",
+      "revId": "8189ec493def849fb482b2302e02ac784ed04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
