@@ -92,6 +92,18 @@ func TestStart(t *testing.T) {
 				ShouldAlmostEqual, (startLatency - stabilizationDelay).Seconds())
 		})
 
+		Convey("Checks GerritCQAbility", func() {
+			rs.Status = run.Status_PENDING
+
+			Convey("If triggerer is neither committer nor owner", func() {
+				rs.Status = run.Status_PENDING
+				res, err := h.Start(ctx, rs)
+				So(err, ShouldBeNil)
+				So(res.SideEffectFn, ShouldBeNil)
+				So(res.PreserveEvents, ShouldBeFalse)
+			})
+		})
+
 		statuses := []run.Status{
 			run.Status_RUNNING,
 			run.Status_WAITING_FOR_SUBMISSION,

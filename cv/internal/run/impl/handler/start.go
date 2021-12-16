@@ -84,6 +84,15 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 		return nil, err
 	}
 
+	switch err := checkGerritCQAbility(ctx, cg, &(rs.Run), runCLs); {
+	case err == nil:
+		// good
+	case isGerritCQAbilityErr(err):
+		// TODO(crbug/1268574): enqueue long op to cancel triggers.
+	default:
+		return nil, errors.Annotate(err, "failed to check GerritCQAbility").Err()
+	}
+
 	switch requirement, err := computeRequirement(ctx, requirementInput{
 		cg:      cg,
 		owner:   rs.Owner,
