@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce482fe_023c4e12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T20:18:25Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "305c68aac08b3562a4c3784ad93c81311c956385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3718879f_14231c58",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T20:18:25Z",
+      "side": 1,
+      "message": "this cast isn\u0027t really right; try\n\n   time.Second * expiration \u003e maximumExpiration\n\ninstead",
+      "revId": "305c68aac08b3562a4c3784ad93c81311c956385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

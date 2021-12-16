@@ -254,6 +254,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f6fe2e5_76d969c1",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T20:18:25Z",
+      "side": 1,
+      "message": "You should be able to unmarshal to e.g. `map[string]interface{}` here to see the keys. There\u0027s no reason to use protojson here :)",
+      "parentUuid": "39a30766_60f41899",
+      "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2e5f55a_8596ec76",
         "filename": "buildbucket/appengine/internal/config/project.go",
         "patchSetId": 4
@@ -283,6 +301,24 @@
       "side": 1,
       "message": "It has to parse the entire string, not just the `v`. There can be two forms for `properties_j`:\n```\n  properties_j: \"$kitchen:{\\\"devshell\\\":true,\\\"git_auth\\\":true}\"\n  properties_j: \"use_python3:true\"\n```\njson.Valid(v) only works for the 1st form.",
       "parentUuid": "f2e5f55a_8596ec76",
+      "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9194ea94_0b0fd370",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T20:18:25Z",
+      "side": 1,
+      "message": "I don\u0027t think so; `true` is a valid JSON object.\n\nhttps://go.dev/play/p/BpS_MgdTv_k",
+      "parentUuid": "907fa96f_80c99853",
       "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
