@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c90bb7_ba5ad66c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T23:37:19Z",
+      "side": 1,
+      "message": "I may be unresponsive in the next week, so don\u0027t wait for my LGTM.",
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a282cc1_ce0dcf96",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T23:37:19Z",
+      "side": 1,
+      "message": "(per above comment) validation.Error",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 30
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4949b5_e7807adf",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T23:37:19Z",
+      "side": 1,
+      "message": "fwiw, no clue what `rop` is",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 4
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d760421_02382187",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T23:37:19Z",
+      "side": 1,
+      "message": "why? if you worried validation package can at some point return nil, then I think it\u0027s better to panic()",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79dc930b_0128e608",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T23:37:19Z",
+      "side": 1,
+      "message": "nit: this will be part of the errors. if we ever show them to users, \"modern\" won\u0027t be meaningful. I think better:\nvc.Enter(\"$recipe_engine/cq/output\")",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a75a06_dfac1faf",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T23:37:19Z",
+      "side": 1,
+      "message": "already mentioned above. Check what resulting error actually looks like.\n\nHow about:\n\nL75: ctx.Enter(\"\u003cparsing legacy properties\u003e\")\nHere: ctx.Enter(\"do_not_retry\")\nL97: ctx.Enter(\"triggered_build_ids\")",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20aef8fc_cb4610c2",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T23:37:19Z",
+      "side": 1,
+      "message": "please comment out the intent to silently ignore legacy field if modern one specifies it already (like on L83)",
+      "range": {
+        "startLine": 96,
+        "startChar": 72,
+        "endLine": 96,
+        "endChar": 119
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25240718_abba8b00",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T23:37:19Z",
+      "side": 1,
+      "message": "fine, but FYI ShouldBeEmpty",
+      "range": {
+        "startLine": 102,
+        "startChar": 27,
+        "endLine": 102,
+        "endChar": 46
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1737ed32_647945df",
+        "filename": "cv/internal/tryjob/buildbucket/testdata/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T23:37:19Z",
+      "side": 1,
+      "message": "👍 excellent \u0026 thank you!",
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12657513_81437ed2",
+        "filename": "cv/internal/tryjob/buildbucket/testdata/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T23:37:19Z",
+      "side": 1,
+      "message": "👍 the new test files are soooo much more readable!",
+      "range": {
+        "startLine": 52,
+        "startChar": 53,
+        "endLine": 52,
+        "endChar": 59
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7addd44_c77f43ed",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T23:37:19Z",
+      "side": 1,
+      "message": "(see my other very long comment)\n\nI don\u0027t think user mistakes should result in error severity lines in CV\u0027s own log.\nI think it should be INFO and DEBUGF, respectively.\nWe can upgrade it to WARNING/INFOF iff this is both very rare and very useful for debugging.\n\n\n\nThat said, I imagine debugging to look like this:\n\nuser: files a bug \"CV didn\u0027t do stuff on my CL!\"\ndev (e.g. you): figure out Run ID, figure out Tryjob External \u0026 internal ID\ndev: search `request` log for CV executing task UpdateTryjob\n  (btw, add a Title here https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/updater.go;l\u003d94;drc\u003d2bf1dfb16678b8ebbbd35fcb83bb3c8bbae68d17)\ndev: make logs UI show all associated `stderr` logs with this TQ request\n  -\u003e there should be just a few log lines, so severity doesn\u0027t matter.\n\nalternatively: \ndev: search all logs containing tryjob ID\n  -\u003e again, there should be just a few log lines, so severity doesn\u0027t matter.",
+      "range": {
+        "startLine": 97,
+        "startChar": 3,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b60bf0_4220c833",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T23:37:19Z",
+      "side": 1,
+      "message": "when used with logging.Logf, erors.Annotate is a very expensive way to basically do:\n\nlogging.Logf(ctx, level, \"parsing properties: %s\". failure)",
+      "range": {
+        "startLine": 99,
+        "startChar": 33,
+        "endLine": 99,
+        "endChar": 49
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

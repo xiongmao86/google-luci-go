@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42a0cb3d_99d423f4",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T23:37:19Z",
+      "side": 1,
+      "message": "I think \"blocking\" is ambiguous in this discussion.\nThere are different consumers of problems detected by ParseBuildResult which is why I recommended to use validation.Context since it has a similar purpose:\n\n1. EngProd, who have to diagnose and fix a bug in their recipe.\nThey need to know what output property causes an ERROR and MUST be fixed, vs what is merely DEPRECATED and SHOULD BE eventually migrated from. \n\n2. CV maintainers, who want to deprecate or detele legacy feature.\nThey also read CV logs, which uses WARNING and ERROR level severity.\n\n3. CV itself, which ultimately needs to convert properties into a recipe.Output proto.\n\n\nThus, I meant to propose:\n\n(A) today, every problem is blocking, meaning any blocking problem results in:\n  (1) \u003d\u003e (eventually) see the problems in the UI.\n  (2) \u003d\u003e see a log line that Tryjob\u0027s output was wrong. IMO, Log severity can be WARNING only if it\u0027s rare, and DEBUG if it\u0027s frequent.\n  (3) \u003d\u003e empty recipe.Output{}.\n\n(B) in the future, say when we decide to get rid of top-level `triggered_build_ids`, we\u0027ll emit a non-blocking problem. Then:\n  (1) \u003d\u003e (eventually) see the blocking and non-blocking problem in the UI, labelled appropriately\n  (2) \u003d\u003e see a log line that Tryjob\u0027s output uses deprecated feature at DEBUG severity.\n  (3) \u003d\u003e same recipe.Output{} as before deprecation, because problem is non-blocking.\n  \n(C) after migration, we upgrade use of `triggered_build_ids` to a blocking problem.\n\n\nThis in turn means that we do store problems inside Tryjob entity with their severities.\n\nThus, I\u0027d go with having parsingResult contain a validation.Error as a clearer API than having errors.MultiError and documenting how to examine severity.\n\n\n\u003d\u003d\u003d\u003d\n\nHowever, if we don\u0027t plan to separate \"MUST\" from \"SHOULD\" fix in (1), then I agree with Yiwei, namely:\n  * log.Debugf here all non-blocking problems\n  * parsingResult has only blocking problems stored as errors.MutliError.",
+      "parentUuid": "b690f5e9_86fe48c3",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "2c1d8d576a21c8c4f78e5ea486838e2f0fd92adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcccb820_e5e674c7",
         "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
         "patchSetId": 2
