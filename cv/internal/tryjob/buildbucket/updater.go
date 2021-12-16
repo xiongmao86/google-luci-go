@@ -26,7 +26,6 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 
-	"go.chromium.org/luci/cv/api/recipe/v1"
 	"go.chromium.org/luci/cv/internal/tryjob"
 )
 
@@ -73,16 +72,10 @@ func (u *Updater) Update(ctx context.Context, saved *tryjob.Tryjob) (tryjob.Stat
 	if err != nil {
 		return 0, nil, err
 	}
-	return toTryjobStatusAndResult(build)
+	return toTryjobStatusAndResult(ctx, build)
 }
 
-func parseProperties(*bbpb.Build) (*recipe.Output, error) {
-	// TODO(crbug.com/1278474): Implement parsing and strong validations of
-	// output properties.
-	return &recipe.Output{}, nil
-}
-
-func toTryjobStatusAndResult(b *bbpb.Build) (tryjob.Status, *tryjob.Result, error) {
+func toTryjobStatusAndResult(ctx context.Context, b *bbpb.Build) (tryjob.Status, *tryjob.Result, error) {
 	s := tryjob.Status_STATUS_UNSPECIFIED
 	r := &tryjob.Result{
 		CreateTime: b.CreateTime,
@@ -94,15 +87,18 @@ func toTryjobStatusAndResult(b *bbpb.Build) (tryjob.Status, *tryjob.Result, erro
 			},
 		},
 	}
-	var err error
-	r.Output, err = parseProperties(b)
-	if err != nil {
-		return s, nil, err
-	}
+
+	var transFail bool
+	r.Output, transFail = parseProperties(ctx, b)
+
 	switch b.Status {
 	case bbpb.Status_FAILURE:
 		s = tryjob.Status_ENDED
-		r.Status = tryjob.Result_FAILED_PERMANENTLY
+		if transFail {
+			r.Status = tryjob.Result_FAILED_TRANSIENTLY
+		} else {
+			r.Status = tryjob.Result_FAILED_PERMANENTLY
+		}
 	case bbpb.Status_INFRA_FAILURE, bbpb.Status_CANCELED:
 		s = tryjob.Status_ENDED
 		r.Status = tryjob.Result_FAILED_TRANSIENTLY
