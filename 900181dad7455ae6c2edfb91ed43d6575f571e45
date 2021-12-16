@@ -423,6 +423,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da7385e_cc91a420",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-16T22:19:38Z",
+      "side": 1,
+      "message": "I\u0027ve done this.",
+      "parentUuid": "046f5a40_85a15cce",
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce48c0db_7aa2e354",
