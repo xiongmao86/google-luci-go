@@ -16,6 +16,195 @@
       "message": "+tandrii@",
       "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "892e9192_c76eda2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T22:38:05Z",
+      "side": 1,
+      "message": "A bunch of feel-free-to-ignore IMOs and 2 big things:\n\n1) see *MAJOR* comment about code layout/design\n2) see *MINOR* comment about tests -- IMO, CQD/CV ACLs are complicated and it makes sense to invest into clarity and conciseness of test cases",
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5402ca_a0a2f09f",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T22:38:05Z",
+      "side": 1,
+      "message": "up to you, but I think it\u0027d be 10x easier to review iff functionality specific to determining whether run is allowed to proceed be inside a new package.\n\nThen, code in handler/ package can avoid having to care about \"committers\" and \"dryrunners\"\n\n(also, handler/ package is really fat already)",
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c836028_55c270dd",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T22:38:05Z",
+      "side": 1,
+      "message": "r.Owner is not always CL Owner.\n\nie we should handle case Run \u003d {CL A, CL B} with A.owner !\u003d B.owner. This used to happen, but i don\u0027t know how frequently. It may be OK (if BQ data says so) to forbid such Runs in the first place if you want to simplify code, but then the error message must be clear",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7efaef_1c1ddc3b",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T22:38:05Z",
+      "side": 1,
+      "message": "del\n\n\nhttps://pkg.go.dev/go.chromium.org/luci/server/auth#IsMember",
+      "range": {
+        "startLine": 65,
+        "startChar": 13,
+        "endLine": 65,
+        "endChar": 32
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b83a6b7_684f269a",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T22:38:05Z",
+      "side": 1,
+      "message": "*imo*\nI find it useless both while reading the test code and when observing test results in verbose mode. And in this specific case, I find it confusing because committer_list is actually a *required* field, so it must always be set.",
+      "range": {
+        "startLine": 84,
+        "startChar": 9,
+        "endLine": 84,
+        "endChar": 44
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842e3364_dd5e3e59",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T22:38:05Z",
+      "side": 1,
+      "message": "*minor* it\u0027d be great if we can make these tests more readable/concise, since it\u0027s really important to get this right today and avoid accidental regressions later.\n\nConsider defining helpers like\n\ncfg :\u003d cg.Content.Verifiers.GerritCqAbility\nmustOK :\u003d func() {\n  err :\u003d checkGerritCQAbility(ctx, \u0026cg, \u0026r, rCLs)\n  So(err, ShouldBeNil)\n}\nmustErr :\u003d func() gerritCQAbilityErr {\n  err :\u003d checkGerritCQAbility(ctx, \u0026cg, \u0026r, rCLs)\n  So(isGerritCQAbErr(err), ShouldBeTrue)\n  return err.(gerritCQAbilityErr)\n}\nmustErrFor :\u003d func(cl *run.RunCL, how string) {\n  err :\u003d mustErr()\n  So(err, ShouldErrLike, cl.URL())\n  So(err, ShouldErrLike, how)\n}\nemail :\u003d func (usernameWithAt string) string {return usernameWithAt+\"example.com\"}\nident :\u003d func (usernameWithAt string) string {\"user:\" + email(usernameWithAt)}\nsetOwnedBy :\u003d func (cl*run.RunCL, usernameWithAt string){...}\nsetTriggeredBy :\u003d func (cl*run.RunCL, usernameWithAt string){...}\n\nthen set up auth memberships with something like this s.t. it\u0027s easy to know what groups an email belongs to w/o consulting the setup:\n\ncontributor1@: []\ncontributor2@: []\ndryrunner1@: [\"dryrunners\"]\ndryrunner2@: [\"dryrunners\"]\ncommitter1@example.com: [\"committers\", \"dryrunners\"]\ncommitter2@example.com: [\"committers\", \"dryrunners\"]\n\nand \n\ncfg.COmmittersList \u003d []{\"committers\"}\ncfg.DryRunnersList \u003d []{\"dryrunners\"}\n  \n \n \n \nwhich I hope can lead to this: \n\nConvey(\"Run with one CL\"){\n  setSameOwnerTriggerer :\u003d func(u string)\n   r.Owner \u003d ident(u)\n   setOwnedBy(rcls[0], u)\n   setTriggeredBy(rcls[0], u)\n  }\n  \n  Convey(\"contributors aren\u0027t allowed even to dry run\"){\n    setSameOwnerTriggerer(\"contributor1\")\n    mustErrFor(rcls[0], \"not committer not dry runner\")\n  }\n  Convey(\"dryrunners can dry run only unless CL is LGTMed\"){\n    setSameOwnerTriggerer(\"dryrunner1\")\n    r.mode \u003d DryRun\n    mustOK()\n    r.mode \u003d QuickDryRun\n    mustOK()\n    r.mode \u003d FullRun\n    mustErrFor(rcls[0], \"need lgtm first\")\n    lgtm(rcls[0])\n    mustOK()\n  }\n  ...\n}",
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d0d5fb_dc4f6b35",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T22:38:05Z",
+      "side": 1,
+      "message": "*MAJOR* [design]\n\n1. obfuscating frequently expected lack of permission as a generic Go error isn\u0027t useful -- your tests are longer and code here is more fragile, because it depends on `err` never being a wrapped version of gerritCQAbilityErr\n\n2. Next, we\u0027ll need to post error message when canceling triggers,\nand messages may need to differ by CL.\n\n3. UI via the RunLog would benefit from detailed list of ACL problems, too.\n\n4. Ideally, we separate Gerrit-specific from generic CL concerns (see also comment about new package above), as this would simplify unit tests and we already have decent e2e test framework.\n\n\u003d\u003d\u003e So, how about this instead:\n\n\n\nswitch res, err :\u003d checkPermissions(...);{\ncase err !\u003d nil:\n  return nil, err \ncase !res.OK():\n   rs.LogEntries \u003d append(rs.LogEntries, res.LogEntry())\n   // TODO(crbug/1268574): enqueue long op to cancel triggers.\ndefault:\n  rs.LogInfo(\"permission check\", \"OK\")\n}\n\n\nfunc checkPermissions(...) (*PermissionsCheckResult, error){\n  for cl :\u003d range cls {\n    if cl.Details.GetGerrit() !\u003d nil { panic(\"only Gerrit is supported\") }\n  }\n  return gerritcqability.Check(...)\n}\n\n\n// NOTE: the type exists only to define 3 helpers\n// for readability/ease of use. tandrii@ is not sure if it\u0027s a good idea,\n// maybe we should just use raw proto everywhere.\ntype PermissionsCheckResult struct {\n  eventpb.PermissionsCheck\n}\nfunc (p ..)OK() bool {...}\nfunc (p ..)RecordCLError(clindex, ) {...}\nfunc (p ..)LogEntry() *run.LogEntry {...}\n\n\nand PermissionsCheckResult similar to SubmissionResult\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/eventpb/submission.proto\n\n\nand we define new LogEntry kind here\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/storage.proto;l\u003d165;drc\u003db69fde9e0c4480842e3b68ca30bc99d8cfb2bef4",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ea69b9_2488da61",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T22:38:05Z",
+      "side": 1,
+      "message": "Yes, though I think code right here shouldn\u0027t care about it being a long op. It should be something like existing impl.endRun helper, which in turn does whatever is necessary\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/common.go;l\u003d45;drc\u003d2e068b33b927111437852b2fabe5181e52d4f1aa\n\n(I guess we should wait for Yiwei\u0027s long-op-ization of trigger cancellation to land)",
+      "range": {
+        "startLine": 91,
+        "startChar": 26,
+        "endLine": 91,
+        "endChar": 42
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29bf5181_2e2242a5",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T22:38:05Z",
+      "side": 1,
+      "message": "fwiw, it\u0027s not strictly necessary because we log entire stack trace, which would contain the checkGerritCQAbility (this is why it\u0027s important to capture stack of the error as early as possible with either errors.Reason or errors.New or errors.Annotate)",
+      "range": {
+        "startLine": 93,
+        "startChar": 21,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
