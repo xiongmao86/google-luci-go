@@ -22,6 +22,10 @@ import (
 	"go.chromium.org/luci/common/sync/dispatcher/buffer"
 )
 
+// ClockTag tags the clock that is used for waiting for the next batch
+// due to buffer timeout or qps limit.
+const ClockTag = "coordinator"
+
 // Channel holds a chan which you can push individual work items to.
 type Channel struct {
 	// C is an unbuffered channel which you can push single work items into.
@@ -134,7 +138,7 @@ func NewChannel(ctx context.Context, opts *Options, send SendFn) (Channel, error
 
 		resultCh: make(chan workerResult),
 
-		timer: clock.NewTimer(clock.Tag(ctx, "coordinator")),
+		timer: clock.NewTimer(clock.Tag(ctx, ClockTag)),
 	}
 
 	go cstate.run(ctx, send)
