@@ -16,6 +16,217 @@
       "message": "PTAL, thanks",
       "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097df1b6_49b98347",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T06:12:13Z",
+      "side": 1,
+      "message": "I think this is the same as +?",
+      "range": {
+        "startLine": 50,
+        "startChar": 48,
+        "endLine": 50,
+        "endChar": 52
+      },
+      "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47080645_a91c3d13",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T06:12:13Z",
+      "side": 1,
+      "message": "note: swarming_tags are not emitted by lucicfg",
+      "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f8af3c_8c153b7e",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T06:12:13Z",
+      "side": 1,
+      "message": "I would just use json.Valid (https://pkg.go.dev/encoding/json#Valid) and assert that Properties[0] is \"{\" (i.e. a JSON object).",
+      "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf34924c_22236529",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T06:12:13Z",
+      "side": 1,
+      "message": "Maybe:\n\n  mixins: deprecated (use go/lucicfg)\n\nMight be a bit more to the point?",
+      "range": {
+        "startLine": 246,
+        "startChar": 14,
+        "endLine": 246,
+        "endChar": 43
+      },
+      "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "460ca550_4be1575e",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T06:12:13Z",
+      "side": 1,
+      "message": "I can\u0027t wait to drop this...",
+      "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20df039b_d6bbdeca",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T06:12:13Z",
+      "side": 1,
+      "message": "use encoding/json here too",
+      "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e5f55a_8596ec76",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T06:12:13Z",
+      "side": 1,
+      "message": "I think you can just use json.Valid(v) here?",
+      "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81d861e_df4ec4bd",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T06:12:13Z",
+      "side": 1,
+      "message": "I would just\n\n  expirations :\u003d make(map[int64]bool)\n\n(or int32, or whatever integer type expiration is... I didn\u0027t look). Then:\n\n  expirations[expiration] \u003d true\n  if len(expirations) \u003e 6 { ... }\n\nTechnically, map[int64]struct{} is more efficient for large sets (e.g. https://itnext.io/set-in-go-map-bool-and-map-struct-performance-comparison-5315b4b107b) but it\u0027s more cumbersome to use.\n\n  expirations[expiration] \u003d struct{}{}  // to include expiration in the set",
+      "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc7f5ae_9050dca7",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T06:12:13Z",
+      "side": 1,
+      "message": "I would pull this into the a module level constant:\n\n   const maximumExpiration \u003d 21*(24*time.Hour)\n\nAnd then:\n\n   case expiration \u003c 0 || expiration \u003e maximumExpiration/time.Second:\n      ctx.Errorf(\"... %s\")\n\nNote that time.Duration is nanoseconds as an int64, so division here will be precise. The error would render as:\n\n   ... 504h0m0s\n\nWhich is a bit more precise than 21 days (due to things like timezones/daylight savings)",
+      "range": {
+        "startLine": 320,
+        "startChar": 39,
+        "endLine": 320,
+        "endChar": 50
+      },
+      "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68dd2057_bff1c5e9",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T06:12:13Z",
+      "side": 1,
+      "message": "same comment re: map[int64] above",
+      "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96f4e9b_a7dfc264",
+        "filename": "buildbucket/appengine/internal/config/project_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-16T06:12:13Z",
+      "side": 1,
+      "message": "I\u0027m surprised that this parses; In python we had a hack to enable \u0027heredoc\u0027 style multi-line strings (which isn\u0027t used by lucicfg, so we can get rid of it, though we haven\u0027t done that in python yet that I know of). I guess the Go textpb parser can do multi-line strings this way?",
+      "range": {
+        "startLine": 285,
+        "startChar": 9,
+        "endLine": 285,
+        "endChar": 71
+      },
+      "revId": "193d260e4360f55e00d17743181f1b4f5cbe3f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
