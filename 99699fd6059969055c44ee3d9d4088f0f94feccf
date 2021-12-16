@@ -22,6 +22,30 @@
       },
       "revId": "99699fd6059969055c44ee3d9d4088f0f94feccf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbdec75c_ecbd3fde",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-16T22:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21be5a54_f3c789a5",
+      "range": {
+        "startLine": 156,
+        "startChar": 35,
+        "endLine": 156,
+        "endChar": 69
+      },
+      "revId": "99699fd6059969055c44ee3d9d4088f0f94feccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
