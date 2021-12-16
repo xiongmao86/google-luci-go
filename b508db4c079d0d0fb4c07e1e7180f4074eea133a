@@ -63,6 +63,30 @@
       },
       "revId": "b508db4c079d0d0fb4c07e1e7180f4074eea133a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec4dde9_c185f1b4",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-16T19:37:17Z",
+      "side": 1,
+      "message": "\u003e If there are use cases to issue a search query across multiple projects, they should specify the list. \n\nI couldn\u0027t come up with any use case for that. neither does the use case for global search. But imo, if there is a need to query across multiple projects,\n  1. the number of the project should be relatively small. Therefore, it might be better off for users to fire multiple query in parallel at client side. \n  2. implementation is much harder then supporting one project and projectless query because CV needs to satisfy page size.\n  \nTherefore, I think singular project is better at least in v0 version. Now, open question is, should we always require project to be non-empty here. I personally think we can do that in v0 and even in v1. It\u0027s easy for us to support projectless query later once we identify need.",
+      "parentUuid": "df5c192f_5e0f71e7",
+      "range": {
+        "startLine": 79,
+        "startChar": 39,
+        "endLine": 79,
+        "endChar": 40
+      },
+      "revId": "b508db4c079d0d0fb4c07e1e7180f4074eea133a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
