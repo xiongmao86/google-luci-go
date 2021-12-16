@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7cb4b97_01d51529",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-16T04:56:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f0542fa_270afd3f",
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "335e31c7_3d947e7a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5caf8089_fdfef625",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-16T04:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "335e31c7_3d947e7a",
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29b5f78d_4a6e2a87",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-12-14T14:41:01Z",
       "side": 1,
       "message": "👍 for comment, but is it always so?\n\nI suspect in practice it is so, but I\u0027d go defensive here and support both numeric and str cases",
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c39b5f_dcd92fb1",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-16T04:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29b5f78d_4a6e2a87",
       "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed570c01_282f5336",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-16T04:56:47Z",
+      "side": 1,
+      "message": "Good point! Done.",
+      "parentUuid": "8c839c89_7b967166",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eed0bff_8f12a85e",
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d8932e_bce7ccc1",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-16T04:56:47Z",
+      "side": 1,
+      "message": "oh. Sorry about that. At this point I think I will write a presubmit, or a tricium check. It\u0027s just too easy to let the vscode go plugin autofill the imports (it does a good job once the blocks are broken down)",
+      "parentUuid": "6eed0bff_8f12a85e",
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20218a33_c39a8f3d",
@@ -105,6 +201,30 @@
       "writtenOn": "2021-12-14T14:41:01Z",
       "side": 1,
       "message": "nit: \"Reuse in full runs only\"\n\nie the important thing isn\u0027t that this build was triggered by a FULL RUN (in fact, it might have been triggered by anything), but that the build can\u0027t be re-used in the future for e.g. Dry Runs.",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4366239a_57d614bf",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-16T04:56:47Z",
+      "side": 1,
+      "message": "They are now both under a \"Allows reuse\" convey block. ITOK?",
+      "parentUuid": "20218a33_c39a8f3d",
       "range": {
         "startLine": 32,
         "startChar": 10,
@@ -138,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "111d3de6_387779cf",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-16T04:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84b6acd3_ee8c13aa",
+      "range": {
+        "startLine": 33,
+        "startChar": 57,
+        "endLine": 33,
+        "endChar": 76
+      },
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28e3d1dd_15c837dc",
@@ -155,6 +299,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52261894_3d98ec55",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-16T04:56:47Z",
+      "side": 1,
+      "message": "Yep, I\u0027ve put in legacy/modern/conflict for this and the \"do not retry\" blocks (manually edited the build json files)",
+      "parentUuid": "28e3d1dd_15c837dc",
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de56ddca_53bc1a2c",
@@ -168,6 +330,24 @@
       "writtenOn": "2021-12-14T14:41:01Z",
       "side": 1,
       "message": "same, i think there are 2 ways to do this",
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b48f9d2f_90b67dcb",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-16T04:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de56ddca_53bc1a2c",
       "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -209,6 +389,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d3d2c03_7faefd8d",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-16T04:56:47Z",
+      "side": 1,
+      "message": "Great idea, done. PTAL, note that I don\u0027t know how \"run inside luci-auth context\" would work. Do we have to register login, logout, etc. subcommands?, if so that\u0027d be weird since we are running inside a test. I left it with optionalLogin auth mode, though it seems doesn\u0027t pick up the credentials of e.g. a previous \"luci-auth login\" flow. (AFAICT) Perhaps testing or convey strip stuff from the environment for the purposes of the test?",
+      "parentUuid": "0dd76f0e_b4aee990",
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce48c0db_7aa2e354",
         "filename": "cv/internal/tryjob/buildbucket/updater.go",
         "patchSetId": 1
@@ -220,6 +418,24 @@
       "writtenOn": "2021-12-14T14:41:01Z",
       "side": 1,
       "message": "not used in this file",
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6688e48_c26a44a6",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-16T04:56:47Z",
+      "side": 1,
+      "message": "good catch. Moved it.",
+      "parentUuid": "ce48c0db_7aa2e354",
       "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -237,6 +453,30 @@
       "writtenOn": "2021-12-14T14:41:01Z",
       "side": 1,
       "message": "MAJOR: if a user-controlled recipe misbehaves and e.g. emits \"do_not_retry\u003d123123\",\nCV must continue operating normally.\n\nRight now, this will effectively cause a hard failure to update the tryjob.\n\nInstead, we should:\n  * at min, log the error \u0026\u0026 set tryjob result to whatever makes sense\n  * better is to record the error somewhere in tryjob.Result proto (perhaps new proto field?) and avoid hard-failing the Tryjob update task.\n    -\u003e this is also where Bonus of using validation context comes from, I think it can actually emit a slice of protos already\n  * best: display the problem in UI when displaying a finished Tryjob for a Run\n  \nI guess this CL should go for min level, and I suggest a follow up CL with a new proto field. As for UI -- P3 😊",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 2
+      },
+      "revId": "900181dad7455ae6c2edfb91ed43d6575f571e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20299a1d_afcca039",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-16T04:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b503596_a6c12c00",
       "range": {
         "startLine": 95,
         "startChar": 0,
