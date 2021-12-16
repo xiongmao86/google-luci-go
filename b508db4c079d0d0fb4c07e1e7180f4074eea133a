@@ -39,6 +39,30 @@
       },
       "revId": "b508db4c079d0d0fb4c07e1e7180f4074eea133a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df5c192f_5e0f71e7",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-16T19:05:12Z",
+      "side": 1,
+      "message": "WDYT of \"repeated string projects\", and disallowing empty value in this field?\n\nI am not sure what\u0027s the use case to issue a global search run. Omitting a field value is easy to happen intentionally or unintentionally. Allowing empty value in this field may effectively encourage users to abuse this API.\n\nIf there are use cases to issue a search query across multiple projects, they should specify the list. A user shouldn\u0027t have to issue a search query for a project of which name is unknown.",
+      "parentUuid": "50fc3ecc_5a1a3046",
+      "range": {
+        "startLine": 79,
+        "startChar": 39,
+        "endLine": 79,
+        "endChar": 40
+      },
+      "revId": "b508db4c079d0d0fb4c07e1e7180f4074eea133a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
