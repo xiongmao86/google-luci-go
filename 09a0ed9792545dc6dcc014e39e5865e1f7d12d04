@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3e87eb_c5b890e8",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-16T02:40:33Z",
+      "side": 1,
+      "message": "Done. Will also update proto doc in another CL.",
+      "parentUuid": "c1c1cfe2_f4867d31",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "09a0ed9792545dc6dcc014e39e5865e1f7d12d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faefc0b8_1b605b28",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d76dff3_25463598",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-16T02:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faefc0b8_1b605b28",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 50
+      },
+      "revId": "09a0ed9792545dc6dcc014e39e5865e1f7d12d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1ac814e_f852dcbe",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-12-15T19:33:19Z",
       "side": 1,
       "message": "nit: this things are usually inside the functions and used with defer, so there\u0027s no change to forget to call Exit when returning:\n\n  func validateProjectSwarming(...) {\n    ctx.Enter(\"swarming\")\n    defer ctx.Exit()\n    \n    ...\n  }",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "09a0ed9792545dc6dcc014e39e5865e1f7d12d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bdb69fa_6dd747b0",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-16T02:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1ac814e_f852dcbe",
       "range": {
         "startLine": 100,
         "startChar": 3,
