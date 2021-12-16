@@ -40,6 +40,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
+	"go.chromium.org/luci/common/sync/dispatcher"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/common/tsmon/store"
@@ -463,6 +464,7 @@ func (t *Test) setUpTestClock(ctx context.Context) context.Context {
 	moveIf := stringset.NewFromSlice(
 		// Used by tqtesting to wait until ETA of the next task.
 		tqtesting.ClockTag,
+		dispatcher.ClockTag,
 	)
 	ignoreIf := stringset.NewFromSlice(
 		// Used in clock.WithTimeout(ctx) | clock.WithDeadline(ctx).
