@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb324fd9_55885981",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-16T21:48:16Z",
+      "side": 1,
+      "message": "nit: seeing misuse of BB search before, I\u0027d add here:\n\n... these changes, but Run may also have other changes.",
+      "range": {
+        "startLine": 82,
+        "startChar": 47,
+        "endLine": 82,
+        "endChar": 48
+      },
+      "revId": "ffaf780a933f44b177343e6aa8f79a432d567600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
