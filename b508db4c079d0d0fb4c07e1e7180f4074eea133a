@@ -87,6 +87,30 @@
       },
       "revId": "b508db4c079d0d0fb4c07e1e7180f4074eea133a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b82177f_3248bfc9",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-16T19:50:44Z",
+      "side": 1,
+      "message": "\u003e\u003e Therefore, it might be better off for users to fire multiple query in parallel at client side. \n+1. You are right. Let\u0027s keep this a singular field and disallow omitting this field.",
+      "parentUuid": "0ec4dde9_c185f1b4",
+      "range": {
+        "startLine": 79,
+        "startChar": 39,
+        "endLine": 79,
+        "endChar": 40
+      },
+      "revId": "b508db4c079d0d0fb4c07e1e7180f4074eea133a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
