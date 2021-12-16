@@ -281,7 +281,7 @@ func logTypeString(rle *run.LogEntry) string {
 	case *run.LogEntry_ClSubmitted:
 		return "CL Submission"
 	case *run.LogEntry_RunEnded_:
-		return "CV Finished Work on this Run"
+		return "LUCI CV Finished Work on this Run"
 	default:
 		return fmt.Sprintf("FIXME: Unknown Kind of LogEntry %T", v)
 	}

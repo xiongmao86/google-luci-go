@@ -24,7 +24,7 @@ import (
 
 // OnRunStarted generates a starting message for humans.
 func OnRunStarted(mode run.Mode) string {
-	const body = "CV is trying the patch."
+	const body = "LUCI CV is trying the patch."
 	switch mode {
 	case run.QuickDryRun:
 		return "Quick dry run: " + body

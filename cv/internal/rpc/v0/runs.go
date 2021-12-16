@@ -27,6 +27,7 @@ import (
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
 	"go.chromium.org/luci/cv/internal/acls"
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/rpc/pagination"
 	"go.chromium.org/luci/cv/internal/rpc/versioning"
 	"go.chromium.org/luci/cv/internal/run"
 )
@@ -148,4 +149,99 @@ func toInternalRunID(id string) (common.RunID, error) {
 		return "", appstatus.Errorf(codes.InvalidArgument, err.Error())
 	}
 	return internalID, nil
+}
+
+// SearchRuns implements
+func (_ *RunsServer) SearchRuns(ctx context.Context, req *apiv0pb.SearchRunsRequest) (resp *apiv0pb.SearchRunsResponse, err error) {
+	defer func() { err = appstatus.GRPCifyAndLog(ctx, err) }()
+	if err = checkAllowed(ctx, "SearchRuns"); err != nil {
+		return
+	}
+	if req.PageSize, err = pagination.ValidatePageSize(req, 32, 128); err != nil {
+		return nil, err
+	}
+	var pt *run.PageToken
+	if s := req.GetPageToken(); s != "" {
+		pt = &run.PageToken{}
+		if err := pagination.DecryptPageToken(ctx, req.GetPageToken(), pt); err != nil {
+			return nil, err
+		}
+	}
+
+	// Compute potentially interesting Run keys using the most efficient query.
+	pred := req.GetPredicate()
+	if pred == nil {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "Predicate is required")
+	}
+	if pred.GetProject() == "" {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "Project is required")
+	}
+	var runKeys []*datastore.Key
+	var cl *changelist.CL
+	switch {
+	case pred.GerritChanges == nil:
+		cl, runKeys, err = searchRunsByGerritChanges(ctx, req, pt)
+	default:
+		runKeys, err = searchRunsByOnlyProject(ctx, req, pt)
+	}
+	if err != nil {
+		return nil, err
+	}
+
+	// Fetch individual runs in parallel and apply final filtering.
+	shouldSkip := func(r *run.Run) bool {
+		if pred.GetProject() != r.ID.LUCIProject() {
+			return true
+		}
+		if req.GetCl() != nil && !r.CLs.Contains(cl.ID) {
+			return true
+		}
+		return false
+	}
+	runs := make([]*adminpb.GetRunResponse, len(runKeys))
+	errs := parallel.WorkPool(min(len(runKeys), 16), func(work chan<- func() error) {
+		for i, key := range runKeys {
+			i, key := i, key
+			work <- func() (err error) {
+				runs[i], err = loadRunAndEvents(ctx, common.RunID(key.StringID()), shouldSkip)
+				return
+			}
+		}
+	})
+	if errs != nil {
+		return nil, common.MostSevereError(errs)
+	}
+
+	resp = &adminpb.RunsResponse{}
+
+	// Remove nil Runs, which were skipped above.
+	resp.Runs = runs[:0]
+	for _, r := range runs {
+		if r != nil {
+			resp.Runs = append(resp.Runs, r)
+		}
+	}
+
+	if l := len(runKeys); int32(l) == req.GetPageSize() {
+		resp.NextPageToken, err = pagination.EncryptPageToken(ctx, &run.PageToken{Run: runKeys[l-1].StringID()})
+		if err != nil {
+			return nil, err
+		}
+	}
+	return resp, nil
+}
+
+// searchRunsByCL returns Run IDs as Datastore keys.
+func searchRunsByCL(ctx context.Context, req *apiv0pb.SearchRunsRequest, pt *run.PageToken) (*changelist.CL, []*datastore.Key, error) {
+	cl, err := loadCL(ctx, req.GetCl())
+	if err != nil {
+		return nil, nil, err
+	}
+	qb := run.CLQueryBuilder{
+		CLID:    cl.ID,
+		Limit:   req.GetPageSize(),
+		Project: req.GetPredicate().GetProject(),
+	}.PageToken(pt)
+	runKeys, err := qb.GetAllRunKeys(ctx)
+	return cl, runKeys, err
 }
