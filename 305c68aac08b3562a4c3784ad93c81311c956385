@@ -33,6 +33,24 @@
       "message": "this cast isn\u0027t really right; try\n\n   time.Second * expiration \u003e maximumExpiration\n\ninstead",
       "revId": "305c68aac08b3562a4c3784ad93c81311c956385",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e14c8a_29d8d921",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-12-17T02:09:12Z",
+      "side": 1,
+      "message": "it says `mismatched types Duration and int64`. We need to cast int to duration type. I think something like `3 * time.Second` works because it\u0027s an integer literal.",
+      "parentUuid": "3718879f_14231c58",
+      "revId": "305c68aac08b3562a4c3784ad93c81311c956385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
