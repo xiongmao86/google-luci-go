@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4120a0ab_73d1b1ea",
+        "filename": "cv/internal/common/lease/lease.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-17T00:17:02Z",
+      "side": 1,
+      "message": "I think we should remove this check entirely.",
+      "revId": "9c4f101e3fe57f542eac9ef7e59fb58991e364cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb08451c_c8927fdc",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-17T00:17:02Z",
+      "side": 1,
+      "message": "stinky, for sure :)",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 7
+      },
+      "revId": "9c4f101e3fe57f542eac9ef7e59fb58991e364cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
