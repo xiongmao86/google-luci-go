@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa94602_d7a47c73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-17T00:01:59Z",
+      "side": 1,
+      "message": "Please elaborate on this change a bit more here; Specifically what this will be used for, and why it\u0027s necessary.",
+      "revId": "181390bac1f1bcbe53fc313a9d08d25ddcf68c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f09722_200a6a4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-17T00:01:59Z",
+      "side": 1,
+      "message": "+others, could you think about this a bit, too?\n\nThe idea is that some machines would pre-provision a setuid binary which could be used to sandbox the user executable (recipe, etc.), and that the builders which need this functionality would set this wrapper in the builder\u0027s configuration.\n\nThe alternative suggested would be to give bbagent a deep knowledge of sandboxing technology.\n\nMy feeling is that while we might (maybe?) want to have bbagent get a deeper knowledge of this, it\u0027s challenging to get right, and iterating on it will be more difficult than necessary. Doing it as a wrapper script would allow quick iteration while not adding behaviors or promises to the Buildbucket/bbagent API that we can\u0027t guarantee will stay constant.\n\nWDYT?",
+      "revId": "181390bac1f1bcbe53fc313a9d08d25ddcf68c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "925a538c_2eaab400",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-17T00:01:59Z",
+      "side": 1,
+      "message": "there\u0027s some funky wrapping going on here... note that Go and proto files don\u0027t have an 80 column hard-cap.",
+      "revId": "181390bac1f1bcbe53fc313a9d08d25ddcf68c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98954de0_f6e1a9f3",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-17T00:01:59Z",
+      "side": 1,
+      "message": "though, note, currently user-supplied packages of this nature are not allowed in Buildbucket, so maybe drop this bit.",
+      "range": {
+        "startLine": 124,
+        "startChar": 62,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "181390bac1f1bcbe53fc313a9d08d25ddcf68c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
