@@ -17,10 +17,12 @@ package lease
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/luci/cv/internal/common"
 )
@@ -39,7 +41,8 @@ func MakeCLResourceID(clid common.CLID) ResourceID {
 //  * best-effort lease cancelation func,
 //  * and an error, if any.
 func ApplyOnCL(ctx context.Context, clid common.CLID, duration time.Duration, requester string) (context.Context, func(), error) {
-	leaseExpireTime := clock.Now(ctx).Add(duration)
+	now := clock.Now(ctx)
+	leaseExpireTime := now.Add(duration)
 	if d, ok := ctx.Deadline(); ok && d.Before(leaseExpireTime) {
 		leaseExpireTime = d // Honor the deadline imposed by context
 	}
@@ -50,6 +53,9 @@ func ApplyOnCL(ctx context.Context, clid common.CLID, duration time.Duration, re
 		ExpireTime: leaseExpireTime,
 	})
 	if err != nil {
+		if strings.Contains(err.Error(), "ExpireTime") {
+			logging.Warningf(ctx, "WTF: dur %s\nnow was: %s\nexp tim: %s\nError: %s", duration, now.UTC(), leaseExpireTime.UTC(), err)
+		}
 		return nil, nil, err
 	}
 

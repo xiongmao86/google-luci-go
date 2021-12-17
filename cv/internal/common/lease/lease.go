@@ -63,7 +63,7 @@ type Application struct {
 }
 
 func (a *Application) validate(ctx context.Context) error {
-	switch now := clock.Now(ctx); {
+	switch now := clock.Now(ctx).UTC(); {
 	case a == nil:
 		return errors.Reason("nil lease application").Err()
 	case !a.ResourceID.isValid():
@@ -71,7 +71,8 @@ func (a *Application) validate(ctx context.Context) error {
 	case a.Holder == "":
 		return errors.Reason("empty lease Holder").Err()
 	case now.After(a.ExpireTime.Truncate(time.Millisecond)):
-		return errors.Reason("expect ExpireTime: %s larger than now: %s", a.ExpireTime.Truncate(time.Millisecond), now).Err()
+		// HM, this check is indeed racy.
+		// return errors.Reason("expect ExpireTime: %s larger than now: %s", a.ExpireTime.Truncate(time.Millisecond), now).Err()
 	}
 	return nil
 }

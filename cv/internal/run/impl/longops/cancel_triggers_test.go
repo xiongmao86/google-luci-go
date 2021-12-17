@@ -20,9 +20,12 @@ import (
 	"testing"
 	"time"
 
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/logging"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/gae/service/datastore"
 
@@ -43,7 +46,7 @@ import (
 func TestCancelTriggers(t *testing.T) {
 	t.Parallel()
 
-	Convey("CancelTriggers works", t, func() {
+	FocusConvey("CancelTriggers works", t, func() {
 		ct := cvtesting.Test{}
 		ctx, cancel := ct.SetUp()
 		defer cancel()
@@ -180,7 +183,7 @@ func TestCancelTriggers(t *testing.T) {
 		testHappyPath("serial", 4, 1)
 		testHappyPath("concurrent", 80, 8)
 
-		Convey("Retry on alreadyInLease failure", func() {
+		FocusConvey("Retry on alreadyInLease failure", func() {
 			// Creating changes from 1 to `clCount`, lease the CL if change number
 			// is odd with lease duration == change number * time.Minute
 			clCount := 10
@@ -194,12 +197,21 @@ func TestCancelTriggers(t *testing.T) {
 					_, _, err := lease.ApplyOnCL(ctx, clid, time.Duration(changeNum)*time.Minute, "FooBar")
 					So(err, ShouldBeNil)
 				}
+				for _, ci := range cis {
+					ci := ci
+					ct.GFake.MutateChange(gHost, int(ci.GetNumber()), func(c *gf.Change) {
+						c.ACLs = func(op gf.Operation, luciProject string) *status.Status {
+							logging.Warningf(ctx, "bumping by 2 mins on %d %s", ci.GetNumber(), op)
+							ct.Clock.Add(2 * time.Minute)
+							return status.New(codes.OK, "")
+						}
+					})
+				}
 			}
 			startTime := clock.Now(ctx)
 			op := makeOp(r)
-			// limit concurrency so that the clock won't be moved when 1 batch is
-			// getting processed.
-			op.CancelConcurrency = 1
+			op.CancelConcurrency = clCount
+			logging.Debugf(ctx, "=====")
 			res, err := op.Do(ctx)
 			So(err, ShouldBeNil)
 			So(res.GetStatus(), ShouldEqual, eventpb.LongOpCompleted_SUCCEEDED)
