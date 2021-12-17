@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6f47a3_9e20ff6d",
+        "filename": "common/sync/dispatcher/channel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-17T00:22:28Z",
+      "side": 1,
+      "message": "lol, this is like ~4th time we are adding this.\n\nRobbie\u0027s point before was that don\u0027t test Channe\u0027s time-based impl in tests and just trust it\u0027s correct.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "62e01bfdedf21dd1ba46948b844cce06d77849e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "974c3793_74f8dd6d",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-17T00:22:28Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 10
+      },
+      "revId": "62e01bfdedf21dd1ba46948b844cce06d77849e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193a6530_9be8ab71",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-17T00:22:28Z",
+      "side": 1,
+      "message": "why? ShouldHappenAfter assertion should still hold.",
+      "range": {
+        "startLine": 200,
+        "startChar": 3,
+        "endLine": 201,
+        "endChar": 24
+      },
+      "revId": "62e01bfdedf21dd1ba46948b844cce06d77849e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

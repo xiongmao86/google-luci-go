@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69b2a75f_72834a1a",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-17T00:22:28Z",
+      "side": 1,
+      "message": "Ah, i see.\n\nWell, a CL is refreshed by CV at least once per 30 minutes as well after almost every modification (due to polling). So, having 1 extra refresh should be a major efficiency loss.\nUp to you. I\u0027m OK as is.",
+      "parentUuid": "e8141d2a_8c640b21",
+      "range": {
+        "startLine": 112,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 38
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36af4e64_c5c02ef0",
         "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
         "patchSetId": 7
@@ -893,6 +917,24 @@
       "side": 1,
       "message": "2) is actually very similar to my original approach but doesn\u0027t work because although moving the clock in every batch will make sure lease is expired. However, test will still stuck because it is waiting on the timer inside dispatcher channel (i.e. next retry time).\n\nI just upload a new patchset that auto advance the clock whenever waiting for the timer inside dispatcher channel. That way we don\u0027t even need the hook inside every batch process and kinda simulates what happens at the real time. But I wasn\u0027t sure if it\u0027s the right thing to do so I go with the fast physical clock approach. Let me know if it lgty.",
       "parentUuid": "41e4f5d1_27690a13",
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7646923_60d36a75",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-17T00:22:28Z",
+      "side": 1,
+      "message": "the latest patchset moving time every time dispatcher waits is definitely much better.\n\nHowever, Robbie was previously against exposing clock tag in coordinator, and in all prior cases I agreed with him as I was effectively testing dispatcher.Channel impl which wasn\u0027t strictly necessary.\n\nNow, in this case we are testing our custom retry iterator which integrates with dispatcher.Channel, so it\u0027s a stronger argument for exposing the clock tag.So, I guess add Robbie to review? 😄\n\n\u003d\u003d\n\nThat said, I don\u0027t yet grasp why bumping time every time a batch is executed still leads to stuck dispatcher. Could it be that you\u0027ve tried it with `op.CancelConcurrency \u003d 1` only? I think for this test, we can use op.CancelConcurrency \u003d clCount\n\nUpdate: couldn\u0027t resist, and checked it myself. tl;dr YEP https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3344948",
+      "parentUuid": "10f9dc77_62624a92",
       "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
