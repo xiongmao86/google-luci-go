@@ -77,6 +77,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0056d2d_f8a496b4",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-20T21:54:05Z",
+      "side": 1,
+      "message": "Can be simplified to `case !yes \u0026\u0026 triggerer !\u003d r.Owner:`",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e7efaef_1c1ddc3b",
         "filename": "cv/internal/run/impl/handler/gerrit_cq_ability.go",
         "patchSetId": 5
@@ -93,6 +116,29 @@
         "startChar": 13,
         "endLine": 65,
         "endChar": 32
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380fadb4_ff782e0a",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-20T21:54:05Z",
+      "side": 1,
+      "message": "Is empty list handled correctly?",
+      "range": {
+        "startLine": 65,
+        "startChar": 57,
+        "endLine": 65,
+        "endChar": 88
       },
       "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -134,6 +180,29 @@
       "writtenOn": "2021-12-16T22:38:05Z",
       "side": 1,
       "message": "*minor* it\u0027d be great if we can make these tests more readable/concise, since it\u0027s really important to get this right today and avoid accidental regressions later.\n\nConsider defining helpers like\n\ncfg :\u003d cg.Content.Verifiers.GerritCqAbility\nmustOK :\u003d func() {\n  err :\u003d checkGerritCQAbility(ctx, \u0026cg, \u0026r, rCLs)\n  So(err, ShouldBeNil)\n}\nmustErr :\u003d func() gerritCQAbilityErr {\n  err :\u003d checkGerritCQAbility(ctx, \u0026cg, \u0026r, rCLs)\n  So(isGerritCQAbErr(err), ShouldBeTrue)\n  return err.(gerritCQAbilityErr)\n}\nmustErrFor :\u003d func(cl *run.RunCL, how string) {\n  err :\u003d mustErr()\n  So(err, ShouldErrLike, cl.URL())\n  So(err, ShouldErrLike, how)\n}\nemail :\u003d func (usernameWithAt string) string {return usernameWithAt+\"example.com\"}\nident :\u003d func (usernameWithAt string) string {\"user:\" + email(usernameWithAt)}\nsetOwnedBy :\u003d func (cl*run.RunCL, usernameWithAt string){...}\nsetTriggeredBy :\u003d func (cl*run.RunCL, usernameWithAt string){...}\n\nthen set up auth memberships with something like this s.t. it\u0027s easy to know what groups an email belongs to w/o consulting the setup:\n\ncontributor1@: []\ncontributor2@: []\ndryrunner1@: [\"dryrunners\"]\ndryrunner2@: [\"dryrunners\"]\ncommitter1@example.com: [\"committers\", \"dryrunners\"]\ncommitter2@example.com: [\"committers\", \"dryrunners\"]\n\nand \n\ncfg.COmmittersList \u003d []{\"committers\"}\ncfg.DryRunnersList \u003d []{\"dryrunners\"}\n  \n \n \n \nwhich I hope can lead to this: \n\nConvey(\"Run with one CL\"){\n  setSameOwnerTriggerer :\u003d func(u string)\n   r.Owner \u003d ident(u)\n   setOwnedBy(rcls[0], u)\n   setTriggeredBy(rcls[0], u)\n  }\n  \n  Convey(\"contributors aren\u0027t allowed even to dry run\"){\n    setSameOwnerTriggerer(\"contributor1\")\n    mustErrFor(rcls[0], \"not committer not dry runner\")\n  }\n  Convey(\"dryrunners can dry run only unless CL is LGTMed\"){\n    setSameOwnerTriggerer(\"dryrunner1\")\n    r.mode \u003d DryRun\n    mustOK()\n    r.mode \u003d QuickDryRun\n    mustOK()\n    r.mode \u003d FullRun\n    mustErrFor(rcls[0], \"need lgtm first\")\n    lgtm(rcls[0])\n    mustOK()\n  }\n  ...\n}",
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb2bf06_bc049750",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-20T21:54:05Z",
+      "side": 1,
+      "message": "I\u0027d suggest a different name because 1) this is no longer CQ 2) we may support code review site other than Gerrit in the future 3) GerritCQAbility isn\u0027t that readable imo.\n\nMaybe `canRunProceed`?",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 35
+      },
       "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
