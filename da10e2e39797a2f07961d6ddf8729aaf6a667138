@@ -16,6 +16,75 @@
       "message": "so that the log in timer  callback will show up in the verbose mode.",
       "revId": "da10e2e39797a2f07961d6ddf8729aaf6a667138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0524197b_fce95e0f",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-20T22:39:25Z",
+      "side": 1,
+      "message": "should this be \u0027the triggered cancellation\u0027 ?",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "da10e2e39797a2f07961d6ddf8729aaf6a667138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ef3093_a0a4fda6",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-20T22:39:25Z",
+      "side": 1,
+      "message": "could we name this testOnBatchSend? that way it will be obvious when reading e.g. line 280-282",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "da10e2e39797a2f07961d6ddf8729aaf6a667138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839b1e8a_d0b66c97",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-20T22:39:25Z",
+      "side": 1,
+      "message": "For debugging we could include details about ctxErr e.g. `fmt.Errorf(\"unexpected context error: %#v\", ctxErr)`",
+      "range": {
+        "startLine": 134,
+        "startChar": 9,
+        "endLine": 134,
+        "endChar": 46
+      },
+      "revId": "da10e2e39797a2f07961d6ddf8729aaf6a667138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
