@@ -77,6 +77,15 @@ func (g *Graph) initializeNodes(groups []*model.AuthGroup) {
 			g.membersIndex[memberIdentity] = append(g.membersIndex[memberIdentity], group.ID)
 		}
 	}
+
+	for _, group := range groups {
+		for _, nestedGroup := range group.Nested {
+			if _, ok := g.groups[nestedGroup]; ok {
+				g.groups[group.ID].includes = append(g.groups[group.ID].includes, g.groups[nestedGroup])
+				g.groups[nestedGroup].included = append(g.groups[group.ID].included, g.groups[group.ID])
+			}
+		}
+	}
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////
