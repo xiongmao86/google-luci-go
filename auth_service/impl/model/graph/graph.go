@@ -18,6 +18,7 @@ package graph
 import (
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/auth_service/impl/model"
+	"go.chromium.org/luci/common/errors"
 )
 
 // Graph represents a traversable group graph.
@@ -39,6 +40,16 @@ type groupNode struct {
 
 	includes []*groupNode // groups directly included by this group.
 	included []*groupNode // groups that directly include this group.
+}
+
+// GroupListing contains information used for group lookup for an individual group.
+type GroupListing struct {
+	// Members contains members present in this group.
+	Members []string
+	// Globs that belong to this group.
+	Globs []string
+	// Nested contains what groups are a subgroup of this group.
+	Nested []string
 }
 
 // addNode adds a groupNode to the Graph.
@@ -88,4 +99,19 @@ func NewGraph(groups []*model.AuthGroup) (*Graph, error) {
 	graph.initializeNodes(groups)
 
 	return graph, nil
+}
+
+// ListGroup returns all members,  all globs and all nested groups in a group.
+// The returned lists are unordered.
+func (g *Graph) ListGroup(groupName string) (*GroupListing, error) {
+
+	node, ok := g.groups[groupName]
+	if !ok {
+		return nil, errors.New("Group not present in groups graph.")
+	}
+	return &GroupListing{
+		Members: node.group.Members,
+		Globs:   node.group.Globs,
+		Nested:  node.group.Nested,
+	}, nil
 }
