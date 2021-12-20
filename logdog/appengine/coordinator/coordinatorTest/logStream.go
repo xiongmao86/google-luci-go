@@ -82,7 +82,7 @@ func MakeStream(c context.Context, project, realm string, path types.StreamPath)
 			Prefix:      string(prefix),
 			Name:        string(name),
 			StreamType:  logpb.StreamType_TEXT,
-			ContentType: "application/text",
+			ContentType: "text/plain; charset=utf-8",
 			Timestamp:   timestamppb.New(now),
 		},
 		State: &coordinator.LogStreamState{
