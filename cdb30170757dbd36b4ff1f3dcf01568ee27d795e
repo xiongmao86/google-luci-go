@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affbb79a_535fc844",
+        "filename": "milo/frontend/resultui/src/pages/builders_page/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-20T02:45:57Z",
+      "side": 1,
+      "message": "out of interest, why a repeat here rather than just a map?  Do you expect expensive rendering of the rows?\n\n(no need to change it, just a question)",
+      "revId": "cdb30170757dbd36b4ff1f3dcf01568ee27d795e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
