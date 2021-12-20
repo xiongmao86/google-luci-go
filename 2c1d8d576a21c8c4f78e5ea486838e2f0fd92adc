@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df5e1989_60873458",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-20T21:11:19Z",
+      "side": 1,
+      "message": "\u003e Thus, I\u0027d go with having parsingResult contain a validation.Error as a clearer API than having errors.MultiError and documenting how to examine severity.\n\nsgtm and the reason makes absolute sense to me.",
+      "parentUuid": "42a0cb3d_99d423f4",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "2c1d8d576a21c8c4f78e5ea486838e2f0fd92adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcccb820_e5e674c7",
         "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
         "patchSetId": 2

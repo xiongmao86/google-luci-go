@@ -198,6 +198,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "97cb6d5f_c84d6ee0",
+        "filename": "cv/internal/tryjob/buildbucket/testdata/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-20T21:11:19Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "1737ed32_647945df",
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "12657513_81437ed2",
         "filename": "cv/internal/tryjob/buildbucket/testdata/main.go",
         "patchSetId": 4
