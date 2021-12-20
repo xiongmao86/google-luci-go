@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30bc879_f002dc4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-20T02:25:56Z",
+      "side": 1,
+      "message": "There are 3 empty files in this cl, is this intentional?\n\nnit: also, having the builder pages under the resultui directory seems a bit misleading.",
+      "revId": "5237cd007bfdefd7048f619060880ae844d7b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
