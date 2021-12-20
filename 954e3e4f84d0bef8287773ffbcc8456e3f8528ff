@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f42ccff_ea0fffb6",
+        "filename": "milo/frontend/resultui/src/pages/builders_page/row.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-20T02:54:48Z",
+      "side": 1,
+      "message": "\u0027latest\u0027 is probably better.\n\nBetter still might be for each build to have the build number displayed.  To prevent it looking too busy you would probably need to grey the text a bit though.  Tooltips with extra information on the build might work too.",
+      "range": {
+        "startLine": 137,
+        "startChar": 18,
+        "endLine": 137,
+        "endChar": 24
+      },
+      "revId": "954e3e4f84d0bef8287773ffbcc8456e3f8528ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
