@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f628ef21_5b855de9",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-12-20T22:13:21Z",
+      "side": 1,
+      "message": "Left Nodes public for JSON serialization. Is it okay to expose the Nodes here or should I keep everything private?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "23d5d266bf571b4726240fcc7af78a1ca26e5fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
