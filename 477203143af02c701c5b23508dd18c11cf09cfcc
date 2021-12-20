@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff9f05f_b1501286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-20T22:05:54Z",
+      "side": 1,
+      "message": "The latest patchset(s) make it so that Content-Type will also be adjusted in HTML modes to use the charset from the log data (for text).\n\nWhen adding a test for this, I realized that the previous test asserting content type headers was not actually testing anything, since the header setting code it outside of serve(), which was the function being tested.\n\nI discovered that it was a bit more complicated to test writeOKHeaders or GetHandler, so I opted to just add a small unit test for the new behavior.",
+      "revId": "477203143af02c701c5b23508dd18c11cf09cfcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -84,6 +84,24 @@
       "message": "lets maybe make this more nuanced:\n  * if the logdesc is \"text/plain\", set charset\u003dutf-8\n  * if the logdesc is \"text/plain; charset\u003dXXXX\", set the charset \u003d XXX\n\n(and, really, if the content type is something other than \"text/plain\" maybe we should render an error and refuse to display the log contents...)\n\nThis would allow users to correctly set content-type for their logs, but also upgrades utf-8-in-text/plain-without-a-charset logs to utf-8. Technically such logs are already in an undefined behavior state (text/plain can only contain ASCII), so we might as well swing the undefined behavior in our favor.\n\nA deeper fix will be to adjust the user callsites (read: recipe engine) so that it can correctly set the content type of each log stream. go/luciexe/build already allows setting logstream content types (https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20211214184523-ed136edbc724/luciexe/build#State.Log).",
       "revId": "58dc7f862d532a3fc52a3cf4a69337ff308645ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "835b4c53_828799a4",
+        "filename": "logdog/appengine/coordinator/flex/logs/http.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-20T22:05:54Z",
+      "side": 1,
+      "message": "That makes sense, thanks.",
+      "parentUuid": "4658c8c4_c190dbb1",
+      "revId": "58dc7f862d532a3fc52a3cf4a69337ff308645ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
