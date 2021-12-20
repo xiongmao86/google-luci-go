@@ -151,12 +151,11 @@ func (t *Test) SetUp() (context.Context, func()) {
 		cancelTimed()
 	})
 
-	ctx = t.setUpTestClock(ctx)
 	// TODO(tandrii): make this logger emit testclock-based timestamps.
 	if testing.Verbose() {
 		ctx = logging.SetLevel(gologger.StdConfig.Use(ctx), logging.Debug)
 	}
-
+	ctx = t.setUpTestClock(ctx)
 	ctx = caching.WithEmptyProcessCache(ctx)
 	ctx = SetUpSecrets(ctx)
 
