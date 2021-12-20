@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9094f86_e4225ff9",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-20T20:25:19Z",
+      "side": 1,
+      "message": "Actually, this makes me realize that this workaround might not event work anymore. Previously, if RM task failed permanently due to trigger cancellation, it is okay for us to refresh the CL and RM will be invoked again after a refresh and try cancelling the trigger again.\n\nHowever, in this long op approach, if the long op fails, it fails the run. Then even if we trigger a refresh, the long op will never try to cancel again. Therefore, I guess I need some kind of synchronized refresh here. I\u0027ll think more about this and upload a new CL for that. For now, I will take out these functionalities.",
+      "parentUuid": "69b2a75f_72834a1a",
+      "range": {
+        "startLine": 112,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 38
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36af4e64_c5c02ef0",
         "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
         "patchSetId": 7
@@ -935,6 +959,24 @@
       "side": 1,
       "message": "the latest patchset moving time every time dispatcher waits is definitely much better.\n\nHowever, Robbie was previously against exposing clock tag in coordinator, and in all prior cases I agreed with him as I was effectively testing dispatcher.Channel impl which wasn\u0027t strictly necessary.\n\nNow, in this case we are testing our custom retry iterator which integrates with dispatcher.Channel, so it\u0027s a stronger argument for exposing the clock tag.So, I guess add Robbie to review? 😄\n\n\u003d\u003d\n\nThat said, I don\u0027t yet grasp why bumping time every time a batch is executed still leads to stuck dispatcher. Could it be that you\u0027ve tried it with `op.CancelConcurrency \u003d 1` only? I think for this test, we can use op.CancelConcurrency \u003d clCount\n\nUpdate: couldn\u0027t resist, and checked it myself. tl;dr YEP https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3344948",
       "parentUuid": "10f9dc77_62624a92",
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc70474_122f599a",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-20T20:25:19Z",
+      "side": 1,
+      "message": "Ah... now I realized the test getting stuck is \"Doesn\u0027t obey long op cancellation\". In the previous PS, it is only cancelling one CL with lease so that nothing is moving the clock for it. I didn\u0027t use the FocusConvey so that I mistakenly thought it was this test that got stucked.\n\nChanged to the approached you suggested but not hacking gf.acl. Also, removed the unnecessary lease in \"Doesn\u0027t obey long op cancellation\" test.\n\nThanks for trying this out !!",
+      "parentUuid": "f7646923_60d36a75",
       "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

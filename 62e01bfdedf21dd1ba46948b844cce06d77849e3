@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65e5e0a_f23b6450",
+        "filename": "common/sync/dispatcher/channel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-20T20:25:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f6f47a3_9e20ff6d",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "62e01bfdedf21dd1ba46948b844cce06d77849e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "974c3793_74f8dd6d",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5adf5f33_416cb18c",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-20T20:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "974c3793_74f8dd6d",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 10
+      },
+      "revId": "62e01bfdedf21dd1ba46948b844cce06d77849e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "193a6530_9be8ab71",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-12-17T00:22:28Z",
       "side": 1,
       "message": "why? ShouldHappenAfter assertion should still hold.",
+      "range": {
+        "startLine": 200,
+        "startChar": 3,
+        "endLine": 201,
+        "endChar": 24
+      },
+      "revId": "62e01bfdedf21dd1ba46948b844cce06d77849e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e61b53a_2dea23e4",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-20T20:25:19Z",
+      "side": 1,
+      "message": "This is the workaround for the check you mentioned here: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3344948/comment/4120a0ab_73d1b1ea/\n\nBut removing the check allows us to test concurrency.",
+      "parentUuid": "193a6530_9be8ab71",
       "range": {
         "startLine": 200,
         "startChar": 3,
