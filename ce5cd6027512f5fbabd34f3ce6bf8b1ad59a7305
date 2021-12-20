@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7099899b_a8265657",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2021-12-20T22:44:08Z",
+      "side": 1,
+      "message": "This part I added in the case that somehow the subgraph was generated without using addNode() then it would check that there wasn\u0027t a nil assignment. Since I do the initialization of the Edges for a node when I add the node in line 76.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "ce5cd6027512f5fbabd34f3ce6bf8b1ad59a7305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
