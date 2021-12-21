@@ -1,6 +1,75 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93b410e_a8adfbb2",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-21T04:24:32Z",
+      "side": 1,
+      "message": "I may ask you to change this to `map[identity.Identity]*groupNode` in future CLs if I notice code like\n\n  for _, name :\u003d range g.membersIndex[ident] {\n    group :\u003d g.groups[name]\n    // do something with `group`\n  }\n  \nSame for globsIndex. Having values be group names just introduces one extra indirection through g.groups. \n\nBy using *group in data structures we add some overhead when building the graph, but speed up all subsequent queries by removing map look ups there:\n\n  for _, group :\u003d range g.membersIndex[ident] {\n    // do something with `group`\n  }\n\nPresumably there will be many queries per instance of the graph (since we\u0027ll be caching the graph in memory between requests), so the tradeoff is worthwhile.",
+      "range": {
+        "startLine": 31,
+        "startChar": 14,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "961eb658a352225ae40257f225466364d7596da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94dce87_dbad729c",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-21T04:24:32Z",
+      "side": 1,
+      "message": "these are not populated, might just as well remove them and add in future CLs where they are needed (but better to populate them here, since this CL is very small otherwise)",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 66
+      },
+      "revId": "961eb658a352225ae40257f225466364d7596da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc3e813_a5c612f4",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-21T04:24:32Z",
+      "side": 1,
+      "message": "in Go there\u0027s almost never a need to allocate empty slices with 0 capacity, because `nil` value already represents an empty slice with 0 capacity. So this should just be\n\n  g.groups[group.ID] \u003d \u0026groupNode{group: group}\n  \n(and considering that addNode is one line now, and it is called exactly once, it doesn\u0027t need to be a method, just do g.groups[...] \u003d ... assignment directly).\n\nNote that with maps it is different. Adding things to a slice happens via `append` which takes a slice (perhaps `nil`) as input and generally returns *a different* slice. So append(nil, 123) would return something non-nil.\n\nBut adding things to a map always mutates it in-place. So while `nil` also represent empty 0-capacity maps when reading, one can\u0027t just add stuff into them:\n\n  var m map[string]int\n  val, ok :\u003d m[\"123\"]  # works, returns 0, false\n  m[\"123\"] \u003d 123  # panics with nil-pointer error\n  \nSo explicitly allocating empty maps does make sense if one plans to add stuff to them later.",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "961eb658a352225ae40257f225466364d7596da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6db9a03_9e329e21",
@@ -19,6 +88,191 @@
         "startChar": 16,
         "endLine": 55,
         "endChar": 31
+      },
+      "revId": "961eb658a352225ae40257f225466364d7596da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d05243_053eb076",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-21T04:24:32Z",
+      "side": 1,
+      "message": "initializeNodes is fine\nalso doesn\u0027t matter very much for private methods (another reason to make as few things public as necessary... Once a thing is public, it has callers/users in another packages and changing/renaming it becomes more painful).",
+      "parentUuid": "f6db9a03_9e329e21",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "961eb658a352225ae40257f225466364d7596da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5366368_4e118acf",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-21T04:24:32Z",
+      "side": 1,
+      "message": "we know the future size of the map and can preallocate its capacity:\n\n  g.groups \u003d make(map[string]*groupNode, len(groups))\n  \nIt makes code run faster and reduces pressure on garbage collection, since we otherwise Go runtime would need to resize map guts a bunch of times when it groups from 0 elements to len(groups) elements.",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "961eb658a352225ae40257f225466364d7596da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67f8cbd_0a10d34b",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-21T04:24:32Z",
+      "side": 1,
+      "message": "why not? It is not really a graph if it has no edges. Or is it a comment on temporary state of this CL?",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 79,
+        "endChar": 30
+      },
+      "revId": "961eb658a352225ae40257f225466364d7596da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8138fc8_0b86c11b",
+        "filename": "auth_service/impl/model/graph/graph_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-21T04:24:32Z",
+      "side": 1,
+      "message": "populate only fields that are essential for the code being tested. In this case it is:\n\n  ID, Members, Globs, Nested, Owners (assuming you\u0027ll be implementing OWNS edges)\n  \nThe rest is noise and just makes it harder to read the test and reason about the code.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "961eb658a352225ae40257f225466364d7596da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0359a82_23b9c056",
+        "filename": "auth_service/impl/model/graph/graph_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-21T04:24:32Z",
+      "side": 1,
+      "message": "not necessary, the test should not be hitting datastore",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "961eb658a352225ae40257f225466364d7596da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b77c5d_08f77763",
+        "filename": "auth_service/impl/model/graph/graph_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-21T04:24:32Z",
+      "side": 1,
+      "message": "Considering you mutate the result below, it would make the test more readable if all test groups are constructed explicitly. Also there\u0027s no benefit in having 8 of them. All test cases would be covered with 3 groups.\n\nAlso I\u0027d change testAuthGroup to be more versatile:\n\n  func testAuthGroup(name string, items ...string) ... {\n    for _, item :\u003d range items {\n      if strings.Contains(item, \"*\") {\n        globs \u003d append(globs, item)\n      } else if strings.Contains(item, \":\") {\n        identities \u003d append(identities, item)\n      } else {\n        nested \u003d append(nested, item)\n      }\n    }\n    ...\n  }\n\n  authGroups :\u003d []*model.AuthGroup{\n    testAuthGroup(\"group-0\", \"user:m1@example.com\", \"user:*@example.com\"),\n    testAuthGroup(\"group-1\", \"user:m1@example.com\", \"user:m2@example.com\"), \n    testAuthGroup(\"group-2\", \"user:*@example.com\"),\n  }\n  ...",
+      "range": {
+        "startLine": 85,
+        "startChar": 16,
+        "endLine": 85,
+        "endChar": 30
+      },
+      "revId": "961eb658a352225ae40257f225466364d7596da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a08be2_840d7b7e",
+        "filename": "auth_service/impl/model/graph/graph_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-21T04:24:32Z",
+      "side": 1,
+      "message": "There\u0027s a reason tests often use example.com: by internet standards, there\u0027s nothing there https://en.wikipedia.org/wiki/Example.com\n\nThis is a precaution against tests that accidentally hit real internet with HTTP requests if mocks are improperly setup or broke. Using example.com is a good habit to have.",
+      "range": {
+        "startLine": 87,
+        "startChar": 60,
+        "endLine": 87,
+        "endChar": 70
+      },
+      "revId": "961eb658a352225ae40257f225466364d7596da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d630b0d7_341b7122",
+        "filename": "auth_service/impl/model/graph/graph_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-21T04:24:32Z",
+      "side": 1,
+      "message": "it would be simpler to refer to them by index instead of copy-pasting their construction code: authGroups[0], authGroups[1], ...",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 61
       },
       "revId": "961eb658a352225ae40257f225466364d7596da6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
