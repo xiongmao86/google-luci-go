@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "85433c36_7e566b79",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-21T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a282cc1_ce0dcf96",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 30
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3d4949b5_e7807adf",
         "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
         "patchSetId": 4
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9c6dfc_c7697b60",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-21T08:47:20Z",
+      "side": 1,
+      "message": "I was still thinking in multierror mode where there can be nil errors in the slice. Removed.",
+      "parentUuid": "8d760421_02382187",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79dc930b_0128e608",
@@ -100,6 +148,30 @@
       "writtenOn": "2021-12-16T23:37:19Z",
       "side": 1,
       "message": "nit: this will be part of the errors. if we ever show them to users, \"modern\" won\u0027t be meaningful. I think better:\nvc.Enter(\"$recipe_engine/cq/output\")",
+      "range": {
+        "startLine": 67,
+        "startChar": 10,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c553d3b8_4cd4092c",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-21T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79dc930b_0128e608",
       "range": {
         "startLine": 67,
         "startChar": 10,
@@ -133,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e81e92e_ec8d96be",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-21T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09a75a06_dfac1faf",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20aef8fc_cb4610c2",
@@ -146,6 +242,30 @@
       "writtenOn": "2021-12-16T23:37:19Z",
       "side": 1,
       "message": "please comment out the intent to silently ignore legacy field if modern one specifies it already (like on L83)",
+      "range": {
+        "startLine": 96,
+        "startChar": 72,
+        "endLine": 96,
+        "endChar": 119
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a01d82_485e84ea",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-21T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20aef8fc_cb4610c2",
       "range": {
         "startLine": 96,
         "startChar": 72,
@@ -260,6 +380,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "951c4043_b671227b",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-21T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7addd44_c77f43ed",
+      "range": {
+        "startLine": 97,
+        "startChar": 3,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85b60bf0_4220c833",
@@ -273,6 +417,30 @@
       "writtenOn": "2021-12-16T23:37:19Z",
       "side": 1,
       "message": "when used with logging.Logf, erors.Annotate is a very expensive way to basically do:\n\nlogging.Logf(ctx, level, \"parsing properties: %s\". failure)",
+      "range": {
+        "startLine": 99,
+        "startChar": 33,
+        "endLine": 99,
+        "endChar": 49
+      },
+      "revId": "2af80d46e02f0d595b817f7f7df4f5a10f6fbe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7035cdf_f29bcd52",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-21T08:47:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85b60bf0_4220c833",
       "range": {
         "startLine": 99,
         "startChar": 33,
