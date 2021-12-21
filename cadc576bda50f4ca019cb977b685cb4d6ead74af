@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14e499b_5f3c3317",
+        "filename": "cv/internal/common/protoutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-21T20:30:10Z",
+      "side": 1,
+      "message": "I think this should handle nil already. but for consistency, I think it\u0027s a good method to add",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "cadc576bda50f4ca019cb977b685cb4d6ead74af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
