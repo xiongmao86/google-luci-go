@@ -20,11 +20,20 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
-// TspbNillable returns a timestamppb.Timestamp from a given Time or
-// nil if Time is zero.
-func TspbNillable(t time.Time) *timestamppb.Timestamp {
+// Time2PBNillable is like timestamppb.New() but returns nil on zero time.
+func Time2PBNillable(t time.Time) *timestamppb.Timestamp {
 	if t.IsZero() {
 		return nil
 	}
 	return timestamppb.New(t)
+}
+
+// PB2TimeNillable is the opposite of Time2PBNillable.
+//
+// ie same as pb.AsTime() but returns zero time if pb is nil.
+func PB2TimeNillable(pb *timestamppb.Timestamp) time.Time {
+	if pb == nil {
+		return time.Time{}
+	}
+	return pb.AsTime()
 }
