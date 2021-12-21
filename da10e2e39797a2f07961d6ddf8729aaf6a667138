@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1816dd73_7ad0bbae",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-21T00:55:41Z",
+      "side": 1,
+      "message": "ah.. trigger here is a noun. not a verb. I know the terminology is confusing here. reword it a bit.",
+      "parentUuid": "0524197b_fce95e0f",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "da10e2e39797a2f07961d6ddf8729aaf6a667138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10ef3093_a0a4fda6",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5caef3e6_1f96465c",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-21T00:55:41Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "10ef3093_a0a4fda6",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "da10e2e39797a2f07961d6ddf8729aaf6a667138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "839b1e8a_d0b66c97",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-12-20T22:39:25Z",
       "side": 1,
       "message": "For debugging we could include details about ctxErr e.g. `fmt.Errorf(\"unexpected context error: %#v\", ctxErr)`",
+      "range": {
+        "startLine": 134,
+        "startChar": 9,
+        "endLine": 134,
+        "endChar": 46
+      },
+      "revId": "da10e2e39797a2f07961d6ddf8729aaf6a667138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07f65ab_0f220809",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-21T00:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "839b1e8a_d0b66c97",
       "range": {
         "startLine": 134,
         "startChar": 9,

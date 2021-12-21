@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e57490c1_cea31859",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-21T00:55:41Z",
+      "side": 1,
+      "message": "thinking of this more, I think refreshing may no longer needed. The original CL to add this mitigation strategy is here: https://crrev.com/c/3054630.\n\n\nHowever, today, with the mirror iterator, it\u0027s almost certain that if we get 404(i.e. Permanent error here), the CL is deleted. Therefore, scheduling a refresh task and wait for updater to confirm CL is deleted is a waste of time (note that there\u0027s a 1 minutes window for updater to mark CL as access denied).\n\nThe 404 will propagate back to RM which eventually fail the Run. This will be a behavior change because before, RM will cancel the Run due to access denied. But I feel like in this case, it\u0027s not really important because it\u0027s unlikely user cares about the run status after deleting the CL. If we do want to categorize this scenario as CANCELLED status, we can still achieve it by adding a new field in the result to tell RM that trigger cancellation fails because that CV lose access and let it figure that next step.",
+      "parentUuid": "a9094f86_e4225ff9",
+      "range": {
+        "startLine": 112,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 38
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36af4e64_c5c02ef0",
         "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
         "patchSetId": 7
