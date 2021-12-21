@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a908bb61_d76e1913",
+        "filename": "cv/internal/run/impl/handler/triggers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-21T23:09:59Z",
+      "side": 1,
+      "message": "endRun[1] ensures that and but there\u0027s no harm to check it at enqueue time as well to avoid unnecessary long op execution.\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/common.go;l\u003d46-48;drc\u003d2e068b33b927111437852b2fabe5181e52d4f1aa",
+      "parentUuid": "59a9e91a_93561fdb",
+      "range": {
+        "startLine": 46,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 34
+      },
+      "revId": "1ed8c245e5a82156144753ece0ea8e671904012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e2ee5f7_43e35d74",
