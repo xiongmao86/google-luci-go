@@ -22,6 +22,30 @@
       },
       "revId": "cadc576bda50f4ca019cb977b685cb4d6ead74af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53ad7c9_d5c8dfdc",
+        "filename": "cv/internal/common/protoutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-21T20:59:03Z",
+      "side": 1,
+      "message": "yes, it handles it,\nbut it makes nil PB \u003d\u003d unix 0.\nSo, nil check here is required for consistency.\nhttps://github.com/protocolbuffers/protobuf-go/blob/v1.27.1/types/known/timestamppb/timestamp.pb.go#L206",
+      "parentUuid": "a14e499b_5f3c3317",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "cadc576bda50f4ca019cb977b685cb4d6ead74af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
