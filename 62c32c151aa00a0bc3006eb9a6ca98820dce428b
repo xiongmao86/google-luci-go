@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d127d550_0fc361ba",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-21T22:44:54Z",
+      "side": 1,
+      "message": "Roberto, FYI this bit about task name",
+      "revId": "62c32c151aa00a0bc3006eb9a6ca98820dce428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
