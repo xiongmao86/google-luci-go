@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0caaa2c_61180b79",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-21T21:47:27Z",
+      "side": 1,
+      "message": "nit: avoid unnecessary `Fetch()` call",
+      "range": {
+        "startLine": 55,
+        "startChar": 70,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "a0d6af027d553414cd4d50d0a14b8cbaa09e29b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df230576_3cd62b7a",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-21T21:47:27Z",
+      "side": 1,
+      "message": "RLock and RUnlock",
+      "range": {
+        "startLine": 190,
+        "startChar": 11,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "a0d6af027d553414cd4d50d0a14b8cbaa09e29b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
