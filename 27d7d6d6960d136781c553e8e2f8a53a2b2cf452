@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f34a32af_6ae1be92",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-21T23:27:05Z",
+      "side": 1,
+      "message": "Done and break down to two funcs as I suggest in the earlier comment.",
+      "parentUuid": "d1f47ef8_a0e7e1cb",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "27d7d6d6960d136781c553e8e2f8a53a2b2cf452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b8e7fc4_822422a6",
