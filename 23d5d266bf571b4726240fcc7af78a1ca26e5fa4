@@ -22,6 +22,30 @@
       },
       "revId": "23d5d266bf571b4726240fcc7af78a1ca26e5fa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bf8566_0585bfe8",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-21T05:17:33Z",
+      "side": 1,
+      "message": "If it is serialized into JSON, it should be public. Also you\u0027ll need to annotate all fields with their JSON names:\n\n\n  type Subgraph struct {\n    Nodes []*SubgraphNode `json:\"nodes\"`\n    \n    edges map[int]map[EdgeTag][]int  // not exposed in JSON, must not be public\n    ...\n  }\n\n  type SubgraphNode struct {\n    Edges map[EdgeTag][]int `json:\"edges,omitempty\"`\n    Kind string `json:\"kind\"`\n    Value string `json:\"value\"`\n  }\n\nThere should also be a test that verifies JSON serialization output.\n\nNote that the API output must be stable (return same outputs given same inputs). Iterating over dicts or set is not stable (nor in Python, nor in Go). It changes every time program runs. Python codes does a bunch of stuff to workaround that. In particular:\n\n* The assignment of nodes to integer indexes is stable by construction and depends only on order of traversal of full graph edges. This order is stable because all edges are traversed in sorted order (due to sorts [1], [2]).\n* Order of node indexes in edge sets is sorted right before the conversion to JSON [3].\n\nYour Subgraph structure will need to do something similar, e.g. have a Normalize() method that is called after the construction and visits all `map[EdgeTag][]int` and sorts []int in them. (Or just keep them sorted by construction using https://stackoverflow.com/questions/42746972/golang-insert-to-a-sorted-slice).\n\n[1]: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/components/components/auth/api.py#501\n[2]: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/components/components/auth/api.py#513\n[3]: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/components/components/auth/ui/rest_api.py#1339",
+      "parentUuid": "f628ef21_5b855de9",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "23d5d266bf571b4726240fcc7af78a1ca26e5fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
