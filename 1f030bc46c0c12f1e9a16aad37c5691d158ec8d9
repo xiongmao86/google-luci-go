@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "48327abc_5f332f66",
+        "filename": "cv/internal/run/eventpb/events.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-21T01:16:08Z",
+      "side": 1,
+      "message": "nit; I personally don\u0027t get the idea of putting Next tag, and couldn\u0027t find any documents/best practices with this. Could you explain what are the benefits of doing this?",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "1f030bc46c0c12f1e9a16aad37c5691d158ec8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9ce881c4_de15dcf5",

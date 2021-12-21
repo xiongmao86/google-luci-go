@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adf9755_c16fe846",
+        "filename": "cv/internal/run/impl/manager_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-21T01:16:08Z",
+      "side": 1,
+      "message": "nit; multiple events in the input would be good.",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 23
+      },
+      "revId": "556d47c5f0f4909d716edb134bc14bc522977bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
