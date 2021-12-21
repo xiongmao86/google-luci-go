@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40269cd8_e10eb0c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-21T22:41:38Z",
+      "side": 1,
+      "message": "Roberto: FYI. This is very similar to what you are doing for Tryjob.",
+      "revId": "2d4b3b55d998334a6f4777c1557bd5b1a4e7bfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
