@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10239bf3_72de23e3",
+        "filename": "cv/internal/run/impl/handler/triggers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-21T00:17:46Z",
+      "side": 1,
+      "message": "cancel",
+      "range": {
+        "startLine": 42,
+        "startChar": 43,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "1ed8c245e5a82156144753ece0ea8e671904012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "175a6339_dc91d138",
+        "filename": "cv/internal/run/impl/handler/triggers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-21T00:17:46Z",
+      "side": 1,
+      "message": "Should we explain why this is not Status_CANCELLED? (I don\u0027t know myself, and I don\u0027t think I can tell from this CL)",
+      "range": {
+        "startLine": 46,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 34
+      },
+      "revId": "1ed8c245e5a82156144753ece0ea8e671904012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2ee5f7_43e35d74",
+        "filename": "cv/internal/run/impl/handler/triggers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-21T00:17:46Z",
+      "side": 1,
+      "message": "Maybe also include the unrecognized status for debugging purposes?",
+      "range": {
+        "startLine": 63,
+        "startChar": 10,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "revId": "1ed8c245e5a82156144753ece0ea8e671904012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
