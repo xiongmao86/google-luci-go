@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba03c50_91fefe47",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-21T04:31:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure what\u0027s the value of this method, especially considering it will be used to build the subgraph and thus doesn\u0027t even have to be public (the public API is building subgraphs and *recursive* listing of a group, for exploring a single group we already have model.AuthGroup).\n\nThis method is essentially:\n\n  func (g *Graph) group(name string) (*model.AuthGroup, error) {\n    if node, ok :\u003d g.groups[name]; ok {\n      return node.group, nil\n    }\n    return nil, fmt.Errorf(\"no group %q in the group graph\", name)\n  }\n  \n(and I\u0027d personally would not even bother with making it into a method, since the only value is the error message, and for internal methods it is OK to be more lose and use other means of signaling an error, like returning nil, so this method would essentially become `return g.groups[name]`.\n\n\nDid you mean to implement recursive listing in this CL?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 1
+      },
+      "revId": "46d3315e5350d79e2e59f039b0c0f2f0438d9285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
