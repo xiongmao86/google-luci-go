@@ -154,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d003bac_18e809a1",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-21T14:54:26Z",
+      "side": 1,
+      "message": "Makes sense. Simpler code FTW!",
+      "parentUuid": "e57490c1_cea31859",
+      "range": {
+        "startLine": 112,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 38
+      },
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36af4e64_c5c02ef0",
@@ -1001,6 +1025,24 @@
       "side": 1,
       "message": "Ah... now I realized the test getting stuck is \"Doesn\u0027t obey long op cancellation\". In the previous PS, it is only cancelling one CL with lease so that nothing is moving the clock for it. I didn\u0027t use the FocusConvey so that I mistakenly thought it was this test that got stucked.\n\nChanged to the approached you suggested but not hacking gf.acl. Also, removed the unnecessary lease in \"Doesn\u0027t obey long op cancellation\" test.\n\nThanks for trying this out !!",
       "parentUuid": "f7646923_60d36a75",
+      "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c024c7_3839508c",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-21T14:54:26Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "0dc70474_122f599a",
       "revId": "80f70eb594534e72bd3887588a63053b8a8163fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

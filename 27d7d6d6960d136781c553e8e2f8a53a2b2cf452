@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9197b12_229dbc7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-21T14:54:26Z",
+      "side": 1,
+      "message": "very LGTM",
+      "revId": "27d7d6d6960d136781c553e8e2f8a53a2b2cf452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a44458a_3b14bd33",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-21T14:54:26Z",
+      "side": 1,
+      "message": "intentional?\n\n\nfwiw, I originally put clock above logging configuration, hoping that i\u0027d be able to get *test*\u0027s clock timestamp. But alas, our logging lib always uses system time, so this had no effect and I did\u0027t have time to actually fix the logging lib (and i\u0027m not sure if the proposed fix is a a good thing in all cases)",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "27d7d6d6960d136781c553e8e2f8a53a2b2cf452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b8e7fc4_822422a6",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-21T14:54:26Z",
+      "side": 1,
+      "message": "nit: \"it\" is ambiguous. How about:\n\ntestAfterTryCancel is always called after each try to cancel the trigger of a CL.",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 46
+      },
+      "revId": "27d7d6d6960d136781c553e8e2f8a53a2b2cf452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209bb613_fe9bcb49",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-21T14:54:26Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 196,
+        "startChar": 6,
+        "endLine": 196,
+        "endChar": 24
+      },
+      "revId": "27d7d6d6960d136781c553e8e2f8a53a2b2cf452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
