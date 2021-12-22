@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda7539e_bca017b5",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-22T01:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14b1c60f_be7b5ec0",
+      "range": {
+        "startLine": 39,
+        "startChar": 39,
+        "endLine": 39,
+        "endChar": 45
+      },
+      "revId": "d9bb115aae2dc9d40424bdba8eb622b8bd1c3c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62fbb1fe_b04d3743",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12933f55_d73ea4f2",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-22T01:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62fbb1fe_b04d3743",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "d9bb115aae2dc9d40424bdba8eb622b8bd1c3c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84e612aa_4111a5b0",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-12-21T23:09:39Z",
       "side": 1,
       "message": "nit: \"expected a boolean value for field do_not_retry; got %+v\"\n\nYou can also remove the comment above because it\u0027s clear from the error message now.",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 77,
+        "endChar": 51
+      },
+      "revId": "d9bb115aae2dc9d40424bdba8eb622b8bd1c3c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440776fa_6adf1f78",
+        "filename": "cv/internal/tryjob/buildbucket/recipe_output.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-22T01:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84e612aa_4111a5b0",
       "range": {
         "startLine": 77,
         "startChar": 14,
