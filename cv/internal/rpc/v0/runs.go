@@ -21,12 +21,15 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
 
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
 	"go.chromium.org/luci/cv/internal/acls"
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/rpc/pagination"
 	"go.chromium.org/luci/cv/internal/rpc/versioning"
 	"go.chromium.org/luci/cv/internal/run"
 )
@@ -156,4 +159,89 @@ func toInternalRunID(id string) (common.RunID, error) {
 		return "", appstatus.Errorf(codes.InvalidArgument, err.Error())
 	}
 	return internalID, nil
+}
+
+func (s *RunsServer) SearchRuns(ctx context.Context, req *apiv0pb.SearchRunsRequest) (resp *apiv0pb.SearchRunsResponse, err error) {
+	defer func() { err = appstatus.GRPCifyAndLog(ctx, err) }()
+	if err = checkCanUseAPI(ctx, "SearchRuns"); err != nil {
+		return
+	}
+	if req.PageSize, err = pagination.ValidatePageSize(req, 32, 128); err != nil {
+		return nil, err
+	}
+	var pt *run.PageToken
+	if s := req.GetPageToken(); s != "" {
+		pt = &run.PageToken{}
+		if err := pagination.DecryptPageToken(ctx, req.GetPageToken(), pt); err != nil {
+			return nil, err
+		}
+	}
+
+	if req.GetPredicate() == nil {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "Predicate is required")
+	}
+	pred := req.GetPredicate()
+	if pred.GetProject() == "" {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "Project is required")
+	}
+
+	// TODO(qyearsley): Implement query by Gerrit changes.
+	// This will involve getting RunCLs from external IDs (Lookup) and either
+	// adding a new function to run/query.go or looking up by one CL then
+	// filtering.
+	if len(pred.GetGerritChanges()) != 0 {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "Query by GerritChanges not yet implemented")
+	}
+
+	runKeys, err := searchRunsByProject(ctx, req, pt)
+	if err != nil {
+		return nil, err
+	}
+
+	// Fetch individual Runs in parallel.
+	runs := make([]*apiv0pb.Run, len(runKeys))
+	errs := parallel.WorkPool(min(len(runKeys), 16), func(work chan<- func() error) {
+		for i, key := range runKeys {
+			i, key := i, key
+			work <- func() (err error) {
+				r, err := run.LoadRun(ctx, common.RunID(key.StringID()))
+				if err != nil {
+					return err
+				}
+				runs[i], err = populateRunResponse(ctx, r)
+				return err
+			}
+		}
+	})
+	if errs != nil {
+		return nil, common.MostSevereError(errs)
+	}
+
+	resp = &apiv0pb.SearchRunsResponse{Runs: runs}
+
+	// Set next page token if it appears that there may be more Runs.
+	if l := len(runKeys); int32(l) == req.GetPageSize() {
+		resp.NextPageToken, err = pagination.EncryptPageToken(ctx, &run.PageToken{Run: runKeys[l-1].StringID()})
+		if err != nil {
+			return nil, err
+		}
+	}
+	return resp, nil
+}
+
+// searchRunsByProject returns Run IDs as Datastore keys, using LUCI Project to
+// limit results.
+func searchRunsByProject(ctx context.Context, req *apiv0pb.SearchRunsRequest, pt *run.PageToken) ([]*datastore.Key, error) {
+	qb := run.ProjectQueryBuilder{
+		Project: req.Predicate.GetProject(),
+		Limit:   req.GetPageSize(),
+	}.PageToken(pt)
+	return qb.GetAllRunKeys(ctx)
+}
+
+func min(i, j int) int {
+	if i < j {
+		return i
+	}
+	return j
 }
