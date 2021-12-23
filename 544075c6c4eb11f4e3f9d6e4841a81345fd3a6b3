@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06320c56_b3148cb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-12-23T00:04:28Z",
+      "side": 1,
+      "message": "Reformulated purely in terms of Redis (i.e. no other database-backing options). See also updated go/luci-quota.",
+      "revId": "544075c6c4eb11f4e3f9d6e4841a81345fd3a6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
