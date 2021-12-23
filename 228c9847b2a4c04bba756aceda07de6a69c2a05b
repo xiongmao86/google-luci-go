@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed93574_4f5debcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-23T22:51:31Z",
+      "side": 1,
+      "message": "We\u0027ll most likely need to maintain compatibility between Python and Go code in both directions for some time. It means datastore structures should be the same regardless of what languages creates/reads them.\n\nI think the least painful approach would be to just merge all various AuthDB*Change into a single entity:\n\n  type AuthDBChange {\n    Kind   string         `gae:\"$kind,AuthDBChange\"`\n    ID     string         `gae:\"$id\"`\n    Parent *datastore.Key `gae:\"$parent\"`\n    \n    Class []string `gae:\"class\"`\n    \n    // Fields common across all change types.\n    ...\n    \n    // Fields specific to AuthDBGroupChange.\n    ...\n    \n    // Fields specific to AuthDBIPAllowlistChange.\n    ...\n    \n    // \n    ...\n  }\n  \n  \nThis would require least amount of magic to read and to write and will likely simplify future code that deals with AuthDBChange as well (in Go, unlike Python, there\u0027s no real object inheritance and we won\u0027t be able to pass AuthDBChange everywhere as a \"base class\" and then dynamically dispatch method calls to particular subclasses. We\u0027ll need to use interfaces for that. Simpler just to merge all kinds of changes into a single struct with a field that \"selects\" what kind of change it represents. This is possible because we know the list of possible subkinds in advance and it is not very big and will not be changing often, so we can just statically make a union of them).",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 41
+      },
+      "revId": "228c9847b2a4c04bba756aceda07de6a69c2a05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d2bb6c73_c0f66db2",
@@ -14,6 +37,52 @@
       "writtenOn": "2021-12-14T18:25:33Z",
       "side": 1,
       "message": "LGTM",
+      "revId": "228c9847b2a4c04bba756aceda07de6a69c2a05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85234eb4_2a76276b",
+        "filename": "auth_service/impl/model/changelog_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-23T22:51:31Z",
+      "side": 1,
+      "message": "https://source.chromium.org/search?q\u003dAutoIndex%20lang:go\u0026sq\u003d\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "228c9847b2a4c04bba756aceda07de6a69c2a05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f05918c_876c01fb",
+        "filename": "auth_service/services/frontend/index.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-23T22:51:31Z",
+      "side": 1,
+      "message": "this should be a copy of original index.yaml: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/auth_service/index.yaml\n\nLayout of datastore indexes doesn\u0027t depend on what code is calling datastore (Python and Go), and they should be making same sort of queries.\n\n(Or just remove this file completely, since we still be deploying index.yaml from luci-py repo, until most of the code is in Go).",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 7
+      },
       "revId": "228c9847b2a4c04bba756aceda07de6a69c2a05b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
