@@ -27,11 +27,15 @@ import (
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
 	"go.chromium.org/luci/cv/internal/acls"
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/rpc/pagination"
 	"go.chromium.org/luci/cv/internal/rpc/versioning"
 	"go.chromium.org/luci/cv/internal/run"
 )
 
 const allowGroup = "service-luci-change-verifier-v0-api-users"
+
+const defaultPageSize = 32
+const maxPageSize = 128
 
 // checkCanUseAPI ensures that calling user is granted permission to use
 // unstable v0 API.
@@ -152,4 +156,65 @@ func toInternalRunID(id string) (common.RunID, error) {
 		return "", appstatus.Errorf(codes.InvalidArgument, err.Error())
 	}
 	return internalID, nil
+}
+
+func (s *RunsServer) SearchRuns(ctx context.Context, req *apiv0pb.SearchRunsRequest) (resp *apiv0pb.SearchRunsResponse, err error) {
+	defer func() { err = appstatus.GRPCifyAndLog(ctx, err) }()
+	if err = checkCanUseAPI(ctx, "SearchRuns"); err != nil {
+		return
+	}
+	if req.PageSize, err = pagination.ValidatePageSize(req, defaultPageSize, maxPageSize); err != nil {
+		return nil, err
+	}
+	var pt *run.PageToken
+	if s := req.GetPageToken(); s != "" {
+		pt = &run.PageToken{}
+		if err := pagination.DecryptPageToken(ctx, s, pt); err != nil {
+			return nil, err
+		}
+	}
+
+	if req.GetPredicate() == nil {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "Predicate is required")
+	}
+	pred := req.GetPredicate()
+	if pred.GetProject() == "" {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "Project is required")
+	}
+
+	// TODO(qyearsley): Implement query by Gerrit changes.
+	// This will involve getting RunCLs from external IDs (Lookup) and either
+	// adding a new function to run/query.go or looking up by one CL then
+	// filtering.
+	if len(pred.GetGerritChanges()) != 0 {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "Query by GerritChanges not yet implemented")
+	}
+
+	qb := run.ProjectQueryBuilder{
+		Project: req.Predicate.GetProject(),
+		Limit:   req.GetPageSize(),
+	}.PageToken(pt)
+
+	runs, nextPageToken, err := qb.LoadRuns(ctx, acls.NewRunReadChecker())
+	if err != nil {
+		return nil, err
+	}
+
+	// Convert run.Runs to apiv0pb.Runs.
+	respRuns := make([]*apiv0pb.Run, len(runs))
+	for i, r := range runs {
+		respRuns[i], err = populateRunResponse(ctx, r)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	encryptedNextPageToken, err := pagination.EncryptPageToken(ctx, nextPageToken)
+	if err != nil {
+		return nil, err
+	}
+	return &apiv0pb.SearchRunsResponse{
+		Runs:          respRuns,
+		NextPageToken: encryptedNextPageToken,
+	}, nil
 }
