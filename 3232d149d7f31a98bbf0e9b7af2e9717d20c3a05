@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4fa1994_3a199ce9",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-27T23:35:50Z",
+      "side": 1,
+      "message": "WDYT about search_runs.go, with this file being renamed get_run.go?",
+      "parentUuid": "48e7ff95_582e6efc",
+      "revId": "3232d149d7f31a98bbf0e9b7af2e9717d20c3a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b208779_85389d16",
         "filename": "cv/internal/rpc/v0/runs.go",
         "patchSetId": 4
@@ -48,6 +66,30 @@
       "writtenOn": "2021-12-23T05:51:13Z",
       "side": 1,
       "message": "I\u0027d make it a package level const \n\n```\nconst defaultPageSize \u003d 32\nconst maxPageSize \u003d 128\n```",
+      "range": {
+        "startLine": 169,
+        "startChar": 56,
+        "endLine": 169,
+        "endChar": 64
+      },
+      "revId": "3232d149d7f31a98bbf0e9b7af2e9717d20c3a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd43a50_722c9dfb",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-27T23:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b208779_85389d16",
       "range": {
         "startLine": 169,
         "startChar": 56,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb11fdee_1a4c6685",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-27T23:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6776de2f_1724e420",
+      "range": {
+        "startLine": 175,
+        "startChar": 45,
+        "endLine": 175,
+        "endChar": 63
+      },
+      "revId": "3232d149d7f31a98bbf0e9b7af2e9717d20c3a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca571e13_c6fad626",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-12-23T05:51:13Z",
       "side": 1,
       "message": "We must check whether request has access to the Run. Otherwise, anyone with access to the API will automatically gain access to all runs. Luckily, we already have helper for such functionalities. This can be simplified to \n\n```\nqb :\u003d run.ProjectQueryBuilder{\n\tProject: req.Predicate.GetProject(),\n\tLimit:   req.GetPageSize(),\n}.PageToken(pt)\n\nruns, nextPageToken, err :\u003d qb.LoadRuns(ctx, acls.NewRunReadChecker())\nif err !\u003d nil {\n\treturn nil, err\n}\n// encrypt token and return.\n```",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 1
+      },
+      "revId": "3232d149d7f31a98bbf0e9b7af2e9717d20c3a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f66930_22e2a4da",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-27T23:35:50Z",
+      "side": 1,
+      "message": "Thanks!\n\nThoughts/questions about performance:\n\nIn the initial version (copied from admin API), it used parallel.WorkPool to fetch Run and related entities separately for each Run. With run.LoadRun, all the Runs are fetched together; but maybe it would still be more performant to fetch related entities (e.g. TryJobs) for each Run in parallel?",
+      "parentUuid": "ca571e13_c6fad626",
       "range": {
         "startLine": 195,
         "startChar": 0,
