@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ee00113_1fbae3ce",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-28T19:24:53Z",
+      "side": 1,
+      "message": "sure and maybe create a common.go to host common functions.",
+      "parentUuid": "b4fa1994_3a199ce9",
+      "revId": "3232d149d7f31a98bbf0e9b7af2e9717d20c3a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b208779_85389d16",
         "filename": "cv/internal/rpc/v0/runs.go",
         "patchSetId": 4
@@ -184,6 +202,30 @@
       "side": 1,
       "message": "Thanks!\n\nThoughts/questions about performance:\n\nIn the initial version (copied from admin API), it used parallel.WorkPool to fetch Run and related entities separately for each Run. With run.LoadRun, all the Runs are fetched together; but maybe it would still be more performant to fetch related entities (e.g. TryJobs) for each Run in parallel?",
       "parentUuid": "ca571e13_c6fad626",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 1
+      },
+      "revId": "3232d149d7f31a98bbf0e9b7af2e9717d20c3a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e32b90_4e2c6388",
+        "filename": "cv/internal/rpc/v0/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-28T19:24:53Z",
+      "side": 1,
+      "message": "ideally, batch loading Run should be more performant/efficient than loading X runs in parallel because batch loading will only fire 1 datastore call while loading X runs in parallel will result in X datastore calls which means more overhead and more likely to suffer flakiness (e.g. network). After fetching all Runs we can fire another batch call to get all the Tryjobs entities back if necessary.\n\nAlso note that, Runs may reuse Tryjobs so if you query everything in parallel, then in the worst case, each goroutine is querying the same Tryjob entities which is waste of work.",
+      "parentUuid": "b4f66930_22e2a4da",
       "range": {
         "startLine": 195,
         "startChar": 0,
