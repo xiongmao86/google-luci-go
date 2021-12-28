@@ -1,0 +1,120 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1500e08_4b0c0d24",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-28T23:51:41Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported method ResolveAndScheduleDepsUpdate should be of the form \"ResolveAndScheduleDepsUpdate ...\"\n\nPlease fix.",
+      "parentUuid": "51cabea5_3ff3f1c4",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 0
+      },
+      "revId": "573006bf0c5fcf164c5cd1d9584591bb4a4220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15046d8f_2fca1181",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-28T23:51:41Z",
+      "side": 1,
+      "message": "needs",
+      "range": {
+        "startLine": 311,
+        "startChar": 47,
+        "endLine": 311,
+        "endChar": 51
+      },
+      "revId": "573006bf0c5fcf164c5cd1d9584591bb4a4220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a12a9403_9bdaa805",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-28T23:51:41Z",
+      "side": 1,
+      "message": "I think this comment belongs to L339?",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 79
+      },
+      "revId": "573006bf0c5fcf164c5cd1d9584591bb4a4220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d27950_a7720627",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-28T23:51:41Z",
+      "side": 1,
+      "message": "Can we rename to something like resolvedDep? At the first glance, I feel like it is the dep of this resolvingDep.",
+      "range": {
+        "startLine": 538,
+        "startChar": 1,
+        "endLine": 538,
+        "endChar": 4
+      },
+      "revId": "573006bf0c5fcf164c5cd1d9584591bb4a4220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9829d054_0bed4dde",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-12-28T23:51:41Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 591,
+        "startChar": 0,
+        "endLine": 594,
+        "endChar": 29
+      },
+      "revId": "573006bf0c5fcf164c5cd1d9584591bb4a4220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
