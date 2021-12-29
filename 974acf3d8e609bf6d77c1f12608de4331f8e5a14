@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f147fb80_864fded7",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-29T20:29:42Z",
+      "side": 1,
+      "message": "Is this chosen for efficiency? (Over fmt.Sprintf) \nI see the case for using builder below in makeTQTitleForHumans, where we have more complex conditionals. But here all writes to the builder (but one) are unconditional.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 19
+      },
+      "revId": "974acf3d8e609bf6d77c1f12608de4331f8e5a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30bda089_d69a471d",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-12-29T20:29:42Z",
+      "side": 1,
+      "message": "I don\u0027t know if there\u0027s much value to it, but it would be nice to have an example rendering of a tq title in the comment. e.g. \"infra/1234/gerrit/chromium/7890/u2021-12-29...\" (it\u0027s easy enough to go look at the tests, but for a casual reader the direct example may be helpful.)",
+      "revId": "974acf3d8e609bf6d77c1f12608de4331f8e5a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
