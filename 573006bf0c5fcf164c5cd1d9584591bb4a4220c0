@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60900eb6_2f0e53fc",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-29T15:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1500e08_4b0c0d24",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 0
+      },
+      "revId": "573006bf0c5fcf164c5cd1d9584591bb4a4220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15046d8f_2fca1181",
@@ -38,6 +62,30 @@
       "writtenOn": "2021-12-28T23:51:41Z",
       "side": 1,
       "message": "needs",
+      "range": {
+        "startLine": 311,
+        "startChar": 47,
+        "endLine": 311,
+        "endChar": 51
+      },
+      "revId": "573006bf0c5fcf164c5cd1d9584591bb4a4220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c588005b_94e7bffd",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-29T15:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15046d8f_2fca1181",
       "range": {
         "startLine": 311,
         "startChar": 47,
@@ -73,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "928decca_bc1e611c",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-29T15:20:03Z",
+      "side": 1,
+      "message": "Not really, it applies to the earlier code, too,  e.g. the \"if d.ready {\" part.\n\nI don\u0027t feel strongly about it though, maybe I should just remove it as it\u0027s in a way obvious from the code?",
+      "parentUuid": "a12a9403_9bdaa805",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 79
+      },
+      "revId": "573006bf0c5fcf164c5cd1d9584591bb4a4220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9d27950_a7720627",
         "filename": "cv/internal/changelist/updater.go",
         "patchSetId": 1
@@ -84,6 +156,30 @@
       "writtenOn": "2021-12-28T23:51:41Z",
       "side": 1,
       "message": "Can we rename to something like resolvedDep? At the first glance, I feel like it is the dep of this resolvingDep.",
+      "range": {
+        "startLine": 538,
+        "startChar": 1,
+        "endLine": 538,
+        "endChar": 4
+      },
+      "revId": "573006bf0c5fcf164c5cd1d9584591bb4a4220c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad1b650_84bd9ebb",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-29T15:20:03Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "b9d27950_a7720627",
       "range": {
         "startLine": 538,
         "startChar": 1,
