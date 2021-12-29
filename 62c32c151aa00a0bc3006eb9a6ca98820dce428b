@@ -50,6 +50,24 @@
       "message": "wow.. This is system local.",
       "revId": "62c32c151aa00a0bc3006eb9a6ca98820dce428b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19a5e5d_be5c1c68",
+        "filename": "cv/internal/changelist/updater_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-29T15:13:57Z",
+      "side": 1,
+      "message": "ah, that\u0027s",
+      "parentUuid": "ba141ff7_247a7b28",
+      "revId": "62c32c151aa00a0bc3006eb9a6ca98820dce428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
