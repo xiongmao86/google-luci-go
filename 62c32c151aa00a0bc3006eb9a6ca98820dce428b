@@ -68,6 +68,24 @@
       "parentUuid": "ba141ff7_247a7b28",
       "revId": "62c32c151aa00a0bc3006eb9a6ca98820dce428b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb7146e_18eb3396",
+        "filename": "cv/internal/changelist/updater_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-29T15:14:45Z",
+      "side": 1,
+      "message": "... is why test fail. Thanks",
+      "parentUuid": "c19a5e5d_be5c1c68",
+      "revId": "62c32c151aa00a0bc3006eb9a6ca98820dce428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
