@@ -22,6 +22,30 @@
       },
       "revId": "92f7a6ff807e5c41b6222862578dd652a962aa39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73de88c7_4e75f13d",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-30T15:58:11Z",
+      "side": 1,
+      "message": "well, it\u0027s not new. I considered it hacky before, but definitely functional. We could probably use the same thing in RM -- it\u0027s up to you now.",
+      "parentUuid": "e073f406_ac26b14c",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 3
+      },
+      "revId": "92f7a6ff807e5c41b6222862578dd652a962aa39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
