@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "382fbee3_448c01e4",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-30T16:59:20Z",
+      "side": 1,
+      "message": "Yes, efficiency because if there is at least 1 conditional, then inside it one has to do string concatenation, which is generally more efficient with a buffer.\n\nThat said, this code can also be written more efficiently by writing raw bytes instead of \"\\n%x\" fmt: \n * saves on conversion to hex\n * saves on presumably runtime parsing of \"\\n%x\" (though Go may may implement a smart compile time parse, making it less of an issue)\n\n\n\n\u003d\u003d\u003d\n\n\nAll this said, when I considered doing this (~1 year ago, since this code is mostly copy-pasta), I got disheartened by how much extra CPU time is spent here vs what I can *easily* write in C/C++ (though it wouldn\u0027t be nearly as portable) 😞\n\nJust look at what strings.Builder does to cheaply copy 1 byte, including hacks to trick escape analysis:\nhttps://cs.opensource.google/go/go/+/refs/tags/go1.17.5:src/strings/builder.go;l\u003d96;drc\u003d43652dc46f770253b3603f47165b1568b439b0b5\n\nvs\n\nchar * writeTS(char *dest, unixNano int64_t){\n  // Unlike Go code above, this is arch-dependent:\n  // little endian order on x86 and big endian on ARM.\n  //   https://en.cppreference.com/w/cpp/numeric/byteswap\n  //   https://linux.die.net/man/3/htonl\n  memcpy(dest, \u0026unixNano, sizeof(int64_t));  // O(10) CPU instructions\n  return dest+sizeof(int64_t);\n}\n\nand for super-duper-fast-speed, you can ensure that these 8 byte integer memory copies are 8-byte aligned in destination.",
+      "parentUuid": "f147fb80_864fded7",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 19
+      },
+      "revId": "974acf3d8e609bf6d77c1f12608de4331f8e5a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30bda089_d69a471d",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-12-29T20:29:42Z",
       "side": 1,
       "message": "I don\u0027t know if there\u0027s much value to it, but it would be nice to have an example rendering of a tq title in the comment. e.g. \"infra/1234/gerrit/chromium/7890/u2021-12-29...\" (it\u0027s easy enough to go look at the tests, but for a casual reader the direct example may be helpful.)",
+      "revId": "974acf3d8e609bf6d77c1f12608de4331f8e5a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86a64e0_ed7c1013",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-30T16:59:20Z",
+      "side": 1,
+      "message": "I agree, done. 👍",
+      "parentUuid": "30bda089_d69a471d",
       "revId": "974acf3d8e609bf6d77c1f12608de4331f8e5a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
