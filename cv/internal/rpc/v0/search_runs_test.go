@@ -1,0 +1,110 @@
+// Copyright 2021 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package rpc
+
+import (
+	"testing"
+	//"time"
+
+	"google.golang.org/grpc/codes"
+	//"google.golang.org/protobuf/types/known/timestamppb"
+
+	//bbpb "go.chromium.org/luci/buildbucket/proto"
+	//"go.chromium.org/luci/common/clock/testclock"
+	//"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
+
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	apiv0pb "go.chromium.org/luci/cv/api/v0"
+	//"go.chromium.org/luci/cv/internal/changelist"
+	//"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
+	"go.chromium.org/luci/cv/internal/cvtesting"
+	//"go.chromium.org/luci/cv/internal/run"
+	//"go.chromium.org/luci/cv/internal/tryjob"
+
+	. "github.com/smartystreets/goconvey/convey"
+	//. "go.chromium.org/luci/common/testing/assertions"
+)
+
+func TestSearchRuns(t *testing.T) {
+	t.Parallel()
+
+	Convey("SearchRuns", t, func() {
+		ct := cvtesting.Test{}
+		ctx, cancel := ct.SetUp()
+		defer cancel()
+
+		rs := RunsServer{}
+
+		//rid := common.RunID("prj/123-deadbeef")
+		prjcfgtest.Create(ctx, "prj", &cfgpb.Config{
+			// TODO(crbug/1233963): remove once non-legacy ACLs are implemented.
+			CqStatusHost: "chromium-cq-status.appspot.com",
+			ConfigGroups: []*cfgpb.ConfigGroup{{
+				Name: "first",
+			}},
+		})
+
+		ctx = auth.WithState(ctx, &authtest.FakeState{
+			Identity:       "user:admin@example.com",
+			IdentityGroups: []string{allowGroup},
+		})
+
+		Convey("without access", func() {
+			ctx = auth.WithState(ctx, &authtest.FakeState{
+				Identity: "anonymous:anonymous",
+			})
+			_, err := rs.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
+				Predicate: &apiv0pb.RunPredicate{Project: "prj"},
+			})
+			So(grpcutil.Code(err), ShouldEqual, codes.PermissionDenied)
+		})
+
+		Convey("with no predicate", func() {
+			_, err := rs.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{})
+			So(grpcutil.Code(err), ShouldEqual, codes.InvalidArgument)
+
+			_, err = rs.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{PageSize: 50})
+			So(grpcutil.Code(err), ShouldEqual, codes.InvalidArgument)
+		})
+
+		Convey("with a page size that is too large", func() {
+			_, err := rs.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{PageSize: maxPageSize + 1})
+			So(grpcutil.Code(err), ShouldEqual, codes.InvalidArgument)
+		})
+
+		Convey("with no project", func() {
+			_, err := rs.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
+				Predicate: &apiv0pb.RunPredicate{},
+			})
+			So(grpcutil.Code(err), ShouldEqual, codes.InvalidArgument)
+		})
+
+		Convey("with no matching Runs", func() {
+			resp, err := rs.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
+				Predicate: &apiv0pb.RunPredicate{Project: "prj"},
+			})
+			So(err, ShouldBeNil)
+			So(resp.Runs, ShouldBeEmpty)
+		})
+
+		// To add, at a minimum:
+		// Test paging (many Runs and small page size)
+		// Test example with at least one Run
+	})
+}
