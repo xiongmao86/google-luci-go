@@ -49,9 +49,12 @@ message SearchRunsRequest {
   // Returned Runs must satisfy this predicate. Required.
   RunPredicate predicate = 1;
 
-  // Number of Runs to return.
+  // Number of Runs to fetch and return.
   //
-  // Default 32; maximum 128.
+  // Default 32; maximum 128. It's possible for the number of Runs returned to
+  // be smaller than this number even if there are more Runs to fetch. If a
+  // next_page_token is returned in the response, then there may be more Runs
+  // to fetch.
   int32 page_size = 2;
 
   // Value of SearchRunsResponse.next_page_token from the previous response.
