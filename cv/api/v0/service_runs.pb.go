@@ -90,9 +90,12 @@ type SearchRunsRequest struct {
 
 	// Returned Runs must satisfy this predicate. Required.
 	Predicate *RunPredicate `protobuf:"bytes,1,opt,name=predicate,proto3" json:"predicate,omitempty"`
-	// Number of Runs to return.
+	// Number of Runs to fetch and return.
 	//
-	// TODO(qyearsley): Document the default page size after it is decided.
+	// Default 32; maximum 128. It's possible for the number of Runs returned to
+	// be smaller than this number even if there are more Runs to fetch. If a
+	// next_page_token is returned in the response, then there may be more Runs
+	// to fetch.
 	PageSize int32 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	// Value of SearchRunsResponse.next_page_token from the previous response.
 	// Use it to continue searching.
@@ -224,7 +227,7 @@ type RunPredicate struct {
 
 	// Limit results to this LUCI project. Required.
 	Project string `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
-	// The Run must include each of these changes.
+	// The Run must include each of these changes, and may include others.
 	GerritChanges []*GerritChange `protobuf:"bytes,2,rep,name=gerrit_changes,json=gerritChanges,proto3" json:"gerrit_changes,omitempty"`
 }
 
