@@ -1,0 +1,250 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a94b2f8_a307a0e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T15:36:38Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f8d3c2_d238db03",
+        "filename": "cv/internal/rpc/v0/get_run.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T15:36:38Z",
+      "side": 1,
+      "message": "refactoring 👍",
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87af1366_c4bd0c26",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T15:36:38Z",
+      "side": 1,
+      "message": "nit: // If you change either of these values, update the service .proto.",
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d100822f_048eef2f",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T15:36:38Z",
+      "side": 1,
+      "message": "nit: ideally, we shouldn\u0027t modify incoming proto (this leads to fewer WTFs when writing tests)\n\nlimit, err :\u003d ...\nif err !\u003d nil {\n  return nil, err\n}\n\n(and I think I wasn\u0027t this smart with the older APIs I wrote for CV, so fixing them like this would be great, too)",
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6259e490_7c732f03",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T15:36:38Z",
+      "side": 1,
+      "message": "parallelize, because each populateRunResponse does 1 DS.Get (iirc, to load RunCLs).\n\nI\u0027d also immediately encapsulate this parallelization logic into a separate function in case two different Runs need to load the same entity (e.g. a Tryjob) in the future, which will allow to optimize loading of such shared entities in 1 DS.Get batch when necessary / worthwhile w/o having to refactor any other code of the Search.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91aeb99e_ea66f23c",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T15:36:38Z",
+      "side": 1,
+      "message": "how about `srv`?\n\n(`rs` has so many meanings... run status, run state, run submission, etc)",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 4
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f3edf5_edf265b9",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T15:36:38Z",
+      "side": 1,
+      "message": "Consider \nhttps://pkg.go.dev/go.chromium.org/luci/common/testing/assertions#ShouldHaveAppStatus\n(and also see \nhttps://pkg.go.dev/go.chromium.org/luci/common/testing/assertions#ShouldBeLikeStatus)\nwhich is more robust than `grpcutil.Code(err)`.\n\n(and ditto, I didn\u0027t know about this when I wrote the first RPC tests for CV)",
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd474e3_7c0cb434",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T15:36:38Z",
+      "side": 1,
+      "message": "wow, I totally forgot I implemented this already; I expected to see empty list here.",
+      "range": {
+        "startLine": 97,
+        "startChar": 3,
+        "endLine": 97,
+        "endChar": 54
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fddb3e23_ffe24aeb",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T15:36:38Z",
+      "side": 1,
+      "message": "FWIW: ShouldBeEMpty also works here, actually, but it\u0027s good as is, too.",
+      "range": {
+        "startLine": 106,
+        "startChar": 26,
+        "endLine": 106,
+        "endChar": 42
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d707240_6cdf1686",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T15:36:38Z",
+      "side": 1,
+      "message": "\u003cIMPORTANT, but can be delayed to next CL where you implement CL-based search\u003e\n\u003d\u003d\u003d\n\nplease, invest in helpers s.t. test set up is concise and focuses on what\u0027s important, namely (id, creation time, project, status, CLs).\n\nThis should allow to write shorter self-contained tests which has 2 upsides:\n * does NOT require reading 70 lines of setup to figure what Runs should actually match the search query.\n * less likely to break, when a top level setup has to change to support a new test case\n  (at least that\u0027s what I learned from painful experience on CV)\n\nPrior art (but not perfect!) is [1]\n\nBased on my experience, ideal helpers would write to Datastore \u0026\u0026 also return the object. This way, tests which need to modify a rare field can still easily do so, w/o having dedicated support for it in the helper. So, I\u0027d do something like:\n\nputCL :\u003d func(ghost string, change int, patchset int) *changelist.CL\n// Using ...interface{} for flexibility and brevity:\n//   putRun(\"x\", 1, cl) // defaults to status RUNNING\n//   putRun(\"x\", 1, run.Status_SUCCEEDED, cl1, cl2)\n//   putRun(\"x\", 1, run.Status_SUCCEEDED, cls...)\n// where `n` implies both ID and create time, see [1] as an example.\nputRun :\u003d func(project string, delay time.Milliseconds, args ... interface{}) *run.Run\n\nrespIDs :\u003d func(resp) common.RunIDs\nids :\u003d func(rs ... *run.Run) common.RunIDs\n\nAnd then each test can do:\n\nConvey(\"with matching Runs\", func() {\n  cl1 :\u003d putCL(gHost, 1, 39)\n  cl2 :\u003d putCL(gHost, 2, 40)\n  r5 :\u003d putRun(\"prj\", 5, cl1)\n  r6 :\u003d putRun(\"prj\", 6, cl1, cl2) // newer\n  ...\n  So(respIDs(resp), ShouldResemble, ids(r6, r5)) // newer first\n})\n\n\n[1] the prior art is here https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/query_test.go;l\u003d57;drc\u003d2058e8a973be87a5a549e0d24f5c212ea7c85013\n}",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 3
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfa9d5b_1932af9e",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T15:36:38Z",
+      "side": 1,
+      "message": "better to add 2 helpers and assert this:\n\n  So(respIDs(resp.Runs), ShouldResemble, runIDs(r1, r2))\n\nsince our business requirement (a.k.a. API promise) is to return runs in specific order.",
+      "range": {
+        "startLine": 173,
+        "startChar": 3,
+        "endLine": 173,
+        "endChar": 37
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82f1860_d77435c7",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T15:36:38Z",
+      "side": 1,
+      "message": "nit-imo: this var obfuscates the actual intent, unlike inlining the resp.NextPageToken directly at L194 and L205",
+      "range": {
+        "startLine": 188,
+        "startChar": 3,
+        "endLine": 188,
+        "endChar": 12
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
