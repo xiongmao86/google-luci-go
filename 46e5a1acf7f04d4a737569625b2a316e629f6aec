@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ebbca7e_3a3bfae1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T16:11:21Z",
+      "side": 1,
+      "message": "There are 2 design choices here:\n (1) what DS requests are sent\n (2) what interface does run/query.go provide\n \nI 100% agree with you that for (1) choosing querying for all Runs with just 1 CL should be good enough in practice.\n\nI don\u0027t (yet?) agree about (2). Specifically, you\u0027ve coded the post-query filtering in v0 API code. Then, we\u0027ll have to copy-pasta this to v1. I suspect we may even need this functionality from with in CV at some point later once we suppoort concurrent runs on 1 CL (e.g. Tricium + \"full runs\" running on ChromeOS CLs).\n\nThus, I think we should try to encapsulate the intent into run/query.go interface, even if we won\u0027t be doing any query optimization.\n\nSo, have you considered instead to add a new optional field to the existing CLQueryBuilder:\n  * e.g. `AlsoIncludesAllOf common.CLIDs`\n  * doesn\u0027t affect the generated DS query\n  * but it is checked in `isSatisfied()` [1], thus providing post-query filtering\n?\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/query.go;l\u003d63;drc\u003d2058e8a973be87a5a549e0d24f5c212ea7c85013",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 58
+      },
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "179780f3_bfb5239b",
@@ -14,6 +37,92 @@
       "writtenOn": "2021-12-31T15:48:40Z",
       "side": 1,
       "message": "the cant incert the second time the equal in sizes the output the second time the out inputs the second input an out the ting is it only sets the out to input A the output needs a second sate of openess the state is clulk sign mac C coretion the mac c is cart cuhtion to simplize the second dom at dom meter second the second day the secnd input the thrid an output iin enter thrid out put A the scond thought s equal to the center and to the second A the secobd a is the cost and pal pooint at a zrro at one two the thrid part is a part at one two the thrid foury is the scond at one two and into a second deal at oe the thrid is a pat at oe and two the hrid is the part at he one and two",
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8afae28_351eb38f",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T16:11:21Z",
+      "side": 1,
+      "message": "design:\n  is each of the GerritChange fields required?\n  can one search across all patchset of a CL?\n  \nI think the answer should be NO and YES, respectively, but it\u0027s OK to start impl with different answers. Either way, it should be documented and end goal kept in mind during this impl.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35aed40b_0db73ed3",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T16:11:21Z",
+      "side": 1,
+      "message": "simplify with anonymous interface, see prior art:\n  https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/userhtml/recent_runs.go;l\u003d124-138;drc\u003d2058e8a973be87a5a549e0d24f5c212ea7c85013",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c80f582_9ff11eae",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T16:11:21Z",
+      "side": 1,
+      "message": "(cont. my top level design comment) and this code one can\u0027t even copy-paste to v2 API trivially 😞 I was hoping you\u0027d do this check on run.Run entities.",
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99feb446_352c6593",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-12-31T16:11:21Z",
+      "side": 1,
+      "message": "this is wasteful:\n  1. it computes \u0026 allocates the same N\u003dlen(predicate.cls) strings for each of the examined run.\n     2. even if there was just 1 CL in predicate\n  3. keeps N strings in RAM for each Run being examined.\n  \nI guess one can argue that with \u003c128 runs and \u003c250 CLs per Run, we don\u0027t care -- then please state so in the CL desc. Still, it makes me said. I think we can do this check better regardless of which design choices we make by:\n  * pre-compute the set of $things to match, where $thing can be a struct with {host,change,patchset} field\n  * for each Run:\n    * count how many of its CLs are in this set of $things\n      * ignore Run, if count \u003c len($things)",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 41
+      },
       "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
