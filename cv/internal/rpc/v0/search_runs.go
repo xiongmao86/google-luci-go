@@ -16,6 +16,7 @@ package rpc
 
 import (
 	"context"
+	"fmt"
 
 	"google.golang.org/grpc/codes"
 
@@ -23,6 +24,7 @@ import (
 
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
 	"go.chromium.org/luci/cv/internal/acls"
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/rpc/pagination"
 	"go.chromium.org/luci/cv/internal/run"
 )
@@ -59,26 +61,57 @@ func (s *RunsServer) SearchRuns(ctx context.Context, req *apiv0pb.SearchRunsRequ
 	// This will involve getting RunCLs from external IDs (Lookup) and either
 	// adding a new function to run/query.go or looking up by one CL then
 	// filtering.
-	if len(pred.GetGerritChanges()) != 0 {
-		return nil, appstatus.Errorf(codes.InvalidArgument, "Query by GerritChanges not yet implemented")
+	//var qb run.LoadingQueryBuilder
+	var runs []*run.Run
+	var nextPageToken *run.PageToken
+
+	if gcs := pred.GetGerritChanges(); len(gcs) == 0 {
+		qb := run.ProjectQueryBuilder{
+			Project: pred.GetProject(),
+			Limit:   req.GetPageSize(),
+		}.PageToken(pt)
+		runs, nextPageToken, err = qb.LoadRuns(ctx, acls.NewRunReadChecker())
+	} else {
+		// Use a CLQueryBuilder to fetch all Runs with the first CL. Because we
+		// the query also includes the patchset and may include other CLs, this
+		// query may return some Runs that don't match the query.
+		eid, err := changelist.GobID(gcs[0].Host, gcs[0].Change)
+		if err != nil {
+			return nil, appstatus.Errorf(codes.InvalidArgument, "invalid Gerrit Change %v: %s", gcs[0], err)
+		}
+		// Look up CLID from External ID.
+		// Note that this matches a CL but not specific patchset, so patchset has to be filtered separately.
+		cl, err := eid.Load(ctx)
+		if err != nil {
+			return nil, appstatus.Errorf(codes.NotFound, "could not load CL %q: %s", eid, err)
+		}
+		qb := run.CLQueryBuilder{
+			CLID:    cl.ID,
+			Project: pred.GetProject(),
+			Limit:   req.GetPageSize(),
+		}.PageToken(pt)
+		runs, nextPageToken, err = qb.LoadRuns(ctx, acls.NewRunReadChecker())
 	}
-
-	qb := run.ProjectQueryBuilder{
-		Project: req.Predicate.GetProject(),
-		Limit:   req.GetPageSize(),
-	}.PageToken(pt)
-
-	runs, nextPageToken, err := qb.LoadRuns(ctx, acls.NewRunReadChecker())
 	if err != nil {
 		return nil, err
 	}
 
 	// Convert run.Runs to apiv0pb.Runs.
-	respRuns := make([]*apiv0pb.Run, len(runs))
-	for i, r := range runs {
-		respRuns[i], err = populateRunResponse(ctx, r)
+	var respRuns []*apiv0pb.Run
+	for _, r := range runs {
+		respRun, err := populateRunResponse(ctx, r)
 		if err != nil {
 			return nil, err
+		}
+		// In the case of querying by Gerrit Changes, the query by CL only does
+		// part of the work; we also have to filter by Patchset and make sure
+		// that the Run contains all queried CLs. This filter may mean the
+		// number of Runs returned is less than page size even if there are
+		// more Runs to fetch.
+		if gcs := pred.GetGerritChanges(); len(gcs) == 0 {
+			respRuns = append(respRuns, respRun)
+		} else if containsAllGerritChanges(respRun, gcs) {
+			respRuns = append(respRuns, respRun)
 		}
 	}
 
@@ -90,4 +123,32 @@ func (s *RunsServer) SearchRuns(ctx context.Context, req *apiv0pb.SearchRunsRequ
 		Runs:          respRuns,
 		NextPageToken: encryptedNextPageToken,
 	}, nil
+}
+
+func containsAllGerritChanges(r *apiv0pb.Run, gcs []*apiv0pb.GerritChange) bool {
+	allCLStrings := toStringSlice(r.Cls)
+	queryCLStrings := toStringSlice(gcs)
+	for _, qcl := range queryCLStrings {
+		if !containsString(allCLStrings, qcl) {
+			return false
+		}
+	}
+	return true
+}
+
+func toStringSlice(gcs []*apiv0pb.GerritChange) []string {
+	ret := make([]string, len(gcs))
+	for i, gc := range gcs {
+		ret[i] = fmt.Sprintf("%s/%d/%d", gc.Host, gc.Change, gc.Patchset)
+	}
+	return ret
+}
+
+func containsString(ss []string, q string) bool {
+	for _, s := range ss {
+		if q == s {
+			return true
+		}
+	}
+	return false
 }
