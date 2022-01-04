@@ -22,6 +22,30 @@
       },
       "revId": "f4c6647b59097db85d48fe5855633a305df21c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e38259_d62682d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-04T23:04:36Z",
+      "side": 1,
+      "message": "Will do. I realized that module.yaml is different from {cron,index}.yaml.",
+      "parentUuid": "3d222596_16d3479b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "f4c6647b59097db85d48fe5855633a305df21c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
