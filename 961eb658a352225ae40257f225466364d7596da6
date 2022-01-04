@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8609c8e4_fd18a1bf",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-04T18:01:32Z",
+      "side": 1,
+      "message": "Lines 68-74",
+      "parentUuid": "4b0e41d6_c29955d9",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 66
+      },
+      "revId": "961eb658a352225ae40257f225466364d7596da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccc3e813_a5c612f4",
