@@ -1,0 +1,51 @@
+[
+  {
+    "req": {
+      "url": "https://localhost:8080/prpc/luci.milo.v1.MiloInternal/ListBuilders",
+      "method": "POST",
+      "headers": {
+        "host": "localhost:8080",
+        "connection": "keep-alive",
+        "content-length": "47",
+        "accept": "application/json",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/9.1.0 Chrome/94.0.4606.81 Electron/15.2.0 Safari/537.36",
+        "content-type": "application/json",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "https://localhost:8080/ui/p/chromium/g/builders-group/builders/",
+        "accept-encoding": "gzip, deflate, br",
+        "accept-language": "en-GB"
+      },
+      "body": {
+        "type": "json",
+        "data": {
+          "project": "chromium",
+          "group": "builders-group"
+        }
+      }
+    },
+    "res": {
+      "statusCode": 200,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json",
+        "vary": "Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-prpc-grpc-code": "0",
+        "content-encoding": "",
+        "x-cloud-trace-context": "c103df69bc710f1d46bfc025db39edf2",
+        "date": "Wed, 15 Dec 2021 22:14:24 GMT",
+        "server": "Google Frontend",
+        "cache-control": "private",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000,h3-Q050=\":443\"; ma=2592000,h3-Q046=\":443\"; ma=2592000,h3-Q043=\":443\"; ma=2592000,quic=\":443\"; ma=2592000; v=\"46,43\"",
+        "connection": "close",
+        "transfer-encoding": "chunked"
+      },
+      "body": {
+        "type": "string",
+        "data": ")]}'\n{\"builders\":[{\"id\":{\"project\":\"chromium\",\"bucket\":\"ci\",\"builder\":\"android-marshmallow-arm64-rel-swarming\"}},{\"id\":{\"project\":\"chromium\",\"bucket\":\"ci\",\"builder\":\"linux-rel-swarming\"}},{\"id\":{\"project\":\"chromium\",\"bucket\":\"ci\",\"builder\":\"linux-rel-swarming-staging\"}},{\"id\":{\"project\":\"chromium\",\"bucket\":\"ci\",\"builder\":\"linux-ssd-rel-swarming\"}},{\"id\":{\"project\":\"chromium\",\"bucket\":\"ci\",\"builder\":\"mac-arm-rel-swarming\"}},{\"id\":{\"project\":\"chromium\",\"bucket\":\"ci\",\"builder\":\"mac-rel-swarming\"}},{\"id\":{\"project\":\"chromium\",\"bucket\":\"ci\",\"builder\":\"win-rel-swarming\"}},{\"id\":{\"project\":\"chromium\",\"bucket\":\"ci\",\"builder\":\"win-rel-swarming-staging\"}},{\"id\":{\"project\":\"chromium\",\"bucket\":\"ci\",\"builder\":\"win11-rel-swarming\"}}]}\n"
+      }
+    }
+  }
+]
