@@ -22,6 +22,30 @@
       },
       "revId": "954e3e4f84d0bef8287773ffbcc8456e3f8528ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39b0fa8_a052862a",
+        "filename": "milo/frontend/resultui/src/pages/builders_page/row.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-04T02:35:53Z",
+      "side": 1,
+      "message": "updated to \u0027latest\u0027.\n\nI tried adding build number. But it looks too busy even with grey text.\nI think we can try showing build number when user hover on this row in a later CL.",
+      "parentUuid": "5f42ccff_ea0fffb6",
+      "range": {
+        "startLine": 137,
+        "startChar": 18,
+        "endLine": 137,
+        "endChar": 24
+      },
+      "revId": "954e3e4f84d0bef8287773ffbcc8456e3f8528ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
