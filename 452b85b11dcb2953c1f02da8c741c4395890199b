@@ -34,6 +34,24 @@
       "parentUuid": "8ca44b3f_cc4df0ea",
       "revId": "452b85b11dcb2953c1f02da8c741c4395890199b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d1867a_4215c005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-04T01:13:32Z",
+      "side": 1,
+      "message": "I think this belongs to an existing bug. https://crbug.com/981947\nThe root cause is probably that Milo/BB is out of sync somehow.\nWe can investigate this issue separately.",
+      "parentUuid": "8f1b0cc5_2a8879db",
+      "revId": "452b85b11dcb2953c1f02da8c741c4395890199b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
