@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690e12be_18e9f650",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-04T22:24:42Z",
+      "side": 1,
+      "message": "This is hard to read, it makes unnecessary map look ups and it actually has a bug (because copy-pasta is hard to read). Here\u0027s a cleaner and faster version:\n\n  for _, parent :\u003d range groups {\n    for _, nestedID :\u003d range parent.Nested {\n      if nested, ok :\u003d g.groups[nestedID]; ok {\n        parent.includes \u003d append(parent.includes, nested)\n        nested.included \u003d append(nested.included, parent)\n      }\n    }\n  }",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "e03cc258b0dc5d03a71de2d435d25d7ac3888f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150b4efc_b19659db",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-04T22:24:42Z",
+      "side": 1,
+      "message": "make(map[string]*groupNode, len(groups)) (and remove g.groups initialization from initializeNodes)",
+      "range": {
+        "startLine": 83,
+        "startChar": 16,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "e03cc258b0dc5d03a71de2d435d25d7ac3888f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6952721_04c3a440",
+        "filename": "auth_service/impl/model/graph/graph_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-04T22:24:42Z",
+      "side": 1,
+      "message": "need a test for `includes` and `included` (since it had a bug)",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "e03cc258b0dc5d03a71de2d435d25d7ac3888f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
