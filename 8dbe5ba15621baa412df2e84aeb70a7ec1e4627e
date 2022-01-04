@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93879c83_b0917e42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-04T22:04:45Z",
+      "side": 1,
+      "message": "👍 thank you!",
+      "revId": "8dbe5ba15621baa412df2e84aeb70a7ec1e4627e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9670c2_f8efde11",
+        "filename": "cv/internal/rpc/admin/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-04T22:04:45Z",
+      "side": 1,
+      "message": "yeah, admittedly this is annoying, but I do think this is the right thing to do.",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 16
+      },
+      "revId": "8dbe5ba15621baa412df2e84aeb70a7ec1e4627e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
