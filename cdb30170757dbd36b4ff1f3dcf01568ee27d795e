@@ -16,6 +16,24 @@
       "message": "out of interest, why a repeat here rather than just a map?  Do you expect expensive rendering of the rows?\n\n(no need to change it, just a question)",
       "revId": "cdb30170757dbd36b4ff1f3dcf01568ee27d795e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b72ebc_ac7afed9",
+        "filename": "milo/frontend/resultui/src/pages/builders_page/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-04T02:07:27Z",
+      "side": 1,
+      "message": "This is not important in this CL.\nBut in a later CL, the \u003cbuilders-page-row /\u003e will query recent builds from the server.\nWhen the list is updated (e.g. due to filtering. this is not a feature now, but may become a feature in the future), some rows may have new builders assigned to them, causing the query to be run again.\n`repeat()` ensures that the row with the same builder is reused in case of re-rendering, therefore reduce unnecessary querying/re-rendering.",
+      "parentUuid": "affbb79a_535fc844",
+      "revId": "cdb30170757dbd36b4ff1f3dcf01568ee27d795e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
