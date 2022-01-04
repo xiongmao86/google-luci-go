@@ -16,6 +16,24 @@
       "message": "nit: can this validation of a builder id be shared with any other calls?",
       "revId": "6078c50e7b92fbc217293d1aa31bd430b8b24515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9cd4f4_5c06ee7d",
+        "filename": "milo/backend/query_builder_stats.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-04T00:54:08Z",
+      "side": 1,
+      "message": "Let\u0027s merge this and refactor it in a later CL.",
+      "parentUuid": "c9b5cb72_150182cc",
+      "revId": "6078c50e7b92fbc217293d1aa31bd430b8b24515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
