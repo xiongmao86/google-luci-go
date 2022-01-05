@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8162672f_969eec2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-05T01:45:20Z",
+      "side": 1,
+      "message": "+1000 to encapsulating this functionality into run/query.go interface.",
+      "parentUuid": "8ebbca7e_3a3bfae1",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 58
+      },
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "179780f3_bfb5239b",
@@ -117,6 +141,30 @@
       "writtenOn": "2021-12-31T16:11:21Z",
       "side": 1,
       "message": "this is wasteful:\n  1. it computes \u0026 allocates the same N\u003dlen(predicate.cls) strings for each of the examined run.\n     2. even if there was just 1 CL in predicate\n  3. keeps N strings in RAM for each Run being examined.\n  \nI guess one can argue that with \u003c128 runs and \u003c250 CLs per Run, we don\u0027t care -- then please state so in the CL desc. Still, it makes me said. I think we can do this check better regardless of which design choices we make by:\n  * pre-compute the set of $things to match, where $thing can be a struct with {host,change,patchset} field\n  * for each Run:\n    * count how many of its CLs are in this set of $things\n      * ignore Run, if count \u003c len($things)",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 41
+      },
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b64eaf9_33d6cc8b",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-05T01:45:20Z",
+      "side": 1,
+      "message": "+1, Also, if we will support patchset-agnostic query (i.e user can search across all patchsets), the patchset in the $thing can be some magic number like -1 and when we match cls of a Run to the set, we will match both ${host, change, patchset} and ${host, change, -1}.",
+      "parentUuid": "99feb446_352c6593",
       "range": {
         "startLine": 125,
         "startChar": 1,
