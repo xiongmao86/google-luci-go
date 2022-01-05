@@ -22,6 +22,30 @@
       },
       "revId": "0b9f91a080a1b9440cfeed764b966a7f61eedb6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f52e1c27_8b6a948b",
+        "filename": "client/cmd/isolate/isolateimpl/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-01-05T06:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b1de0ef_965d8364",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 2
+      },
+      "revId": "0b9f91a080a1b9440cfeed764b966a7f61eedb6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
