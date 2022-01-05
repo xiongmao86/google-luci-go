@@ -22,6 +22,30 @@
       },
       "revId": "97d7bd67b9922714b9b626160c526ede5f9bab5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48641fdd_fce49079",
+        "filename": "client/cmd/isolate/isolateimpl/batch_archive.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-01-05T06:19:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93c1ccd5_e1f510ab",
+      "range": {
+        "startLine": 159,
+        "startChar": 17,
+        "endLine": 159,
+        "endChar": 28
+      },
+      "revId": "97d7bd67b9922714b9b626160c526ede5f9bab5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
