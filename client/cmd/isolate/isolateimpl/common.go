@@ -275,6 +275,11 @@ func (r *baseCommandRun) uploadToCAS(ctx context.Context, dumpJSON string, authO
 		return nil, err
 	}
 	defer f.Close()
+
+	for i, opt := range opts {
+		al.Printf("uploaded digest for %s: %s\n", opt.Isolate, rootDgs[i])
+	}
+
 	return rootDgs, json.NewEncoder(f).Encode(m)
 }
 
