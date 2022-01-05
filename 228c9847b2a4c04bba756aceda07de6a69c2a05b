@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b8c8d1f1_6e39909c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2022-01-05T04:22:43Z",
+      "side": 1,
+      "message": "I see. Make sense. Done.",
+      "parentUuid": "1ed93574_4f5debcc",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 41
+      },
+      "revId": "228c9847b2a4c04bba756aceda07de6a69c2a05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d2bb6c73_c0f66db2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ca3b27_72cd3e58",
+        "filename": "auth_service/impl/model/changelog_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2022-01-05T04:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85234eb4_2a76276b",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "228c9847b2a4c04bba756aceda07de6a69c2a05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f05918c_876c01fb",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-12-23T22:51:31Z",
       "side": 1,
       "message": "this should be a copy of original index.yaml: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/auth_service/index.yaml\n\nLayout of datastore indexes doesn\u0027t depend on what code is calling datastore (Python and Go), and they should be making same sort of queries.\n\n(Or just remove this file completely, since we still be deploying index.yaml from luci-py repo, until most of the code is in Go).",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 7
+      },
+      "revId": "228c9847b2a4c04bba756aceda07de6a69c2a05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8f9be7_c1b3ca45",
+        "filename": "auth_service/services/frontend/index.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2022-01-05T04:22:43Z",
+      "side": 1,
+      "message": "I see. I resolved this by copying the index.yaml in case I forget it in the future.",
+      "parentUuid": "7f05918c_876c01fb",
       "range": {
         "startLine": 1,
         "startChar": 0,
