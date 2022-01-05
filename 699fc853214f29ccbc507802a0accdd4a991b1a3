@@ -69,6 +69,115 @@
       "parentUuid": "2543b8f8_009cced3",
       "revId": "699fc853214f29ccbc507802a0accdd4a991b1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f2088d_8a6fe4f7",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-05T22:16:02Z",
+      "side": 1,
+      "message": "addAttn, like L482, for consistency.",
+      "range": {
+        "startLine": 351,
+        "startChar": 126,
+        "endLine": 351,
+        "endChar": 127
+      },
+      "revId": "699fc853214f29ccbc507802a0accdd4a991b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb0c35a_2433b293",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-05T22:16:02Z",
+      "side": 1,
+      "message": "please add an inline comment for the reason of NOTIFY_NONE.",
+      "range": {
+        "startLine": 455,
+        "startChar": 23,
+        "endLine": 455,
+        "endChar": 49
+      },
+      "revId": "699fc853214f29ccbc507802a0accdd4a991b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a272f43_85e84a93",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-05T22:16:02Z",
+      "side": 1,
+      "message": "I\u0027d consider to move these helpers into gerrit/whom.go, because I believe that other packages that use gerrit/whom.go will likely need the same helpers.\n\nHow about reforming them as following and move them to gerrit/whom.go?\n\n\n```\ntype Whoms []Whom\n\nfunc newWhoms(ws ...Whom) {\n   ....\n}\n\nfunc (ws Whoms) ToGerritNotifyDetails(...) *gerritpb.NotifyDetails {\n   ....\n}\n```",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 0
+      },
+      "revId": "699fc853214f29ccbc507802a0accdd4a991b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc94f6d_88e44c9a",
+        "filename": "cv/internal/gerrit/whom.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-05T22:16:02Z",
+      "side": 1,
+      "message": "I\u0027d use \"whoever uploaded the first patchset\", just like\n\"CQVoters are the users who have *voted* on CQ label\",",
+      "revId": "699fc853214f29ccbc507802a0accdd4a991b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ad6fed_69f2d09b",
+        "filename": "cv/internal/gerrit/whom.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-05T22:16:02Z",
+      "side": 1,
+      "message": "who",
+      "range": {
+        "startLine": 28,
+        "startChar": 27,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "699fc853214f29ccbc507802a0accdd4a991b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
