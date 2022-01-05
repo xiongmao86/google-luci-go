@@ -39,6 +39,30 @@
       },
       "revId": "fdd9d5577acc5cc61c0be916ff667eb6c16a673a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbdf733_75893811",
+        "filename": "buildbucket/appengine/frontend/service-default-go.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-05T00:23:05Z",
+      "side": 1,
+      "message": "I can make an argument that it should be 8 :D \n\nIn default settings on GAE, there\u0027s 1 connection in the pool and \"max_concurrent_requests: 10\".\n\nBut we increased \"max_concurrent_requests: 80\". So to stay at the same contention level we need 8 connections.\n\nI can\u0027t imagine what will break with larger-ish pool size (as long as it is reasonable). It will just consume more RAM per instance, but the amount of RAM per connection is hopefully negligible compared to RAM used for actual requests.\n\nSo... I propose to make it 8, because this number at least has some justification behind it. LGTM either way.",
+      "parentUuid": "350aa6bb_2f1268bf",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "fdd9d5577acc5cc61c0be916ff667eb6c16a673a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
