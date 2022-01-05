@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f012d446_b56d6480",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-05T18:00:16Z",
+      "side": 1,
+      "message": "Done, but I had to do it a bit different since groups is type []*model.AuthGroup and to get the includes we need the *groupNode.",
+      "parentUuid": "690e12be_18e9f650",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "e03cc258b0dc5d03a71de2d435d25d7ac3888f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "150b4efc_b19659db",
         "filename": "auth_service/impl/model/graph/graph.go",
         "patchSetId": 19
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-04T22:24:42Z",
       "side": 1,
       "message": "make(map[string]*groupNode, len(groups)) (and remove g.groups initialization from initializeNodes)",
+      "range": {
+        "startLine": 83,
+        "startChar": 16,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "e03cc258b0dc5d03a71de2d435d25d7ac3888f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f38735_b580c652",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-05T18:00:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "150b4efc_b19659db",
       "range": {
         "startLine": 83,
         "startChar": 16,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-04T22:24:42Z",
       "side": 1,
       "message": "need a test for `includes` and `included` (since it had a bug)",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "e03cc258b0dc5d03a71de2d435d25d7ac3888f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "851b5d7c_e08818c8",
+        "filename": "auth_service/impl/model/graph/graph_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-05T18:00:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6952721_04c3a440",
       "range": {
         "startLine": 53,
         "startChar": 5,
