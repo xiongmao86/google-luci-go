@@ -63,6 +63,30 @@
       },
       "revId": "fdd9d5577acc5cc61c0be916ff667eb6c16a673a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684b4c61_4b02ac95",
+        "filename": "buildbucket/appengine/frontend/service-default-go.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-05T00:41:06Z",
+      "side": 1,
+      "message": "Convinced and updated to 8. 😊",
+      "parentUuid": "dcbdf733_75893811",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "fdd9d5577acc5cc61c0be916ff667eb6c16a673a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
