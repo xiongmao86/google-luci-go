@@ -156,8 +156,16 @@ func (c *batchArchiveRun) main(a subcommands.Application, args []string) error {
 	if err != nil {
 		return err
 	}
-	_, err = c.uploadToCAS(ctx, c.dumpJSON, c.commonServerFlags.parsedAuthOpts, &c.casFlags, al, opts...)
-	return err
+	roots, err := c.uploadToCAS(ctx, c.dumpJSON, c.commonServerFlags.parsedAuthOpts, &c.casFlags, al, opts...)
+	if err != nil {
+		return err
+	}
+
+	for i, opt := range opts {
+		al.Printf("uploaded digest for %s: %s\n", opt.Isolate, roots[i])
+	}
+
+	return nil
 }
 
 func toArchiveOptions(genJSONPaths []string) ([]*isolate.ArchiveOptions, error) {
