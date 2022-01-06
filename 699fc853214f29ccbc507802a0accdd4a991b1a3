@@ -236,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8c5c55_4e7fa451",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-06T02:13:11Z",
+      "side": 1,
+      "message": "sgtm.",
+      "parentUuid": "d5d4affc_e453236a",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 0
+      },
+      "revId": "699fc853214f29ccbc507802a0accdd4a991b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfc94f6d_88e44c9a",
