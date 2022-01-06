@@ -16,6 +16,121 @@
       "message": "Reformulated purely in terms of Redis (i.e. no other database-backing options). See also updated go/luci-quota.",
       "revId": "544075c6c4eb11f4e3f9d6e4841a81345fd3a6b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db6b556_e5364b14",
+        "filename": "server/quota/config/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-06T02:12:07Z",
+      "side": 1,
+      "message": "happy new year.",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "544075c6c4eb11f4e3f9d6e4841a81345fd3a6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c9b157_ac4f38be",
+        "filename": "server/quota/config/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-06T02:12:07Z",
+      "side": 1,
+      "message": "nit; I\u0027d format as following.\nAlso, I\u0027d use e.g., not i.e., making an RPC is an example of blocking or heavy operations.\n\n// Get returns the named *pb.Policy.\n//\n// Should return relatively quickly.\n// e.g., avoid making an RPC",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 61
+      },
+      "revId": "544075c6c4eb11f4e3f9d6e4841a81345fd3a6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08512500_fcb87ece",
+        "filename": "server/quota/proto/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-06T02:12:07Z",
+      "side": 1,
+      "message": "Can this have `string description`, if this config will appear in lucicfg? Or, if there will be some tools that engineers can use to browse the current quota usages, then having a description field can make the tools producing more human friendly outputs.\n\nFor example, a description can provide how readers should interpret the numbers, including the quota unit.",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "544075c6c4eb11f4e3f9d6e4841a81345fd3a6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6ff6e4_f44255b1",
+        "filename": "server/quota/proto/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-06T02:12:07Z",
+      "side": 1,
+      "message": "what are the valid character sets for name?\nmax length?",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "544075c6c4eb11f4e3f9d6e4841a81345fd3a6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22685e12_df339953",
+        "filename": "server/quota/proto/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-06T02:12:07Z",
+      "side": 1,
+      "message": "It\u0027d be good to list the possible string substitutions available in name.\n(Or, a link to the page)\n(Or, just a TODO)",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "544075c6c4eb11f4e3f9d6e4841a81345fd3a6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
