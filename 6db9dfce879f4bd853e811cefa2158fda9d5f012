@@ -46,6 +46,30 @@
       },
       "revId": "6db9dfce879f4bd853e811cefa2158fda9d5f012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfb66e6_16bd4ddb",
+        "filename": "cv/internal/gerrit/updater/updater_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-06T18:37:43Z",
+      "side": 1,
+      "message": "wait... I thought ShouldEqual works for all primitive data types. No?? At least, I always use ShouldEqual to check equality of strings. I think they are widely used in our code as well: https://source.chromium.org/search?q\u003d%22ShouldEqual,%20%5C%22%22\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "parentUuid": "b536fdfa_7605cda3",
+      "range": {
+        "startLine": 62,
+        "startChar": 17,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "6db9dfce879f4bd853e811cefa2158fda9d5f012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
