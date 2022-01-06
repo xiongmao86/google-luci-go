@@ -22,6 +22,30 @@
       },
       "revId": "6db9dfce879f4bd853e811cefa2158fda9d5f012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b536fdfa_7605cda3",
+        "filename": "cv/internal/gerrit/updater/updater_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-06T18:16:29Z",
+      "side": 1,
+      "message": "ShouldEqual doesn\u0027t work for strings in general; do you have evidence to the contrary?",
+      "parentUuid": "cee11ea3_7d20b76c",
+      "range": {
+        "startLine": 62,
+        "startChar": 17,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "6db9dfce879f4bd853e811cefa2158fda9d5f012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
