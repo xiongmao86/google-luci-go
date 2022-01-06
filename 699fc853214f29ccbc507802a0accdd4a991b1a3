@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e05a5840_4f566669",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-06T00:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3f2088d_8a6fe4f7",
+      "range": {
+        "startLine": 351,
+        "startChar": 126,
+        "endLine": 351,
+        "endChar": 127
+      },
+      "revId": "699fc853214f29ccbc507802a0accdd4a991b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efb0c35a_2433b293",
@@ -107,6 +131,30 @@
       "writtenOn": "2022-01-05T22:16:02Z",
       "side": 1,
       "message": "please add an inline comment for the reason of NOTIFY_NONE.",
+      "range": {
+        "startLine": 455,
+        "startChar": 23,
+        "endLine": 455,
+        "endChar": 49
+      },
+      "revId": "699fc853214f29ccbc507802a0accdd4a991b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c939fe1d_e6abb4d9",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-06T00:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb0c35a_2433b293",
       "range": {
         "startLine": 455,
         "startChar": 23,
@@ -142,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5d4affc_e453236a",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-06T00:29:20Z",
+      "side": 1,
+      "message": "That\u0027s actually a good point. I don\u0027t think ToGerritNotifyDetails and ToGerritAttentionSetInput are good API to expose because\n  1. If you take reviewers, voters, owner as input, then if we add another whom in the future, we need to change the interface everywhere.\n  2. If you take gerritpb.ChangeInfo as input, calling ToGerritNotifyDetails and \nToGerritAttentionSetInput means duplicate computation because most of the time, the people who are notified will also be added to the attentionset.\n\nTherefore, I would propose following interface:\n\n```\ntype Whoms []Whom\n\nfunc (whoms Whoms) ToAccountIDs(ci *gerritpb.ChangeInfo) []int64 {\n // ....\n}\n```\n\nThis way, it\u0027s very easy to reuse the result and constructing NotifyDetails and AttentionSetInput are also fairly easy. \n\nWDYT? Also, would you mind me creating a new CL for this further refactoring so that I can land this change first since it\u0027s already a big CL.",
+      "parentUuid": "2a272f43_85e84a93",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 0
+      },
+      "revId": "699fc853214f29ccbc507802a0accdd4a991b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfc94f6d_88e44c9a",
         "filename": "cv/internal/gerrit/whom.go",
         "patchSetId": 3
@@ -153,6 +225,24 @@
       "writtenOn": "2022-01-05T22:16:02Z",
       "side": 1,
       "message": "I\u0027d use \"whoever uploaded the first patchset\", just like\n\"CQVoters are the users who have *voted* on CQ label\",",
+      "revId": "699fc853214f29ccbc507802a0accdd4a991b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8862b575_b4311193",
+        "filename": "cv/internal/gerrit/whom.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-06T00:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfc94f6d_88e44c9a",
       "revId": "699fc853214f29ccbc507802a0accdd4a991b1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -170,6 +260,30 @@
       "writtenOn": "2022-01-05T22:16:02Z",
       "side": 1,
       "message": "who",
+      "range": {
+        "startLine": 28,
+        "startChar": 27,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "699fc853214f29ccbc507802a0accdd4a991b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd88f92_47638747",
+        "filename": "cv/internal/gerrit/whom.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-06T00:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8ad6fed_69f2d09b",
       "range": {
         "startLine": 28,
         "startChar": 27,
