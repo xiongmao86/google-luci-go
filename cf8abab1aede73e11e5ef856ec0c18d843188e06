@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb352465_3cecf184",
+        "filename": "milo/frontend/resultui/src/libs/queries/utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-06T22:16:15Z",
+      "side": 1,
+      "message": "This may break some saved/generated URLs \n\nBut this should be not be a big issue because\n1. most generated URLs are using variant hash filter.\n2. most unencoded values can decode to the same value just fine. only values that contain \"%\" will be affected.\n3. we still render the page just fine, users can edit the variant value via the input box if needed. we can show a warning if many users encounter this.",
+      "revId": "cf8abab1aede73e11e5ef856ec0c18d843188e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
