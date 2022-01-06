@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6853f9_025c4b61",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-06T21:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94dd61e1_0294b902",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 5
+      },
+      "revId": "ce5cd6027512f5fbabd34f3ce6bf8b1ad59a7305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d9514df_8c449054",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-21T05:17:33Z",
       "side": 1,
       "message": "I think you are confusing identity kind with node kind.\n\nThis should be `Kind string` with possible values \"IDENTITY\", \"GLOB\", \"GROUP\". Identities of all kinds are represented by IDENTITY node.\n\nPython code uses the runtime type of `value` to represent the node kind [1]. This is not the best way to do it in Go, better to have explicit Kind field in the struct (it is also necessary for JSON serialization).\n\n[1]: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/components/components/auth/ui/rest_api.py#1327",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "ce5cd6027512f5fbabd34f3ce6bf8b1ad59a7305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc190515_25685988",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-06T21:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d9514df_8c449054",
       "range": {
         "startLine": 44,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e49c5c39_155dbbf6",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-06T21:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd76fab4_61049712",
+      "range": {
+        "startLine": 54,
+        "startChar": 41,
+        "endLine": 54,
+        "endChar": 57
+      },
+      "revId": "ce5cd6027512f5fbabd34f3ce6bf8b1ad59a7305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4aadc76_2c6747ba",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-12-21T05:17:33Z",
       "side": 1,
       "message": "this mixes logic between two classes\n\n* Graph represents a full group graph and can execute queries over it (like, building a Subgraph).\n* Subgraph represents a subset of a graph and it can serialize itself into JSON. It knows *nothing* about full Graph.\n\nGraph builds Subgraph (perhaps in its GetRelevantSubgraph method). Subgraph should just expose operations for adding nodes and edges, and to be serialized into JSON. It should not ask anything from Graph. Graph will be constructing it and will provide all information up-front.\n\nAs a consequence, unit-testing Subgraph methods (like addNode, addEdge, JSON serialization) *must not* require building Graph first. The test should be able to call methods directly.\n\nAnd tests for GetRelevantSubgraph should be located entirely in Graph\u0027s section of unit tests.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "ce5cd6027512f5fbabd34f3ce6bf8b1ad59a7305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d592580f_acc14f3a",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-06T21:41:30Z",
+      "side": 1,
+      "message": "Done. Will include tests for GetRelevantSubgraph in Graph\u0027s section when I submit it.",
+      "parentUuid": "a4aadc76_2c6747ba",
       "range": {
         "startLine": 61,
         "startChar": 0,
