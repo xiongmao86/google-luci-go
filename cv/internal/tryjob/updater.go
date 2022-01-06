@@ -20,11 +20,17 @@ import (
 	"strings"
 	"sync"
 
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/cv/internal/common"
 )
+
+const TaskClass = "update-tryjob"
 
 type updaterBackend interface {
 	// Kind identifies the backend.
@@ -61,8 +67,15 @@ func NewUpdater(tqd *tq.Dispatcher, rm rmNotifier) *Updater {
 		rmNotifier: rm,
 		backends:   make(map[string]updaterBackend, 1),
 	}
-	// TODO(crbug.com/1227363): implement.
-	// u.tqd.RegisterTaskClass(..., Handler: u.handleTask, ...)
+	u.tqd.RegisterTaskClass(tq.TaskClass{
+		ID:        TaskClass,
+		Prototype: &UpdateTryjobTask{},
+		Queue:     "update-tryjob",
+		Kind:      tq.FollowsContext,
+		Handler: func(ctx context.Context, payload proto.Message) error {
+			return common.TQifyError(ctx, u.handleTask(ctx, payload.(*UpdateTryjobTask)))
+		},
+	})
 	return u
 }
 
@@ -98,11 +111,67 @@ func (u *Updater) Schedule(ctx context.Context, id common.TryjobID, eid External
 }
 
 func (u *Updater) handleTask(ctx context.Context, task *UpdateTryjobTask) error {
-	// TODO(crbug.com/1227363): implement.
+	tj := &Tryjob{ID: common.TryjobID(task.Id)}
+
 	// 1. Load Tryjob depending supporting both task.GetId or task.GetExternalID()
 	// being set.
+	switch {
+	case task.GetId() != 0:
+		if err := datastore.Get(ctx, tj); err != nil {
+			return errors.Annotate(err, "loading Tryjob with id %d", task.Id).Tag(transient.Tag).Err()
+		}
+	case task.GetExternalId() != "":
+		var err error
+		switch tj, err = ExternalID(task.ExternalId).Load(ctx); {
+		case err != nil:
+			return errors.Annotate(err, "loading Tryjob with ExternalID %s", task.ExternalId).Tag(transient.Tag).Err()
+		case tj == nil:
+			return errors.Reason("unknown Tryjob with ExternalID %s", task.ExternalId).Err()
+		}
+	default:
+		return errors.Reason("expected at least one of {Id, ExternalId} in %+v", task).Err()
+	}
+
 	// 2. Dispatch to backend.
+	backend, err := u.backendFor(tj)
+	if err != nil {
+		return errors.Annotate(err, "resolving backend for %v", tj).Err()
+	}
+
+	status, result, err := backend.Update(ctx, tj)
+	if err != nil {
+		return errors.Annotate(err, "reading status and result from %q", tj.ExternalID).Err()
+	}
+
 	// 3. Update && notify Runs, if necessary.
+	if status != tj.Status {
+		err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+			tj = &Tryjob{ID: common.TryjobID(tj.ID)}
+			if innerErr := datastore.Get(ctx, tj); innerErr != nil {
+				return innerErr
+			}
+			if status == tj.Status {
+				// A parallel task must have already updated this tryjob.
+				return nil
+			}
+			tj.Status = status
+			tj.Result = result
+			if innerErr := datastore.Put(ctx, tj); innerErr != nil {
+				return innerErr
+			}
+			allRuns := append(common.RunIDs{tj.TriggeredBy}, tj.ReusedBy...)
+			for _, run := range allRuns {
+				if run != "" {
+					u.rmNotifier.NotifyTryjobsUpdated(ctx, run, TryjobUpdatedEvents{
+						Events: []*TryjobUpdatedEvent{{TryjobId: int64(tj.ID)}}})
+				}
+			}
+			return nil
+		}, nil)
+		if err != nil {
+			return errors.Annotate(err, "updating tryjob %v", tj.ExternalID).Tag(transient.Tag).Err()
+		}
+	}
 	return nil
 }
 
