@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "201c11a0_e54ff6cc",
+        "filename": "milo/frontend/resultui/src/libs/queries/th_filter_query.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-07T05:16:57Z",
+      "side": 1,
+      "message": "I updated the code.\nUser still needs to encode the following characters:\n\u0027 \u0027 -\u003e \u0027+\u0027,\n\u0027+\u0027 -\u003e \u0027%2b\u0027,\n\u0027%\u0027 -\u003e \u0027%25\u0027,\n\nother characters don\u0027t need to be encoded.\n\u0027+\u0027 and \u0027%\u0027 are very rare and changing \u0027 \u0027 to \u0027+\u0027 is not too bad.",
+      "parentUuid": "148562b4_64289ff1",
+      "range": {
+        "startLine": 125,
+        "startChar": 25,
+        "endLine": 125,
+        "endChar": 65
+      },
+      "revId": "cf8abab1aede73e11e5ef856ec0c18d843188e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb352465_3cecf184",
         "filename": "milo/frontend/resultui/src/libs/queries/utils.ts",
         "patchSetId": 2
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00493cb3_5c1d5465",
+        "filename": "milo/frontend/resultui/src/libs/queries/utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-07T05:16:57Z",
+      "side": 1,
+      "message": "updated to use regex so \u0027\u003d\u0027 can be used without encoding.",
+      "parentUuid": "a22fd0bd_d5cde15a",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 23,
+        "endChar": 41
+      },
+      "revId": "cf8abab1aede73e11e5ef856ec0c18d843188e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05d9c3d2_1070c774",
@@ -77,6 +125,24 @@
       "writtenOn": "2022-01-07T04:05:09Z",
       "side": 1,
       "message": "Add a test case for value with \u003d, eg key\u003dvaluekey\u003drealvalue",
+      "revId": "cf8abab1aede73e11e5ef856ec0c18d843188e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5286299a_f50b550e",
+        "filename": "milo/frontend/resultui/src/libs/queries/utils_test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-07T05:16:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05d9c3d2_1070c774",
       "revId": "cf8abab1aede73e11e5ef856ec0c18d843188e06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
