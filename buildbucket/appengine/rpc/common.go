@@ -18,6 +18,7 @@ import (
 	"context"
 	"crypto/subtle"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
@@ -283,6 +284,21 @@ func validateCommit(cm *pb.GitilesCommit) error {
 	return nil
 }
 
+// bIDFromToken tries to get build id from the build token.
+func bIDFromToken(token string) (int64, error) {
+	parts := strings.Split(token, "/")
+	if len(parts) == 2 {
+		bID, err := strconv.Atoi(parts[0])
+		if err != nil {
+			return 0, errors.Reason("failed to get build ID from build token").Err()
+		}
+		return int64(bID), nil
+	}
+	// TODO(chanli): return an error when it's guaranteed that all the build
+	// tokens have the build id as prefix.
+	return 0, nil
+}
+
 // validateBuildToken validates the update token from the header.
 func validateBuildToken(ctx context.Context, b *model.Build) error {
 	if b.UpdateToken == "" {
@@ -293,6 +309,16 @@ func validateBuildToken(ctx context.Context, b *model.Build) error {
 	buildToks := md.Get(BuildTokenKey)
 	if len(buildToks) == 0 {
 		return appstatus.Errorf(codes.Unauthenticated, "missing header %q", BuildTokenKey)
+	}
+
+	bID, err := bIDFromToken(buildToks[0])
+	if err != nil {
+		return perm.NotFoundErr(ctx)
+	}
+
+	// The build ID in the build token doesn't match the b.ID.
+	if bID != 0 && bID != b.ID {
+		return perm.NotFoundErr(ctx)
 	}
 
 	// validate it against the token stored in the build entity.
