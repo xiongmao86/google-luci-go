@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cef2bb3_3832b6ad",
+        "filename": "server/quota/config/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-01-07T00:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8db6b556_e5364b14",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "544075c6c4eb11f4e3f9d6e4841a81345fd3a6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14c9b157_ac4f38be",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd49c05_a9de3b3f",
+        "filename": "server/quota/config/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-01-07T00:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14c9b157_ac4f38be",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 61
+      },
+      "revId": "544075c6c4eb11f4e3f9d6e4841a81345fd3a6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08512500_fcb87ece",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-01-06T02:12:07Z",
       "side": 1,
       "message": "Can this have `string description`, if this config will appear in lucicfg? Or, if there will be some tools that engineers can use to browse the current quota usages, then having a description field can make the tools producing more human friendly outputs.\n\nFor example, a description can provide how readers should interpret the numbers, including the quota unit.",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "544075c6c4eb11f4e3f9d6e4841a81345fd3a6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e1ef61_e893784d",
+        "filename": "server/quota/proto/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-01-07T00:27:49Z",
+      "side": 1,
+      "message": "Config users can\u0027t really define arbitrary policies for a service, the service has to be written to use certain named policies, meaning that the service knows what every configured policy means. Having a separate description field that the service doesn\u0027t control means having to keep the service\u0027s understanding of the policy and the documentation in the description field in sync.\nAt any rate I\u0027ll consider adding it later if needed.",
+      "parentUuid": "08512500_fcb87ece",
       "range": {
         "startLine": 18,
         "startChar": 8,
@@ -123,6 +195,54 @@
       "writtenOn": "2022-01-06T02:12:07Z",
       "side": 1,
       "message": "It\u0027d be good to list the possible string substitutions available in name.\n(Or, a link to the page)\n(Or, just a TODO)",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "544075c6c4eb11f4e3f9d6e4841a81345fd3a6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c288869_5f8c9947",
+        "filename": "server/quota/proto/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-01-07T00:27:49Z",
+      "side": 1,
+      "message": "Will add when I add validation, I haven\u0027t decided yet.",
+      "parentUuid": "3e6ff6e4_f44255b1",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "544075c6c4eb11f4e3f9d6e4841a81345fd3a6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc41031_7c511e38",
+        "filename": "server/quota/proto/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-01-07T00:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22685e12_df339953",
       "range": {
         "startLine": 19,
         "startChar": 2,
