@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "148562b4_64289ff1",
+        "filename": "milo/frontend/resultui/src/libs/queries/th_filter_query.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-07T04:05:09Z",
+      "side": 1,
+      "message": "Do we really expect users to type %20 etc into the UI?",
+      "range": {
+        "startLine": 125,
+        "startChar": 25,
+        "endLine": 125,
+        "endChar": 65
+      },
+      "revId": "cf8abab1aede73e11e5ef856ec0c18d843188e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb352465_3cecf184",
         "filename": "milo/frontend/resultui/src/libs/queries/utils.ts",
         "patchSetId": 2
@@ -14,6 +37,46 @@
       "writtenOn": "2022-01-06T22:16:15Z",
       "side": 1,
       "message": "This may break some saved/generated URLs \n\nBut this should be not be a big issue because\n1. most generated URLs are using variant hash filter.\n2. most unencoded values can decode to the same value just fine. only values that contain \"%\" will be affected.\n3. we still render the page just fine, users can edit the variant value via the input box if needed. we can show a warning if many users encounter this.",
+      "revId": "cf8abab1aede73e11e5ef856ec0c18d843188e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22fd0bd_d5cde15a",
+        "filename": "milo/frontend/resultui/src/libs/queries/utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-07T04:05:09Z",
+      "side": 1,
+      "message": "what happens if the user does type an \u003d character in the value?  Can\u0027t we just use:\n\nconst [key, ...valueParts] \u003d source.split(\u0027\u003d\u0027);\nconst value \u003d valueParts.join(\u0027\u003d\u0027);\n\n?",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 23,
+        "endChar": 41
+      },
+      "revId": "cf8abab1aede73e11e5ef856ec0c18d843188e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d9c3d2_1070c774",
+        "filename": "milo/frontend/resultui/src/libs/queries/utils_test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-07T04:05:09Z",
+      "side": 1,
+      "message": "Add a test case for value with \u003d, eg key\u003dvaluekey\u003drealvalue",
       "revId": "cf8abab1aede73e11e5ef856ec0c18d843188e06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
