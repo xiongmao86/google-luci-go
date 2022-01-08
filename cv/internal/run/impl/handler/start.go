@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/cv/internal/acls"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit"
@@ -82,6 +83,14 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 	})
 	if err := eg.Wait(); err != nil {
 		return nil, err
+	}
+
+	switch ok, err := acls.CheckRunCLsAccess(ctx, cg, rs, runCLs); {
+	case err != nil:
+		return nil, errors.Annotate(err, "CheckRunCLsAccess").Err()
+	case !ok:
+		rs.LogInfo(ctx, "RunStart", "Failed: insufficient access to the RunCL(s).")
+		// TODO(crbug/1268574): enqueue long op to cancel triggers.
 	}
 
 	switch requirement, err := computeRequirement(ctx, requirementInput{
