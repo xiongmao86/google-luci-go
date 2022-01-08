@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "487820b5_179350ae",
+        "filename": "cv/internal/acls/runcls.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-08T02:59:15Z",
+      "side": 1,
+      "message": "This and L51 don\u0027t print out err.String(). Invalid trigger and owner shouldn\u0027t be caused just by users or wrong project configs, and CV users should escalate the issues if they ever experience a CV failure w/ these messages.\n\n(And I expect that we should be able to find the detailed error logs, if the user provides the RunID)",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 76
+      },
+      "revId": "44554af8a88c27680d7599d40c6b6f839ed18295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "389825bd_1f5959df",
+        "filename": "cv/internal/acls/runcls.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-08T02:59:15Z",
+      "side": 1,
+      "message": "Intentionally didn\u0027t use GetGerritCqAbility() and GetCommitterList(). They are documented as required in the proto file. If GerritCqAbility is nil, this should panic.",
+      "range": {
+        "startLine": 65,
+        "startChar": 55,
+        "endLine": 65,
+        "endChar": 86
+      },
+      "revId": "44554af8a88c27680d7599d40c6b6f839ed18295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95bdf598_e7f39a91",
+        "filename": "cv/internal/cvtesting/e2e/e2e.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-08T02:59:15Z",
+      "side": 1,
+      "message": "GerritCQAbility is a required field. Hence, MakeCfgSingular() and other helper functions should populate it by default.",
+      "range": {
+        "startLine": 469,
+        "startChar": 4,
+        "endLine": 471,
+        "endChar": 6
+      },
+      "revId": "44554af8a88c27680d7599d40c6b6f839ed18295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd27aabe_823dbc9e",
+        "filename": "cv/internal/cvtesting/e2e/submit_tree_checks_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-08T02:59:15Z",
+      "side": 1,
+      "message": "TreeStatus is an optional verifier. Hence, unlike GerritCqVerifier, it should be set in individual tests, as necessary.",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "44554af8a88c27680d7599d40c6b6f839ed18295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d65b25_60dbf4e9",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-08T02:59:15Z",
+      "side": 1,
+      "message": "I had an offline chat with Yiwei, and here is the migration plan.\n1) Add a new field in Run to track the decision made by CV\u0027s implementation.\n2) When CQD calls CV\u0027\u0027s migration API for verification-completed, then CV will compare the decisions made by both implementations. If there is a disagreement, write a cloud-log with the RunID.\n3) Manually investigate into such Runs, and fix all the problems until both implementations completely agrees with each other (for at least 1 week?)\n4) Update this code to cancel the Run, if CV\u0027s implementation said \"not-ok\", and then clean up stuffs.\n\nLet me know if I missed anything.",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "44554af8a88c27680d7599d40c6b6f839ed18295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

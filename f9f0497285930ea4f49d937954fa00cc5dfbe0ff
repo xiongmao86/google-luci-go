@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4043e8_b44b291a",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-08T02:59:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c836028_55c270dd",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0056d2d_f8a496b4",
@@ -163,6 +187,30 @@
         "startChar": 57,
         "endLine": 65,
         "endChar": 88
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ad9038_3cb22c6b",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-08T02:59:15Z",
+      "side": 1,
+      "message": "IsMember() doesn\u0027t allow to specify the user. In this level of abstraction, it\u0027s not clear that the current user is cl.triggerer",
+      "parentUuid": "8e7efaef_1c1ddc3b",
+      "range": {
+        "startLine": 65,
+        "startChar": 13,
+        "endLine": 65,
+        "endChar": 32
       },
       "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -279,6 +327,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2cbd5c8_5e2e162a",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-08T02:59:15Z",
+      "side": 1,
+      "message": "We have CheckRunAccess() in acls, and renamed this func with \"CheckRunCLsAccess().",
+      "parentUuid": "e270c45e_f54a63b5",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 35
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d0d5fb_dc4f6b35",
@@ -302,6 +374,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a61711_f5757451",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-08T02:59:15Z",
+      "side": 1,
+      "message": "Thanks for a good suggestion. Done w/ some modifications. PTAL",
+      "parentUuid": "b3d0d5fb_dc4f6b35",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6ea69b9_2488da61",
@@ -315,6 +411,30 @@
       "writtenOn": "2021-12-16T22:38:05Z",
       "side": 1,
       "message": "Yes, though I think code right here shouldn\u0027t care about it being a long op. It should be something like existing impl.endRun helper, which in turn does whatever is necessary\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/common.go;l\u003d45;drc\u003d2e068b33b927111437852b2fabe5181e52d4f1aa\n\n(I guess we should wait for Yiwei\u0027s long-op-ization of trigger cancellation to land)",
+      "range": {
+        "startLine": 91,
+        "startChar": 26,
+        "endLine": 91,
+        "endChar": 42
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "058fe9bd_0443ffcb",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-08T02:59:15Z",
+      "side": 1,
+      "message": "Ack. Will do it in a separate CL.",
+      "parentUuid": "d6ea69b9_2488da61",
       "range": {
         "startLine": 91,
         "startChar": 26,
