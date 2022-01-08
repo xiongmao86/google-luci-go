@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/cv/internal/acls"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit"
@@ -82,6 +83,23 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 	})
 	if err := eg.Wait(); err != nil {
 		return nil, err
+	}
+
+	switch ok, err := acls.CheckRunCLsAccess(ctx, cg, rs, runCLs); {
+	case err != nil:
+		return nil, errors.Annotate(err, "CheckRunCLsAccess").Err()
+	case !ok:
+		// TODO(crbug/1268574): Add a config field to choose verifier
+		// implementation.
+		//
+		// Let the Run move forwards. CQD should reject the Run via
+		// the migration steps.
+		//
+		// If CV's is chosen, this should trigger the cancel.
+		// If CQD's implementation is chosen, this should record the decision
+		// w/o cancelling the Run, so that CV can later find if both
+		// implementations agree with each other.
+		rs.LogInfo(ctx, "RunStart", "Would fail: insufficient access to the RunCL(s); expecting that CQD will reject this Run")
 	}
 
 	switch requirement, err := computeRequirement(ctx, requirementInput{
