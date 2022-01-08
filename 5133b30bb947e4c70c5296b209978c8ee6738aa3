@@ -39,6 +39,30 @@
       },
       "revId": "5133b30bb947e4c70c5296b209978c8ee6738aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac76cf2a_e170b95f",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-08T01:46:46Z",
+      "side": 1,
+      "message": "True, this could be a generic error. But I\u0027m using a customized interface for two reasons.\n\n1. I suspect the signature of Compute func will become `func Compute(ctx context.Context, in Input) (ComputationResult, error)` where the error as the second return argument indicates internal error (like network request fails) and ComputationResult.ComputationError field indicates the error caused by invalid Project Config or invalid user directive (e.g. including a non-existent builder). Therefore, I want to differentiate these two.\n2. There may be more dynamic generation logic. For example, we could have 2 method, one for public message and one of internal debugging purpose so that we don\u0027t leak info to public.\n\nI guess the confusion is from `Error` in the type name. I admit that it\u0027s a badly named type. How does `InvalidDirective` sound?",
+      "parentUuid": "7b6c1038_4ec07a7e",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "5133b30bb947e4c70c5296b209978c8ee6738aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
