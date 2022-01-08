@@ -63,6 +63,30 @@
       },
       "revId": "5133b30bb947e4c70c5296b209978c8ee6738aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dceb4d0a_eaf2f127",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-08T02:09:05Z",
+      "side": 1,
+      "message": "I like that. Perhaps `type ComputationFailure interface{Reason() string}`",
+      "parentUuid": "ac76cf2a_e170b95f",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "5133b30bb947e4c70c5296b209978c8ee6738aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
