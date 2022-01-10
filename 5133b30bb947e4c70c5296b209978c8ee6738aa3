@@ -87,6 +87,30 @@
       },
       "revId": "5133b30bb947e4c70c5296b209978c8ee6738aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc830ee6_9543fa68",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-10T19:55:08Z",
+      "side": 1,
+      "message": "Done. Also, I add the error in the return argument back since most likely we will need it.",
+      "parentUuid": "dceb4d0a_eaf2f127",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "5133b30bb947e4c70c5296b209978c8ee6738aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
