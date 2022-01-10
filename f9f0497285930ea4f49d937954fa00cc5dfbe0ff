@@ -425,6 +425,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42e6367b_2f7ef5c4",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-10T22:47:10Z",
+      "side": 1,
+      "message": "\"ACL\" and \"Access\" sounds like similar things to me. Therefore, if acls package already has `CheckRunAccess` function, I think we should now explicitly call what kind of Access is that. Specifically, I think we can rename it to `CheckRunReadAccess` or `CheckRunReadACL` for disambiguation. \n\nI\u0027m not actually a big fan of naming it as `CheckRunCLsACL` or `CheckRunCLsAcesss`. I agree with what Scott says about `This verifier actually checks if the triggerer can run a Run for the given CLs...`. But I think checking whether triggerer can run a Run for each CLs falls under the bigger category to check whether Run meets the creation ACL. Therefore, as an exported func for `acls` package, we should name the function after what it is trying to accomplish but not how it is accomplishing $things. An immediate example is that, say tomorrow, if we move to API triggered world, I imagine the same function would be used. However, `CheckRunCLsACL` wouldn\u0027t make much sense because the trigger now comes from the API input.\n\nTherefore, my suggestion is to name the function as `CheckRunCreateACL` and als rename the existing `CheckRunAccess` to `CheckRunReadACL`.\n\n\nOf course, I admit that calling `CheckRunCreateACL` in periodical task of Run Manager is a bit weird from readability point of view. But I think we can solve that by adding proper comment. WDYT?",
+      "parentUuid": "7db9a1f3_9fd3ac77",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 35
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3d0d5fb_dc4f6b35",
         "filename": "cv/internal/run/impl/handler/start.go",
         "patchSetId": 5

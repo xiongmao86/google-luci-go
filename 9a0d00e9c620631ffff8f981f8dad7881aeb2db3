@@ -55,6 +55,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cd6add8_20409fb5",
+        "filename": "cv/internal/acls/runcls.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-10T22:47:10Z",
+      "side": 1,
+      "message": "nit: to be more precise, I\u0027d reword it to\n\nThe identity of the user who triggered Run on CL(%s) is invalid: %q, cl.ExternalID.MustURL(), cl.Trigger.Email",
+      "range": {
+        "startLine": 38,
+        "startChar": 28,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5dfd3be8_a6bc8b95",
         "filename": "cv/internal/acls/runcls.go",
         "patchSetId": 9
@@ -71,6 +94,29 @@
         "startChar": 38,
         "endLine": 43,
         "endChar": 45
+      },
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee71904_3303b133",
+        "filename": "cv/internal/acls/runcls.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-10T22:47:10Z",
+      "side": 1,
+      "message": "```\nif commiterList :\u003d v.GerritCqAbility.CommitterList; len(commiterList) !\u003d 0 {\n  return auth.GetState(ctx).DB().IsMember(ctx, trigger, commiterList)\n}\nreturn true, nil",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 87
       },
       "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -229,6 +275,29 @@
         "startChar": 3,
         "endLine": 126,
         "endChar": 34
+      },
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61574cee_1b6cffd8",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-10T22:47:10Z",
+      "side": 1,
+      "message": "I\u0027m wondering if a config field is really needed. Previously, it is needed because we need to simultaneously turn off the control in CQDaemon while we are enabling the control in LUCI CV. However, in this case, if LUCI CV takes control and it decides no_access, the Run will fail immediately and CQDaemon will never get to see this Run because according to the migration protocol, CQDaemon will only work on Run in RUNNING status. In other word, making LUCI take control will automatically stop CQDaemon controlling this behavior. Therefore, I don\u0027t think a config is necessary because we can just land code to make LUCI CV authoritative and I think it\u0027s also safe to roll back.",
+      "range": {
+        "startLine": 92,
+        "startChar": 26,
+        "endLine": 93,
+        "endChar": 20
       },
       "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
