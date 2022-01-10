@@ -218,6 +218,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "70e6f197_7f5c0637",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-10T13:21:34Z",
+      "side": 1,
+      "message": "Oh, right! Sorry for noise.",
+      "parentUuid": "18ad9038_3cb22c6b",
+      "range": {
+        "startLine": 65,
+        "startChar": 13,
+        "endLine": 65,
+        "endChar": 32
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9b83a6b7_684f269a",
         "filename": "cv/internal/run/impl/handler/gerrit_cq_ability_test.go",
         "patchSetId": 5
@@ -353,6 +377,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a280ec91_addee974",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-10T13:21:34Z",
+      "side": 1,
+      "message": "I\u0027m strongly against CheckRunCLsAccess name.\n\nIt can easily be confused with having access to CL details of a Run (ie checking READ permission). In fact, CheckRunAccess() is indeed checking a READ permission to the Run.\n\nSpecifically, there is no \"Access\" to the Run that is in question, but whether Run itself can continue.",
+      "parentUuid": "f2cbd5c8_5e2e162a",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 35
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3d0d5fb_dc4f6b35",
         "filename": "cv/internal/run/impl/handler/start.go",
         "patchSetId": 5
@@ -388,6 +436,30 @@
       "side": 1,
       "message": "Thanks for a good suggestion. Done w/ some modifications. PTAL",
       "parentUuid": "b3d0d5fb_dc4f6b35",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a3bb21_8c399bd1",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-10T13:21:34Z",
+      "side": 1,
+      "message": "This suggestion is still valid -- the newest patchset only slightly improves things.",
+      "parentUuid": "02a61711_f5757451",
       "range": {
         "startLine": 90,
         "startChar": 1,

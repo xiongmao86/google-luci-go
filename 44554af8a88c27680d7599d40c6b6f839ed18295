@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95bad0e4_ebb884c2",
+        "filename": "cv/internal/acls/runcls.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-10T13:21:34Z",
+      "side": 1,
+      "message": "Major Design issue: this exposes Run\u0027s impl details to generic ACL package. It\u0027s a layering violation. I propose to keep ACL interface small:\n\n  ACL func:\n    given:\n      the Run, its applicable Project config + its CLs\n    return structured reason(s) why Run can\u0027t continue (if any).\n    \nwhile the Run handler takes care of acting on the ACL func results:\n  * change Run status\n  * record it via RunLog for UI display\n  * etc\n  \n  \nConsider also that some day, we\u0027ll use this function **before** the Run even starts  to check its feasibility (once CV runs can be created via API calls instead of CQ+1/CQ+2 voting).",
+      "range": {
+        "startLine": 33,
+        "startChar": 68,
+        "endLine": 33,
+        "endChar": 86
+      },
+      "revId": "44554af8a88c27680d7599d40c6b6f839ed18295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "487820b5_179350ae",
         "filename": "cv/internal/acls/runcls.go",
         "patchSetId": 8
@@ -49,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01b07f00_68a070e3",
+        "filename": "cv/internal/acls/runcls.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-10T13:21:34Z",
+      "side": 1,
+      "message": "Yes, this makes sense.\n\nHowever, we use GetX() in CV code to be ready for future opaque Go Proto API, which will not allow access to the struct fields directly. See internal go/go-opaque-proto-faq . I think it\u0027s worth following this, unless you (as LUCI owners) decide to stick to old proto library forever.\n\nNOTE: unfortunately, the proto lib / generator we are still using doesn\u0027t allow setting values via setters, so I still had to write\n  v.GerritCqAbility \u003d \u0026...{...}\ninstead of something like \n  v.SetGerritCqAbility(\u0026...{...})\n\nThus, overall, our combined use of .GetX() and raw .X inside CV looks quite messy on the first glance, even though there is a reason.\n\n\n\u003d\u003d\u003d\nBack when we started CV, Yiwei and I started using GetX consistently based on Yiwei\u0027s earlier work on proto + BB. I was expecting the proto library to provide setters really soon, so I tolerated Get() boilerplate.\n\n1 year later, I\u0027m undecided between:\n  * easier future migration to new proto lib\n vs\n   * consistency with the rest of LUCI Go codebase\n    (ie don\u0027t use GetX() except when you mean to check for `nil`, like what you did in this CL)\n\u003d\u003d\u003d",
+      "parentUuid": "389825bd_1f5959df",
+      "range": {
+        "startLine": 65,
+        "startChar": 55,
+        "endLine": 65,
+        "endChar": 86
+      },
+      "revId": "44554af8a88c27680d7599d40c6b6f839ed18295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95bdf598_e7f39a91",
         "filename": "cv/internal/cvtesting/e2e/e2e.go",
         "patchSetId": 8
@@ -60,6 +107,30 @@
       "writtenOn": "2022-01-08T02:59:15Z",
       "side": 1,
       "message": "GerritCQAbility is a required field. Hence, MakeCfgSingular() and other helper functions should populate it by default.",
+      "range": {
+        "startLine": 469,
+        "startChar": 4,
+        "endLine": 471,
+        "endChar": 6
+      },
+      "revId": "44554af8a88c27680d7599d40c6b6f839ed18295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a57a93af_092aae36",
+        "filename": "cv/internal/cvtesting/e2e/e2e.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-10T13:21:34Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "95bdf598_e7f39a91",
       "range": {
         "startLine": 469,
         "startChar": 4,
@@ -106,6 +177,30 @@
       "writtenOn": "2022-01-08T02:59:15Z",
       "side": 1,
       "message": "I had an offline chat with Yiwei, and here is the migration plan.\n1) Add a new field in Run to track the decision made by CV\u0027s implementation.\n2) When CQD calls CV\u0027\u0027s migration API for verification-completed, then CV will compare the decisions made by both implementations. If there is a disagreement, write a cloud-log with the RunID.\n3) Manually investigate into such Runs, and fix all the problems until both implementations completely agrees with each other (for at least 1 week?)\n4) Update this code to cancel the Run, if CV\u0027s implementation said \"not-ok\", and then clean up stuffs.\n\nLet me know if I missed anything.",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "44554af8a88c27680d7599d40c6b6f839ed18295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fad25b2_dce05405",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-10T13:21:34Z",
+      "side": 1,
+      "message": "This makes sense to me.\n\nBUT: rs.LogInfo() records this for CV UI, which will confuse the users. It should be a normal logging.Warningf(ctx, ...) call.\n\nAlso, I recommend you add a \"crbug/XXX\" into the log line for comprehensive searching in cloud logigng later.",
+      "parentUuid": "f6d65b25_60dbf4e9",
       "range": {
         "startLine": 95,
         "startChar": 2,

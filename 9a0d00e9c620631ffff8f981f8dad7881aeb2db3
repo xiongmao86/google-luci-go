@@ -16,6 +16,132 @@
       "message": "thanks for good suggestions. PTAL",
       "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc36b368_15ec3b6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-10T13:21:34Z",
+      "side": 1,
+      "message": "Top level question: the func, regardless of its interface, isn\u0027t complete.\nA Triggerer being CL owner may still be insufficient for the Run to continue.\nFor example, we don\u0027t allow everyone to upload a CL \u0026 trigger CQ on it. Where will you implement additional checks?",
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dfd3be8_a6bc8b95",
+        "filename": "cv/internal/acls/runcls.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-10T13:21:34Z",
+      "side": 1,
+      "message": "s/trigger/triggerer\n\ntrigger is the CQ vote (today) and API call (future) which results in Run creation\n  today, it\u0027s on each CL, hence we can have \u003e1 trigger.\ntriggerER is whoever creates the trigger.",
+      "range": {
+        "startLine": 43,
+        "startChar": 38,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a9a8aa_f31a0e39",
+        "filename": "cv/internal/acls/runcls_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-10T13:21:34Z",
+      "side": 1,
+      "message": "tests are much more readable 👍",
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "693f9839_949088f2",
+        "filename": "cv/internal/acls/runcls_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-10T13:21:34Z",
+      "side": 1,
+      "message": "two strings of the same kind are unfortunate, since the order does matter, but it\u0027s really hard to figure it out which is which when reading tests below like\n\n  addRunCL(1, \"tr1@example.org\", \"tr1@example.org\")\n\nFurthermore, CL ID is superflows -- it really doesn\u0027t matter for the test, and on one occasion it\u0027s confusing:\n  mustFail(\"[%s]: only the full committers or\", rCLs[1].ExternalID.MustURL())\nThe [1] means the second CL added, but its CLID is 2.\n\n\nWDYT about:\n\ntype rcl struct {\n  Owner: string,     // example.com automatically added\n  Triggerer: string, // example.com automatically added\n}\n\naddRunCL :\u003d func(input rcl) *run.RunCL {\n  id :\u003d len(rCLs) + 1\n  cl :\u003d \u0026run.RunCL{...}\n  rCLs \u003d append(...)\n  return cl\n}\n\n\n// in tests:\naddRunCL(rcl{Owner: \"tr1@\", Triggerer: \"tr1@\"})\nmustOK()\n\n\naddRunCL(rcl{Owner: \"owner@\", Triggerer: \"owner@\"})\ncl2 :\u003d addRunCL(rcl{Owner: \"owner@\", Triggerer: \"bystander@\"})\nmustFail(\"[%s]: ...\", cl2.MustURL())",
+      "range": {
+        "startLine": 67,
+        "startChar": 29,
+        "endLine": 67,
+        "endChar": 50
+      },
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59221ab7_fdbd85a3",
+        "filename": "cv/internal/acls/runcls_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-10T13:21:34Z",
+      "side": 1,
+      "message": "Oh, the setCommiter isn\u0027t cumulative, but resets entire authDB. I found this a bit confusing.\n\nHow will you test complicated cases:\n  2 CLs with different owners/triggerers\n  Mode\u003dDryRun\n  Project Config has both DryRunners + Committers groups\n  Some users are both Dryrunners \u0026 COmmitters, others just committers yet others just dry runners.\n\nDo you plan to define cumulative addCommitter(), addDryRunner() then?\n\n\nI still think that my earlier suggestion to indicate group membership via the username is a better approach. You set authDB only once and only vary usernames on CLs. This is also similar to how LUCI partners think when they configure their LUCI projects, and hence it\u0027s easier to translate business requirements this way.",
+      "range": {
+        "startLine": 118,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "787933cd_f5f66985",
+        "filename": "cv/internal/acls/runcls_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-10T13:21:34Z",
+      "side": 1,
+      "message": "i don\u0027t grasp why this matters",
+      "range": {
+        "startLine": 126,
+        "startChar": 3,
+        "endLine": 126,
+        "endChar": 34
+      },
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
