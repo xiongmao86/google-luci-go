@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6c3104_1565dbf3",
+        "filename": "cv/internal/acls/runcls.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-10T18:12:15Z",
+      "side": 1,
+      "message": "\u003e\u003e ...  will not allow access to the struct fields directly ...\n\nIt means that we won\u0027t be able to instantiate the proto messages directly.\ne.g., MyMessage \u003d {fname: fvalue}\n\nI\u0027m sure that we would have to rewrite most of our test codes to use a factory function. I didn\u0027t spend time enough to read go/go-opaque-proto-faq, but if we have to use a settter for individual fields, then the code can be super messy. \n\n\u003e\u003e ... easier future migration to new proto lib\nI feel that it\u0027s gonna take years until it gets opensourced, and can feel the same from go/go-opaque-protos-default-faq#will-this-be-open-sourced.\n\nIn short, I think it\u0027s too early to make a decision for the new API, and use of Get() now wouldn\u0027t reduce much of migration headaches later. A code analysis tool should be able to do the replacement. For complicated cases, which will likely require manual code edits, I doubt use of GetField() now will result in smoother migration.",
+      "parentUuid": "01b07f00_68a070e3",
+      "range": {
+        "startLine": 65,
+        "startChar": 55,
+        "endLine": 65,
+        "endChar": 86
+      },
+      "revId": "44554af8a88c27680d7599d40c6b6f839ed18295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95bdf598_e7f39a91",
