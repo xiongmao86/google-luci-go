@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88956f25_c2a50216",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-11T02:27:21Z",
+      "side": 1,
+      "message": "Right! Good reasoning; I think your second paragraph is right (this one should be bool, but ScheduleBuild one should be Trinary).\n\nIn the case of an ad-hoc build, `ancestor_ids` will be empty, so can_outlive_parent\u003dfalse won\u0027t really mean anything. I\u0027d just make a note of this in the docstring for `bool can_outlive_parent`:\n\n  IF this Build has ancestors (specified in ancestor_ids), then this boolean indicates if this Build will be canceled by.... etc.",
+      "parentUuid": "08e8d710_59955df3",
+      "revId": "25dfebc823e12f057f1b86594e699f8734051bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c998df4a_a328a15a",
         "filename": "buildbucket/proto/builds_service.proto",
         "patchSetId": 5
