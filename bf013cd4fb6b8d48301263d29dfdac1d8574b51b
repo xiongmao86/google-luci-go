@@ -33,6 +33,24 @@
       "message": "nit: Attributes are the context for this particular....",
       "revId": "bf013cd4fb6b8d48301263d29dfdac1d8574b51b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a77d46_970deeda",
+        "filename": "server/auth/authdb/db.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-11T01:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5bb5216_5b2ce5f6",
+      "revId": "bf013cd4fb6b8d48301263d29dfdac1d8574b51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
