@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5520a23a_be538504",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-11T23:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87af1366_c4bd0c26",
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d100822f_048eef2f",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-12-31T15:36:38Z",
       "side": 1,
       "message": "nit: ideally, we shouldn\u0027t modify incoming proto (this leads to fewer WTFs when writing tests)\n\nlimit, err :\u003d ...\nif err !\u003d nil {\n  return nil, err\n}\n\n(and I think I wasn\u0027t this smart with the older APIs I wrote for CV, so fixing them like this would be great, too)",
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d03c2de1_2722247c",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-11T23:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d100822f_048eef2f",
       "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -118,6 +154,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2ba41e8_de3fb4bf",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-11T23:31:17Z",
+      "side": 1,
+      "message": "populateRunResponse",
+      "parentUuid": "6c21b48a_fabd43eb",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744d47a6_fd604e57",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-11T23:31:17Z",
+      "side": 1,
+      "message": "populateRunResponse both gets RunCLs and also Tryjobs now.\n\nI think I don\u0027t yet understand what you mean by encapsulating this parallelization logic -- do you mean just make a helper function that uses parallel.WorkPool to call populateRunResponse for each item in parallel? e.g.\n\n   func populateRunsParallel (runs []*run.Run) ([]*apiv0pb.Run, error) {\n   errs :\u003d parallel.WorkPool(... {\n     work \u003c- func() (err error) {                                                                                               \n        ... \u003d populateRunResponse(ctx, r)                                                                          \n        return                                                                                                                    \n     }\n   }",
+      "parentUuid": "6c21b48a_fabd43eb",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91aeb99e_ea66f23c",
         "filename": "cv/internal/rpc/v0/search_runs_test.go",
         "patchSetId": 9
@@ -129,6 +213,30 @@
       "writtenOn": "2021-12-31T15:36:38Z",
       "side": 1,
       "message": "how about `srv`?\n\n(`rs` has so many meanings... run status, run state, run submission, etc)",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 4
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b12900_158c4258",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-11T23:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91aeb99e_ea66f23c",
       "range": {
         "startLine": 48,
         "startChar": 2,
@@ -152,6 +260,24 @@
       "writtenOn": "2021-12-31T15:36:38Z",
       "side": 1,
       "message": "Consider \nhttps://pkg.go.dev/go.chromium.org/luci/common/testing/assertions#ShouldHaveAppStatus\n(and also see \nhttps://pkg.go.dev/go.chromium.org/luci/common/testing/assertions#ShouldBeLikeStatus)\nwhich is more robust than `grpcutil.Code(err)`.\n\n(and ditto, I didn\u0027t know about this when I wrote the first RPC tests for CV)",
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2befc52_8a5cfa91",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-11T23:31:17Z",
+      "side": 1,
+      "message": "Upon trying a few different assertion methods, it looks like the ones that work are: `So(err, ShouldHaveRPCCode, ...)` and `So(err, ShouldBeRPCInvalidArgument, ...)` etc. -- ShouldHaveAppStatus didn\u0027t work for me here, although I wasn\u0027t sure why.",
+      "parentUuid": "f4f3edf5_edf265b9",
       "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +351,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c156692_5754cfac",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-11T23:31:17Z",
+      "side": 1,
+      "message": "Refactored to be roughly like this (but without putCL, since putting changelist.CL is already a one-liner); also not sure whether it\u0027s better to take time.Delay or something else in putRun.\n\nThanks for the suggestion, this does make the tests easier to read/write.",
+      "parentUuid": "3d707240_6cdf1686",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 3
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdfa9d5b_1932af9e",
@@ -248,6 +398,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71c42e8_12a8ec03",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-11T23:31:17Z",
+      "side": 1,
+      "message": "Done, thanks",
+      "parentUuid": "fdfa9d5b_1932af9e",
+      "range": {
+        "startLine": 173,
+        "startChar": 3,
+        "endLine": 173,
+        "endChar": 37
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d82f1860_d77435c7",
@@ -261,6 +435,30 @@
       "writtenOn": "2021-12-31T15:36:38Z",
       "side": 1,
       "message": "nit-imo: this var obfuscates the actual intent, unlike inlining the resp.NextPageToken directly at L194 and L205",
+      "range": {
+        "startLine": 188,
+        "startChar": 3,
+        "endLine": 188,
+        "endChar": 12
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82ab3b7_141e9dbc",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-11T23:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d82f1860_d77435c7",
       "range": {
         "startLine": 188,
         "startChar": 3,
