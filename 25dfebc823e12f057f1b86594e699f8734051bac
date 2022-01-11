@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51149eaa_edb7a28d",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-11T01:39:13Z",
+      "side": 1,
+      "message": "Why is this a Trinary rather than a bool?",
+      "revId": "25dfebc823e12f057f1b86594e699f8734051bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c998df4a_a328a15a",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-11T01:39:13Z",
+      "side": 1,
+      "message": "Same question?",
+      "revId": "25dfebc823e12f057f1b86594e699f8734051bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
