@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba543e7_37ff2653",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-11T09:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3a4ab15_5b1a92a8",
+      "range": {
+        "startLine": 123,
+        "startChar": 10,
+        "endLine": 123,
+        "endChar": 74
+      },
+      "revId": "659f2bde275308a03049353eae4361ca104f7582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a4e0c92_718f5877",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7315e5dd_99adc91f",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-11T09:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4e0c92_718f5877",
+      "revId": "659f2bde275308a03049353eae4361ca104f7582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1be447e_7d55ea3b",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-01-08T00:48:31Z",
       "side": 1,
       "message": "A common approach we use in CV is to check the EVersion: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/model.go;l\u003d47;drc\u003d6588ab60e285f51b13f7033053fc7667212b400c\n\nGenerally, the logic looks like\n\n```\ntj :\u003d datastore.Get(..)\nloadedEVer :\u003d tj.EVersion\n// Do something\n// start a transaction\ntj :\u003d datastore.Get(...)\nif loadedEVer !\u003d tj.EVersion {\n  // a parallel task..\n  Return a retriable error and make the task to retry.\n}\n// Update necessary fields in tj\ntj.EVersion  \u003d tj.Eversion + 1\ntj.EntityUpdateTime \u003d clock.Now()\ndatastore.Put(tj)\n// end a transaction\n```",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 4
+      },
+      "revId": "659f2bde275308a03049353eae4361ca104f7582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0376cf1_ca4ca777",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-11T09:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1be447e_7d55ea3b",
       "range": {
         "startLine": 155,
         "startChar": 0,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1ddc57_470f14f5",
+        "filename": "cv/internal/tryjob/updater_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-11T09:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf41588_362b87dc",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 58
+      },
+      "revId": "659f2bde275308a03049353eae4361ca104f7582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4237784_2d7122fe",
@@ -100,6 +190,24 @@
       "writtenOn": "2022-01-08T00:48:31Z",
       "side": 1,
       "message": "I think the test case should focus on most granular unit . Since the updater is only updating one tryjob at a time, why not test each tryjob separately? Therefore, you don\u0027t need to keep track of the call order. Consider the following structure.\n\n```\ntype mockRN struct {\n\truns common.RunIDs\n}\n\nfunc (r *mockRN) NotifyTryjobsUpdated(ctx context.Context, run common.RunID, evts *TryjobUpdatedEvents) {\n\tr.runs \u003d append(r.runs. run)\n}\n\ntype mockBackend struct {\n   returnStatus Status\n   returnResult *Result\n   returnErr   error\n}\n\nfunc (b *mockBackend) Update(ctx context.Context, saved *Tryjob) (Status, *Result, error) {\n  return returnStatus, returnResult, returnErr\n}\n\ntj :\u003d MustBuildbucketID(\"cr-buildbucket.example.com\", 1).MustCreateIfNotExists(ctx)\ntj.TriggeredBy \u003d runID\ntj.ReusedBy \u003d common.RunIDs{runID2}\nConvey(\"Update tryjob with ID\", func() {\n  mb.status, mb.result, mb.err \u003d .., ..,..\n  So(updater.handleTask(..., {ID: tj.ID}), ShouldBeNil)\n  // Verify entity is updated in datastore\n  So(rn.runs, ShouldResemble, common.RunIDs{runID, runID2})\n}\nConvey(\"Update tryjob with ExternalID\", func() {\n  mb.status, mb.result, mb.err \u003d .., ..,..\n  So(updater.handleTask(..., {ExternalID: string(tj.ExternalID)}), ShouldBeNil)\n  So(rn.runs, ShouldResemble, common.RunIDs{runID, runID2})\n}\n\nConvey(\"Noop if status and result is the same\", func() {\n  mb.status, mb.result , mb.err \u003d tj.status, tj.resutl, nil\n  //...\n})\n```",
+      "revId": "659f2bde275308a03049353eae4361ca104f7582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b2fd07_31f9184e",
+        "filename": "cv/internal/tryjob/updater_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-11T09:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4237784_2d7122fe",
       "revId": "659f2bde275308a03049353eae4361ca104f7582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
