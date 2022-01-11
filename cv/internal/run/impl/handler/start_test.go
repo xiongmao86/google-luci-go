@@ -144,6 +144,17 @@ func TestStart(t *testing.T) {
 				So(res.PreserveEvents, ShouldBeFalse)
 			})
 		}
+		Convey("Checks GerritCQAbility", func() {
+			rs.Status = run.Status_PENDING
+
+			Convey("If triggerer is neither committer nor owner", func() {
+				rs.Status = run.Status_PENDING
+				res, err := h.Start(ctx, rs)
+				So(err, ShouldBeNil)
+				So(res.SideEffectFn, ShouldBeNil)
+				So(res.PreserveEvents, ShouldBeFalse)
+			})
+		})
 	})
 }
 

@@ -17,6 +17,7 @@ package handler
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 
 	"golang.org/x/sync/errgroup"
@@ -27,6 +28,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/cv/internal/acls"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit"
@@ -44,6 +46,18 @@ const (
 
 	logEntryLabelPostStartMessage = "Posting Starting Message"
 )
+
+func joinLogEntries(entries []*run.LogEntry) string {
+	var sb strings.Builder
+	sb.WriteString("crbug/1268574: ")
+	for i, e := range entries {
+		sb.WriteString(e.GetInfo().GetMessage())
+		if i < len(entries)-1 {
+			sb.WriteString("\n")
+		}
+	}
+	return sb.String()
+}
 
 // Start implements Handler interface.
 func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error) {
@@ -83,6 +97,20 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 	})
 	if err := eg.Wait(); err != nil {
 		return nil, err
+	}
+
+	res, err := acls.CheckRunCreateACL(ctx, cg, runCLs)
+	if len(res.LogEntries) > 0 {
+		logging.Infof(ctx, joinLogEntries(res.LogEntries))
+	}
+	switch {
+	case err != nil:
+		return nil, errors.Annotate(err, "CheckRunCreateACL").Err()
+	case !res.Ok:
+		// Let the Run move forwards. CQD should reject the Run via
+		// the migration steps.
+		// TODO(crbug/1268574): cancel the Run, once it's verified that
+		// both (CQ and CV) implementations agree with each other.
 	}
 
 	switch result, err := requirement.Compute(ctx, requirement.Input{
