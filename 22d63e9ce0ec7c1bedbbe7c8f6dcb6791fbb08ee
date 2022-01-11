@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea129e6_0a1861cb",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-11T20:15:32Z",
+      "side": 1,
+      "message": "Why NotFound error is considered transient? Are you adding it because datastore in buildbucket is eventual consistent?\n\nalso, here\u0027re some other codes that should also be considered as transient: https://chromium.googlesource.com/infra/luci/luci-go/+/174ab409a125/grpc/grpcutil/errors.go#216",
+      "range": {
+        "startLine": 80,
+        "startChar": 30,
+        "endLine": 80,
+        "endChar": 44
+      },
+      "revId": "22d63e9ce0ec7c1bedbbe7c8f6dcb6791fbb08ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4738b259_d7ed2844",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-11T20:15:32Z",
+      "side": 1,
+      "message": "I\u0027d just use proto.Equal(result, tj.Result). I think we should just update tryjob unconditionally when there is a change to result or status.",
+      "range": {
+        "startLine": 149,
+        "startChar": 29,
+        "endLine": 149,
+        "endChar": 138
+      },
+      "revId": "22d63e9ce0ec7c1bedbbe7c8f6dcb6791fbb08ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ef061c_1860c5f8",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-11T20:15:32Z",
+      "side": 1,
+      "message": "add to the line below, `tj.UpdateTime \u003d datastore.RoundTime(clock.Now(ctx))`",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 3
+      },
+      "revId": "22d63e9ce0ec7c1bedbbe7c8f6dcb6791fbb08ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3ba061_96e87af9",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-11T20:15:32Z",
+      "side": 1,
+      "message": "hmm.. somehow I remember you create a helper function tj.AllWatchingRuns(). If it\u0027s not the case, please create that.",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 66
+      },
+      "revId": "22d63e9ce0ec7c1bedbbe7c8f6dcb6791fbb08ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2064bf_ea062525",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-11T20:15:32Z",
+      "side": 1,
+      "message": "error is omitted.",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 62
+      },
+      "revId": "22d63e9ce0ec7c1bedbbe7c8f6dcb6791fbb08ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf39d2a_1c75768c",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-11T20:15:32Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to blindly tag all error as transient here. Since you use innerErr in the datastore transaction, consider the following structure to use innerErr to record the error happen inside the transaction and tag it properly and use err to report error for the transaction itself.\n\n```\n\tvar innerErr error\n\terr :\u003d datastore.RunInTransaction(ctx, func(ctx context.Context) (err error) {\n\t\tdefer func() { innerErr \u003d err }()\n\t\t// ...\n\t\tif err :\u003d datastore.Get(ctx, tj); err !\u003d nil {\n\t\t\treturn errors.Annotate(err, \"failed to load Tryjob %d\", tj.ID).Tag(transient.Tag).Err()\n\t\t}\n\t\t// ...\n\t\tif err :\u003d datastore.Put(ctx, tj); err !\u003d nil {\n\t\t\treturn errors.Annotate(err, \"failed to save Tryjob %d\", tj.ID).Tag(transient.Tag).Err()\n\t\t}\n\t\tfor _, run :\u003d range tj.AllWatchingRuns() {\n\t\t\terr \u003d u.rmNotifier.NotifyTryjobsUpdated(ctx, run, \u0026TryjobUpdatedEvents{\n\t\t\t\t\tEvents: []*TryjobUpdatedEvent{{TryjobId: int64(tj.ID)}}})\n\t\t\t}\n\t\t\tif err !\u003d nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t}\n\t\treturn nil\n\t}, nil)\n\n\tswitch {\n\tcase innerErr !\u003d nil:\n\t\treturn innerErr\n\tcase err !\u003d nil:\n\t\treturn errors.Annotate(err, \"failed to commit transaction to update Tryjob %d\", tj.ID).Tag(transient.Tag).Err()\n\tdefault:\n\t\treturn nil\n\t}\n```",
+      "revId": "22d63e9ce0ec7c1bedbbe7c8f6dcb6791fbb08ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f4cec9_30675daa",
+        "filename": "cv/internal/tryjob/updater_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-11T20:15:32Z",
+      "side": 1,
+      "message": "consider just `notifiedRuns common.RunIDs` since evts are never used anywhere.",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "22d63e9ce0ec7c1bedbbe7c8f6dcb6791fbb08ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58438f70_dfee2ba2",
+        "filename": "cv/internal/tryjob/updater_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-11T20:15:32Z",
+      "side": 1,
+      "message": "Del. Not used.",
+      "revId": "22d63e9ce0ec7c1bedbbe7c8f6dcb6791fbb08ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86023ad2_478b1893",
+        "filename": "cv/internal/tryjob/updater_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-11T20:15:32Z",
+      "side": 1,
+      "message": "\u003e ST1003: var buildId should be buildID\n\nPlease fix.",
+      "parentUuid": "742c9043_fa6fef38",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "22d63e9ce0ec7c1bedbbe7c8f6dcb6791fbb08ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e24a47_bc881651",
+        "filename": "cv/internal/tryjob/updater_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-11T20:15:32Z",
+      "side": 1,
+      "message": "So(rn.calls[0].run, ShouldEqual, tj.TriggeredBy)",
+      "revId": "22d63e9ce0ec7c1bedbbe7c8f6dcb6791fbb08ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e4147c_c32218bc",
+        "filename": "cv/internal/tryjob/updater_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-11T20:15:32Z",
+      "side": 1,
+      "message": "please also check 3 runs are triggerer + reuser",
+      "revId": "22d63e9ce0ec7c1bedbbe7c8f6dcb6791fbb08ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
