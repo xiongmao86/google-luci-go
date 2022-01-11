@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c88cde_16485cd2",
+        "filename": "server/auth/service/protocol/components/auth/proto/realms.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-11T01:21:56Z",
+      "side": 1,
+      "message": "nit: document",
+      "revId": "e1f87d678a403b2ce027d3d143c750c048f3a767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
