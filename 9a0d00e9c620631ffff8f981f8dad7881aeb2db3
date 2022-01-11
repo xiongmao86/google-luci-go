@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1bac4c_0997fd61",
+        "filename": "cv/internal/acls/runcls.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd6add8_20409fb5",
+      "range": {
+        "startLine": 38,
+        "startChar": 28,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dfd3be8_a6bc8b95",
@@ -99,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f988cd0_d04f55f1",
+        "filename": "cv/internal/acls/runcls.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "5dfd3be8_a6bc8b95",
+      "range": {
+        "startLine": 43,
+        "startChar": 38,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ee71904_3303b133",
@@ -112,6 +160,30 @@
       "writtenOn": "2022-01-10T22:47:10Z",
       "side": 1,
       "message": "```\nif commiterList :\u003d v.GerritCqAbility.CommitterList; len(commiterList) !\u003d 0 {\n  return auth.GetState(ctx).DB().IsMember(ctx, trigger, commiterList)\n}\nreturn true, nil",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 87
+      },
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dc3a38_d9f1d697",
+        "filename": "cv/internal/acls/runcls.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "Done with a modification.\n\nCommitterList is a required field, meaning that it shouldn\u0027t be empty.\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/cv/api/config/v2/cq.proto;l\u003d295-299\n\nAlso, the existing logic would return false, if the committer list was empty.\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/HEAD/infra_internal/services/cq/verification/gerrit_cq_ability.py#581",
+      "parentUuid": "5ee71904_3303b133",
       "range": {
         "startLine": 65,
         "startChar": 1,
@@ -233,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "494f2142_def3ee43",
+        "filename": "cv/internal/acls/runcls_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "\u003e\u003e Do you plan to define cumulative addCommitter(), addDryRunner() then?\n\nI prefer the leaf-level tests mock the data that alternates the behaviour of the test target. Ideally, there wouldn\u0027t have to be need for addCommitter()/addDryRunner().\n\ne.g.,\n\nConvey(\"...\", func() {\n   SetCommitterGroup(\"usr1@example.org\", \"usr2@example.org\")\n   SetDryRunnerGroup(\"usr2@example.org\", \"usr@example.org\")\n   \n   // one CL with a triggerer who is dry-runner, non-committer.\n   addRunCL(\"usr1@example.org\", ...)\n   // one CL with a triggerer who is not dry-runner, but owner.\n   addRunCL(\"usr2@example.org\" ...)\n   \n})\n\nIf it turns out that there too many Convey()s, repeating the same code of mocking committer groups and dry runners, then I will make a patch like you suggested, but it will still use SetCommitters() and SetDryRunners().\n\nConvey(\"this is the top-level convey\", func(..) {\n  // pre-define accounts for each combination of dry-runner, committer.\n  SetCommitterGroup(\n     \"comm1@example.org\",\n     \"comm2@example.org\",\n  )\n  SetDryRunnerGroup(\n     \"dr1@example.org\",\n     ...\n  )\n  \n  \n  Convey(\"trigger \u003d\u003d owner\", func() {\n     addRunCL(\"comm1@example.org\", \"dr1@example.org\")\n     mustOK()\n }\n}\n\nAs I said in the previous comment, the pre defined ones can look confusing in some complicated cases, and mocking the data in the leaf-Convey can make the intention more obvious. But, it can look simpler in simpler cases. With the current number of Convey()s, the current test codes look readable enough.",
+      "parentUuid": "bef6e8dd_ad8b1448",
+      "range": {
+        "startLine": 118,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "787933cd_f5f66985",
@@ -293,6 +389,30 @@
       "writtenOn": "2022-01-10T22:47:10Z",
       "side": 1,
       "message": "I\u0027m wondering if a config field is really needed. Previously, it is needed because we need to simultaneously turn off the control in CQDaemon while we are enabling the control in LUCI CV. However, in this case, if LUCI CV takes control and it decides no_access, the Run will fail immediately and CQDaemon will never get to see this Run because according to the migration protocol, CQDaemon will only work on Run in RUNNING status. In other word, making LUCI take control will automatically stop CQDaemon controlling this behavior. Therefore, I don\u0027t think a config is necessary because we can just land code to make LUCI CV authoritative and I think it\u0027s also safe to roll back.",
+      "range": {
+        "startLine": 92,
+        "startChar": 26,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9c1d2d_9cb0f813",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "I was consider the flag for gradual migration, but maybe, it\u0027s not necessary. Removed the comment.",
+      "parentUuid": "61574cee_1b6cffd8",
       "range": {
         "startLine": 92,
         "startChar": 26,

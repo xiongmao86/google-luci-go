@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "544cdb04_abdc9e1d",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "moved to acls",
+      "parentUuid": "3a5402ca_a0a2f09f",
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c836028_55c270dd",
@@ -112,6 +130,30 @@
       "writtenOn": "2021-12-20T21:54:05Z",
       "side": 1,
       "message": "Can be simplified to `case !yes \u0026\u0026 triggerer !\u003d r.Owner:`",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22407d74_fca295a5",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "no longer applicable.",
+      "parentUuid": "e0056d2d_f8a496b4",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -242,6 +284,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3c548247_47e44911",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bb2829e_0e304d2b",
+      "range": {
+        "startLine": 65,
+        "startChar": 57,
+        "endLine": 65,
+        "endChar": 88
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9b83a6b7_684f269a",
         "filename": "cv/internal/run/impl/handler/gerrit_cq_ability_test.go",
         "patchSetId": 5
@@ -276,6 +342,24 @@
       "writtenOn": "2021-12-16T22:38:05Z",
       "side": 1,
       "message": "*minor* it\u0027d be great if we can make these tests more readable/concise, since it\u0027s really important to get this right today and avoid accidental regressions later.\n\nConsider defining helpers like\n\ncfg :\u003d cg.Content.Verifiers.GerritCqAbility\nmustOK :\u003d func() {\n  err :\u003d checkGerritCQAbility(ctx, \u0026cg, \u0026r, rCLs)\n  So(err, ShouldBeNil)\n}\nmustErr :\u003d func() gerritCQAbilityErr {\n  err :\u003d checkGerritCQAbility(ctx, \u0026cg, \u0026r, rCLs)\n  So(isGerritCQAbErr(err), ShouldBeTrue)\n  return err.(gerritCQAbilityErr)\n}\nmustErrFor :\u003d func(cl *run.RunCL, how string) {\n  err :\u003d mustErr()\n  So(err, ShouldErrLike, cl.URL())\n  So(err, ShouldErrLike, how)\n}\nemail :\u003d func (usernameWithAt string) string {return usernameWithAt+\"example.com\"}\nident :\u003d func (usernameWithAt string) string {\"user:\" + email(usernameWithAt)}\nsetOwnedBy :\u003d func (cl*run.RunCL, usernameWithAt string){...}\nsetTriggeredBy :\u003d func (cl*run.RunCL, usernameWithAt string){...}\n\nthen set up auth memberships with something like this s.t. it\u0027s easy to know what groups an email belongs to w/o consulting the setup:\n\ncontributor1@: []\ncontributor2@: []\ndryrunner1@: [\"dryrunners\"]\ndryrunner2@: [\"dryrunners\"]\ncommitter1@example.com: [\"committers\", \"dryrunners\"]\ncommitter2@example.com: [\"committers\", \"dryrunners\"]\n\nand \n\ncfg.COmmittersList \u003d []{\"committers\"}\ncfg.DryRunnersList \u003d []{\"dryrunners\"}\n  \n \n \n \nwhich I hope can lead to this: \n\nConvey(\"Run with one CL\"){\n  setSameOwnerTriggerer :\u003d func(u string)\n   r.Owner \u003d ident(u)\n   setOwnedBy(rcls[0], u)\n   setTriggeredBy(rcls[0], u)\n  }\n  \n  Convey(\"contributors aren\u0027t allowed even to dry run\"){\n    setSameOwnerTriggerer(\"contributor1\")\n    mustErrFor(rcls[0], \"not committer not dry runner\")\n  }\n  Convey(\"dryrunners can dry run only unless CL is LGTMed\"){\n    setSameOwnerTriggerer(\"dryrunner1\")\n    r.mode \u003d DryRun\n    mustOK()\n    r.mode \u003d QuickDryRun\n    mustOK()\n    r.mode \u003d FullRun\n    mustErrFor(rcls[0], \"need lgtm first\")\n    lgtm(rcls[0])\n    mustOK()\n  }\n  ...\n}",
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd46698c_dd4406e7",
+        "filename": "cv/internal/run/impl/handler/gerrit_cq_ability_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "842e3364_dd5e3e59",
       "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -447,6 +531,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "171d2b30_9d28f169",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "Thanks for bringing good points. CheckRunCreateACL sounds best to me. I will create a child CL to rename CheckRunAccess to CheckRunReadACL.",
+      "parentUuid": "42e6367b_2f7ef5c4",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 35
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d0d5fb_dc4f6b35",
@@ -508,6 +616,30 @@
       "side": 1,
       "message": "This suggestion is still valid -- the newest patchset only slightly improves things.",
       "parentUuid": "02a61711_f5757451",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "f9f0497285930ea4f49d937954fa00cc5dfbe0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0239f5a_38c693d9",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a3bb21_8c399bd1",
       "range": {
         "startLine": 90,
         "startChar": 1,

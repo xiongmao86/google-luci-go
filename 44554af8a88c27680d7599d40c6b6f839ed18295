@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c96d93_b7e9300a",
+        "filename": "cv/internal/acls/runcls.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "Excellent point. I didn\u0027t realize the layering structure of Run, now I do. thanks",
+      "parentUuid": "e28ded37_8a17272b",
+      "range": {
+        "startLine": 33,
+        "startChar": 68,
+        "endLine": 33,
+        "endChar": 86
+      },
+      "revId": "44554af8a88c27680d7599d40c6b6f839ed18295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "487820b5_179350ae",
@@ -236,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27527e12_7d399eeb",
+        "filename": "cv/internal/cvtesting/e2e/submit_tree_checks_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd27aabe_823dbc9e",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "44554af8a88c27680d7599d40c6b6f839ed18295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6d65b25_60dbf4e9",
@@ -297,6 +345,30 @@
       "side": 1,
       "message": "+1 % logging at info level since rejecting a Run is quite normal, if anything goes wrong in step 3, we will anyway look at the log regardless of levels.",
       "parentUuid": "6fad25b2_dce05405",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "44554af8a88c27680d7599d40c6b6f839ed18295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca696fa_f85a326e",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-11T20:54:19Z",
+      "side": 1,
+      "message": "thanks for good points. Done with Infof().",
+      "parentUuid": "e05a2ba2_b4a630b4",
       "range": {
         "startLine": 95,
         "startChar": 2,
