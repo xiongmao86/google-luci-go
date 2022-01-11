@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "593c5c72_6d018dff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-11T00:53:26Z",
+      "side": 1,
+      "message": "some comments (but also while reviewing this I realized I had additional questions, which I added to the design doc)",
+      "revId": "0d49e70423d64f9d8413a75b633aae79645324e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf67c65_7fa11aea",
+        "filename": "server/quota/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-11T00:53:26Z",
+      "side": 1,
+      "message": "nit: I would consider the package name \"server/quota/quotaconfig\" instead - Then it\u0027s obvious from its default imported name (otherwise the imported name will be \u0027config\u0027). I realize that there\u0027s redundancy in the name (\"quota\") but it may be better than everyone doing:\n\n   quotaconfig \"server/quota/config\"\n\nanyway...",
+      "revId": "0d49e70423d64f9d8413a75b633aae79645324e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6673f72_b7881ac9",
+        "filename": "server/quota/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-11T00:53:26Z",
+      "side": 1,
+      "message": "nit: I would consider adding documentation for when the reader might do this (or pointer to where \"all\" the implementations live) (or both)",
+      "revId": "0d49e70423d64f9d8413a75b633aae79645324e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7fb96e_a9210e11",
+        "filename": "server/quota/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-11T00:53:26Z",
+      "side": 1,
+      "message": "One thing I would strongly consider would be to namespace policies by LUCI project; I suspect that policies will be defined per-project nearly 100% of the time (though we may need to have some \"special\" global policies). I think it should be fine to define policy names as \"$luci_project/$policy_name\", but that form should be enforced (somehow) and documented (somehow). Alternately consider passing the luci project name as a separate argument.\n\nOr is it expected that the application (e.g. CV) would manage multiple quota configs (one per LUCI project)?\n\n(in particular; users probably shouldn\u0027t have to opportunity to supply a quota name which includes the luci project (especially without ACLs); Otherwise project A may intentionally (or not) indicate that quota B should be used in some scenario.)",
+      "revId": "0d49e70423d64f9d8413a75b633aae79645324e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
