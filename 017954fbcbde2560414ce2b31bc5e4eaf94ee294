@@ -16,6 +16,93 @@
       "message": "Yiwei and Andrii,\n\nThanks for all the valuable comments. I think there is a different opinion on unit test readability, but other than that, all comments are resolved, and it should be good to take a final look.\n\nPTAL",
       "revId": "017954fbcbde2560414ce2b31bc5e4eaf94ee294",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675baad0_3d266681",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-12T00:56:23Z",
+      "side": 1,
+      "message": "Thanks Scott. I have two major comment I want to reach agreement with you first. PTAL.",
+      "parentUuid": "29b82fce_50462624",
+      "revId": "017954fbcbde2560414ce2b31bc5e4eaf94ee294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed47cf2_1d5219f3",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-12T00:56:23Z",
+      "side": 1,
+      "message": "MAJOR: I think `RejectionReasons []string` or `FailureReasons []string` will be better than the Check function constructing the RunLog. because\n  1. decouple Check function from RunLog structure, the check function doesn\u0027t need to assume the the result it yields will be added to RunLog.\n  2. Better portability, imagine in the trigger based world, and we call this function to check whether requester/triggerer can create this Run. If unfortunately the check doesn\u0027t pass, then it will be much easier to construct the response message with a slice of string.\n  \nMoreover, we can still construct runLog based on the failureReasons at start.go",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "017954fbcbde2560414ce2b31bc5e4eaf94ee294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3092254a_c535b77b",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-12T00:56:23Z",
+      "side": 1,
+      "message": "MAJOR: Here and all other cases (L74, L79). We need think carefully on the cases when a inner function call returns error. Currently, your approach is to convert the error to a message and add it to run log, meanwhile, return the error. At the start.go, you append the run log (eventually, after CV takes control) and stop the execution if error is present. However, this is meaningless because if error is returned then run log will just be dropped.\n\nTherefore, I think we MUST carefully categorize the error returned by those inner function calls into\n  1. Whether it should be consider as check failure and result in rejection of the Run. IMO, L80 and here both fall under this category.\n  2. Whether it\u0027s an CV internal error that may be next retry will fix the issue. I think L74 falls into this category.\n  \nFor category 1, I think we should convert the error to the message and include it in the check result and do not return the error.  For category 2,  I think we should just return the error and don\u0027t bother add it to the check result.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "017954fbcbde2560414ce2b31bc5e4eaf94ee294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64992116_c34a2522",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-12T00:56:23Z",
+      "side": 1,
+      "message": "theoretically, this should be moved after checking err !\u003d nil. But please see my other comment re: categorizing error first.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 2
+      },
+      "revId": "017954fbcbde2560414ce2b31bc5e4eaf94ee294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

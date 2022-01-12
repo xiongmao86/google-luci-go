@@ -196,6 +196,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c6882016_ba8580a0",
+        "filename": "cv/internal/acls/runcls.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-12T00:56:23Z",
+      "side": 1,
+      "message": "\u003e CommitterList is a required field, meaning that it shouldn\u0027t be empty.\n\nRight, but the default one you provide in e2e is empty. So I think there\u0027s no harm handling such cases.\n\n\u003eAlso, the existing logic would return false, if the committer list was empty.\n\ngood finding!",
+      "parentUuid": "d2dc3a38_d9f1d697",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 87
+      },
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d9a9a8aa_f31a0e39",
         "filename": "cv/internal/acls/runcls_test.go",
         "patchSetId": 9
