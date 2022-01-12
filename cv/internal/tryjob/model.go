@@ -139,3 +139,14 @@ func (t *Tryjob) LUCIProject() string {
 	}
 	return t.ReusedBy[0].LUCIProject()
 }
+
+func (t *Tryjob) AllWatchingRuns() common.RunIDs {
+	ret := make(common.RunIDs, 1+len(t.ReusedBy))
+	if t.TriggeredBy != "" {
+		ret = append(ret, t.TriggeredBy)
+	}
+	if len(t.ReusedBy) == 0 {
+		return ret
+	}
+	return append(ret, t.ReusedBy...)
+}

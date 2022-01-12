@@ -18,13 +18,17 @@ import (
 	"context"
 	"net/http"
 
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/structmask"
+	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/config/validation"
+	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 
@@ -71,11 +75,14 @@ func (u *Updater) Update(ctx context.Context, saved *tryjob.Tryjob) (tryjob.Stat
 		return 0, nil, err
 	}
 
-	build, err := bbClient.GetBuild(ctx, &bbpb.GetBuildRequest{Id: buildID, Mask: TryjobBuildMask})
-	if err != nil {
-		return 0, nil, err
+	switch build, err := bbClient.GetBuild(ctx, &bbpb.GetBuildRequest{Id: buildID, Mask: TryjobBuildMask}); status.Code(err) {
+	case codes.OK:
+		return toTryjobStatusAndResult(ctx, build)
+	case codes.DeadlineExceeded:
+		return 0, nil, transient.Tag.Apply(err)
+	default:
+		return 0, nil, grpcutil.WrapIfTransient(err)
 	}
-	return toTryjobStatusAndResult(ctx, build)
 }
 
 func toTryjobStatusAndResult(ctx context.Context, b *bbpb.Build) (tryjob.Status, *tryjob.Result, error) {
