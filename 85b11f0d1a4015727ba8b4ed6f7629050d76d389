@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cdfc1c9_ef47141e",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-12T23:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f98275b_4a9973a3",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 46
+      },
+      "revId": "85b11f0d1a4015727ba8b4ed6f7629050d76d389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "599dd615_a10814f9",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e096215d_848ff009",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-12T23:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "599dd615_a10814f9",
+      "revId": "85b11f0d1a4015727ba8b4ed6f7629050d76d389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "550b9e6b_2598606f",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-01-12T18:49:10Z",
       "side": 1,
       "message": "0, 1+len(t.ReusedBy)\n\nOtherwise, I thinks if you have TriggeredBy \u003d \"1\" and ReusedBy \u003d [\"2\", \"3\"]\n\nthe result would be [\"\", \"\", \"1\", \"2\", \"3\"]",
+      "range": {
+        "startLine": 144,
+        "startChar": 27,
+        "endLine": 144,
+        "endChar": 45
+      },
+      "revId": "85b11f0d1a4015727ba8b4ed6f7629050d76d389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa792a9_7efe629f",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-12T23:41:32Z",
+      "side": 1,
+      "message": "!!. Done.",
+      "parentUuid": "550b9e6b_2598606f",
       "range": {
         "startLine": 144,
         "startChar": 27,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfff9bc9_8f204670",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-12T23:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "247c459d_13b25005",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 34
+      },
+      "revId": "85b11f0d1a4015727ba8b4ed6f7629050d76d389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5a9adf7_91b10be7",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-01-12T18:49:10Z",
       "side": 1,
       "message": "I think AllWatchingRuns should guarantee this. I guess this hide the bug where AllWatchingRuns may return empty runs as I pointed out earlier.",
+      "range": {
+        "startLine": 175,
+        "startChar": 6,
+        "endLine": 175,
+        "endChar": 16
+      },
+      "revId": "85b11f0d1a4015727ba8b4ed6f7629050d76d389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38f79d4_172e16cb",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-12T23:41:32Z",
+      "side": 1,
+      "message": "Yep. I must have blindly added this after testing failed. Fixed.",
+      "parentUuid": "b5a9adf7_91b10be7",
       "range": {
         "startLine": 175,
         "startChar": 6,
