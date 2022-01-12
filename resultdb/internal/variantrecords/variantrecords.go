@@ -75,3 +75,46 @@ func GetVariantRecord(ctx context.Context, realm string, testId string, variantH
 	}
 	return variant, &lastRecordTime, nil
 }
+
+// ListVariantRecord reterives the all the variants associated with the
+// specified testId, in the specified realm.
+func ListVariantRecord(ctx context.Context, req *pb.ListVariantsRequest) (*pb.ListVariantsResponse, error) {
+	st := spanner.NewStatement(`
+		SELECT Variant, VariantHash
+		FROM VariantRecords
+		WHERE Realm = @realm AND TestId = @testId AND VariantHash > @pageToken
+		ORDER BY VariantHash ASC
+		LIMIT @pageSize
+	`)
+	st.Params = map[string]interface{}{
+		"realm":     req.Realm,
+		"testId":    req.TestId,
+		"pageToken": req.PageToken,
+		"pageSize":  int(req.PageSize),
+	}
+
+	bundles := make([]*pb.VariantBundle, 0, req.PageSize)
+
+	var b spanutil.Buffer
+	err := span.Query(ctx, st).Do(func(r *spanner.Row) error {
+		bundle := &pb.VariantBundle{}
+		if err := b.FromSpanner(r, &bundle.Variant, &bundle.Hash); err != nil {
+			return err
+		}
+
+		bundles = append(bundles, bundle)
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	res := &pb.ListVariantsResponse{
+		Variants: bundles,
+	}
+	if len(bundles) == int(req.PageSize) {
+		res.NextPageToken = bundles[req.PageSize-1].Hash
+	}
+
+	return res, nil
+}

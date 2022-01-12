@@ -29,41 +29,36 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
+func createVariantForTest(id string) *pb.Variant {
+	return &pb.Variant{
+		Def: map[string]string{
+			"key1": "val" + id,
+			"key2": "val" + id,
+		},
+	}
+}
+
+func createTestResultForTest(testId string, variant *pb.Variant) *pb.TestResult {
+	return &pb.TestResult{
+		TestId:      testId,
+		VariantHash: pbutil.VariantHash(variant),
+		Variant:     variant,
+	}
+}
+
 func TestRecordVariants(t *testing.T) {
 	Convey(`RecordVariants`, t, func() {
 		ctx := testutil.SpannerTestContext(t)
 
-		variant1 := &pb.Variant{
-			Def: map[string]string{
-				"key1": "val1",
-				"key2": "val2",
-			},
-		}
-		variant2 := &pb.Variant{
-			Def: map[string]string{
-				"key1": "val2",
-				"key2": "val1",
-			},
-		}
+		variant1 := createVariantForTest("1")
+		variant2 := createVariantForTest("2")
 
 		// Record variants from test results.
 		commitTimestamp, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
 			variants := []*pb.TestResult{
-				{
-					TestId:      "test-id-1",
-					VariantHash: pbutil.VariantHash(variant1),
-					Variant:     variant1,
-				},
-				{
-					TestId:      "test-id-1",
-					VariantHash: pbutil.VariantHash(variant2),
-					Variant:     variant2,
-				},
-				{
-					TestId:      "test-id-2",
-					VariantHash: pbutil.VariantHash(variant1),
-					Variant:     variant1,
-				},
+				createTestResultForTest("test-id-1", variant1),
+				createTestResultForTest("test-id-1", variant2),
+				createTestResultForTest("test-id-2", variant1),
 			}
 
 			RecordVariants(ctx, "chromium:public", variants)
@@ -126,5 +121,81 @@ func TestRecordVariants(t *testing.T) {
 		So(err, ShouldNotBeNil)
 		So(var2, ShouldBeNil)
 		So(lastRecordTime, ShouldBeNil)
+	})
+}
+
+func TestListVariants(t *testing.T) {
+	Convey(`ListVariants`, t, func() {
+		ctx := testutil.SpannerTestContext(t)
+
+		variant1 := createVariantForTest("1")
+		variant2 := createVariantForTest("2")
+		variant3 := createVariantForTest("3")
+		variant4 := createVariantForTest("4")
+
+		// Record variants from test results.
+		_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+			variants := []*pb.TestResult{
+				createTestResultForTest("test-id-1", variant1),
+				createTestResultForTest("test-id-1", variant2),
+				createTestResultForTest("test-id-1", variant3),
+				createTestResultForTest("test-id-2", variant4),
+			}
+
+			RecordVariants(ctx, "chromium:public", variants)
+			return nil
+		})
+		So(err, ShouldBeNil)
+
+		Convey(`e2e`, func() {
+			// Query the first page.
+			req := &pb.ListVariantsRequest{
+				Realm:    "chromium:public",
+				TestId:   "test-id-1",
+				PageSize: 2,
+			}
+			res, err := ListVariantRecord(span.Single(ctx), req)
+			pageToken := res.GetNextPageToken()
+
+			expected := &pb.ListVariantsResponse{
+				Variants: []*pb.VariantBundle{
+					{
+						Variant: variant1,
+						Hash:    pbutil.VariantHash(variant1),
+					},
+					{
+						Variant: variant2,
+						Hash:    pbutil.VariantHash(variant2),
+					},
+				},
+				NextPageToken: pageToken,
+			}
+
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, expected)
+			So(pageToken, ShouldNotBeEmpty)
+
+			// Query the second page.
+			req = &pb.ListVariantsRequest{
+				Realm:     "chromium:public",
+				TestId:    "test-id-1",
+				PageSize:  2,
+				PageToken: pageToken,
+			}
+			res, err = ListVariantRecord(span.Single(ctx), req)
+
+			expected = &pb.ListVariantsResponse{
+				Variants: []*pb.VariantBundle{
+					{
+						Variant: variant3,
+						Hash:    pbutil.VariantHash(variant3),
+					},
+				},
+			}
+
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, expected)
+		})
+
 	})
 }
