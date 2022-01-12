@@ -102,3 +102,14 @@ message TimeRange {
   // Include only timestamps that are strictly older than this.
   google.protobuf.Timestamp latest = 2;
 }
+
+// Contains a variant and its hash.
+message VariantBundle {
+  // Description of one specific way of running the test,
+  // e.g. a specific bucket, builder and a test suite.
+  Variant variant = 2;
+
+  // Hash of the variant.
+  // hex(sha256(sorted(''.join('%s:%s\n' for k, v in variant.items())))).
+  string hash = 3;
+}
