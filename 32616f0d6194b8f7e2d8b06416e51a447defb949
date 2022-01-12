@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd4af57_0a709aae",
+        "filename": "buildbucket/proto/token.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-12T21:16:57Z",
+      "side": 1,
+      "message": "nit: bytes\n\nno need to double-encode it",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "32616f0d6194b8f7e2d8b06416e51a447defb949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ca9c04_da8fbfea",
+        "filename": "buildbucket/proto/token.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-12T21:16:57Z",
+      "side": 1,
+      "message": "TokenEnvelope (with e, to make a noun)",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "32616f0d6194b8f7e2d8b06416e51a447defb949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df84b66d_094158a6",
+        "filename": "buildbucket/proto/token.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-12T21:16:57Z",
+      "side": 1,
+      "message": "lets add it later if/when it is needed, I\u0027m not sure it is actually needed",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "32616f0d6194b8f7e2d8b06416e51a447defb949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02134a8_e5adb82c",
+        "filename": "buildbucket/proto/token.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-12T21:16:57Z",
+      "side": 1,
+      "message": "nit: Serialized and potentially encrypted",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "32616f0d6194b8f7e2d8b06416e51a447defb949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
