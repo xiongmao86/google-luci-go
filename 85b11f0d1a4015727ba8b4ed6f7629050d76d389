@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f98275b_4a9973a3",
+        "filename": "cv/internal/tryjob/buildbucket/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-12T18:49:10Z",
+      "side": 1,
+      "message": "nit: I would write\n\n```\ncase grpcutil.IsTransientCode(code):\n  return 0, nil, transient.Tag.Apply(err)\ndefault:\n  return 0, nil, err\n```\n\ninstead to avoid parsing the code again in `WrapIfTransient`",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 46
+      },
+      "revId": "85b11f0d1a4015727ba8b4ed6f7629050d76d389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599dd615_a10814f9",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-12T18:49:10Z",
+      "side": 1,
+      "message": "Please add doc.",
+      "revId": "85b11f0d1a4015727ba8b4ed6f7629050d76d389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "550b9e6b_2598606f",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-12T18:49:10Z",
+      "side": 1,
+      "message": "0, 1+len(t.ReusedBy)\n\nOtherwise, I thinks if you have TriggeredBy \u003d \"1\" and ReusedBy \u003d [\"2\", \"3\"]\n\nthe result would be [\"\", \"\", \"1\", \"2\", \"3\"]",
+      "range": {
+        "startLine": 144,
+        "startChar": 27,
+        "endLine": 144,
+        "endChar": 45
+      },
+      "revId": "85b11f0d1a4015727ba8b4ed6f7629050d76d389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "247c459d_13b25005",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-12T18:49:10Z",
+      "side": 1,
+      "message": "nit: I think return append(ret, t,ReusedBy...) is enough. iirc, unferling (I don\u0027t even know what\u0027s the official name for converting slice to var args) should be able to handle nil and empty slice.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 34
+      },
+      "revId": "85b11f0d1a4015727ba8b4ed6f7629050d76d389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a9adf7_91b10be7",
+        "filename": "cv/internal/tryjob/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-12T18:49:10Z",
+      "side": 1,
+      "message": "I think AllWatchingRuns should guarantee this. I guess this hide the bug where AllWatchingRuns may return empty runs as I pointed out earlier.",
+      "range": {
+        "startLine": 175,
+        "startChar": 6,
+        "endLine": 175,
+        "endChar": 16
+      },
+      "revId": "85b11f0d1a4015727ba8b4ed6f7629050d76d389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cebb9cbc_83fc8572",
+        "filename": "cv/internal/tryjob/updater_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-12T18:49:10Z",
+      "side": 1,
+      "message": "forgot to say, this is pretty cool 👍",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "85b11f0d1a4015727ba8b4ed6f7629050d76d389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
