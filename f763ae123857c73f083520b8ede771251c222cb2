@@ -3,6 +3,203 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ff71531_79e97175",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:13:25Z",
+      "side": 1,
+      "message": "nit: This seems to me to be the incorrect place to put this call, as this error group is about updating the invocation\u0027s CommonTestIDPrefix and TestResultVariantUnion.\n\nI suggest adding another:\n\neg.Go(func() error {\n   variantrecords.RecordVariants(ctx, realm, ret.TestResults)\n})",
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d9f2b9_3d81157b",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:13:25Z",
+      "side": 1,
+      "message": "naming nit: in my view, \u0027Records\u0027 does not add to the meaning of this table, as the purpose of a table is already to store records.\n\nnaming suggestion: TestVariants\n\n(I add test to the name, as just \u0027Variants\u0027 suggests pure variants, which seems slightly misleading.)",
+      "range": {
+        "startLine": 315,
+        "startChar": 13,
+        "endLine": 315,
+        "endChar": 27
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c0cb0a_bdb163a8",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:13:25Z",
+      "side": 1,
+      "message": "small nit: please move the ROW DELETION POLICY onto a new line",
+      "range": {
+        "startLine": 327,
+        "startChar": 42,
+        "endLine": 327,
+        "endChar": 43
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb37b5a4_c98bc7f1",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:13:25Z",
+      "side": 1,
+      "message": "does this work for you?\n\nWhen I tried putting this in init_db.sql for Weetbix, I ran into an issue with Spanner Emulator when running the integration tests:\nhttps://github.com/GoogleCloudPlatform/cloud-spanner-emulator/issues/32",
+      "range": {
+        "startLine": 327,
+        "startChar": 43,
+        "endLine": 327,
+        "endChar": 109
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c932cb85_55646ff9",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:13:25Z",
+      "side": 1,
+      "message": "optional/FYI: When I write Spanner data access code, I usually like to provide a type that maps directly to the rows in the table and provide CRUD methods ontop of those:\nE.g. for Weetbix:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/clustering/rules/span.go?q\u003dspan.go%20rules\u0026type\u003dcs\n\nThen add the application logic (e.g. in this case, the computation of the records to insert as a function of test results) as another layer. I find this avoids the temptation for application logic to get too intertwined with Spanner data access code.\n\nIn this case the methods are pretty simple, so there may not be merit in putting in place this separation, but I provide this only as a suggested pattern you might like to use later if you find your logic getting to complex or hard to test.",
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb34c70_a51edf42",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:13:25Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "17e0ab23_dda8da50",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59cbaf20_27a84d3a",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:13:25Z",
+      "side": 1,
+      "message": "\u003e ST1003: struct field testId should be testID\n\nPlease fix.",
+      "parentUuid": "ab8f4434_b9663478",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4228ebda_192a31d7",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:13:25Z",
+      "side": 1,
+      "message": "nit: The package is already called variantrecords, so this is repetitious.\n\nnaming suggestion: InsertOrUpdate",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 19
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f866591a_a63e5925",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:13:25Z",
+      "side": 1,
+      "message": "normally:\nvariantRecords :\u003d make(map[testVariantKey]*pb.Variant)\n\nis more idiomatic.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "740c9e25_a9518c1d",
         "filename": "resultdb/internal/variantrecords/variantrecords.go",
         "patchSetId": 1
@@ -14,6 +211,99 @@
       "writtenOn": "2022-01-12T22:59:28Z",
       "side": 1,
       "message": "This will cause a lot of contention, and since you are storing in the same transaction as TestResults, you will slow down all of ResultDB test result upload.\n\nYou need some strategy for:\n1. Reducing the contention on the rows in this table (e.g. only update if LastRecordTime is \u003e 24 hours ago)\n2. Moving the update out of the test result update transaction",
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff19084_5fb66d62",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:13:25Z",
+      "side": 1,
+      "message": "I think we should carefully track the Spanner performance impact of this (IIRC, a test variant typically only appears ~1.1x in any invocation, so this is going to be attempting a write to this additional table for almost every test result). And the test results table is our largest table.\n\nI do not believe we are significantly using our Spanner CPU/write resources as it is (number of instances being driven by disk at the moment), so there are resources we can tap into. Nonetheless please track the rollout of this change in dev and report impacts.\n\nOn the plus side, per:\nhttps://cloud.google.com/spanner/docs/transactions#locking\nthese should all be blind writes, so should not introduce new scaling issues.",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 2
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f50da4_1a42b6cf",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:13:25Z",
+      "side": 1,
+      "message": "naming nit: methods in go should generally not start with \u0027Get\u0027 go/go-style/decisions#getters\nnaming nit: as above, this is repetitious. go/go-style/decisions#repetition\n\nnaming suggestion: Read",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44304d16_c7531159",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:13:25Z",
+      "side": 1,
+      "message": "optional: Consider defining a type that represents all data stored in a row\n\ntype TestVariant struct {\n   Realm string\n   TestID string\n   VariantHash string\n   Variant *pb.Variant\n   LastRecordTime time.Time\n}\n\nand returning that. That would make this method conform to a more typical Read interface.",
+      "range": {
+        "startLine": 65,
+        "startChar": 93,
+        "endLine": 65,
+        "endChar": 116
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57502da_9ef880f2",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:13:25Z",
+      "side": 1,
+      "message": "\u003e ST1003: func parameter testId should be testID\n\nPlease fix.",
+      "parentUuid": "a9761f20_3a8ae92f",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
       "revId": "f763ae123857c73f083520b8ede771251c222cb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
