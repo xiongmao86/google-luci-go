@@ -260,3 +260,20 @@ func (s *DecoratedResultDB) BatchGetTestVariants(ctx context.Context, req *Batch
 	}
 	return
 }
+
+func (s *DecoratedResultDB) ListVariants(ctx context.Context, req *ListVariantsRequest) (rsp *ListVariantsResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "ListVariants", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.ListVariants(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "ListVariants", rsp, err)
+	}
+	return
+}
