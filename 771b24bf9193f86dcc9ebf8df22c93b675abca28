@@ -34,6 +34,24 @@
       "parentUuid": "88ce3294_e11690e0",
       "revId": "771b24bf9193f86dcc9ebf8df22c93b675abca28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ab5cf3_81c8da92",
+        "filename": "buildbucket/proto/token.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-12T23:43:34Z",
+      "side": 1,
+      "message": "I don\u0027t think so (at the very least, build_id would be common to both). Both tokens are generated at the same time, so I expect that they can always have the exact same context in them (they just need to be distinguished for usage purposes).",
+      "parentUuid": "43f6bdcb_8d554ff6",
+      "revId": "771b24bf9193f86dcc9ebf8df22c93b675abca28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
