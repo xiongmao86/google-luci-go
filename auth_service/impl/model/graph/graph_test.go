@@ -109,3 +109,48 @@ func TestGraphBuilding(t *testing.T) {
 		So(actualGraph.groups["group-2"].includes[0].group, ShouldResemble, authGroups[1])
 	})
 }
+
+func TestGetRelevantSubgraph(t *testing.T) {
+	t.Parallel()
+
+	Convey("Testing GetRelevantSubgraph", t, func() {
+		authGroups := []*model.AuthGroup{
+			testAuthGroup("group-0", "user:m1@example.com", "user:*@example.com"),
+			testAuthGroup("group-1", "user:m1@example.com", "user:m2@example.com", "group-0"),
+			testAuthGroup("group-2", "user:*@example.com"),
+		}
+
+		graph, err := NewGraph(authGroups)
+		So(err, ShouldBeNil)
+
+		// Convey("Testing Group Principal.", func() {
+		// 	principal := NodeKey{Group, "group-1"}
+
+		// 	subgraph, err := graph.GetRelevantSubgraph(principal)
+		// 	So(err, ShouldBeNil)
+
+		// 	// DO ACTUAL CORRECT ASSERTION HERE
+		// 	So(subgraph, ShouldResemble, graph)
+		// })
+
+		Convey("Testing Identity Principal.", func() {
+			principal := NodeKey{Identity, "user:m1@example.com"}
+
+			subgraph, err := graph.GetRelevantSubgraph(principal)
+			So(err, ShouldBeNil)
+
+			// DO ACTUAL CORRECT ASSERTION HERE
+			So(subgraph, ShouldResemble, graph)
+		})
+
+		Convey("Testing Glob principal.", func() {
+			principal := NodeKey{Glob, "user:*@example.com"}
+
+			subgraph, err := graph.GetRelevantSubgraph(principal)
+			So(err, ShouldBeNil)
+
+			// DO ACTUAL CORRECT ASSERTION HERE
+			So(subgraph, ShouldResemble, graph)
+		})
+	})
+}

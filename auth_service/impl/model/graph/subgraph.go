@@ -41,6 +41,8 @@ type Subgraph struct {
 	Nodes []*SubgraphNode `json:"nodes"`
 	// Mapping of node to it's id within the list of all nodes.
 	nodesToID map[NodeKey]int
+
+	rootID int
 }
 
 // SubgraphNode represents individual Nodes inside the Subgraph
