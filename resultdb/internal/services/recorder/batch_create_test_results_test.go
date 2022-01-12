@@ -32,6 +32,8 @@ import (
 	"go.chromium.org/luci/resultdb/internal/testresults"
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	"go.chromium.org/luci/resultdb/internal/testutil/insert"
+	"go.chromium.org/luci/resultdb/internal/variantrecords"
+	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -159,13 +161,18 @@ func TestBatchCreateTestResults(t *testing.T) {
 			for i, r := range req.Requests {
 				expected := proto.Clone(r.TestResult).(*pb.TestResult)
 				expected.Name = fmt.Sprintf("invocations/u-build-1/tests/%s/results/result-id-%d", expected.TestId, i)
+				expected.VariantHash = pbutil.VariantHash(expected.Variant)
 				So(response.TestResults[i], ShouldResembleProto, expected)
 
 				// double-check it with the database
-				expected.VariantHash = "c8643f74854d84b4"
 				row, err := testresults.Read(span.Single(ctx), expected.Name)
 				So(err, ShouldBeNil)
 				So(row, ShouldResembleProto, expected)
+
+				// variant should be recorded
+				variant, _, err := variantrecords.GetVariantRecord(span.Single(ctx), "", row.TestId, row.VariantHash)
+				So(err, ShouldBeNil)
+				So(variant, ShouldResembleProto, expected.Variant)
 
 				var invCommonTestIdPrefix string
 				var invVars []string
