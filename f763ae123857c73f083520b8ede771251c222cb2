@@ -217,6 +217,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54e8fcea_8eeb6dcd",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T23:31:42Z",
+      "side": 1,
+      "message": "Oops, looks like you commented about this too.\n\nI wasn\u0027t sure of the impact as Spanner docs suggest these will be blind writes:\nhttps://cloud.google.com/spanner/docs/transactions#locking\n\nSo in theory these shouldn\u0027t cause ingestions modifying the same test variants to serialise or interfere with each other. Though it could cause a bunch of extra load, and I don\u0027t know how well Spanner deals with many (non-interfering) writes.\n\nThe following strategy could be used to reduce the number of writes without upgrading the existing blind writes to read/writes (which would involve exclusive locks, forcing serialisation of the transactions).\n\nIn a seperate read transaction, before you enter the R/W transaction:\n- Read which test variants don\u0027t exist or are old (LastRecordTime \u003e 24 hours).\n\nWhen you enter the R/W transaction:\n- Blindly InsertOrUpdate those you need to.\n\nA consequence is that in a race condition (the same test variants being recorded across two different invocations at the same time), the LastRecordTime could be updated multiple times in short succession, but this is probably not important.",
+      "parentUuid": "740c9e25_a9518c1d",
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eff19084_5fb66d62",
         "filename": "resultdb/internal/variantrecords/variantrecords.go",
         "patchSetId": 1
