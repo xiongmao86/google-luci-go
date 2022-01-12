@@ -249,6 +249,26 @@ func (mr *MockResultDBClientMockRecorder) ListTestResults(ctx, in interface{}, o
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListTestResults", reflect.TypeOf((*MockResultDBClient)(nil).ListTestResults), varargs...)
 }
 
+// ListVariants mocks base method.
+func (m *MockResultDBClient) ListVariants(ctx context.Context, in *ListVariantsRequest, opts ...grpc.CallOption) (*ListVariantsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListVariants", varargs...)
+	ret0, _ := ret[0].(*ListVariantsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListVariants indicates an expected call of ListVariants.
+func (mr *MockResultDBClientMockRecorder) ListVariants(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListVariants", reflect.TypeOf((*MockResultDBClient)(nil).ListVariants), varargs...)
+}
+
 // QueryArtifacts mocks base method.
 func (m *MockResultDBClient) QueryArtifacts(ctx context.Context, in *QueryArtifactsRequest, opts ...grpc.CallOption) (*QueryArtifactsResponse, error) {
 	m.ctrl.T.Helper()
@@ -505,6 +525,21 @@ func (m *MockResultDBServer) ListTestResults(arg0 context.Context, arg1 *ListTes
 func (mr *MockResultDBServerMockRecorder) ListTestResults(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListTestResults", reflect.TypeOf((*MockResultDBServer)(nil).ListTestResults), arg0, arg1)
+}
+
+// ListVariants mocks base method.
+func (m *MockResultDBServer) ListVariants(arg0 context.Context, arg1 *ListVariantsRequest) (*ListVariantsResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListVariants", arg0, arg1)
+	ret0, _ := ret[0].(*ListVariantsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListVariants indicates an expected call of ListVariants.
+func (mr *MockResultDBServerMockRecorder) ListVariants(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListVariants", reflect.TypeOf((*MockResultDBServer)(nil).ListVariants), arg0, arg1)
 }
 
 // QueryArtifacts mocks base method.
