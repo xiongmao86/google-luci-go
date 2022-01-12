@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "740c9e25_a9518c1d",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T22:59:28Z",
+      "side": 1,
+      "message": "This will cause a lot of contention, and since you are storing in the same transaction as TestResults, you will slow down all of ResultDB test result upload.\n\nYou need some strategy for:\n1. Reducing the contention on the rows in this table (e.g. only update if LastRecordTime is \u003e 24 hours ago)\n2. Moving the update out of the test result update transaction",
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
