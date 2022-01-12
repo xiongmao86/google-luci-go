@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64174e6b_6029246c",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-12T23:38:18Z",
+      "side": 1,
+      "message": "The problem is that we need the realm. Which we got from L123.\nThe best we could do is to wait for this group to finish then record the variants around L150.",
+      "parentUuid": "7ff71531_79e97175",
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78d9f2b9_3d81157b",
         "filename": "resultdb/internal/spanutil/init_db.sql",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-12T23:13:25Z",
       "side": 1,
       "message": "naming nit: in my view, \u0027Records\u0027 does not add to the meaning of this table, as the purpose of a table is already to store records.\n\nnaming suggestion: TestVariants\n\n(I add test to the name, as just \u0027Variants\u0027 suggests pure variants, which seems slightly misleading.)",
+      "range": {
+        "startLine": 315,
+        "startChar": 13,
+        "endLine": 315,
+        "endChar": 27
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89edc1b9_95e4af6c",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-12T23:38:18Z",
+      "side": 1,
+      "message": "I agree that this is not a good name.\nBut TestVariant has other meaning in resultdb already.\nSee https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/test_variant.proto\n\nMaybe TestUniqueVariants?",
+      "parentUuid": "78d9f2b9_3d81157b",
       "range": {
         "startLine": 315,
         "startChar": 13,
@@ -89,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66c2d23d_05918d48",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-12T23:38:18Z",
+      "side": 1,
+      "message": "I was able to run the tests locally in vscode directly (with INTEGRATION_TEST\u003d1).\nAre there other \"integration tests\" that I\u0027m not aware of?",
+      "parentUuid": "cb37b5a4_c98bc7f1",
+      "range": {
+        "startLine": 327,
+        "startChar": 43,
+        "endLine": 327,
+        "endChar": 109
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c932cb85_55646ff9",
         "filename": "resultdb/internal/variantrecords/variantrecords.go",
         "patchSetId": 1
@@ -128,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbfea21a_a8db15fa",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-12T23:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeb34c70_a51edf42",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59cbaf20_27a84d3a",
@@ -142,6 +232,30 @@
       "side": 1,
       "message": "\u003e ST1003: struct field testId should be testID\n\nPlease fix.",
       "parentUuid": "ab8f4434_b9663478",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ae378b_b3df5681",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-12T23:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59cbaf20_27a84d3a",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -334,6 +448,30 @@
       "side": 1,
       "message": "\u003e ST1003: func parameter testId should be testID\n\nPlease fix.",
       "parentUuid": "a9761f20_3a8ae92f",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "466566ef_da8799f5",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-12T23:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d57502da_9ef880f2",
       "range": {
         "startLine": 65,
         "startChar": 0,
