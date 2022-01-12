@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c925be2e_a32481f3",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-12T18:16:46Z",
+      "side": 1,
+      "message": "oh sorry. I didn\u0027t mean to classify the the reasons. I think all reasons should go to a single field of type []strings. `RejectionReasons` and `FailureReasons` are just two possible field names I throwed out. My bad on not making it clear.\n\nI thought of `Reason` but I think it\u0027s a bit vague because I don\u0027t know that this reason stands for and whether it will be set if !OK. However, I guess in the context of `CheckResults`, maybe it\u0027s okay. So I think you suggestion looks great % one place.\n\nI would save String func for string representation of this struct. I would use a different function name like `Reason` (or maybe`ReasonSummary`) to return the concatenated reasons.",
+      "parentUuid": "61cd029c_17d1f0b7",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "017954fbcbde2560414ce2b31bc5e4eaf94ee294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3092254a_c535b77b",
         "filename": "cv/internal/acls/run_create.go",
         "patchSetId": 12
