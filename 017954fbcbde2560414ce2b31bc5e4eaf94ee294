@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b81f67a_43a2f5c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-12T20:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "675baad0_3d266681",
+      "revId": "017954fbcbde2560414ce2b31bc5e4eaf94ee294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eed47cf2_1d5219f3",
@@ -97,6 +115,30 @@
       "side": 1,
       "message": "oh sorry. I didn\u0027t mean to classify the the reasons. I think all reasons should go to a single field of type []strings. `RejectionReasons` and `FailureReasons` are just two possible field names I throwed out. My bad on not making it clear.\n\nI thought of `Reason` but I think it\u0027s a bit vague because I don\u0027t know that this reason stands for and whether it will be set if !OK. However, I guess in the context of `CheckResults`, maybe it\u0027s okay. So I think you suggestion looks great % one place.\n\nI would save String func for string representation of this struct. I would use a different function name like `Reason` (or maybe`ReasonSummary`) to return the concatenated reasons.",
       "parentUuid": "61cd029c_17d1f0b7",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "017954fbcbde2560414ce2b31bc5e4eaf94ee294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6979f48a_7905c6f6",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-12T20:46:33Z",
+      "side": 1,
+      "message": "I took a look at the CQ implementation again, and rewrote the logic w/ runCreateACLFailures.\n\nThe existing CQ logic actually classifies the failure cases and generates a summary  with a list of the verification-failed CLs, grouped by the failure class. I think the CQ\u0027s message generates a much more human friendly message.\n\nPTAL. It will generate a message like below at the end.\n\n```\nCV can\u0027t continue Run due to the following CLS\n\n* Only committers or CL owner ....\ncl/123\ncl/456\n...\n\n* Lack of LGTM\ncl/abc\ncl/def\n\n* LGTMed before the last patchset.\ncl/1111\ncl/2222\n```",
+      "parentUuid": "c925be2e_a32481f3",
       "range": {
         "startLine": 40,
         "startChar": 0,
