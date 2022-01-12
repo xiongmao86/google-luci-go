@@ -16,12 +16,14 @@ package rpc
 
 import (
 	"context"
+	"encoding/base64"
 	"fmt"
 	"strings"
 	"testing"
 	"time"
 
 	storagepb "google.golang.org/genproto/googleapis/cloud/bigquery/storage/v1beta2"
+	"google.golang.org/protobuf/proto"
 
 	// TODO(crbug/1242998): Remove once safe get becomes datastore default.
 	_ "go.chromium.org/luci/gae/service/datastore/crbug1242998safeget"
@@ -296,6 +298,61 @@ func TestValidateBuildToken(t *testing.T) {
 			Convey("if missing", func() {
 				b.UpdateToken = tk1
 				So(validateBuildToken(ctx, b), ShouldNotBeNil)
+			})
+		})
+	})
+}
+
+func TestBuildIDFromToken(t *testing.T) {
+	t.Parallel()
+
+	Convey("buildIDFromToken", t, func() {
+		ctx := context.Background()
+		tkBody := &pb.TokenBody{
+			BuildId: 1,
+			State:   "random",
+		}
+		tkBytes, err := proto.Marshal(tkBody)
+		So(err, ShouldBeNil)
+
+		Convey("Works", func() {
+			tkEnvelop := &pb.TokenEnvelop{
+				Version: 0,
+				Payload: tkBytes,
+			}
+			tkeBytes, err := proto.Marshal(tkEnvelop)
+			So(err, ShouldBeNil)
+			tk := base64.StdEncoding.EncodeToString(tkeBytes)
+			ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(BuildTokenKey, tk))
+			bID, err := buildIDFromToken(ctx)
+			So(err, ShouldBeNil)
+			So(bID, ShouldEqual, 1)
+		})
+
+		Convey("Fails", func() {
+			Convey("no token in context", func() {
+				bID, err := buildIDFromToken(ctx)
+				So(err, ShouldErrLike, `missing header "x-build-token"`)
+				So(bID, ShouldEqual, 0)
+			})
+			Convey("legacy token", func() {
+				ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(BuildTokenKey, "tk"))
+				bID, err := buildIDFromToken(ctx)
+				So(err, ShouldErrLike, "token is in legacy format")
+				So(bID, ShouldEqual, 0)
+			})
+			Convey("unsupported version", func() {
+				tkEnvelop := &pb.TokenEnvelop{
+					Version: 1,
+					Payload: tkBytes,
+				}
+				tkeBytes, err := proto.Marshal(tkEnvelop)
+				So(err, ShouldBeNil)
+				tk := base64.StdEncoding.EncodeToString(tkeBytes)
+				ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(BuildTokenKey, tk))
+				bID, err := buildIDFromToken(ctx)
+				So(err, ShouldErrLike, "token with version 1 is not supported")
+				So(bID, ShouldEqual, 0)
 			})
 		})
 	})
