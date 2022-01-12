@@ -17,6 +17,7 @@ package rpc
 import (
 	"context"
 	"crypto/subtle"
+	"encoding/base64"
 	"regexp"
 	"strings"
 	"time"
@@ -283,21 +284,53 @@ func validateCommit(cm *pb.GitilesCommit) error {
 	return nil
 }
 
+// buildToken gets the build token from ctx.
+func buildToken(ctx context.Context) (string, error) {
+	md, _ := metadata.FromIncomingContext(ctx)
+	buildToks := md.Get(BuildTokenKey)
+	if len(buildToks) == 0 {
+		return "", appstatus.Errorf(codes.Unauthenticated, "missing header %q", BuildTokenKey)
+	}
+	return buildToks[0], nil
+}
+
 // validateBuildToken validates the update token from the header.
 func validateBuildToken(ctx context.Context, b *model.Build) error {
 	if b.UpdateToken == "" {
 		return appstatus.Errorf(codes.Internal, "build %d has no update_token", b.ID)
 	}
 
-	md, _ := metadata.FromIncomingContext(ctx)
-	buildToks := md.Get(BuildTokenKey)
-	if len(buildToks) == 0 {
-		return appstatus.Errorf(codes.Unauthenticated, "missing header %q", BuildTokenKey)
+	bldTok, err := buildToken(ctx)
+	if err != nil {
+		return err
 	}
 
 	// validate it against the token stored in the build entity.
-	if subtle.ConstantTimeCompare([]byte(buildToks[0]), []byte(b.UpdateToken)) == 1 {
+	if subtle.ConstantTimeCompare([]byte(bldTok), []byte(b.UpdateToken)) == 1 {
 		return nil
 	}
 	return perm.NotFoundErr(ctx)
+}
+
+// buildIDFromToken gets build id from the build token.
+func buildIDFromToken(bldTok string) (int64, error) {
+	tokBytes, err := base64.StdEncoding.DecodeString(bldTok)
+	if err != nil {
+		return 0, errors.Reason("token is in legacy format").Err()
+	}
+
+	msg := &pb.TokenEnvelope{}
+	if err := proto.Unmarshal(tokBytes, msg); err != nil {
+		return 0, errors.Reason("error unmarshalling token").Err()
+	}
+
+	if msg.Version != 0 {
+		return 0, errors.Reason("token with version %d is not supported", msg.Version).Err()
+	}
+
+	body := &pb.TokenBody{}
+	if err := proto.Unmarshal(msg.Payload, body); err != nil {
+		return 0, errors.Reason("error unmarshalling token payload").Err()
+	}
+	return body.BuildId, nil
 }
