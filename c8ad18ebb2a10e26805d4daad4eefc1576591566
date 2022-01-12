@@ -202,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ff59964_2a0c963e",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-12T01:48:13Z",
+      "side": 1,
+      "message": "yeah, I think that\u0027s what Andrii means. Please also add a TODO for the optimization idea of loading of shared entities like Tryjob in 1 DS.Get batch call.",
+      "parentUuid": "a2ba41e8_de3fb4bf",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "c8ad18ebb2a10e26805d4daad4eefc1576591566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91aeb99e_ea66f23c",
         "filename": "cv/internal/rpc/v0/search_runs_test.go",
         "patchSetId": 9
