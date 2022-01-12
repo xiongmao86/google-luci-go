@@ -50,6 +50,24 @@
       "message": "Need a comment here that if this is something other than UNSET, then the BuildToken for the current build must be set as a header, and that it\u0027s not currently possible to establish parent/child relationship except via the parent build at the time the build is launched.",
       "revId": "88d96515c72298347c7c2e25f32566a88e5dea7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ae61f6_344365f5",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-12T21:38:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc1e034c_57fbb0d0",
+      "revId": "88d96515c72298347c7c2e25f32566a88e5dea7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
