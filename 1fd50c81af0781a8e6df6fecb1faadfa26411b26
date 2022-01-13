@@ -229,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "254f583a_ddab684a",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-13T23:12:57Z",
+      "side": 1,
+      "message": "That\u0027s true but might not matter in most cases, since the RunID would be different as long as the create time is different.\n\nStill, since this arg is supposed to be \"CLs Digest\", I changed this to something that depends on the given CLs, so that putRun would still work if given two different runs with the same create time.",
+      "parentUuid": "a9e15856_075b5f37",
+      "range": {
+        "startLine": 113,
+        "startChar": 64,
+        "endLine": 113,
+        "endChar": 88
+      },
+      "revId": "1fd50c81af0781a8e6df6fecb1faadfa26411b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe79e260_f67be2fa",
@@ -242,6 +266,30 @@
       "writtenOn": "2022-01-12T01:48:13Z",
       "side": 1,
       "message": "Should we also add Detail: cl.Snapshot",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 5
+      },
+      "revId": "1fd50c81af0781a8e6df6fecb1faadfa26411b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8062be0_0a455497",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-13T23:12:57Z",
+      "side": 1,
+      "message": "Done. Will use/change this in the next CL where patchset is more important.",
+      "parentUuid": "fe79e260_f67be2fa",
       "range": {
         "startLine": 135,
         "startChar": 4,
