@@ -349,6 +349,26 @@ func (mr *MockResultDBClientMockRecorder) QueryTestVariants(ctx, in interface{},
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTestVariants", reflect.TypeOf((*MockResultDBClient)(nil).QueryTestVariants), varargs...)
 }
 
+// QueryVariants mocks base method.
+func (m *MockResultDBClient) QueryVariants(ctx context.Context, in *QueryVariantsRequest, opts ...grpc.CallOption) (*QueryVariantsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "QueryVariants", varargs...)
+	ret0, _ := ret[0].(*QueryVariantsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QueryVariants indicates an expected call of QueryVariants.
+func (mr *MockResultDBClientMockRecorder) QueryVariants(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryVariants", reflect.TypeOf((*MockResultDBClient)(nil).QueryVariants), varargs...)
+}
+
 // MockResultDBServer is a mock of ResultDBServer interface.
 type MockResultDBServer struct {
 	ctrl     *gomock.Controller
@@ -580,4 +600,19 @@ func (m *MockResultDBServer) QueryTestVariants(arg0 context.Context, arg1 *Query
 func (mr *MockResultDBServerMockRecorder) QueryTestVariants(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTestVariants", reflect.TypeOf((*MockResultDBServer)(nil).QueryTestVariants), arg0, arg1)
+}
+
+// QueryVariants mocks base method.
+func (m *MockResultDBServer) QueryVariants(arg0 context.Context, arg1 *QueryVariantsRequest) (*QueryVariantsResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "QueryVariants", arg0, arg1)
+	ret0, _ := ret[0].(*QueryVariantsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QueryVariants indicates an expected call of QueryVariants.
+func (mr *MockResultDBServerMockRecorder) QueryVariants(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryVariants", reflect.TypeOf((*MockResultDBServer)(nil).QueryVariants), arg0, arg1)
 }
