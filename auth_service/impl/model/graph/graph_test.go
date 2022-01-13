@@ -109,3 +109,136 @@ func TestGraphBuilding(t *testing.T) {
 		So(actualGraph.groups["group-2"].includes[0].group, ShouldResemble, authGroups[1])
 	})
 }
+
+func TestGetRelevantSubgraph(t *testing.T) {
+	t.Parallel()
+
+	Convey("Testing GetRelevantSubgraph", t, func() {
+		testGroup0 := "group-0"
+		testGroup1 := "group-1"
+		testGroup2 := "group-2"
+		testUser0 := "user:m0@example.com"
+		testUser1 := "user:m1@example.com"
+		testGlob := "user:*@example.com"
+
+		authGroups := []*model.AuthGroup{
+			testAuthGroup(testGroup0, testUser0, testGlob),
+			testAuthGroup(testGroup1, testUser0, testUser1, testGroup0),
+			testAuthGroup(testGroup2, testGlob),
+		}
+
+		graph, err := NewGraph(authGroups)
+		So(err, ShouldBeNil)
+
+		Convey("Testing Group Principal.", func() {
+			principal := NodeKey{Group, testGroup1}
+
+			subgraph, err := graph.GetRelevantSubgraph(principal)
+			So(err, ShouldBeNil)
+
+			expectedSubgraph := &Subgraph{
+				Nodes: []*SubgraphNode{
+					{
+						NodeKey: NodeKey{
+							Kind:  Group,
+							Value: testGroup1,
+						},
+						Edges: map[EdgeTag][]int{
+							Owns: {1},
+						},
+					},
+					{
+						NodeKey: NodeKey{
+							Kind:  Group,
+							Value: testGroup0,
+						},
+						Edges: map[EdgeTag][]int{
+							In: {0},
+						},
+					},
+				},
+				nodesToID: map[NodeKey]int{
+					{Group, testGroup1}: 0,
+					{Group, testGroup0}: 1,
+				},
+				rootID: 0,
+			}
+
+			So(subgraph, ShouldResemble, expectedSubgraph)
+		})
+
+		Convey("Testing Identity Principal.", func() {
+			principal := NodeKey{Identity, testUser0}
+
+			subgraph, err := graph.GetRelevantSubgraph(principal)
+			So(err, ShouldBeNil)
+
+			expectedSubgraph := &Subgraph{
+				Nodes: []*SubgraphNode{
+					{
+						NodeKey: NodeKey{
+							Kind:  Identity,
+							Value: testUser0,
+						},
+						Edges: map[EdgeTag][]int{
+							In: {1, 2, 3},
+						},
+					},
+					{
+						NodeKey: NodeKey{
+							Kind:  Glob,
+							Value: testGlob,
+						},
+						Edges: map[EdgeTag][]int{
+							In: {2, 4},
+						},
+					},
+					{
+						NodeKey: NodeKey{
+							Kind:  Group,
+							Value: testGroup0,
+						},
+						Edges: map[EdgeTag][]int{
+							In: {3},
+						},
+					},
+					{
+						NodeKey: NodeKey{
+							Kind:  Group,
+							Value: testGroup1,
+						},
+						Edges: map[EdgeTag][]int{
+							Owns: {2},
+						},
+					},
+					{
+						NodeKey: NodeKey{
+							Kind:  Group,
+							Value: testGroup2,
+						},
+					},
+				},
+				nodesToID: map[NodeKey]int{
+					{Identity, testUser0}: 0,
+					{Glob, testGlob}:      1,
+					{Group, testGroup0}:   2,
+					{Group, testGroup1}:   3,
+					{Group, testGroup2}:   4,
+				},
+				rootID: 0,
+			}
+
+			So(subgraph, ShouldResemble, expectedSubgraph)
+		})
+
+		// Convey("Testing Glob principal.", func() {
+		// 	principal := NodeKey{Glob, "user:*@example.com"}
+
+		// 	subgraph, err := graph.GetRelevantSubgraph(principal)
+		// 	So(err, ShouldBeNil)
+
+		// 	// DO ACTUAL CORRECT ASSERTION HERE
+		// 	So(subgraph, ShouldResemble, graph)
+		// })
+	})
+}
