@@ -589,6 +589,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2906222_a026e071",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-13T09:54:27Z",
+      "side": 1,
+      "message": "\u003e In a seperate read transaction, before you enter the R/W transaction:\n\u003e Read which test variants don\u0027t exist or are old (LastRecordTime \u003e 24 hours).\n\nThis is not possible because the realm is read in the R/W transaction.\n\nWe can have a separate read before the R/W transaction to get the realm, but that feels like we are just blocking ourselves.\n\nI\u0027ll talk to someone on the cloud team and see if they can give us some advice here.",
+      "parentUuid": "96cd25ca_951a49d4",
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eff19084_5fb66d62",
         "filename": "resultdb/internal/variantrecords/variantrecords.go",
         "patchSetId": 1
