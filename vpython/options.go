@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 
 	"go.chromium.org/luci/vpython/api/vpython"
 	"go.chromium.org/luci/vpython/python"
@@ -118,7 +119,7 @@ func (o *Options) resolve(c context.Context) error {
 
 // ResolveSpec resolves the configured environment specification. The resulting
 // spec is installed into o's EnvConfig.Spec field.
-func (o *Options) ResolveSpec(c context.Context) error {
+func (o *Options) ResolveSpec(c context.Context) (err error) {
 	if o.CommandLine == nil {
 		panic("a CommandLine must be specified")
 	}
@@ -197,7 +198,13 @@ func (o *Options) ResolveSpec(c context.Context) error {
 
 	// If it's a script, try resolving from filesystem first.
 	if isScriptTarget {
-		spec, _, err := o.SpecLoader.LoadForScript(c, script.Path, isModule)
+		scriptPath := script.Path
+		if runtime.GOOS != "windows" {
+			if scriptPath, err = filepath.EvalSymlinks(script.Path); err != nil {
+				return errors.Annotate(err, "failed to get real path for script: %s", script.Path).Err()
+			}
+		}
+		spec, _, err := o.SpecLoader.LoadForScript(c, scriptPath, isModule)
 		if err != nil {
 			return errors.Annotate(err, "failed to load spec for script: %s", target).
 				InternalReason("isModule(%v)", isModule).Err()
