@@ -52,6 +52,24 @@
       "parentUuid": "43f6bdcb_8d554ff6",
       "revId": "771b24bf9193f86dcc9ebf8df22c93b675abca28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66cda2a7_02bc0484",
+        "filename": "buildbucket/proto/token.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-13T18:51:57Z",
+      "side": 1,
+      "message": "Got it. Done.",
+      "parentUuid": "e8ab5cf3_81c8da92",
+      "revId": "771b24bf9193f86dcc9ebf8df22c93b675abca28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
