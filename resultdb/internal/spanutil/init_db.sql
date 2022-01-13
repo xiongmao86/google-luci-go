@@ -308,3 +308,23 @@ CREATE TABLE TestResultCounts (
   TestResultCount INT64,
 ) PRIMARY KEY (InvocationId, ShardId),
   INTERLEAVE IN PARENT Invocations ON DELETE CASCADE;
+
+-- Stores unique variants.
+-- Each unique variant is identified with its Realm, TestId, and VariantHash.
+--
+-- Allows us to reterive variants associated with a test without going through
+-- the TestResults table.
+CREATE TABLE UniqueVariants (
+  Realm STRING(64) NOT NULL,
+  TestId STRING(MAX) NOT NULL,
+  VariantHash STRING(64) NOT NULL,
+  Variant ARRAY<STRING(MAX)>,
+
+  -- When the last test result in the same Realm with the same TestId and
+  -- VariantHash was recorded.
+  -- Records will be deleted after 60 days.
+  LastRecordTime TIMESTAMP NOT NULL OPTIONS (
+    allow_commit_timestamp = true
+  ),
+) PRIMARY KEY(Realm, TestId, VariantHash),
+ROW DELETION POLICY (OLDER_THAN(LastRecordTime, INTERVAL 60 DAY));
