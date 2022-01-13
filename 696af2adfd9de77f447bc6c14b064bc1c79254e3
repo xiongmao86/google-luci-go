@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6fafae1_83eda8bb",
+        "filename": "buildbucket/proto/token.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-13T19:14:25Z",
+      "side": 1,
+      "message": "better to reserve 0 for UNKNOWN, https://developers.google.com/protocol-buffers/docs/style#enums",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "696af2adfd9de77f447bc6c14b064bc1c79254e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
