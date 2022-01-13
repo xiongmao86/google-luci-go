@@ -22,6 +22,30 @@
       },
       "revId": "696af2adfd9de77f447bc6c14b064bc1c79254e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df531f2_286e7aca",
+        "filename": "buildbucket/proto/token.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-13T19:40:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6fafae1_83eda8bb",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "696af2adfd9de77f447bc6c14b064bc1c79254e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
