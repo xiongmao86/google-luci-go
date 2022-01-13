@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "686294c6_b600da98",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-13T19:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0d01a89_4e3fcd3f",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "e0449f8727aacb799c6d973b2bb4e3ae350e84ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "643dead2_c90bb0ac",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-01-13T01:52:28Z",
       "side": 1,
       "message": "I would probably avoid this enum by either\n  * calling failures.neitherCommitterNorOwner \u003d append(neitherCommitterNorOwner, cl) directly in Check function\n  * expose an explicit method like addNeitherCommitterNorOwnerFailure(cl).\n  \nEither option are fairly readable and doesn\u0027t require we maintaining an enum. The reason I don\u0027t like this enum is that if a new failure class requires more data than just a CL, then we need to expand the input for `add` function but those extra argument may not be needed at all for failure like neitherCommitterNorOwner.",
+      "revId": "e0449f8727aacb799c6d973b2bb4e3ae350e84ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9fdaba4_bba57f7b",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-13T19:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "643dead2_c90bb0ac",
       "revId": "e0449f8727aacb799c6d973b2bb4e3ae350e84ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "906136da_67004166",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-13T19:52:48Z",
+      "side": 1,
+      "message": "good point. done",
+      "parentUuid": "515e6943_49d9c9fe",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "e0449f8727aacb799c6d973b2bb4e3ae350e84ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6d75ee2_7243dba3",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-01-13T01:52:28Z",
       "side": 1,
       "message": "nit: if it\u0027s non-customer facing, let\u0027s use the internal ID. i.e. cl.ID. ditto for L92",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 45
+      },
+      "revId": "e0449f8727aacb799c6d973b2bb4e3ae350e84ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b9615b_9569f202",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-13T19:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6d75ee2_7243dba3",
       "range": {
         "startLine": 81,
         "startChar": 22,
@@ -140,6 +230,30 @@
       "writtenOn": "2022-01-13T01:52:28Z",
       "side": 1,
       "message": "I would break it down two Convey\n\n```\nConvey(\"if triggerer is in committer\", func(){\n  setCommitter(\"tr1@example.org\")\n  mustOK()\n})\nConvey(\"if triggerer is not in committer\", func(){\n  setCommitter(\"no1@example.org\")\n  mustFail(...)\n})\n```\n\nditto for the L121 and L131",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 70
+      },
+      "revId": "e0449f8727aacb799c6d973b2bb4e3ae350e84ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede13538_b637bc9e",
+        "filename": "cv/internal/acls/run_create_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-13T19:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbbda3ed_2aa439ef",
       "range": {
         "startLine": 110,
         "startChar": 0,
