@@ -281,7 +281,7 @@ message Build {
   // cancel it some time after the parent build reaches a terminal status.
   //
   // A build that can outlive its parent can also outlive its parent's ancestors.
-  Trinary can_outlive_parent = 30;
+  bool can_outlive_parent = 30;
 
   // Ids of the build’s ancestors. This includes all parents/grandparents/etc.
   // This is ordered from top-to-bottom so `ancestor_ids[0]` is the root of

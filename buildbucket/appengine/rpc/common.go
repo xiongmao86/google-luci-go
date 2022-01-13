@@ -294,7 +294,6 @@ func buildToken(ctx context.Context) (string, error) {
 	return buildToks[0], nil
 }
 
-
 // buildIDFromToken gets build id from the build token.
 func buildIDFromToken(bldTok string) (int64, error) {
 	tokBytes, err := base64.RawURLEncoding.DecodeString(bldTok)
