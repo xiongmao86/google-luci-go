@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26d8935a_15a943ec",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-13T07:56:23Z",
+      "side": 1,
+      "message": "I see what you mean. Yes, that should be acceptable.\n\nUpon reflection, I think it would also be acceptable to move this down to line ~145 ish (i.e. end of this waitgroup), the main thing being I find it funny to do this right in the middle of the code dealing with the CommonTestIDPrefixes and TestResultVariantUnion.",
+      "parentUuid": "64174e6b_6029246c",
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78d9f2b9_3d81157b",
         "filename": "resultdb/internal/spanutil/init_db.sql",
         "patchSetId": 1
@@ -97,6 +115,30 @@
       "side": 1,
       "message": "changed to UniqueVariants.\nLet me know if you have a better name.",
       "parentUuid": "89edc1b9_95e4af6c",
+      "range": {
+        "startLine": 315,
+        "startChar": 13,
+        "endLine": 315,
+        "endChar": 27
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f96b65_f708d0a1",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-13T07:56:23Z",
+      "side": 1,
+      "message": "To be honest, I believe what you have here is exactly a TestVariant in the sense of the \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/test_variant.proto\nyou reference. (I.E. a Test Variant is a Test Name + a Variant.)\n\nI interpret the other fields in that proto as \"with its outcomes\"\n// Represents a matching test variant with its outcomes.",
+      "parentUuid": "ff3eed19_f70461c5",
       "range": {
         "startLine": 315,
         "startChar": 13,
