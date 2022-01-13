@@ -195,8 +195,48 @@ func validateProperties(p *structpb.Struct) error {
 	return nil
 }
 
+func buildFromToken(ctx context.Context) (*model.Build, error) {
+	bldTok, err := buildToken(ctx)
+	if err != nil {
+		// No build token attached.
+		return nil, nil
+	}
+	pID, err := buildIDFromToken(bldTok)
+	if err != nil {
+		return nil, err
+	}
+
+	return getBuild(ctx, pID)
+}
+
+// validateParent validates the given parent build.
+func validateParent(ctx context.Context, canOutliveParent pb.Trinary) error {
+	pBld, err := buildFromToken(ctx)
+	if err != nil {
+		return err
+	}
+	if pBld == nil {
+		// No parent found.
+		if canOutliveParent == pb.Trinary_UNSET {
+			// Trying to schedule a build without parent, this is expected.
+			return nil
+		}
+		return errors.Reason("missing parent build token").Err()
+	}
+
+	// The build token does not match.
+	if err = validateBuildToken(ctx, pBld); err != nil {
+		return err
+	}
+
+	if protoutil.IsEnded(pBld.Proto.Status) {
+		return errors.Reason("%d has ended, cannot add child to it", pBld.ID).Err()
+	}
+	return nil
+}
+
 // validateSchedule validates the given request.
-func validateSchedule(req *pb.ScheduleBuildRequest, wellKnownExperiments stringset.Set) error {
+func validateSchedule(ctx context.Context, req *pb.ScheduleBuildRequest, wellKnownExperiments stringset.Set) error {
 	var err error
 	switch {
 	case strings.Contains(req.GetRequestId(), "/"):
@@ -219,6 +259,8 @@ func validateSchedule(req *pb.ScheduleBuildRequest, wellKnownExperiments strings
 		return errors.Reason("priority must be in [0, 255]").Err()
 	case req.Properties != nil && teeErr(validateProperties(req.Properties), &err) != nil:
 		return errors.Annotate(err, "properties").Err()
+	case teeErr(validateParent(ctx, req.CanOutliveParent), &err) != nil:
+		return errors.Annotate(err, "parent").Err()
 	case teeErr(validateTags(req.Tags, TagNew), &err) != nil:
 		return errors.Annotate(err, "tags").Err()
 	}
@@ -962,6 +1004,11 @@ func setTimeouts(req *pb.ScheduleBuildRequest, cfg *pb.Builder, build *pb.Build)
 	}
 }
 
+// setParent sets the ancestors and can_outlive_parent
+func setParent(req *pb.ScheduleBuildRequest, build *pb.Build) {
+
+}
+
 // buildFromScheduleRequest returns a build proto created from the given
 // request and builder config. Sets fields except those which can only be
 // determined at creation time.
@@ -987,6 +1034,7 @@ func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest,
 		// The current ScheduleBuild doesn't need this info. Swallow it to not interrupt the normal workflow.
 		logging.Warningf(ctx, "Failed to set build.Infra.Buildbucket.Agent for build %d: %s", b.Id, err)
 	}
+	setParent(req, b)
 	return
 }
 
@@ -1330,7 +1378,7 @@ func normalizeSchedule(req *pb.ScheduleBuildRequest) {
 // a normalized version of the request and field mask.
 func validateScheduleBuild(ctx context.Context, wellKnownExperiments stringset.Set, req *pb.ScheduleBuildRequest) (*pb.ScheduleBuildRequest, *model.BuildMask, error) {
 	var err error
-	if err = validateSchedule(req, wellKnownExperiments); err != nil {
+	if err = validateSchedule(ctx, req, wellKnownExperiments); err != nil {
 		return nil, nil, appstatus.BadRequest(err)
 	}
 	normalizeSchedule(req)
