@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "939544da_6851c682",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-13T08:47:53Z",
+      "side": 1,
+      "message": "Fixed. I removed a field and forgot to update the field numbers.",
+      "parentUuid": "b44a4a22_27a86fa6",
+      "range": {
+        "startLine": 110,
+        "startChar": 20,
+        "endLine": 110,
+        "endChar": 21
+      },
+      "revId": "03f9930fb6b4d171b61a7fcb435af5a29551d509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cbc7da0_42f88aab",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-13T04:54:52Z",
       "side": 1,
       "message": "pre-existing: Shouldn\u0027t this block of RPCs be under the heading \u0027Test results\u0027 and not \u0027Artifacts\u0027?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 74
+      },
+      "revId": "03f9930fb6b4d171b61a7fcb435af5a29551d509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1446afeb_0732e143",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-13T08:47:53Z",
+      "side": 1,
+      "message": "Sorry what do you mean?",
+      "parentUuid": "2cbc7da0_42f88aab",
       "range": {
         "startLine": 95,
         "startChar": 0,
@@ -83,6 +131,30 @@
       "writtenOn": "2022-01-13T08:01:28Z",
       "side": 1,
       "message": "As a point of clarification, by \"canonical resource hierarchy\" I mean the way the resources are logically stored in Spanner and the way the existing RPCs show them to be arranged. This hierarchy is basically:\n\nInvocations\n \u003e\u003e TestResults\n    \u003e\u003e Artifacts\n \u003e\u003e TestExonerations\n \u003e\u003e Artifacts\n \nI hope that makes sense.",
+      "parentUuid": "e38b943e_abd63b87",
+      "range": {
+        "startLine": 523,
+        "startChar": 8,
+        "endLine": 523,
+        "endChar": 12
+      },
+      "revId": "03f9930fb6b4d171b61a7fcb435af5a29551d509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72dbc7d7_c587ed8d",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-13T08:47:53Z",
+      "side": 1,
+      "message": "Renamed to Query...",
       "parentUuid": "e38b943e_abd63b87",
       "range": {
         "startLine": 523,
