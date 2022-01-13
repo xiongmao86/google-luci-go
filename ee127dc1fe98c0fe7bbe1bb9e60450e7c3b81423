@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0174911f_dcf3096e",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-13T23:21:25Z",
+      "side": 1,
+      "message": "Although this is now a custom method in the sense of (https://google.aip.dev/136),\nI would encourage consistency as much as possible.\n\nAlong these lines, I would propose the following changes:\n\n* We think of the resource for this method as a \u0027UniqueTestVariant\u0027 (to be consistent with the table and our earlier naming discussion), and consequently:\n* Rename the RPC to QueryUniqueTestVariants\n* Let the Response return a repeated UniqueTestVariant, which differs from the current VariantBundle in that it also contains the test_id. I believe this would be more consistent with the behaviour of standard methods, which either use the resource itself as the Response (for Get / https://google.aip.dev/131), or a list of the resource as the Response (see https://google.aip.dev/132). (Where the identity of the resource is part of the resource.)\nBesides consistency, having the test_id as part of the result would make it easier to evolve the API to query variants for multiple tests at once (e.g. parameterised versions of the same gtest), if that were ever desirable.",
+      "range": {
+        "startLine": 523,
+        "startChar": 13,
+        "endLine": 523,
+        "endChar": 21
+      },
+      "revId": "ee127dc1fe98c0fe7bbe1bb9e60450e7c3b81423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
