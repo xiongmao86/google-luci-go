@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0a024c_fb37515a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-13T19:57:57Z",
+      "side": 1,
+      "message": "marking as done. I can make follow-up CL, if you have further comments.",
+      "parentUuid": "03657f68_04100d89",
+      "revId": "9a0d00e9c620631ffff8f981f8dad7881aeb2db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cd6add8_20409fb5",
