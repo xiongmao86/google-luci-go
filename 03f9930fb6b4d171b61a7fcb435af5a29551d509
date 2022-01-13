@@ -68,6 +68,30 @@
       },
       "revId": "03f9930fb6b4d171b61a7fcb435af5a29551d509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423de230_99497a77",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-13T08:01:28Z",
+      "side": 1,
+      "message": "As a point of clarification, by \"canonical resource hierarchy\" I mean the way the resources are logically stored in Spanner and the way the existing RPCs show them to be arranged. This hierarchy is basically:\n\nInvocations\n \u003e\u003e TestResults\n    \u003e\u003e Artifacts\n \u003e\u003e TestExonerations\n \u003e\u003e Artifacts\n \nI hope that makes sense.",
+      "parentUuid": "e38b943e_abd63b87",
+      "range": {
+        "startLine": 523,
+        "startChar": 8,
+        "endLine": 523,
+        "endChar": 12
+      },
+      "revId": "03f9930fb6b4d171b61a7fcb435af5a29551d509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
