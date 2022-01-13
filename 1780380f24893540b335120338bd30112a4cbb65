@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f36a44_30279ef8",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-13T06:13:33Z",
+      "side": 1,
+      "message": "In the python version, globsIndex is represented by an ordered dict. It didn\u0027t seem that this was necessary to get the subgraph. \n\nIs the ordered dict in the python version for performance? If so, I will leave it as a TODO and add that later.",
+      "range": {
+        "startLine": 123,
+        "startChar": 3,
+        "endLine": 123,
+        "endChar": 42
+      },
+      "revId": "1780380f24893540b335120338bd30112a4cbb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e11c3a3_fcb513ef",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-13T06:13:33Z",
+      "side": 1,
+      "message": "In the python version, you just return an empty Subgraph in this case. Is the empty subgraph preferred for the API response?",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "1780380f24893540b335120338bd30112a4cbb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
