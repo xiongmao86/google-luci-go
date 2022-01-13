@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0d0e23_4dedef3f",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-13T08:14:48Z",
+      "side": 1,
+      "message": "this has the side effect of returning the VariantHash to the client.\nI think this is fine. I don\u0027t know why its not returned to the client in the first place.",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 50
+      },
+      "revId": "c531751fd293755746c32f81ad05b62a09645f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
