@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4367fb18_bdf0a8c0",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-13T23:02:39Z",
+      "side": 1,
+      "message": "nit: I think this can be deleted as this info is already in property doc.",
+      "revId": "a148618814ee55e1ac5ea89b41dd7306b5a46dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad33d04_9bb96685",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-13T23:02:39Z",
+      "side": 1,
+      "message": "nit-nit: I\u0027m not a big fan initializing unnecessary thing in memory (i.e. in this case, the header string). Consider following optimization\n\n```\ntype runCreateACLFailures struct {\n\tneitherCommitterNorOwner []*run.RunCL\n}\n\nfunc (fs *runCreateACLFailures) containFailure() bool {\n  switch {\n  case len(fs.neitherCommitterNorOwner) \u003e 0:\n    return true\n  // all other future cases\n  default:\n    return false\n}\n\n// must be called iff `containFailure() \u003d\u003d true`\nfunc (fs *runCreateACLFailures) summary() string {\n\tvar sb strings.Builder\n\tconst header \u003d \"CV run can\u0027t continue due to the following CLs\\n\\n\"\n\tsb.WriteString(header)\n\n\tif cls :\u003d fs.neitherCommitterNorOwner; len(cls) \u003e 0 {\n\t\tsb.WriteString(\"* only the full committers or CL owner can trigger runs.\\n\")\n\t\tfor _, cl :\u003d range cls {\n\t\t\tsb.WriteString(cl.ExternalID.MustURL())\n\t\t\tsb.WriteString(\"\\n\")\n\t\t}\n\t}\n\n\treturn sb.String()\n}\n\n\n// In CheckRunCreateACL\n\nif failures.containFailure() {\n  return \u0026CheckResult{\n    Ok:false,\n    FailuresSummary: failures.summary()\n}\nreturn \u0026CheckResult{Ok: true}\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "a148618814ee55e1ac5ea89b41dd7306b5a46dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6f1071_b8b6fe3f",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-13T23:02:39Z",
+      "side": 1,
+      "message": "nit: move it to L97 where it is first accessed.",
+      "revId": "a148618814ee55e1ac5ea89b41dd7306b5a46dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f9b7e7_bc707b17",
+        "filename": "cv/internal/cvtesting/e2e/e2e.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-13T23:02:39Z",
+      "side": 1,
+      "message": "ah sorry, didn\u0027t catch this earlier. I think this may cause some our test to fail in the future when CV becomes authoritative because none of the user will be in the committer list.\n\nI\u0027m wondering if there\u0027s some kind of wildcard membership that can be made available here so that for most of the test that are not acl related, they don\u0027t need to care up setting up permission.",
+      "range": {
+        "startLine": 470,
+        "startChar": 54,
+        "endLine": 470,
+        "endChar": 56
+      },
+      "revId": "a148618814ee55e1ac5ea89b41dd7306b5a46dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

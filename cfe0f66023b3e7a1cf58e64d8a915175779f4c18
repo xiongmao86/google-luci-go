@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891cc2a0_62486033",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-13T23:02:39Z",
+      "side": 1,
+      "message": "sorry Scott.. I didn\u0027t realize that my comment is just draft. Now sending it out. following up is fine and let\u0027s maybe discuss offline regarding the test issue.",
+      "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
