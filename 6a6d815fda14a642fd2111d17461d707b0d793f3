@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c950a8_559d30e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-14T00:45:14Z",
+      "side": 1,
+      "message": "Thanks for following up on this.",
+      "revId": "6a6d815fda14a642fd2111d17461d707b0d793f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37440e7e_61bde6e7",
@@ -24,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6fee42b_66488bbc",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-14T00:45:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37440e7e_61bde6e7",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 40
+      },
+      "revId": "6a6d815fda14a642fd2111d17461d707b0d793f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b81f670_84b53585",
@@ -37,6 +78,30 @@
       "writtenOn": "2022-01-14T00:14:58Z",
       "side": 1,
       "message": "This could be skipped w/ \"Please don\u0027t call this function if length() \u003d\u003d 0 for micro optimization.\", but it feels weird to me, tbh.\n\nThis is a private struct and function, and it\u0027s the caller\u0027s responsibility to avoid making this call, if length \u003d\u003d 0. I don\u0027t see a reason to limit the usage this functionality for such micro optimization, where the impact is not estimatable. I added this check to make it function better in functional point of view.",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 2
+      },
+      "revId": "6a6d815fda14a642fd2111d17461d707b0d793f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b3febf_12966bd4",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-14T00:45:14Z",
+      "side": 1,
+      "message": "This is fine. Like you said, the cost is too trivial and it make function behave correctly.",
+      "parentUuid": "0b81f670_84b53585",
       "range": {
         "startLine": 52,
         "startChar": 1,
