@@ -383,6 +383,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "339dbcf8_31b267d8",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-14T03:52:36Z",
+      "side": 1,
+      "message": "Did you use\n\u003e INTEGRATION_TEST\u003d1\nor\n\u003e INTEGRATION_TESTS\u003d1\n(note the \u0027S\u0027)?\n\nWhat we did for Weetbix is this:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/span/init_db.sql;l\u003d244?q\u003d%22Row%20deletion%20policy%22\n(Leave it commented out with a comment.)\n\nBasically, we don\u0027t care that Spanner Emulator does not support this feature, as we don\u0027t care about testing the row deletion policy in our unit tests.\n\nWe just like using this file (init_db.sql) as a source of truth for our schema. It\u0027s not great, but seems better than the alternatives of maintaining two copies of Schema, or not using this useful Spanner feature to simplify our implementation.",
+      "parentUuid": "83b64f81_0f4d81c6",
+      "range": {
+        "startLine": 327,
+        "startChar": 43,
+        "endLine": 327,
+        "endChar": 109
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c932cb85_55646ff9",
         "filename": "resultdb/internal/variantrecords/variantrecords.go",
         "patchSetId": 1
