@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1026b36e_838997de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-01-14T04:18:15Z",
+      "side": 1,
+      "message": "Oh, I think my bad naming may cause some confusion here. We are not modifying the script.Path, scriptPath is only used by LoadForScript so it won\u0027t affect the path we run the script. Maybe evaluatedScriptPath is a better name to avoid confusing.",
+      "parentUuid": "245d5eca_eeb0b0e2",
+      "revId": "ba449fc261248695b17a9a60b78ded53881f9f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa9d55d7_fc9e5bb8",
         "filename": "vpython/options.go",
         "patchSetId": 2
