@@ -32,6 +32,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/resultcount"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
+	"go.chromium.org/luci/resultdb/internal/uniquetestvariants"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
@@ -139,6 +140,11 @@ func (s *recorderServer) BatchCreateTestResults(ctx context.Context, in *pb.Batc
 					"TestResultVariantUnion": varUnion.ToSortedSlice(),
 				}))
 			}
+
+			// Record all the unique variants.
+			variants := uniquetestvariants.FromTestResults(realm, ret.TestResults)
+			uniquetestvariants.InsertOrUpdate(ctx, variants...)
+
 			return
 		})
 		eg.Go(func() error {
@@ -158,6 +164,7 @@ func insertTestResult(ctx context.Context, invID invocations.ID, requestID strin
 	// the response
 	ret := proto.Clone(body).(*pb.TestResult)
 	ret.Name = pbutil.TestResultName(string(invID), ret.TestId, ret.ResultId)
+	ret.VariantHash = pbutil.VariantHash(ret.Variant)
 
 	// handle values for nullable columns
 	var runDuration spanner.NullInt64
@@ -171,7 +178,7 @@ func insertTestResult(ctx context.Context, invID invocations.ID, requestID strin
 		"TestId":          ret.TestId,
 		"ResultId":        ret.ResultId,
 		"Variant":         ret.Variant,
-		"VariantHash":     pbutil.VariantHash(ret.Variant),
+		"VariantHash":     ret.VariantHash,
 		"CommitTimestamp": spanner.CommitTimestamp,
 		"IsUnexpected":    spanner.NullBool{Bool: true, Valid: !body.Expected},
 		"Status":          ret.Status,
