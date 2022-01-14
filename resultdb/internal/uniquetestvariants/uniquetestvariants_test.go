@@ -182,3 +182,86 @@ func TestInsertOrUpdate(t *testing.T) {
 		So(var4.LastRecordTime, ShouldEqual, updatedCommitTimestamp)
 	})
 }
+
+func TestQuery(t *testing.T) {
+	Convey(`Query`, t, func() {
+		ctx := testutil.SpannerTestContext(t)
+
+		variant1 := createVariantForTest("1")
+		variant2 := createVariantForTest("2")
+		variant3 := createVariantForTest("3")
+		variant4 := createVariantForTest("4")
+
+		// Record variants from test results.
+		_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+			results := []*pb.TestResult{
+				createTestResultForTest("test-id-1", variant1),
+				createTestResultForTest("test-id-1", variant2),
+				createTestResultForTest("test-id-1", variant3),
+				createTestResultForTest("test-id-2", variant4),
+			}
+			uniqueVariants := FromTestResults("chromium:public", results)
+
+			InsertOrUpdate(ctx, uniqueVariants...)
+			return nil
+		})
+		So(err, ShouldBeNil)
+
+		Convey(`e2e`, func() {
+			// Query the first page.
+			req := &pb.QueryUniqueTestVariantsRequest{
+				Realm:    "chromium:public",
+				TestId:   "test-id-1",
+				PageSize: 2,
+			}
+			res, err := Query(span.Single(ctx), req)
+			pageToken := res.GetNextPageToken()
+
+			expected := &pb.QueryUniqueTestVariantsResponse{
+				Variants: []*pb.UniqueTestVariant{
+					{
+						Realm:       "chromium:public",
+						TestId:      "test-id-1",
+						VariantHash: pbutil.VariantHash(variant1),
+						Variant:     variant1,
+					},
+					{
+						Realm:       "chromium:public",
+						TestId:      "test-id-1",
+						VariantHash: pbutil.VariantHash(variant2),
+						Variant:     variant2,
+					},
+				},
+				NextPageToken: pageToken,
+			}
+
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, expected)
+			So(pageToken, ShouldNotBeEmpty)
+
+			// Query the second page.
+			req = &pb.QueryUniqueTestVariantsRequest{
+				Realm:     "chromium:public",
+				TestId:    "test-id-1",
+				PageSize:  2,
+				PageToken: pageToken,
+			}
+			res, err = Query(span.Single(ctx), req)
+
+			expected = &pb.QueryUniqueTestVariantsResponse{
+				Variants: []*pb.UniqueTestVariant{
+					{
+						Realm:       "chromium:public",
+						TestId:      "test-id-1",
+						VariantHash: pbutil.VariantHash(variant3),
+						Variant:     variant3,
+					},
+				},
+			}
+
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, expected)
+		})
+
+	})
+}
