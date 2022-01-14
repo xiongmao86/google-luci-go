@@ -26,6 +26,9 @@ import (
 	"go.chromium.org/luci/common/tsmon/types"
 )
 
+// ProdXGRPCEndpoint is the endpoint for ProdXGRPC calls.
+const ProdXGRPCEndpoint = "prodxmon-pa.googleapis.com:443"
+
 type grpcMonitor struct {
 	client    pb.MonitoringServiceClient
 	chunkSize int
