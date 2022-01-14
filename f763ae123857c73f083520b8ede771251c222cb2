@@ -359,6 +359,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83b64f81_0f4d81c6",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-14T03:36:17Z",
+      "side": 1,
+      "message": "It turns out this breaks the build.\nRemoving it for now.\n\nCan I still use it in the actual database?\nOr do I need another mechanism to purge the old entries?\nWDYT? @mwarton @meiring",
+      "parentUuid": "862e29ce_e66c51e5",
+      "range": {
+        "startLine": 327,
+        "startChar": 43,
+        "endLine": 327,
+        "endChar": 109
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c932cb85_55646ff9",
         "filename": "resultdb/internal/variantrecords/variantrecords.go",
         "patchSetId": 1
