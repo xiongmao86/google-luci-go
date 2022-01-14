@@ -405,6 +405,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ec57b6_aabe0f58",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-14T04:35:30Z",
+      "side": 1,
+      "message": "I used\n```\nINTEGRATION_TESTS\u003d1\n```\nwith the \u0027S\u0027\n\nI\u0027m pretty sure the tests did run because they failed several times when I was working on the CLs.\n\nI did not use any command, I triggered them directly from VSCode UI. Maybe that made a difference?\n\nAnyway, I copied what you did in Weetbix.",
+      "parentUuid": "339dbcf8_31b267d8",
+      "range": {
+        "startLine": 327,
+        "startChar": 43,
+        "endLine": 327,
+        "endChar": 109
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c932cb85_55646ff9",
