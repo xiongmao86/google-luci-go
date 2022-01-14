@@ -252,6 +252,19 @@ export class BuildPageStepEntryElement extends MiloBaseElement implements Render
               }}
             ></milo-copy-to-clipboard>
             <span id="header-markdown">${this.step.header}</span>
+            ${this.step.header != null && this.step.header.title != ''
+        ? html`
+        <milo-copy-to-clipboard
+              .textToCopy=${this.step.header.title}
+              title="Copy the step header."
+              class="hidden-icon"
+              @click=${(e: Event) => {
+                e.stopPropagation();
+                this.trackInteraction();
+              }}
+            ></milo-copy-to-clipboard>
+        `
+        : html``}
           </div>
         </span>
         <div id="content" slot="content">${this.renderContent()}</div>
