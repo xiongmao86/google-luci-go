@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb26a01_9ef969dc",
+        "filename": "cv/internal/acls/run_read.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-14T08:31:23Z",
+      "side": 0,
+      "message": "You may find RunRead is already intuitive enough w/o \"ACL\"\ne.g.,\n- acls.NewRunReadChecker() vs acls.NewRunReadACLChecker()\n- acls.CheckRunRead() vs acls.CheckRunACLRead()\n\nHowever, if so, then the same naming convention should apply to RunCreate, too.\ni.e., acls.CheckRunCreate() instead of acls.CheckRunCreateACL().\n\nMy veeeery personal choices are ones w/o \"ACL\" in the func/struct names, as the package name already describes the context. However, I don\u0027t really have a strong opinion, and am happy to land this, as is.\n\nLMK your opinion.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 21
+      },
+      "revId": "e6bcdd350757036fce90ddfd700e8d39a2a60d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
