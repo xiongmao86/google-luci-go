@@ -16,6 +16,138 @@
       "message": "sorry Scott.. I didn\u0027t realize that my comment is just draft. Now sending it out. following up is fine and let\u0027s maybe discuss offline regarding the test issue.",
       "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19327b5_2040fb53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-14T16:16:52Z",
+      "side": 1,
+      "message": "sorry folks, I\u0027m very unproductive and hence slow on reviews.\nWhat motivated me to do it is the other *major* concern I have which I hope you are aware of going forward.\n\nBut, it\u0027s good that you don\u0027t wait for me any more 😊",
+      "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b9c8c1d_2313a525",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-14T16:16:52Z",
+      "side": 1,
+      "message": "*Major* design: since this is summary *for* the entire Run, presumably you intend to post it to each of the Run CLs as a comment, right?\n\nIf so, are you *sure* this won\u0027t leak anything? And even in case of future feature addition?\n\nTo be on the safe side, the CQDaemon posted CL-specific *details* only on individual CL, while all other CLs got a generic \"See problems on CL \u003clist of URLs\u003e\". I suggest you adopt a similar conservative approach.\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nFor an inspirational example of what can be leaked, imagine classic Run with 2 CLs, public A and internal B, on each of which a Googler (who can see both CLs) votes CQ+2. Imagine, B can\u0027t be yet submitted, hence CQ/CV should reject the Full Run with an error E.\n\nNow, B may have custom labels, including potentially sensitive ones (e.g. some release/hardware codename). These labels may be configured as required for submission.\n\nFrom **correctness** PoV, CQ/CV doesn\u0027t care *why* a CL is not submittable.\nHowever, from *usability* PoV, CQ/CV may need to care. Hence, error `E` may contain *potentially* sensitive things.\n\nIn fact, users were previously confused *why* CV rejected the Full Run. So, CQDaemon\u0027s GerritCQAbility has code to take Gerrit\u0027s `ChangeInfo` details and include CQD\u0027s guess as to *why* in the error message 😞\n\nSee `_explain_not_approved` http://shortn/_q6CxDDXacD",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 72
+      },
+      "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "564ccbeb_9cb2476e",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-14T16:16:52Z",
+      "side": 1,
+      "message": "if so,OK *field* should not exist. It should be OK() method instead.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac60e82_f5e922b2",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-14T16:16:52Z",
+      "side": 1,
+      "message": "FWIW: it\u0027s not clear what \"full committers\" means to people outside of Chrome browser who don\u0027t deal with infrastructure. So, for UX reasons, I\u0027ve also added group names to the error message as a courtesy, see `_append_groups_info` http://shortn/_NpMf4MCVTQ\n\nYou don\u0027t have to do it immediately, TODO\u0027s fine, I think. It may be easiest to add it once the rest of functionality in place s.t. you end up with better design.",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c0eb0ee_2f58d37e",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-14T16:16:52Z",
+      "side": 1,
+      "message": "nit: it\u0027s not a heavy [1] struct and callers of CheckRunCreateACL have no need to modify it. Therefore, I\u0027d return it by value:\n * faster (CPU-wise)\n * no heap alloc\n * no possibility of nil value\n\n\n[1] heavy struct \u003d\u003d sizeof(struct) is large, s.t. copying it is substantial CPU work.",
+      "range": {
+        "startLine": 71,
+        "startChar": 88,
+        "endLine": 71,
+        "endChar": 99
+      },
+      "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3140883_0d43d327",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-14T16:16:52Z",
+      "side": 1,
+      "message": "this name is very LGTM!",
+      "range": {
+        "startLine": 89,
+        "startChar": 28,
+        "endLine": 89,
+        "endChar": 45
+      },
+      "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
