@@ -138,7 +138,7 @@ func searchRuns(ctx context.Context, project string, params recentRunsParams) (r
 	}
 
 	var nextPageToken *run.PageToken
-	runs, nextPageToken, err = qb.LoadRuns(ctx, acls.NewRunReadChecker())
+	runs, nextPageToken, err = qb.LoadRuns(ctx, acls.NewRunReadACLChecker())
 	if err != nil {
 		return
 	}

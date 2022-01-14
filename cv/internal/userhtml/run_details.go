@@ -42,7 +42,7 @@ func runDetails(c *router.Context) {
 	rID := fmt.Sprintf("%s/%s", c.Params.ByName("Project"), c.Params.ByName("Run"))
 
 	// Load the Run, checking its existence and ACLs.
-	r, err := run.LoadRun(ctx, common.RunID(rID), acls.NewRunReadChecker())
+	r, err := run.LoadRun(ctx, common.RunID(rID), acls.NewRunReadACLChecker())
 	if err != nil {
 		errPage(c, err)
 		return

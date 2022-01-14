@@ -74,7 +74,7 @@ func (s *RunsServer) SearchRuns(ctx context.Context, req *apiv0pb.SearchRunsRequ
 		Limit:   limit,
 	}.PageToken(pt)
 
-	runs, nextPageToken, err := qb.LoadRuns(ctx, acls.NewRunReadChecker())
+	runs, nextPageToken, err := qb.LoadRuns(ctx, acls.NewRunReadACLChecker())
 	if err != nil {
 		return nil, err
 	}

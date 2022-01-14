@@ -39,7 +39,7 @@ func (s *RunsServer) GetRun(ctx context.Context, req *apiv0pb.GetRunRequest) (re
 		return nil, err
 	}
 
-	r, err := run.LoadRun(ctx, id, acls.NewRunReadChecker())
+	r, err := run.LoadRun(ctx, id, acls.NewRunReadACLChecker())
 	if err != nil {
 		return nil, err
 	}

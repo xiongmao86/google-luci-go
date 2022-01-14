@@ -25,12 +25,11 @@ import (
 	"go.chromium.org/luci/cv/internal/run"
 )
 
-// CheckRunAccess checks if the calling user has access to the Run.
+// CheckRunReadACL verifies that the calling user has read access to the Run.
 //
-// Returns true if user has access, false otherwise.
-func CheckRunAccess(ctx context.Context, r *run.Run) (bool, error) {
+// Returns true if user has. False, otherwise.
+func CheckRunReadACL(ctx context.Context, r *run.Run) (bool, error) {
 	// TODO(https://crbug.com/1233963): design & implement & test.
-
 	switch yes, err := checkLegacyCQStatusAccess(ctx, r.ID.LUCIProject()); {
 	case err != nil:
 		return false, err
@@ -42,15 +41,15 @@ func CheckRunAccess(ctx context.Context, r *run.Run) (bool, error) {
 	return false, nil
 }
 
-// NewRunReadChecker returns an object to check read premission when loading
-// Runs.
+// NewRunReadACLChecker returns a ProjectAwareChecker that checks read access
+// for the Run to be loaded.
 //
-// If current identity lacks read permission, ensures an appopriate appstatus
+// If current identity lacks read access, ensures an appopriate appstatus
 // package error is returned.
 //
 // Example:
-//   r, err := run.LoadRuns(ctx, id, acls.NewRunReadChecker())
-func NewRunReadChecker() runReadChecker { return runReadChecker{} }
+//   r, err := run.LoadRuns(ctx, id, acls.NewRunReadACLChecker())
+func NewRunReadACLChecker() run.ProjectAwareChecker { return runReadACLChecker{} }
 
 // runNotFoundMsg is used as textual reason for gRPC NotFound code.
 //
@@ -59,20 +58,20 @@ func NewRunReadChecker() runReadChecker { return runReadChecker{} }
 // of the Run.
 const runNotFoundMsg = "Run not found"
 
-// runReadChecker checks read access to Runs.
-type runReadChecker struct{}
+// runReadACLChecker checks read access to Runs.
+type runReadACLChecker struct{}
 
 // Before implements run.LoadRunChecker.
-func (c runReadChecker) Before(ctx context.Context, id common.RunID) error {
+func (c runReadACLChecker) Before(ctx context.Context, id common.RunID) error {
 	return nil
 }
 
 // After implements run.LoadRunChecker.
-func (c runReadChecker) After(ctx context.Context, r *run.Run) error {
+func (c runReadACLChecker) After(ctx context.Context, r *run.Run) error {
 	if r == nil {
 		return appstatus.Error(codes.NotFound, runNotFoundMsg)
 	}
-	switch yes, err := CheckRunAccess(ctx, r); {
+	switch yes, err := CheckRunReadACL(ctx, r); {
 	case err != nil:
 		return err
 	case yes:
@@ -83,6 +82,6 @@ func (c runReadChecker) After(ctx context.Context, r *run.Run) error {
 }
 
 // BeforeQuery implements run.ProjectAwareChecker.
-func (c runReadChecker) BeforeQuery(ctx context.Context, project string) error {
+func (c runReadACLChecker) BeforeQuery(ctx context.Context, project string) error {
 	return grpcCheckProjectAccess(ctx, project)
 }
