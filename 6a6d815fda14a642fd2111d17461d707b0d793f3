@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37440e7e_61bde6e7",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-14T00:14:58Z",
+      "side": 1,
+      "message": "I prefer sum of lengths over switch, since it\u0027s shorter.\n```\nreturn (\n  len(...) +\n  len(...) +\n  ....\n)\n```\n\n(for fun), I\u0027d not necessary believe that switch{} would always cost CPU smaller cycles. This\u0027d be more friendly to branch prediction than switch. Artihmatic operations over a single register would not be a big deal.",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 40
+      },
+      "revId": "6a6d815fda14a642fd2111d17461d707b0d793f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b81f670_84b53585",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-14T00:14:58Z",
+      "side": 1,
+      "message": "This could be skipped w/ \"Please don\u0027t call this function if length() \u003d\u003d 0 for micro optimization.\", but it feels weird to me, tbh.\n\nThis is a private struct and function, and it\u0027s the caller\u0027s responsibility to avoid making this call, if length \u003d\u003d 0. I don\u0027t see a reason to limit the usage this functionality for such micro optimization, where the impact is not estimatable. I added this check to make it function better in functional point of view.",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 2
+      },
+      "revId": "6a6d815fda14a642fd2111d17461d707b0d793f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
