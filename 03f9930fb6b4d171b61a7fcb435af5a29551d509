@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "491b087d_954ff5cc",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-14T03:06:51Z",
+      "side": 1,
+      "message": "I see. Let\u0027s fix this in another CL.",
+      "parentUuid": "6cfb57e6_7fd19498",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 74
+      },
+      "revId": "03f9930fb6b4d171b61a7fcb435af5a29551d509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e38b943e_abd63b87",
