@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64bb2c4_4b6f9124",
+        "filename": "server/auth/authdb/internal/realmset/realmset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-14T05:15:47Z",
+      "side": 1,
+      "message": "who has it under which conditions\n\n?",
+      "range": {
+        "startLine": 42,
+        "startChar": 59,
+        "endLine": 42,
+        "endChar": 69
+      },
+      "revId": "feff559683c960d8b9ab3e90d69772d4c57a6c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd283a58_77804010",
+        "filename": "server/auth/authdb/internal/realmset/realmset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-14T05:15:47Z",
+      "side": 1,
+      "message": "I like this",
+      "range": {
+        "startLine": 76,
+        "startChar": 18,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "feff559683c960d8b9ab3e90d69772d4c57a6c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8600698f_0b02a596",
+        "filename": "server/auth/authdb/internal/realmset/realmset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-14T05:15:47Z",
+      "side": 1,
+      "message": "imo comment is not necessary",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 51
+      },
+      "revId": "feff559683c960d8b9ab3e90d69772d4c57a6c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
