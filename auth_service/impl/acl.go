@@ -56,6 +56,8 @@ var rpcACL = map[serviceMethod]string{
 
 	// Internals are used by the UI which is accessible only to authorized users.
 	{"auth.internals.Internals", "*"}: ServiceAccessGroup,
+
+	{"auth.service.Lookup", "*"}: ServiceAccessGroup,
 }
 
 type serviceMethod struct {

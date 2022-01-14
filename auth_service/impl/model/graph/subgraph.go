@@ -14,7 +14,11 @@
 
 package graph
 
-import "sort"
+import (
+	"sort"
+
+	"go.chromium.org/luci/auth_service/api/rpcpb"
+)
 
 type EdgeTag string
 
@@ -122,5 +126,39 @@ func sortedInsert(data []int, v int) []int {
 		data = append(data[:i+1], data[i:]...)
 		data[i] = v
 		return data
+	}
+}
+
+func (sn *SubgraphNode) ToProto() *rpcpb.Node {
+	return &rpcpb.Node{
+		Edges: func() map[string]*rpcpb.EdgeList {
+			edges := map[string]*rpcpb.EdgeList{}
+
+			for tag, edgeList := range sn.Edges {
+				edges[string(tag)] = func() *rpcpb.EdgeList {
+					edgeSlice := &rpcpb.EdgeList{}
+					for _, val := range edgeList {
+						edgeSlice.Edges = append(edgeSlice.Edges, int32(val))
+					}
+					return edgeSlice
+				}()
+			}
+
+			return edges
+		}(),
+		Kind:  string(sn.Kind),
+		Value: string(sn.Value),
+	}
+}
+
+func (s *Subgraph) ToProto() *rpcpb.Subgraph {
+	return &rpcpb.Subgraph{
+		Nodes: func() []*rpcpb.Node {
+			nodes := make([]*rpcpb.Node, len(s.Nodes))
+			for idx, val := range s.Nodes {
+				nodes[idx] = val.ToProto()
+			}
+			return nodes
+		}(),
 	}
 }
