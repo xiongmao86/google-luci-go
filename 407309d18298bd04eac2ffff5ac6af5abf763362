@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de9f4f6_e401b6db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-14T07:05:08Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe token generating code is at https://chromium-review.googlesource.com/c/infra/infra/+/3388908",
+      "revId": "407309d18298bd04eac2ffff5ac6af5abf763362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
