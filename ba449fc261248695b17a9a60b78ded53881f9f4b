@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "245d5eca_eeb0b0e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-01-14T02:58:40Z",
+      "side": 1,
+      "message": "Seems like it may be better to add the logic to https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/vpython/spec/load.go;l\u003d178;drc\u003d4be4d28a7844c74236a0420fc8b74af70864bc5d instead of options.go?\n\nThat way, we can still run the script using the path it was invoked with (rather than the realpath), which might matter for correctness.",
+      "parentUuid": "e9147910_224df606",
+      "revId": "ba449fc261248695b17a9a60b78ded53881f9f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa9d55d7_fc9e5bb8",
         "filename": "vpython/options.go",
         "patchSetId": 2
