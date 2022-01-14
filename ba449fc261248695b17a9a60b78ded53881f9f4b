@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d5943f_60bba965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-01-14T02:36:01Z",
+      "side": 1,
+      "message": "Hm, I wonder if this will break anything when we stop searching the directory that contains the symlink?\n",
+      "revId": "ba449fc261248695b17a9a60b78ded53881f9f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa9d55d7_fc9e5bb8",
+        "filename": "vpython/options.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-01-14T02:36:01Z",
+      "side": 1,
+      "message": "Include a brief comment about why this is skipped on windows / link to the relevant bug",
+      "revId": "ba449fc261248695b17a9a60b78ded53881f9f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
