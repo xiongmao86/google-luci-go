@@ -1,0 +1,43 @@
+// Copyright 2022 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+syntax = "proto3";
+package auth.service;
+option go_package = "go.chromium.org/luci/auth_service/api/rpcpb";
+// Lookup service contains methods to examine groups graph.
+service Lookup {
+  // GetSubgraph returns a Subgraph of inclusion and ownership based on
+  // principal(GetSubgraphRequest).
+  rpc GetSubgraph(GetSubgraphRequest) returns (Subgraph);
+}
+// GetSubgraphRequest is the query made by the user.
+message GetSubgraphRequest {
+  // Query made by user, expected to be identity, group, or glob.
+  string principal = 1;
+}
+// Subgraph is a directed multigraph representing inclusion and ownership
+// in the groups graph for LUCI Auth Service.
+message Subgraph {
+  repeated Node nodes = 1;
+}
+// Node represents a node in the Subgraph.
+message Node {
+  // Maps relationship ("IN", "OWNS") to Edges this node is connected to.
+  map<string, EdgeList> edges = 1;
+  string kind = 2;   // e.g: "IDENTITY", "GROUP", "GLOB"
+  string value = 3;  // e.g: user:m1@example.com, *@example.com, test-group-1
+}
+// EdgeList is the edges that this node connects to.
+message EdgeList {
+  repeated int32 edges = 1;
+}
