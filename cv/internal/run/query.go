@@ -38,6 +38,8 @@ import (
 type CLQueryBuilder struct {
 	// CLID of the CL being searched for. Required.
 	CLID common.CLID
+	// Optional extra CLs that must be included.
+	AdditionalCLIDs common.CLIDs
 	// Project optionally restricts Runs to the given LUCI project.
 	Project string
 	// MaxExcl restricts query to Runs with ID lexicographically smaller.
@@ -61,6 +63,17 @@ type CLQueryBuilder struct {
 
 // isSatisfied returns whether the given Run satisfies the query.
 func (b CLQueryBuilder) isSatisfied(r *Run) bool {
+	if len(b.AdditionalCLIDs) > 0 {
+		clset := common.MakeCLIDsSet()
+		for _, clid := range r.CLs {
+			clset.Add(clid)
+		}
+		for _, clid := range b.AdditionalCLIDs {
+			if !clset.Has(clid) {
+				return false
+			}
+		}
+	}
 	switch {
 	case r == nil:
 	case b.Project != "" && r.ID.LUCIProject() != b.Project:

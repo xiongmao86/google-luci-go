@@ -45,12 +45,12 @@ func TestSearchRuns(t *testing.T) {
 
 		srv := RunsServer{}
 
-		prjcfgtest.Create(ctx, "prj", &cfgpb.Config{
+		projectName := "prj"
+
+		prjcfgtest.Create(ctx, projectName, &cfgpb.Config{
 			// TODO(crbug/1233963): remove once non-legacy ACLs are implemented.
 			CqStatusHost: "chromium-cq-status.appspot.com",
-			ConfigGroups: []*cfgpb.ConfigGroup{{
-				Name: "first",
-			}},
+			ConfigGroups: []*cfgpb.ConfigGroup{{Name: "first"}},
 		})
 
 		ctx = auth.WithState(ctx, &authtest.FakeState{
@@ -63,7 +63,7 @@ func TestSearchRuns(t *testing.T) {
 				Identity: "anonymous:anonymous",
 			})
 			_, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
-				Predicate: &apiv0pb.RunPredicate{Project: "prj"},
+				Predicate: &apiv0pb.RunPredicate{Project: projectName},
 			})
 			So(err, ShouldBeRPCPermissionDenied)
 		})
@@ -97,13 +97,14 @@ func TestSearchRuns(t *testing.T) {
 
 		Convey("with no runs", func() {
 			resp, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
-				Predicate: &apiv0pb.RunPredicate{Project: "prj"},
+				Predicate: &apiv0pb.RunPredicate{Project: projectName},
 			})
 			So(err, ShouldBeNil)
 			So(resp.Runs, ShouldBeEmpty)
-			So(resp.NextPageToken, ShouldEqual, "")
+			So(resp.NextPageToken, ShouldBeEmpty)
 		})
 
+		// Add example data for tests below.
 		gHost := "r-review.example.com"
 		epoch := testclock.TestRecentTimeUTC.Truncate(time.Millisecond)
 
@@ -147,21 +148,22 @@ func TestSearchRuns(t *testing.T) {
 			return r
 		}
 
-		Convey("with matching Runs", func() {
+		Convey("with matching Runs, project-only predicate", func() {
 			cl1 := changelist.MustGobID(gHost, 1).MustCreateIfNotExists(ctx)
 			cl2 := changelist.MustGobID(gHost, 2).MustCreateIfNotExists(ctx)
 			r1 := putRun("prj", 1*time.Millisecond, cl1)
 			r2 := putRun("prj", 5*time.Millisecond, cl2)
 			resp, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
-				Predicate: &apiv0pb.RunPredicate{Project: "prj"},
+				Predicate: &apiv0pb.RunPredicate{Project: projectName},
 			})
 			So(err, ShouldBeNil)
+
 			// Most recent Run comes first.
 			So(respIDs(resp.Runs), ShouldResemble, runIDs(r2, r1))
 			So(resp.NextPageToken, ShouldBeEmpty)
 		})
 
-		Convey("paging", func() {
+		Convey("paging, project-only predicate", func() {
 			cl1 := changelist.MustGobID(gHost, 1).MustCreateIfNotExists(ctx)
 			cl2 := changelist.MustGobID(gHost, 2).MustCreateIfNotExists(ctx)
 			r1 := putRun("prj", 1*time.Millisecond, cl1)
@@ -169,7 +171,7 @@ func TestSearchRuns(t *testing.T) {
 
 			// First request, first page.
 			resp, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
-				Predicate: &apiv0pb.RunPredicate{Project: "prj"},
+				Predicate: &apiv0pb.RunPredicate{Project: projectName},
 				PageSize:  1,
 			})
 			So(err, ShouldBeNil)
@@ -178,7 +180,7 @@ func TestSearchRuns(t *testing.T) {
 
 			// Second request, second page.
 			resp, err = srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
-				Predicate: &apiv0pb.RunPredicate{Project: "prj"},
+				Predicate: &apiv0pb.RunPredicate{Project: projectName},
 				PageSize:  1,
 				PageToken: resp.NextPageToken,
 			})
@@ -188,13 +190,107 @@ func TestSearchRuns(t *testing.T) {
 
 			// Third request, no more results.
 			resp, err = srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
-				Predicate: &apiv0pb.RunPredicate{Project: "prj"},
+				Predicate: &apiv0pb.RunPredicate{Project: projectName},
 				PageSize:  1,
 				PageToken: resp.NextPageToken,
 			})
 			So(err, ShouldBeNil)
 			So(resp.Runs, ShouldBeEmpty)
 			So(resp.NextPageToken, ShouldBeEmpty)
+		})
+
+		Convey("with matching Run, single CL predicate", func() {
+			cl1 := changelist.MustGobID(gHost, 1).MustCreateIfNotExists(ctx)
+			r1 := putRun("prj", 1*time.Millisecond, cl1)
+			resp, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
+				Predicate: &apiv0pb.RunPredicate{
+					Project: projectName,
+					GerritChanges: []*apiv0pb.GerritChange{
+						&apiv0pb.GerritChange{
+							Host:     gHost,
+							Change:   1,
+							Patchset: 2,
+						},
+					},
+				},
+			})
+			So(err, ShouldBeNil)
+			So(respIDs(resp.Runs), ShouldResemble, runIDs(r1))
+		})
+
+		Convey("with no matching Run, CL predicate", func() {
+			// No Runs put.
+			/*
+				XXX: fix
+					resp, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
+						Predicate: &apiv0pb.RunPredicate{
+							Project: projectName,
+							GerritChanges: []*apiv0pb.GerritChange{
+								&apiv0pb.GerritChange{
+									Host:     gHost,
+									Change:   1,
+									Patchset: 2,
+								},
+							},
+						},
+					})
+					So(err, ShouldBeNil)
+					So(resp.Runs, ShouldBeEmpty)
+			*/
+		})
+
+		Convey("query with multiple CLs returns Run that contains all CLs", func() {
+			cl1 := changelist.MustGobID(gHost, 1).MustCreateIfNotExists(ctx)
+			cl2 := changelist.MustGobID(gHost, 2).MustCreateIfNotExists(ctx)
+			r1 := putRun("prj", 1*time.Millisecond, cl1, cl2)
+			resp, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
+				Predicate: &apiv0pb.RunPredicate{
+					Project: projectName,
+					GerritChanges: []*apiv0pb.GerritChange{
+						&apiv0pb.GerritChange{
+							Host:     gHost,
+							Change:   2,
+							Patchset: 7,
+						},
+						&apiv0pb.GerritChange{
+							Host:     gHost,
+							Change:   3,
+							Patchset: 7,
+						},
+					},
+				},
+			})
+			So(err, ShouldBeNil)
+			So(respIDs(resp.Runs), ShouldResemble, runIDs(r1))
+		})
+
+		Convey("query with multiple CLs returns nothing if no single CL contains all CLs", func() {
+			/*
+				XXX: fix
+				cl1 := changelist.MustGobID(gHost, 1).MustCreateIfNotExists(ctx)
+				cl2 := changelist.MustGobID(gHost, 2).MustCreateIfNotExists(ctx)
+				putRun("prj", 1*time.Millisecond, cl1)
+				putRun("prj", 5*time.Millisecond, cl2)
+				resp, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
+					Predicate: &apiv0pb.RunPredicate{
+						Project: projectName,
+						GerritChanges: []*apiv0pb.GerritChange{
+							&apiv0pb.GerritChange{
+								Host:     gHost,
+								Change:   1,
+								Patchset: 5,
+							},
+							&apiv0pb.GerritChange{
+								Host:     gHost,
+								Change:   3,
+								Patchset: 7,
+							},
+						},
+					},
+				})
+				So(err, ShouldBeNil)
+				So(resp.Runs, ShouldBeEmpty)
+			*/
 		})
 	})
 }
