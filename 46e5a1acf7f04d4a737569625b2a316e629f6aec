@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "af8da740_25507bed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-15T00:29:59Z",
+      "side": 1,
+      "message": "Thanks -- the post query filtering was pretty messy, especially because it means that the RPC would potentially return fewer than \u003cpage_size\u003e results.\n\nLatest patchset adds check to isSatisfied as suggested, without doing any query optomization.",
+      "parentUuid": "8162672f_969eec2e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 58
+      },
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "179780f3_bfb5239b",
@@ -90,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38509759_c544114f",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-15T00:29:59Z",
+      "side": 1,
+      "message": "1. is each of the GerritChange fields required? -- I\u0027m not sure what the best answer to this is, since it depends on what\u0027s most useful for users of the API. I made it \"all required\" because (1) this is similar to the way BB SearchBuilds works for repeated fields, and (2) the way I was thinking of it is that each additional entry is like an additional filter\n\n2. ignoring patchset makes the implementation easier, but because GerritChange includes patchset, I was assuming that people may want to specify patchset.",
+      "parentUuid": "c8afae28_351eb38f",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35aed40b_0db73ed3",
         "filename": "cv/internal/rpc/v0/search_runs.go",
         "patchSetId": 4
@@ -101,6 +149,30 @@
       "writtenOn": "2021-12-31T16:11:21Z",
       "side": 1,
       "message": "simplify with anonymous interface, see prior art:\n  https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/userhtml/recent_runs.go;l\u003d124-138;drc\u003d2058e8a973be87a5a549e0d24f5c212ea7c85013",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dfa4816_c038dcc2",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-15T00:29:59Z",
+      "side": 1,
+      "message": "Note, this doesn\u0027t quite work as-is with run.CLQueryBuilder\n\n    have LoadRuns(context.Context, ...run.LoadRunChecker) ([]*run.Run, *run.PageToken, error)\n    want LoadRuns(context.Context, ...run.ProjectAwareChecker) ([]*run.Run, *run.PageToken, error)\n\nI believe that maybe actually LoadRuns for CLQueryBuildChecker can\u0027t take acls.NewRunReadChecker(), so maybe a change needs to be done there in run/query.go. Will investigate.",
+      "parentUuid": "35aed40b_0db73ed3",
       "range": {
         "startLine": 64,
         "startChar": 2,
@@ -165,6 +237,30 @@
       "side": 1,
       "message": "+1, Also, if we will support patchset-agnostic query (i.e user can search across all patchsets), the patchset in the $thing can be some magic number like -1 and when we match cls of a Run to the set, we will match both ${host, change, patchset} and ${host, change, -1}.",
       "parentUuid": "99feb446_352c6593",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 41
+      },
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1138323a_dd669d10",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-15T00:29:59Z",
+      "side": 1,
+      "message": "Thanks for the feedback.\n\nI think it looks like after encapsulating this functionality into run/query.go interface, this is actually unnecessary and can be removed.",
+      "parentUuid": "8b64eaf9_33d6cc8b",
       "range": {
         "startLine": 125,
         "startChar": 1,
