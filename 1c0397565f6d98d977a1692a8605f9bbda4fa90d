@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e0ee43_bd22fa50",
+        "filename": "auth_service/api/rpcpb/lookup.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-15T05:21:09Z",
+      "side": 1,
+      "message": "I was trying to get it as close to https://chrome-infra-auth.appspot.com/auth/api#Group%20subgraph as possible but this was what I ended up going with. It looks like: http://screen/3m7tRTfEX6TccVE.png",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "1c0397565f6d98d977a1692a8605f9bbda4fa90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
