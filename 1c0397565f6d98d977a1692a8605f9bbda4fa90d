@@ -22,6 +22,30 @@
       },
       "revId": "1c0397565f6d98d977a1692a8605f9bbda4fa90d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea0c04e_230bb9bd",
+        "filename": "auth_service/api/rpcpb/lookup.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-15T05:22:30Z",
+      "side": 1,
+      "message": "I also figured since that was the REST API response, the JSON output could be done later? Since this is for /lookup",
+      "parentUuid": "85e0ee43_bd22fa50",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "1c0397565f6d98d977a1692a8605f9bbda4fa90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
