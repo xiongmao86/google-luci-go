@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ae9464_e1d95c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-17T09:26:42Z",
+      "side": 1,
+      "message": "+1 from me, but please apply your Schema changes to dev + prod before landing this CL.\n\nWhen landing, please watch:\n1. BatchCreateTestResults RPC latency / error rate.\n2. Spanner CPU usage, write throughput.\n\nIt would be good to report back measured differences so we can discuss whether improvements are needed. Of course, be prepared to roll back if required.\n\nAlso please get approval of one other of mwarton@/abennetts@ as this is a pretty significant change to a core RPC of a core service.",
+      "revId": "4e6a5741911bc6a4b543460a3b4ce92fe605748e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
