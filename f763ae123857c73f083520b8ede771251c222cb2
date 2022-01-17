@@ -479,6 +479,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e18c1c42_c1322271",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-17T09:19:11Z",
+      "side": 1,
+      "message": "Could it be your tests are running against real spanner rather than the emulator?",
+      "parentUuid": "d7216db9_2845d0df",
+      "range": {
+        "startLine": 327,
+        "startChar": 43,
+        "endLine": 327,
+        "endChar": 109
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c932cb85_55646ff9",
         "filename": "resultdb/internal/variantrecords/variantrecords.go",
         "patchSetId": 1
@@ -805,6 +829,24 @@
       "side": 1,
       "message": "Still waiting for the cloud team to reply my follow up questions.\nBut I think our current approach is still reasonable.\n\nWe need to read the realm from the invocation table before writing to UniqueTestVariants table, that means we can\u0027t read the LastRecordTime then update it conditionally in the mutateInvocation transaction. because, that will make the blind write a regular write, causing contentions when LastRecordTime exceeds the threshold.\n\nThere are some alternatives\n1. read the realm in a separate read transaction, and in a separate R/W transaction, update the LastRecordTime conditionally.\n2. for each request, use a random update threshold. so requests won\u0027t all try to update the LastRecordTime when it just expired.\n\nBut judging from our current spanner CPU utilization (average \u003c 10%) and RW latency (less than 200ms at P99), I don\u0027t think those solutions are worth implementing.\n\nThoughts?",
       "parentUuid": "6aa8229c_e46725cf",
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a4b594_54f94484",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-17T09:19:11Z",
+      "side": 1,
+      "message": "Just so we are on the same page, what I was thinking was approximately (1):\n1. Read realm and then UniqueTestVariants to be updated in a read transaction.\n2. As part of mutateInvocation (i.e. the R/W transaction), insert the test results and update the invocation as per the existing logic, and blindly write updates to UniqueTestVariants you identified needed to be updated in (1).\n\nThis design would ensure:\n- Consistency (in so far as variants that are in UniqueTestVariants would match those for which test results were inserted, owing to all updates being applied in the same write transaction). At worst, LastRecordTime should not be more than 24 hours + a few minutes out of date with the last inserted test result.\n- Significantly reduced writes to the UniqueTestVariants.\n\nI agree the change discussed here is somewhat speculative. I am personally happy if you want to land this change while carefully watch the metrics. I suspect any degradation will not be so big as to cause a service outage.",
+      "parentUuid": "6d73ec0a_da9489ec",
       "revId": "f763ae123857c73f083520b8ede771251c222cb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
