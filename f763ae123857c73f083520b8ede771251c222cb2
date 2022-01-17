@@ -793,6 +793,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d73ec0a_da9489ec",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-17T06:21:09Z",
+      "side": 1,
+      "message": "Still waiting for the cloud team to reply my follow up questions.\nBut I think our current approach is still reasonable.\n\nWe need to read the realm from the invocation table before writing to UniqueTestVariants table, that means we can\u0027t read the LastRecordTime then update it conditionally in the mutateInvocation transaction. because, that will make the blind write a regular write, causing contentions when LastRecordTime exceeds the threshold.\n\nThere are some alternatives\n1. read the realm in a separate read transaction, and in a separate R/W transaction, update the LastRecordTime conditionally.\n2. for each request, use a random update threshold. so requests won\u0027t all try to update the LastRecordTime when it just expired.\n\nBut judging from our current spanner CPU utilization (average \u003c 10%) and RW latency (less than 200ms at P99), I don\u0027t think those solutions are worth implementing.\n\nThoughts?",
+      "parentUuid": "6aa8229c_e46725cf",
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eff19084_5fb66d62",
         "filename": "resultdb/internal/variantrecords/variantrecords.go",
         "patchSetId": 1
