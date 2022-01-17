@@ -194,6 +194,24 @@
       "parentUuid": "c7c1f3ae_1322b326",
       "revId": "ba449fc261248695b17a9a60b78ded53881f9f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8beafd2e_08e3277b",
+        "filename": "vpython/options.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-01-17T00:07:07Z",
+      "side": 1,
+      "message": "Adding our own wrapper does seem reasonable; maybe under luci/common/system/filesystem. I\u0027ll leave it up to you whether to do this.",
+      "parentUuid": "16cebfc2_3da86b96",
+      "revId": "ba449fc261248695b17a9a60b78ded53881f9f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
