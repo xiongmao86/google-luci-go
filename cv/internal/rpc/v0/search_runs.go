@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/common/sync/parallel"
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
 	"go.chromium.org/luci/cv/internal/acls"
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/rpc/pagination"
 	"go.chromium.org/luci/cv/internal/run"
@@ -61,26 +62,44 @@ func (s *RunsServer) SearchRuns(ctx context.Context, req *apiv0pb.SearchRunsRequ
 		return nil, appstatus.Errorf(codes.InvalidArgument, "Project is required")
 	}
 
-	// TODO(qyearsley): Implement query by Gerrit changes.
-	// This will involve getting RunCLs from external IDs (Lookup) and either
-	// adding a new function to run/query.go or looking up by one CL then
-	// filtering.
-	if len(pred.GetGerritChanges()) != 0 {
-		return nil, appstatus.Errorf(codes.InvalidArgument, "Query by GerritChanges not yet implemented")
+	var qb interface {
+		LoadRuns(context.Context, ...run.ProjectAwareChecker) ([]*run.Run, *run.PageToken, error)
 	}
-
-	qb := run.ProjectQueryBuilder{
-		Project: req.Predicate.GetProject(),
-		Limit:   limit,
-	}.PageToken(pt)
-
+	if gcs := pred.GetGerritChanges(); len(gcs) == 0 {
+		qb = run.ProjectQueryBuilder{
+			Project: pred.GetProject(),
+			Limit:   limit,
+		}.PageToken(pt)
+	} else {
+		var eids []changelist.ExternalID
+		for _, gc := range gcs {
+			eid, err := changelist.GobID(gc.Host, gc.Change)
+			if err != nil {
+				return nil, appstatus.Errorf(codes.InvalidArgument, "invalid GerritChange %v: %s", gc, err)
+			}
+			eids = append(eids, eid)
+		}
+		// Look up CLIDs from CL ExternalIDs.
+		clids, err := changelist.Lookup(ctx, eids)
+		if err != nil {
+			return nil, appstatus.Errorf(codes.NotFound, "could not load CL(s): %s", err)
+		}
+		qb = run.CLQueryBuilder{
+			CLID:            clids[0],
+			AdditionalCLIDs: clids[1:],
+			Project:         pred.GetProject(),
+			Limit:           limit,
+		}.PageToken(pt)
+	}
 	runs, nextPageToken, err := qb.LoadRuns(ctx, acls.NewRunReadChecker())
 	if err != nil {
-		return nil, err
+		// Failure to load Runs at this point may also mean that that the
+		// CLs don't exist.
+		return nil, appstatus.Errorf(codes.NotFound, "failed to load any Runs: %s", err)
 	}
 
 	// Convert run.Runs to apiv0pb.Runs.
-	respRuns, err := populateRuns(ctx, runs)
+	respRuns, err := populateRuns(ctx, pred, runs)
 	if err != nil {
 		return nil, err
 	}
@@ -102,14 +121,14 @@ func (s *RunsServer) SearchRuns(ctx context.Context, req *apiv0pb.SearchRunsRequ
 //
 // TODO(qyearsley): Consider optimizing this by using datastore.Get batch
 // calls, e.g. for fetching all Tryjob entities with one call.
-func populateRuns(ctx context.Context, runs []*run.Run) ([]*apiv0pb.Run, error) {
+func populateRuns(ctx context.Context, pred *apiv0pb.RunPredicate, runs []*run.Run) ([]*apiv0pb.Run, error) {
 	respRuns := make([]*apiv0pb.Run, len(runs))
 	errs := parallel.WorkPool(min(len(runs), 16), func(work chan<- func() error) {
 		for i, r := range runs {
 			i, r := i, r
 			work <- func() (err error) {
 				respRuns[i], err = populateRunResponse(ctx, r)
-				return
+				return err
 			}
 		}
 	})
