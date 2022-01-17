@@ -212,6 +212,24 @@
       "parentUuid": "16cebfc2_3da86b96",
       "revId": "ba449fc261248695b17a9a60b78ded53881f9f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f619f6_627afd78",
+        "filename": "vpython/options.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-01-17T01:00:33Z",
+      "side": 1,
+      "message": "After a quick search I found EvalSymlinks is also used in cipd client. I will add it in a seperate CL.",
+      "parentUuid": "8beafd2e_08e3277b",
+      "revId": "ba449fc261248695b17a9a60b78ded53881f9f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
