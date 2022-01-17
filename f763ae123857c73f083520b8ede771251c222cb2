@@ -455,6 +455,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7216db9_2845d0df",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-17T00:16:42Z",
+      "side": 1,
+      "message": "I did not see cloud spanner emulator.\n```\ngcloud --version\nGoogle Cloud SDK 365.0.1\nalpha 2021.11.19\napp-engine-go 1.9.71\napp-engine-python 1.9.97\napp-engine-python-extras 1.9.96\nbeta 2021.11.19\nbq 2.0.71\ncloud-datastore-emulator 2.1.0\ncore 2021.11.19\ndocker-credential-gcr 1.5.0\ngsutil 5.5\nkubectl 1.20.\n```",
+      "parentUuid": "08097f6c_d2c49237",
+      "range": {
+        "startLine": 327,
+        "startChar": 43,
+        "endLine": 327,
+        "endChar": 109
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c932cb85_55646ff9",
         "filename": "resultdb/internal/variantrecords/variantrecords.go",
         "patchSetId": 1
