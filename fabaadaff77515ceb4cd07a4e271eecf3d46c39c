@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "699d6e38_26fdc12f",
+        "filename": "common/tsmon/monitor/grpc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-18T21:05:38Z",
+      "side": 1,
+      "message": "I noticed that this implementation doesn\u0027t retry on Unavilable and Internal. Is that OK? HTTP implementation retries on HTTP 5xx errors.",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "fabaadaff77515ceb4cd07a4e271eecf3d46c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
