@@ -46,6 +46,30 @@
       },
       "revId": "fabaadaff77515ceb4cd07a4e271eecf3d46c39c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdead90a_37593089",
+        "filename": "common/tsmon/monitor/grpc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-18T21:48:48Z",
+      "side": 1,
+      "message": "\u003e server/tsmon implements its own retry.\n\u003e https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/tsmon/middleware.go;l\u003d332-336\n\u003e \n\u003e https://crrev.com/c/3388601 is to use monitor/grpc in server/tsmon only. Therefore, it\u0027d be ok. That said, the ideal solution would be that server/tsmon no longer have to implement flush.\n\u003e 1) remove taskNum assignments, nextFlush, retry logic, and flush() from server/tsmon\n\u003e 2) add support for retry flags in common/tsmon:flush().\n\u003e 3) server/tsmon and all other apps using common/tsmon can benefit from the retry things.\n\nAck.\n\n\u003e \n\u003e In short, in the scope of https://crrev.com/c/3388601, it\u0027s OK that monitor/grpc doesn\u0027t retry 5xx. However, I am happy to file a bug to add support for retry in common/tsmon:flush(). WDYT?\n\nFile a bug if it helps you to keep track of it. If it doesn\u0027t and the bug will just sit there idle, then don\u0027t bother, we already have enough of stale bugs.",
+      "parentUuid": "5355fad7_7b9ca323",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "fabaadaff77515ceb4cd07a4e271eecf3d46c39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
