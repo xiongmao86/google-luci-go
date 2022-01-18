@@ -501,6 +501,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b61454a_a0ab0c9d",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-18T01:55:02Z",
+      "side": 1,
+      "message": "Could be. But let\u0027s address that separately.",
+      "parentUuid": "e18c1c42_c1322271",
+      "range": {
+        "startLine": 327,
+        "startChar": 43,
+        "endLine": 327,
+        "endChar": 109
+      },
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c932cb85_55646ff9",
@@ -847,6 +871,24 @@
       "side": 1,
       "message": "Just so we are on the same page, what I was thinking was approximately (1):\n1. Read realm and then UniqueTestVariants to be updated in a read transaction.\n2. As part of mutateInvocation (i.e. the R/W transaction), insert the test results and update the invocation as per the existing logic, and blindly write updates to UniqueTestVariants you identified needed to be updated in (1).\n\nThis design would ensure:\n- Consistency (in so far as variants that are in UniqueTestVariants would match those for which test results were inserted, owing to all updates being applied in the same write transaction). At worst, LastRecordTime should not be more than 24 hours + a few minutes out of date with the last inserted test result.\n- Significantly reduced writes to the UniqueTestVariants.\n\nI agree the change discussed here is somewhat speculative. I am personally happy if you want to land this change while carefully watch the metrics. I suspect any degradation will not be so big as to cause a service outage.",
       "parentUuid": "6d73ec0a_da9489ec",
+      "revId": "f763ae123857c73f083520b8ede771251c222cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f91d56_85e5e7da",
+        "filename": "resultdb/internal/variantrecords/variantrecords.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-18T01:55:02Z",
+      "side": 1,
+      "message": "\u003e 2. As part of mutateInvocation (i.e. the R/W transaction), insert the test results and update the invocation as per the existing logic, and blindly write updates to UniqueTestVariants you identified needed to be updated in (1).\n\nI was thinking about reading the realm in a separate transaction, so we can run results insertion and unique test variants update in parallel.\n\nSo\n1. R { read realm from invocation, read unique test variants } -\u003e conditional RW { update last recorded timestamp }\n2. RW { write test results, read invocation, update invocation }\n3. RW { update test results count }\n\n1), 2), 3) executes in parallel.\n\nBut yours probably works better, considering that most of the time, we won\u0027t trigger the conditional RW, reading realm for an extra time seems excessive.\n\nUpdated the CL to do just that.",
+      "parentUuid": "11a4b594_54f94484",
       "revId": "f763ae123857c73f083520b8ede771251c222cb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
