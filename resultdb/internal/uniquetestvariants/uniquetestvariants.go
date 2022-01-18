@@ -147,3 +147,49 @@ func Read(ctx context.Context, id UniqueTestVariantID) (*UniqueTestVariant, erro
 	}
 	return ret, nil
 }
+
+// Query reterives the all the unique variants associated with the specified
+// testId, in the specified realm.
+func Query(ctx context.Context, req *pb.QueryUniqueTestVariantsRequest) (*pb.QueryUniqueTestVariantsResponse, error) {
+	st := spanner.NewStatement(`
+		SELECT Variant, VariantHash
+		FROM UniqueTestVariants
+		WHERE Realm = @realm AND TestId = @testId AND VariantHash > @pageToken
+		ORDER BY VariantHash ASC
+		LIMIT @pageSize
+	`)
+	st.Params = map[string]interface{}{
+		"realm":     req.Realm,
+		"testId":    req.TestId,
+		"pageToken": req.PageToken,
+		"pageSize":  int(req.PageSize),
+	}
+
+	uniqueTestVariants := make([]*pb.UniqueTestVariant, 0, req.PageSize)
+
+	var b spanutil.Buffer
+	err := span.Query(ctx, st).Do(func(r *spanner.Row) error {
+		utv := &pb.UniqueTestVariant{
+			Realm:  req.Realm,
+			TestId: req.TestId,
+		}
+		if err := b.FromSpanner(r, &utv.Variant, &utv.VariantHash); err != nil {
+			return err
+		}
+
+		uniqueTestVariants = append(uniqueTestVariants, utv)
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	res := &pb.QueryUniqueTestVariantsResponse{
+		Variants: uniqueTestVariants,
+	}
+	if len(uniqueTestVariants) == int(req.PageSize) {
+		res.NextPageToken = uniqueTestVariants[req.PageSize-1].VariantHash
+	}
+
+	return res, nil
+}
