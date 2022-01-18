@@ -200,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fa91aa_a8e5f9e0",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-18T19:03:11Z",
+      "side": 1,
+      "message": "Oh, now that I wrote this, I\u0027ve remembered that I\u0027ve already done exactly this in CV already for single-CLs for which Runs can\u0027t be created:\n  * CL Updater \u0026 Project Manager set per-CL error as a proto message: `CLError`\n   https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/storage.proto;l\u003d323;drc\u003d07315228cc4d752d07183f6392a911777df4a8a2\n  \n  * a CL with an error is then sent (via TQ) to \"CL purger\"\n  \n  * CL purger actually translates proto to human readable messsage https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/clpurger/clpurger.go;l\u003d122;drc\u003d88ff990418bfdd72446d446910acf8cec670c7ae",
+      "parentUuid": "182b5394_5712a186",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c0eb0ee_2f58d37e",
