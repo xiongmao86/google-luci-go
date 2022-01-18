@@ -150,7 +150,7 @@ func (b LoadRunsBuilder) DoIgnoreNotFound(ctx context.Context) ([]*Run, error) {
 //     for i, req := range batchReq {
 //       ids[i] = common.RunID(req.GetRunID())
 //     }
-//     runs, errs := run.LoadRunsFromIDs(ids...).Checker(acls.NewRunReadChecker()).Do(ctx)
+//     runs, errs := run.LoadRunsFromIDs(ids...).Checker(acls.NewRunReadACLChecker()).Do(ctx)
 //     respBatch := ...
 //     for i := range ids {
 //       switch id, r, err := ids[i], runs[i], errs[i];{
