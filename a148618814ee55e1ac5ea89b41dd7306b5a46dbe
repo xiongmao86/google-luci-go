@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c6bd698_9c3f9ed0",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-18T18:30:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cad33d04_9bb96685",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "a148618814ee55e1ac5ea89b41dd7306b5a46dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd6f1071_b8b6fe3f",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde9b5b6_a1cc67e8",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-18T18:30:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd6f1071_b8b6fe3f",
+      "revId": "a148618814ee55e1ac5ea89b41dd7306b5a46dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8f9b7e7_bc707b17",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-01-13T23:02:39Z",
       "side": 1,
       "message": "ah sorry, didn\u0027t catch this earlier. I think this may cause some our test to fail in the future when CV becomes authoritative because none of the user will be in the committer list.\n\nI\u0027m wondering if there\u0027s some kind of wildcard membership that can be made available here so that for most of the test that are not acl related, they don\u0027t need to care up setting up permission.",
+      "range": {
+        "startLine": 470,
+        "startChar": 54,
+        "endLine": 470,
+        "endChar": 56
+      },
+      "revId": "a148618814ee55e1ac5ea89b41dd7306b5a46dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4489686e_f7c0dfbd",
+        "filename": "cv/internal/cvtesting/e2e/e2e.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-18T18:30:34Z",
+      "side": 1,
+      "message": "Can we revisit this when it actually starts failing? I\u0027d like to see such failing tests, and see if adding wildcard membership is the best solution.",
+      "parentUuid": "a8f9b7e7_bc707b17",
       "range": {
         "startLine": 470,
         "startChar": 54,

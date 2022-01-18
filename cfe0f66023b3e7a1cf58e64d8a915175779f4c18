@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc17bd6c_9fdfd75e",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-18T18:30:34Z",
+      "side": 1,
+      "message": "Ah, that\u0027s an excellent point. I will take it in the consideration in the next CLs.",
+      "parentUuid": "4b9c8c1d_2313a525",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 72
+      },
+      "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "564ccbeb_9cb2476e",
         "filename": "cv/internal/acls/run_create.go",
         "patchSetId": 17
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-14T16:16:52Z",
       "side": 1,
       "message": "if so,OK *field* should not exist. It should be OK() method instead.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac04d24_335d6999",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-18T18:30:34Z",
+      "side": 1,
+      "message": "ack. Will make a patch",
+      "parentUuid": "564ccbeb_9cb2476e",
       "range": {
         "startLine": 37,
         "startChar": 1,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d76e02c_62bfbb8e",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-18T18:30:34Z",
+      "side": 1,
+      "message": "I didn\u0027t realize generating a safe, user-friendly message is a big part of gerrit_cq_ability 😄 I will make a follow-up patch.",
+      "parentUuid": "6ac60e82_f5e922b2",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c0eb0ee_2f58d37e",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-01-14T16:16:52Z",
       "side": 1,
       "message": "nit: it\u0027s not a heavy [1] struct and callers of CheckRunCreateACL have no need to modify it. Therefore, I\u0027d return it by value:\n * faster (CPU-wise)\n * no heap alloc\n * no possibility of nil value\n\n\n[1] heavy struct \u003d\u003d sizeof(struct) is large, s.t. copying it is substantial CPU work.",
+      "range": {
+        "startLine": 71,
+        "startChar": 88,
+        "endLine": 71,
+        "endChar": 99
+      },
+      "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f91e3f69_e235b7be",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-18T18:30:34Z",
+      "side": 1,
+      "message": "Good reasons. will update it.",
+      "parentUuid": "8c0eb0ee_2f58d37e",
       "range": {
         "startLine": 71,
         "startChar": 88,
