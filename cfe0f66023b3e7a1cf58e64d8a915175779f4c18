@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "182b5394_5712a186",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-18T18:58:45Z",
+      "side": 1,
+      "message": "ha, yeah, i didn\u0027t mean it that way originally -- UX part grew organically.\n\nFWIW, if I had to do it today, I\u0027d probably try to separate policy checks from UX by enumerating bad situations up front:\n\nfunc Check(...) (CheckResult, error)\n\ntype CheckResult struct {\n  BadThings []BadThing\n}\n\ntype BadThing {\n  CLs []CLID  // Typically just 1 CL.\n  Kind BadThingKind\n}\n\nenum BadThingKind {\n  TriggererNotCommitterNorOwner\n  TriggererNotCommitterNorSubmittable\n  ...\n}\n\nand then letting UX side of it generate user friendly messages and worry about visibility.",
+      "parentUuid": "1d76e02c_62bfbb8e",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "cfe0f66023b3e7a1cf58e64d8a915175779f4c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c0eb0ee_2f58d37e",
