@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "889d2f88_af5523d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-01-19T07:23:23Z",
+      "side": 1,
+      "message": "Manually tested it working as intended. Tried writing a proper test but it require setting a virtual environment and the test of venv (which includes code for setting a proper virtual environment for testing) is also disabled (crbug/1060092). Fixing the test and adding the new test may take a week or more. Leave it for now and I think we should refactor this part of code when we can remove python2.",
+      "revId": "337b12af5bda983d6715d13c9144f9bfda02cf47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
