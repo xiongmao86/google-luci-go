@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c2e5275_bbb659cd",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T08:11:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01f133b6_ae8db7bf",
+      "range": {
+        "startLine": 184,
+        "startChar": 22,
+        "endLine": 184,
+        "endChar": 29
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58a29174_50d06b60",
@@ -60,6 +84,54 @@
       "writtenOn": "2022-01-19T05:36:58Z",
       "side": 1,
       "message": "Nit: typo",
+      "range": {
+        "startLine": 327,
+        "startChar": 17,
+        "endLine": 327,
+        "endChar": 24
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a276e645_9c2f7c3a",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T08:11:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58a29174_50d06b60",
+      "range": {
+        "startLine": 327,
+        "startChar": 43,
+        "endLine": 327,
+        "endChar": 49
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b762bec_3472b3b2",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T08:11:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "256f82d2_70f9a7c7",
       "range": {
         "startLine": 327,
         "startChar": 17,
@@ -117,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b6a3eb2_36c57565",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T08:11:44Z",
+      "side": 1,
+      "message": "\u003e Do I understand correctly that we\u0027ll have to uncomment this last line every time we apply the schema? \n\nYes.\n\nBut we only needs to apply it once (assuming no rollback). This is how weetbix deals with it at the moment.\n\nFiltering it out might be a bit difficult if we want to make it robust. Personally, I think this is fine and we can just wait for the upstream to support it.\n\nIn either case, I think we can address this in a separate CL if needed.",
+      "parentUuid": "cd320b64_a9e92043",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 71
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2712f5bc_acbdf67f",
@@ -130,6 +226,30 @@
       "writtenOn": "2022-01-19T05:36:58Z",
       "side": 1,
       "message": "Consider merging this with the above loop, and adding to the keys list at the same time as constructing variantsMap.",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a55de0e8_f63249ea",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T08:11:44Z",
+      "side": 1,
+      "message": "We need to remove the duplicates though. If we do it in the loop above, we would need a set.\nThen we will need to convert it into a list for the spanner.KeySetFromKeys() call anyway.",
+      "parentUuid": "2712f5bc_acbdf67f",
       "range": {
         "startLine": 76,
         "startChar": 1,
@@ -165,6 +285,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "094f8e10_0d3e9a36",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T08:11:44Z",
+      "side": 1,
+      "message": "I tried this. But I don\u0027t know what the the efficient way of writing a query like below.\n\n```\nSELECT Realm, TestId, VariantHash\nFROM UniqueTestVariants\nWHERE (Realm, TestId, VariantHash) in @keys AND LastRecordTime \u003e @beforeTime\n```\n\nI tried to assign a list of spanner keys to @keys, but it didn\u0027t work.",
+      "parentUuid": "28d328b9_4da2c047",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 1
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3364400_17e8577e",
         "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants_test.go",
         "patchSetId": 19
@@ -176,6 +320,30 @@
       "writtenOn": "2022-01-19T05:36:58Z",
       "side": 1,
       "message": "We should probably test this with some other values for this argument too.",
+      "range": {
+        "startLine": 126,
+        "startChar": 81,
+        "endLine": 126,
+        "endChar": 110
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65573579_4a8a59dc",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T08:11:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3364400_17e8577e",
       "range": {
         "startLine": 126,
         "startChar": 81,
