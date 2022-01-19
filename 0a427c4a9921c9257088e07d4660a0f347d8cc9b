@@ -16,6 +16,98 @@
       "message": "PTAL",
       "revId": "0a427c4a9921c9257088e07d4660a0f347d8cc9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eebf76f9_f39fb53f",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-19T22:49:07Z",
+      "side": 1,
+      "message": "I\u0027d remove this and L58 to save one-level indent.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "0a427c4a9921c9257088e07d4660a0f347d8cc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25fd91cc_4d27bb0c",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-19T22:49:07Z",
+      "side": 1,
+      "message": "proto.Equal() actually covers all these cases - https://github.com/protocolbuffers/protobuf-go/blob/v1.27.1/proto/equal.go#L32\n```\nres.RetryConfigChanges \u003d !proto.Equal(base.GetRetryConfig(), target.GetRetryConfig())\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "0a427c4a9921c9257088e07d4660a0f347d8cc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a0f1e83_a62bb414",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-19T22:49:07Z",
+      "side": 1,
+      "message": "L97 will override this.\nI\u0027d restruct this loop as following to make it clear.\n\n\nfor i, def :\u003d range defs {\n  var buf bytes.BNuffer{}\n  switch bbDef, eqDef :\u003d def.GetBuildbucket(), def.GetEquivalentTo(); {\n  case bbDef \u003d\u003d nil \u0026\u0026 eqDef \u003d\u003d nil:\n     panic(...)\n  case eqDef !\u003d nil:\n      encode(\u0026buf, eqDef)\n  case bbDef !\u003d nil:\n      encode(\u0026buf, bbDef)\n  default:\n      panic(...)\n  }\n  ...",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 49
+      },
+      "revId": "0a427c4a9921c9257088e07d4660a0f347d8cc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5de9a5f_41c8a934",
+        "filename": "cv/internal/tryjob/requirement/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-19T22:49:07Z",
+      "side": 1,
+      "message": "nit; computes tryjob requirements",
+      "range": {
+        "startLine": 15,
+        "startChar": 23,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "0a427c4a9921c9257088e07d4660a0f347d8cc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
