@@ -35,6 +35,57 @@ that can be found in the LICENSE file. -->
   <body>
     <div class="container-md">
       {{if .SimpleHeader}}
+<<<<<<< HEAD
+=======
+        <div class="row-fluid">
+          <div class="col-md-10">
+            <h3>{{ template "title" .}}</h3>
+            <hr>
+          </div>
+        </div>
+      {{else}}
+        <div class="col-md-10 border rounded">
+          <nav class="navbar navbar-expand-md navbar-light bg-light">
+            <div class="container-fluid">
+              <a class="navbar-brand">Auth Service</a>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page"  data-name="groups" href="groups">Groups</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" data-name="changes" href="#">Changes</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" data-name="lookup" href="#">Lookup</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" data-name="services" href="#">Services</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" data-name="oauth" href="#">OAuth</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" data-name="ip_allowlists" href="ip_allowlists">IP Allowlists</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" data-name="config" href="#">Config</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" data-name="api" href="#">API</a>
+                  </li>
+                </ul>
+                <form class="d-flex" id="account-text-nav">
+                    <span class="navbar-text">{{ .User.Email }}</span>
+                    <a id="logout-btn" class="nav-link" href="{{ .LogoutURL }}">Logout</a>
+                </form>
+              </div>
+            </div>
+          </nav>
+        </div>
+      {{end}}
+
+>>>>>>> d0383d0b1 ([auth-service]: UI switching tabs highlighting.)
       <div class="row-fluid">
         <div class="col-md-10">
           <h3>{{ template "title" .}}</h3>
@@ -99,7 +150,15 @@ that can be found in the LICENSE file. -->
       </div>
     </div>
   </body>
-
+  <script>
+    navbar = document.getElementById('navbar')
+    navItems = Array.from(document.getElementsByClassName('nav-link'));
+    navItems.forEach((child) => {
+      child.addEventListener('click', () => {
+        common.setSelection(child.dataset.name, navbar, 'nav-link')
+      })
+    })
+  </script>
   {{template "script" .}}
 </html>
 {{end}}
