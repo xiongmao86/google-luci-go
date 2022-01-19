@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbf6604_69e5326a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-19T23:28:35Z",
+      "side": 1,
+      "message": "Reorganized CL\u0027s to have more recent changes and moved this change on top of RPC change.",
+      "revId": "ac6b80e5b97427c91e15933fac3027a49d6ea724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
