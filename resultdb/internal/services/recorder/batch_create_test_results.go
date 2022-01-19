@@ -181,7 +181,7 @@ func (s *recorderServer) BatchCreateTestResults(ctx context.Context, in *pb.Batc
 		if err != nil {
 			logging.Errorf(ctx, "failed to record unique test variants")
 		}
-		logging.Infof(ctx, "took %s", time.Since(start))
+		logging.Infof(ctx, "took %s", time.Now().Sub(start))
 	}
 
 	spanutil.IncRowCount(ctx, len(in.Requests), spanutil.TestResults, spanutil.Inserted, realm)
