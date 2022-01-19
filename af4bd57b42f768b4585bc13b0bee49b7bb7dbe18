@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a042e75e_c8b68793",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-19T22:31:31Z",
+      "side": 1,
+      "message": "Thanks, that is better.\n\nNote about not searching by patchset now: Yesterday talking with Yiwei I said that I don\u0027t know whether searching by specific patchsets should be supported because I\u0027m not clear on actual use cases yet. In this circumstance, it\u0027s *possible* that adding support now might be unnecessary, so I\u0027m favoring submitting the simpler version now and waiting until we clearly know we want to support searching by specific patchsets. Either way, returning InvalidArgument here is right.",
+      "parentUuid": "b796e715_7d595ddb",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 50
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d20e0faf_34d5d071",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-01-19T15:19:51Z",
       "side": 1,
       "message": "how does %v look like?",
+      "range": {
+        "startLine": 78,
+        "startChar": 78,
+        "endLine": 78,
+        "endChar": 80
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef463c18_78f30311",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-19T22:31:31Z",
+      "side": 1,
+      "message": "Something like \"{Host:x-review.googlesource.com Change:341323}\"",
+      "parentUuid": "d20e0faf_34d5d071",
       "range": {
         "startLine": 78,
         "startChar": 78,
@@ -118,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28eaf3c_4fcab48c",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-19T22:31:31Z",
+      "side": 1,
+      "message": "Thanks! I didn\u0027t properly read the changelist.Lookup doc, which does clearly state that it uses 0 for unknown CLs.\n\nI need to check for 0s here, and return (OK, []) in that case.",
+      "parentUuid": "fd65ea5e_f69cc673",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 46
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d001bdd_f58c0f84",
@@ -131,6 +203,30 @@
       "writtenOn": "2022-01-19T20:42:40Z",
       "side": 1,
       "message": "I think this use case should be covered by changelist.Lookup already.",
+      "range": {
+        "startLine": 96,
+        "startChar": 55,
+        "endLine": 97,
+        "endChar": 21
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59d2e81_230fd10f",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-19T22:31:31Z",
+      "side": 1,
+      "message": "That\u0027s right, it should be.\n\nTo explain: Since I didn\u0027t check for any CLID \u003d\u003d 0 from the output from Lookup, LoadRuns was trying to query with CLID 0, which returned an error at this point.",
+      "parentUuid": "4d001bdd_f58c0f84",
       "range": {
         "startLine": 96,
         "startChar": 55,
@@ -164,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "792796ed_f94e5ee4",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-19T22:31:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015930da_8d339852",
+      "range": {
+        "startLine": 124,
+        "startChar": 38,
+        "endLine": 124,
+        "endChar": 66
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1be36e0_82a3090b",
@@ -187,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06601749_a45fd5a6",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-19T22:31:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1be36e0_82a3090b",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86a165da_cb2f8843",
@@ -200,6 +344,24 @@
       "writtenOn": "2022-01-19T15:19:51Z",
       "side": 1,
       "message": "Please, add a test (but first see my design comment, of course).",
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "819663a7_b68b4957",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-19T22:31:31Z",
+      "side": 1,
+      "message": "Added a test for this; will likely revisit in separate refactoring CL.",
+      "parentUuid": "86a165da_cb2f8843",
       "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
