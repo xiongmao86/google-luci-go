@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56eab42f_740f6650",
+        "filename": "resultdb/internal/services/resultdb/query_unique_test_variants_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T03:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac9eb0d9_660a2f3b",
+      "range": {
+        "startLine": 37,
+        "startChar": 10,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "933413c71c11ce948e4d004540613c622e27b11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e522616_982edb15",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b19370_f812b984",
+        "filename": "resultdb/internal/services/resultdb/query_unique_test_variants_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T03:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e522616_982edb15",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 13
+      },
+      "revId": "933413c71c11ce948e4d004540613c622e27b11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ae11b2d_533af012",
@@ -60,6 +108,24 @@
       "writtenOn": "2022-01-19T00:48:29Z",
       "side": 1,
       "message": "nit: ditto for these (start with capital)",
+      "revId": "933413c71c11ce948e4d004540613c622e27b11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1de1a89_5d17e10a",
+        "filename": "resultdb/internal/services/resultdb/query_unique_test_variants_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T03:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ae11b2d_533af012",
       "revId": "933413c71c11ce948e4d004540613c622e27b11e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -176,6 +242,30 @@
         "startChar": 41,
         "endLine": 192,
         "endChar": 55
+      },
+      "revId": "933413c71c11ce948e4d004540613c622e27b11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4c5a0c_9abde547",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T03:55:16Z",
+      "side": 1,
+      "message": "This is pretty standard. It\u0027s even described in https://google.aip.dev/158\n\n\u003e If the end of the collection has been reached, the next_page_token field must be empty. This is the only way to communicate \"end-of-collection\" to users.\n\nAlso\n\n\u003e The API may return fewer results than the number requested (including zero results), even if not at the end of the collection.",
+      "parentUuid": "c4ea5f30_dde5a681",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 19
       },
       "revId": "933413c71c11ce948e4d004540613c622e27b11e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
