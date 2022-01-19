@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f133b6_ae8db7bf",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-01-19T05:36:58Z",
+      "side": 1,
+      "message": "Can we add more context to this message so it\u0027s understandable in isolation?",
+      "range": {
+        "startLine": 184,
+        "startChar": 22,
+        "endLine": 184,
+        "endChar": 29
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a29174_50d06b60",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-01-19T05:36:58Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 327,
+        "startChar": 43,
+        "endLine": 327,
+        "endChar": 49
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "256f82d2_70f9a7c7",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-01-19T05:36:58Z",
+      "side": 1,
+      "message": "Nit: typo",
+      "range": {
+        "startLine": 327,
+        "startChar": 17,
+        "endLine": 327,
+        "endChar": 24
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd320b64_a9e92043",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-01-19T05:36:58Z",
+      "side": 1,
+      "message": "This seems quite error-prone. Do I understand correctly that we\u0027ll have to uncomment this last line every time we apply the schema? Do we have playbook/docs for doing so which can list this step?\n\nAlternatively, could we keep it uncommented and somehow filter it out when feeding the schema to the emulator?",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 71
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2712f5bc_acbdf67f",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-01-19T05:36:58Z",
+      "side": 1,
+      "message": "Consider merging this with the above loop, and adding to the keys list at the same time as constructing variantsMap.",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d328b9_4da2c047",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-01-19T05:36:58Z",
+      "side": 1,
+      "message": "Is it possible to make this part of the spanner query? So we don\u0027t end up reading a bunch of data from spanner and throwing most of it away immediately.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 1
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3364400_17e8577e",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-01-19T05:36:58Z",
+      "side": 1,
+      "message": "We should probably test this with some other values for this argument too.",
+      "range": {
+        "startLine": 126,
+        "startChar": 81,
+        "endLine": 126,
+        "endChar": 110
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
