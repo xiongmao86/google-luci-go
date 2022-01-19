@@ -309,6 +309,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e90cdf68_f91adaba",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-19T22:55:49Z",
+      "side": 1,
+      "message": "\"in UNNEST(@keys) AND\" ?",
+      "parentUuid": "094f8e10_0d3e9a36",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 1
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3364400_17e8577e",
         "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants_test.go",
         "patchSetId": 19
