@@ -33,6 +33,7 @@ import (
 	"go.chromium.org/luci/cv/internal/cvtesting"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestCLQueryBuilder(t *testing.T) {
@@ -94,7 +95,32 @@ func TestCLQueryBuilder(t *testing.T) {
 			So(getAll(qb), ShouldResemble, common.RunIDs{bond9, bond4, bond2, dart5, dart3, rust1, xero7})
 		})
 
-		Convey("Filter by Project", func() {
+		Convey("Filter by project without read access to that project", func() {
+			qb := CLQueryBuilder{CLID: clA, Project: "bond"}
+			runs, pageToken, err := qb.LoadRuns(ctx, &fakeProjRunchecker{
+				projects: map[string]error{
+					"bond": appstatus.Error(codes.PermissionDenied, "nopenope"),
+				},
+			})
+			So(err, ShouldBeRPCPermissionDenied, "nopenope")
+			So(pageToken, ShouldBeNil)
+			So(runs, ShouldBeEmpty)
+		})
+
+		Convey("Filter by project without read access but project not in query", func() {
+			// Accessing checking by Project is not done if Project is not in the query.
+			qb := CLQueryBuilder{CLID: clA}
+			runs, pageToken, err := qb.LoadRuns(ctx, &fakeProjRunchecker{
+				projects: map[string]error{
+					"bond": appstatus.Error(codes.PermissionDenied, "nopenope"),
+				},
+			})
+			So(err, ShouldBeNil)
+			So(pageToken, ShouldBeNil)
+			So(runs, ShouldNotBeEmpty)
+		})
+
+		Convey("Filter by Project without permission", func() {
 			qb := CLQueryBuilder{CLID: clA, Project: "bond"}
 			So(getAll(qb), ShouldResemble, common.RunIDs{bond9, bond4, bond2})
 		})
