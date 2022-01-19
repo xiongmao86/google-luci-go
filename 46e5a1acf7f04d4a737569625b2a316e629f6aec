@@ -281,6 +281,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "080746d9_b8b52317",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-19T20:42:40Z",
+      "side": 1,
+      "message": "of 3 options, I like option 2 better.\n\nHowever, I would also like to propose another option, just delete ProjectAwareChecker and make BeforeQuery a dedicated property for required query builders (like ProjectQueryBuilder and RecentQueryBuilder). Also, I would rename it to CheckProjectAccess smth like that. Reason: I\u0027m not a big fan of the current BeforeQuery name because it isn\u0027t a very good abstraction imo. Each query should decide what to do before query by itself and maybe it will require more than checking access to project. Therefore, I would rather make LoadRunChecker continue to do its work and avoid abstracting out what to do before query but provide each query builder necessary tools/functions. WDYT?",
+      "parentUuid": "ef6f6776_2f1ef017",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c80f582_9ff11eae",
         "filename": "cv/internal/rpc/v0/search_runs.go",
         "patchSetId": 4

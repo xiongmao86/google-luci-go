@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b796e715_7d595ddb",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-19T20:42:40Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "09ece795_f0a0504e",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 50
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d20e0faf_34d5d071",
         "filename": "cv/internal/rpc/v0/search_runs.go",
         "patchSetId": 7
@@ -65,6 +89,76 @@
         "startChar": 32,
         "endLine": 85,
         "endChar": 46
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd65ea5e_f69cc673",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-19T20:42:40Z",
+      "side": 1,
+      "message": "Also, I think changelist.Lookup will return 0 CLID for unknown externalID, you might also want to check that and return(OK, []) if so before proceeding.",
+      "parentUuid": "fea72de5_65301edb",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 46
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d001bdd_f58c0f84",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-19T20:42:40Z",
+      "side": 1,
+      "message": "I think this use case should be covered by changelist.Lookup already.",
+      "range": {
+        "startLine": 96,
+        "startChar": 55,
+        "endLine": 97,
+        "endChar": 21
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015930da_8d339852",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-19T20:42:40Z",
+      "side": 1,
+      "message": "this is unused.",
+      "range": {
+        "startLine": 124,
+        "startChar": 38,
+        "endLine": 124,
+        "endChar": 66
       },
       "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
