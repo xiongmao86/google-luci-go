@@ -305,6 +305,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f325b446_ce77b28d",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-19T21:41:27Z",
+      "side": 1,
+      "message": "hell yeah, I like your option three! I think it definitely deserves another separate cl though, so maybe keep this cl as is, and then do a refactoring? up to Quinten, of course",
+      "parentUuid": "080746d9_b8b52317",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c80f582_9ff11eae",
         "filename": "cv/internal/rpc/v0/search_runs.go",
         "patchSetId": 4
