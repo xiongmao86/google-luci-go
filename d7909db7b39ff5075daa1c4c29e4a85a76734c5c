@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb85117c_29633eec",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T03:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a57bca_8ce02f7a",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 42
+      },
+      "revId": "d7909db7b39ff5075daa1c4c29e4a85a76734c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "637675c2_1c91aa94",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-19T00:32:18Z",
       "side": 1,
       "message": "This can be deleted if you make the above suggestion to remove spanner.CommitTimestamp from QueryFromTestResults.",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 52
+      },
+      "revId": "d7909db7b39ff5075daa1c4c29e4a85a76734c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f728327_89f55175",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T03:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "637675c2_1c91aa94",
       "range": {
         "startLine": 109,
         "startChar": 5,
