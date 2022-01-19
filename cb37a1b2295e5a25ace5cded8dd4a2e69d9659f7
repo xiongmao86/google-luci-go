@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce79a24_dc648855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T03:27:43Z",
+      "side": 1,
+      "message": "Demo: https://10902-ffca47e-weiwei-investigate-query-recent-bui-dot-luci-milo.appspot.com/ui/p/fuchsia/builders",
+      "revId": "cb37a1b2295e5a25ace5cded8dd4a2e69d9659f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
