@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1fe5ab_e0e62414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T04:05:26Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "7079b4ab_cce6c5ba",
+      "revId": "00bcbe498188a842ec08c405fc7d1c2c8a3726ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1743db4a_3379658b",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-19T01:09:08Z",
       "side": 1,
       "message": "Do you need to update the comment?",
+      "revId": "00bcbe498188a842ec08c405fc7d1c2c8a3726ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9c9a7a_1d5592eb",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T04:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1743db4a_3379658b",
       "revId": "00bcbe498188a842ec08c405fc7d1c2c8a3726ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
