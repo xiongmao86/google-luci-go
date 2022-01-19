@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df47ed31_4120121b",
+        "filename": "server/quota/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-01-19T04:26:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf67c65_7fa11aea",
+      "revId": "0d49e70423d64f9d8413a75b633aae79645324e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6673f72_b7881ac9",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08afdda6_b8f7b924",
+        "filename": "server/quota/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-01-19T04:26:37Z",
+      "side": 1,
+      "message": "Haven\u0027t decided directory structure yet, but can add documentation later. For the time being, in-memory implementation is below so not much to document.",
+      "parentUuid": "b6673f72_b7881ac9",
+      "revId": "0d49e70423d64f9d8413a75b633aae79645324e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d7fb96e_a9210e11",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-01-11T00:53:26Z",
       "side": 1,
       "message": "One thing I would strongly consider would be to namespace policies by LUCI project; I suspect that policies will be defined per-project nearly 100% of the time (though we may need to have some \"special\" global policies). I think it should be fine to define policy names as \"$luci_project/$policy_name\", but that form should be enforced (somehow) and documented (somehow). Alternately consider passing the luci project name as a separate argument.\n\nOr is it expected that the application (e.g. CV) would manage multiple quota configs (one per LUCI project)?\n\n(in particular; users probably shouldn\u0027t have to opportunity to supply a quota name which includes the luci project (especially without ACLs); Otherwise project A may intentionally (or not) indicate that quota B should be used in some scenario.)",
+      "revId": "0d49e70423d64f9d8413a75b633aae79645324e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0276364d_6d773f89",
+        "filename": "server/quota/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-01-19T04:26:37Z",
+      "side": 1,
+      "message": "I\u0027ve made project a required argument. As for documentation and formatting of policy names in general, I\u0027ll do that later when adding validation logic.",
+      "parentUuid": "2d7fb96e_a9210e11",
       "revId": "0d49e70423d64f9d8413a75b633aae79645324e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
