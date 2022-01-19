@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c979327e_3a2c5cc5",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-19T06:29:03Z",
+      "side": 1,
+      "message": "Feel like I should comment on this since I was the one who suggested it :).\n\nIf someone wants to do the look into filtering the rows out when feeding the emulator, that would be an excellent solution. (Similiarly, if someone wants to submit a patch to the emulator upstream that does the filtering out there...)\n\nAs for the practical implications. When applying schema changes to dev+prod, we don\u0027t specify the new schema, we write DDL that expresses the difference. So once this change is deployed it is unlikely we would lose it unless we deployed a new instance in future.\n\nCreating it from scratch only mostly only happens when we deploy a new dev database, and then Spanner borks at any comments in the file, so we have to delete those line by line before it will accept the Schema.",
+      "parentUuid": "cd320b64_a9e92043",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 71
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2712f5bc_acbdf67f",
         "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
         "patchSetId": 19
