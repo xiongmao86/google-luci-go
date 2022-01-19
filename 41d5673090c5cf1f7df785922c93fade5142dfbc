@@ -16,6 +16,24 @@
       "message": "nit: insert a line break here to separate google.golang.org imports from go.chromium.org.",
       "revId": "41d5673090c5cf1f7df785922c93fade5142dfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b377d19_fc4569b6",
+        "filename": "resultdb/internal/services/resultdb/query_unique_test_variants.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T03:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6578fbf_75c66a85",
+      "revId": "41d5673090c5cf1f7df785922c93fade5142dfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
