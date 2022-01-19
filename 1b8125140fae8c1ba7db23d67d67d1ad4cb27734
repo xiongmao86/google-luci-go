@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38358c00_38e44a1e",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-19T23:52:52Z",
+      "side": 1,
+      "message": "will remove this in the next patch.",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "1b8125140fae8c1ba7db23d67d67d1ad4cb27734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
