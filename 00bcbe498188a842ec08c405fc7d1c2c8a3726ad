@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7079b4ab_cce6c5ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-01-19T01:09:08Z",
+      "side": 1,
+      "message": "I am losing a bit on the context here (Didn\u0027t follow your CLs closely). Would you mind updating the description of the CL why we need to use the QueryUniqueTestVariants RPC and what problem it is solving?",
+      "revId": "00bcbe498188a842ec08c405fc7d1c2c8a3726ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1743db4a_3379658b",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-01-19T01:09:08Z",
+      "side": 1,
+      "message": "Do you need to update the comment?",
+      "revId": "00bcbe498188a842ec08c405fc7d1c2c8a3726ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
