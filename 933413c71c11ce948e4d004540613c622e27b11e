@@ -87,6 +87,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b3e224_c043295b",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-19T00:49:20Z",
+      "side": 1,
+      "message": "Ignore, missed\nin.PageSize \u003d int32(pagination.AdjustPageSize(in.PageSize)).",
+      "parentUuid": "d1b32ddc_a50df2c5",
+      "range": {
+        "startLine": 166,
+        "startChar": 19,
+        "endLine": 166,
+        "endChar": 31
+      },
+      "revId": "933413c71c11ce948e4d004540613c622e27b11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4ea5f30_dde5a681",
@@ -123,6 +147,30 @@
       "writtenOn": "2022-01-19T00:48:29Z",
       "side": 1,
       "message": "see above, page size can be zero, leading to this being out of bounds.",
+      "range": {
+        "startLine": 192,
+        "startChar": 41,
+        "endLine": 192,
+        "endChar": 55
+      },
+      "revId": "933413c71c11ce948e4d004540613c622e27b11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d076de_15178efc",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-19T00:49:20Z",
+      "side": 1,
+      "message": "Ignore, missed\nin.PageSize \u003d int32(pagination.AdjustPageSize(in.PageSize)).",
+      "parentUuid": "cafceba1_8d280bf7",
       "range": {
         "startLine": 192,
         "startChar": 41,
