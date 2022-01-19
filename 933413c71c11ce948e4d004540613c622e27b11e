@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac9eb0d9_660a2f3b",
+        "filename": "resultdb/internal/services/resultdb/query_unique_test_variants_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-19T00:48:29Z",
+      "side": 1,
+      "message": "nit: Usually the names passed to Convey should start with a capital.\n\nSee example usage here: https://github.com/smartystreets/goconvey",
+      "range": {
+        "startLine": 37,
+        "startChar": 10,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "933413c71c11ce948e4d004540613c622e27b11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e522616_982edb15",
+        "filename": "resultdb/internal/services/resultdb/query_unique_test_variants_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-19T00:48:29Z",
+      "side": 1,
+      "message": "Do not use t.Parallel() with Spanner tests, see doc on testutil.SpannerTestContext(t).\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/spantest/spantest_common.go;l\u003d323?q\u003dSpannerTestContext\u0026type\u003dcs\n\nThey operate on the same test database, so this could make the tests flaky if they interfere.",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 13
+      },
+      "revId": "933413c71c11ce948e4d004540613c622e27b11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae11b2d_533af012",
+        "filename": "resultdb/internal/services/resultdb/query_unique_test_variants_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-19T00:48:29Z",
+      "side": 1,
+      "message": "nit: ditto for these (start with capital)",
+      "revId": "933413c71c11ce948e4d004540613c622e27b11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b32ddc_a50df2c5",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-19T00:48:29Z",
+      "side": 1,
+      "message": "I believe this can be zero, do you need to default the page size to a value if this is the case?",
+      "range": {
+        "startLine": 166,
+        "startChar": 19,
+        "endLine": 166,
+        "endChar": 31
+      },
+      "revId": "933413c71c11ce948e4d004540613c622e27b11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ea5f30_dde5a681",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-19T00:48:29Z",
+      "side": 1,
+      "message": "It seems to me a client which keeps calling Read will wrap around and start reading from the start again (PageToken \u003d\u003d \"\") instead of getting no more. Is this desirable/how do we handle this elsewhere? This seems like an unusual behaviour.\n\n(The client should normally stop if the number of results is less than the requested page size, but especially if the client does not request a certain page size, they may only stop if they receive exactly 0 results.)",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 19
+      },
+      "revId": "933413c71c11ce948e4d004540613c622e27b11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cafceba1_8d280bf7",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-19T00:48:29Z",
+      "side": 1,
+      "message": "see above, page size can be zero, leading to this being out of bounds.",
+      "range": {
+        "startLine": 192,
+        "startChar": 41,
+        "endLine": 192,
+        "endChar": 55
+      },
+      "revId": "933413c71c11ce948e4d004540613c622e27b11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
