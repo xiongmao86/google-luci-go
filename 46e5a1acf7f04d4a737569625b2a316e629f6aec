@@ -257,6 +257,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef6f6776_2f1ef017",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-19T15:19:51Z",
+      "side": 1,
+      "message": "Ah, i see. This effectively requires all LoadRunCheckers to be project-aware in order to be usable. So, why have both LoadRunChecker and ProjectAwareChecker?\n\nHistoric note: I added ProjectAwareChecker, because I didn\u0027t want to add \"BeforeQuery\" method into the LoadRunChecker.\n\nSo, I\u0027d consider these 3 options:\n\n\u003d\u003d option 0 \u003d\u003d\nstatus quo in this CL, ie every QueryBuilder defines LoadRuns with ProjectAwareChecker.\n\n\u003d\u003d option 1 \u003d\u003d\nJust add `BeforeQuery` method to the LoadRunChecker type and get rid of the \"ProjectAwareChecker\" type:\n + much simpler LoadRuns() implementations\n + still consistent LoadRuns() interfaces with readable signature of (...LoadRunChecker)\n + fewer types to worry about\n ~ if in the future you need project-unware checker, it\u0027s trivial to implement -- just `return nil` from BeforeQuery()\n - but awkward BeforeQuery() method inside LoadRunChecker\n - individual LoadRun func now depends on interface with .BeforeQuery() which is weird (see https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/load.go;l\u003d52;drc\u003df74c001c3979891feb889e3fd2a97c632e4c9953)\n\n\u003d\u003d option 2 \u003d\u003d\u003d\nAlternatively, keep both types, but still change LoadRuns() signature to take only LoadRunCheckers in each of the QueryBuilders. Then, inside of each LoadRuns() implemnentation, do dynamtic cast of a given checker to ProjectAwareChecker and take advantage of its .BeforeQuery() call if possible.\n + cleaner overall\n - more code in LoadRuns() impl vs Option 1 (but better than status quo)\n \n\u003d\u003d\u003d\u003d\n\nMy vote is for option 2, but it\u0027s up to you \u0026 Yiwei, of course.",
+      "parentUuid": "de6643c2_753c8190",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c80f582_9ff11eae",
         "filename": "cv/internal/rpc/v0/search_runs.go",
         "patchSetId": 4

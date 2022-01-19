@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ece795_f0a0504e",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-19T15:19:51Z",
+      "side": 1,
+      "message": "Imagine you later decide to support patchsets. Going from ignoring to not ignoring is a breaking change.\n\nBetter: don\u0027t allow specifying patchsets by returning InvalidArgument errror, but with a message saying smth like \"searching for specific patchset is not yet supported\", s.t. customers reach out to us if they need it.",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 50
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20e0faf_34d5d071",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-19T15:19:51Z",
+      "side": 1,
+      "message": "how does %v look like?",
+      "range": {
+        "startLine": 78,
+        "startChar": 78,
+        "endLine": 78,
+        "endChar": 80
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea72de5_65301edb",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-19T15:19:51Z",
+      "side": 1,
+      "message": "definitely wrong.\n\nFirst, failure to load CL from Datastore doesn\u0027t mean Datastore has no such CL.\nIt should be treated an internal error, ie just return as is.\n(if wasn\u0027t clear, please update changelist.Lookup doc)\n\nSecond, even if Datastore doesn\u0027t have the CL entity, CV should NOT tell callers about it (see threat below). It should return (OK, []).\n\n\nThreat: imagine a hacker sends N SearchRuns queries with the same host\u003d\"$codename-internal-review.googlesource.com\" and many various CLs.\nIf $host doesn\u0027t actually exist OR CV isn\u0027t connected to it, CV would give (NotFound) to each. However, if CV responds to at least one of the queries with (OK, []), then hacker learns that $host is real and is connected to CV.\nThis alone isn\u0027t a major information leak, but it can corroborate other leaks.",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 46
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1be36e0_82a3090b",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-19T15:19:51Z",
+      "side": 1,
+      "message": "this creates a map of all Run CLs for each Run.\nI think it\u0027s better to require additionalCLIds to be a set, and then just iterate r.CLs (guaranteed to be unique) and count how many of them are also in AdditionalCLIds set:\n + simpler\n + faster\n + avoids memory alloc",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a165da_cb2f8843",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-19T15:19:51Z",
+      "side": 1,
+      "message": "Please, add a test (but first see my design comment, of course).",
+      "revId": "af4bd57b42f768b4585bc13b0bee49b7bb7dbe18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
