@@ -279,14 +279,24 @@ func TestValidateBuildToken(t *testing.T) {
 	Convey("validateBuildToken", t, func() {
 		ctx := context.Background()
 		ctx, _ = testclock.UseTime(ctx, time.Unix(1444945245, 0))
-		b := &model.Build{}
+		bID := int64(12345)
+		b := &model.Build{ID: bID}
 		tk1 := "a token"
 		tk2 := "b token"
+		tk3 := fmt.Sprintf("%d/token", bID)
 
 		Convey("Works", func() {
-			b.UpdateToken = tk1
-			ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(BuildTokenKey, tk1))
-			So(validateBuildToken(ctx, b), ShouldBeNil)
+			Convey("with build id prefix", func() {
+				b.UpdateToken = tk3
+				ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(BuildTokenKey, tk3))
+				So(validateBuildToken(ctx, b), ShouldBeNil)
+			})
+
+			Convey("without build id prefix", func() {
+				b.UpdateToken = tk1
+				ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(BuildTokenKey, tk1))
+				So(validateBuildToken(ctx, b), ShouldBeNil)
+			})
 		})
 
 		Convey("Fails", func() {
@@ -297,6 +307,11 @@ func TestValidateBuildToken(t *testing.T) {
 			})
 			Convey("if missing", func() {
 				b.UpdateToken = tk1
+				So(validateBuildToken(ctx, b), ShouldNotBeNil)
+			})
+			Convey("if build id unmatched", func() {
+				b.UpdateToken = tk3
+				ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(BuildTokenKey, fmt.Sprintf("%d/token", 54321)))
 				So(validateBuildToken(ctx, b), ShouldNotBeNil)
 			})
 		})
