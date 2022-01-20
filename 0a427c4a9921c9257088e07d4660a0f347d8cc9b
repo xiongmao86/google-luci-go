@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "028c144a_3e131a06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-20T02:18:08Z",
+      "side": 1,
+      "message": "LGTM % comments.",
+      "revId": "0a427c4a9921c9257088e07d4660a0f347d8cc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f21ad9_0e13b185",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-20T02:18:08Z",
+      "side": 1,
+      "message": "computes",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "0a427c4a9921c9257088e07d4660a0f347d8cc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eebf76f9_f39fb53f",
@@ -77,6 +117,30 @@
       "writtenOn": "2022-01-19T22:49:07Z",
       "side": 1,
       "message": "L97 will override this.\nI\u0027d restruct this loop as following to make it clear.\n\n\nfor i, def :\u003d range defs {\n  var buf bytes.BNuffer{}\n  switch bbDef, eqDef :\u003d def.GetBuildbucket(), def.GetEquivalentTo(); {\n  case bbDef \u003d\u003d nil \u0026\u0026 eqDef \u003d\u003d nil:\n     panic(...)\n  case eqDef !\u003d nil:\n      encode(\u0026buf, eqDef)\n  case bbDef !\u003d nil:\n      encode(\u0026buf, bbDef)\n  default:\n      panic(...)\n  }\n  ...",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 49
+      },
+      "revId": "0a427c4a9921c9257088e07d4660a0f347d8cc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4515bff3_f54f28a2",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-20T02:18:08Z",
+      "side": 1,
+      "message": "I think your switch proposal is different in effect, because IIUC the code in this CL first encodes the original def to the buffer, and then, (if there is one) encodes the equivalent definition to the buffer (appending it to the encoding of the original def)\n\nThe proposal above only encodes one of the definitions.",
+      "parentUuid": "6a0f1e83_a62bb414",
       "range": {
         "startLine": 92,
         "startChar": 2,
