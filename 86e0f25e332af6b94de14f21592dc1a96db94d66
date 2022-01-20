@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc87c7d_fffd7916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-20T21:45:45Z",
+      "side": 1,
+      "message": "LGTM\n\nTo check my understanding here:\n\nIs it now generally the responsibility of the caller to call CheckProjectAccess before querying -- except in the case of RecentQueryBuilder. For RecentQueryBuilder, the caller passes a CheckProjectAccess function.",
+      "revId": "86e0f25e332af6b94de14f21592dc1a96db94d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d84365fd_e87cf46f",
