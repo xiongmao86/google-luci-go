@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19223731_c0d098bf",
+        "filename": "resultdb/proto/v1/unique_test_variant.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-20T05:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff74fae_e11715a4",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "2509b480142ba35048b7806f0300fd48c68b11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f5f872a_0151f254",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-20T04:38:50Z",
       "side": 1,
       "message": "Maybe include a brief description of the purpose of this type?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 77
+      },
+      "revId": "2509b480142ba35048b7806f0300fd48c68b11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8b7bb4_c588d25f",
+        "filename": "resultdb/proto/v1/unique_test_variant.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-20T05:06:28Z",
+      "side": 1,
+      "message": "I think `Represents a unique test variant` is its purpose.\n\nAt the moment, it will only be used by the test history view related RPCs.\nBut I don\u0027t think we should mention that here since this type is more general than that.",
+      "parentUuid": "6f5f872a_0151f254",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f4b5f1_c918ddf0",
+        "filename": "resultdb/proto/v1/unique_test_variant.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-20T05:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed11c4b_dd8944c4",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "2509b480142ba35048b7806f0300fd48c68b11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba1aaffd_f8d794d0",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-01-20T04:38:50Z",
       "side": 1,
       "message": "Can you add something like:\n\n\"See the comment on TestResult.variant_hash for full documentation\"\n\nto this comment?",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "2509b480142ba35048b7806f0300fd48c68b11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d229b762_d10503d3",
+        "filename": "resultdb/proto/v1/unique_test_variant.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-20T05:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba1aaffd_f8d794d0",
       "range": {
         "startLine": 34,
         "startChar": 5,
