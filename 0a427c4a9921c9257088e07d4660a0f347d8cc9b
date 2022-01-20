@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de4cbf5a_e8803cd1",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T05:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8f21ad9_0e13b185",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "0a427c4a9921c9257088e07d4660a0f347d8cc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eebf76f9_f39fb53f",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc1320d_1ddc9103",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T05:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eebf76f9_f39fb53f",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "0a427c4a9921c9257088e07d4660a0f347d8cc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25fd91cc_4d27bb0c",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-01-19T22:49:07Z",
       "side": 1,
       "message": "proto.Equal() actually covers all these cases - https://github.com/protocolbuffers/protobuf-go/blob/v1.27.1/proto/equal.go#L32\n```\nres.RetryConfigChanges \u003d !proto.Equal(base.GetRetryConfig(), target.GetRetryConfig())\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "0a427c4a9921c9257088e07d4660a0f347d8cc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91adee0f_829d7a93",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T05:49:03Z",
+      "side": 1,
+      "message": "awesome! thanks for digging into this code.",
+      "parentUuid": "25fd91cc_4d27bb0c",
       "range": {
         "startLine": 64,
         "startChar": 1,
@@ -151,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc16e56_44f657b6",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T05:49:03Z",
+      "side": 1,
+      "message": "Roberto is exactly right here. The formula is `encoded_tryjob_definition \u003d encode($main_buildbucket_definition) + has_equivalent_definition ? encode($equivalent_buildbucket_definition) : \"\".`. I add a comment and hopefully make it clearer.",
+      "parentUuid": "4515bff3_f54f28a2",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 49
+      },
+      "revId": "0a427c4a9921c9257088e07d4660a0f347d8cc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5de9a5f_41c8a934",
@@ -164,6 +260,30 @@
       "writtenOn": "2022-01-19T22:49:07Z",
       "side": 1,
       "message": "nit; computes tryjob requirements",
+      "range": {
+        "startLine": 15,
+        "startChar": 23,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "0a427c4a9921c9257088e07d4660a0f347d8cc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a848243f_ddba9573",
+        "filename": "cv/internal/tryjob/requirement/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T05:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5de9a5f_41c8a934",
       "range": {
         "startLine": 15,
         "startChar": 23,
