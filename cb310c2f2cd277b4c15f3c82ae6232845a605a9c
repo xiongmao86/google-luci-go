@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17f2311_1b68f613",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T06:02:52Z",
+      "side": 1,
+      "message": "nit: ignored and disallowed sounds contradictory to me. If it\u0027s ignored, I expect the request with patchset specified go through but the server won\u0027t honor the provided patchset. So maybe just disallowed since the server will return error if patchset is specified.",
+      "range": {
+        "startLine": 84,
+        "startChar": 48,
+        "endLine": 84,
+        "endChar": 70
+      },
+      "revId": "cb310c2f2cd277b4c15f3c82ae6232845a605a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49ffc1d_39066c38",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T06:02:52Z",
+      "side": 1,
+      "message": "oops.",
+      "revId": "cb310c2f2cd277b4c15f3c82ae6232845a605a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d66a42_2f238d02",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T06:02:52Z",
+      "side": 1,
+      "message": "move it into the next if block since it\u0027s unused if there\u0027s no AdditionalCLIDs specified (which is the majority of the cases)",
+      "revId": "cb310c2f2cd277b4c15f3c82ae6232845a605a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "164b82f0_3bc29b97",
+        "filename": "cv/internal/run/query_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T06:02:52Z",
+      "side": 1,
+      "message": "I think you should also add a test case that filter based on AdditionalCLIDs.",
+      "revId": "cb310c2f2cd277b4c15f3c82ae6232845a605a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

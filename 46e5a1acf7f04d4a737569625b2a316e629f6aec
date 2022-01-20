@@ -375,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f086a59_39a9aea6",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T06:02:52Z",
+      "side": 1,
+      "message": "Refactoring CL: https://crrev.com/c/3402905\n\n\u003e (More thoughts about LoadRuns: Every LoadRuns function requires that a maximum of one checker is given. Perhaps we want to change the signature to just take one checker arg which could be nil? -- Also, what checkers are there besides the permissions check RunReadChecker?)\n\nimo, at callsite `queryBuild.Load(ctx)` is much more readable than `queryBuilder.Load(ctx, nil)` where nil stands for nil checker. It also allow us to chain multiple checker in the future though I can\u0027t answer what additional checker we will need. Maybe everything could just fit into RunReadChecker.",
+      "parentUuid": "bc508791_7b218852",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "46e5a1acf7f04d4a737569625b2a316e629f6aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c80f582_9ff11eae",
