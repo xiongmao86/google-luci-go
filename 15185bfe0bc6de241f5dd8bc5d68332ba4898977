@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83cde898_1fc58d66",
+        "filename": "server/tsmon/middleware.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-20T17:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53fcfe8e_7bf27b64",
+      "range": {
+        "startLine": 409,
+        "startChar": 50,
+        "endLine": 409,
+        "endChar": 51
+      },
+      "revId": "15185bfe0bc6de241f5dd8bc5d68332ba4898977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9e7a332_fc882c77",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-14T07:28:14Z",
       "side": 1,
       "message": "It may look funny that this installs grpcmon into the flush channel.\nThere are some caveats, but I found that it is still useful to see how it performs in normal operations.\n\n(1) While tsmon is failing to call the prodx grpc call, the grpc client metric would be empty. However, if the next flush succeeds within a reasonable time frame, the error count streams will be updated with the accurate timestamp.\n(2) monitor and store don\u0027t share locks. tsmon.state dumps the entire store into proto messages first, and then unlock the store lock before passing the cell copies to monitor.\n(3) the grpc client metrics, flushed by tsmon.flush(), will only include the grpc metrics updated by the previous flush. but that\u0027s not a big deal. If flush happens infrequently, then prodx may reject the previous grpc client metric for prodx. \"Hey, your cells seem too old; rejecting\". Apps running w/ gae-classic and serving low-traffic may suffer from the issue, but but nobody would look at how tsmon.grpc performs on those apps, anyways.",
+      "range": {
+        "startLine": 426,
+        "startChar": 2,
+        "endLine": 426,
+        "endChar": 38
+      },
+      "revId": "15185bfe0bc6de241f5dd8bc5d68332ba4898977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9dabda8_bb8cdd27",
+        "filename": "server/tsmon/middleware.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-20T17:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9e7a332_fc882c77",
       "range": {
         "startLine": 426,
         "startChar": 2,
