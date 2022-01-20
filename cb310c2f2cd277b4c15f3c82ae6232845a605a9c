@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab76a8f_3551dd8c",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T20:36:10Z",
+      "side": 1,
+      "message": "ah crap, I misread this. Somehow I thought err is not returned previously.",
+      "parentUuid": "539e9d43_2ccdb2ff",
+      "revId": "cb310c2f2cd277b4c15f3c82ae6232845a605a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d66a42_2f238d02",

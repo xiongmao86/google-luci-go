@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed8e26e4_d4469191",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T20:36:10Z",
+      "side": 1,
+      "message": "nit: Gerrit CLs.",
+      "range": {
+        "startLine": 82,
+        "startChar": 40,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "87e2e9dca4ac076c6dc1b9dab93efbf5bfe5135a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ac3177_19d90d0e",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T20:36:10Z",
+      "side": 1,
+      "message": "Del. err is always nil at this moment.",
+      "range": {
+        "startLine": 77,
+        "startChar": 109,
+        "endLine": 77,
+        "endChar": 112
+      },
+      "revId": "87e2e9dca4ac076c6dc1b9dab93efbf5bfe5135a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78cff821_d6469815",
+        "filename": "cv/internal/rpc/v0/search_runs_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T20:36:10Z",
+      "side": 1,
+      "message": "nit: const projectName \u003d \"prj\"",
+      "revId": "87e2e9dca4ac076c6dc1b9dab93efbf5bfe5135a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebc41e6_64797d0c",
+        "filename": "cv/internal/run/query_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T20:36:10Z",
+      "side": 1,
+      "message": "thanks for adding these tests, but I prefer to add these test in the refactoring CL as they are more relevant in the refactoring CL: https://crrev.com/c/3402905",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 4
+      },
+      "revId": "87e2e9dca4ac076c6dc1b9dab93efbf5bfe5135a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5148c6cc_43533335",
+        "filename": "cv/internal/run/query_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-20T20:36:10Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "87e2e9dca4ac076c6dc1b9dab93efbf5bfe5135a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
