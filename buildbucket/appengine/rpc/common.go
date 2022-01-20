@@ -322,6 +322,20 @@ func buildIDFromToken(bldTok string) (int64, error) {
 	return body.BuildId, nil
 }
 
+func buildFromToken(ctx context.Context) (*model.Build, error) {
+	bldTok, err := buildToken(ctx)
+	if err != nil {
+		// No build token attached.
+		return nil, nil
+	}
+	pID, err := buildIDFromToken(bldTok)
+	if err != nil {
+		return nil, err
+	}
+
+	return getBuild(ctx, pID)
+}
+
 // validateBuildToken validates the update token from the header.
 func validateBuildToken(ctx context.Context, b *model.Build) error {
 	if b.UpdateToken == "" {
