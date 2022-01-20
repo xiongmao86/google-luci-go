@@ -22,6 +22,30 @@
       },
       "revId": "1fd8cee1906b0a8925f032bf0d97e70fd3f4ab2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b2ba29_a5bc778b",
+        "filename": "cv/internal/run/query_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-20T18:28:12Z",
+      "side": 0,
+      "message": "That makes sense in terms of consistency to me",
+      "parentUuid": "e58ca356_8b5116e5",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 92
+      },
+      "revId": "1fd8cee1906b0a8925f032bf0d97e70fd3f4ab2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

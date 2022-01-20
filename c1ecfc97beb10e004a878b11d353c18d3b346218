@@ -37,6 +37,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e881b841_503aa087",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-20T18:28:12Z",
+      "side": 1,
+      "message": "Possible rephrasing: Return NotFound error in the case of access denied.",
+      "revId": "c1ecfc97beb10e004a878b11d353c18d3b346218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1790217b_fa426895",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-20T18:28:12Z",
+      "side": 1,
+      "message": "Nit: Rationale",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "c1ecfc97beb10e004a878b11d353c18d3b346218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5464fe2_057dc2bc",
         "filename": "cv/internal/run/query.go",
         "patchSetId": 3
@@ -48,6 +88,30 @@
       "writtenOn": "2022-01-20T13:49:05Z",
       "side": 1,
       "message": "after more thinking, I think we shouldn\u0027t have .CheckProjcessAccess embedded into ProjectQueryBuilder:\n\n1) since callers of ProjectQueryBuilder must know the project name already,\ncallers can perform this check itself *before* even constructing ProjectQueryBuilder w/o the indirection of creating new anonymous functions.\n\n2) returning error on lack of access is inconsistent with other Run QueryBuilders (they return []). This is my bad from when I\u0027ve added this ProjectAware stuff.\n\nSo, instead I propose to keep CheckProjectAccess only for the RecentQueryBuilder and just do the CheckProjectAccess before constructing ProjectQueryBuilder in UI/ and API packages.",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 2
+      },
+      "revId": "c1ecfc97beb10e004a878b11d353c18d3b346218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821fb892_226d5f5a",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-20T18:28:12Z",
+      "side": 1,
+      "message": "So are you saying call CheckProjectAccess for RecentQueryBuilder (and CLQueryBuilder) but not for ProjectQueryBuilder?",
+      "parentUuid": "c5464fe2_057dc2bc",
       "range": {
         "startLine": 310,
         "startChar": 0,
