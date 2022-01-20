@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4fb8bee1_4c95b371",
+        "filename": "cv/api/v0/service_runs.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-20T18:18:47Z",
+      "side": 1,
+      "message": "Agreed, Done",
+      "parentUuid": "b17f2311_1b68f613",
+      "range": {
+        "startLine": 84,
+        "startChar": 48,
+        "endLine": 84,
+        "endChar": 70
+      },
+      "revId": "cb310c2f2cd277b4c15f3c82ae6232845a605a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d49ffc1d_39066c38",
         "filename": "cv/internal/rpc/v0/search_runs.go",
         "patchSetId": 10
@@ -59,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "539e9d43_2ccdb2ff",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-20T18:18:47Z",
+      "side": 1,
+      "message": "But looking at this, I can\u0027t remember why I did this. I think in the earlier patchset I had a bunch more stuff here, then I edited it to be the same as it was originally, with this one minor difference. `return err` seems slightly more explicit to me, so I\u0027ll keep it as is",
+      "parentUuid": "8dd87aaa_7f5a839d",
+      "revId": "cb310c2f2cd277b4c15f3c82ae6232845a605a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d66a42_2f238d02",
@@ -76,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56541b4f_7779d8cf",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-20T18:18:47Z",
+      "side": 1,
+      "message": "Done, thanks",
+      "parentUuid": "b3d66a42_2f238d02",
+      "revId": "cb310c2f2cd277b4c15f3c82ae6232845a605a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "164b82f0_3bc29b97",
@@ -89,6 +149,47 @@
       "writtenOn": "2022-01-20T06:02:52Z",
       "side": 1,
       "message": "I think you should also add a test case that filter based on AdditionalCLIDs.",
+      "revId": "cb310c2f2cd277b4c15f3c82ae6232845a605a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e7e11d7_dbb34467",
+        "filename": "cv/internal/run/query_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-20T18:18:47Z",
+      "side": 1,
+      "message": "Again, good idea; done.",
+      "parentUuid": "164b82f0_3bc29b97",
+      "revId": "cb310c2f2cd277b4c15f3c82ae6232845a605a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2bfddeb_1235f761",
+        "filename": "cv/internal/run/query_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-20T18:18:47Z",
+      "side": 1,
+      "message": "Also I didn\u0027t mean to change this; fixed",
+      "range": {
+        "startLine": 123,
+        "startChar": 29,
+        "endLine": 123,
+        "endChar": 46
+      },
       "revId": "cb310c2f2cd277b4c15f3c82ae6232845a605a9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
