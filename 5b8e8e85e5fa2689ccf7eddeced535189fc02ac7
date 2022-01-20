@@ -431,6 +431,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56931b88_c5d4859a",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-20T03:46:47Z",
+      "side": 1,
+      "message": "My idea is roughly to query test results by test_ids, then post process the test results to:\n1. remove the ones with a different variant_hash\n2. group test results into test variants\n\n\nThis idea differs from the current approach at: no need to do 2 separate queries, one for test variants with unexpected results and one for test variants with expected results.",
+      "parentUuid": "de996c1d_db7ac7b6",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "5b8e8e85e5fa2689ccf7eddeced535189fc02ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbb720db_342ab7dc",
         "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
         "patchSetId": 7
