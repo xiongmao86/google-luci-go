@@ -3153,7 +3153,7 @@ type SetReviewRequest struct {
 	// To use this option the caller must have been granted labelAs-NAME
 	// permission for all keys of labels.
 	OnBehalfOf int64 `protobuf:"varint,9,opt,name=on_behalf_of,json=onBehalfOf,proto3" json:"on_behalf_of,omitempty"`
-	// If true, and if the change is work in progress, then start review. It is an
+	// If true, and if the change is not work in progress, then start review. It is an
 	// error for both ready and work_in_progress to be true.
 	Ready bool `protobuf:"varint,10,opt,name=ready,proto3" json:"ready,omitempty"`
 	// If true, mark the change as work in progress. It is an error for both ready

@@ -1001,7 +1001,7 @@ message SetReviewRequest {
   // permission for all keys of labels.
   int64 on_behalf_of = 9;
 
-  // If true, and if the change is work in progress, then start review. It is an
+  // If true, and if the change is not work in progress, then start review. It is an
   // error for both ready and work_in_progress to be true.
   bool ready = 10;
   // If true, mark the change as work in progress. It is an error for both ready
