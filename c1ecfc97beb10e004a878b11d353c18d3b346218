@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a39f03f_95455a25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-20T21:03:01Z",
+      "side": 1,
+      "message": "100% agree.\n\nIf this was C++, I\u0027d implement overloads of LoadRuns, where one could pass various combinations of checkers, but alas for Go I can\u0027t think of anything better 😞",
+      "parentUuid": "c816fc9b_4112665f",
+      "revId": "c1ecfc97beb10e004a878b11d353c18d3b346218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e881b841_503aa087",
@@ -125,6 +143,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "1790217b_fa426895",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "c1ecfc97beb10e004a878b11d353c18d3b346218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff842a4_3454cd3e",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-20T21:03:01Z",
+      "side": 1,
+      "message": "yikes, i have a lot of these typos 😄",
+      "parentUuid": "3a782a1f_c00a90a6",
       "range": {
         "startLine": 81,
         "startChar": 7,

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d84365fd_e87cf46f",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-20T21:03:01Z",
+      "side": 1,
+      "message": "nit: please move L73..L83 check right after here.\n\nIt should apply to the CL search as well (so long as project is specified) for consistency.",
+      "revId": "86e0f25e332af6b94de14f21592dc1a96db94d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2baee794_b0157f0d",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-20T21:03:01Z",
+      "side": 1,
+      "message": "nit: can you add a comment to the https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/acls/project.go;l\u003d30;drc\u003d2058e8a973be87a5a549e0d24f5c212ea7c85013\n\nthat non-existing and disabled projects are treated as no access, too?\n\nIt may be worth stating this on L141 here as well.\n\n\nBtw, another future idea: maybe instead of a boolean, CheckProjectAccess should return an enum of:\n UNKNOWN\n ALLOWED\n DENIED_OR_NOT_EXISTS\ns.t. at call sites like here explicitly specify\n\nswitch a, err :\u003d acls.CheckProjectAccess(ctx, project); {\ncase err!\u003dnil:\n...\ncase a \u003d\u003d acl.DENIED_OR_NOT_EXISTS:\n}",
+      "range": {
+        "startLine": 137,
+        "startChar": 25,
+        "endLine": 137,
+        "endChar": 43
+      },
+      "revId": "86e0f25e332af6b94de14f21592dc1a96db94d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
