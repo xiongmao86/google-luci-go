@@ -213,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e727ad68_d1c52206",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-01-20T01:25:42Z",
+      "side": 1,
+      "message": "\u003e Spanner borks at any comments in the file, so we have to delete those line by line before it will accept the Schema.\n\nOkay great, this addresses my concerns. I don\u0027t mind a bit of extra work when deploying databases, as long as the obvious way of doing so doesn\u0027t silently create a database with the wrong schema.\n\nThe only extra suggestion I\u0027d make is perhaps to add very clear instructions at the top of the comment, directed at someone who\u0027s just received the error and is trying to make it go away. Something like: \"If you\u0027re applying this schema, then uncomment the last comment, and delete the rest.\". Then the explanation about the emulator and why this is necessary.",
+      "parentUuid": "6b6a3eb2_36c57565",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 71
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2712f5bc_acbdf67f",
@@ -250,6 +274,30 @@
       "side": 1,
       "message": "We need to remove the duplicates though. If we do it in the loop above, we would need a set.\nThen we will need to convert it into a list for the spanner.KeySetFromKeys() call anyway.",
       "parentUuid": "2712f5bc_acbdf67f",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "3a611fa7a81b08bb00e1327437306740c3f9f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb5598c_83f9ba01",
+        "filename": "resultdb/internal/uniquetestvariants/uniquetestvariants.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-01-20T01:25:42Z",
+      "side": 1,
+      "message": "Oh okay, fair enough. I didn\u0027t realise we wanted to de-duplicate.",
+      "parentUuid": "a55de0e8_f63249ea",
       "range": {
         "startLine": 76,
         "startChar": 1,
