@@ -71,7 +71,22 @@ func (s *RunsServer) SearchRuns(ctx context.Context, req *apiv0pb.SearchRunsRequ
 
 	qb := run.ProjectQueryBuilder{
 		Project: req.Predicate.GetProject(),
-		Limit:   limit,
+		CheckProjectAccess: func(ctx context.Context, proj string) (bool, error) {
+			switch ok, err := acls.CheckProjectAccess(ctx, proj); {
+			case err != nil:
+				return false, err
+			case !ok:
+				// model access denied as NotFound error
+				//
+				// Rational: the caller shouldn't be able to distinguish between
+				// project not existing and not having access to the project, because
+				// it may leak the existence of the project.
+				return false, appstatus.Errorf(codes.NotFound, "Project %q not found", proj)
+			default:
+				return true, nil
+			}
+		},
+		Limit: limit,
 	}.PageToken(pt)
 
 	runs, nextPageToken, err := qb.LoadRuns(ctx, acls.NewRunReadChecker())

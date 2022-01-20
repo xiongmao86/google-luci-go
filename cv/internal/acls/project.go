@@ -17,10 +17,6 @@ package acls
 import (
 	"context"
 
-	"google.golang.org/grpc/codes"
-
-	"go.chromium.org/luci/grpc/appstatus"
-
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 )
 
@@ -47,25 +43,4 @@ func CheckProjectAccess(ctx context.Context, project string) (bool, error) {
 
 	// Default to no access.
 	return false, nil
-}
-
-// projectNotFoundMsg is used as textual reason for gRPC NotFound code.
-//
-// Rational: the caller shouldn't be able to distinguish between project not
-// existing and not having access to the project, because it may leak the
-// existence of the project.
-const projectNotFoundMsg = "Project not found"
-
-// grpcProjectAccess checks if user has access to the project.
-//
-// Returns nil if so or an appstatus-tagged error if not.
-func grpcCheckProjectAccess(ctx context.Context, project string) error {
-	switch yes, err := CheckProjectAccess(ctx, project); {
-	case err != nil:
-		return err
-	case yes:
-		return nil
-	default:
-		return appstatus.Error(codes.NotFound, projectNotFoundMsg)
-	}
 }
