@@ -16,6 +16,149 @@
       "message": "PTAL",
       "revId": "c1ecfc97beb10e004a878b11d353c18d3b346218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8efdd9d_772aff15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-20T13:49:05Z",
+      "side": 1,
+      "message": "This is great, but I think we should remove even more 😄\nSee my thought evolution by following comments on L403 (test), L138 (ui), and final idea on L317 in query.go.",
+      "revId": "c1ecfc97beb10e004a878b11d353c18d3b346218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5464fe2_057dc2bc",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-20T13:49:05Z",
+      "side": 1,
+      "message": "after more thinking, I think we shouldn\u0027t have .CheckProjcessAccess embedded into ProjectQueryBuilder:\n\n1) since callers of ProjectQueryBuilder must know the project name already,\ncallers can perform this check itself *before* even constructing ProjectQueryBuilder w/o the indirection of creating new anonymous functions.\n\n2) returning error on lack of access is inconsistent with other Run QueryBuilders (they return []). This is my bad from when I\u0027ve added this ProjectAware stuff.\n\nSo, instead I propose to keep CheckProjectAccess only for the RecentQueryBuilder and just do the CheckProjectAccess before constructing ProjectQueryBuilder in UI/ and API packages.",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 2
+      },
+      "revId": "c1ecfc97beb10e004a878b11d353c18d3b346218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e9023b_eca856d5",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-20T13:49:05Z",
+      "side": 1,
+      "message": "nit: del 1 line",
+      "revId": "c1ecfc97beb10e004a878b11d353c18d3b346218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf2629f_052e9aee",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-20T13:49:05Z",
+      "side": 1,
+      "message": "w/o even querying.",
+      "range": {
+        "startLine": 385,
+        "startChar": 31,
+        "endLine": 385,
+        "endChar": 32
+      },
+      "revId": "c1ecfc97beb10e004a878b11d353c18d3b346218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e8e360_4d0ac459",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-20T13:49:05Z",
+      "side": 1,
+      "message": "I know what you mean, but I think this is a misleading comment.\nThis doesn\u0027t grant user any access,  it merely doesn\u0027t restrict search space, ie searches across all projects.\n\nSo maybe \"if not provided, search is done across all projects\"",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 73
+      },
+      "revId": "c1ecfc97beb10e004a878b11d353c18d3b346218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04c524b_68159c8c",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-20T13:49:05Z",
+      "side": 1,
+      "message": "nit",
+      "revId": "c1ecfc97beb10e004a878b11d353c18d3b346218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c597ab3f_9605e816",
+        "filename": "cv/internal/userhtml/recent_runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-20T13:49:05Z",
+      "side": 1,
+      "message": "(cont. earlier point) I think it\u0027d be clearer to just move this func body to into L135..136.",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 138,
+        "endChar": 21
+      },
+      "revId": "c1ecfc97beb10e004a878b11d353c18d3b346218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

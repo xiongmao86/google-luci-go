@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58ca356_8b5116e5",
+        "filename": "cv/internal/run/query_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-20T13:49:05Z",
+      "side": 0,
+      "message": "when I saw this test which I wrote, I found it surprising.\n\n(With hindsight) I think it\u0027d be cleaner for code in these **search** query builders should never return errors due to access restriction, they should just return [] and reserve errors for 2 cases:\n * propagating datastore errors\n * propagating accessCheck *errors*\nand panic in case of invalid use.\n\nThen, high-level callers can do pre-checks to emit specific errors (e.g. CL doesn\u0027t exist, or Project doesn\u0027t exist) if needed. Hence, I\u0027ve left a comment for removing CheckProjectAccess from ProjectQueryBuilder.\n\nWDYT?",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 92
+      },
+      "revId": "1fd8cee1906b0a8925f032bf0d97e70fd3f4ab2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
