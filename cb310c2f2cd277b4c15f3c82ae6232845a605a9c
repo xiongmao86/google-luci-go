@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd87aaa_7f5a839d",
+        "filename": "cv/internal/rpc/v0/search_runs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2022-01-20T13:13:34Z",
+      "side": 1,
+      "message": "why oops? I\u0027ts exactly the same as just \"return\"",
+      "parentUuid": "d49ffc1d_39066c38",
+      "revId": "cb310c2f2cd277b4c15f3c82ae6232845a605a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d66a42_2f238d02",
