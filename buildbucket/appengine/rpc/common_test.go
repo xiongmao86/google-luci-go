@@ -16,12 +16,14 @@ package rpc
 
 import (
 	"context"
+	"encoding/base64"
 	"fmt"
 	"strings"
 	"testing"
 	"time"
 
 	storagepb "google.golang.org/genproto/googleapis/cloud/bigquery/storage/v1beta2"
+	"google.golang.org/protobuf/proto"
 
 	// TODO(crbug/1242998): Remove once safe get becomes datastore default.
 	_ "go.chromium.org/luci/gae/service/datastore/crbug1242998safeget"
@@ -296,6 +298,59 @@ func TestValidateBuildToken(t *testing.T) {
 			Convey("if missing", func() {
 				b.UpdateToken = tk1
 				So(validateBuildToken(ctx, b), ShouldNotBeNil)
+			})
+		})
+	})
+}
+
+func TestBuildIDFromToken(t *testing.T) {
+	t.Parallel()
+
+	Convey("buildIDFromToken", t, func() {
+		tkBody := &pb.TokenBody{
+			BuildId: 1,
+			State:   []byte("random"),
+		}
+		tkBytes, err := proto.Marshal(tkBody)
+		So(err, ShouldBeNil)
+
+		Convey("Works", func() {
+			tkEnvelop := &pb.TokenEnvelope{
+				Version: 0,
+				Payload: tkBytes,
+			}
+			tkeBytes, err := proto.Marshal(tkEnvelop)
+			So(err, ShouldBeNil)
+			tk := base64.RawURLEncoding.EncodeToString(tkeBytes)
+			bID, err := buildIDFromToken(tk)
+			So(err, ShouldBeNil)
+			So(bID, ShouldEqual, 1)
+		})
+
+		Convey("Fails", func() {
+			Convey("token too long", func() {
+				tk := strings.Repeat("super long", 100)
+				bID, err := buildIDFromToken(tk)
+				So(err, ShouldErrLike, fmt.Sprintf("build token %s is too long", tk))
+				So(bID, ShouldEqual, 0)
+			})
+			Convey("fail unmarshalling", func() {
+				bID, err := buildIDFromToken("tk")
+				So(err, ShouldErrLike, "error unmarshalling token")
+				So(bID, ShouldEqual, 0)
+			})
+
+			Convey("unsupported version", func() {
+				tkEnvelop := &pb.TokenEnvelope{
+					Version: 1,
+					Payload: tkBytes,
+				}
+				tkeBytes, err := proto.Marshal(tkEnvelop)
+				So(err, ShouldBeNil)
+				tk := base64.RawURLEncoding.EncodeToString(tkeBytes)
+				bID, err := buildIDFromToken(tk)
+				So(err, ShouldErrLike, "token with version 1 is not supported")
+				So(bID, ShouldEqual, 0)
 			})
 		})
 	})
