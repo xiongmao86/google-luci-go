@@ -74,6 +74,10 @@ var (
 	gerritCLRegex      = regexp.MustCompile(`^patch/gerrit/([^/]+)/(\d+)/(\d+)$`)
 )
 
+var legacyTokTag = errors.BoolTag{
+	Key: errors.NewTagKey("token is in legacy format"),
+}
+
 func init() {
 	bqlog.RegisterSink(bqlog.Sink{
 		Prototype: &pb.PRPCRequestLog{},
