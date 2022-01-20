@@ -65,5 +65,5 @@ func (*Builds) CancelBuild(ctx context.Context, req *pb.CancelBuildRequest) (*pb
 		return bld.ToProto(ctx, m)
 	}
 
-	return cancel.CancelBuild(ctx, req.Id, m, req.SummaryMarkdown)
+	return cancel.Do(ctx, req.Id, m, req.SummaryMarkdown)
 }

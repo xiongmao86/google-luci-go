@@ -16,14 +16,17 @@ package cancel
 
 import (
 	"context"
+	"fmt"
 	"time"
 
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/notify"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
@@ -34,8 +37,17 @@ import (
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
-// CancelBuild cancels a build.
-func CancelBuild(ctx context.Context, bID int64, m *model.BuildMask, summary string) (*pb.Build, error) {
+func init() {
+	tasks.CancelBuildTask.AttachHandler(func(ctx context.Context, payload proto.Message) error {
+		t := payload.(*taskdefs.CancelBuildTask)
+		summary := "canceled because the parent is canceled"
+		_, err := Do(ctx, t.BuildId, model.DefaultBuildMask, summary)
+		return err
+	})
+}
+
+// Do cancels a build.
+func Do(ctx context.Context, bID int64, m *model.BuildMask, summary string) (*pb.Build, error) {
 	bld := &model.Build{ID: bID}
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		inf := &model.BuildInfra{Build: datastore.KeyForObj(ctx, bld)}
@@ -115,5 +127,45 @@ func CancelBuild(ctx context.Context, bID int64, m *model.BuildMask, summary str
 		return nil, err
 	}
 
+	// Look for the build's children to cancel.
+	children, err := childrenToCancel(ctx, bID)
+	if err != nil {
+		// No need to fail canceling the main build, because we can still cancel
+		// children when bbagent tries to update them.
+		return bld.ToProto(ctx, m)
+	}
+	for _, child := range children {
+		// Errors when schedule CancelBuildTask for children are ignored.
+		schedule(ctx, child)
+	}
+
 	return bld.ToProto(ctx, m)
+}
+
+//childrenToCancel returns the child build ids that should be canceled with
+// the parent.
+func childrenToCancel(ctx context.Context, bID int64) (children []int64, err error) {
+	q := datastore.NewQuery(model.BuildKind).Eq("parent_id", bID)
+	err = datastore.Run(ctx, q, func(bld *model.Build) error {
+		switch {
+		case protoutil.IsEnded(bld.Proto.Status):
+			return nil
+		case bld.Proto.CanOutliveParent:
+			return nil
+		default:
+			children = append(children, bld.ID)
+			return nil
+		}
+	})
+	return
+}
+
+// schedule enqueues a CancelBuildTask.
+func schedule(ctx context.Context, bID int64) error {
+	return tq.AddTask(ctx, &tq.Task{
+		Title: fmt.Sprintf("cancel-%d", bID),
+		Payload: &taskdefs.CancelBuildTask{
+			BuildId: bID,
+		},
+	})
 }
