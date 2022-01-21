@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd67983d_4b046e42",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-21T20:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5b7def9_a11c8c62",
+      "range": {
+        "startLine": 36,
+        "startChar": 56,
+        "endLine": 36,
+        "endChar": 61
+      },
+      "revId": "8fb5249b88a8cfe19a33da400f3cf632a68b487f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c466fe_90624e11",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-21T20:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abf8c5d7_e518f389",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "8fb5249b88a8cfe19a33da400f3cf632a68b487f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6a955ad_0849c975",
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bd45b9_82bcd627",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-21T20:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6a955ad_0849c975",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "8fb5249b88a8cfe19a33da400f3cf632a68b487f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73aa1b0a_6046057f",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-01-21T18:32:57Z",
       "side": 1,
       "message": "This will insert \"\\n\", and len(description) can actually be \u003e fieldDescriptionMaxLength.\n\nIMHO, I wouldn\u0027t mind doing this in a naive way. I think this tool is be executed by engineers manually.\n\n// at L194,\ndescription - strings.TrimSpace(description)\nif len(description) \u003e fieldDescriptionMaxLength {\n  description \u003d description[:fieldDescriptionMaxLenght]\n}",
+      "range": {
+        "startLine": 193,
+        "startChar": 15,
+        "endLine": 193,
+        "endChar": 48
+      },
+      "revId": "8fb5249b88a8cfe19a33da400f3cf632a68b487f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e366df22_5f2bca23",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-21T20:45:06Z",
+      "side": 1,
+      "message": "Fixed the missing counts of \"\\n\"s.\n\nFor your suggestion, I prefer to truncate the description at a line break.",
+      "parentUuid": "73aa1b0a_6046057f",
       "range": {
         "startLine": 193,
         "startChar": 15,
