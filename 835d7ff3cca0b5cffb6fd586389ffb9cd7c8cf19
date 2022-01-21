@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c640f25_8e53a322",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-21T22:11:17Z",
+      "side": 1,
+      "message": "nit: move to the next line as it is exceeding 80 characters.",
+      "range": {
+        "startLine": 1004,
+        "startChar": 79,
+        "endLine": 1004,
+        "endChar": 84
+      },
+      "revId": "835d7ff3cca0b5cffb6fd586389ffb9cd7c8cf19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
