@@ -22,6 +22,30 @@
       },
       "revId": "4bf8b536305d4b0bf5d92e201f7086f0fb8cf2b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db315b1c_af0ca5d5",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-21T22:17:53Z",
+      "side": 1,
+      "message": "Done. Although I don\u0027t think it really matters much: there should be at most one empty line at the end.",
+      "parentUuid": "d2322277_06b806d2",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 200,
+        "endChar": 2
+      },
+      "revId": "4bf8b536305d4b0bf5d92e201f7086f0fb8cf2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
