@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2322277_06b806d2",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-21T21:14:26Z",
+      "side": 1,
+      "message": "I\u0027d move this block to L202, in case the description was cut after a series of empty lines.\n\n```\ndescription \u003d strings.TrimSpace(description)\nif end \u003c len(lines) {\n    description +\u003d \"\\n\" + truncMsg\n}\n```",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 200,
+        "endChar": 2
+      },
+      "revId": "4bf8b536305d4b0bf5d92e201f7086f0fb8cf2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
