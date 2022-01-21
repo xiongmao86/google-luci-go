@@ -22,6 +22,29 @@
       },
       "revId": "835d7ff3cca0b5cffb6fd586389ffb9cd7c8cf19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f187bcc_6b4b90b1",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-21T22:22:47Z",
+      "side": 1,
+      "message": "I\u0027d remove.\n\nIIUC,\n`ready` solely tells whether the review should start\".\n\"work_in_progress \u003d\u003d false\" is just a precondition for it.\nAlso, the next sentence states the condition.\n\ni.e.,\n// If true, start review on the CL.\n// It is an error for both ready and work_in_progress to be true.",
+      "range": {
+        "startLine": 1004,
+        "startChar": 12,
+        "endLine": 1004,
+        "endChar": 57
+      },
+      "revId": "835d7ff3cca0b5cffb6fd586389ffb9cd7c8cf19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
