@@ -33,6 +33,9 @@ import (
 	"go.chromium.org/luci/common/proto/google/descutil"
 )
 
+// As of Jan 20, 2022, the maximum length of a BigQuery field is 1024 characters.
+const fieldDescriptionMaxlength = 1024
+
 // SourceCodeInfoMap maps descriptor proto messages to source code info,
 // if available.
 // See also descutil.IndexSourceCodeInfo.
@@ -156,6 +159,7 @@ func (c *SchemaConverter) description(file *descriptorpb.FileDescriptorProto, pt
 	// Trim leading whitespace.
 	lines := strings.Split(description, "\n")
 	trimSize := -1
+	totalSize := 0
 	for _, l := range lines {
 		if len(strings.TrimSpace(l)) == 0 {
 			// skip empty lines
@@ -173,13 +177,15 @@ func (c *SchemaConverter) description(file *descriptorpb.FileDescriptorProto, pt
 			trimSize = space
 		}
 	}
-	if trimSize > 0 {
-		for i := range lines {
-			if len(lines[i]) >= trimSize {
-				lines[i] = lines[i][trimSize:]
-			}
+	for i := range lines {
+		if trimSize > 0 && len(lines[i]) >= trimSize {
+			lines[i] = lines[i][trimSize:]
 		}
-		description = strings.Join(lines, "\n")
+		if totalSize + len(lines[i]) > fieldDescriptionMaxlength {
+			// description is too long, discard the rest of it.
+			description = strings.Join(lines[0: i], "\n")
+			break
+		}
 	}
 	description = strings.TrimSpace(description)
 
