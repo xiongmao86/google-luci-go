@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "713fa061_dbe8310f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-22T05:16:14Z",
+      "side": 1,
+      "message": "Ah I didn\u0027t realize this was a rewrite of an existing metric, sorry.",
+      "parentUuid": "8d2061ba_c9694871",
+      "revId": "7c1c9d53797c7a5dc7a932fd752eccc09e9e284d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d97092a_19dc839d",
@@ -178,6 +196,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd65d835_1743e8d9",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-22T05:16:14Z",
+      "side": 1,
+      "message": "FYI I think the index CL needs to be updated as well.",
+      "parentUuid": "435df9dd_dd338d2d",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 30
+      },
+      "revId": "7c1c9d53797c7a5dc7a932fd752eccc09e9e284d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40acf695_3c6b5cec",
@@ -215,6 +257,30 @@
       "side": 1,
       "message": "Here failures refers to non-successful terminal build status. That said, it can be confusing because there is one of the status code is called \"FAILURE\". Is it the confusing part?\n\nI think many LUCI users call failures, infra_failures, and canceled builds as build failures. I\u0027m happy to rename the Go-lang var to ConsecutiveNonSuccesfulBuildCount, but the name may be too verbose to be used as the metric path.",
       "parentUuid": "40acf695_3c6b5cec",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 100
+      },
+      "revId": "7c1c9d53797c7a5dc7a932fd752eccc09e9e284d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b93afc_cdd5f794",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-22T05:16:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "65f3a848_448e7a9e",
       "range": {
         "startLine": 289,
         "startChar": 0,

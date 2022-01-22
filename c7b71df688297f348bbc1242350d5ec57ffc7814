@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c939ce_7b57be59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-22T05:16:14Z",
+      "side": 1,
+      "message": "I don\u0027t have further comments. Though I\u0027m curious on what do others think about using tags vs. builderId here.",
+      "revId": "c7b71df688297f348bbc1242350d5ec57ffc7814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
