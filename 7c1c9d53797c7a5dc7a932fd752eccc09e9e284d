@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b32555_082ac046",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-22T01:14:54Z",
+      "side": 1,
+      "message": "Could you please tell me the purpose of this metric? I think it\u0027s easier to get the data using BQ.",
+      "revId": "7c1c9d53797c7a5dc7a932fd752eccc09e9e284d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d97092a_19dc839d",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-22T01:14:54Z",
+      "side": 1,
+      "message": "Why not use BuilderID?",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 33
+      },
+      "revId": "7c1c9d53797c7a5dc7a932fd752eccc09e9e284d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ec9b66_b13580c6",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-22T01:14:54Z",
+      "side": 1,
+      "message": "Should this be desc?",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 30
+      },
+      "revId": "7c1c9d53797c7a5dc7a932fd752eccc09e9e284d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40acf695_3c6b5cec",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-22T01:14:54Z",
+      "side": 1,
+      "message": "I feel \"Consecutive\" here is a bit confusing. Because all these statuses can be mixed, so each of the count is not for \"consecutive\" failures.",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 100
+      },
+      "revId": "7c1c9d53797c7a5dc7a932fd752eccc09e9e284d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
