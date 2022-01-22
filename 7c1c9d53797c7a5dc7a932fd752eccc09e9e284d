@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f19a61d5_226f9645",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-22T04:18:15Z",
+      "side": 1,
+      "message": "BuilderID was added in crrev.com/c/934863 for V2 protobuf in Feb 2018, and\nThe metric logic, querying data w/ builderID from tags, were added in crrev.com/c/1041846 in May 2018. (and the indexes were added)\n\nI guess BuilderID was (and may be still not available) in V1 builds, and perhaps, V1 APIs were actively used in 2018. I\u0027d like to keep this query using tags for builder ID, because all other metric queries also use tags:builder.\n\nThat said, I am interested in further investigation. If it turns out that we can safely replace tags:builder by BuilderID, then we can rewrite the following indices to be much smaller in size. They are 10 times bigger than any others.\nhttps://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/index.yaml;l\u003d56-74",
+      "parentUuid": "ba6de6a5_06c9212a",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 33
+      },
+      "revId": "7c1c9d53797c7a5dc7a932fd752eccc09e9e284d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26ec9b66_b13580c6",
         "filename": "buildbucket/appengine/internal/metrics/builder.go",
         "patchSetId": 3
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "You are right 😄 I will update unit tests to catch this as well.",
       "parentUuid": "26ec9b66_b13580c6",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 30
+      },
+      "revId": "7c1c9d53797c7a5dc7a932fd752eccc09e9e284d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "435df9dd_dd338d2d",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-22T04:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89464c1a_037bf20c",
       "range": {
         "startLine": 259,
         "startChar": 2,
