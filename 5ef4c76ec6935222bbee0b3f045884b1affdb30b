@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a67eb9_74e3b9f1",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-22T07:12:55Z",
+      "side": 1,
+      "message": "Should have comment, e.g. \"Sanity length limitation for build tokens to allow us to quickly reject potentially abusive inputs.\"",
+      "revId": "5ef4c76ec6935222bbee0b3f045884b1affdb30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02449535_6da5a5a1",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-22T07:12:55Z",
+      "side": 1,
+      "message": "why pull this out of validateBuildToken?",
+      "revId": "5ef4c76ec6935222bbee0b3f045884b1affdb30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b955cfb6_c18c6fad",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-22T07:12:55Z",
+      "side": 1,
+      "message": "can this return the TokenEnvelope in addition to the error?\n\nMaybe also pass the token-type enum here too, to assert that?",
+      "revId": "5ef4c76ec6935222bbee0b3f045884b1affdb30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
