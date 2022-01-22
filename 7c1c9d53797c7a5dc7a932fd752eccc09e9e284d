@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2061ba_c9694871",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-22T02:34:21Z",
+      "side": 1,
+      "message": "crbug.com/1162958\nhttp://shortn/_vxiVxWGXoS\n\n\u003e\u003e I think it\u0027s easier to get the data using BQ.\nI believe that both of the BQ and this DS query would be similar in query complexity. That said, it would be quite hard to write a BQ that computes a time series of consecutive failure counts for a given time period.\n\nA cron could run a BQ to compute the counts for now, and store the computed counts in a separate table w/ the timestamp, but monarch can do better for such a job.",
+      "parentUuid": "35b32555_082ac046",
+      "revId": "7c1c9d53797c7a5dc7a932fd752eccc09e9e284d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d97092a_19dc839d",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-22T01:14:54Z",
       "side": 1,
       "message": "Why not use BuilderID?",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 33
+      },
+      "revId": "7c1c9d53797c7a5dc7a932fd752eccc09e9e284d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba6de6a5_06c9212a",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-22T02:34:21Z",
+      "side": 1,
+      "message": "That\u0027s a good question! This query is originated from PyBB, and it\u0027s possibly because of a historical reason for V1 builds.\n\nI will trace back commit history.",
+      "parentUuid": "2d97092a_19dc839d",
       "range": {
         "startLine": 257,
         "startChar": 0,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89464c1a_037bf20c",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-22T02:34:21Z",
+      "side": 1,
+      "message": "You are right 😄 I will update unit tests to catch this as well.",
+      "parentUuid": "26ec9b66_b13580c6",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 30
+      },
+      "revId": "7c1c9d53797c7a5dc7a932fd752eccc09e9e284d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40acf695_3c6b5cec",
         "filename": "buildbucket/appengine/internal/metrics/builder.go",
         "patchSetId": 3
@@ -77,6 +143,30 @@
       "writtenOn": "2022-01-22T01:14:54Z",
       "side": 1,
       "message": "I feel \"Consecutive\" here is a bit confusing. Because all these statuses can be mixed, so each of the count is not for \"consecutive\" failures.",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 100
+      },
+      "revId": "7c1c9d53797c7a5dc7a932fd752eccc09e9e284d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f3a848_448e7a9e",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-22T02:34:21Z",
+      "side": 1,
+      "message": "Here failures refers to non-successful terminal build status. That said, it can be confusing because there is one of the status code is called \"FAILURE\". Is it the confusing part?\n\nI think many LUCI users call failures, infra_failures, and canceled builds as build failures. I\u0027m happy to rename the Go-lang var to ConsecutiveNonSuccesfulBuildCount, but the name may be too verbose to be used as the metric path.",
+      "parentUuid": "40acf695_3c6b5cec",
       "range": {
         "startLine": 289,
         "startChar": 0,
