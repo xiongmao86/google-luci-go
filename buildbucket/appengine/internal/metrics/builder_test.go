@@ -69,127 +69,194 @@ func TestReportBuilderMetrics(t *testing.T) {
 				&model.BuilderStat{ID: prj + ":" + bkt + ":" + builder},
 			)
 		}
-		deleteBuilder := func(builder string) error {
+		/*deleteBuilder := func(builder string) error {
 			return datastore.Delete(
 				ctx,
 				&model.Bucket{Parent: model.ProjectKey(ctx, prj), ID: bkt},
 				&model.Builder{Parent: model.BucketKey(ctx, prj, bkt), ID: builder},
 				&model.BuilderStat{ID: prj + ":" + bkt + ":" + builder},
 			)
-		}
-
-		Convey("report v2.BuilderPresence", func() {
-			So(createBuilder("b1"), ShouldBeNil)
-			So(createBuilder("b2"), ShouldBeNil)
-			So(ReportBuilderMetrics(ctx), ShouldBeNil)
-			So(store.Get(target("b1"), V2.BuilderPresence, time.Time{}, nil), ShouldEqual, true)
-			So(store.Get(target("b2"), V2.BuilderPresence, time.Time{}, nil), ShouldEqual, true)
-			So(store.Get(target("b3"), V2.BuilderPresence, time.Time{}, nil), ShouldBeNil)
-
-			Convey("w/o removed builder", func() {
-				So(deleteBuilder("b1"), ShouldBeNil)
+		}*/
+		/*
+			Convey("report v2.BuilderPresence", func() {
+				So(createBuilder("b1"), ShouldBeNil)
+				So(createBuilder("b2"), ShouldBeNil)
 				So(ReportBuilderMetrics(ctx), ShouldBeNil)
-				So(store.Get(target("b1"), V2.BuilderPresence, time.Time{}, nil), ShouldBeNil)
+				So(store.Get(target("b1"), V2.BuilderPresence, time.Time{}, nil), ShouldEqual, true)
 				So(store.Get(target("b2"), V2.BuilderPresence, time.Time{}, nil), ShouldEqual, true)
+				So(store.Get(target("b3"), V2.BuilderPresence, time.Time{}, nil), ShouldBeNil)
+
+				Convey("w/o removed builder", func() {
+					So(deleteBuilder("b1"), ShouldBeNil)
+					So(ReportBuilderMetrics(ctx), ShouldBeNil)
+					So(store.Get(target("b1"), V2.BuilderPresence, time.Time{}, nil), ShouldBeNil)
+					So(store.Get(target("b2"), V2.BuilderPresence, time.Time{}, nil), ShouldEqual, true)
+				})
+
+				Convey("w/o inactive builder", func() {
+					// Let's pretend that b1 was inactive for 4 weeks, and
+					// got unregistered from the BuilderStat.
+					So(datastore.Delete(ctx, &model.BuilderStat{ID: prj + ":" + bkt + ":b1"}), ShouldBeNil)
+					So(ReportBuilderMetrics(ctx), ShouldBeNil)
+					// b1 should no longer be reported in the presence metric.
+					So(store.Get(target("b1"), V2.BuilderPresence, time.Time{}, nil), ShouldBeNil)
+					So(store.Get(target("b2"), V2.BuilderPresence, time.Time{}, nil), ShouldEqual, true)
+				})
 			})
 
-			Convey("w/o inactive builder", func() {
-				// Let's pretend that b1 was inactive for 4 weeks, and
-				// got unregistered from the BuilderStat.
-				So(datastore.Delete(ctx, &model.BuilderStat{ID: prj + ":" + bkt + ":b1"}), ShouldBeNil)
-				So(ReportBuilderMetrics(ctx), ShouldBeNil)
-				// b1 should no longer be reported in the presence metric.
-				So(store.Get(target("b1"), V2.BuilderPresence, time.Time{}, nil), ShouldBeNil)
-				So(store.Get(target("b2"), V2.BuilderPresence, time.Time{}, nil), ShouldEqual, true)
-			})
-		})
+			Convey("report MaxAgeScheduled", func() {
+				So(createBuilder("b1"), ShouldBeNil)
+				builderID := &pb.BuilderID{
+					Project: prj,
+					Bucket:  bkt,
+					Builder: "b1",
+				}
+				builds := []*model.Build{
+					{
+						Proto: &pb.Build{Id: 1, Builder: builderID, Status: pb.Status_SCHEDULED},
+						Tags:  []string{"builder:b1"},
+					},
+					{
+						Proto: &pb.Build{Id: 2, Builder: builderID, Status: pb.Status_SCHEDULED},
+						Tags:  []string{"builder:b1"},
+					},
+				}
+				builds[0].NeverLeased = true
+				builds[1].NeverLeased = false
+				now := clock.Now()
 
-		Convey("report MaxAgeScheduled", func() {
+				Convey("never_leased_age >= leased_age", func() {
+					builds[0].Proto.CreateTime = timestamppb.New(now.Add(-2 * time.Hour))
+					builds[1].Proto.CreateTime = timestamppb.New(now.Add(-1 * time.Hour))
+					So(datastore.Put(ctx, builds[0], builds[1]), ShouldBeNil)
+					So(ReportBuilderMetrics(ctx), ShouldBeNil)
+
+					age := (2 * time.Hour).Seconds()
+
+					Convey("v1", func() {
+						// the ages should be the same.
+						fields := []interface{}{bkt, "b1", true}
+						So(store.Get(ctx, V1.MaxAgeScheduled, time.Time{}, fields), ShouldEqual, age)
+						fields = []interface{}{bkt, "b1", false}
+						So(store.Get(ctx, V1.MaxAgeScheduled, time.Time{}, fields), ShouldEqual, age)
+					})
+
+					Convey("v2", func() {
+						So(store.Get(target("b1"), V2.MaxAgeScheduled, time.Time{}, nil), ShouldEqual, age)
+					})
+				})
+
+				Convey("v1: never_leased_age < leased_age", func() {
+					builds[0].Proto.CreateTime = timestamppb.New(now.Add(-1 * time.Hour))
+					builds[1].Proto.CreateTime = timestamppb.New(now.Add(-2 * time.Hour))
+					So(datastore.Put(ctx, builds[0], builds[1]), ShouldBeNil)
+					So(ReportBuilderMetrics(ctx), ShouldBeNil)
+
+					age := time.Hour.Seconds()
+
+					Convey("v1", func() {
+						// the ages should be different.
+						fields := []interface{}{bkt, "b1", true}
+						So(store.Get(ctx, V1.MaxAgeScheduled, time.Time{}, fields), ShouldEqual, age)
+						fields = []interface{}{bkt, "b1", false}
+						So(store.Get(ctx, V1.MaxAgeScheduled, time.Time{}, fields), ShouldEqual, 2*age)
+					})
+
+					Convey("v2", func() {
+						So(store.Get(target("b1"), V2.MaxAgeScheduled, time.Time{}, nil), ShouldEqual, 2*age)
+					})
+				})
+
+				Convey("w/ swarming config in bucket", func() {
+					So(datastore.Put(ctx, &model.Bucket{
+						Parent: model.ProjectKey(ctx, prj), ID: bkt,
+						Proto: &pb.Bucket{Swarming: &pb.Swarming{}},
+					}), ShouldBeNil)
+					So(datastore.Put(ctx, builds[0], builds[1]), ShouldBeNil)
+					So(ReportBuilderMetrics(ctx), ShouldBeNil)
+
+					Convey("v1", func() {
+						// Data should have been reported with "luci.$project.$bucket"
+						fields := []interface{}{bkt, "b1", true}
+						So(store.Get(ctx, V1.MaxAgeScheduled, time.Time{}, fields), ShouldBeNil)
+						fields = []interface{}{"luci." + prj + "." + bkt, "b1", true}
+						So(store.Get(ctx, V1.MaxAgeScheduled, time.Time{}, fields), ShouldNotBeNil)
+					})
+
+					Convey("v2", func() {
+						// V2 doesn't care. It always reports the bucket name as it is.
+						So(store.Get(target("b1"), V2.MaxAgeScheduled, time.Time{}, nil), ShouldNotBeNil)
+					})
+				})
+			})
+		*/
+		Convey("report ConsecutiveFailures", func() {
 			So(createBuilder("b1"), ShouldBeNil)
 			builderID := &pb.BuilderID{
 				Project: prj,
 				Bucket:  bkt,
 				Builder: "b1",
 			}
-			builds := []*model.Build{
-				{
-					Proto:        &pb.Build{Id: 1, Builder: builderID, Status: pb.Status_SCHEDULED},
-					Experimental: false,
-					Tags:         []string{"builder:b1"},
-				},
-				{
-					Proto:        &pb.Build{Id: 2, Builder: builderID, Status: pb.Status_SCHEDULED},
-					Experimental: false,
-					Tags:         []string{"builder:b1"},
-				},
+			B := func(status pb.Status, changedAt time.Time) *model.Build {
+				return &model.Build{
+					Proto: &pb.Build{
+						Builder: builderID, Status: status,
+						UpdateTime: timestamppb.New(changedAt)},
+					Tags: []string{"builder:b1"},
+				}
 			}
-			builds[0].NeverLeased = true
-			builds[1].NeverLeased = false
-			now := clock.Now()
+			count := func(s string) interface{} {
+				return store.Get(target("b1"), V2.ConsecutiveFailureCount, time.Time{}, []interface{}{s})
+			}
+			t := clock.Now()
 
-			Convey("never_leased_age >= leased_age", func() {
-				builds[0].Proto.CreateTime = timestamppb.New(now.Add(-2 * time.Hour))
-				builds[1].Proto.CreateTime = timestamppb.New(now.Add(-1 * time.Hour))
-				So(datastore.Put(ctx, builds[0], builds[1]), ShouldBeNil)
+			Convey("w/o success", func() {
+				builds := []*model.Build{
+					B(pb.Status_CANCELED, t.Add(-4*time.Minute)),
+					B(pb.Status_FAILURE, t.Add(-3*time.Minute)),
+					B(pb.Status_INFRA_FAILURE, t.Add(-2*time.Minute)),
+					B(pb.Status_CANCELED, t.Add(-1*time.Minute)),
+				}
+				So(datastore.Put(ctx, builds), ShouldBeNil)
 				So(ReportBuilderMetrics(ctx), ShouldBeNil)
-
-				age := (2 * time.Hour).Seconds()
-
-				Convey("v1", func() {
-					// the ages should be the same.
-					fields := []interface{}{bkt, "b1", true}
-					So(store.Get(ctx, V1.MaxAgeScheduled, time.Time{}, fields), ShouldEqual, age)
-					fields = []interface{}{bkt, "b1", false}
-					So(store.Get(ctx, V1.MaxAgeScheduled, time.Time{}, fields), ShouldEqual, age)
-				})
-
-				Convey("v2", func() {
-					So(store.Get(target("b1"), V2.MaxAgeScheduled, time.Time{}, nil), ShouldEqual, age)
-				})
+				So(count("FAILURE"), ShouldEqual, 1)
+				So(count("INFRA_FAILURE"), ShouldEqual, 1)
+				So(count("CANCELED"), ShouldEqual, 2)
 			})
 
-			Convey("v1: never_leased_age < leased_age", func() {
-				builds[0].Proto.CreateTime = timestamppb.New(now.Add(-1 * time.Hour))
-				builds[1].Proto.CreateTime = timestamppb.New(now.Add(-2 * time.Hour))
-				So(datastore.Put(ctx, builds[0], builds[1]), ShouldBeNil)
+			Convey("w/ success only", func() {
+				builds := []*model.Build{
+					B(pb.Status_SUCCESS, t.Add(-3*time.Minute)),
+					B(pb.Status_SUCCESS, t.Add(-2*time.Minute)),
+					B(pb.Status_SUCCESS, t.Add(-1*time.Minute)),
+				}
+				So(datastore.Put(ctx, builds), ShouldBeNil)
 				So(ReportBuilderMetrics(ctx), ShouldBeNil)
-
-				age := time.Hour.Seconds()
-
-				Convey("v1", func() {
-					// the ages should be different.
-					fields := []interface{}{bkt, "b1", true}
-					So(store.Get(ctx, V1.MaxAgeScheduled, time.Time{}, fields), ShouldEqual, age)
-					fields = []interface{}{bkt, "b1", false}
-					So(store.Get(ctx, V1.MaxAgeScheduled, time.Time{}, fields), ShouldEqual, 2*age)
-				})
-
-				Convey("v2", func() {
-					So(store.Get(target("b1"), V2.MaxAgeScheduled, time.Time{}, nil), ShouldEqual, 2*age)
-				})
+				// The count for each status should still be reported w/o 0.
+				So(count("FAILURE"), ShouldEqual, 0)
+				So(count("INFRA_FAILURE"), ShouldEqual, 0)
+				So(count("CANCELED"), ShouldEqual, 0)
 			})
 
-			Convey("w/ swarming config in bucket", func() {
-				So(datastore.Put(ctx, &model.Bucket{
-					Parent: model.ProjectKey(ctx, prj), ID: bkt,
-					Proto: &pb.Bucket{Swarming: &pb.Swarming{}},
-				}), ShouldBeNil)
-				So(datastore.Put(ctx, builds[0], builds[1]), ShouldBeNil)
+			Convey("w/ all mixed", func() {
+				builds := []*model.Build{
+					B(pb.Status_CANCELED, t.Add(-6*time.Minute)),
+					B(pb.Status_SUCCESS, t.Add(-5*time.Minute)),
+					B(pb.Status_FAILURE, t.Add(-4*time.Minute)),
+					B(pb.Status_FAILURE, t.Add(-3*time.Minute)),
+					B(pb.Status_INFRA_FAILURE, t.Add(-2*time.Minute)),
+					B(pb.Status_CANCELED, t.Add(-1*time.Minute)),
+				}
+				So(datastore.Put(ctx, builds), ShouldBeNil)
 				So(ReportBuilderMetrics(ctx), ShouldBeNil)
-
-				Convey("v1", func() {
-					// Data should have been reported with "luci.$project.$bucket"
-					fields := []interface{}{bkt, "b1", true}
-					So(store.Get(ctx, V1.MaxAgeScheduled, time.Time{}, fields), ShouldBeNil)
-					fields = []interface{}{"luci." + prj + "." + bkt, "b1", true}
-					So(store.Get(ctx, V1.MaxAgeScheduled, time.Time{}, fields), ShouldNotBeNil)
-				})
-
-				Convey("v2", func() {
-					// V2 doesn't care. It always reports the bucket name as it is.
-					So(store.Get(target("b1"), V2.MaxAgeScheduled, time.Time{}, nil), ShouldNotBeNil)
-				})
+				// 2 failures, 1 infra-failure, and 1 cancel.
+				// Note that the first cancel is ignored because it happened before
+				// the success.
+				So(count("FAILURE"), ShouldEqual, 2)
+				So(count("INFRA_FAILURE"), ShouldEqual, 1)
+				So(count("CANCELED"), ShouldEqual, 1)
 			})
+
 		})
 	})
 }
