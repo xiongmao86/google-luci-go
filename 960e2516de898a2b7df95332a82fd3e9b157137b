@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c8493e_1770541f",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-22T07:16:03Z",
+      "side": 1,
+      "message": "I\u0027d say this is \"Stored separately from AncestorIds in order to index this special case\"",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 40
+      },
+      "revId": "960e2516de898a2b7df95332a82fd3e9b157137b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f4f6455_57c301e6",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-22T07:16:03Z",
+      "side": 1,
+      "message": "note; I think you\u0027ll also need to update the python model, too?",
+      "revId": "960e2516de898a2b7df95332a82fd3e9b157137b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50c7624_84e15c4a",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-22T07:16:03Z",
+      "side": 1,
+      "message": "I would drop this comment; Pretty much everything in this model is just for indexing concerns.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 40
+      },
+      "revId": "960e2516de898a2b7df95332a82fd3e9b157137b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593ae6be_d126279d",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-22T07:16:03Z",
+      "side": 1,
+      "message": "this bit will also need to be done in python, too",
+      "revId": "960e2516de898a2b7df95332a82fd3e9b157137b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
