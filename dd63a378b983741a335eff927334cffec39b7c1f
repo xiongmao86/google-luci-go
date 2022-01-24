@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b75c0b_750bb083",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-24T23:49:14Z",
+      "side": 1,
+      "message": "not applied anymore",
+      "parentUuid": "8bd64847_91c5813e",
+      "revId": "dd63a378b983741a335eff927334cffec39b7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c76938ba_342776d5",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87db1b0_9982d420",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-24T23:49:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c76938ba_342776d5",
+      "revId": "dd63a378b983741a335eff927334cffec39b7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d054eef_8198d7dc",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-01-22T07:25:56Z",
       "side": 1,
       "message": "reading this now... I wish this was one method like:\n\n   func validateBuildToken(ctx, needBuild bool) (TokenEnvelope, Build, error)\n\nThis would prevent any code in `validateParent` from running with an invalid token (and when we switch to self-validating tokens, needBuild will be enough of a hint of if something really wants the Build or not)",
+      "revId": "dd63a378b983741a335eff927334cffec39b7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0da357c_7bc2347d",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-24T23:49:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d054eef_8198d7dc",
       "revId": "dd63a378b983741a335eff927334cffec39b7c1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
