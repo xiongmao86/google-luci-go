@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea10b31_5f795fcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-24T23:46:18Z",
+      "side": 1,
+      "message": "The new patchset changed a lot, could you take another look?",
+      "revId": "4b6032c0ea0667eb4d9ac97226e3e7849c44bf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3beea3fe_3b9d935d",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-24T23:46:18Z",
+      "side": 1,
+      "message": "This also means an additional datastore read. Do you think it\u0027s a problem?",
+      "revId": "4b6032c0ea0667eb4d9ac97226e3e7849c44bf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
