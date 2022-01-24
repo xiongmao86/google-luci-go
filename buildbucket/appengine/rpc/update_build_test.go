@@ -16,6 +16,7 @@ package rpc
 
 import (
 	"context"
+	"encoding/base64"
 	"strings"
 	"testing"
 	"time"
@@ -370,7 +371,7 @@ func TestGetBuildForUpdate(t *testing.T) {
 func TestUpdateBuild(t *testing.T) {
 	t.Parallel()
 
-	tk := "a token"
+	tk := base64.RawURLEncoding.EncodeToString([]byte("a token"))
 	getBuildWithDetails := func(ctx context.Context, bid int64) *model.Build {
 		b, err := getBuild(ctx, bid)
 		So(err, ShouldBeNil)

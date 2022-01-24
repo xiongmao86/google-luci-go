@@ -403,14 +403,15 @@ func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb
 	}
 	updateMask := um.MustSubmask("build")
 
-	// pre-check if the build can be updated before updating it with a transaction.
-	b, err := getBuildForUpdate(ctx, updateMask, req)
+	// TODO(crbug.com/1152628) - Use Cloud Secret Manager to validate build update tokens.
+	_, _, err = validateBuildToken(ctx, req.Build.Id, false)
 	if err != nil {
 		return nil, err
 	}
 
-	// TODO(crbug.com/1152628) - Use Cloud Secret Manager to validate build update tokens.
-	if err := validateBuildToken(ctx, b); err != nil {
+	// pre-check if the build can be updated before updating it with a transaction.
+	_, err = getBuildForUpdate(ctx, updateMask, req)
+	if err != nil {
 		return nil, err
 	}
 
