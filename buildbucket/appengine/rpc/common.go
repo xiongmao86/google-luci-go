@@ -351,6 +351,10 @@ func validateBuildToken(ctx context.Context, bID int64, tokenCanMiss bool) (*pb.
 		return nil, nil, errors.Reason("failed to get build id to validate the build token").Err()
 	}
 
+	if bID == 0 {
+		bID = tokBody.BuildId
+	}
+
 	bld, err := getBuild(ctx, bID)
 	if err != nil {
 		return nil, nil, err

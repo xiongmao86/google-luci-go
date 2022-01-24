@@ -195,8 +195,30 @@ func validateProperties(p *structpb.Struct) error {
 	return nil
 }
 
+// validateParent validates the given parent build.
+func validateParent(ctx context.Context, canOutliveParent pb.Trinary) error {
+	_, pBld, err := validateBuildToken(ctx, 0, true)
+	if err != nil {
+		return nil
+	}
+
+	if pBld == nil {
+		// No parent found.
+		if canOutliveParent == pb.Trinary_UNSET {
+			// Trying to schedule a build without parent, this is expected.
+			return nil
+		}
+		return errors.Reason("can_outlive_parent is specified without parent build token").Err()
+	}
+
+	if protoutil.IsEnded(pBld.Proto.Status) {
+		return errors.Reason("%d has ended, cannot add child to it", pBld.ID).Err()
+	}
+	return nil
+}
+
 // validateSchedule validates the given request.
-func validateSchedule(req *pb.ScheduleBuildRequest, wellKnownExperiments stringset.Set) error {
+func validateSchedule(ctx context.Context, req *pb.ScheduleBuildRequest, wellKnownExperiments stringset.Set) error {
 	var err error
 	switch {
 	case strings.Contains(req.GetRequestId(), "/"):
@@ -219,6 +241,8 @@ func validateSchedule(req *pb.ScheduleBuildRequest, wellKnownExperiments strings
 		return errors.Reason("priority must be in [0, 255]").Err()
 	case req.Properties != nil && teeErr(validateProperties(req.Properties), &err) != nil:
 		return errors.Annotate(err, "properties").Err()
+	case teeErr(validateParent(ctx, req.CanOutliveParent), &err) != nil:
+		return errors.Annotate(err, "parent").Err()
 	case teeErr(validateTags(req.Tags, TagNew), &err) != nil:
 		return errors.Annotate(err, "tags").Err()
 	}
@@ -1330,7 +1354,7 @@ func normalizeSchedule(req *pb.ScheduleBuildRequest) {
 // a normalized version of the request and field mask.
 func validateScheduleBuild(ctx context.Context, wellKnownExperiments stringset.Set, req *pb.ScheduleBuildRequest) (*pb.ScheduleBuildRequest, *model.BuildMask, error) {
 	var err error
-	if err = validateSchedule(req, wellKnownExperiments); err != nil {
+	if err = validateSchedule(ctx, req, wellKnownExperiments); err != nil {
 		return nil, nil, appstatus.BadRequest(err)
 	}
 	normalizeSchedule(req)
