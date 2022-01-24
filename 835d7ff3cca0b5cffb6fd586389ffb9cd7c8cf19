@@ -45,6 +45,54 @@
       },
       "revId": "835d7ff3cca0b5cffb6fd586389ffb9cd7c8cf19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dea012f_853363af",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-24T18:53:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c640f25_8e53a322",
+      "range": {
+        "startLine": 1004,
+        "startChar": 79,
+        "endLine": 1004,
+        "endChar": 84
+      },
+      "revId": "835d7ff3cca0b5cffb6fd586389ffb9cd7c8cf19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8f4534_6b4de3bb",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-24T18:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f187bcc_6b4b90b1",
+      "range": {
+        "startLine": 1004,
+        "startChar": 12,
+        "endLine": 1004,
+        "endChar": 57
+      },
+      "revId": "835d7ff3cca0b5cffb6fd586389ffb9cd7c8cf19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
