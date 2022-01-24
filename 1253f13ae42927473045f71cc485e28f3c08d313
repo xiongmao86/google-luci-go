@@ -39,6 +39,30 @@
       },
       "revId": "1253f13ae42927473045f71cc485e28f3c08d313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a650866_55064eb4",
+        "filename": "milo/frontend/resultui/src/pages/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1351144
+      },
+      "writtenOn": "2022-01-24T21:52:13Z",
+      "side": 1,
+      "message": "`grid-template-columns: auto auto auto 1fr auto;`\n produces this https://screenshot.googleplex.com/3fKD4MnJp6b8Lrd, where the copy button is pushed to the edge of the page. \n \n `grid-template-columns: auto auto auto auto 1fr;` works as expected tho. However, either overrides the ellipsis property of \u003cb\u003e for some reasons producing https://screenshot.googleplex.com/6Gs6fkRRibNY4w4. This is an extremely edge case though. It should be ok even if we can\u0027t figure it out?",
+      "parentUuid": "07fadc06_0f7c10be",
+      "range": {
+        "startLine": 224,
+        "startChar": 10,
+        "endLine": 224,
+        "endChar": 14
+      },
+      "revId": "1253f13ae42927473045f71cc485e28f3c08d313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
