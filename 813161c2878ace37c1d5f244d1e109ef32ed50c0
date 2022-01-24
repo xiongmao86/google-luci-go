@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec2e1b6_46fafcfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-24T20:06:36Z",
+      "side": 1,
+      "message": "vadimsh@,\n\nThis requires an owner\u0027s approval. Would you have time to look at this? This is currently blocking rollouts in BB.",
+      "revId": "813161c2878ace37c1d5f244d1e109ef32ed50c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
