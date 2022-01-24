@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2eada9_27064a2a",
+        "filename": "server/auth/authdb/internal/conds/conds.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-24T20:27:14Z",
+      "side": 1,
+      "message": "Considered. Not worth the complexity: this cache lives for a short time only during parsing AuthDB proto. And I expect total size of condition indexes to be small compared to other data in AuthDB (and I expect most use cases will have only one condition per binding, so we\u0027ll be saving at most 3 bytes per binding with varint).",
+      "parentUuid": "5b076f63_64015470",
+      "revId": "054d26f9163e96ff32a63449894780f0920cd1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da99520b_b3fdd81b",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-01-22T02:08:21Z",
       "side": 1,
       "message": "IIUC this can never match anything ever?",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "054d26f9163e96ff32a63449894780f0920cd1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d293d3_993c34e9",
+        "filename": "server/auth/authdb/internal/conds/conds_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-24T20:27:14Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "da99520b_b3fdd81b",
       "range": {
         "startLine": 46,
         "startChar": 13,
