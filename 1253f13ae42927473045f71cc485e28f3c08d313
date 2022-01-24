@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96bc7820_5bdf02ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-24T00:49:48Z",
+      "side": 1,
+      "message": "Sorry for the late review.",
+      "revId": "1253f13ae42927473045f71cc485e28f3c08d313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07fadc06_0f7c10be",
+        "filename": "milo/frontend/resultui/src/pages/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-24T00:49:48Z",
+      "side": 1,
+      "message": "if you make this element\n```\ndisplay: grid;\ngrid-template-columns: auto auto auto 1fr auto;\n```\n\nAnd make the #header-markdown\n```\noverflow: hidden;\ntext-overflow: ellipsis;\n```\n\nWe can make the new copy button always display on a narrow screen.\n\nhttps://screenshot.googleplex.com/82zZku3sBk7soba",
+      "range": {
+        "startLine": 224,
+        "startChar": 10,
+        "endLine": 224,
+        "endChar": 14
+      },
+      "revId": "1253f13ae42927473045f71cc485e28f3c08d313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
