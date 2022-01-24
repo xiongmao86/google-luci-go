@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05509e83_85dcfd2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-24T20:39:38Z",
+      "side": 1,
+      "message": "It used to be a hard error. This was relaxed specifically for Chromium: https://chromium.googlesource.com/infra/luci/luci-go/+/6fb9b9246e70a2ef638aa75e2c487826c55ff91f",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 50
+      },
+      "revId": "a349561ff7a96489504ad3ba928101ae12a90ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
