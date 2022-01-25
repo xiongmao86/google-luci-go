@@ -701,6 +701,11 @@ func makeTQTitleForHumans(t *UpdateCLTask) string {
 	return sb.String()
 }
 
+// ErrTooManyDeps is returned by the resolveDeps() to avoid OOM-ing
+// on too many CLs.
+// TODO(crbug/1290468): refactor/clean this up.
+var ErrTooManyDeps = errors.New("CL has too many deps")
+
 func resolveDeps(ctx context.Context, luciProject string, deps map[ExternalID]DepKind) ([]resolvingDep, error) {
 	eids := make([]ExternalID, 0, len(deps))
 	ret := make([]resolvingDep, 0, len(deps))
@@ -728,6 +733,7 @@ func resolveDeps(ctx context.Context, luciProject string, deps map[ExternalID]De
 		// This may need optimizing if CV starts handling CLs with 1k dep to load CLs
 		// in batches and avoid excessive RAM usage.
 		logging.Warningf(ctx, "Loading %d CLs (deps) at once may lead to excessive RAM usage", len(cls))
+		return nil, ErrTooManyDeps
 	}
 	if _, err := loadCLs(ctx, cls); err != nil {
 		return nil, err

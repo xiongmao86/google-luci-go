@@ -550,7 +550,22 @@ func (f *fetcher) resolveDeps(ctx context.Context) error {
 		return err
 	}
 	resolved, err := f.resolveAndScheduleDepsUpdate(ctx, f.luciProject, depsMap)
-	if err != nil {
+	switch {
+	case err == changelist.ErrTooManyDeps:
+		f.toUpdate.Snapshot.Errors = append(f.toUpdate.Snapshot.Errors, &changelist.CLError{
+			Kind: &changelist.CLError_InvalidDeps_{
+				InvalidDeps: &changelist.CLError_InvalidDeps{
+					TooMany: &changelist.CLError_InvalidDeps_TooMany{
+						// TODO(yiwzhang): this isn't entirely right,
+						// because CLError_InvalidDeps_TooMany counts only not yet submitted
+						// deps, but at this point we don't actually know.
+						Actual:     int32(len(depsMap)),
+						MaxAllowed: 500,
+					},
+				},
+			},
+		})
+	case err != nil:
 		return err
 	}
 	f.toUpdate.Snapshot.Deps = resolved
