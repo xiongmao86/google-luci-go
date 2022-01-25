@@ -22,6 +22,30 @@
       },
       "revId": "a349561ff7a96489504ad3ba928101ae12a90ae0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44904195_aae94f69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-25T01:09:24Z",
+      "side": 1,
+      "message": "Yeah, I assumed that but didn\u0027t actually do the `git log`; In any event, I think restricting by owning team is much closer to the spirit of \"is this OK\"",
+      "parentUuid": "05509e83_85dcfd2a",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 50
+      },
+      "revId": "a349561ff7a96489504ad3ba928101ae12a90ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
