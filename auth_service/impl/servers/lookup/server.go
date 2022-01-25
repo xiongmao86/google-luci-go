@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/impl/model/graph"
+	"go.chromium.org/luci/common/logging"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -44,7 +45,7 @@ func (*Server) GetSubgraph(ctx context.Context, request *rpcpb.GetSubgraphReques
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "failed to build groups graph %s", err)
 	}
-
+	logging.Infof(ctx, "request: %v", request)
 	principal := graph.NodeKey{
 		Kind: func() graph.NodeKind {
 			switch {
@@ -58,7 +59,7 @@ func (*Server) GetSubgraph(ctx context.Context, request *rpcpb.GetSubgraphReques
 		}(),
 		Value: request.Principal,
 	}
-
+	logging.Infof(ctx, "principal: %v", principal)
 	subgraph, err := groupsGraph.GetRelevantSubgraph(principal)
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "failed to get subgraph %s", err)

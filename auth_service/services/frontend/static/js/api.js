@@ -152,6 +152,12 @@ var api = (function() {
     return call('auth.service.Allowlists', 'ListAllowlists');
   };
 
+  // Lookup
+  // GetRelevantSubgraph of principal.
+  exports.lookup = function(request) {
+    return call('auth.service.Lookup', 'GetSubgraph', {'principal': request});
+  }
+
   //// XSRF token utilities.
 
 
