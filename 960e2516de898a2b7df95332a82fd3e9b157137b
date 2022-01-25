@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29da2239_bc6aa592",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-25T03:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c8493e_1770541f",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 40
+      },
+      "revId": "960e2516de898a2b7df95332a82fd3e9b157137b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f4f6455_57c301e6",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-01-22T07:16:03Z",
       "side": 1,
       "message": "note; I think you\u0027ll also need to update the python model, too?",
+      "revId": "960e2516de898a2b7df95332a82fd3e9b157137b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f818e3af_a3789d98",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-25T03:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f4f6455_57c301e6",
       "revId": "960e2516de898a2b7df95332a82fd3e9b157137b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4472005_66349ee8",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-25T03:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d50c7624_84e15c4a",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 40
+      },
+      "revId": "960e2516de898a2b7df95332a82fd3e9b157137b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "593ae6be_d126279d",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-01-22T07:16:03Z",
       "side": 1,
       "message": "this bit will also need to be done in python, too",
+      "revId": "960e2516de898a2b7df95332a82fd3e9b157137b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a822fcb_2bbe1ecf",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-25T03:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "593ae6be_d126279d",
       "revId": "960e2516de898a2b7df95332a82fd3e9b157137b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
