@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b43d5fc_aae729ea",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T03:47:59Z",
+      "side": 1,
+      "message": "this is not necessary, nil is a valid zero-length slice",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 30
+      },
+      "revId": "79a11afb9c137f0f7369e02b18ca14f4741d1323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f92f2b06_4b744586",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T03:47:59Z",
+      "side": 1,
+      "message": "nit: move it outside the loop since it doesn\u0027t change in the loop, also naming it \"ident\" would be good enough",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 58
+      },
+      "revId": "79a11afb9c137f0f7369e02b18ca14f4741d1323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ffc520_760f83f2",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T03:47:59Z",
+      "side": 1,
+      "message": "This is not correct. Ownership relation is unrelated to includes/included relations. Ownership is based on \"Owner\" field in AuthGroup. If a group \"A\" has Owner \u003d\u003d \"B\", then \"B\" owns \"A\". To calculate it you\u0027ll need a separate \"owns\" index: owns[G] \u003d\u003e list of groups owned by G. And then iterate over the list here.\n\nOwnership relation was never exposed by https://chrome-infra-auth.appspot.com/auth/lookup UI. If it complicates thing, you can remove it from the result.",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 3
+      },
+      "revId": "79a11afb9c137f0f7369e02b18ca14f4741d1323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
