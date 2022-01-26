@@ -33,6 +33,24 @@
       "message": "This also means an additional datastore read. Do you think it\u0027s a problem?",
       "revId": "4b6032c0ea0667eb4d9ac97226e3e7849c44bf7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132404c7_ffb57efb",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-26T07:43:31Z",
+      "side": 1,
+      "message": "Well... if you look down below we\u0027re doing yet-another datastore read. Since these are non-transactional (and only pull the base Build, not any of its child entities) they should be cheap.\n\nI would actually just change `getBuildForUpdate` to instead take a Build and do a check (using the return value of this call). That should give you exactly the same number of datastore accesses, in the interim, I think.",
+      "parentUuid": "3beea3fe_3b9d935d",
+      "revId": "4b6032c0ea0667eb4d9ac97226e3e7849c44bf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

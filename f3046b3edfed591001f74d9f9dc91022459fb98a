@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b7d7a46_22b8bb95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-26T07:43:31Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f3046b3edfed591001f74d9f9dc91022459fb98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01394a6e_f8dc0b87",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-26T07:43:31Z",
+      "side": 1,
+      "message": "when UpdateBuild what?\n\nin UpdateBuild?\n\nAlso, we should change UpdateBuild to only use the token at some point, too, I think?",
+      "range": {
+        "startLine": 322,
+        "startChar": 34,
+        "endLine": 322,
+        "endChar": 50
+      },
+      "revId": "f3046b3edfed591001f74d9f9dc91022459fb98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff45d40_c1aa0ac8",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-26T07:43:31Z",
+      "side": 1,
+      "message": "what is this for? mention in doc?",
+      "range": {
+        "startLine": 325,
+        "startChar": 56,
+        "endLine": 325,
+        "endChar": 68
+      },
+      "revId": "f3046b3edfed591001f74d9f9dc91022459fb98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd1b9ae_50193845",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-26T07:43:31Z",
+      "side": 1,
+      "message": "should \u003e1 build token be an error?",
+      "range": {
+        "startLine": 335,
+        "startChar": 11,
+        "endLine": 335,
+        "endChar": 20
+      },
+      "revId": "f3046b3edfed591001f74d9f9dc91022459fb98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
