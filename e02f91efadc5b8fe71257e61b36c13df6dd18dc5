@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aedb1df6_89be57a3",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/realms.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T21:20:58Z",
+      "side": 1,
+      "message": "Replied in another comment. Note that \"Experimental\" doc tag unrolls into this statement in docs: https://screenshot.googleplex.com/C3GbCm43gm6JBnE It is a slightly different kind of experimental compared to lucicfg.enable_experiment(...). It means \"use on your own risk\".",
+      "parentUuid": "90f2c1ef_a03aa41f",
+      "revId": "e02f91efadc5b8fe71257e61b36c13df6dd18dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b36abad5_f9625a8a",
         "filename": "lucicfg/starlark/stdlib/internal/luci/lib/realms.star",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-26T20:38:18Z",
       "side": 1,
       "message": "I assume this will permit \u0027badness\u0027 type sorts later?",
+      "range": {
+        "startLine": 273,
+        "startChar": 39,
+        "endLine": 273,
+        "endChar": 48
+      },
+      "revId": "e02f91efadc5b8fe71257e61b36c13df6dd18dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86f40a2_7b8515c3",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/realms.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T21:20:58Z",
+      "side": 1,
+      "message": "Badness type sorts are unrelated to how configs are laid out. This sorting is just to make config output stable and independent on order of luci.binding(...) statements.",
+      "parentUuid": "b36abad5_f9625a8a",
       "range": {
         "startLine": 273,
         "startChar": 39,
@@ -54,6 +96,30 @@
       "writtenOn": "2022-01-26T20:38:18Z",
       "side": 1,
       "message": "Should there be a required \"enable experiment\" for this?",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "e02f91efadc5b8fe71257e61b36c13df6dd18dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f7261c_c0b82983",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/binding.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T21:20:58Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes sense to guard it by an experiment, it will just require more busywork later to remove it.\n\nlucicfg.enable_expriment(...) is appropriate if the generated output changes depending on an experiment state (on/off). That way we can roll out a new lucicfg binary, and then opt-in individual projects into new output one-by-one, updating their generated configs along the way. Without that mechanism rolling out a binary would \"break\" all projects at once (their checked-in configs would be considered invalid).\n\nFor features that don\u0027t introduce breakages into *existing* configs, I think it is fine just to warn that they are experiment in docs. It means \"use on your own risk, may not work or may change in backward incompatible way\". \n\nI\u0027ll remove this comment after rolling our LUCI Scheduler changes and generally confirming everything works as expected.",
+      "parentUuid": "497851a4_01e41a7b",
       "range": {
         "startLine": 54,
         "startChar": 28,
