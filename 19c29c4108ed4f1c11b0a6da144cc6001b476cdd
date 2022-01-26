@@ -70,6 +70,30 @@
       },
       "revId": "19c29c4108ed4f1c11b0a6da144cc6001b476cdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7f046f_218bbaad",
+        "filename": "common/proto/realms/realms_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T20:31:29Z",
+      "side": 1,
+      "message": "any((attribute, value) in attrs for value in values) means:\n\n  attribute :\u003d some_static_constant_from_the_config\n  attrs :\u003d set{(\"k1\", \"v2\"), (\"k2\", \"v2\")}  # a set of (key, value) pairs\n  for value in values:\n    if (attribute, value) in attrs:\n      return True\n  else:\n    return False\n    \nIn fact it is perfectly valid python:\n\n\u003e\u003e\u003e attribute \u003d \"zzz\"\n\u003e\u003e\u003e values \u003d [\"1\", \"2\", \"3\"]\n\u003e\u003e\u003e attrs \u003d {(\"k\", \"v\")}\n\u003e\u003e\u003e any((attribute, value) in attrs for value in values)\nFalse\n\u003e\u003e\u003e attribute \u003d \"k\"\n\u003e\u003e\u003e values \u003d [\"1\", \"2\", \"3\", \"v\"]\n\u003e\u003e\u003e any((attribute, value) in attrs for value in values)\nTrue",
+      "parentUuid": "2e65bf81_1ed764db",
+      "range": {
+        "startLine": 159,
+        "startChar": 15,
+        "endLine": 159,
+        "endChar": 67
+      },
+      "revId": "19c29c4108ed4f1c11b0a6da144cc6001b476cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
