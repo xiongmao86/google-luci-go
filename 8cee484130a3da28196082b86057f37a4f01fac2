@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a33482_b2c8427c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T03:25:26Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "8cee484130a3da28196082b86057f37a4f01fac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385c3605_98989d9e",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T03:25:26Z",
+      "side": 1,
+      "message": "nit: just \u0027node\u0027\n\nGo naming still in general discourages hungarian notation (i.e. just \"num\" instead of \"iNum\") or overly complex local variable names. See go/go-style/decisions#variable-names",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 6
+      },
+      "revId": "8cee484130a3da28196082b86057f37a4f01fac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde5cb59_15fb72c4",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T03:25:26Z",
+      "side": 1,
+      "message": "nit: you don\u0027t have to put new lines after each statement when they all deal with same variables, it just reduces readability. Empty lines make more sense between logically distinct blocks. This is still a subjective decision. I think in this case new line after `sNode :\u003d \u0026SubgraphNode{NodeKey: key}` looks OK, but new lines after each statement in the following block look odd. Feel free to ignore this comment.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 0
+      },
+      "revId": "8cee484130a3da28196082b86057f37a4f01fac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6749cbcc_c5947bda",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T03:25:26Z",
+      "side": 1,
+      "message": "Will the caller actually check this return value? Is it even possible for the caller to supply invalid index here? Considering this is an internal method with only one caller, I\u0027d change this to:\n\n  // addEdge adds ...\n  //\n  // Panics if given out-of-bound node indexes.\n  func (...) addEdge(...) {\n     if ... {\n       panic(\"from is out of bounds\")\n     }\n     ...\n  }\n  \nThe general rule:\n1. If a function documents some contract (like \"the node index must be valid\"), it is fine to panic if the caller violates is.\n2. Imposing such contracts is mostly OK on internal API and if there are very few callers and they need to do something extraordinary to violate them. Using `error` for this would just result in more code and more redundant checks. In particular it is more efficient if a public API makes some initial check on its inputs and returns `error`, and then all internal methods it calls just panic (they document they must not be called with wrong inputs!). I hope my explanation makes sense.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 2
+      },
+      "revId": "8cee484130a3da28196082b86057f37a4f01fac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

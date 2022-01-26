@@ -46,6 +46,30 @@
       },
       "revId": "931ea9fe1e8abb02901f6c22cf077b0a17b79b05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30afa061_b1cf0bca",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T03:25:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c7f2ee95_f68ef677",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "931ea9fe1e8abb02901f6c22cf077b0a17b79b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
