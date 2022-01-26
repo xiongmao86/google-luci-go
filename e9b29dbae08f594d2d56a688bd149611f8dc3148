@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c184fc81_ed0feee6",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-26T22:31:10Z",
+      "side": 1,
+      "message": "Removed Owns EdgeTag support for the time being",
+      "revId": "e9b29dbae08f594d2d56a688bd149611f8dc3148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
