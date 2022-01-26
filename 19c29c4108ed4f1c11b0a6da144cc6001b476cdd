@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c998145_17eafb59",
+        "filename": "common/proto/realms/realms_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-26T20:19:16Z",
+      "side": 1,
+      "message": "this doesn\u0027t seem like valid python? I think you meant\n\n  restrict.attribute \u003d\u003d target_attribute and any(target_value in restrict.values)\n  \n?",
+      "range": {
+        "startLine": 159,
+        "startChar": 15,
+        "endLine": 159,
+        "endChar": 67
+      },
+      "revId": "19c29c4108ed4f1c11b0a6da144cc6001b476cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
