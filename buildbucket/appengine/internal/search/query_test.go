@@ -85,7 +85,8 @@ func TestNewSearchQuery(t *testing.T) {
 						StartBuildId: 200,
 						EndBuildId:   100,
 					},
-					Canary: pb.Trinary_YES,
+					Canary:      pb.Trinary_YES,
+					AncestorIds: []int64{1, 2, 3, 2},
 				},
 			}
 			query := NewQuery(req)
@@ -115,8 +116,13 @@ func TestNewSearchQuery(t *testing.T) {
 				),
 				BuildIDHigh: 201,
 				BuildIDLow:  99,
-				PageSize:    100,
-				PageToken:   "",
+				AncestorIds: map[int64]void{
+					1: {},
+					2: {},
+					3: {},
+				},
+				PageSize:  100,
+				PageToken: "",
 			})
 		})
 
@@ -879,6 +885,67 @@ func TestFetchOnBuild(t *testing.T) {
 							Builder: "builder2",
 						},
 						Status: pb.Status_CANCELED,
+					},
+				},
+			}
+
+			So(err, ShouldBeNil)
+			So(actualRsp, ShouldResembleProto, expectedRsp)
+		})
+		Convey("found by ancestor_ids", func() {
+			req := &pb.SearchBuildsRequest{
+				Predicate: &pb.BuildPredicate{
+					AncestorIds: []int64{99, 100},
+				},
+			}
+			So(datastore.Put(ctx, &model.Build{
+				ID: 903,
+				Proto: &pb.Build{
+					Id: 903,
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					AncestorIds: []int64{99, 100},
+				},
+			}), ShouldBeNil)
+			So(datastore.Put(ctx, &model.Build{
+				ID: 920,
+				Proto: &pb.Build{
+					Id: 920,
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					AncestorIds: []int64{100, 200},
+				},
+			}), ShouldBeNil)
+			So(datastore.Put(ctx, &model.Build{
+				ID: 926,
+				Proto: &pb.Build{
+					Id: 926,
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					AncestorIds: []int64{100},
+				},
+			}), ShouldBeNil)
+			query := NewQuery(req)
+			actualRsp, err := query.fetchOnBuild(ctx)
+			expectedRsp := &pb.SearchBuildsResponse{
+				Builds: []*pb.Build{
+					{
+						Id: 903,
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "bucket",
+							Builder: "builder",
+						},
+						AncestorIds: []int64{99, 100},
 					},
 				},
 			}
