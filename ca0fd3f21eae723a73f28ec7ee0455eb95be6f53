@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd1e513a_80b8ecad",
+        "filename": "buildbucket/appengine/internal/search/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-26T07:55:13Z",
+      "side": 1,
+      "message": "imo just put struct{} here... defining `void` for this seems obfuscatory?",
+      "revId": "ca0fd3f21eae723a73f28ec7ee0455eb95be6f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "197d93de_4124cc34",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-26T07:55:13Z",
+      "side": 1,
+      "message": "why make this repeated? Maybe just have a single field `descendant_of`?",
+      "revId": "ca0fd3f21eae723a73f28ec7ee0455eb95be6f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
