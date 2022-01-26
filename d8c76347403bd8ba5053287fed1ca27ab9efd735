@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2272358_5b009ee2",
+        "filename": "buildbucket/appengine/internal/cancel/cancel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-26T20:02:59Z",
+      "side": 1,
+      "message": "Can you explain in the docstring why this is separate? Specifically, it sounds like these functions will need to be used from multiple places in the buildbucket flow, and so that\u0027s why you\u0027ve pulled it out?\n\nFYI, I\u0027m not super sold on having an \u0027internal\u0027 package vs. just `appengine/cancel`. Effectively the appengine package is internal anyway.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "d8c76347403bd8ba5053287fed1ca27ab9efd735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
