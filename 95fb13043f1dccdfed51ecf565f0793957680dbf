@@ -22,6 +22,30 @@
       },
       "revId": "95fb13043f1dccdfed51ecf565f0793957680dbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85894f47_d8a9653a",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T21:42:04Z",
+      "side": 1,
+      "message": "They aren\u0027t really repeating that much in lucicfg code itself. They do repeat cross code-bases (including across Py-Go). I was planning just to have a nice auto-generated documentation page that lists all roles, permission, attributes. I don\u0027t think hardcoding them as constants would be productive.",
+      "parentUuid": "d4b5b2d4_e09b42ca",
+      "range": {
+        "startLine": 671,
+        "startChar": 36,
+        "endLine": 671,
+        "endChar": 55
+      },
+      "revId": "95fb13043f1dccdfed51ecf565f0793957680dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
