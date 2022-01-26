@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b4aefe_ec6d76bc",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-26T22:18:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab08a17c_45db44da",
+      "range": {
+        "startLine": 123,
+        "startChar": 3,
+        "endLine": 123,
+        "endChar": 42
+      },
+      "revId": "1780380f24893540b335120338bd30112a4cbb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e11c3a3_fcb513ef",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "No, returning an error explicitly is OK. Empty graph stuff was added in https://chromium.googlesource.com/infra/luci/luci-py/+/fcf3251cc1d95e1c8c3a1cc5e47c68948c5c743e probably because returning a real error required more code.",
       "parentUuid": "3e11c3a3_fcb513ef",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "1780380f24893540b335120338bd30112a4cbb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42a959e_dc6cca61",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-26T22:18:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ea4c4298_e211fb11",
       "range": {
         "startLine": 146,
         "startChar": 2,

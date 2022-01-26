@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b1ec2b_7221b99b",
+        "filename": "auth_service/impl/model/graph/graph_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-26T22:18:17Z",
+      "side": 1,
+      "message": "Made different graph for stability test.",
+      "range": {
+        "startLine": 267,
+        "startChar": 1,
+        "endLine": 281,
+        "endChar": 23
+      },
+      "revId": "5e419df65b639752f0eb277f4f7f681326bb56bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
