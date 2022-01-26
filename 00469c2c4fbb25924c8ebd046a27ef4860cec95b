@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f590f628_e1e72465",
+        "filename": "auth_service/api/rpcpb/lookup.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T04:22:48Z",
+      "side": 1,
+      "message": "I don\u0027t think it should be a separate service. Just add a method to Groups service: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/auth_service/api/rpcpb/groups.proto#25",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "00469c2c4fbb25924c8ebd046a27ef4860cec95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23bb773b_aa3cb33f",
+        "filename": "auth_service/api/rpcpb/lookup.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T04:22:48Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "00469c2c4fbb25924c8ebd046a27ef4860cec95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f0d05a9_52c23b4e",
+        "filename": "auth_service/api/rpcpb/lookup.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T04:22:48Z",
+      "side": 1,
+      "message": "This comment has 0 information. All request protos are \"query made by the user\". Statement \"GetSubgraphRequest contains inputs for GetSubgraph RPC\" is also mostly useless, but at least it has some new information. This is a kind of comment often found in RPC proto files.",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "00469c2c4fbb25924c8ebd046a27ef4860cec95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbfac449_df7466f2",
+        "filename": "auth_service/api/rpcpb/lookup.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T04:22:48Z",
+      "side": 1,
+      "message": "This is not informative either. If I see this API for the first time, I would have no clue what exactly am I supposed to specify. Query? Why, if the field is called `principal`. And what does it mean \"to be identity\" vs \"be a glob\"? How to pass an identity and how to pass a glob?\n\nA cleaner API would be:\n\n1. Introduce enum PrincipalKind:\n\n  enum PrincipalKind {\n    PRINCIPAL_KIND_UNSPECIFIED \u003d 0;\n    IDENTITY \u003d 1;\n    GROUP \u003d 2;\n    GLOB \u003d 3;\n  }\n  \n(see also go/protodosdonts#do-include-an-unspecified-value-in-an-enum).\n\n2. Introduce\n\n  message Principal {\n    PrincipalKind kind \u003d 1;\n    string name \u003d 2;\n  }\n  \n3. Change the request to \n\n  message GetSubgraphRequest {\n    Principal principal \u003d 1;\n  }\n  \n(we keep it as a separate message to allow adding more fields in the future in case we want to extend the API).\n\n4. Change Node to\n\n  message Node {\n    Principal principal \u003d 1;\n    ...\n  }",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 65
+      },
+      "revId": "00469c2c4fbb25924c8ebd046a27ef4860cec95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c6e238_e7e2d07b",
+        "filename": "auth_service/api/rpcpb/lookup.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T04:22:48Z",
+      "side": 1,
+      "message": "This is a bit abstract and doesn\u0027t have some important information. Consider copying (with necessary adjustments) https://chrome-infra-auth.appspot.com/auth/api#Group%20subgraph comment:\n\n\"\"\"\nSubgraph with all groups that include a principal (perhaps indirectly) or owned by it (also perhaps indirectly). Each node has an ID that matches its index in \"nodes\" array. These IDs are referenced in \"edges\" relations. ID of the node that matches the principal of interest is 0, i.e it is always first in \"nodes\" array.\n\"\"\"\n\nIn particular, it is important to note where the root is (so the caller knows where to start traversing the graph) and what integers mean in relations (they are indexes of nodes in the `nodes` list).",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "00469c2c4fbb25924c8ebd046a27ef4860cec95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -46,6 +46,30 @@
       },
       "revId": "1c0397565f6d98d977a1692a8605f9bbda4fa90d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408792db_ff2b1918",
+        "filename": "auth_service/api/rpcpb/lookup.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T04:22:48Z",
+      "side": 1,
+      "message": "I totally forgot that we are switching to pRPC. Don\u0027t bother keeping API compatibility at this layer, it will be very hard to do. We should make pRPC API be as natural as possible and then migrate as many clients as possible to use it (there aren\u0027t that many clients to begin with, the primary client is the chrome-infra-auth own web UI).\n\nFor clients that are hard to migrate we\u0027ll write a small translation layer that would respond with old JSON-based responses but using pRPC API as the actual implementation. I suspect there\u0027ll be no such clients, or they\u0027ll be using very few endpoints (so it will be a small translation layer).\n\nThis also means you should remove `json:\"...\"` annotations from the previous CL and perhaps adjust code to be simpler, if it can be without requirements of JSON serialization. We\u0027ll deal with JSON separately if necessary.\n\n(Note that it doesn\u0027t remove the requirement for response to be reproducible. Same GetSubgraphRequest should result in the exact same response).\n\nFor this specific case a natural schema would be:\n\n  message Node {\n    // A principal represented by this node.\n    Principal principal \u003d 1;\n    // Nodes that directly include it.\n    repeated int included_by \u003d 2;\n    // Nodes that are directly owned by it.\n    repeated int owns \u003d 3;\n  }",
+      "parentUuid": "8ea0c04e_230bb9bd",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "1c0397565f6d98d977a1692a8605f9bbda4fa90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
