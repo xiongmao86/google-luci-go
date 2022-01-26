@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "411c73ca_c9fafc71",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T22:43:20Z",
+      "side": 1,
+      "message": "Sort it once in NewGroup instead of each time GetRelevantSubgraph is called.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 35
+      },
+      "revId": "e9b29dbae08f594d2d56a688bd149611f8dc3148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e6b35b_c089a225",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T22:43:20Z",
+      "side": 1,
+      "message": "nit: just g.globsIndex[glob] here, the variable is not used anywhere else",
+      "range": {
+        "startLine": 127,
+        "startChar": 26,
+        "endLine": 127,
+        "endChar": 44
+      },
+      "revId": "e9b29dbae08f594d2d56a688bd149611f8dc3148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb036009_8cbba2ce",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-26T22:43:20Z",
+      "side": 1,
+      "message": "The more canonical way:\n\n  keys :\u003d make([]string, 0, len(globs))\n  for k :\u003d range globs {\n    keys \u003d append(keys, k)\n  }",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 2
+      },
+      "revId": "e9b29dbae08f594d2d56a688bd149611f8dc3148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c184fc81_ed0feee6",
         "filename": "auth_service/impl/model/graph/subgraph.go",
         "patchSetId": 14
