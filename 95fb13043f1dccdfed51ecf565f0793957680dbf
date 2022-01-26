@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b5b2d4_e09b42ca",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-26T21:35:57Z",
+      "side": 1,
+      "message": "don\u0027t have to fix this now, but I think having these attribute names littered around is going to be a PITA at some point (as opposed to a module with all the symbols in one place. roles and permissions, too, actually...)",
+      "range": {
+        "startLine": 671,
+        "startChar": 36,
+        "endLine": 671,
+        "endChar": 55
+      },
+      "revId": "95fb13043f1dccdfed51ecf565f0793957680dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
