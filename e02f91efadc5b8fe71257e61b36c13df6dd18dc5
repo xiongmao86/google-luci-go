@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f2c1ef_a03aa41f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/realms.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-26T20:38:18Z",
+      "side": 1,
+      "message": "Should this indicate `crbug.com/1280442` as the experiment reference?",
+      "revId": "e02f91efadc5b8fe71257e61b36c13df6dd18dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36abad5_f9625a8a",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/realms.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-26T20:38:18Z",
+      "side": 1,
+      "message": "I assume this will permit \u0027badness\u0027 type sorts later?",
+      "range": {
+        "startLine": 273,
+        "startChar": 39,
+        "endLine": 273,
+        "endChar": 48
+      },
+      "revId": "e02f91efadc5b8fe71257e61b36c13df6dd18dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "497851a4_01e41a7b",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/binding.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-26T20:38:18Z",
+      "side": 1,
+      "message": "Should there be a required \"enable experiment\" for this?",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "e02f91efadc5b8fe71257e61b36c13df6dd18dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
