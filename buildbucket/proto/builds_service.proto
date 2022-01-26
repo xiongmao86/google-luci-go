@@ -536,6 +536,12 @@ message BuildPredicate {
   //   `ScheduleBuildRequest.experiments`). Well-known experiments are always
   //   considered to be available.
   repeated string experiments = 11;
+
+  // A list of build ids.
+  //
+  // A build must be an offspring of ALL of the builds in the list.
+  // For "offspring of ANY of the builds" make separate RPCs.
+  repeated int64 ancestor_ids = 12;
 }
 
 // Open build range.

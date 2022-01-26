@@ -52,6 +52,8 @@ var (
 	PageTokenRegex = regexp.MustCompile(`^id>\d+$`)
 )
 
+type void struct{}
+
 // Query is the intermediate to store the arguments for ds search query.
 type Query struct {
 	Builder           *pb.BuilderID
@@ -63,6 +65,7 @@ type Query struct {
 	ExperimentFilters stringset.Set
 	BuildIDHigh       int64
 	BuildIDLow        int64
+	AncestorIds       map[int64]void
 	PageSize          int32
 	PageToken         string
 }
@@ -123,6 +126,13 @@ func NewQuery(req *pb.SearchBuildsRequest) *Query {
 	// ignore this.
 	if !p.IncludeExperimental && !q.ExperimentFilters.Has("+"+bb.ExperimentNonProduction) {
 		q.ExperimentFilters.Add("-" + bb.ExperimentNonProduction)
+	}
+
+	if len(p.AncestorIds) > 0 {
+		q.AncestorIds = make(map[int64]void, len(p.AncestorIds))
+		for _, aID := range p.AncestorIds {
+			q.AncestorIds[aID] = void{}
+		}
 	}
 
 	return q
@@ -247,6 +257,10 @@ func (q *Query) fetchOnBuild(ctx context.Context) (*pb.SearchBuildsResponse, err
 	}
 	if idHigh != 0 {
 		dq = dq.Lt("__key__", datastore.KeyForObj(ctx, &model.Build{ID: idHigh}))
+	}
+
+	for aID := range q.AncestorIds {
+		dq = dq.Eq("ancestor_ids", aID)
 	}
 
 	var queries []*datastore.Query
