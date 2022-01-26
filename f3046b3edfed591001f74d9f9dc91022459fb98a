@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53cc8751_56c8aeb8",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-26T20:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01394a6e_f8dc0b87",
+      "range": {
+        "startLine": 322,
+        "startChar": 34,
+        "endLine": 322,
+        "endChar": 50
+      },
+      "revId": "f3046b3edfed591001f74d9f9dc91022459fb98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ff45d40_c1aa0ac8",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec08e646_1eebcc42",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-26T20:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff45d40_c1aa0ac8",
+      "range": {
+        "startLine": 325,
+        "startChar": 56,
+        "endLine": 325,
+        "endChar": 68
+      },
+      "revId": "f3046b3edfed591001f74d9f9dc91022459fb98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dd1b9ae_50193845",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-01-26T07:43:31Z",
       "side": 1,
       "message": "should \u003e1 build token be an error?",
+      "range": {
+        "startLine": 335,
+        "startChar": 11,
+        "endLine": 335,
+        "endChar": 20
+      },
+      "revId": "f3046b3edfed591001f74d9f9dc91022459fb98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57f35e5_0ac36423",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-26T20:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dd1b9ae_50193845",
       "range": {
         "startLine": 335,
         "startChar": 11,
