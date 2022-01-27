@@ -93,9 +93,6 @@ func validateUpdate(req *pb.UpdateBuildRequest, bs *model.BuildSteps) error {
 	if req.GetBuild().GetId() == 0 {
 		return errors.Reason("build.id: required").Err()
 	}
-	if len(req.UpdateMask.GetPaths()) == 0 {
-		return errors.Reason("build.update_mask: required").Err()
-	}
 
 	buildStatus := pb.Status_STATUS_UNSPECIFIED
 	hasStepsMask := false
