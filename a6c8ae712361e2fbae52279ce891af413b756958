@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbfb93f_682780f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-27T01:46:56Z",
+      "side": 1,
+      "message": "FWIW; AIX isn\u0027t an officially supported target. You can probably have a `system_aix.go` file (or whatever the GOARCH/GOOS magic is) to have the old implementation just for aix (as \"best effort\")",
+      "revId": "a6c8ae712361e2fbae52279ce891af413b756958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
