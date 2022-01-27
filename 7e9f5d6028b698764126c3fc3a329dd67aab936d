@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f3b373_6310a2e8",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T20:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7f6762d_9caf617e",
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d24feb5_cd39e400",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-01-27T02:12:18Z",
       "side": 1,
       "message": "I\u0027d move this into buildbucket specific. The function could be `buildbucket.ParseBuilderID(fqBuilderName string) (*buildbucketpb.BuilderID, error)`",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f7d4a7_cb0fb7e0",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T20:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d24feb5_cd39e400",
       "range": {
         "startLine": 109,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf10de1_a5514002",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T20:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b66235a_3701564c",
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb1dc36c_77864615",
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9afa88c_09dcd11d",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T20:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb1dc36c_77864615",
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "480e3758_faabb41b",
@@ -105,6 +183,30 @@
       "writtenOn": "2022-01-27T02:12:18Z",
       "side": 1,
       "message": "if anything remains after we iterate through all builders in the config group. That should be a computation failure. See: https://chrome-internal.googlesource.com/infra/infra_internal/+/739f582b8d6e8c68efb1cc3d539472140f8e9422/infra_internal/services/cq/verification/tryjob_utils.py#787",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 158,
+        "endChar": 20
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8e9e32_ddb238c0",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T20:55:53Z",
+      "side": 1,
+      "message": "Yep, I do this at the end (was not in my first draft).",
+      "parentUuid": "480e3758_faabb41b",
       "range": {
         "startLine": 158,
         "startChar": 1,
@@ -151,6 +253,30 @@
       "writtenOn": "2022-01-27T02:12:18Z",
       "side": 1,
       "message": "If this is true, why bother computing the requirement? should we just return an empty requirement?",
+      "range": {
+        "startLine": 184,
+        "startChar": 5,
+        "endLine": 184,
+        "endChar": 30
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c4c1109_d6eac2ba",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T20:55:53Z",
+      "side": 1,
+      "message": "I thought the expectation was that \"SkipTryjobs\" would skip all tryjobs _BUT_ presubmits, and that presubmits are marked by \"DisableReuse\". Is this not the case?",
+      "parentUuid": "ecb207f5_1eaa7f08",
       "range": {
         "startLine": 184,
         "startChar": 5,
@@ -224,6 +350,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "306c01e0_ae81bce9",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T20:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18064f5e_27ebca47",
+      "range": {
+        "startLine": 194,
+        "startChar": 51,
+        "endLine": 194,
+        "endChar": 73
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21123e32_92d1608f",
@@ -237,6 +387,30 @@
       "writtenOn": "2022-01-27T02:12:18Z",
       "side": 1,
       "message": "+ len(builder.LocationRegexpExclude)",
+      "range": {
+        "startLine": 198,
+        "startChar": 32,
+        "endLine": 198,
+        "endChar": 33
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56edcd2_d700f994",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T20:55:53Z",
+      "side": 1,
+      "message": "I thought this at first, but does it make sense to have locationRegexpExclude without locationRegexp? \n\nThe docco says any paths matching locationRegexpExclude will not be considered when matching against locationRegexp, so my understanding is that for a cl to be included it has to affect one file that matches locationRegexp but that also doesn\u0027t match locationRegexpExclude.",
+      "parentUuid": "21123e32_92d1608f",
       "range": {
         "startLine": 198,
         "startChar": 32,
@@ -272,6 +446,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb2b2b22_204c9c64",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T20:55:53Z",
+      "side": 1,
+      "message": "It should be validated before, but if the strings given are not valid regular expressions, or we have locationRegexpExclude without locationRegexp, then the configuration may be off. (see reply to comment above)",
+      "parentUuid": "2d12d129_43d44cc7",
+      "range": {
+        "startLine": 199,
+        "startChar": 19,
+        "endLine": 199,
+        "endChar": 26
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05a72d8f_bc42fa0c",
         "filename": "cv/internal/tryjob/requirement/requirement.go",
         "patchSetId": 1
@@ -283,6 +481,30 @@
       "writtenOn": "2022-01-27T02:12:18Z",
       "side": 1,
       "message": "This would be problematic as we recompute the requirement. Even with the same config, the result could be different which may cause tryjob executor constantly getting a new version of requirement to work on. Proposal: pass additional property named `experiment_seed` in the input, the seed should be saved as part of the requirement and should never be modified. In production, the seed could be current unix time. we can create and seed the generator via `rand.New(rand.NewSource(in.ExperimentalSeed))`",
+      "range": {
+        "startLine": 209,
+        "startChar": 42,
+        "endLine": 209,
+        "endChar": 56
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48511bc5_71a70dd4",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T20:55:53Z",
+      "side": 1,
+      "message": "Yep I thought of this and fixed this in the next patch, ptal. Basically I derive the seed from xoring the runCL id and the trigger timestamp.",
+      "parentUuid": "05a72d8f_bc42fa0c",
       "range": {
         "startLine": 209,
         "startChar": 42,
@@ -316,6 +538,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cc41ba2_58ed7841",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T20:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "008244b0_cb4141c8",
+      "range": {
+        "startLine": 217,
+        "startChar": 3,
+        "endLine": 217,
+        "endChar": 15
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8ad8836_6e8ecb89",
@@ -329,6 +575,30 @@
       "writtenOn": "2022-01-27T02:12:18Z",
       "side": 1,
       "message": "Is this how it is done in CQDaemon? I wonder if we should just decide at the scheduling time so that the definition still maintain the relationship between main and equivalent builder same as in the Project Config.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 4
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f05792e2_ca811ae3",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T20:55:53Z",
+      "side": 1,
+      "message": "It\u0027s not done like this, but this IIUC is what Andrii suggested in my notes. I\u0027ve tagged you in the doc, linking to this comment.",
+      "parentUuid": "e8ad8836_6e8ecb89",
       "range": {
         "startLine": 218,
         "startChar": 0,
