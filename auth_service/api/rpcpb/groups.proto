@@ -30,6 +30,14 @@ service Groups {
 
   // GetGroup returns information about an individual group, given the name.
   rpc GetGroup(GetGroupRequest) returns (AuthGroup);
+
+  // GetSubgraph provides a Subgraph composed of groups that a Principal
+  // is either a member of or “owns”.
+  // Here, a “Principal” denotes a unit of identity that can be either an
+  // individual identity (e.g. me@example.com), group (e.g.
+  // example-committers), or glob. The glob expansion is done via
+  // `go.chromium.org/luci/auth/identity#Glob`.
+  rpc GetSubgraph(GetSubgraphRequest) returns (Subgraph);
 }
 
 // ListGroupsResponse is all the groups listed in LUCI Auth Service.
@@ -53,4 +61,61 @@ message AuthGroup {
   string owners = 6;            // e.g: "administrators"
   google.protobuf.Timestamp created_ts = 7;  // e.g: "1972-01-01T10:00:20.021Z"
   string created_by = 8;                     // e.g: "user:test@example.com"
+}
+
+// GetSubgraphRequest contains the Principal that is the basis of the search
+// for membership or ownership, and is the root of the output subgraph.
+message GetSubgraphRequest {
+  Principal principal = 1;
+}
+
+// The Subgraph returned by GetSubgraph includes all groups that
+// directly or indirectly include the Principal, and all groups that are
+// directly or indirectly owned by the Principal. Each Node contains:
+//  Principal: the unit of identity for a specific Node.
+//  included_by: array(edges) of Node IDs that include this Node.
+//  owns: array(edges) of Node IDs that this Node owns.
+//  ID: representative of this Node index within the Nodes array.
+//
+// The ID of the Node that matches the search Principal is always the
+// first(root) Node, therefore the ID will always be 0 for the search Principal.
+message Subgraph {
+  repeated Node nodes = 1;
+}
+
+// PrincipalKind denotes the type of principal used for the search. Possible
+// values are Identity, Glob, and Group. A glob is denoted by the presence of *
+// in the principal. An identity is denoted by @ being included in the
+// principal. If there is no @ or * included in the principal then it will be
+// treated as a group.
+enum PrincipalKind {
+  PRINCIPAL_KIND_UNSPECIFIED = 0;
+  IDENTITY = 1;
+  GROUP = 2;
+  GLOB = 3;
+}
+
+// Principal is an entity that can be found in the Subgraph. A Principal can
+// represent a group, identity, or glob. See PrincipalKind for clarification on
+// how each Principal kind is represented.
+message Principal {
+  PrincipalKind kind = 1;  // e.g. IDENTITY, GROUP, GLOB
+  string name = 2;  // e.g. *@example.com, committer-group,  m0@example.com
+}
+
+// Each Node is a representation of a Principal.
+// The Subgraph that represents the output from “looking up” a Principal
+// is represented as a collection of nodes, where the root node is the
+// Principal used to initiate the request.
+// Each subgraph will only contain one Node per principal; in other words,
+// a principal uniquely identifies a Node.
+message Node {
+  // The principal represented by this node.
+  Principal principal = 1;
+  // Nodes that include this principal.
+  repeated int64 included_by = 2;
+  // Nodes that are directly owned by this principal.
+  repeated int64 owns = 3;
+  // Index of this node within Subgraph.nodes.
+  int64 id = 4;
 }
