@@ -240,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f9ddaa4_64e22764",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T21:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da7d6af6_7a8f011f",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 23
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecb207f5_1eaa7f08",
@@ -304,6 +328,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a44fde9_4b0241e5",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T21:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12d4a832_1e5a21c6",
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0851dcd6_e0ec8341",
@@ -317,6 +359,30 @@
       "writtenOn": "2022-01-27T02:12:18Z",
       "side": 1,
       "message": "I think we need to report Computationfailure if owner doesn\u0027t have access to this builder and ignore other check.\n\n[1]: https://chrome-internal.googlesource.com/infra/infra_internal/+/739f582b8d6e8c68efb1cc3d539472140f8e9422/infra_internal/services/cq/verification/tryjob_utils.py#147",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 83
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc802451_f557e388",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-01-27T21:49:03Z",
+      "side": 1,
+      "message": "How about when the owner does have access to the builder, should we still check mode, location and experiment?",
+      "parentUuid": "0851dcd6_e0ec8341",
       "range": {
         "startLine": 188,
         "startChar": 0,
