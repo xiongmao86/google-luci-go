@@ -34,6 +34,24 @@
       "parentUuid": "e2b4a78e_043a4eb5",
       "revId": "2c9f8b09779b9d284318f55fe15fdbc0c5e7b702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3078b9f1_9e3e9773",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-27T00:14:08Z",
+      "side": 1,
+      "message": "I see. I\u0027m fine with this change. Although I would say make retry optional so that user can configure whether to retry or not. But since `infra/tools/luci/gerrit` is the only place where this client is used (according to code search), I think it\u0027s probably an unnecessary optimization. I\u0027ll just land it as is and file a bug to merge two client before they diverge to much.",
+      "parentUuid": "b0212901_b7b2062f",
+      "revId": "2c9f8b09779b9d284318f55fe15fdbc0c5e7b702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
