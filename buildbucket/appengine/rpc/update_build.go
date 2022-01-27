@@ -34,6 +34,7 @@ import (
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/cancel"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/internal/notify"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
@@ -45,6 +46,10 @@ import (
 )
 
 var emptyStruct, _ = structpb.NewStruct(map[string]interface{}{})
+
+var buildIsCanceled = errors.BoolTag{
+	Key: errors.NewTagKey("build is canceled"),
+}
 
 func nilifyReqBuildDetails(b *pb.Build) func() {
 	origTags, origSteps, origOutProp := b.Tags, b.Steps, emptyStruct
@@ -235,7 +240,7 @@ func validateStep(step *pb.Step, parent *pb.Step, buildStatus pb.Status) error {
 	return nil
 }
 
-func checkBuildForUpdate(updateMask *mask.Mask, req *pb.UpdateBuildRequest, build *model.Build) error {
+func checkBuildForUpdate(ctx context.Context, updateMask *mask.Mask, req *pb.UpdateBuildRequest, build *model.Build) error {
 	if protoutil.IsEnded(build.Status) {
 		return appstatus.Errorf(codes.FailedPrecondition, "cannot update an ended build")
 	}
@@ -243,6 +248,29 @@ func checkBuildForUpdate(updateMask *mask.Mask, req *pb.UpdateBuildRequest, buil
 	finalStatus := build.Proto.Status
 	if updateMask.MustIncludes("status") == mask.IncludeEntirely {
 		finalStatus = req.Build.Status
+	}
+
+	if build.ParentID != 0 && !build.Proto.CanOutliveParent {
+		parent, err := getBuild(ctx, build.ParentID)
+		if err != nil {
+			return appstatus.Errorf(codes.Internal, "failed to get build %d's parent %d: %s", req.Build.Id, build.ParentID, err)
+		}
+		// Parent has terminated.
+		if protoutil.IsEnded(parent.Status) {
+			if protoutil.IsEnded(finalStatus) {
+				// The request is to terminate the child, so carry on.
+				return nil
+			}
+
+			// The request is to update the child, discard the requested update and
+			// cancel this build right away.
+			summary := "canceled because its parent has terminated"
+			build, err = cancel.Do(ctx, build.ID, summary)
+			if err != nil {
+				return err
+			}
+			return errors.Reason("build is canceled because its parent has terminated").Tag(buildIsCanceled).Err()
+		}
 	}
 
 	// ensure that a SCHEDULED build does not have steps or output.
@@ -259,7 +287,17 @@ func checkBuildForUpdate(updateMask *mask.Mask, req *pb.UpdateBuildRequest, buil
 	return nil
 }
 
-func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, updateMask *mask.Mask, steps *model.BuildSteps) error {
+// cancelBuild cancels the build instead of updating it.
+func cancelBuild(ctx context.Context, bID int64, readMask *model.BuildMask) (*pb.Build, error) {
+	summary := "canceled because its parent has terminated"
+	build, err := cancel.Do(ctx, bID, summary)
+	if err != nil {
+		return nil, err
+	}
+	return build.ToProto(ctx, readMask)
+}
+
+func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, updateMask *mask.Mask, steps *model.BuildSteps) (*model.Build, error) {
 	var b *model.Build
 	var origStatus pb.Status
 	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
@@ -271,7 +309,7 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, updateMask 
 			}
 			return appstatus.Errorf(codes.Internal, "failed to get build %d: %s", req.Build.Id, err)
 		}
-		err = checkBuildForUpdate(updateMask, req, b)
+		err = checkBuildForUpdate(ctx, updateMask, req, b)
 		if err != nil {
 			return err
 		}
@@ -380,17 +418,7 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, updateMask 
 		logging.Infof(ctx, "Build %d: started", b.ID)
 		metrics.BuildStarted(ctx, b)
 	}
-	return txErr
-}
-
-// maskedBuild returns a Build with fields specified in mask.
-func maskedBuild(ctx context.Context, req *pb.UpdateBuildRequest, m *model.BuildMask) (*pb.Build, error) {
-	bld, err := getBuild(ctx, req.Build.Id)
-	if err != nil {
-		return nil, err
-	}
-
-	return bld.ToProto(ctx, m)
+	return b, txErr
 }
 
 // UpdateBuild handles a request to update a build. Implements pb.UpdateBuild.
@@ -425,13 +453,24 @@ func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb
 	}
 
 	// pre-check if the build can be updated before updating it with a transaction.
-	if err := checkBuildForUpdate(updateMask, req, build); err != nil {
+	if err := checkBuildForUpdate(ctx, updateMask, req, build); err != nil {
+		if buildIsCanceled.In(err) {
+			// The build's parent has terminated and this build cannot outlive its parent.
+			// Cancel it now.
+			return cancelBuild(ctx, build.ID, readMask)
+		}
 		return nil, err
 	}
 
-	if err := updateEntities(ctx, req, updateMask, &bs); err != nil {
+	build, err = updateEntities(ctx, req, updateMask, &bs)
+	if err != nil {
+		if buildIsCanceled.In(err) {
+			// The build's parent has terminated and this build cannot outlive its parent.
+			// Cancel it now.
+			return cancelBuild(ctx, build.ID, readMask)
+		}
 		return nil, appstatus.Errorf(codes.Internal, "failed to update the build entity: %s", err)
 	}
 
-	return maskedBuild(ctx, req, readMask)
+	return build.ToProto(ctx, readMask)
 }
