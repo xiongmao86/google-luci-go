@@ -16,6 +16,24 @@
       "message": "There are actually two client implementation in gerrit package due to historical reason. One is this and the other one is rest client[1]. Just wanna make sure you are aware of that and change the right implementation before I review this change. fwiw, the rest client is what LUCI CV use today and I think we are actively maintaining that.\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/api/gerrit/rest.go;l\u003d64-83;drc\u003d811727b2f2248669e6b433ac0708703ca1c6731b",
       "revId": "2c9f8b09779b9d284318f55fe15fdbc0c5e7b702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0212901_b7b2062f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2022-01-27T00:03:48Z",
+      "side": 1,
+      "message": "That\u0027s unfortunate :(\n\nI\u0027m trying to change the client that\u0027s used by the Gerrit CLI (`infra/tools/luci/gerrit` CIPD package). I believe this is the right client code to modify, but please correct me if I\u0027m wrong!",
+      "parentUuid": "e2b4a78e_043a4eb5",
+      "revId": "2c9f8b09779b9d284318f55fe15fdbc0c5e7b702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
