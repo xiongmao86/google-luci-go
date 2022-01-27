@@ -383,6 +383,16 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, updateMask 
 	return txErr
 }
 
+// maskedBuild returns a Build with fields specified in mask.
+func maskedBuild(ctx context.Context, req *pb.UpdateBuildRequest, m *model.BuildMask) (*pb.Build, error) {
+	bld, err := getBuild(ctx, req.Build.Id)
+	if err != nil {
+		return nil, err
+	}
+
+	return bld.ToProto(ctx, m)
+}
+
 // UpdateBuild handles a request to update a build. Implements pb.UpdateBuild.
 func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb.Build, error) {
 	switch can, err := perm.CanUpdateBuild(ctx); {
@@ -403,6 +413,11 @@ func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb
 	}
 	updateMask := um.MustSubmask("build")
 
+	readMask, err := model.NewBuildMask("", req.Fields, req.Mask)
+	if err != nil {
+		return nil, appstatus.BadRequest(errors.Annotate(err, "invalid mask").Err())
+	}
+
 	// TODO(crbug.com/1152628) - Use Cloud Secret Manager to validate build update tokens.
 	_, build, err := validateBuildToken(ctx, req.Build.Id, true)
 	if err != nil {
@@ -418,7 +433,5 @@ func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb
 		return nil, appstatus.Errorf(codes.Internal, "failed to update the build entity: %s", err)
 	}
 
-	// return an empty build. In practice, clients do not need the response, but just
-	// want to provide the data.
-	return &pb.Build{}, nil
+	return maskedBuild(ctx, req, readMask)
 }
