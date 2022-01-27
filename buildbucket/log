@@ -1,0 +1,786 @@
+=== RUN   TestBatch
+=== PAUSE TestBatch
+=== RUN   TestCancelBuild
+=== PAUSE TestCancelBuild
+=== RUN   TestLogToBQ
+=== PAUSE TestLogToBQ
+=== RUN   TestValidateTags
+=== PAUSE TestValidateTags
+=== RUN   TestValidateBuildToken
+=== PAUSE TestValidateBuildToken
+=== RUN   TestGetBuild
+=== PAUSE TestGetBuild
+=== RUN   TestCategorizeCallerCrBug1186261
+=== PAUSE TestCategorizeCallerCrBug1186261
+=== RUN   TestGetBuilder
+=== PAUSE TestGetBuilder
+=== RUN   TestListBuilders
+=== PAUSE TestListBuilders
+=== RUN   TestScheduleBuild
+=== PAUSE TestScheduleBuild
+=== RUN   TestValidateSearchBuilds
+=== PAUSE TestValidateSearchBuilds
+=== RUN   TestSearchBuilds
+=== PAUSE TestSearchBuilds
+=== RUN   TestValidateUpdate
+=== PAUSE TestValidateUpdate
+=== RUN   TestValidateStep
+=== PAUSE TestValidateStep
+=== RUN   TestCheckBuildForUpdate
+=== PAUSE TestCheckBuildForUpdate
+=== RUN   TestUpdateBuild
+=== PAUSE TestUpdateBuild
+=== CONT  TestBatch
+=== CONT  TestScheduleBuild
+
+  Batch === CONT  TestValidateStep
+=== CONT  TestCancelBuild
+
+  builderMatches 
+  validate [32m✔[0m=== CONT  TestGetBuild
+
+    nil [32m✔[0m
+    with status unspecified [32m✔[0m
+  validateCancel 
+  GetBuild [32m✔[0m=== CONT  TestListBuilders
+
+    empty [32m✔[0m
+    request [32m✔[0m
+  ListBuilders 
+      nil 
+    with status ENDED_MASK === CONT  TestGetBuilder
+
+    regex 
+    id [32m✔[0m
+  GetBuilder [32m✔[0m[32m✔[0m[32m✔[0m
+[32m✔[0m=== CONT  TestCategorizeCallerCrBug1186261
+[32m✔[0m
+    Request validation 
+    Request validation === CONT  TestValidateTags
+
+      Invalid ID 
+  categorizeCallerCrBug1186261 [32m
+[32m✔      No project 
+    regex exclude ✔
+  validate build set [32m[0m[0m[32m✔[0m✔[0m[32m✔[0m      not found === CONT  TestValidateBuildToken
+
+    valid [32m✔[0m[32m✔[0m[32m✔=== CONT  TestSearchBuilds
+
+  validateBuildToken 
+    with non-terminal status 
+[32m✔[0m      empty [32m✔[0m
+      without start_time, when should have 
+  search builds [32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[32m✔[0m[32m
+23 total assertions[0m
+
+--- PASS: TestCategorizeCallerCrBug1186261 (0.00s)
+
+    regex exclude > regex [0m[32m✔[0m=== CONT  TestLogToBQ
+
+    empty [32m✔[0m=== CONT  TestUpdateBuild
+
+      with start_time, when should not have 
+  logToBQ 
+[32m[32m✔[0m=== CONT  TestValidateUpdate
+✔[0m[32m✔[0m    invalid 
+=== CONT  TestCheckBuildForUpdate
+[32m✔[0m[32m✔  UpdateBuild=== CONT  TestValidateSearchBuilds
+ [0m
+  validate UpdateMask [32m✔[0m
+  validateChange [32m✔[0m[32m✔[0m
+    nil[32m✔
+    succeeds
+  [0m[32m✔[0m
+    No permissions 
+[32m[32m✔[0m[32m✔[0m      with terminal build status       id 
+      permission denied 
+    empty 
+
+✔[32m✔[0m
+      Invalid bucket      with valid paths   checkBuildForUpdate [0m[32m✔[0m [32m
+
+[31m[0m[33m[0m[32m✔[0m✔[0m[32m[32m✔[32m✔[0m
+42 total assertions[0m
+
+--- PASS: TestLogToBQ (0.00s)
+[32m✔[0m
+
+[31m
+    with terminal status [32m✔[0m[0m[32m✔[0m
+      missing start_time, but end_time 
+    fails [32m✔[0m
+[0m[33m[0m[32m    permission deined, if sender is not in updater group 
+50 total assertions[0m
+
+[32m
+      with nil mask [32m✔[0m
+    change 
+
+[31m[0m[33m[0m[32m
+51 total assertions[0m
+
+[32m✔[0m
+  fetchBuilderConfigs 
+  CancelBuild [32m✔[0m✔[32m✔[0m[32m✔[0m[0m
+    id 
+      not found 
+    Works [32m✔[0m[32m✔[0m
+      Invalid page token [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      missing end_time [32m✔[0m[32m✔[0m
+    patchset[32m✔[0m [32m✔[0m
+      permission denied 
+      without paths [32m✔[32m✔[0m[32m✔[0m[32m✔[0m[32m[0m[32m✔[0m
+    query search on Builds [32m✔[0m
+    bucket not found
+    works ✔[0m[32m [32m✔[0m[32m✔[0m[32m✔[32m✔[0m[32m✔[0m✔[0m
+    End to end [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔
+    valid 
+      with nil request [0m
+
+[31m[0m[32m✔[0m[33m[0m[32m[32m
+
+87 total assertions[32m✔[0m[0m[32m
+✔    No permissions [0m
+[0m
+    open mask, empty request ✔[0m[32m✔[0m
+      found 
+      build.output [32m✔
+
+[31m
+[0m[33m[0m[32m[32m  validate tags [0m✔[0m
+      end_time is before start_time [32m✔[0m
+    invalid [32m✔[0m
+92 total assertions[0m
+
+[32m✔[0m[32m✔[0m
+      with an invalid path [32m[32m✔[0m[32m✔[0m[32m✔[0m
+[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m✔[0m      with build.steps 
+[32m✔[0m  validatePredicate [32m✔[0m[32m✔[0m
+[32m[32m✔[0m[32m✔[0m[32m✔[0m    nil [32m[32m✔[0m✔[0m✔[0m[32m✔[0m[32m✔[0m[32m✔[32m✔[0m
+
+[31m[0m[33m[0m
+    with logs 
+    End to end [0m
+
+[31m[0m[33m[0m[32m
+119 total assertions[0m
+[32m✔[0m
+      with a mix of valid and invalid paths 
+
+
+    empty [32m✔[0m[32m✔[0m      missing name [32m✔[0m[32m✔[0m[32m✔[0m[32m
+124 total assertions[0m
+
+[32m
+
+    Fails--- PASS: TestGetBuilder (0.01s)
+    mutual exclusion
+  validate summary_markdown  [32m✔[0m
+
+[31m[0m[33m[0m[32m[32m
+127 total assertions[0m✔[0m
+
+ 
+    valid ✔[0m[32m✔[0m[32m✔[0m
+      if unmatched
+  validate status [32m 
+    too big [32m✔[0m
+    succeeds 
+      List all builders in bucket [32m✔[0m✔[0m[32m✔[0m
+[32m✔[0m[32m✔[0m      missing url 
+
+[31m[0m[33m[0m
+    builder id [32m✔[0m
+    fails 
+      no project [32m
+137 total assertions[0m
+
+[32m✔[0m
+
+[31m[0m[33m[0m[32m
+138 total assertions[0m
+
+[32m✔[0m
+  validate tags 
+  validateCommit 
+    builder not found 
+    nil [32m✔[0m
+
+[31m[0m[33m[0m[32m
+141 total assertions[0m
+
+[32m✔[0m[32m
+  validate summary_markdown [32m✔[0m[32m✔[0m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m[32m
+
+[31m[0m[33m[0m[32m✔✔[0m[32m✔[0m[0m
+149 total assertions[32m✔[0m[0m
+
+[32m✔[0m[32m✔[0m
+[32m✔
+      missing view_url[32m [32m✔[0m✔    index 
+  validate output.gitiles_ommit [32m✔[0m[0m[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      only project and builder [32m✔[0m[32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[32m
+    error [32m✔[0m
+164 total assertions[0m
+
+
+      found 
+[32m✔[32m✔[0m
+  validate output.properties [32m✔[0m[0m
+
+      duplicate name 
+    succeeds [32m✔[0m
+    experiments [32m✔[32m[0m      with build.output ✔[0m[32m✔[0m
+    empty[32m✔[0m      empty [32m✔[0m [32m✔[32m✔[0m
+
+[31m[0m[33m
+    fails [0m[0m[32m
+177 total assertions[0m
+
+--- PASS: TestValidateStep (0.02s)
+[32m✔[0m[32m[32m✔[0m[32m[32m✔[0m[32m[32m✔✔[0m✔[0m[32m✔[0m[0m✔[0m
+
+[31m[0m[33m[0m[32m
+185 total assertions[0m
+
+
+      bang 
+    project 
+  validate steps [32m✔[0m[32m✔[0m
+    succeeds 
+      error[32m✔[0m[32m
+    search builds with field masks  [32m✔[0m[32m✔[0m[32m✔✔
+        incomplete index [0m[0m[32m✔[0m
+    one found and the other not found [32m✔[0m[32m✔[0m[32m✔[0m
+
+    getBuild req [32m✔[0m[32m✔[0m      if missing 
+      build.output.properties [32m✔[0m
+
+    fails 
+
+      canary conflict [32m✔[0m
+
+[31m[0m[33m[0m[32m    fails with duplicates
+200 total assertions[0m
+
+--- PASS: TestValidateBuildToken (0.02s)
+ 
+      if ended     id 
+      List all builders in project 
+      invalid id [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+[32m✔[0m[32m    with a parent step ✔[0m
+      before child [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      position [32m✔[0m
+      duplicate (bad) [32m✔[0m[32m✔[0m
+      after child 
+      ok [32m✔[0m[32m✔[0m
+    ref 
+      invalid ref 
+      duplicate (ok) [32m✔[0m
+
+[31m[0m[33m[0m[32m
+223 total assertions[0m
+
+
+  validatePageToken 
+    empty token [32m✔[0m
+    invalid page token [32m[32m✔[0m[32m[32m✔[0m✔✔[0m[32m✔[0m[32m[32m✔[0m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[32m
+233 total assertions[0m
+
+
+
+[31m[0m[33m[0m[0m[32m[32m✔[0m
+233 total assertions[0m
+
+
+    dynamic--- PASS: TestListBuilders (0.02s)
+ 
+      valid, but w/ invalid id 
+        not found 
+
+[31m--- PASS: TestValidateUpdate (0.02s)
+[0m[33m[0m[32m
+235 total assertions[0m[32m✔[32m✔[0m[0m
+
+
+    valid page token [32m[32m✔[0m✔[0m
+
+[31m[0m[33m[0m[32m
+239 total assertions[0m
+
+[32m✔[0m[32m[32m✔✔[0m[0m
+  validateSearch 
+    neither id nor ref --- PASS: TestSearchBuilds (0.02s)
+[32m✔[0m[32m✔[0m[32m✔[0m
+    nil [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      ended 
+    valid [32m
+    empty [32m✔[0m[32m✔[0m
+      id [32m✔[0m[32m[32m✔[0m✔[0m
+    page size ✔[0m
+      negative 
+    searchBuilds req 
+[32m✔[0m[32m✔[0m      ref [32m✔[0m
+
+[31m[0m[33m[0m[32m
+258 total assertions[0m
+
+
+      zero [32m✔[0m
+  validateCommitWithRef 
+      positive [32m✔[0m
+
+[31m[0m[33m[0m[32m
+260 total assertions[0m
+[32m✔[0m
+
+    nil --- PASS: TestValidateSearchBuilds (0.02s)
+[32m✔[0m[32m✔[0m
+      with build.steps 
+    empty [32m✔[0m[32m✔[0m[32m✔[0m[32m✔
+    one [0m
+    with id [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    with ref [32m✔[0m
+
+[31m[0m[33m[0m[32m
+274 total assertions[0m
+
+--- PASS: TestValidateTags (0.03s)
+
+        excessive results [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      build.status [32m[32m[32m✔[0m[32m✔[0m✔[0m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      task cancellation [32m✔[0m
+      with build.output [32m✔[0m[32m✔[0m
+    many [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m[32m✔[0m
+
+[31m[0m[33m[0m[32m
+297 total assertions[0m
+
+--- PASS: TestCheckBuildForUpdate (0.03s)
+✔[0m
+
+[31m[0m[33m[0m[32m
+298 total assertions[0m
+
+
+  generateBuildNumbers 
+    one [32m✔[0m[32m✔[0m[32m✔[0m
+      build.status_details [32m✔[0m
+    many [32m✔[0m
+      ok [32m✔[0m[32m[32m✔[0m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[32m
+307 total assertions[0m
+
+[32m✔[0m
+  scheduleBuilds 
+    builder not found 
+      error [32m✔[0m
+    get and search reqs [32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[32m
+311 total assertions[0m
+
+[32m✔[0m[32m✔[0m
+  validateGet [32m✔[0m[32m✔[0m
+    nil [32m✔[0m[32m✔[0m[32m✔[0m
+    empty [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      dynamic 
+    builder [32m✔[0m
+    build number [32m✔[0m[32m✔[0m
+    mutual exclusion 
+      builder [32m✔[0m[32m✔[0m[32m✔[0m
+      build number [32m✔[0m[32m✔[0m[32m✔[0m
+    builder ID [32m✔[0m
+      build.steps 
+      project 
+    dry run [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      mixed 
+      bucket 
+        empty 
+      resultdb finalization [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m[32m✔[0m✔[0m[32m✔[0m
+    schedule req 
+        v1 [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m
+      one [32m✔[0m✔[0m
+      builder [32m✔[0m[32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[32m
+357 total assertions[0m
+
+--- PASS: TestGetBuild (0.04s)
+[32m✔[0m[32m✔[0m[32m✔[0m
+    zero [32m✔[0m[32m✔[0m[32m✔[0m
+      build.summary_markdown 
+    one [32m✔[0m[32m✔[0m[32m✔[0m
+    schedule batch [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[32m
+373 total assertions[0m
+
+--- PASS: TestCancelBuild (0.04s)
+[32m✔[0m[32m✔[0m[32m✔[0m
+      build.tags [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    cancel req [32m✔[0m[32m✔[0m[32m✔[0m
+    many [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      build.output.gitiles_commit [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    build.update_time is always updated [32m✔[0m
+    get, schedule, search and cancel in req [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    one success and one failure [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    exceed max read reqs amount [32m✔[0m[32m✔[0m[32m✔[0m
+[32m✔[0m[32m✔[0m    build.output.properties [32m✔[0m
+      with mask [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[32m
+429 total assertions[0m
+
+
+  scheduleRequestFromTemplate [32m✔[0m
+    nil [32m✔[0m[32m✔[0m[32m✔[0m
+    empty [32m✔[0m[32m✔[0m[32m✔[0m
+    exceed max write reqs amount [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m[32m[32m✔[0m✔[0m
+
+[31m[0m[33m[0m[32m
+442 total assertions[0m
+
+
+    not found ✔--- PASS: TestBatch (0.06s)
+[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    permission denied [32m✔[0m[32m✔[0m[32m✔[0m
+      without mask [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    canary 
+      false default [32m✔[0m
+        merge [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    build.steps 
+      with mask [32m✔[0m
+        ok [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      true default [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+        merge [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      without mask [32m✔[0m
+        ok [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    critical [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      merge [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      incomplete steps with non-terminal Build status [32m✔[0m[32m✔[0m
+      ok [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    exe [32m✔[0m[32m✔[0m
+      merge 
+      incomplete steps with terminal Build status 
+        empty 
+        with mask [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+        w/o mask
+        non-empty  [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      ok [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    gerrit changes [32m✔[0m
+      merge 
+        empty [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+        non-empty [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    build.tags 
+      with mask [32m✔[0m[32m✔[0m
+      ok [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    gitiles commit [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    input properties [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      empty [32m✔[0m
+        merge [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      without mask [32m✔[0m[32m✔[0m[32m✔[0m
+        ok [32m✔[0m[32m✔[0m[32m✔[32m✔[0m[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    build-start event 
+      non-empty 
+      Status_STARTED w/o status change [32m✔[0m
+        merge 
+          empty [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+          non-empty [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      Status_STARTED w/ status change [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+        ok [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    tags [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      merge 
+        empty [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    build-completion event [32m✔[0m
+      Status_SUCCESSS w/o status change [32m✔[0m
+        non-empty [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      ok [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    ok [32m✔[0m
+    with read mask [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[32m
+642 total assertions[0m
+
+
+  setDimensions 
+    config 
+      omit [32m✔[0m
+      simple [32m✔[0m
+      expiration [32m✔[0m
+      many [32m✔[0m
+      auto builder [32m✔[0m[32m✔[0m[32m✔[0m
+      builder > auto builder [32m✔[0m
+      omit builder > auto builder [32m✔[0m
+    request [32m✔[0m
+    request > config [32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[32m
+654 total assertions[0m
+
+
+    update build with parent 
+  setExecutable 
+    nil [32m✔[0m
+    request only [32m✔[0m
+    config only 
+      exe [32m✔[0m[32m✔[0m
+      child can outlive parent 
+      recipe [32m✔[0m
+    request > config [32m✔[0m
+
+[31m[0m[33m[0m[32m
+660 total assertions[0m
+
+
+  setExperiments 
+    nil [32m✔[0m[32m✔[0m
+    dice rolling works [32m✔[0m
+    command 
+      recipes [32m✔[0m[32m✔[0m
+      recipes (explicit) [32m✔[0m[32m✔[0m[32m✔[0m
+      luciexe (experiment) [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      luciexe (explicit) [32m✔[0m[32m✔[0m[32m✔[0m
+      cmd > experiment [32m✔[0m[32m✔[0m[32m✔[0m
+    priority 
+      production [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      non-production [32m✔[0m[32m✔[0m[32m✔[0m
+      req > experiment [32m✔[0m
+    request only [32m✔[0m
+    legacy only [32m✔[0m[32m✔[0m
+      child cannot outlive parent 
+    config only [32m✔[0m
+    override 
+      request > legacy [32m✔[0m
+      legacy > config [32m✔[0m[32m✔[0m
+      request > config 
+        request is to terminate the child [32m✔[0m
+      request > legacy > config [32m✔[0mparent has terminated
+
+    global configuration 
+      default always 
+        will fill in if unset [32m✔[0m[32m✔[0mparent has terminated
+
+        can be overridden from request [32m✔[0m[32m✔[0m
+      per builder [32m✔[0m[32m✔[0m[32m✔[0m
+      min value 
+        overrides builder config [32m✔[0m[32m✔[0m
+        can be overridden from request [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      inactive [32m✔[0m[32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[32m
+712 total assertions[0m
+
+[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔
+  setInfra [0m
+    nil [32m✔[0m
+    bbagent [32m✔[0m
+    logdog [32m✔[0m[32m✔[0m
+    resultdb [32m✔[0m
+    config 
+      recipe [32m✔[0m
+      swarming 
+[32m✔[0m        no dimensions [32m✔[0m
+        caches 
+          nil [32m✔[0m[32m✔[0m
+        cancel the child instead of update it [32m✔[0m
+          global [32m✔[0mparent has terminated
+
+          config [32m✔[0m
+          config > global [32m✔[0m
+    request 
+      dimensions [32m✔[0m
+      properties [32m✔[0m
+      parent run id [32m✔[0m
+      priority [32m✔[0m
+
+[31m[0m[33m[0m[32m
+735 total assertions[0m
+
+[32m✔[0m
+  setInput 
+    nil [32m✔[0m[33m✘[0m
+
+[31m[0m[33m
+Failures:
+
+  * /usr/local/google/home/chanli/projects/resultdb/cr-infra-go-area/infra/go/src/go.chromium.org/luci/buildbucket/appengine/rpc/update_build_test.go 
+  Line 794:
+  Expected: 'CANCELED'
+  Actual:   'SCHEDULED'
+  (Should be equal)
+  Diff:     '[32mS[0mC[31mANC[0m[32mH[0mE[32mDU[0mLED'
+
+[0m[33m
+738 total assertions[0m
+
+--- FAIL: TestUpdateBuild (0.14s)
+
+    request 
+      properties 
+        empty [32m✔[0m
+        non-empty [32m✔[0m
+    config 
+      properties [32m✔[0m
+      recipe 
+        empty [32m✔[0m
+        properties [32m✔[0m
+        properties json [32m✔[0m
+        recipe [32m✔[0m
+        properties json > properties [32m✔[0m
+        recipe > properties [32m✔[0m
+        recipe > properties json [32m✔[0m
+    request > config [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[33m
+752 total assertions[0m
+
+
+  setTags 
+    nil [32m✔[0m
+    request [32m✔[0m
+    builder [32m✔[0m
+    gitiles commit [32m✔[0m
+    partial gitiles commit [32m✔[0m
+    gerrit changes 
+      one [32m✔[0m
+      many [32m✔[0m
+    various [32m✔[0m
+
+[31m[0m[33m[0m[33m
+760 total assertions[0m
+
+
+  setTimeouts 
+    nil [32m✔[0m[32m✔[0m[32m✔[0m
+    request only [32m✔[0m[32m✔[0m[32m✔[0m
+    config only [32m✔[0m[32m✔[0m[32m✔[0m
+    override [32m✔[0m[32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[33m
+772 total assertions[0m
+
+
+  ScheduleBuild [32m✔[0m
+    builder 
+      not found [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      permission denied [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      dynamic [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      static [32m✔[0m
+        not found [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+        exists [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+        ok [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+        request ID [32m✔[0m
+          deduplication [32m✔[0m
+            not found [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+            ok [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+          ok [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    template build ID 
+      not found [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      permission denied [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      ok [32m✔[0m[32m✔[0m
+        not found [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+        ok [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[33m
+849 total assertions[0m
+
+
+  scheduleBuilds [32m✔[0m[32m✔[0m[32m✔[0m
+    one [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+    many 
+      one of them not found [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+      ok [32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[33m
+877 total assertions[0m
+
+
+  structContains 
+    nil [32m✔[0m
+    nil struct [32m✔[0m
+    nil path [32m✔[0m
+    one component [32m✔[0m
+    many components [32m✔[0m
+    excess component [32m✔[0m
+
+[31m[0m[33m[0m[33m
+883 total assertions[0m
+
+
+  validateSchedule 
+    nil [32m✔[0m
+    empty [32m✔[0m
+    request ID [32m✔[0m
+    builder ID [32m✔[0m
+    dimensions 
+      empty [32m✔[0m
+      expiration 
+        empty [32m✔[0m
+        nanos [32m✔[0m
+        seconds 
+          negative [32m✔[0m
+          whole minute [32m✔[0m
+        ok [32m✔[0m
+      key 
+        empty [32m✔[0m
+        caches [32m✔[0m
+        pool [32m✔[0m
+        ok [32m✔[0m
+      value [32m✔[0m
+      ok [32m✔[0m
+    exe 
+      empty [32m✔[0m
+      package [32m✔[0m
+      version 
+        invalid [32m✔[0m
+        valid [32m✔[0m
+    gerrit changes 
+      empty [32m✔[0m
+      unspecified [32m✔[0m
+      change [32m✔[0m
+      host [32m✔[0m
+      patchset [32m✔[0m
+      project [32m✔[0m
+      ok [32m✔[0m
+    gitiles commit [32m✔[0m
+    notify 
+      empty [32m✔[0m
+      pubsub topic [32m✔[0m
+      user data [32m✔[0m
+      ok [32m✔[0m
+    priority 
+      negative [32m✔[0m
+      excessive [32m✔[0m
+    properties 
+      prohibited [32m✔[0m
+      ok [32m✔[0m
+    tags [32m✔[0m
+    experiments 
+      ok [32m✔[0m
+      bad name [32m✔[0m
+      bad reserved [32m✔[0m
+
+[31m[0m[33m[0m[33m
+923 total assertions[0m
+
+
+  setInfraAgent 
+    bbagent+userpackages [32m✔[0m[32m✔[0m
+    bad bbagent cfg [32m✔[0m[32m✔[0m
+    empty settings [32m✔[0m[32m✔[0m[32m✔[0m
+
+[31m[0m[33m[0m[33m
+930 total assertions[0m
+
+--- PASS: TestScheduleBuild (0.23s)
+FAIL
+FAIL	go.chromium.org/luci/buildbucket/appengine/rpc	0.320s
+FAIL
