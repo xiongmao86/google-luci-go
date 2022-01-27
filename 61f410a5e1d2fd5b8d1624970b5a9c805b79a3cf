@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a4de73_acdc31bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-27T02:11:46Z",
+      "side": 1,
+      "message": "I\u0027ll submit this CL together with https://chromium-review.googlesource.com/c/infra/infra/+/3414451",
+      "revId": "61f410a5e1d2fd5b8d1624970b5a9c805b79a3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
