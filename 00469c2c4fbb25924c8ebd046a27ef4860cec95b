@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9138a50_938ffcea",
+        "filename": "auth_service/api/rpcpb/lookup.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-27T22:34:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f590f628_e1e72465",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "00469c2c4fbb25924c8ebd046a27ef4860cec95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23bb773b_aa3cb33f",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4626348e_b5f54927",
+        "filename": "auth_service/api/rpcpb/lookup.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-27T22:34:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23bb773b_aa3cb33f",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "00469c2c4fbb25924c8ebd046a27ef4860cec95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f0d05a9_52c23b4e",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-26T04:22:48Z",
       "side": 1,
       "message": "This comment has 0 information. All request protos are \"query made by the user\". Statement \"GetSubgraphRequest contains inputs for GetSubgraph RPC\" is also mostly useless, but at least it has some new information. This is a kind of comment often found in RPC proto files.",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "00469c2c4fbb25924c8ebd046a27ef4860cec95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "971151fa_a5fa48f1",
+        "filename": "auth_service/api/rpcpb/lookup.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-27T22:34:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f0d05a9_52c23b4e",
       "range": {
         "startLine": 28,
         "startChar": 3,
