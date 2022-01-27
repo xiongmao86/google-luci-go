@@ -30,6 +30,10 @@ service Groups {
 
   // GetGroup returns information about an individual group, given the name.
   rpc GetGroup(GetGroupRequest) returns (AuthGroup);
+
+  // GetSubgraph returns a Subgraph of ownership and inclusion based on a
+  // principal.
+  rpc GetSubgraph(GetSubgraphRequest) returns (Subgraph);
 }
 
 // ListGroupsResponse is all the groups listed in LUCI Auth Service.
@@ -53,4 +57,50 @@ message AuthGroup {
   string owners = 6;            // e.g: "administrators"
   google.protobuf.Timestamp created_ts = 7;  // e.g: "1972-01-01T10:00:20.021Z"
   string created_by = 8;                     // e.g: "user:test@example.com"
+}
+
+// GetSubgraphRequest contains inputs for GetSubgraph RPC.
+message GetSubgraphRequest {
+  Principal principal = 1;
+}
+
+// Subgraph includes all groups that include a principal (perhaps indirectly) or
+// owned by it (also perhaps indirectly). Each node has an ID that matches its
+// index in "nodes" array. These IDs are referenced in "edges" relations. ID of
+// the node that matches the principal of interest is 0, i.e it is always
+// first(root) in "nodes" array.
+message Subgraph {
+  repeated Node nodes = 1;
+}
+
+// PrincipalKind denotes the type of principal that was received. Possible known
+// kinds include Identity, Glob, Group. A glob is denoted by * being included in
+// the principal. An identity is denoted by @ being included in the principal.
+// Everything else is treated as a group.
+enum PrincipalKind {
+  PRINCIPAL_KIND_UNSPECIFIED = 0;
+  IDENTITY = 1;
+  GROUP = 2;
+  GLOB = 3;
+}
+
+// Principal refers to the search made by the user for a group inclusion search.
+// The principal can be a group, identity, or glob. See PrincipalKind for
+// clarification on how each principal is represented.
+//
+// In the Subgraph, Principal is the root node. Representing where the start of
+// the resulting subgraph is.
+message Principal {
+  PrincipalKind kind = 1;  // e.g. IDENTITY, GROUP, GLOB
+  string name = 2;  // e.g. *@example.com, committer-group,  m0@example.com
+}
+
+// Node is a node in the Subgraph. Could represent any type of PrincipalKind.
+message Node {
+  // A principal represented by this node.
+  Principal principal = 1;
+  // Nodes that directly include it.
+  repeated int64 included_by = 2;
+  // Nodes that are directly owned by it.
+  repeated int64 owns = 3;
 }
