@@ -17,13 +17,19 @@ package requirement
 import (
 	"context"
 	"fmt"
+	"math/rand"
+	"strings"
 
 	"go.chromium.org/luci/auth/identity"
 
+	"go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
+	"go.chromium.org/luci/cv/internal/tryjob/buildbucket"
 )
+
+const buildbucketHost = "cr-buildbucket.appspot.com"
 
 // Input contains all info needed to compute the tryjob requirement.
 type Input struct {
@@ -31,6 +37,7 @@ type Input struct {
 	RunOwner    identity.Identity
 	CLs         []*run.RunCL
 	RunOptions  *run.Options
+	RunMode     run.Mode
 }
 
 // ComputationFailure is what fails the tryjob requirement computation.
@@ -80,8 +87,188 @@ func (r ComputationResult) OK() bool {
 	}
 }
 
-// Compute computes the tryjob requirement to verify the run.
-func Compute(ctx context.Context, in Input) (ComputationResult, error) {
+// isMember checks whether the given identity is included in any of the given
+// named groups.
+func isMember(ctx context.Context, id identity.Identity, groups []string) bool {
 	// TODO(crbug/1257922): implement
-	return ComputationResult{Requirement: &tryjob.Requirement{}}, nil
+	return false
+}
+
+// getRequestedTryjobs checks the given CLs for footers and tags that request
+// specific builders to be included in the tryjobs to require.
+func getRequestedTryjobs(ctx context.Context, cls []*run.RunCL) ([]string, error) {
+	// TODO(crbug/1257922): implement
+	return nil, nil
+}
+
+// locationMatch checks the list of files affected by the given CLs against the
+// given regexes.
+//
+// First removing from the list the files that match locationRegexpExclude, and
+// then matching the remainder against locationRegexp, returning true if
+// there's a match.
+//
+// Returns a computationFailure if the any of the regexps is invalid.
+func locationMatch(ctx context.Context, locationRegexp, locationRegexpExclude []string, cls []*run.RunCL) (bool, ComputationFailure, error) {
+	// TODO(crbug/1257922): implement
+	return false, nil, nil
+}
+
+// makeBuildbucketDefinition converts a builder name to a minimal Definition.
+func makeBuildbucketDefinition(builderName string) (*tryjob.Definition, error) {
+	if builderName == "" {
+		panic("builderName unexpectedly empty")
+	}
+	builderID, err := buildbucket.ParseBuilderID(builderName)
+	if err != nil {
+		return nil, err
+	}
+	return &tryjob.Definition{
+		Backend: &tryjob.Definition_Buildbucket_{
+			Buildbucket: &tryjob.Definition_Buildbucket{
+				Host:    buildbucketHost,
+				Builder: builderID,
+			},
+		},
+	}, nil
+}
+
+// makeDefinition creates a tryjob definition for the given builder names and
+// reuse flag.
+func makeDefinition(builderName, equivalentBuilderName string, disableReuse bool) (*tryjob.Definition, error) {
+	definition, err := makeBuildbucketDefinition(builderName)
+	if err != nil {
+		return nil, err
+	}
+	definition.DisableReuse = disableReuse
+	if equivalentBuilderName != "" {
+		definition.EquivalentTo, err = makeBuildbucketDefinition(equivalentBuilderName)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return definition, nil
+}
+
+func isModeAllowed(mode run.Mode, allowedModes []string) bool {
+	for _, allowed := range allowedModes {
+		if string(mode) == allowed {
+			return true
+		}
+	}
+	return false
+}
+
+// Compute computes the tryjob requirement to verify the run.
+func Compute(ctx context.Context, in Input) (*ComputationResult, error) {
+	// Make the random selections (experiment, equivalentBuilder) deterministic
+	// but dependent on the trigger time so that recomputing for the same
+	// trigger will yield the same result, but triggering repeatedly has a
+	// chance to make different slections.
+	rand := rand.New(rand.NewSource(int64(in.CLs[0].ID) ^ in.CLs[0].Trigger.Time.Seconds))
+
+	ret := &ComputationResult{Requirement: &tryjob.Requirement{
+		RetryConfig: in.ConfigGroup.Content.Verifiers.Tryjob.RetryConfig,
+	}}
+
+	explicitlyRequested, err := getRequestedTryjobs(ctx, in.CLs)
+	if err != nil {
+		return nil, err
+	}
+
+	shouldIncludeExplicitly := func(builder *config.Verifiers_Tryjob_Builder) bool {
+		for i, b := range explicitlyRequested {
+			if b != builder.Name {
+				continue
+			}
+			// Pop the requested builder
+			last := len(explicitlyRequested) - 1
+			explicitlyRequested[i] = explicitlyRequested[last]
+			explicitlyRequested = explicitlyRequested[:last]
+			if len(builder.OwnerWhitelistGroup) > 0 && !isMember(ctx, in.RunOwner, builder.OwnerWhitelistGroup) {
+				// The requested builder is defined, but the owner is not allowed to include it.
+				return false
+			}
+			return true
+		}
+		return false
+	}
+
+	for _, builder := range in.ConfigGroup.Content.Verifiers.Tryjob.Builders {
+		// CLARIFY: Is it okay to assume that at this point the owner has
+		//          permission to skip tryjobs?
+		if in.RunOptions.SkipTryjobs && !builder.DisableReuse {
+			continue
+		}
+
+		// CLARIFY: Should we bypass any of the checks below this block if the
+		//          builder is explicitly included?
+		//          I.e.: Allowed modes, location checks, experiment status, equivalence?
+		//
+		//          Currently, including a builder that is not IncludableOnly
+		//          has no effect.
+		if builder.IncludableOnly && !shouldIncludeExplicitly(builder) {
+			continue
+		}
+
+		// CLARIFY: Is it okay to refer to the first CL's trigger mode?
+		// The current signature does not pass in the run itself to get its
+		// mode.
+		if len(builder.ModeAllowlist) > 0 && !isModeAllowed(in.RunMode, builder.ModeAllowlist) {
+			continue
+		}
+
+		if len(builder.LocationRegexp) > 0 {
+			switch matched, failure, err := locationMatch(ctx, builder.LocationRegexp, builder.LocationRegexpExclude, in.CLs); {
+			case err != nil:
+				return ret, err
+			case failure != nil:
+				return &ComputationResult{ComputationFailure: failure}, nil
+			case !matched:
+				continue
+			}
+		}
+
+		if builder.ExperimentPercentage != 0 && rand.Float32()*100 > builder.ExperimentPercentage {
+			continue
+		}
+
+		// These two strings will be used to generate the definition.
+		triggerBuilder := builder.Name
+		equiBuilder := ""
+
+		if builder.EquivalentTo != nil && !in.RunOptions.SkipEquivalentBuilders {
+			equiBuilder = builder.EquivalentTo.Name
+			if len(builder.EquivalentTo.OwnerWhitelistGroup) == 0 || isMember(ctx, in.RunOwner, []string{builder.EquivalentTo.OwnerWhitelistGroup}) {
+				if builder.EquivalentTo.Percentage == 0 || rand.Float32()*100 <= builder.EquivalentTo.Percentage {
+					// invert equivalence: trigger equivalent, but accept reusing original too.
+					triggerBuilder, equiBuilder = equiBuilder, triggerBuilder
+				}
+			}
+		}
+
+		definition, err := makeDefinition(triggerBuilder, equiBuilder, builder.DisableReuse)
+		if err != nil {
+			return &ComputationResult{ComputationFailure: &computationFailure{err}}, nil
+		}
+		ret.Requirement.Definitions = append(ret.Requirement.Definitions, definition)
+	}
+
+	if len(explicitlyRequested) > 0 {
+		return &ComputationResult{ComputationFailure: &computationFailure{
+			// CLARIFY: Is this okay? i.e. It shouldn't leak anything other
+			// than the names of the explicitly requested builders.
+			fmt.Errorf("at least one of the requested builders is not defined: %s", strings.Join(explicitlyRequested, ", ")),
+		}}, nil
+	}
+
+	return ret, nil
+}
+
+type computationFailure struct {
+	error
+}
+
+func (cf *computationFailure) Reason() string {
+	return cf.Error()
 }
