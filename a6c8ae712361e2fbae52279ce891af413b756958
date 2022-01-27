@@ -16,6 +16,24 @@
       "message": "FWIW; AIX isn\u0027t an officially supported target. You can probably have a `system_aix.go` file (or whatever the GOARCH/GOOS magic is) to have the old implementation just for aix (as \"best effort\")",
       "revId": "a6c8ae712361e2fbae52279ce891af413b756958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "109487de_915a5d80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-01-27T02:06:43Z",
+      "side": 1,
+      "message": "Thanks! The actuall change I made is in the github.com/danjacques/gofslock which breaks the cipd cmd on aix : ( Changing back to syscall should be fine as the only difference here (between unix and syscall) is package name.",
+      "parentUuid": "7cbfb93f_682780f3",
+      "revId": "a6c8ae712361e2fbae52279ce891af413b756958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
