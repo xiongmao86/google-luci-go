@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f09a3c15_083daef7",
+        "filename": "auth_service/api/rpcpb/lookup.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-27T22:39:40Z",
+      "side": 1,
+      "message": "Rewrote, PTAL",
+      "parentUuid": "bbfac449_df7466f2",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 65
+      },
+      "revId": "00469c2c4fbb25924c8ebd046a27ef4860cec95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23c6e238_e7e2d07b",
         "filename": "auth_service/api/rpcpb/lookup.proto",
         "patchSetId": 4
@@ -178,6 +202,30 @@
       "writtenOn": "2022-01-26T04:22:48Z",
       "side": 1,
       "message": "This is a bit abstract and doesn\u0027t have some important information. Consider copying (with necessary adjustments) https://chrome-infra-auth.appspot.com/auth/api#Group%20subgraph comment:\n\n\"\"\"\nSubgraph with all groups that include a principal (perhaps indirectly) or owned by it (also perhaps indirectly). Each node has an ID that matches its index in \"nodes\" array. These IDs are referenced in \"edges\" relations. ID of the node that matches the principal of interest is 0, i.e it is always first in \"nodes\" array.\n\"\"\"\n\nIn particular, it is important to note where the root is (so the caller knows where to start traversing the graph) and what integers mean in relations (they are indexes of nodes in the `nodes` list).",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "00469c2c4fbb25924c8ebd046a27ef4860cec95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc2623f_9bc520f9",
+        "filename": "auth_service/api/rpcpb/lookup.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-27T22:39:40Z",
+      "side": 1,
+      "message": "Reworded based off provided response, PTAL",
+      "parentUuid": "23c6e238_e7e2d07b",
       "range": {
         "startLine": 34,
         "startChar": 0,
