@@ -170,7 +170,8 @@ func mainImpl() int {
 
 	// We send a single status=STARTED here, and will send the final build status
 	// after the user executable completes.
-	_, err = bbclient.UpdateBuild(
+	var updatedBuild *bbpb.Build
+	updatedBuild, err = bbclient.UpdateBuild(
 		ctx,
 		&bbpb.UpdateBuildRequest{
 			Build: &bbpb.Build{
@@ -190,6 +191,12 @@ func mainImpl() int {
 		logging.Errorf(ctx, "Failed to report status STARTED to Buildbucket due to %s", err)
 		return 1
 	}
+	// The build has been canceled, possibly because its parent has terminated.
+	// Bail out early.
+	if updatedBuild.Status == bbpb.Status_CANCELED {
+		logging.Infof(ctx, "This build is canceled")
+		return 0
+	}
 
 	bbclientRetriesEnabled = false // dispatcher.Channel will handle retries
 
@@ -207,7 +214,7 @@ func mainImpl() int {
 	defer cancel()
 
 	dispatcherOpts, dispatcherErrCh := channelOpts(cctx)
-	buildsCh, err := dispatcher.NewChannel(cctx, dispatcherOpts, mkSendFn(cctx, bbclient))
+	buildsCh, err := dispatcher.NewChannel(cctx, dispatcherOpts, mkSendFn(cctx, bbclient, updatedBuild))
 	check(errors.Annotate(err, "could not create builds dispatcher channel").Err())
 	defer buildsCh.CloseAndDrain(cctx)
 
@@ -220,6 +227,12 @@ func mainImpl() int {
 				Id:              input.Build.Id,
 				Status:          bbpb.Status_INFRA_FAILURE,
 				SummaryMarkdown: fmt.Sprintf("fatal error in startup: %s", err),
+			}
+			// The build has been canceled, possibly because its parent has terminated.
+			// Bail out early.
+			if updatedBuild.Status == bbpb.Status_CANCELED {
+				buildsCh.Close()
+				os.Exit(0)
 			}
 			buildsCh.CloseAndDrain(cctx)
 			os.Exit(1)
@@ -359,6 +372,12 @@ func mainImpl() int {
 		if fatalUpdateBuildErrorSlot.Load() == nil {
 			buildsCh.C <- build
 			finalBuild = build
+			// The build has been canceled, possibly because its parent has terminated.
+			// Bail out early.
+			if updatedBuild.Status == bbpb.Status_CANCELED {
+				buildsCh.Close()
+				os.Exit(0)
+			}
 		}
 	}
 	buildsCh.CloseAndDrain(cctx)
@@ -379,6 +398,8 @@ func mainImpl() int {
 		// output from the final push to minimize potential issues.
 		retcode = 1
 	}
+	// No need to check the returned build here because it's already finalizing
+	// the build.
 	bbclientRetriesEnabled = true
 	_, bbErr := bbclient.UpdateBuild(
 		cctx,
