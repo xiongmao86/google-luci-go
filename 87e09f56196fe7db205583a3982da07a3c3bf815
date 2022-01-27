@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "493113e5_446a12b0",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-27T00:09:14Z",
+      "side": 1,
+      "message": "In this case I\u0027m curious if it\u0027d be better to use the canonical way you just listed or if this is fine since the index is returned from range?",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 1
+      },
+      "revId": "87e09f56196fe7db205583a3982da07a3c3bf815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

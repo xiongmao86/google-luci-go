@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "738fa1e6_d5037c0d",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-27T00:09:14Z",
+      "side": 1,
+      "message": "I assume you meant NewGraph()? I placed it in initialize nodes so it\u0027s only called once.",
+      "parentUuid": "411c73ca_c9fafc71",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 35
+      },
+      "revId": "e9b29dbae08f594d2d56a688bd149611f8dc3148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9e6b35b_c089a225",
         "filename": "auth_service/impl/model/graph/graph.go",
         "patchSetId": 14
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-26T22:43:20Z",
       "side": 1,
       "message": "nit: just g.globsIndex[glob] here, the variable is not used anywhere else",
+      "range": {
+        "startLine": 127,
+        "startChar": 26,
+        "endLine": 127,
+        "endChar": 44
+      },
+      "revId": "e9b29dbae08f594d2d56a688bd149611f8dc3148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c22a49c_0e6d7b51",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-27T00:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9e6b35b_c089a225",
       "range": {
         "startLine": 127,
         "startChar": 26,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-26T22:43:20Z",
       "side": 1,
       "message": "The more canonical way:\n\n  keys :\u003d make([]string, 0, len(globs))\n  for k :\u003d range globs {\n    keys \u003d append(keys, k)\n  }",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 2
+      },
+      "revId": "e9b29dbae08f594d2d56a688bd149611f8dc3148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1757369_e9775c7c",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-27T00:09:14Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bb036009_8cbba2ce",
       "range": {
         "startLine": 160,
         "startChar": 0,
