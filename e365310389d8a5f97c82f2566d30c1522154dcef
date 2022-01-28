@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb37209_5d537417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-28T02:19:20Z",
+      "side": 1,
+      "message": "Sorry for being nitpicky, but documenting public API (in particular in protos) is *extremely important*. In many cases it is more important than details of the actual implementation. It is the contract various engineers (you likely will never meet) read. They may not have full understanding of how the service works. They may glance over docs and read only parts they think are important. They may latch onto accidental weird-ass behaviors and consider it part of the supported contract.\n\nThe API and API docs should be:\n1. Minimal. Don\u0027t promise functionality that is is not available, or you are not sure about.\n2. Unambiguous and precise.\n3. Concise, no self-repetition, formulated using a simple language.\n\nOnce something is documented in a public API, and people depend on it, it becomes *extremely difficult to get rid of it*. By putting it into an API, you promise to support it. You can\u0027t just remove it or change it: it will break someone. You\u0027ll need to figure out workarounds and do \"migrations\". This is giant PITA.\n\nThat\u0027s the reason API should be minimal. It is 1000x easier to add new stuff to it rather than remove it.\n\nIf people start depend on some observed behavior, but it is not documented, breaking them is still bad, but less bad than breaking the publicly documented API. You can theoretically say \"It\u0027s your problem you depend on undocumented behavior\". To help with this kind of conversations the API docs should be *precise*, so it is crystal clear what behavior is promised, and what is accidental. \n\nIdeally the API should be structured in a way that there\u0027s no accidental behaviors. For example in your CL, Node ID is problematic because on one hand it allows to return nodes with IDs like 123435345345, 5345423425234234, 756712343535 (the API structure doesn\u0027t forbid that), but on the other hand people will observe that IDs are always sequential and they\u0027ll start depending on that. If you ever need to start returning nodes with IDs 123435345345, some clients (who follow API docs to the letter) would be fine, but some (who depend on accidental behavior) would break. Documenting in the API that \"IDs match indexes of nodes in the `nodes` list\" *or* \"node IDs can be arbitrary int64 integers\" would help in this situation. Remove node IDs entirely is better, since there\u0027s no ambiguity then how to treat them.\n\nFinally, no one will read your doc like a book. They\u0027ll open the one RPC message they are interested about, quickly glance over its fields, make some assumptions, at most read docs of related enums and messages, and proceed to write code that calls this RPC. That\u0027s the reason the docs should be concise and written in a simple language. No one will read paragraphs of dense text. At least not at first. If you do have something complicated, explain the gist of it first in a concise way and move details into a separate paragraph this will likely be skipped during the first read.",
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6c2b3a_026c51e1",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-28T02:19:20Z",
+      "side": 1,
+      "message": "This is not 100% accurate. The graph is composed not only of groups, but also globs. I think it is also unnecessary to repeat details of supported principal kinds, we already have PrincipalKind enum for it. Finally, we decided to omit ownership for now, so I think something like that would be simpler:\n\n  GetSubgraph returns a Subgraph without information about groups that include\n  a principal (perhaps indirectly or via globs). Here a principal is either \n  an identity, a group or a glob (see PrincipalKind enum).",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 46
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f943ff5a_8cb6dad7",
@@ -24,6 +64,191 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da847eb_76138e91",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-28T02:19:20Z",
+      "side": 1,
+      "message": "It is fine.",
+      "parentUuid": "f943ff5a_8cb6dad7",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a30f92_7c663a57",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-28T02:19:20Z",
+      "side": 1,
+      "message": "please remove mentions of ownership from the API since we are not implementing it for now",
+      "range": {
+        "startLine": 67,
+        "startChar": 21,
+        "endLine": 67,
+        "endChar": 30
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0d24ff_7b672033",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-28T02:19:20Z",
+      "side": 1,
+      "message": "this should be in Node doc, not here",
+      "range": {
+        "startLine": 74,
+        "startChar": 50,
+        "endLine": 78,
+        "endChar": 65
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ada1ca_facc78f0",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-28T02:19:20Z",
+      "side": 1,
+      "message": "Since were are removing \"ID\": \n\n  // The node representing a principal passed to GetSubgraph is always the \n  // first in the list.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 79
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4183c908_94427fe3",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-28T02:19:20Z",
+      "side": 1,
+      "message": "this comment is unnecessary, the reader can just look at what this enum defines",
+      "range": {
+        "startLine": 86,
+        "startChar": 68,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c93d99b_240bf218",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-28T02:19:20Z",
+      "side": 1,
+      "message": "This is not correct in this API anymore. It was correct in JSON API where the API had to \"guess\" the principal kind. But here we ask to provide it explicitly as part of Principal proto. \n\nThis whole enum can be documented like:\n\n  // PrincipalKind denotes the type of principal used for the search.\n  enum PrincipalKind {\n    PRINCIPAL_KIND_UNSPECIFIED \u003d 0;\n    // A single individual identity, e.g. \"user:someone@example.com\".\n    IDENTITY \u003d 1;\n    // A group name, e.g. \"some-group\".\n    GROUP \u003d 2; \n    // An identity glob, e.g. \"user:*@example.com\".\n    GLOB \u003d 3;\n  }",
+      "range": {
+        "startLine": 87,
+        "startChar": 41,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8127e0_bbe8a241",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-28T02:19:20Z",
+      "side": 1,
+      "message": "\"user:*@example.com\", \"commiter-group\", \"user:m0@example.com\"\n\nIn CRIA API model identities are always prefixed with their kind. The UI just omits \"user:...\". The API should not omit anything.",
+      "range": {
+        "startLine": 103,
+        "startChar": 28,
+        "endLine": 103,
+        "endChar": 75
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb18703_d95f894c",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-28T02:19:20Z",
+      "side": 1,
+      "message": "\"directly include\"\n\nThis is important. If the caller wants to find indirect inclusions, they\u0027ll need to traverse this graph themselves (this is what CRIA web UI is doing). \n\nThe purpose of GetSubgraph API is to provide *minimum* amount of information to allow such traversals. In theory it can return a graph with *all groups ever* and let the caller traverse it. But it would be very inefficient, since most of nodes of this group graph would never be visited.\n\nAnother alternative API would be to do all traversals on the backend side and return flat lists, like \"all groups the principal is a member of\". When I was adding \"Lookup\" functionality I decided against this approach, since it required to figure out all possible ways a graph might be traversed in advance. Instead I decided to return the information in graph way and allow the client to traverse it in however way they wish.\n\nSeparately, need to specify what int64 actually means (since we are removing \"id\"):\n\n  // Nodes that directly include this principal.\n  //\n  // Each item is an index of a Node in Subgraph\u0027s `nodes` list.",
+      "range": {
+        "startLine": 115,
+        "startChar": 16,
+        "endLine": 115,
+        "endChar": 23
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "979d913e_42a08b9e",
@@ -37,6 +262,30 @@
       "writtenOn": "2022-01-27T22:34:59Z",
       "side": 1,
       "message": "Is id necessary? I\u0027m not sure if it\u0027s relevant for a Node to know it\u0027s own place within the array of Nodes if it doesn\u0027t reference itself?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 15
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f728bc8b_4a2647f8",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-28T02:19:20Z",
+      "side": 1,
+      "message": "I don\u0027t think it is necessary. Its presence would introduce some unnecessary ambiguity and complexity. Like, if I\u0027m calling this API, can I rely on Nodes to be ordered by their IDs without gaps? If yes, then \"id\" are redundant. If not, then I must be ready to handle out-of-order IDs, big gaps between them, etc. If \"id\" is here, then I might assume I need to handle this more complex case of unordered `nodes`.",
+      "parentUuid": "979d913e_42a08b9e",
       "range": {
         "startLine": 119,
         "startChar": 0,
