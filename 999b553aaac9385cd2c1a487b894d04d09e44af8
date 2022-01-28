@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53261349_71120852",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-28T21:55:00Z",
+      "side": 1,
+      "message": "this is out of the lucictx deadline, applied in L208. Perhaps, this can be moved to L216.",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 19
+      },
+      "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
