@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56439f6_017c539d",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-28T23:50:05Z",
+      "side": 1,
+      "message": "nvm me, I miss the max delay part.",
+      "parentUuid": "b70dd0f5_22da3721",
+      "range": {
+        "startLine": 180,
+        "startChar": 39,
+        "endLine": 180,
+        "endChar": 52
+      },
+      "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b56af91_bb94dd2c",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Could you elaborate your concern?\n\nI mean the core fix on the mentioned bug is https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/build_client.go;l\u003d99;drc\u003d7fbe4c185b3270167d219de9302dd92c960ae878 which sets a 5s timeout for each RPC. I don\u0027t think it has anything to do with retrying DeadlineExceeded errors?",
       "parentUuid": "3b56af91_bb94dd2c",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 31
+      },
+      "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8beec82e_a889b343",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-28T23:50:05Z",
+      "side": 1,
+      "message": "So I think with bbclientRetriesEnabled set to false, it is also disabling the retry at prpc layer, therefore, here is the only place we conduct retry. If unfortunately, the rpc call fail because of hitting 5s timeout, with this change, bbagent will just fail immediately. However, before, since we are performing prpc layer retry, transient timeout issue should be fixed after retry. Note that, prpc consider timeout as transient error and that\u0027s the reason why retry is happening at prpc layer: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/grpc/prpc/client.go;l\u003d674-687;drc\u003d8e944005719b0d612a63263176ec2a75ee78a850",
+      "parentUuid": "4aac84e3_154a9f51",
       "range": {
         "startLine": 192,
         "startChar": 6,
