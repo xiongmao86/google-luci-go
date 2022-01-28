@@ -39,6 +39,52 @@
       },
       "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a13496e_1fd00aa6",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-28T22:03:25Z",
+      "side": 1,
+      "message": "This would retry for ~204s. Maybe we should just have a customized retry parameter to limit the retry within 1 min.",
+      "range": {
+        "startLine": 180,
+        "startChar": 39,
+        "endLine": 180,
+        "endChar": 52
+      },
+      "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b56af91_bb94dd2c",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-28T22:03:25Z",
+      "side": 1,
+      "message": "This doesn\u0027t include DeadlineExceeded which I\u0027m afraid will bring back https://crbug.com/1223461",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 31
+      },
+      "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
