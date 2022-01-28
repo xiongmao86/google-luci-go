@@ -66,6 +66,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b70dd0f5_22da3721",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-28T23:24:13Z",
+      "side": 1,
+      "message": "The default is \n\nExponentialBackoff{\n\tLimited: Limited{\n\t\tDelay:   200 * time.Millisecond,\n\t\tRetries: 10,\n\t},\n\tMaxDelay:   10 * time.Second,\n\tMultiplier: 2,\n}\n\nSo the longest it would take should be 52.6s\n(0.2s + 0.4s + 0.8s + 1.6s + 3.2s + 6.4s + 10s + 10s + 10s + 10s). Did I do the math wrong?",
+      "parentUuid": "3a13496e_1fd00aa6",
+      "range": {
+        "startLine": 180,
+        "startChar": 39,
+        "endLine": 180,
+        "endChar": 52
+      },
+      "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3947771f_3245e1b5",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-28T23:24:13Z",
+      "side": 1,
+      "message": "It was out of the lucictx deadline prior this change. Do you mean we should have put it in the deadline before? Or after this change you think we should put it in the dealine now?",
+      "parentUuid": "53261349_71120852",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 19
+      },
+      "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b56af91_bb94dd2c",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 3
@@ -77,6 +125,30 @@
       "writtenOn": "2022-01-28T22:03:25Z",
       "side": 1,
       "message": "This doesn\u0027t include DeadlineExceeded which I\u0027m afraid will bring back https://crbug.com/1223461",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 31
+      },
+      "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aac84e3_154a9f51",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-28T23:24:13Z",
+      "side": 1,
+      "message": "Could you elaborate your concern?\n\nI mean the core fix on the mentioned bug is https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/build_client.go;l\u003d99;drc\u003d7fbe4c185b3270167d219de9302dd92c960ae878 which sets a 5s timeout for each RPC. I don\u0027t think it has anything to do with retrying DeadlineExceeded errors?",
+      "parentUuid": "3b56af91_bb94dd2c",
       "range": {
         "startLine": 192,
         "startChar": 6,
