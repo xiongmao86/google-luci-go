@@ -22,6 +22,30 @@
       },
       "revId": "87e09f56196fe7db205583a3982da07a3c3bf815",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eafc8ff_a189a36c",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-28T01:19:30Z",
+      "side": 1,
+      "message": "The best way would be to get rid of sortKeys to avoid awkward casts between identity.Glob\u003c-\u003estring and extra allocations:\n\n  g.globs \u003d make([]identity.Glob, 0, len(g.globsIndex))\n  for glob :\u003d range g.globsIndex {\n    g.globs \u003d append(g.globs, glob)\n  }\n  sort.Slice(g.globs, func(i, j int) bool {\n    return g.globs[i] \u003c g.globs[j]\n  })",
+      "parentUuid": "493113e5_446a12b0",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 1
+      },
+      "revId": "87e09f56196fe7db205583a3982da07a3c3bf815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
