@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56a2d22a_b9ae7aa0",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-29T00:16:03Z",
+      "side": 1,
+      "message": "Yes, I think we should put it in the deadline now.\n\nIt was not a big deal before, but w/ retries, it sounds reasonable to count the time spent on the UpdateBuild(STARTED) into the total execution time of bbagent controlled by the lucictx deadline.",
+      "parentUuid": "3947771f_3245e1b5",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 19
+      },
+      "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b56af91_bb94dd2c",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 3
