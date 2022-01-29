@@ -277,6 +277,30 @@
       },
       "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e7d30a_2854f495",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T02:11:16Z",
+      "side": 1,
+      "message": "You are right 😊 Hopefully we can remove this nasty thing thing really soon :fingercrossed.",
+      "parentUuid": "271da8b1_311b44de",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 31
+      },
+      "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
