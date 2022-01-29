@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659ed793_5301a9d0",
+        "filename": "auth_service/impl/servers/lookup/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-01-29T18:30:35Z",
+      "side": 1,
+      "message": "There should be error responses for malformed requests that are not internal errors. Example: the principal is specified wrongly.",
+      "range": {
+        "startLine": 36,
+        "startChar": 14,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "e0383d2490003b4ab9dda420ddc218435e1fff5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b812b00d_9ef93f07",
+        "filename": "auth_service/impl/servers/lookup/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-01-29T18:30:35Z",
+      "side": 1,
+      "message": "This won\u0027t always be Internal; could legitimately just be not found which is a different class of error that the client needs to handle differently than a server failure.",
+      "range": {
+        "startLine": 64,
+        "startChar": 34,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "e0383d2490003b4ab9dda420ddc218435e1fff5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
