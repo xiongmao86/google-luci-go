@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b119023b_d2e7c323",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T02:13:40Z",
+      "side": 1,
+      "message": "No need to rush! feel free to address them after your vacation. Sorry that it took me a while to review because I need to pick up my knowledge on how CQDaemon computes requirement again. Wish you have a good vacation!",
+      "parentUuid": "30127d54_1195e134",
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2307d4ea_678c67b7",
