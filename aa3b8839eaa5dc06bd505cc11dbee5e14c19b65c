@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10fc9b4f_39b5c007",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-01-29T18:03:17Z",
+      "side": 1,
+      "message": "nit: this is kind of hard to understand",
+      "range": {
+        "startLine": 120,
+        "startChar": 51,
+        "endLine": 121,
+        "endChar": 57
+      },
+      "revId": "aa3b8839eaa5dc06bd505cc11dbee5e14c19b65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9e0669_b5a080c3",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-01-29T18:03:17Z",
+      "side": 1,
+      "message": "What resets this later when the filter is cleared?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 44
+      },
+      "revId": "aa3b8839eaa5dc06bd505cc11dbee5e14c19b65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
