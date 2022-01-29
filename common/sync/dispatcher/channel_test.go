@@ -669,3 +669,47 @@ func TestSizeBasedChannel(t *testing.T) {
 		So(out[len(out)-1], ShouldResemble, "extra string")
 	})
 }
+
+func TestMinimalFrequency(t *testing.T) {
+	Convey(`send w/ minimal frequency`, t, func() {
+		ctx := context.Background() // uses real time!
+		ctx, dbg := dbgIfVerbose(ctx)
+
+		sentBatches := []int{}
+
+		ch, err := NewChannel(ctx, &Options{
+			MinimalFrequency: 10 * time.Millisecond,
+			DropFn:           noDrop,
+			Buffer: buffer.Options{
+				MaxLeases:     1,
+				BatchItemsMax: 1,
+				FullBehavior:  &buffer.BlockNewItems{MaxItems: 20},
+			},
+			testingDbg: dbg,
+		}, func(batch *buffer.Batch) (err error) {
+			if batch != nil {
+				sentBatches = append(sentBatches, batch.Data[0].Item.(int))
+			} else {
+				fmt.Println("nil batch")
+				sentBatches = append(sentBatches, -1)
+			}
+			return
+		})
+		So(err, ShouldBeNil)
+
+		expected := []int{}
+
+		for i := 0; i < 20; i++ {
+			ch.C <- i
+			if i == 9 {
+				time.Sleep(30 * time.Millisecond) // to make a gap that ch is empty.
+			} else if i == 10 {
+				expected = append(expected, -1, -1)
+			}
+			expected = append(expected, i)
+		}
+		ch.CloseAndDrain(ctx)
+
+		So(sentBatches, ShouldResemble, expected)
+	})
+}
