@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d97797_b43b38e9",
+        "filename": "auth_service/services/frontend/static/js/common.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-01-29T18:35:07Z",
+      "side": 1,
+      "message": "I don\u0027t know anything about the JS ecosystem but I\u0027m surprised that this is the best that can be done in modern browsers. 😞",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "d04f7b4b0a80e9f07dd0f205612b47e39281f5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0ca649_71bf8ae0",
+        "filename": "auth_service/services/frontend/static/js/lookup.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-01-29T18:35:07Z",
+      "side": 1,
+      "message": "nit: fix whitespace",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "d04f7b4b0a80e9f07dd0f205612b47e39281f5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0bf5ad_7c090731",
+        "filename": "auth_service/services/frontend/static/js/lookup.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-01-29T18:35:07Z",
+      "side": 1,
+      "message": "will it handle the case of having a \":\" but being neither email or a glob?",
+      "range": {
+        "startLine": 80,
+        "startChar": 53,
+        "endLine": 80,
+        "endChar": 56
+      },
+      "revId": "d04f7b4b0a80e9f07dd0f205612b47e39281f5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
