@@ -160,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a962f72b_45f81572",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-29T00:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a2d22a_b9ae7aa0",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 19
+      },
+      "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b56af91_bb94dd2c",
@@ -221,6 +245,30 @@
       "side": 1,
       "message": "So I think with bbclientRetriesEnabled set to false, it is also disabling the retry at prpc layer, therefore, here is the only place we conduct retry. If unfortunately, the rpc call fail because of hitting 5s timeout, with this change, bbagent will just fail immediately. However, before, since we are performing prpc layer retry, transient timeout issue should be fixed after retry. Note that, prpc consider timeout as transient error and that\u0027s the reason why retry is happening at prpc layer: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/grpc/prpc/client.go;l\u003d674-687;drc\u003d8e944005719b0d612a63263176ec2a75ee78a850",
       "parentUuid": "4aac84e3_154a9f51",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 31
+      },
+      "revId": "999b553aaac9385cd2c1a487b894d04d09e44af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271da8b1_311b44de",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-29T00:31:04Z",
+      "side": 1,
+      "message": "Actually, I think we should be OK: transientHTTPError is still called, which means if context DeadlineExceeded, the returned err will have the transient tag attached, so the retry here should retry it.\n\nAnd because of the same reason, I think we don\u0027t need to check other codes as well.",
+      "parentUuid": "8beec82e_a889b343",
       "range": {
         "startLine": 192,
         "startChar": 6,
