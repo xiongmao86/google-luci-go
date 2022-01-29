@@ -313,6 +313,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45460d9d_21bf4b3a",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "You are absolutely right, I totally missed this behavior in CQDaemon\u0027s code. As per our discussion, I created: https://crbug.com/1292195. Therefore can you create a new function to hide the logic",
+      "parentUuid": "2c4c1109_d6eac2ba",
+      "range": {
+        "startLine": 184,
+        "startChar": 5,
+        "endLine": 184,
+        "endChar": 30
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12d4a832_1e5a21c6",
         "filename": "cv/internal/tryjob/requirement/requirement.go",
         "patchSetId": 1
@@ -383,6 +407,30 @@
       "side": 1,
       "message": "How about when the owner does have access to the builder, should we still check mode, location and experiment?",
       "parentUuid": "0851dcd6_e0ec8341",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 83
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f126bb_0381bc3b",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "\u003e How about when the owner does have access to the builder, should we still check mode, location and experiment?\n\nNo, see: https://chrome-internal.googlesource.com/infra/infra_internal/+/739f582b8d6e8c68efb1cc3d539472140f8e9422/infra_internal/services/cq/verification/tryjob_utils.py#160",
+      "parentUuid": "dc802451_f557e388",
       "range": {
         "startLine": 188,
         "startChar": 0,
@@ -489,6 +537,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc942dce_490c48c3",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "By default, if locationRegexp is not provided, builder will always be included: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/cq.proto;l\u003d490;drc\u003de47b2d74e53d61e1185e1b7bc9b50c5046c3757b\n\nI think the doc has an exact case where locationRegexp is empty but locationRegexpExclude is not: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/cq.proto;l\u003d524-527;drc\u003de47b2d74e53d61e1185e1b7bc9b50c5046c3757b\n\nEven though I remember \"^.*$\" will be added implicitly when locationRegexp is empty, we\u0027d better not rely on that since it\u0027s easy to check.",
+      "parentUuid": "e56edcd2_d700f994",
+      "range": {
+        "startLine": 198,
+        "startChar": 32,
+        "endLine": 198,
+        "endChar": 33
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d12d129_43d44cc7",
         "filename": "cv/internal/tryjob/requirement/requirement.go",
         "patchSetId": 1
@@ -524,6 +596,30 @@
       "side": 1,
       "message": "It should be validated before, but if the strings given are not valid regular expressions, or we have locationRegexpExclude without locationRegexp, then the configuration may be off. (see reply to comment above)",
       "parentUuid": "2d12d129_43d44cc7",
+      "range": {
+        "startLine": 199,
+        "startChar": 19,
+        "endLine": 199,
+        "endChar": 26
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa0f6397_f7218d21",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "I think we should assume config is always valid at this point. regular expression will be validated when ingesting the config.",
+      "parentUuid": "cb2b2b22_204c9c64",
       "range": {
         "startLine": 199,
         "startChar": 19,
@@ -665,6 +761,30 @@
       "side": 1,
       "message": "It\u0027s not done like this, but this IIUC is what Andrii suggested in my notes. I\u0027ve tagged you in the doc, linking to this comment.",
       "parentUuid": "e8ad8836_6e8ecb89",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 4
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4f1cfc_fd8d75df",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "makes sense to me!",
+      "parentUuid": "f05792e2_ca811ae3",
       "range": {
         "startLine": 218,
         "startChar": 0,

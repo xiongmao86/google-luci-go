@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2307d4ea_678c67b7",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "Good job! this is better than using the time I proposed.\n\ntwo further optimization I would suggest.\n\n1. using the first CLID would be tricky because Run with CL A and Run with CL A+B will use the same seed. Instead I would suggest `seed \u003d converToInt(first 8 bytes of sha256(clid for clid in sorted(cls))` if you want each run have different seed, you can hash the run ID at the end  or all triggering time.\n2. use different rand for experiment and equivalent builder. Therefore, if a config add a new equivalent builder, that shouldn\u0027t affect the decision of experiment. If you want different seed for two rand, you can hash addition \"experimental\" and \"equivalent_builder\" string when computing the seed.",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 87
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45ba249f_bb60ea17",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "I just come to realize that it\u0027s more than RunOwner. all owners of the CL should be in the one of those groups: \nhttp://cs/chromium_infra_internal/infra_internal/services/cq/verification/tryjob.py;l\u003d184-188;rcl\u003df1d2a85da440c32462fc1261a7e57368b2704fe3",
+      "range": {
+        "startLine": 196,
+        "startChar": 61,
+        "endLine": 196,
+        "endChar": 72
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54134018_8674720e",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "This is not efficient because the time complexity is O(M*N) where M is the number of builders defined in the Project config and N is the number of explicitly included builder. Consider using stringset instead.\n\nAlso, Consider the following structure instead of using an anonymous function for better readability.\n\n```\nfunc getIncludedTryjobs(ctx context.Context, cls []*run.RunCL) (stringSet.Set, error) {\n  //...\n}\n\n// In Compute\nincludedTryjobs, err :\u003d getIncludedTryjobs(ctx, in.CLs)\nif err !\u003d nil {\n  return nil, err\n}\n//...\nfor _, builder :\u003d range in.ConfigGroup.Content.Verifiers.Tryjob.Builders {\n  //..\n  switch {\n  case includedTryjobs.Del(builder.GetName()):\n    if !isMember(ctx, in.RunOwner, builder.GetOwnerWhitelistGroup()...) {\n      return \u0026ComputationResult{ComputationFailure: ...}, nil\n    }\n  case includedTryjobs.Del(builder.GetEquivalentTo().GetName()):\n    if !isMember(ctx, in.RunOwner, builder.GetEquivalentTo().GetOwnerWhitelistGroup()...) {\n      return \u0026ComputationResult{ComputationFailure: ...}, nil\n    }\n  default:\n    continue\n  }\n  //...    \n}\n```",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 0
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f10c38_33a0619a",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "What about SkipPresubmit?",
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a17bf6_a7a2c07c",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 10
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7d7d05_18795a14",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "Del. Reason: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/cq.proto;l\u003d557-558;drc\u003de47b2d74e53d61e1185e1b7bc9b50c5046c3757b",
+      "range": {
+        "startLine": 262,
+        "startChar": 7,
+        "endLine": 262,
+        "endChar": 46
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bee0fd6_bd6f071a",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "return nil, error\n\nNot every error would be computation failure.",
+      "range": {
+        "startLine": 271,
+        "startChar": 3,
+        "endLine": 272,
+        "endChar": 3
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c639c22_5725e073",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "1. This is okay\n2. I think this is not the purpose I create ComputationFailure interface. For example, I would imagine we return something like.\n\n\n```\ntype includedBuildersNotDefinedFailure struct{\n  builders []string\n}\n\nfunc (f includedBuildersNotDefinedFailure) Reason() string {\n  return fmt.Sprintf(\"following builders are included but not defined in Project Config: %s\", strings.Join(explicitlyRequested, \", \"))\n}\n\n// ...\n\nif len(explicitlyRequested) \u003e 0 {\n  return \u0026ComputationResult{ComputationFailure: includedBuildersNotDefinedFailure{builders: explicitlyRequested}}, nil\n}\n```\n\nso that each failure has a concrete type to improve the readability and differ itself from other errors.",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 116
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

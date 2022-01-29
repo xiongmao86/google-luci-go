@@ -16,6 +16,138 @@
       "message": "Addressed some of the feedback.",
       "revId": "6071fe4a6bb0f749ad740bfad820eee51cfd796d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2fceda3_099aa428",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "nit: move it to buildbucket package (e.g. buildbucket.ProdHost) or use BuildbucketHost from https://pkg.go.dev/go.chromium.org/luci/hardcoded/chromeinfra",
+      "revId": "6071fe4a6bb0f749ad740bfad820eee51cfd796d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff58613_90674f56",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "nit: I\u0027d suggest a use `groups ...string` which should avoid some boilerplate code at the callsite(e.g. zero length check,force creating slice). Make sure you clearly document the behavior when empty groups are provided.",
+      "range": {
+        "startLine": 92,
+        "startChar": 57,
+        "endLine": 92,
+        "endChar": 72
+      },
+      "revId": "6071fe4a6bb0f749ad740bfad820eee51cfd796d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c51bf330_716509ed",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "nit: I would use `Included` to avoid introducing another terminology.",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 17
+      },
+      "revId": "6071fe4a6bb0f749ad740bfad820eee51cfd796d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64842eb8_bc884c1c",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "We should panic instead. All regexps have been validated during ingestion [1]. I think we should just assume they are always valid and panic if not so.\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/configs/validation/project.go;l\u003d409-410;drc\u003dd456942e37c3239892b8bb0b6a11412e6dafee9b",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 69
+      },
+      "revId": "6071fe4a6bb0f749ad740bfad820eee51cfd796d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a540ca2d_9ae2a125",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "nit: fmt.Errorf(\"builderName unexpectedly empty\") for consistency.",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 40
+      },
+      "revId": "6071fe4a6bb0f749ad740bfad820eee51cfd796d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b537551a_598a1ef4",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-01-29T01:21:08Z",
+      "side": 1,
+      "message": "nit: I\u0027d move this into `isModeAllowed` as well.",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 35
+      },
+      "revId": "6071fe4a6bb0f749ad740bfad820eee51cfd796d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
