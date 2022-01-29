@@ -54,14 +54,14 @@ func (state *coordinatorState) dbg(msg string, args ...interface{}) {
 	}
 }
 
-func (state *coordinatorState) sendBatches(ctx context.Context, now time.Time, send SendFn) time.Duration {
+func (state *coordinatorState) sendBatches(ctx context.Context, now, lastSend time.Time, send SendFn) (time.Time, time.Duration) {
 	if state.canceled {
 		for _, batch := range state.buf.ForceLeaseAll() {
 			state.dbg("  >dropping batch: canceled")
 			state.opts.DropFn(batch, false)
 			state.buf.ACK(batch)
 		}
-		return 0
+		return lastSend, 0
 	}
 
 	// while the context is not canceled, send stuff batches we're able to send.
@@ -76,13 +76,14 @@ func (state *coordinatorState) sendBatches(ctx context.Context, now time.Time, s
 			// We have to wait until the next send token is available. Cancel the
 			// reservation for now, since we're going to wait via getNextTimingEvent.
 			res.CancelAt(now)
-			return delay
+			return lastSend, delay
 		}
 
 		// We're allowed to send, see if there's actually anything to send.
 		if batchToSend := state.buf.LeaseOne(now); batchToSend != nil {
 			// got a batch! Send it.
 			state.dbg("  >sending batch")
+			lastSend = clock.Now(ctx)
 			go func() {
 				state.resultCh <- workerResult{
 					batch: batchToSend,
@@ -90,20 +91,29 @@ func (state *coordinatorState) sendBatches(ctx context.Context, now time.Time, s
 				}
 			}()
 		} else {
-			// Otherwise we're done sending batches for now. Cancel the reservation,
-			// since we can't use it.
+			// No more batches. Cancel the reservation, since we can't use it.
 			res.CancelAt(now)
+
+			// But before break, check if the minimal frequency has reached and we
+			// need to send a nil batch.
+			if state.opts.MinimalFrequency > 0 && now.Sub(lastSend) >= state.opts.MinimalFrequency {
+				// Send a nil batch.
+				state.dbg("  >sending empty batch")
+				lastSend = clock.Now(ctx)
+				send(nil)
+			}
 			break
 		}
 	}
 
-	return 0
+	return lastSend, 0
 }
 
 // getNextTimingEvent returns a clock.Timer channel which will activate when the
 // later of the following happen:
 //   * buffer.NextSendTime
 //   * nextQPSToken
+//   * state.opts.MinimalFrequency
 func (state *coordinatorState) getNextTimingEvent(now time.Time, nextQPSToken time.Duration) <-chan clock.TimerResult {
 	var resetDuration time.Duration
 	var msg string
@@ -116,6 +126,11 @@ func (state *coordinatorState) getNextTimingEvent(now time.Time, nextQPSToken ti
 	if nextQPSToken > resetDuration {
 		resetDuration = nextQPSToken
 		msg = "waiting on QPS limit"
+	}
+
+	if state.opts.MinimalFrequency > resetDuration {
+		resetDuration = state.opts.MinimalFrequency
+		msg = "waiting on MinimalFrequency"
 	}
 
 	if resetDuration > 0 {
@@ -191,14 +206,17 @@ func (state *coordinatorState) run(ctx context.Context, send SendFn) {
 	defer close(state.resultCh)
 	defer state.timer.Stop()
 
+	var lastSend time.Time
 loop:
 	for {
 		state.dbg("LOOP (closed: %t, canceled: %t): buf.Stats[%+v]",
 			state.closed, state.canceled, state.buf.Stats())
 
 		now := clock.Now(ctx)
+		lastSend = now
 
-		resDelay := state.sendBatches(ctx, now, send)
+		var resDelay time.Duration
+		lastSend, resDelay = state.sendBatches(ctx, now, lastSend, send)
 
 		// sendBatches may drain the buf if we're in the canceled state, so pull it
 		// again to see if it's empty.
@@ -276,7 +294,7 @@ loop:
 			// opportunistically attempt to send batches; either a new batch is ready
 			// to be cut or the qps timer is up. This lowers the upper bound variance
 			// and gets a bit closer to the QPS target.
-			state.sendBatches(ctx, result.Time, send)
+			lastSend, _ = state.sendBatches(ctx, result.Time, lastSend, send)
 		}
 	}
 

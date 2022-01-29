@@ -16,6 +16,7 @@ package dispatcher
 
 import (
 	"context"
+	"time"
 
 	"golang.org/x/time/rate"
 
@@ -113,6 +114,14 @@ type Options struct {
 	//
 	// Default: No limit.
 	QPSLimit *rate.Limiter
+
+	// [OPTIONAL] The minimal frequency of invoking SendFns.
+	// If specified, if the last SendFn was invoked longer than MinimalFrequency,
+	// the dispatcher will invoke SendFn with a nil batch. And the SendFn should
+	// have the functionality to handle a nil batch.
+	//
+	// Default: No limit.
+	MinimalFrequency time.Duration
 
 	// [OPTIONAL]
 	// Should return the size of the given buffer item (i.e. what you push into
