@@ -24,6 +24,7 @@ import (
 
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl/model"
+	"go.chromium.org/luci/auth_service/impl/model/graph"
 	"go.chromium.org/luci/gae/service/datastore"
 )
 
@@ -60,4 +61,49 @@ func (*Server) GetGroup(ctx context.Context, request *rpcpb.GetGroupRequest) (*r
 	default:
 		return nil, status.Errorf(codes.Internal, "failed to fetch group %q: %s", request.Name, err)
 	}
+}
+
+// GetSubgraph implements the corresponding RPC method.
+//
+// Returns an internal error.
+func (*Server) GetSubgraph(ctx context.Context, request *rpcpb.GetSubgraphRequest) (*rpcpb.Subgraph, error) {
+
+	// Get groups from datastore.
+	groups, err := model.GetAllAuthGroups(ctx)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to fetch groups %s", err)
+	}
+
+	// Build groups graph from groups in datastore.
+	groupsGraph, err := graph.NewGraph(groups)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to build groups graph %s", err)
+	}
+
+	if request.Principal.Kind == rpcpb.PrincipalKind_PRINCIPAL_KIND_UNSPECIFIED {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid principal kind")
+	}
+
+	principal := graph.NodeKey{
+		Kind: func() graph.NodeKind {
+			switch request.Principal.Kind {
+			case rpcpb.PrincipalKind_GLOB:
+				return graph.Glob
+			case rpcpb.PrincipalKind_IDENTITY:
+				return graph.Identity
+			default:
+				return graph.Group
+			}
+		}(),
+		Value: request.Principal.Name,
+	}
+
+	subgraph, err := groupsGraph.GetRelevantSubgraph(principal)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to get subgraph %s", err)
+	}
+
+	res := subgraph.ToProto()
+
+	return res, nil
 }
