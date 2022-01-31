@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e3e77b_b5baa86a",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-31T16:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e6c2b3a_026c51e1",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 46
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f943ff5a_8cb6dad7",
@@ -111,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0793577_2b7ef415",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-31T16:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91a30f92_7c663a57",
+      "range": {
+        "startLine": 67,
+        "startChar": 21,
+        "endLine": 67,
+        "endChar": 30
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f0d24ff_7b672033",
@@ -124,6 +172,30 @@
       "writtenOn": "2022-01-28T02:19:20Z",
       "side": 1,
       "message": "this should be in Node doc, not here",
+      "range": {
+        "startLine": 74,
+        "startChar": 50,
+        "endLine": 78,
+        "endChar": 65
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6b0870_ffccaca1",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-31T16:13:54Z",
+      "side": 1,
+      "message": "I chose to remove it, it seemed redundant to mention this and then mention it all again next to the specific variables. PTAL and LMK if it seems appropriate or if it\u0027d be better to include it above node.",
+      "parentUuid": "3f0d24ff_7b672033",
       "range": {
         "startLine": 74,
         "startChar": 50,
@@ -157,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "088a9fe9_3bf008a2",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-31T16:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42ada1ca_facc78f0",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 79
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4183c908_94427fe3",
@@ -170,6 +266,30 @@
       "writtenOn": "2022-01-28T02:19:20Z",
       "side": 1,
       "message": "this comment is unnecessary, the reader can just look at what this enum defines",
+      "range": {
+        "startLine": 86,
+        "startChar": 68,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "983f3244_41f6f8eb",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-31T16:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4183c908_94427fe3",
       "range": {
         "startLine": 86,
         "startChar": 68,
@@ -203,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62190e38_d3caf239",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-31T16:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c93d99b_240bf218",
+      "range": {
+        "startLine": 87,
+        "startChar": 41,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f8127e0_bbe8a241",
@@ -226,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99f7f4fe_f5a58586",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-31T16:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f8127e0_bbe8a241",
+      "range": {
+        "startLine": 103,
+        "startChar": 28,
+        "endLine": 103,
+        "endChar": 75
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdb18703_d95f894c",
@@ -239,6 +407,30 @@
       "writtenOn": "2022-01-28T02:19:20Z",
       "side": 1,
       "message": "\"directly include\"\n\nThis is important. If the caller wants to find indirect inclusions, they\u0027ll need to traverse this graph themselves (this is what CRIA web UI is doing). \n\nThe purpose of GetSubgraph API is to provide *minimum* amount of information to allow such traversals. In theory it can return a graph with *all groups ever* and let the caller traverse it. But it would be very inefficient, since most of nodes of this group graph would never be visited.\n\nAnother alternative API would be to do all traversals on the backend side and return flat lists, like \"all groups the principal is a member of\". When I was adding \"Lookup\" functionality I decided against this approach, since it required to figure out all possible ways a graph might be traversed in advance. Instead I decided to return the information in graph way and allow the client to traverse it in however way they wish.\n\nSeparately, need to specify what int64 actually means (since we are removing \"id\"):\n\n  // Nodes that directly include this principal.\n  //\n  // Each item is an index of a Node in Subgraph\u0027s `nodes` list.",
+      "range": {
+        "startLine": 115,
+        "startChar": 16,
+        "endLine": 115,
+        "endChar": 23
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678eb73f_a0e3308a",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-31T16:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb18703_d95f894c",
       "range": {
         "startLine": 115,
         "startChar": 16,
@@ -286,6 +478,30 @@
       "side": 1,
       "message": "I don\u0027t think it is necessary. Its presence would introduce some unnecessary ambiguity and complexity. Like, if I\u0027m calling this API, can I rely on Nodes to be ordered by their IDs without gaps? If yes, then \"id\" are redundant. If not, then I must be ready to handle out-of-order IDs, big gaps between them, etc. If \"id\" is here, then I might assume I need to handle this more complex case of unordered `nodes`.",
       "parentUuid": "979d913e_42a08b9e",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 15
+      },
+      "revId": "e365310389d8a5f97c82f2566d30c1522154dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2c83b9_0970ccd1",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-31T16:13:54Z",
+      "side": 1,
+      "message": "Done. Removed.",
+      "parentUuid": "f728bc8b_4a2647f8",
       "range": {
         "startLine": 119,
         "startChar": 0,

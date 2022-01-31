@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b9398f_ff8de0f7",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-31T16:13:54Z",
+      "side": 1,
+      "message": "I wasn\u0027t 100% sure about this wording since it is also used for a search. LMK what you think.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 59
+      },
+      "revId": "4bca11ab1ea8e93a248d11b87544f73a5d4c7beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
