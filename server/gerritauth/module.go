@@ -27,6 +27,9 @@ import (
 // ModuleName can be used to refer to this module when declaring dependencies.
 var ModuleName = module.RegisterName("go.chromium.org/luci/server/gerritauth")
 
+// GerritAuthHeader is the default HTTP header name with Gerrit auth tokens.
+const GerritAuthHeader = "X-Gerrit-Auth"
+
 // ModuleOptions contain configuration of the gerritauth server module.
 type ModuleOptions struct {
 	// Method is an instance of AuthMethod to configure.
@@ -53,7 +56,7 @@ type ModuleOptions struct {
 // Register registers the command line flags.
 func (o *ModuleOptions) Register(f *flag.FlagSet) {
 	if o.Header == "" {
-		o.Header = "X-Gerrit-Auth"
+		o.Header = GerritAuthHeader
 	}
 	f.StringVar(
 		&o.Header,
