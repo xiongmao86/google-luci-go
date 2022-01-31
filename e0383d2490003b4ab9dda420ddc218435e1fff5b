@@ -69,6 +69,30 @@
       },
       "revId": "e0383d2490003b4ab9dda420ddc218435e1fff5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f0f6b0_4b849403",
+        "filename": "auth_service/impl/servers/lookup/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-01-31T16:53:55Z",
+      "side": 1,
+      "message": "Right, that would be a different kind of error and the client should behave differently with that kind of error. For example, \"server error\" should be retried because it might be transient/temporarily down. \"Not found\" should never be retried because it doesn\u0027t exist.",
+      "parentUuid": "628862d5_76ee45c9",
+      "range": {
+        "startLine": 64,
+        "startChar": 34,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "e0383d2490003b4ab9dda420ddc218435e1fff5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
