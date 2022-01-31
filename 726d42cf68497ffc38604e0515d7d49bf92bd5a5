@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e8aafb_508acd41",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1511222
+      },
+      "writtenOn": "2022-01-31T20:52:58Z",
+      "side": 1,
+      "message": "I want to check if the task root is same as absolute path. My guess is they are different. If they are, am I right in my assumption that task root should be same as base dir and not executable path?",
+      "revId": "726d42cf68497ffc38604e0515d7d49bf92bd5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
