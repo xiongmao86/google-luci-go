@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43edcb90_f22693cc",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-01-31T18:34:16Z",
+      "side": 1,
+      "message": "You might be able to use something like: https://chromium-review.googlesource.com/c/infra/infra/+/3418579/2/go/src/infra/isolation/nsjail_wrapper/main.go#36",
+      "revId": "7fcb7a10e229155f47308afa5c44cebb9fbe79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
