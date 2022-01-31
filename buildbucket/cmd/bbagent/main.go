@@ -151,6 +151,13 @@ func mainImpl() int {
 		check(errors.Reason("-host and -build-id are required").Err())
 	}
 
+	// Set `buildbucket` in the context if there's no buildbucket there already.
+	if lucictx.GetBuildbucket(ctx).GetBuildToken() == "" {
+		ctx = lucictx.SetBuildbucket(ctx, &lucictx.Buildbucket{
+			BuildToken: secrets.BuildToken,
+		})
+	}
+
 	// Populate `realm` in the context based on the build's bucket if there's no
 	// realm there already.
 	if lucictx.GetRealm(ctx).GetName() == "" {
