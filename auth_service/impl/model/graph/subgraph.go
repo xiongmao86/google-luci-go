@@ -14,7 +14,11 @@
 
 package graph
 
-import "sort"
+import (
+	"sort"
+
+	"go.chromium.org/luci/auth_service/api/rpcpb"
+)
 
 type EdgeTag string
 
@@ -114,5 +118,57 @@ func sortedInsert(data []int, v int) []int {
 		data = append(data[:i+1], data[i:]...)
 		data[i] = v
 		return data
+	}
+}
+
+// ToProto converts the SubgraphNode to the protobuffer
+// equivalent Node for rpc.
+func (sn *SubgraphNode) ToProto() *rpcpb.Node {
+	return &rpcpb.Node{
+		Principal: sn.NodeKey.ToProto(),
+		IncludedBy: func() []int64 {
+			if sn.Edges[In] == nil {
+				return nil
+			}
+			res := make([]int64, 0, len(sn.Edges[In]))
+			for _, nodeIndex := range sn.Edges[In] {
+				res = append(res, int64(nodeIndex))
+			}
+			return res
+		}(),
+	}
+}
+
+// ToProto converts the NodeKey for the internal subgraph representation
+// to the protobuffer equivalent Principal for rpc.
+func (nk *NodeKey) ToProto() *rpcpb.Principal {
+	return &rpcpb.Principal{
+		Kind: func() rpcpb.PrincipalKind {
+			switch nk.Kind {
+			case Identity:
+				return rpcpb.PrincipalKind_IDENTITY
+			case Glob:
+				return rpcpb.PrincipalKind_GLOB
+			case Group:
+				return rpcpb.PrincipalKind_GROUP
+			default:
+				return rpcpb.PrincipalKind_PRINCIPAL_KIND_UNSPECIFIED
+			}
+		}(),
+		Name: nk.Value,
+	}
+}
+
+// ToProto converts the Subgraph to the protobuffer
+// equivalent Subgraph for rpc.
+func (s *Subgraph) ToProto() *rpcpb.Subgraph {
+	return &rpcpb.Subgraph{
+		Nodes: func() []*rpcpb.Node {
+			nodes := make([]*rpcpb.Node, len(s.Nodes))
+			for idx, val := range s.Nodes {
+				nodes[idx] = val.ToProto()
+			}
+			return nodes
+		}(),
 	}
 }

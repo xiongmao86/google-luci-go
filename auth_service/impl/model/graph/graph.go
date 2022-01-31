@@ -16,12 +16,12 @@
 package graph
 
 import (
-	"errors"
-	"fmt"
 	"sort"
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/auth_service/impl/model"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 // Graph represents a traversable group graph.
@@ -143,11 +143,11 @@ func (g *Graph) GetRelevantSubgraph(principal NodeKey) (*Subgraph, error) {
 	case Group:
 		// Return an error if principal value is non existant in groups graph.
 		if _, ok := g.groups[principal.Value]; !ok {
-			return nil, fmt.Errorf("group: %s not found in groups graph", principal.Value)
+			return nil, status.Errorf(codes.NotFound, "group: %s not found in groups graph", principal.Value)
 		}
 		g.traverse(principal.Value, subgraph)
 	default:
-		return nil, errors.New("principal kind unknown")
+		return nil, status.Errorf(codes.InvalidArgument, "principal unknown")
 	}
 
 	return subgraph, nil
