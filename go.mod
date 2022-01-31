@@ -61,7 +61,7 @@ require (
 	github.com/mitchellh/go-wordwrap v1.0.1 // indirect
 	github.com/mostynb/zstdpool-syncpool v0.0.10 // indirect
 	github.com/op/go-logging v0.0.0-20160315200505-970db520ece7
-	github.com/pborman/uuid v1.2.1 // indirect
+	github.com/pborman/uuid v1.2.1
 	github.com/pmezard/go-difflib v1.0.0
 	github.com/protocolbuffers/txtpbfmt v0.0.0-20210910155415-af4447816e4d
 	github.com/rogpeppe/go-internal v1.8.0 // indirect
