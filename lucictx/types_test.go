@@ -17,6 +17,7 @@ package lucictx
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -104,6 +105,19 @@ func TestPredefinedTypes(t *testing.T) {
 			proj, realm := CurrentRealm(c)
 			So(proj, ShouldEqual, "test")
 			So(realm, ShouldEqual, "realm")
+		})
+
+		Convey("buildbucket", func() {
+			So(GetBuildbucket(c), ShouldBeNil)
+
+			b := &Buildbucket{
+				BuildToken: "a token",
+			}
+			c = SetBuildbucket(c, b)
+			fmt.Println(getCurrent(c).sections)
+			data, _ := getCurrent(c).sections["buildbucket"]
+			So(string(*data), ShouldEqual, `{"build_token":"a token"}`)
+			So(GetBuildbucket(c), ShouldResembleProto, b)
 		})
 	})
 }
