@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ff181e_9dc5d322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-31T20:23:00Z",
+      "side": 1,
+      "message": "+chanli FYI\n\nThe bbagent rollout process works like:\n  * automatically rolls out to all -dev builds\n  * if -dev builds look good, prep a CL in https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/main/configs/cr-buildbucket/settings.cfg to set the canary version to the version in -dev\n  * if canary builds in prod look good, prep another CL to set the version and delete the canary line.",
+      "revId": "7fcb7a10e229155f47308afa5c44cebb9fbe79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43edcb90_f22693cc",
