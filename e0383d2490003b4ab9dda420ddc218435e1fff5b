@@ -45,6 +45,30 @@
       },
       "revId": "e0383d2490003b4ab9dda420ddc218435e1fff5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "628862d5_76ee45c9",
+        "filename": "auth_service/impl/servers/lookup/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-31T16:25:38Z",
+      "side": 1,
+      "message": "If the principal is not found?",
+      "parentUuid": "b812b00d_9ef93f07",
+      "range": {
+        "startLine": 64,
+        "startChar": 34,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "e0383d2490003b4ab9dda420ddc218435e1fff5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
