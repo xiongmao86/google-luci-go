@@ -32,6 +32,7 @@ import (
 	"path"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"sync/atomic"
 	"time"
 
@@ -275,6 +276,24 @@ func mainImpl() int {
 		wrapperArgs = append(wrapperArgs, "--")
 
 		// TODO(sumakasa): Fix wrapper[0] for relative path
+		if filepath.IsAbs(wrapperArgs[0]) {
+			// do nothing
+		} else if strings.HasPrefix(wrapperArgs[0], "./") || strings.Contains(wrapperArgs[0], "/") {
+			// it will be considered relative to the task root.
+			// Check with Yulan: Is task root same as Absolute path?
+			absPath, err := filepath.Abs(wrapperArgs[0])
+			if err != nil {
+				log.Fatalf("obtaining path relative to task root: ")
+			}
+			wrapperArgs[0] = absPath
+		} else {
+			cmdPath, err := exec.LookPath(args[0])
+			if err != nil {
+				log.Fatalf("resolving command path: ")
+			}
+			wrapperArgs[0] = cmdPath
+		}
+
 		exeArgs = append(wrapperArgs, exeArgs...)
 	}
 
