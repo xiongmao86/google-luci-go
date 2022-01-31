@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab21b76a_e4bfc95e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-31T23:53:40Z",
+      "side": 1,
+      "message": "Looks like this change breaks the luci-go roll: https://chromium-review.googlesource.com/c/infra/infra/+/3422519. Although I\u0027m not entirely sure what\u0027s wrong.",
+      "revId": "ef44f81748a55c3aaf028ccfa2ee11876cee1285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
