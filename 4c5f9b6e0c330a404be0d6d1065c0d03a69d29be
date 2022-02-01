@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2768d93_a3c2e55a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T05:28:59Z",
+      "side": 1,
+      "message": "lgtm w/ log",
+      "revId": "4c5f9b6e0c330a404be0d6d1065c0d03a69d29be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70b30fe_1ef520b2",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T05:28:59Z",
+      "side": 1,
+      "message": "probably worth logging at least in the event of a retry",
+      "revId": "4c5f9b6e0c330a404be0d6d1065c0d03a69d29be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
