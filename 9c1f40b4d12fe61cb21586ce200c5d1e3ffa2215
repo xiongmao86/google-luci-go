@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0014986_0170adaf",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T04:59:02Z",
+      "side": 1,
+      "message": "I would note that this is the sort of logic which can goof up tests; I\u0027d rather just log a warning that it\u0027s being overwritten.",
+      "revId": "9c1f40b4d12fe61cb21586ce200c5d1e3ffa2215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
