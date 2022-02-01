@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "444438a6_bbbef191",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T00:23:10Z",
+      "side": 1,
+      "message": "would you mind pulling all the exeargs processing into a helper function? This has gotten uncomfortably long now",
+      "revId": "e1155e3ba4c47182fa0456c7d85cd2d29a51fdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0854e40f_6f317f1b",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T00:23:10Z",
+      "side": 1,
+      "message": "hm... so I think that the check here just needs to be `\"/\" in wrapperArgs[0] or \"\\\\\" in wrapperArgs[0]`, right? The \u0027./\u0027 is just for the documentation to indicate to the user that if they want something to be relative to the root of the task, that\u0027s the way to indicate it.",
+      "revId": "e1155e3ba4c47182fa0456c7d85cd2d29a51fdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
