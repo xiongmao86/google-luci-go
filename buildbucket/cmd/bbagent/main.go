@@ -32,6 +32,7 @@ import (
 	"path"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"sync/atomic"
 	"time"
 
@@ -255,26 +256,12 @@ func mainImpl() int {
 	opts.BaseDir = filepath.Join(cwd, "x")
 
 	exeArgs := append(([]string)(nil), input.Build.Exe.Cmd...)
-	payloadPath := input.PayloadPath
-	if len(exeArgs) == 0 {
-		// TODO(iannucci): delete me with ExecutablePath.
-		var exe string
-		payloadPath, exe = path.Split(input.ExecutablePath)
-		exeArgs = []string{exe}
-	}
-	exePath, err := filepath.Abs(filepath.Join(payloadPath, exeArgs[0]))
-	check(errors.Annotate(err, "absoluting exe path %q", input.ExecutablePath).Err())
-	if runtime.GOOS == "windows" {
-		exePath, err = resolveExe(exePath)
-		check(errors.Annotate(err, "resolving %q", input.ExecutablePath).Err())
-	}
-	exeArgs[0] = exePath
+	processExeArgs(exeArgs, input)
 
 	wrapperArgs := append(([]string)(nil), input.Build.Exe.Wrapper...)
-	if len(wrapperArgs) != 0 {
-		wrapperArgs = append(wrapperArgs, "--")
 
-		// TODO(sumakasa): Fix wrapper[0] for relative path
+	if len(wrapperArgs) != 0 {
+		processWrapperArgs(wrapperArgs)
 		exeArgs = append(wrapperArgs, exeArgs...)
 	}
 
@@ -486,4 +473,41 @@ func resolveExe(path string) (string, error) {
 
 	me := lme.Get().(errors.MultiError)
 	return path, errors.Reason("cannot find .exe (%q) or .bat (%q)", me[0], me[1]).Err()
+}
+
+func processExeArgs(exeArgs []string, input *bbpb.BBAgentArgs) {
+	payloadPath := input.PayloadPath
+	if len(exeArgs) == 0 {
+		// TODO(iannucci): delete me with ExecutablePath.
+		var exe string
+		payloadPath, exe = path.Split(input.ExecutablePath)
+		exeArgs = []string{exe}
+	}
+	exePath, err := filepath.Abs(filepath.Join(payloadPath, exeArgs[0]))
+	check(errors.Annotate(err, "absoluting exe path %q", input.ExecutablePath).Err())
+	if runtime.GOOS == "windows" {
+		exePath, err = resolveExe(exePath)
+		check(errors.Annotate(err, "resolving %q", input.ExecutablePath).Err())
+	}
+	exeArgs[0] = exePath
+}
+
+func processWrapperArgs(wrapperArgs []string) {
+	wrapperArgs = append(wrapperArgs, "--")
+
+	if filepath.IsAbs(wrapperArgs[0]) {
+		// do nothing
+	} else if strings.Contains(wrapperArgs[0], "/") || strings.Contains(wrapperArgs[0], "\\") {
+		absPath, err := filepath.Abs(wrapperArgs[0])
+		if err != nil {
+			log.Fatalf("obtaining path relative to task root: ")
+		}
+		wrapperArgs[0] = absPath
+	} else {
+		cmdPath, err := exec.LookPath(wrapperArgs[0])
+		if err != nil {
+			log.Fatalf("resolving command path: ")
+		}
+		wrapperArgs[0] = cmdPath
+	}
 }
