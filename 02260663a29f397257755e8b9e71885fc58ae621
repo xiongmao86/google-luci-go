@@ -16,6 +16,46 @@
       "message": "PTAL. This will be needed to allow Gerrit frontend plugins to keep calling LUCI services using a new form of credentials specific to Gerrit (see the bug for details).",
       "revId": "02260663a29f397257755e8b9e71885fc58ae621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd3645c_d4554580",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-01T00:16:55Z",
+      "side": 1,
+      "message": "LGTM w/ one comment",
+      "revId": "02260663a29f397257755e8b9e71885fc58ae621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d0d269b_4db36173",
+        "filename": "resultdb/internal/services/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-01T00:16:55Z",
+      "side": 1,
+      "message": "would it make sense to make this a sharable function and put it in go.chromium.org/luci/server/gerritauth?",
+      "range": {
+        "startLine": 101,
+        "startChar": 26,
+        "endLine": 107,
+        "endChar": 2
+      },
+      "revId": "02260663a29f397257755e8b9e71885fc58ae621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
