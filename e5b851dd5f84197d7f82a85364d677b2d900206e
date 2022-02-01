@@ -16,6 +16,149 @@
       "message": "PTAL",
       "revId": "e5b851dd5f84197d7f82a85364d677b2d900206e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efcbce05_d3766bcd",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T01:10:48Z",
+      "side": 1,
+      "message": "I think we should also include nil batches against the QPS limit; At least in the case of Buildbucket, the limit is in place to ensure we don\u0027t call the service at \u003e1qps. The way this is written now could allow us to send a nil batch and then immediately send another work item.",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 15
+      },
+      "revId": "e5b851dd5f84197d7f82a85364d677b2d900206e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e32e5d2_5832310d",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T01:10:48Z",
+      "side": 1,
+      "message": "imo this should still generate a result like a normal workload item",
+      "revId": "e5b851dd5f84197d7f82a85364d677b2d900206e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1be8d98_b913f7dc",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T01:10:48Z",
+      "side": 1,
+      "message": "This isn\u0027t quite right; Previously this picked the later of {NextSendTime} and {nextQPSToken}, that is \"wait until the batch is ready to send AND we have quota to send it\".\n\nFor MinimalFrequency, though, we want to wake up as soon as we cross it.\n\nSo I think this should be something like:\n\n  nextEvent \u003d min(MinimalFrequency, max(nextSendTime, nextQPSToken))\n\ne.g.\n\n  nextEvent \u003d min(10m, max(1m, 1.2m))\n\nwould wake up in 1.2 minutes to send the batch which cannot be sent until at least 1m from now (but we have to wait for 1.2m for QPS quota). As this is currently written, this would wait for 10 minutes, which isn\u0027t right.  Conversely:\n\n  nextEvent \u003d min(1s, max(20s, 15s))\n\nShould wake up in 1s because we\u0027ll need to send a nil batch, even though the next batch won\u0027t be ready to send until now+20s",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 8
+      },
+      "revId": "e5b851dd5f84197d7f82a85364d677b2d900206e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6b56a4_099b522f",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T01:10:48Z",
+      "side": 1,
+      "message": "SendFn.\n\u003cnewline\u003e",
+      "revId": "e5b851dd5f84197d7f82a85364d677b2d900206e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb78d950_fcc664bc",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T01:10:48Z",
+      "side": 1,
+      "message": "If greater than zero, this Channel will invoke SendFn at least this often. If there\u0027s a period of time longer than this with no work items, Channel will invoke SendFn with a `nil` batch.\n\nErrors returned from these nil SendFn invocations are still produced normally, and `nil` batches still count against QPSLimit.\n\nIt is an error to specify a MinimalFrequency value which is greater than QPSLimit.Limit()",
+      "revId": "e5b851dd5f84197d7f82a85364d677b2d900206e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b659b67_bf246e68",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T01:10:48Z",
+      "side": 1,
+      "message": "Could we call this \"MinQPS\"? It\u0027s shorter, and it more closely aligns with QPSLimit, I think",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 17
+      },
+      "revId": "e5b851dd5f84197d7f82a85364d677b2d900206e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d4e16e_7e470fc6",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T01:10:48Z",
+      "side": 1,
+      "message": "can we make this a `rate.Limit` type? It\u0027s essentially `1/\u003cseconds\u003e` as float64, but would allow direct comparison between this and QPSLimit.Limit().  There\u0027s a helper function in the rate package called \u0027Every\u0027, so I expect most users would specify this as:\n\n   QPSLimit: rate.NewLimit(rate.Every(1*time.Minute), 1),\n   MinQPS: rate.Every(5*time.Minute),\n\nWhich feels pretty natural to me.",
+      "range": {
+        "startLine": 124,
+        "startChar": 18,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "e5b851dd5f84197d7f82a85364d677b2d900206e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
