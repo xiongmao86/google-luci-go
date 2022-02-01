@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "c9ecda16e112c3c2847e7b19a652a243d665219a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b41bb5_58b5f17b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T05:29:47Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c9ecda16e112c3c2847e7b19a652a243d665219a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac9ad4f_2e77bb90",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T05:29:47Z",
+      "side": 1,
+      "message": "can we just have an empty Mask here?",
+      "revId": "c9ecda16e112c3c2847e7b19a652a243d665219a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850ad2ec_2768bbe1",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T05:29:47Z",
+      "side": 1,
+      "message": "same (since we don\u0027t plan on looking at the result)",
+      "revId": "c9ecda16e112c3c2847e7b19a652a243d665219a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
