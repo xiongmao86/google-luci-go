@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "638fc22f_bfd21033",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1511222
+      },
+      "writtenOn": "2022-02-01T22:50:34Z",
+      "side": 1,
+      "message": "I will change this",
+      "parentUuid": "01bff8c7_9079042f",
+      "revId": "bea650efbf390d42ea8ad58909e36681cb639dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83d37fd1_f32cd046",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-01T20:16:56Z",
       "side": 1,
       "message": "Why log.Fatalf() here but check() above?",
+      "revId": "bea650efbf390d42ea8ad58909e36681cb639dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6d8289_b5ded157",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1511222
+      },
+      "writtenOn": "2022-02-01T22:50:34Z",
+      "side": 1,
+      "message": "Check does logging at error level. My understanding is that but not having wrapper installed should be logged at a higher level.",
+      "parentUuid": "83d37fd1_f32cd046",
       "revId": "bea650efbf390d42ea8ad58909e36681cb639dd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
