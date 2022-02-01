@@ -22,6 +22,29 @@
       },
       "revId": "4f9680105ccb18fb560908aa10dfd5ea54763cef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74805b8d_bd3d27a1",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-02-01T00:47:14Z",
+      "side": 1,
+      "message": "Currently NewGraph doesn\u0027t return any error, see: https://chromium.googlesource.com/infra/luci/luci-go/+/65970a25c06514cd3dc18b4e5d78f062402f985d/auth_service/impl/model/graph/graph.go#79",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 65
+      },
+      "revId": "4f9680105ccb18fb560908aa10dfd5ea54763cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
