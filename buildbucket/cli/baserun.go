@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/common/lhttp"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/lucictx"
 
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
@@ -94,8 +95,16 @@ func (r *baseCommandRun) initClients(ctx context.Context) error {
 	}
 
 	// Validate -host
+	hostFromCtx := ""
+	bbCtx := lucictx.GetBuildbucket(ctx)
+	if bbCtx != nil && bbCtx.GetHostname() != "" {
+		hostFromCtx = bbCtx.Hostname
+	}
 	if r.host == "" {
-		return fmt.Errorf("a host for the buildbucket service must be provided")
+		if hostFromCtx == "" {
+			return fmt.Errorf("a host for the buildbucket service must be provided")
+		}
+		r.host = hostFromCtx
 	}
 	if strings.ContainsRune(r.host, '/') {
 		return fmt.Errorf("invalid host %q", r.host)

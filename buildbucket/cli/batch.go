@@ -26,6 +26,7 @@ import (
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/maruel/subcommands"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/common/cli"
@@ -35,6 +36,7 @@ import (
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/lucictx"
 
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
@@ -53,6 +55,7 @@ func cmdBatch(p Params) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			r := &batchRun{}
 			r.RegisterDefaultFlags(p)
+			r.Flags.BoolVar(&r.includeScheduleBuildToken, "include-schedule-build-token", false, "send the schedule requests with the current build's schedule build token in LUCI_CONTEXT")
 			return r
 		},
 	}
@@ -61,6 +64,7 @@ func cmdBatch(p Params) *subcommands.Command {
 type batchRun struct {
 	baseCommandRun
 	pb.BatchRequest
+	includeScheduleBuildToken bool
 }
 
 func (r *batchRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -84,6 +88,14 @@ func (r *batchRun) Run(a subcommands.Application, args []string, env subcommands
 	req := &pb.BatchRequest{}
 	if err := jsonpb.Unmarshal(bytes.NewReader(requestBytes), req); err != nil {
 		return r.done(ctx, errors.Annotate(err, "failed to parse BatchRequest from stdin").Err())
+	}
+
+	if r.includeScheduleBuildToken {
+		bbCtx := lucictx.GetBuildbucket(ctx)
+		if bbCtx == nil || bbCtx.GetScheduleBuildToken() == "" {
+			return r.done(ctx, errors.Reason("failed to get schedule build token from LUCI_CONTEXT").Err())
+		}
+		ctx = metadata.NewOutgoingContext(ctx, metadata.Pairs("build-token", bbCtx.ScheduleBuildToken))
 	}
 
 	res, err := sendBatchReq(ctx, req, r.buildsClient)
