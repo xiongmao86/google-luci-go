@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3d34005_f3b404f4",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T23:06:09Z",
+      "side": 1,
+      "message": "// processExeArgs processes the given \"Executable\" message into a single command\n// which bbagent will invoke as a luciexe.\n//\n// This includes resolving paths relative to the current working directory\n// (expected to be the task\u0027s root).",
+      "range": {
+        "startLine": 470,
+        "startChar": 5,
+        "endLine": 470,
+        "endChar": 19
+      },
+      "revId": "bea650efbf390d42ea8ad58909e36681cb639dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6738c490_8bcceba1",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T23:06:09Z",
+      "side": 1,
+      "message": "Let\u0027s change `input` to be a *bbpb.Executable (since we only look at ...Exe.Cmd and ...Exe.Wrapper)",
+      "revId": "bea650efbf390d42ea8ad58909e36681cb639dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01bff8c7_9079042f",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 9
