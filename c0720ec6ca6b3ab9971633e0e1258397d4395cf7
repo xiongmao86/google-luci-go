@@ -33,6 +33,24 @@
       "message": "looks like this needs to be regenerated",
       "revId": "c0720ec6ca6b3ab9971633e0e1258397d4395cf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8de3091_0b6bb41b",
+        "filename": "lucictx/sections.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-01T20:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93930e26_3709ea2c",
+      "revId": "c0720ec6ca6b3ab9971633e0e1258397d4395cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
