@@ -137,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2870eeab_78c7bc37",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T01:18:38Z",
+      "side": 1,
+      "message": "Well... the token is only good for the given hostname. It\u0027s _technically_ possible to trigger builds across buildbucket hosts; We probably shouldn\u0027t send the token to a different host.",
+      "parentUuid": "2630c6d8_bbd0ba51",
+      "revId": "ee5f45582ed50a14e5e63352ac73675fc580a04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc6623fe_531120c1",
         "filename": "lucictx/types_test.go",
         "patchSetId": 1
