@@ -50,6 +50,24 @@
       "message": "I think we should add a mask to UpdateBuildRequest though; I think bbagent will only need to care about ~status and that\u0027s it.",
       "revId": "dd07eef9f7db80018c2c0aeaf4470d2383d369a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5537621_6052c75d",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T05:20:34Z",
+      "side": 1,
+      "message": "Er..... I just realized that there IS a mask in updatebuildrequest already...",
+      "parentUuid": "cd917b9b_f6babc6b",
+      "revId": "dd07eef9f7db80018c2c0aeaf4470d2383d369a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
