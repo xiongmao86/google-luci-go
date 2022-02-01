@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8720be3e_4652a64a",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1511222
+      },
+      "writtenOn": "2022-02-01T23:23:27Z",
+      "side": 1,
+      "message": "`processExeArgs` expects PayloadPath and ExecutablePath which are not present in Build.Exe. Are you suggesting we pass them as args?",
+      "parentUuid": "6738c490_8bcceba1",
+      "revId": "bea650efbf390d42ea8ad58909e36681cb639dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01bff8c7_9079042f",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 9
