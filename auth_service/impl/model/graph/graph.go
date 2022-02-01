@@ -45,6 +45,16 @@ type groupNode struct {
 	included []*groupNode // groups that directly include this group.
 }
 
+// ErrNoSuchGroup is returned when a group is not found in the groups graph.
+type ErrNoSuchGroup struct {
+	Group string
+}
+
+// Error specifies the group that wasn't found in the groups graph.
+func (e *ErrNoSuchGroup) Error() string {
+	return fmt.Sprintf("group %s not found in groups graph", e.Group)
+}
+
 // initializeNodes initializes the groupNode(s) in the graph
 // it creates a groupNode for every group in the datastore.
 func (g *Graph) initializeNodes(groups []*model.AuthGroup) {
@@ -143,7 +153,7 @@ func (g *Graph) GetRelevantSubgraph(principal NodeKey) (*Subgraph, error) {
 	case Group:
 		// Return an error if principal value is non existant in groups graph.
 		if _, ok := g.groups[principal.Value]; !ok {
-			return nil, fmt.Errorf("group: %s not found in groups graph", principal.Value)
+			return nil, &ErrNoSuchGroup{principal.Value}
 		}
 		g.traverse(principal.Value, subgraph)
 	default:
