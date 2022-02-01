@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ee787a_f37be6d8",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T01:12:25Z",
+      "side": 1,
+      "message": "I was actually meaning to have one function which generates `exeArgs`, so something like:\n\n  exeArgs :\u003d processExeArgs(input.Build.Exe, check)",
+      "revId": "376160551bfbf7f943d91edf73bf56b43a2b75a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
