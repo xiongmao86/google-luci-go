@@ -105,5 +105,18 @@ func TestPredefinedTypes(t *testing.T) {
 			So(proj, ShouldEqual, "test")
 			So(realm, ShouldEqual, "realm")
 		})
+
+		Convey("buildbucket", func() {
+			So(GetBuildbucket(c), ShouldBeNil)
+
+			b := &Buildbucket{
+				Hostname:           "hostname",
+				ScheduleBuildToken: "a token",
+			}
+			c = SetBuildbucket(c, b)
+			data, _ := getCurrent(c).sections["buildbucket"]
+			So(string(*data), ShouldEqual, `{"hostname":"hostname", "schedule_build_token":"a token"}`)
+			So(GetBuildbucket(c), ShouldResembleProto, b)
+		})
 	})
 }
