@@ -16,6 +16,63 @@
       "message": "PTAL",
       "revId": "81df45d61b62c7b7f5fc39b0c4c1b56f3a3bda79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f880536_6371d1a8",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T05:41:43Z",
+      "side": 1,
+      "message": "include parent id here?",
+      "revId": "81df45d61b62c7b7f5fc39b0c4c1b56f3a3bda79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d2cc6a_05a929f5",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T05:41:43Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is quite right (it depends on how we want this to work). Options:\n\n* Parent is ended, child is given gracePeriod to close up shop\n* Parent is ended, child is immediately whacked and all updates are prevented\n\nI suspect we want the first one?\n\nSo, if we want that, I think we accept the build update, but then we modify the returned build so that status \u003d\u003d CANCELED (which bbagent will use as a signal to start tearing things down).\n\nI think ideally we actually want some state on the build which we could see this state explicitly, though (and, presumably, we also want some indicator that \"the build will actually be terminated at X time\" so that buildbucket can actually close the build entirely, even if bbagent goes rogue).\n\nI\u0027d definitely like to avoid the scenario where the build is \"canceled\", but actually still running (e.g. bbagent is waiting for the recipe to quit), but we can\u0027t see the output of that shutdown process.",
+      "range": {
+        "startLine": 286,
+        "startChar": 15,
+        "endLine": 286,
+        "endChar": 21
+      },
+      "revId": "81df45d61b62c7b7f5fc39b0c4c1b56f3a3bda79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7510020_def4e17e",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T05:41:43Z",
+      "side": 1,
+      "message": "imo, just make this return (shouldEnd bool, err error) rather than tagging the error?",
+      "revId": "81df45d61b62c7b7f5fc39b0c4c1b56f3a3bda79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
