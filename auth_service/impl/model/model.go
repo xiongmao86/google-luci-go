@@ -17,6 +17,7 @@ package model
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -157,6 +158,22 @@ type AuthIPAllowlist struct {
 	CreatedBy string `gae:"created_by"`
 }
 
+// AuthDBSnapshot Contains deflated serialized ReplicationPushRequest for some revision.
+// Root entity. ID is corresponding revision number (as integer). Immutable.
+type AuthDBSnapshot struct {
+	Kind string `gae:"$kind,AuthDBSnapshot"`
+	ID   int    `gae:"$id"`
+
+	// AuthDBDeflated is the deflated serialized ReplicationPushRequest proto message.
+	AuthDBDeflated string `gae:"auth_db_deflated,noindex"`
+
+	// AuthDBSha256 is the SHA256 hex digest of auth_db (before compression).
+	AuthDBSha256 string `gae:"auth_db_sha256,noindex"`
+
+	// CreatedTS is when this snapshot was created.
+	CreatedTS time.Time `gae:"created_ts"`
+}
+
 // RootKey gets the root key of the entity group with all AuthDB entities.
 func RootKey(ctx context.Context) *datastore.Key {
 	return datastore.NewKey(ctx, "AuthGlobalConfig", "root", 0, nil)
@@ -268,6 +285,22 @@ func GetAuthGlobalConfig(ctx context.Context) (*AuthGlobalConfig, error) {
 		return nil, err
 	default:
 		return nil, errors.Annotate(err, "error getting AuthGlobalConfig").Err()
+	}
+}
+
+func GetAuthDBSnapshot(ctx context.Context, revisionNumber int) (*AuthDBSnapshot, error) {
+	authDBSnapshot := &AuthDBSnapshot{
+		Kind: "AuthDBSnapshot",
+		ID:   revisionNumber,
+	}
+
+	switch err := datastore.Get(ctx, authDBSnapshot); {
+	case err == nil:
+		return authDBSnapshot, nil
+	case err == datastore.ErrNoSuchEntity:
+		return nil, err
+	default:
+		return nil, errors.Annotate(err, fmt.Sprintf("error getting AuthDBSnapshot %v", revisionNumber)).Err()
 	}
 }
 
