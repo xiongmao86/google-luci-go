@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc33d98_f2234652",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-02-01T00:44:47Z",
+      "side": 1,
+      "message": "I think this looks ugly, I also think making a whole named function for this seems unnecessary. If you have any other alternatives, I\u0027m open to changing this.",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 137,
+        "endChar": 20
+      },
+      "revId": "4f9680105ccb18fb560908aa10dfd5ea54763cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "147485e6_b36ded47",
+        "filename": "auth_service/impl/servers/lookup/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-02-01T00:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "659ed793_5301a9d0",
+      "range": {
+        "startLine": 36,
+        "startChar": 14,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "e0383d2490003b4ab9dda420ddc218435e1fff5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b812b00d_9ef93f07",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Right, that would be a different kind of error and the client should behave differently with that kind of error. For example, \"server error\" should be retried because it might be transient/temporarily down. \"Not found\" should never be retried because it doesn\u0027t exist.",
       "parentUuid": "628862d5_76ee45c9",
+      "range": {
+        "startLine": 64,
+        "startChar": 34,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "e0383d2490003b4ab9dda420ddc218435e1fff5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45d7f59_8411ad1c",
+        "filename": "auth_service/impl/servers/lookup/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-02-01T00:44:47Z",
+      "side": 1,
+      "message": "Okay, I have clarified more error types that may happen.",
+      "parentUuid": "f8f0f6b0_4b849403",
       "range": {
         "startLine": 64,
         "startChar": 34,
