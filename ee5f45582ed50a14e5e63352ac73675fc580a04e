@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb3affbe_ec785ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-01T00:02:40Z",
+      "side": 1,
+      "message": "Also it should be documented in https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/client/LUCI_CONTEXT.md (a weird place, but we have what we have... Maybe it is time to move it elsewhere...).",
+      "revId": "ee5f45582ed50a14e5e63352ac73675fc580a04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98330bcf_cfc07dd8",
