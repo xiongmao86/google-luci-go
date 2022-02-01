@@ -1,0 +1,177 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4adbe9_3571c141",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T21:06:41Z",
+      "side": 1,
+      "message": "can we name these retvals? Or at least add a short docstring",
+      "range": {
+        "startLine": 58,
+        "startChar": 114,
+        "endLine": 58,
+        "endChar": 118
+      },
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24bcdc18_913f05ca",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T21:06:41Z",
+      "side": 1,
+      "message": "I don\u0027t think you have to explicitly check for rate.InfDuration; This is like 2^63 nanoseconds (~300 years). It\u0027s probably OK to send an extra nil batch in this case...\n\nAlternately, maybe if MinQPS is set to rate.Inf, we reset it to 0 when validating options?",
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d91646a_6dc14743",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T21:06:41Z",
+      "side": 1,
+      "message": "actually........... we still have to account for nextQPSToken, I think.\n\nSo maybe this really should be\n\n  max(min(MinQPS, nextSendTime), nextQPSToken)",
+      "range": {
+        "startLine": 126,
+        "startChar": 71,
+        "endLine": 127,
+        "endChar": 18
+      },
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "508d6c29_2b89b9ec",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T21:06:41Z",
+      "side": 1,
+      "message": "I don\u0027t think you want this inside the loop?",
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6656963_98e6e5b7",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T21:06:41Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to lastSend\n\nPlease fix (I think this is because right now you set `lastSend \u003d now` at the top of the loop)",
+      "parentUuid": "f594d37f_62f03c2d",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 0
+      },
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1441dbd7_8c4c7aa0",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T21:06:41Z",
+      "side": 1,
+      "message": "nit, extra  space (after `nil` too)",
+      "range": {
+        "startLine": 121,
+        "startChar": 29,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc02e993_3e638f64",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T21:06:41Z",
+      "side": 1,
+      "message": "processed",
+      "range": {
+        "startLine": 123,
+        "startChar": 64,
+        "endLine": 123,
+        "endChar": 72
+      },
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfa4df7_44f2a911",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-01T21:06:41Z",
+      "side": 1,
+      "message": "maybe \"Default: No minimum QPS, no `nil` batches will be sent.\" to be extra clear.\n\nShould we also prevent rate.Inf? If someone set this it would make quite the busy loop :)",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 21
+      },
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
