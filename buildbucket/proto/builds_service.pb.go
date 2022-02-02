@@ -413,7 +413,7 @@ type UpdateBuildRequest struct {
 
 	// Build to update, with new field values.
 	Build *Build `protobuf:"bytes,1,opt,name=build,proto3" json:"build,omitempty"`
-	// Required. Build fields to update.
+	// Build fields to update.
 	// See also
 	// https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask
 	//
@@ -426,6 +426,10 @@ type UpdateBuildRequest struct {
 	// - build.steps
 	// - build.summary_markdown
 	// - build.tags
+	//
+	// SHOULD specify this field in the most of use cases. The only special case
+	// is for bbagent to synthesize an empty UpdateBuild rpc when it has not
+	// made one for a while.
 	UpdateMask *fieldmaskpb.FieldMask `protobuf:"bytes,2,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
 	// Fields to include in the response. See also GetBuildRequest.fields.
 	//
