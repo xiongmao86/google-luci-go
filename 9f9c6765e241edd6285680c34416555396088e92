@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57912dc7_effe0ef4",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T01:25:35Z",
+      "side": 1,
+      "message": "Discussed on chat separately. We think it\u0027s not a practical concern, and using `now` should be fine.\n\nBut add a TODO to document our discussion.",
+      "parentUuid": "3117c013_88a5ccbc",
+      "revId": "9f9c6765e241edd6285680c34416555396088e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67ea0916_969cccb2",
