@@ -51,6 +51,23 @@
       "message": "LGTM, though I only did a close read of the wrapper resolution.",
       "revId": "32cdd76d2f2242886927c78ac8ea985916ed6b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0a2302_03bf26b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-02-02T17:14:08Z",
+      "side": 1,
+      "message": "Thanks Suma!",
+      "revId": "32cdd76d2f2242886927c78ac8ea985916ed6b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
