@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f33ed09_6135e955",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-02T00:30:12Z",
+      "side": 1,
+      "message": "\"You\" sounds very vague here because I believe the notification is send to all cq voters and owners. The recipient might get confused by what \"You\" stands for. I would instead include the triggerer\u0027s identity in the message as well. e.g.\n\nCannot trigger the Run for user %q because %q is neither a member of committer groups nor the owner of this CL.",
+      "range": {
+        "startLine": 34,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "a9334d1fbd50903a71a392e9a3c1c3188c60d08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b8d88f_c26ecb41",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-02T00:30:12Z",
+      "side": 1,
+      "message": "This is great, but I\u0027m wondering if we need to list all the CLs that have error so that user can quickly navigate to those CLs. This should be pretty useful if we have a large stack (\u003e20CLs) and only one or two of them have error.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "a9334d1fbd50903a71a392e9a3c1c3188c60d08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d262c237_68a1d3fd",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-02T00:30:12Z",
+      "side": 1,
+      "message": "nit: I\u0027d just inline this if it is only used at L80",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 1
+      },
+      "revId": "a9334d1fbd50903a71a392e9a3c1c3188c60d08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
