@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95b30b1_1b90e4c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-02T00:14:10Z",
+      "side": 1,
+      "message": "lgtm, thanks for bearing with my reviews 😊",
+      "revId": "9f9c6765e241edd6285680c34416555396088e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53938b17_0ebb90e2",
+        "filename": "common/sync/dispatcher/channel_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-02T00:14:10Z",
+      "side": 1,
+      "message": "probably don\u0027t want this",
+      "revId": "9f9c6765e241edd6285680c34416555396088e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "003845cf_d0c5776f",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-02T00:14:10Z",
+      "side": 1,
+      "message": "I would just `return` now (and below)",
+      "revId": "9f9c6765e241edd6285680c34416555396088e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eeac0c3_345a40e5",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-02T00:14:10Z",
+      "side": 1,
+      "message": "you should use `now` as passed to the function (and below)",
+      "revId": "9f9c6765e241edd6285680c34416555396088e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ea0916_969cccb2",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-02T00:14:10Z",
+      "side": 1,
+      "message": "or rate.Inf",
+      "revId": "9f9c6765e241edd6285680c34416555396088e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
