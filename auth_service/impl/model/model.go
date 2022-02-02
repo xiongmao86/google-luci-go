@@ -17,6 +17,7 @@ package model
 
 import (
 	"context"
+	"encoding/json"
 	"time"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -164,13 +165,13 @@ type AuthDBSnapshot struct {
 	ID   int64  `gae:"$id"`
 
 	// AuthDBDeflated is the deflated serialized ReplicationPushRequest proto message.
-	AuthDBDeflated []byte `gae:"auth_db_deflated,noindex"`
+	AuthDBDeflated []byte `gae:"auth_db_deflated,noindex" json:"deflated_body,omitempty"`
 
 	// ShardIDs is a list of shard IDs if sharded or empty if auth_db_deflated should be used.
 	ShardIDs []string `gae:"shard_ids,noindex"`
 
 	// AuthDBSha256 is the SHA256 hex digest of auth_db (before compression).
-	AuthDBSha256 string `gae:"auth_db_sha256,noindex"`
+	AuthDBSha256 string `gae:"auth_db_sha256,noindex" json:"sha256"`
 
 	// CreatedTS is when this snapshot was created.
 	CreatedTS time.Time `gae:"created_ts"`
@@ -434,4 +435,19 @@ func (snapshot *AuthDBSnapshot) ToProto() *rpcpb.Snapshot {
 		AuthDbDeflated: snapshot.AuthDBDeflated,
 		CreatedTs:      timestamppb.New(snapshot.CreatedTS),
 	}
+}
+
+func (snapshot *AuthDBSnapshot) MarshalJSON() ([]byte, error) {
+	type Alias AuthDBSnapshot
+	return json.Marshal(&struct {
+		CreatedTS int64 `json:"created_ts"`
+		*Alias
+	}{
+		CreatedTS: snapshot.CreatedTS.UTC().UnixMicro(),
+		Alias:     (*Alias)(snapshot),
+	})
+}
+
+func (snapshot *AuthDBSnapshot) UnMarshalJSON() []byte {
+	return nil
 }

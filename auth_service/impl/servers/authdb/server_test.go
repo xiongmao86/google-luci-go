@@ -15,6 +15,8 @@ package authdb
 
 import (
 	"context"
+	"net/http"
+	"net/url"
 	"testing"
 	"time"
 
@@ -25,7 +27,9 @@ import (
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/router"
 
+	"github.com/julienschmidt/httprouter"
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
 	_ "go.chromium.org/luci/gae/service/datastore/crbug1242998safeget"
@@ -175,5 +179,21 @@ func TestAuthDBServing(t *testing.T) {
 				CreatedTs:      timestamppb.New(testTS),
 			})
 		})
+	})
+
+	Convey("Testing legacy API", t, func() {
+		router := &router.Context{
+			Context: ctx,
+			Writer:  nil,
+			Request: &http.Request{
+				URL: &url.URL{
+					Path: "auth_service/api/v1/authdb/revisions/1832?skip_body=1",
+				},
+			},
+			Params:      []httprouter.Param{},
+			HandlerPath: "",
+		}
+		server := Server{}
+		server.handleLegacyAuthDBServing(router)
 	})
 }
