@@ -34,6 +34,24 @@
       "parentUuid": "ec7a627b_6a9fa2d6",
       "revId": "23cb202678d6ed43719fb04d2cc61af811aaa2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36145b24_fff62190",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-02T00:16:54Z",
+      "side": 1,
+      "message": "Well, it\u0027s two things; single allocation of exactly the right size, and also so that we can use `exeArgs` as the real working variable (which I find a bit clearer, but probably is personal preference :))\n\nActually, on that note, you could do one allocation at the very top this way, process wrapper first and then process the rest of the exe args. Then `exeArgs` would be built linearly from front to back.",
+      "parentUuid": "928a8d99_2fe5c3a7",
+      "revId": "23cb202678d6ed43719fb04d2cc61af811aaa2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
