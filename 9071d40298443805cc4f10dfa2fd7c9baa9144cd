@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35937cc_a26c6d73",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-02T19:16:49Z",
+      "side": 1,
+      "message": "nit-nit: I would sort the url for deterministic output because map iteration could be random.",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "9071d40298443805cc4f10dfa2fd7c9baa9144cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed15dbe_9f859f5b",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-02T19:16:49Z",
+      "side": 1,
+      "message": "nit: add two space before for indention.",
+      "range": {
+        "startLine": 57,
+        "startChar": 33,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "9071d40298443805cc4f10dfa2fd7c9baa9144cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
