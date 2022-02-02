@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9235d0e7_9e875671",
+        "filename": "common/sync/dispatcher/channel_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T00:44:47Z",
+      "side": 1,
+      "message": "Oops, done.",
+      "parentUuid": "53938b17_0ebb90e2",
+      "revId": "9f9c6765e241edd6285680c34416555396088e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "003845cf_d0c5776f",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-02-02T00:14:10Z",
       "side": 1,
       "message": "I would just `return` now (and below)",
+      "revId": "9f9c6765e241edd6285680c34416555396088e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36ee67a_e147dd73",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T00:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "003845cf_d0c5776f",
       "revId": "9f9c6765e241edd6285680c34416555396088e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3117c013_88a5ccbc",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T00:44:47Z",
+      "side": 1,
+      "message": "I\u0027m using clock.Now(ctx) for the bellow hypothetical case:\n\nFor example if we set MinQPS as every Millisecond, and no QPSLimit. If there are a lot of batches in the buffer and it takes sendBatches a minute to send all batches. If we use the passed in now value, then after all batches sent, it will send a nil batch but it shouldn\u0027t.\n\nBut I think it may not be a practical case, so maybe use the passed in now is fine?",
+      "parentUuid": "0eeac0c3_345a40e5",
+      "revId": "9f9c6765e241edd6285680c34416555396088e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67ea0916_969cccb2",
         "filename": "common/sync/dispatcher/options.go",
         "patchSetId": 5
@@ -82,6 +136,24 @@
       "writtenOn": "2022-02-02T00:14:10Z",
       "side": 1,
       "message": "or rate.Inf",
+      "revId": "9f9c6765e241edd6285680c34416555396088e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea76e11b_eba646fd",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T00:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67ea0916_969cccb2",
       "revId": "9f9c6765e241edd6285680c34416555396088e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
