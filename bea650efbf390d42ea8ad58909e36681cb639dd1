@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77bf1162_b1500ff2",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1511222
+      },
+      "writtenOn": "2022-02-02T00:00:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b3d34005_f3b404f4",
+      "range": {
+        "startLine": 470,
+        "startChar": 5,
+        "endLine": 470,
+        "endChar": 19
+      },
+      "revId": "bea650efbf390d42ea8ad58909e36681cb639dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6738c490_8bcceba1",
@@ -179,6 +203,24 @@
       "side": 1,
       "message": "I think an error from `filepath.Abs` should still be fatal here; check is appropriate",
       "parentUuid": "dd6d8289_b5ded157",
+      "revId": "bea650efbf390d42ea8ad58909e36681cb639dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4acb10e_fa6c8f88",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1511222
+      },
+      "writtenOn": "2022-02-02T00:00:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c79314ef_22c10416",
       "revId": "bea650efbf390d42ea8ad58909e36681cb639dd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

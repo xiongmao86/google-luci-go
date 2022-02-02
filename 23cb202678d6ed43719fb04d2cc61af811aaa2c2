@@ -16,6 +16,24 @@
       "message": "I would do\n\n```\nnewExeArgs :\u003d make([]string, 0, len(input.Build.Exe.Wrapper) + len(exeArgs) + 1)\nnewExeArgs \u003d append(newExeArgs, input.Build.Exe.Wrapper...)\nexeArgs \u003d append(newExeArgs, \"--\", exeArgs...)\n\n// resolve exeArgs[0] below\n```",
       "revId": "23cb202678d6ed43719fb04d2cc61af811aaa2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928a8d99_2fe5c3a7",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1511222
+      },
+      "writtenOn": "2022-02-02T00:00:23Z",
+      "side": 1,
+      "message": "Is this to avoid multiple slice appends and make the memory allotment specific?",
+      "parentUuid": "ec7a627b_6a9fa2d6",
+      "revId": "23cb202678d6ed43719fb04d2cc61af811aaa2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
