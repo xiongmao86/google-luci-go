@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "639e2d2d_63d63102",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-02T18:54:43Z",
+      "side": 1,
+      "message": "Good call. Updated",
+      "parentUuid": "9f33ed09_6135e955",
+      "range": {
+        "startLine": 34,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "a9334d1fbd50903a71a392e9a3c1c3188c60d08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29b8d88f_c26ecb41",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c8bce5_9a1bdf31",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-02T18:54:43Z",
+      "side": 1,
+      "message": "+1.\nI assume that exposing CL external IDs won\u0027t have any security concerns.",
+      "parentUuid": "29b8d88f_c26ecb41",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "a9334d1fbd50903a71a392e9a3c1c3188c60d08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d262c237_68a1d3fd",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-02T00:30:12Z",
       "side": 1,
       "message": "nit: I\u0027d just inline this if it is only used at L80",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 1
+      },
+      "revId": "a9334d1fbd50903a71a392e9a3c1c3188c60d08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ca32a2_85e68a29",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-02T18:54:43Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "d262c237_68a1d3fd",
       "range": {
         "startLine": 72,
         "startChar": 0,
