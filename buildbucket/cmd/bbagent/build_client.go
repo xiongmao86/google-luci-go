@@ -23,6 +23,7 @@ import (
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/metadata"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
@@ -50,6 +51,14 @@ type BuildsClient interface {
 }
 
 var _ BuildsClient = dummyBBClient{}
+
+var readMask = &bbpb.BuildMask{
+	Fields: &fieldmaskpb.FieldMask{
+		Paths: []string{
+			"status",
+		},
+	},
+}
 
 type dummyBBClient struct{}
 
@@ -178,6 +187,7 @@ func mkSendFn(ctx context.Context, client BuildsClient) dispatcher.SendFn {
 						"build.summary_markdown",
 					},
 				},
+				Mask: readMask,
 			}
 			if len(build.Tags) > 0 {
 				req.UpdateMask.Paths = append(req.UpdateMask.Paths, "build.tags")
