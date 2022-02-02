@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd909e33_d779db68",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T00:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e4adbe9_3571c141",
+      "range": {
+        "startLine": 58,
+        "startChar": 114,
+        "endLine": 58,
+        "endChar": 118
+      },
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24bcdc18_913f05ca",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-02-01T21:06:41Z",
       "side": 1,
       "message": "I don\u0027t think you have to explicitly check for rate.InfDuration; This is like 2^63 nanoseconds (~300 years). It\u0027s probably OK to send an extra nil batch in this case...\n\nAlternately, maybe if MinQPS is set to rate.Inf, we reset it to 0 when validating options?",
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1526d490_6cdbabac",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T00:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24bcdc18_913f05ca",
       "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8313a9cf_21eca6f9",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T00:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d91646a_6dc14743",
+      "range": {
+        "startLine": 126,
+        "startChar": 71,
+        "endLine": 127,
+        "endChar": 18
+      },
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "508d6c29_2b89b9ec",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-02-01T21:06:41Z",
       "side": 1,
       "message": "I don\u0027t think you want this inside the loop?",
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad44759_194f10ea",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T00:04:44Z",
+      "side": 1,
+      "message": "Thanks for catching it! I do need to initiate it to now when we first enter the loop (otherwise it\u0027ll immediately send a nil batch), but not all the time.",
+      "parentUuid": "508d6c29_2b89b9ec",
       "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -95,6 +179,30 @@
       "side": 1,
       "message": "\u003e ineffectual assignment to lastSend\n\nPlease fix (I think this is because right now you set `lastSend \u003d now` at the top of the loop)",
       "parentUuid": "f594d37f_62f03c2d",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 0
+      },
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa052806_da0b8b16",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T00:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6656963_98e6e5b7",
       "range": {
         "startLine": 311,
         "startChar": 0,
@@ -128,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "177c3a50_4733be50",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T00:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1441dbd7_8c4c7aa0",
+      "range": {
+        "startLine": 121,
+        "startChar": 29,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc02e993_3e638f64",
@@ -151,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d068dec0_cd89f546",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T00:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc02e993_3e638f64",
+      "range": {
+        "startLine": 123,
+        "startChar": 64,
+        "endLine": 123,
+        "endChar": 72
+      },
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bfa4df7_44f2a911",
@@ -164,6 +320,30 @@
       "writtenOn": "2022-02-01T21:06:41Z",
       "side": 1,
       "message": "maybe \"Default: No minimum QPS, no `nil` batches will be sent.\" to be extra clear.\n\nShould we also prevent rate.Inf? If someone set this it would make quite the busy loop :)",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 21
+      },
+      "revId": "823c26c8f1f5de0aa6e159e549818163275e4599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82e0c32_810cae94",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T00:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bfa4df7_44f2a911",
       "range": {
         "startLine": 128,
         "startChar": 16,
