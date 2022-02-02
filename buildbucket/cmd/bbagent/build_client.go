@@ -169,7 +169,7 @@ func channelOpts(ctx context.Context) (*dispatcher.Options, <-chan error) {
 	return opts, errCh
 }
 
-func mkSendFn(ctx context.Context, client BuildsClient) dispatcher.SendFn {
+func mkSendFn(ctx context.Context, client BuildsClient, canceledBuildCh chan struct{}) dispatcher.SendFn {
 	return func(b *buffer.Batch) error {
 		var req *bbpb.UpdateBuildRequest
 
@@ -196,7 +196,13 @@ func mkSendFn(ctx context.Context, client BuildsClient) dispatcher.SendFn {
 			b.Data[0].Item = nil
 		}
 
-		_, err := client.UpdateBuild(ctx, req)
-		return err
+		updatedBuild, err := client.UpdateBuild(ctx, req)
+		if err != nil {
+			return err
+		}
+		if updatedBuild.Status == bbpb.Status_CANCELED {
+			close(canceledBuildCh)
+		}
+		return nil
 	}
 }
