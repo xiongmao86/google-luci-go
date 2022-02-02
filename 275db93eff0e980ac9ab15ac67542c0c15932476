@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "275db93eff0e980ac9ab15ac67542c0c15932476",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9488be4c_0201872e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-02T23:30:30Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "275db93eff0e980ac9ab15ac67542c0c15932476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e22735_3dd24903",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-02T23:30:30Z",
+      "side": 1,
+      "message": "nit: be guaranteed to expire\n\nAlso optionally wrap and capitalize the comment.",
+      "range": {
+        "startLine": 197,
+        "startChar": 71,
+        "endLine": 197,
+        "endChar": 83
+      },
+      "revId": "275db93eff0e980ac9ab15ac67542c0c15932476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
