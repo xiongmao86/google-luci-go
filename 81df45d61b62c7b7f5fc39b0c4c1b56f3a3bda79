@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c8c7f5_48c6a418",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T22:50:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f880536_6371d1a8",
+      "revId": "81df45d61b62c7b7f5fc39b0c4c1b56f3a3bda79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8d2cc6a_05a929f5",
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "709c0134_d2815090",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T22:50:13Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure this is quite right (it depends on how we want this to work). Options:\n\u003e \n\u003e * Parent is ended, child is given gracePeriod to close up shop\n\u003e * Parent is ended, child is immediately whacked and all updates are prevented\n\u003e \n\u003e I suspect we want the first one?\n\nI was actually aiming the second one. Although now I think about it, we may have issues doing that, if timing is unfortunate - i.e. bbagent sends another UpdateBuild before it could tear down the build, and that secondUpdateBuild would fail for trying to update an ended build. Although I\u0027m not sure if it will really cause problem or not.\n\n\u003e \n\u003e So, if we want that, I think we accept the build update, but then we modify the returned build so that status \u003d\u003d CANCELED (which bbagent will use as a signal to start tearing things down).\n\u003e \n\u003e I think ideally we actually want some state on the build which we could see this state explicitly, though (and, presumably, we also want some indicator that \"the build will actually be terminated at X time\" so that buildbucket can actually close the build entirely, even if bbagent goes rogue).\n\u003e \nI think we could enqueue a CancelBuildTask (maybe with a delay) instead of calling cancel.Do().\n\n\u003e I\u0027d definitely like to avoid the scenario where the build is \"canceled\", but actually still running (e.g. bbagent is waiting for the recipe to quit), but we can\u0027t see the output of that shutdown process.",
+      "parentUuid": "f8d2cc6a_05a929f5",
+      "range": {
+        "startLine": 286,
+        "startChar": 15,
+        "endLine": 286,
+        "endChar": 21
+      },
+      "revId": "81df45d61b62c7b7f5fc39b0c4c1b56f3a3bda79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7510020_def4e17e",
         "filename": "buildbucket/appengine/rpc/update_build.go",
         "patchSetId": 2
@@ -71,6 +113,24 @@
       "writtenOn": "2022-02-01T05:41:43Z",
       "side": 1,
       "message": "imo, just make this return (shouldEnd bool, err error) rather than tagging the error?",
+      "revId": "81df45d61b62c7b7f5fc39b0c4c1b56f3a3bda79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa99d51_cce63e2b",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T22:50:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7510020_def4e17e",
       "revId": "81df45d61b62c7b7f5fc39b0c4c1b56f3a3bda79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
