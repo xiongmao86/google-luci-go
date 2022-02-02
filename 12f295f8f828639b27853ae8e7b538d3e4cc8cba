@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b02c725_ad1ac540",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1511222
+      },
+      "writtenOn": "2022-02-02T00:58:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04793480_ef5d87c6",
+      "revId": "12f295f8f828639b27853ae8e7b538d3e4cc8cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd9eebc1_343ef3e7",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-02-02T00:43:58Z",
       "side": 1,
       "message": "copying input.Build.Exe.Cmd isn\u0027t strictly necessary here; it would be possible to calculate+append exePath and then append the rest of ...Cmd directly. However I\u0027m fine with making this a TODO",
+      "revId": "12f295f8f828639b27853ae8e7b538d3e4cc8cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d53bec51_4806fead",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1511222
+      },
+      "writtenOn": "2022-02-02T00:58:57Z",
+      "side": 1,
+      "message": "I tried doing this in the new patchset. PTAL. I am still learning Golang. Thanks for taking time with me.",
+      "parentUuid": "bd9eebc1_343ef3e7",
       "revId": "12f295f8f828639b27853ae8e7b538d3e4cc8cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
