@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "770061c4_02473019",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T06:06:45Z",
+      "side": 1,
+      "message": "I think we need to read the build status here. Because in the next CL, bbagent should bail out if it finds the build has been canceled.",
+      "parentUuid": "8ac9ad4f_2e77bb90",
+      "revId": "c9ecda16e112c3c2847e7b19a652a243d665219a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "850ad2ec_2768bbe1",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2022-02-01T05:29:47Z",
       "side": 1,
       "message": "same (since we don\u0027t plan on looking at the result)",
+      "revId": "c9ecda16e112c3c2847e7b19a652a243d665219a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77185ac3_ee6179a5",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T06:06:45Z",
+      "side": 1,
+      "message": "Currently empty Mask makes the RPC return the build with the default mask.\n\nI changed that behavior at CL: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3427446\n\nAlthough it means UpdateBuild will have different behavior from other RPCs when the read mask is not specified. WDYT?",
+      "parentUuid": "850ad2ec_2768bbe1",
       "revId": "c9ecda16e112c3c2847e7b19a652a243d665219a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
