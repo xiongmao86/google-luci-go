@@ -701,6 +701,8 @@ func makeTQTitleForHumans(t *UpdateCLTask) string {
 	return sb.String()
 }
 
+const maxDepsLoadingBatchSize = 100
+
 func resolveDeps(ctx context.Context, luciProject string, deps map[ExternalID]DepKind) ([]resolvingDep, error) {
 	eids := make([]ExternalID, 0, len(deps))
 	ret := make([]resolvingDep, 0, len(deps))
@@ -713,34 +715,25 @@ func resolveDeps(ctx context.Context, luciProject string, deps map[ExternalID]De
 	if err != nil {
 		return nil, err
 	}
-	cls := make([]*CL, 0, len(deps))
+	depCLs := make([]*CL, 0, maxDepsLoadingBatchSize)
+	depCLIndice := make([]int, 0, maxDepsLoadingBatchSize)
 	for i, id := range ids {
 		if id > 0 {
-			cls = append(cls, &CL{ID: id})
+			depCLs = append(depCLs, &CL{ID: id})
+			depCLIndice = append(depCLIndice, i)
 			ret[i].resolvedDep = &Dep{Clid: int64(id), Kind: ret[i].kind}
 		}
-	}
-	if len(cls) == 0 {
-		return ret, nil
-	}
-
-	if len(cls) > 500 {
-		// This may need optimizing if CV starts handling CLs with 1k dep to load CLs
-		// in batches and avoid excessive RAM usage.
-		logging.Warningf(ctx, "Loading %d CLs (deps) at once may lead to excessive RAM usage", len(cls))
-	}
-	if _, err := loadCLs(ctx, cls); err != nil {
-		return nil, err
-	}
-	// Must iterate `ids` since not every id has an entry in `cls`.
-	for i, id := range ids {
-		if id == 0 {
-			continue
-		}
-		cl := cls[0]
-		cls = cls[1:]
-		if !depNeedsRefresh(ctx, cl, luciProject) {
-			ret[i].ready = true
+		if len(depCLs) == maxDepsLoadingBatchSize || (len(depCLs) > 0 && i == len(ids)-1) {
+			// cut a batch if max is reached or end of ids.
+			if _, err := loadCLs(ctx, depCLs); err != nil {
+				return nil, err
+			}
+			for j, depCL := range depCLs {
+				ret[depCLIndice[j]].ready = !depNeedsRefresh(ctx, depCL, luciProject)
+				depCLs[j] = nil // so that the CL can be garbage collected immediately
+			}
+			depCLs = depCLs[:0]
+			depCLIndice = depCLIndice[:0]
 		}
 	}
 	return ret, nil
