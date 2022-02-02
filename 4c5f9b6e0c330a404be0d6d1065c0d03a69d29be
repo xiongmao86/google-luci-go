@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec4868c_e88d26de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T02:48:06Z",
+      "side": 1,
+      "message": "Ah thanks for the reminder. I\u0027ll land it and release it tomorrow.",
+      "parentUuid": "18221a1d_196b6d07",
+      "revId": "4c5f9b6e0c330a404be0d6d1065c0d03a69d29be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c70b30fe_1ef520b2",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-02-01T05:28:59Z",
       "side": 1,
       "message": "probably worth logging at least in the event of a retry",
+      "revId": "4c5f9b6e0c330a404be0d6d1065c0d03a69d29be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe0a9c6_5c7fd6b0",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T02:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c70b30fe_1ef520b2",
       "revId": "4c5f9b6e0c330a404be0d6d1065c0d03a69d29be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
