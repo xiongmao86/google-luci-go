@@ -46,6 +46,30 @@
       },
       "revId": "dcf030aa89c5c119eec020c94e398b8bdb572588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dff9fa6_a5b804e5",
+        "filename": "server/quota/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-02T18:33:55Z",
+      "side": 1,
+      "message": "If the intention is to make it disable, then shouldn\u0027t this just be a boolean flag?",
+      "parentUuid": "2179cd64_2f4a0b11",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 102
+      },
+      "revId": "dcf030aa89c5c119eec020c94e398b8bdb572588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
