@@ -85,7 +85,8 @@ func TestNewSearchQuery(t *testing.T) {
 						StartBuildId: 200,
 						EndBuildId:   100,
 					},
-					Canary: pb.Trinary_YES,
+					Canary:       pb.Trinary_YES,
+					DescendantOf: 2,
 				},
 			}
 			query := NewQuery(req)
@@ -113,10 +114,11 @@ func TestNewSearchQuery(t *testing.T) {
 					"+"+bb.ExperimentBBCanarySoftware,
 					"-"+bb.ExperimentNonProduction,
 				),
-				BuildIDHigh: 201,
-				BuildIDLow:  99,
-				PageSize:    100,
-				PageToken:   "",
+				BuildIDHigh:  201,
+				BuildIDLow:   99,
+				DescendantOf: 2,
+				PageSize:     100,
+				PageToken:    "",
 			})
 		})
 
@@ -885,6 +887,82 @@ func TestFetchOnBuild(t *testing.T) {
 
 			So(err, ShouldBeNil)
 			So(actualRsp, ShouldResembleProto, expectedRsp)
+		})
+		Convey("found by ancestors", func() {
+			So(datastore.Put(ctx, &model.Build{
+				ID: 903,
+				Proto: &pb.Build{
+					Id: 903,
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					AncestorIds: []int64{99, 100},
+				},
+			}), ShouldBeNil)
+			So(datastore.Put(ctx, &model.Build{
+				ID: 920,
+				Proto: &pb.Build{
+					Id: 920,
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					AncestorIds: []int64{101, 200},
+				},
+			}), ShouldBeNil)
+			Convey("by ancestor_ids", func() {
+				req := &pb.SearchBuildsRequest{
+					Predicate: &pb.BuildPredicate{
+						DescendantOf: 100,
+					},
+				}
+				query := NewQuery(req)
+				actualRsp, err := query.fetchOnBuild(ctx)
+				expectedRsp := &pb.SearchBuildsResponse{
+					Builds: []*pb.Build{
+						{
+							Id: 903,
+							Builder: &pb.BuilderID{
+								Project: "project",
+								Bucket:  "bucket",
+								Builder: "builder",
+							},
+							AncestorIds: []int64{99, 100},
+						},
+					},
+				}
+
+				So(err, ShouldBeNil)
+				So(actualRsp, ShouldResembleProto, expectedRsp)
+			})
+			Convey("by parent_id", func() {
+				req := &pb.SearchBuildsRequest{
+					Predicate: &pb.BuildPredicate{
+						ChildOf: 100,
+					},
+				}
+				query := NewQuery(req)
+				actualRsp, err := query.fetchOnBuild(ctx)
+				expectedRsp := &pb.SearchBuildsResponse{
+					Builds: []*pb.Build{
+						{
+							Id: 903,
+							Builder: &pb.BuilderID{
+								Project: "project",
+								Bucket:  "bucket",
+								Builder: "builder",
+							},
+							AncestorIds: []int64{99, 100},
+						},
+					},
+				}
+
+				So(err, ShouldBeNil)
+				So(actualRsp, ShouldResembleProto, expectedRsp)
+			})
 		})
 		Convey("empty request", func() {
 			req := &pb.SearchBuildsRequest{

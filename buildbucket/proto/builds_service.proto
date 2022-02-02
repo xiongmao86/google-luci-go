@@ -536,6 +536,18 @@ message BuildPredicate {
   //   `ScheduleBuildRequest.experiments`). Well-known experiments are always
   //   considered to be available.
   repeated string experiments = 11;
+
+  // A build id.
+  //
+  // A build must be a descendant of this build.
+  int64 descendant_of = 12;
+
+  // A build id.
+  //
+  // A build must be the immediate child of this build.
+  //
+  // `descendant_of` and `child_of` are mutually exclusive.
+  int64 child_of = 13;
 }
 
 // Open build range.
