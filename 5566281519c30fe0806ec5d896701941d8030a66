@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ae6fef_b53b4277",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-02T19:46:31Z",
+      "side": 1,
+      "message": "I\u0027ve relaxed the test condition. PTAL.",
+      "revId": "5566281519c30fe0806ec5d896701941d8030a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
