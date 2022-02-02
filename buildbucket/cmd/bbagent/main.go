@@ -178,6 +178,13 @@ func mainImpl() int {
 				Status: bbpb.Status_STARTED,
 			},
 			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status"}},
+			Mask: &bbpb.BuildMask{
+				Fields: &fieldmaskpb.FieldMask{
+					Paths: []string{
+						"status",
+					},
+				},
+			},
 		})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to report status STARTED to Buildbucket due to %s", err)

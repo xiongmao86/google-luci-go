@@ -23,6 +23,7 @@ import (
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/metadata"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
@@ -176,6 +177,13 @@ func mkSendFn(ctx context.Context, client BuildsClient) dispatcher.SendFn {
 						"build.steps",
 						"build.output",
 						"build.summary_markdown",
+					},
+				},
+				Mask: &bbpb.BuildMask{
+					Fields: &fieldmaskpb.FieldMask{
+						Paths: []string{
+							"status",
+						},
 					},
 				},
 			}
