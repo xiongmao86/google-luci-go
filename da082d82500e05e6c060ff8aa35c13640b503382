@@ -46,6 +46,30 @@
       },
       "revId": "da082d82500e05e6c060ff8aa35c13640b503382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ae2520_e116c387",
+        "filename": "cv/appengine/templates/includes/base.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-03T19:14:10Z",
+      "side": 1,
+      "message": "magic JS 😄",
+      "parentUuid": "98cbdbf6_6f495086",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 47
+      },
+      "revId": "da082d82500e05e6c060ff8aa35c13640b503382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
