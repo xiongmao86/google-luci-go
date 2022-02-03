@@ -126,6 +126,16 @@ func testIPAllowlist(ctx context.Context, name string, subnets []string) *AuthIP
 	}
 }
 
+func testAuthDBSnapshot(ctx context.Context, revisionID int) *AuthDBSnapshot {
+	return &AuthDBSnapshot{
+		Kind:           "AuthDBSnapshot",
+		ID:             revisionID,
+		AuthDBDeflated: "test-db-deflated",
+		AuthDBSha256:   "test-sha-256",
+		CreatedTS:      testCreatedTS,
+	}
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 
 func TestGetReplicationState(t *testing.T) {
@@ -257,5 +267,49 @@ func TestGetAuthGlobalConfig(t *testing.T) {
 		actual, err := GetAuthGlobalConfig(ctx)
 		So(err, ShouldBeNil)
 		So(actual, ShouldResemble, cfg)
+	})
+}
+
+func TestGetAuthDBSnapshot(t *testing.T) {
+	t.Parallel()
+
+	Convey("Testing GetAuthDBSnapshot", t, func() {
+		ctx := memory.Use(context.Background())
+
+		_, err := GetAuthDBSnapshot(ctx, 42)
+		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
+
+		snapshot := testAuthDBSnapshot(ctx, 42)
+
+		err = datastore.Put(ctx, snapshot)
+		So(err, ShouldBeNil)
+
+		actual, err := GetAuthDBSnapshot(ctx, 42)
+		So(err, ShouldBeNil)
+		So(actual, ShouldResemble, snapshot)
+	})
+
+	Convey("Testing GetAuthDBSnapshotLatest", t, func() {
+		ctx := memory.Use(context.Background())
+
+		_, err := GetAuthDBSnapshotLatest(ctx)
+		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
+
+		snapshot := testAuthDBSnapshot(ctx, 42)
+
+		authDBSnapshotLatest := &AuthDBSnapshotLatest{
+			Kind:         "AuthDBSnapshotLatest",
+			ID:           "latest",
+			AuthDBRev:    snapshot.ID,
+			AuthDBSha256: snapshot.AuthDBSha256,
+			ModifiedTS:   testModifiedTS,
+		}
+		err = datastore.Put(ctx, authDBSnapshotLatest)
+
+		So(err, ShouldBeNil)
+
+		actual, err := GetAuthDBSnapshotLatest(ctx)
+		So(err, ShouldBeNil)
+		So(actual, ShouldResemble, authDBSnapshotLatest)
 	})
 }
