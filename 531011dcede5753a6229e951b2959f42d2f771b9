@@ -16,6 +16,115 @@
       "message": "PTAL",
       "revId": "531011dcede5753a6229e951b2959f42d2f771b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e144f0ef_53fbe536",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-03T00:41:26Z",
+      "side": 1,
+      "message": "LGTM % styling and minor comments.",
+      "revId": "531011dcede5753a6229e951b2959f42d2f771b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f7f13e_e35cb617",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-03T00:41:26Z",
+      "side": 1,
+      "message": "I\u0027d remove L733, and type this as []CL.\n\nFor the following statement, I think, Go compiler would just create a temporary variable in a stack memory and copy the value into the element in this memory.\n// at L722,\ndepCLs \u003d append(depCLs, CL{ID: id})\n\nwhereas, the following may create CL{ID: id} in heap and pass the reference to the memory?\ndepCLs \u003d append(depCLs, \u0026CL{ID: id})",
+      "range": {
+        "startLine": 718,
+        "startChar": 16,
+        "endLine": 718,
+        "endChar": 20
+      },
+      "revId": "531011dcede5753a6229e951b2959f42d2f771b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7730d60d_473be4be",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-03T00:41:26Z",
+      "side": 1,
+      "message": "Indices",
+      "range": {
+        "startLine": 719,
+        "startChar": 1,
+        "endLine": 719,
+        "endChar": 12
+      },
+      "revId": "531011dcede5753a6229e951b2959f42d2f771b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f61383d1_2193937e",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-03T00:41:26Z",
+      "side": 1,
+      "message": "I think id \u003d\u003d 0 would make the code easier to follow, and the check on L726 is unnecessary if id \u003d\u003d 0.\n\ni.e., \n```\nfor ... :\u003d range ids {\n  if id \u003d\u003d 0 {\n    continue\n  }\n  \n  depCLs \u003d append(...)\n  depCLIndices \u003d append(...)\n  if len(depCLs) \u003d\u003d maxDepsLoadingBatchSize ... {\n    ....\n  }\n}\n```",
+      "range": {
+        "startLine": 721,
+        "startChar": 1,
+        "endLine": 725,
+        "endChar": 3
+      },
+      "revId": "531011dcede5753a6229e951b2959f42d2f771b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc1804c_98d7413c",
+        "filename": "cv/internal/gerrit/updater/fetcher.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-03T00:41:26Z",
+      "side": 1,
+      "message": "nit; this is shorter.\n\nCL has high number(%d) of dependency CLs.",
+      "range": {
+        "startLine": 554,
+        "startChar": 24,
+        "endLine": 554,
+        "endChar": 77
+      },
+      "revId": "531011dcede5753a6229e951b2959f42d2f771b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
