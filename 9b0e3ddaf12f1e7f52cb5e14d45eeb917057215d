@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e5528f_e2a6a455",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-02-03T18:15:58Z",
+      "side": 1,
+      "message": "Will add json bindings in follow up CL",
+      "revId": "9b0e3ddaf12f1e7f52cb5e14d45eeb917057215d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
