@@ -104,6 +104,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac16e9a_7dd93f91",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-03T00:48:41Z",
+      "side": 1,
+      "message": "actually, I realized that it would miss the last pieces, if ids[len(ids)-1].id \u003d\u003d 0. nvm.",
+      "parentUuid": "f61383d1_2193937e",
+      "range": {
+        "startLine": 721,
+        "startChar": 1,
+        "endLine": 725,
+        "endChar": 3
+      },
+      "revId": "531011dcede5753a6229e951b2959f42d2f771b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edc1804c_98d7413c",
