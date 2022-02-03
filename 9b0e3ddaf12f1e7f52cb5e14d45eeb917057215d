@@ -111,6 +111,30 @@
       },
       "revId": "9b0e3ddaf12f1e7f52cb5e14d45eeb917057215d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824766a7_a68e2b11",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-02-03T18:27:01Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/auth_service/replication.py;l\u003d100?q\u003dAuthDBSnapshot\u0026ss\u003dchromium\n\nhttps://console.cloud.google.com/datastore/entities;kind\u003dAuthDBSnapshot;ns\u003d__$DEFAULT$__/edit;key\u003d0%2F%257C14%2FAuthDBSnapshot%257C7%2Fid%253A1831?project\u003dchrome-infra-auth-dev\n\nIt\u0027s represented as a blob in datastore so I think byte[] would be better. Good catch.",
+      "parentUuid": "f55b6ab9_5f151469",
+      "range": {
+        "startLine": 168,
+        "startChar": 16,
+        "endLine": 168,
+        "endChar": 22
+      },
+      "revId": "9b0e3ddaf12f1e7f52cb5e14d45eeb917057215d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
