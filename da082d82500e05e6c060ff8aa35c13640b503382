@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5797df8_a6f5383f",
+        "filename": "cv/appengine/templates/includes/base.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-03T17:48:01Z",
+      "side": 1,
+      "message": "just in case if you are curious,\n\n```\n\u003e time \u003d Date(\"Not Started\" * 1000)\n\u0027Thu Feb 03 2022 09:46:29 GMT-0800 (Pacific Standard Time)\u0027\n\u003e time instanceof Date\nfalse\n\u003e isNaN(time)\ntrue\n```",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 47
+      },
+      "revId": "da082d82500e05e6c060ff8aa35c13640b503382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
