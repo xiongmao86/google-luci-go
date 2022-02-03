@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baee23d2_4a268105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-03T19:05:15Z",
+      "side": 1,
+      "message": "I like this change",
+      "revId": "3f8f0ccc596291e9df69de4338369e1c44793e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec07c6b_0c5ec96c",
+        "filename": "cv/appengine/templates/includes/base.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-03T19:05:15Z",
+      "side": 1,
+      "message": "as a js noob, I find this amazing. an integer in string format can be multiplied by another integer.",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 43
+      },
+      "revId": "3f8f0ccc596291e9df69de4338369e1c44793e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       },
       "revId": "da082d82500e05e6c060ff8aa35c13640b503382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98cbdbf6_6f495086",
+        "filename": "cv/appengine/templates/includes/base.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-03T19:05:15Z",
+      "side": 1,
+      "message": "I get something different..\n\n```\n\u003e time \u003d new Date(\"Not Started\" * 1000)\nInvalid Date\n\u003e time instanceof Date\ntrue\n\u003e isNaN(time)\ntrue\n```",
+      "parentUuid": "d5797df8_a6f5383f",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 47
+      },
+      "revId": "da082d82500e05e6c060ff8aa35c13640b503382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
