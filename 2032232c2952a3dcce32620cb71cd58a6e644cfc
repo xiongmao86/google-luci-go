@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f637648_e92fd5f9",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-04T17:14:23Z",
+      "side": 1,
+      "message": "\u003e Error return value of `datastore.Get` is not checked\n\nGood job Tricium!",
+      "parentUuid": "010d7051_71247fcf",
+      "range": {
+        "startLine": 729,
+        "startChar": 0,
+        "endLine": 729,
+        "endChar": 0
+      },
+      "revId": "2032232c2952a3dcce32620cb71cd58a6e644cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

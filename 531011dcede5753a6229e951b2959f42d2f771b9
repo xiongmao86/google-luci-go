@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a8e78f_af6f4590",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-04T17:14:23Z",
+      "side": 1,
+      "message": "That\u0027s an excellent point! Done.",
+      "parentUuid": "f6f7f13e_e35cb617",
+      "range": {
+        "startLine": 718,
+        "startChar": 16,
+        "endLine": 718,
+        "endChar": 20
+      },
+      "revId": "531011dcede5753a6229e951b2959f42d2f771b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7730d60d_473be4be",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-02-03T00:41:26Z",
       "side": 1,
       "message": "Indices",
+      "range": {
+        "startLine": 719,
+        "startChar": 1,
+        "endLine": 719,
+        "endChar": 12
+      },
+      "revId": "531011dcede5753a6229e951b2959f42d2f771b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faec306e_f16352e0",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-04T17:14:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7730d60d_473be4be",
       "range": {
         "startLine": 719,
         "startChar": 1,
