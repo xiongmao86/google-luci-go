@@ -1,0 +1,61 @@
+// Copyright 2021 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package authdb contains methods to work with authdb.
+package authdb
+
+import (
+	"context"
+
+	"go.chromium.org/luci/auth_service/api/rpcpb"
+	"go.chromium.org/luci/auth_service/impl/model"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
+
+// Server implements Groups server.
+type Server struct {
+	rpcpb.UnimplementedAuthDBServer
+}
+
+func (*Server) GetSnapshot(ctx context.Context, request *rpcpb.GetSnapshotRequest) (*rpcpb.Snapshot, error) {
+	switch snapshot, err := model.GetAuthDBSnapshot(ctx, int(request.Revision)); {
+	case err == nil:
+		snapshotProto := snapshot.ToProto()
+		if request.SkipBody {
+			snapshotProto.AuthDbDeflated = nil
+		}
+		return snapshotProto, nil
+	case err == datastore.ErrNoSuchEntity:
+		return nil, status.Errorf(codes.NotFound, "AuthDB revision %v not found", request.Revision)
+	default:
+		return nil, errors.Annotate(err, "unknown err").Err()
+	}
+}
+
+func (s *Server) GetSnapshotLatest(ctx context.Context, request *rpcpb.GetSnapshotLatestRequest) (*rpcpb.Snapshot, error) {
+	switch latest, err := model.GetAuthDBSnapshotLatest(ctx); {
+	case err == nil:
+		return s.GetSnapshot(ctx, &rpcpb.GetSnapshotRequest{
+			Revision: int64(latest.AuthDBRev),
+			SkipBody: request.SkipBody,
+		})
+	case err == datastore.ErrNoSuchEntity:
+		return nil, status.Errorf(codes.NotFound, "AuthDBSnapshotLatest not found")
+	default:
+		return nil, errors.Annotate(err, "unknown error while trying to get AuthDBSnapshotLatest").Err()
+	}
+}
