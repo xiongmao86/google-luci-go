@@ -32,7 +32,10 @@ import (
 
 const (
 	okButDueToOthers     = "CV cannot continue this run due to errors on the other CL(s) included in this run."
-	notOwnerNotCommitter = "CV cannot trigger the Run for %q because %q is neither the CL owner nor a member of the committer groups."
+	ownerNotCommitter    = "CV cannot trigger the Run for %q because %q is not a committer."
+	ownerNotDryRunner    = "CV cannot trigger the Run for %q because %q is not a dry-runner."
+	notOwnerNotCommitter = "CV cannot trigger the Run for %q because %q is neither the CL owner nor a committer."
+	noLGTM               = "This CL needs to be approved first to trigger a Run."
 )
 
 // CheckResult tells the result of an ACL check performed.
@@ -91,39 +94,148 @@ func (res CheckResult) FailuresSummary() string {
 	return sb.String()
 }
 
+type runCLVerifier struct {
+	owner     identity.Identity
+	triggerer identity.Identity
+
+	isApproved  bool // if the CL has been approved (LGTMed) in Gerrit
+	isCommitter bool // if the triggerer is a committer
+	isDryRunner bool // if the triggerer is a dry runner
+
+	allowOwnerIfSubmittable cfgpb.Verifiers_GerritCQAbility_CQAction
+}
+
+func newRunCLVerifier(ctx context.Context, cg *prjcfg.ConfigGroup, cl *run.RunCL) (runCLVerifier, error) {
+	var v runCLVerifier
+	var err error
+	if v.triggerer, err = identity.MakeIdentity("user:" + cl.Trigger.Email); err != nil {
+		return v, errors.Annotate(err, "triggerer %q", cl.Trigger.Email).Err()
+	}
+	if v.owner, err = cl.Detail.OwnerIdentity(); err != nil {
+		return v, errors.Annotate(err, "CL owner identity").Err()
+	}
+	if v.isApproved, err = cl.Detail.IsSubmittable(); err != nil {
+		return v, errors.Annotate(err, "checking if CL is submittable").Err()
+	}
+
+	gVerifier := cg.Content.Verifiers.GetGerritCqAbility()
+	if grps := gVerifier.GetCommitterList(); len(grps) > 0 {
+		if v.isCommitter, err = auth.GetState(ctx).DB().IsMember(ctx, v.triggerer, grps); err != nil {
+			return v, errors.Annotate(err, "checking if triggerer %q is committer", v.triggerer).Err()
+		}
+	}
+	if grps := gVerifier.GetDryRunAccessList(); len(grps) > 0 {
+		if v.isDryRunner, err = auth.GetState(ctx).DB().IsMember(ctx, v.triggerer, grps); err != nil {
+			return v, errors.Annotate(err, "checking if triggerer %q is dry-runner", v.owner).Err()
+		}
+	}
+	v.allowOwnerIfSubmittable = gVerifier.GetAllowOwnerIfSubmittable()
+	return v, nil
+}
+
+// verify returns true if the triggerer is authorized for the Run creation.
+// Otherwise, it returns false w/ the reason.
+func (v runCLVerifier) verify(mode run.Mode) (bool, string) {
+	switch mode {
+	case run.FullRun:
+		return v.verifyFullRun()
+	case run.DryRun, run.QuickDryRun:
+		return v.verifyDryRun()
+	default:
+		panic(fmt.Errorf("unknown mode %q", mode))
+	}
+}
+
+func (v runCLVerifier) verifyFullRun() (bool, string) {
+	// A committer can run a full run, as long as the CL has been approved.
+	if v.isCommitter {
+		if v.isApproved {
+			return true, ""
+		}
+		return false, noLGTM
+	}
+
+	// A non-committer can trigger a full-run,
+	// if all of the following conditions are met.
+	//
+	// 1) triggerer == owner
+	// 2) triggerer is a dry-runner OR cg.AllowOwnerIfSubmittable == COMMIT
+	// 3) the CL has been approved in Gerrit.
+	//
+	// Note that a dry-runner can trigger a full-run for own CLs that
+	// have been approved in Gerrit.
+	//
+	// For more context, crbug.com/692611 and go/cq-after-lgtm.
+	if v.triggerer != v.owner {
+		return false, fmt.Sprintf(notOwnerNotCommitter, v.triggerer, v.triggerer)
+	}
+	if !v.isDryRunner && v.allowOwnerIfSubmittable != cfgpb.Verifiers_GerritCQAbility_COMMIT {
+		return false, fmt.Sprintf(ownerNotCommitter, v.triggerer, v.triggerer)
+	}
+	if !v.isApproved {
+		return false, noLGTM
+	}
+	return true, ""
+}
+
+func (v runCLVerifier) verifyDryRun() (bool, string) {
+	// A committer can trigger a [Quick]DryRun w/o approval for own CLs.
+	if v.isCommitter {
+		if v.triggerer == v.owner {
+			return true, ""
+		}
+		// In order for a committer to triggerer a dry-run for
+		// someone else' CL, all the depencies, of which owner
+		// is not a committer, must be approved in Gerrit.
+		//
+		// TODO(ddoman): return false if there is an unapproved dependeny
+		// of which owner is not a committer.
+		return true, ""
+	}
+
+	// A non-committer can trigger a dry-run,
+	// if all of the following conditions are met.
+	//
+	// 1) triggerer == owner
+	// 2) triggerer is a dry-runner OR
+	//    cg.AllowOwnerIfSubmittable is either COMMIT or DRY_RUN.
+	// 3) the CL has been approved in Gerrit.
+	// 4) all the dependencies of which owner is not a committer
+	// have beeen approved in Gerrit.
+	//
+	// Note that AllowOwnerIfSubmittable == COMMIT doesn't allow non-dry-runners
+	// to trigger a dry-run for own CLs.
+	//
+	// For more context, crbug.com/692611 and go/cq-after-lgtm.
+	if v.triggerer != v.owner {
+		return false, fmt.Sprintf(notOwnerNotCommitter, v.triggerer, v.triggerer)
+	}
+	if !v.isDryRunner &&
+		v.allowOwnerIfSubmittable != cfgpb.Verifiers_GerritCQAbility_DRY_RUN &&
+		v.allowOwnerIfSubmittable != cfgpb.Verifiers_GerritCQAbility_COMMIT {
+		return false, fmt.Sprintf(ownerNotDryRunner, v.triggerer, v.triggerer)
+	}
+	if !v.isApproved {
+		return false, noLGTM
+	}
+	// TODO(ddoman): return false if there is an unapproved dependeny
+	// of which owner is not a committer.
+	return true, ""
+}
+
 // CheckRunCreate verifies that the user(s) who triggered Run are authorized
 // to create the Run for the CLs.
 func CheckRunCreate(ctx context.Context, cg *prjcfg.ConfigGroup, cls []*run.RunCL, mode run.Mode) (CheckResult, error) {
 	res := make(CheckResult, len(cls))
 	for _, cl := range cls {
-		triggerer, err := identity.MakeIdentity("user:" + cl.Trigger.Email)
+		v, err := newRunCLVerifier(ctx, cg, cl)
 		if err != nil {
-			return nil, errors.Annotate(
-				err, "the triggerer identity %q of CL %q is invalid", cl.Trigger.Email, cl.ID).Err()
+			return nil, errors.Annotate(err, "CL(%d)", cl.ID).Err()
 		}
-
-		switch yes, err := isCommitter(ctx, triggerer, cg.Content.Verifiers); {
-		case err != nil:
-			return nil, errors.Annotate(err, "failed to check committer").Err()
-		case !yes:
-			// Non-committer must be CL owner.
-			owner, err := cl.Detail.OwnerIdentity()
-			if err != nil {
-				return nil, errors.Annotate(
-					err, "the owner identity of CL %q is invalid", cl.ID).Err()
-			}
-			if triggerer != owner {
-				res[cl] = fmt.Sprintf(notOwnerNotCommitter, triggerer, triggerer)
-				continue
-			}
+		if ok, failure := v.verify(mode); !ok {
+			res[cl] = failure
+			continue
 		}
 	}
 	return res, nil
-}
-
-func isCommitter(ctx context.Context, one identity.Identity, v *cfgpb.Verifiers) (bool, error) {
-	if groups := v.GetGerritCqAbility().GetCommitterList(); len(groups) > 0 {
-		return auth.GetState(ctx).DB().IsMember(ctx, one, groups)
-	}
-	return false, nil
 }
