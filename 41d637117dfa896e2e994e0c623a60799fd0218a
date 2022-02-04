@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8473c95_1d2b4885",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-04T23:47:42Z",
+      "side": 1,
+      "message": "Please take a look.\n\nI tried to flatten the conditional statements into the smallest number of depths to make the conditions easy to follow, other than attempting to produce compact code w/ multiple levels of conditional statements.\n\nAlso, I added verbose in-line comments more than usual (in both tests and code), as I felt that clarity in this code is more important, but different opinions are welcome. (:",
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
