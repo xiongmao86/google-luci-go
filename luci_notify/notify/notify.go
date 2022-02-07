@@ -30,10 +30,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
 
-	"go.chromium.org/luci/appengine/tq"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -42,8 +40,9 @@ import (
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/gae/service/info"
-	"go.chromium.org/luci/gae/service/mail"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/mailer"
+	"go.chromium.org/luci/server/tq"
 
 	notifypb "go.chromium.org/luci/luci_notify/api/config"
 	"go.chromium.org/luci/luci_notify/config"
@@ -53,6 +52,7 @@ import (
 	taskspb "google.golang.org/genproto/googleapis/cloud/tasks/v2"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/proto"
 )
 
 var validRecipientSuffixes = []string{"@chromium.org", "@grotations.appspotmail.com", "@google.com"}
@@ -497,6 +497,8 @@ func Notify(c context.Context, ct CloudTasksClient, recipients []EmailNotify, te
 				},
 			},
 		}
+
+		// TODO: We can probably just use server.tq for this instead.
 		if _, err := ct.CreateTask(c, "email", task); err != nil {
 			// AlreadyExists should be ignored since these tasks
 			// were already processed recently.
@@ -510,7 +512,13 @@ func Notify(c context.Context, ct CloudTasksClient, recipients []EmailNotify, te
 
 // InitDispatcher registers the send email task with the given dispatcher.
 func InitDispatcher(d *tq.Dispatcher) {
-	d.RegisterTask(&internal.EmailTask{}, SendEmail, "email", nil)
+	d.RegisterTaskClass(tq.TaskClass{
+		ID:        "send-email",
+		Kind:      tq.NonTransactional,
+		Prototype: &internal.EmailTask{},
+		Handler:   SendEmail,
+		Queue:     "email",
+	})
 }
 
 // SendEmail is a push queue handler that attempts to send an email.
@@ -534,7 +542,7 @@ func SendEmail(c context.Context, task proto.Message) error {
 		body = string(buf)
 	}
 
-	return mail.Send(c, &mail.Message{
+	return mailer.Send(c, &mailer.Mail{
 		Sender:   sender,
 		To:       emailTask.Recipients,
 		Subject:  emailTask.Subject,
