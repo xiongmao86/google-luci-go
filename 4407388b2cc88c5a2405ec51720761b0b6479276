@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cae2063_da8309fc",
+        "filename": "buildbucket/appengine/internal/expire/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-07T21:06:24Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of `expire` because we have different cron jobs in this package and not all of them are for \"expiration\" (e.g. `delete_old_builds` that\u0027s retention imo). For the same reason I\u0027m not sure about `build_heath` or `build_expire`.\n\nBut OTOH `build` is too generic, I wouldn\u0027t expect a `build` package only contains some cron handlers: internal/config and internal/metrics both contain more logic besides the cron handlers.",
+      "parentUuid": "53d301a1_f0042534",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "4407388b2cc88c5a2405ec51720761b0b6479276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6b56d6d8_f2990894",
