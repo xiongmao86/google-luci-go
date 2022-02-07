@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6615fa31_1bd0960d",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-07T20:00:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we want to register the handlers now though... I\u0027d prefer to make it the last step when we\u0027re ready to enable the cron job.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 62
+      },
+      "revId": "4407388b2cc88c5a2405ec51720761b0b6479276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af06a19a_1a195657",
+        "filename": "buildbucket/appengine/internal/expire/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-07T20:00:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure about naming this package \"expire\"...\n\nWDYT about \"build_cron\"?",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "4407388b2cc88c5a2405ec51720761b0b6479276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6b56d6d8_f2990894",
@@ -14,6 +60,30 @@
       "writtenOn": "2022-02-07T19:20:11Z",
       "side": 1,
       "message": "jfyi, I personally don\u0027t agree w/ this, but this is the existing behaviour in python. I\u0027d mark timed-out builds w/ CANCEL (or a new status, TIMEOUT)",
+      "range": {
+        "startLine": 24,
+        "startChar": 35,
+        "endLine": 24,
+        "endChar": 48
+      },
+      "revId": "4407388b2cc88c5a2405ec51720761b0b6479276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72888744_db0a3dd6",
+        "filename": "buildbucket/appengine/internal/expire/timeout.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-07T20:00:59Z",
+      "side": 1,
+      "message": "INFRA_FAILURE somehow makes sense to me. Or TIMEOUT, it also works.",
+      "parentUuid": "6b56d6d8_f2990894",
       "range": {
         "startLine": 24,
         "startChar": 35,
