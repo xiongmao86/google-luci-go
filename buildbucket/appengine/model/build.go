@@ -36,6 +36,14 @@ import (
 const (
 	// BuildKind is a Build entity's kind in the datastore.
 	BuildKind = "Build"
+	// BuildStorageDuration is the maximum duration for the lifetime of a Build.
+	//
+	// Once the lifetime exceeds this duration, the build will be removed
+	// by a cron.
+	BuildStorageDuration = time.Hour * 24 * 30 * 18 // ~18 months
+	// BuildMaxCompletionTime defines the maximum duration that a Build must be
+	// completed within, from the build creation time.
+	BuildMaxCompletionTime = time.Hour * 24 * 2 // 2 days
 )
 
 // isHiddenTag returns whether the given tag should be hidden by ToProto.

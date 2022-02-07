@@ -37,6 +37,7 @@ import (
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	"go.chromium.org/luci/buildbucket/appengine/internal/expire"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/rpc"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -82,7 +83,11 @@ func main() {
 		pb.RegisterBuildersServer(srv.PRPC, rpc.NewBuilders())
 		// TODO(crbug/1082369): Remove this workaround once field masks can be decoded.
 		srv.PRPC.HackFixFieldMasksForJSON = true
+
 		cron.RegisterHandler("update_config", config.UpdateSettingsCfg)
+		cron.RegisterHandler("expire_build_leases", expire.ResetLeases)
+		cron.RegisterHandler("timeout_builds", expire.TimeoutBuilds)
+		cron.RegisterHandler("delete_old_builds", expire.DeleteOldBuilds)
 		return nil
 	})
 }
