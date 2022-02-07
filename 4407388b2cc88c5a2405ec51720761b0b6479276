@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3cfed7_0066a6be",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-07T20:54:29Z",
+      "side": 1,
+      "message": "Done. JFYI, the last step is updating cron.yaml. W/o it, these are noop, effectively.",
+      "parentUuid": "6615fa31_1bd0960d",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 62
+      },
+      "revId": "4407388b2cc88c5a2405ec51720761b0b6479276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af06a19a_1a195657",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-07T20:00:59Z",
       "side": 1,
       "message": "I\u0027m not sure about naming this package \"expire\"...\n\nWDYT about \"build_cron\"?",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "4407388b2cc88c5a2405ec51720761b0b6479276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d301a1_f0042534",
+        "filename": "buildbucket/appengine/internal/expire/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-07T20:54:29Z",
+      "side": 1,
+      "message": "First of all, naming is hard 😄 Can you provide reasons for the alternative?\nIt\u0027s not common to add \"_cron\" into package names, at least under luci.\nFor example, internal/{config,metrics} have cron handlers w/o the suffix.\n\nwhat about\n1) build\n2) build_heath\n3) build_expire\n\nI think `expire` is still ok. Or, `expiration`, if noun is preferred.",
+      "parentUuid": "af06a19a_1a195657",
       "range": {
         "startLine": 17,
         "startChar": 8,
