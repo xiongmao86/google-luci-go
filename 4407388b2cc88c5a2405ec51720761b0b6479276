@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b56d6d8_f2990894",
+        "filename": "buildbucket/appengine/internal/expire/timeout.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-07T19:20:11Z",
+      "side": 1,
+      "message": "jfyi, I personally don\u0027t agree w/ this, but this is the existing behaviour in python. I\u0027d mark timed-out builds w/ CANCEL (or a new status, TIMEOUT)",
+      "range": {
+        "startLine": 24,
+        "startChar": 35,
+        "endLine": 24,
+        "endChar": 48
+      },
+      "revId": "4407388b2cc88c5a2405ec51720761b0b6479276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
