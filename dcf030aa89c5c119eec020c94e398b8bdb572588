@@ -70,6 +70,30 @@
       },
       "revId": "dcf030aa89c5c119eec020c94e398b8bdb572588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c9ed90_0fcb855d",
+        "filename": "server/quota/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-02-07T21:32:34Z",
+      "side": 1,
+      "message": "Is there no use case for having a custom handler rather than forcing /internal/cron/\u003cwhatever\u003e? Users may want to organize their HTTP handlers differently. The cron module even supports customizing the \"/internal/cron\" part.",
+      "parentUuid": "7dff9fa6_a5b804e5",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 102
+      },
+      "revId": "dcf030aa89c5c119eec020c94e398b8bdb572588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
