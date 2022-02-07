@@ -121,6 +121,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "37d3501c_2f14504a",
+        "filename": "buildbucket/appengine/internal/expire/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-07T22:08:12Z",
+      "side": 1,
+      "message": "Ack, and done. (golint doesn\u0027t like underscore in package names)",
+      "parentUuid": "8cae2063_da8309fc",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "4407388b2cc88c5a2405ec51720761b0b6479276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6b56d6d8_f2990894",
         "filename": "buildbucket/appengine/internal/expire/timeout.go",
         "patchSetId": 3
