@@ -24,9 +24,6 @@ import (
 
 	"github.com/golang/protobuf/proto"
 
-	// Import to register {appid} in validation.Rules
-	_ "go.chromium.org/luci/config/appengine/gaeconfig"
-
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/config/validation"
