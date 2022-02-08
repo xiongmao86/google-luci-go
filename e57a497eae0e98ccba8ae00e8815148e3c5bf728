@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69a2b319_57761abc",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-08T04:35:21Z",
+      "side": 1,
+      "message": "int32, it is unlikely we\u0027ll have more than 2 billion groups",
+      "range": {
+        "startLine": 106,
+        "startChar": 11,
+        "endLine": 106,
+        "endChar": 16
+      },
+      "revId": "e57a497eae0e98ccba8ae00e8815148e3c5bf728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa883aea_d9c09596",
         "filename": "auth_service/api/rpcpb/groups.proto",
         "patchSetId": 12
