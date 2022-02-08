@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44005c02_fa9b9fd9",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-08T04:10:03Z",
+      "side": 1,
+      "message": "nit: put on the same line as the field it annotates",
+      "revId": "e57a497eae0e98ccba8ae00e8815148e3c5bf728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa883aea_d9c09596",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-08T04:10:03Z",
+      "side": 1,
+      "message": "I thought we are removing ownership relations from the API for now",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "e57a497eae0e98ccba8ae00e8815148e3c5bf728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
