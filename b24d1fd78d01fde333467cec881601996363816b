@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e25a4d4_22e52818",
+        "filename": "auth_service/api/rpcpb/changelogs.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-02-08T03:28:24Z",
+      "side": 1,
+      "message": "nit: Service is named ChangeLogs",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 12
+      },
+      "revId": "b24d1fd78d01fde333467cec881601996363816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b9773c7_4cf0d3fd",
         "filename": "auth_service/api/rpcpb/changelogs.proto",
         "patchSetId": 2
