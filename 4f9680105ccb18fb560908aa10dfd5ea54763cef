@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54b26e5a_5e90f170",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-08T04:43:44Z",
+      "side": 1,
+      "message": "this is a bit of overkill for this case, just:\n\n  var ErrNoSuchGroup \u003d errors.New(\"no such group\")\n  \nAnd then\n\n  switch {\n    case err \u003d\u003d graph.ErrNoSuchGroup:\n      return nil, status.Errorf(codes.NotFound, err.Error())\n    case err !\u003d nil:\n      return nil, status.Errorf(codes.Internal, err.Error())\n  }\n  \nAlso errors (and global variables and consts) are usually declared on top of the file, before Graph in this case.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "4f9680105ccb18fb560908aa10dfd5ea54763cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfc33d98_f2234652",
         "filename": "auth_service/impl/model/graph/subgraph.go",
         "patchSetId": 19
@@ -19,6 +42,53 @@
         "startChar": 3,
         "endLine": 137,
         "endChar": 20
+      },
+      "revId": "4f9680105ccb18fb560908aa10dfd5ea54763cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c19561_6014b3e9",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-08T04:43:44Z",
+      "side": 1,
+      "message": "Since we removed Owns relations, `Edges map[EdgeTag][]int` can be simplified to `IncludedBy []int`. We can also switch to int32 there as well, making it `IncludedBy []int32`. Then this code would be `IncludedBy: sn.IncludedBy`.",
+      "parentUuid": "dfc33d98_f2234652",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 137,
+        "endChar": 20
+      },
+      "revId": "4f9680105ccb18fb560908aa10dfd5ea54763cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e54449_de3dbcf3",
+        "filename": "auth_service/impl/model/graph/subgraph.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-08T04:43:44Z",
+      "side": 1,
+      "message": "no one writes Go like that, calculate `nodes` directly in ToProto() instead of anonymous function. Same for all other cases of using anonymous functions just to group code.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 15
       },
       "revId": "4f9680105ccb18fb560908aa10dfd5ea54763cef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -42,6 +112,76 @@
         "startChar": 1,
         "endLine": 82,
         "endChar": 65
+      },
+      "revId": "4f9680105ccb18fb560908aa10dfd5ea54763cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f3076e_2d5291c0",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-08T04:43:44Z",
+      "side": 1,
+      "message": "The remove `error` from NewGraph signature and add it back when it is needed.",
+      "parentUuid": "74805b8d_bd3d27a1",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 65
+      },
+      "revId": "4f9680105ccb18fb560908aa10dfd5ea54763cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead35b94_62dcb7f4",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-08T04:43:44Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 105,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "4f9680105ccb18fb560908aa10dfd5ea54763cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2830c1_4ce934fd",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-08T04:43:44Z",
+      "side": 1,
+      "message": "don\u0027t use anonymous functions to group code, they have performance impact and it is just not how Go code is usually structured\n\nI\u0027d write this as:\n\n  func convertPrincipal(p *rpcpb.Principal) (graph.NodeKey, error) {\n    switch p.Kind {\n      case rpcpb.PrincipalKind_GLOB:\n        return graph.NodeKey{Kind: graph.Glob, Value: p.Name}, nil\n      ...\n      default:\n        return graph.NodeKey{}, status.Errorf(codes.InvalidArgument, \"invalid principal kind\")\n    }\n  }",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 4
       },
       "revId": "4f9680105ccb18fb560908aa10dfd5ea54763cef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
