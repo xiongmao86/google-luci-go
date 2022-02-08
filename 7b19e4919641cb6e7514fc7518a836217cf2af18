@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68790b8_0d34cc88",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-08T04:16:10Z",
+      "side": 1,
+      "message": "it is missing https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/auth_service/replication.py#102 and consequently https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/auth_service/replication.py#109 and https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/auth_service/replication.py#668",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 19
+      },
+      "revId": "7b19e4919641cb6e7514fc7518a836217cf2af18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12a7b12_8be02e07",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-08T04:16:10Z",
+      "side": 1,
+      "message": "any particular reason you added it here, but not in other entities like AuthGroup?",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 44
+      },
+      "revId": "7b19e4919641cb6e7514fc7518a836217cf2af18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
