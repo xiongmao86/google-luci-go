@@ -165,6 +165,30 @@
       },
       "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e06f694_4fdce0bb",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-08T02:21:55Z",
+      "side": 1,
+      "message": "👍\n\nYou are right. dry-runners don\u0027t need to get approved to trigger a dry-run. I will update the comment and check.",
+      "parentUuid": "44436c23_54f4e14c",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 2
+      },
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
