@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfb9f334_5197637c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-08T20:57:47Z",
+      "side": 1,
+      "message": "Oh OK, in that case this should be fine. I think maybe after both staging and prod are updated, you could have a follow-up CL to remove resultdb/script/sql/spanner/2022-02-07-clean-old-data-for-ttl.sql?",
+      "parentUuid": "3964a221_721a5725",
+      "revId": "df2137440c5a7fab57bbc8b894fce19bfda526b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db4fa55f_488aee43",
         "filename": "resultdb/script/sql/spanner/2022-02-07-clean-old-data-for-ttl.sql",
         "patchSetId": 3
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Right. I combine two scripts into one CL since they\u0027re related. Do you think I should split them into 2 CLs?",
       "parentUuid": "db4fa55f_488aee43",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 110
+      },
+      "revId": "df2137440c5a7fab57bbc8b894fce19bfda526b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a83beb_bf8127e4",
+        "filename": "resultdb/script/sql/spanner/2022-02-07-clean-old-data-for-ttl.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-08T20:57:47Z",
+      "side": 1,
+      "message": "It\u0027s fine to use the same CL for the 2 scripts. I\u0027m asking about the comments though. I think it\u0027s a copy/paste error that 2 scripts have the same comments?",
+      "parentUuid": "87e4a78c_b2681342",
       "range": {
         "startLine": 1,
         "startChar": 0,
