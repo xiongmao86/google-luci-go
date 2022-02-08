@@ -123,6 +123,30 @@
       },
       "revId": "df2137440c5a7fab57bbc8b894fce19bfda526b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d235299f_4688ead0",
+        "filename": "resultdb/script/sql/spanner/2022-02-07-clean-old-data-for-ttl.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-08T21:37:37Z",
+      "side": 1,
+      "message": "NVM. It seems that I opened this file twice in 2 tabs....",
+      "parentUuid": "b9a83beb_bf8127e4",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 110
+      },
+      "revId": "df2137440c5a7fab57bbc8b894fce19bfda526b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
