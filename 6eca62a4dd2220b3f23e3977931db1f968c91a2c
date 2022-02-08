@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1e5611_aa296ef3",
+        "filename": "milo/buildsource/buildbucket/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-08T23:41:04Z",
+      "side": 1,
+      "message": "Added a comment for the behaviour of the script rather than the purpose of the script.\nBecause the script itself is pretty generic and can do more than just conditionally updating timestamps (which is what we used it for).",
+      "parentUuid": "76a4c82d_9f554ad5",
+      "revId": "6eca62a4dd2220b3f23e3977931db1f968c91a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4407c68d_468daed7",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-08T22:58:48Z",
       "side": 1,
       "message": "lose?",
+      "range": {
+        "startLine": 302,
+        "startChar": 30,
+        "endLine": 302,
+        "endChar": 35
+      },
+      "revId": "6eca62a4dd2220b3f23e3977931db1f968c91a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce5e138_dd151373",
+        "filename": "milo/buildsource/buildbucket/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-08T23:41:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4407c68d_468daed7",
       "range": {
         "startLine": 302,
         "startChar": 30,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "756bfc06_c34971a5",
+        "filename": "milo/buildsource/buildbucket/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-08T23:41:04Z",
+      "side": 1,
+      "message": "SET ... NX\nonly executes the SET command if the there\u0027s no value associated with the key.\nAnd it returns nil if it didn\u0027t set anything,\nreturns the key name if it did.\n\nHence we could use it to check the existence of the key and conditionally update it in a single transaction.",
+      "parentUuid": "c80aba74_9c0f3565",
+      "revId": "6eca62a4dd2220b3f23e3977931db1f968c91a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d9df16e_01c6da57",
@@ -71,6 +131,24 @@
       "writtenOn": "2022-02-08T22:58:48Z",
       "side": 1,
       "message": "I see you already log at line 271, do you still want to log it here?",
+      "revId": "6eca62a4dd2220b3f23e3977931db1f968c91a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e182cb6_44f7d868",
+        "filename": "milo/buildsource/buildbucket/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-08T23:41:04Z",
+      "side": 1,
+      "message": "I added additional logging for this because this is the only case where we would\u0027ve updated the build in the existing implementation but would skip in the new implementation.",
+      "parentUuid": "8d9df16e_01c6da57",
       "revId": "6eca62a4dd2220b3f23e3977931db1f968c91a2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
