@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3964a221_721a5725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-02-08T20:26:06Z",
+      "side": 1,
+      "message": "We can execute the DDL in the Cloud Spanner console (https://screenshot.googleplex.com/haEqWwXFWGpxZdt.png). Matthew told me to save the DDL somewhere so that we can apply it to prod (https://screenshot.googleplex.com/5pwDYxRbXqqNvHi.png).\n\nOr do you think I should add row deletion policy to the init_db.sql directly? (https://screenshot.googleplex.com/5YJzvyJjq9xC2mp.png)",
+      "parentUuid": "ace839a6_8423c7df",
+      "revId": "df2137440c5a7fab57bbc8b894fce19bfda526b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db4fa55f_488aee43",
         "filename": "resultdb/script/sql/spanner/2022-02-07-clean-old-data-for-ttl.sql",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-08T20:07:31Z",
       "side": 1,
       "message": "These are comments for the ddl of clean up the database, not for TTL.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 110
+      },
+      "revId": "df2137440c5a7fab57bbc8b894fce19bfda526b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e4a78c_b2681342",
+        "filename": "resultdb/script/sql/spanner/2022-02-07-clean-old-data-for-ttl.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-02-08T20:26:06Z",
+      "side": 1,
+      "message": "Right. I combine two scripts into one CL since they\u0027re related. Do you think I should split them into 2 CLs?",
+      "parentUuid": "db4fa55f_488aee43",
       "range": {
         "startLine": 1,
         "startChar": 0,
