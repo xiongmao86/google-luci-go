@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a4c82d_9f554ad5",
+        "filename": "milo/buildsource/buildbucket/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-08T22:58:48Z",
+      "side": 1,
+      "message": "I think putting a comment for the purpose of this script would be useful.",
+      "revId": "6eca62a4dd2220b3f23e3977931db1f968c91a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4407c68d_468daed7",
+        "filename": "milo/buildsource/buildbucket/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-08T22:58:48Z",
+      "side": 1,
+      "message": "lose?",
+      "range": {
+        "startLine": 302,
+        "startChar": 30,
+        "endLine": 302,
+        "endChar": 35
+      },
+      "revId": "6eca62a4dd2220b3f23e3977931db1f968c91a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80aba74_9c0f3565",
+        "filename": "milo/buildsource/buildbucket/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-08T22:58:48Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with redis, but is it a \"SET\"? I thought you want to check if there is an update occuring within the time?",
+      "revId": "6eca62a4dd2220b3f23e3977931db1f968c91a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d9df16e_01c6da57",
+        "filename": "milo/buildsource/buildbucket/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-08T22:58:48Z",
+      "side": 1,
+      "message": "I see you already log at line 271, do you still want to log it here?",
+      "revId": "6eca62a4dd2220b3f23e3977931db1f968c91a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
