@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66787994_ef90d77a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-02-08T21:38:08Z",
+      "side": 1,
+      "message": "My understanding is that we would keep it in the codebase permanently so that we could keep track of historical scripts easily?\n\nFor one of our team projects, we also maintain a sheet so that we would know when a script was executed (https://screenshot.googleplex.com/9W5XhAEEnvT5UK5.png). However, I am not sure about the best practices in LUCI project. Please let me know and I can follow for consistency.",
+      "parentUuid": "dfb9f334_5197637c",
+      "revId": "df2137440c5a7fab57bbc8b894fce19bfda526b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db4fa55f_488aee43",
         "filename": "resultdb/script/sql/spanner/2022-02-07-clean-old-data-for-ttl.sql",
         "patchSetId": 3
