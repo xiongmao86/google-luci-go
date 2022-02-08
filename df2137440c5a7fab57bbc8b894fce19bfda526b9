@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c699718_210c59fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-02-08T22:30:15Z",
+      "side": 1,
+      "message": "Discussed with Weiwei, we agreed that we\u0027d better add the row deletion policy to init_result.sql as well for consistency.",
+      "parentUuid": "66787994_ef90d77a",
+      "revId": "df2137440c5a7fab57bbc8b894fce19bfda526b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db4fa55f_488aee43",
