@@ -16,6 +16,155 @@
       "message": "Please take a look.\n\nI tried to flatten the conditional statements into the smallest number of depths to make the conditions easy to follow, other than attempting to produce compact code w/ multiple levels of conditional statements.\n\nAlso, I added verbose in-line comments more than usual (in both tests and code), as I felt that clarity in this code is more important, but different opinions are welcome. (:",
       "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb561b5a_36e22f53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-08T02:09:59Z",
+      "side": 1,
+      "message": "👍 on comprehensive documentation and test",
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06436c6_e93315b5",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-08T02:09:59Z",
+      "side": 1,
+      "message": "major: In CQDaemon, we check this against fresh cl. However here, we check against RunCL which is a snapshot of the CL details when Run is created.  I think we must check against fresh CL for this in order to fix https://crbug.com/1239444. Therefore, I would also take both []*run.RunCL and []*changelist.CL in CheckRunCreate. \n\nWe also need to make sure for each run.RunCL, the corresponding changelist.CL have the same patchset number/revision because imagine a new patchset is uploaded and CR+1 vote is lost, we don\u0027t want to cancel this Run due to noLGTM, it should have been canceled later by RM due to new patchset uploaded.",
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a80350_ef3e1946",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-08T02:09:59Z",
+      "side": 1,
+      "message": "triggerer",
+      "range": {
+        "startLine": 129,
+        "startChar": 78,
+        "endLine": 129,
+        "endChar": 83
+      },
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c33f5ab_938d40e4",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-08T02:09:59Z",
+      "side": 1,
+      "message": "nit: logically speaking, I think it makes more sense to move these to `verify` and include committer list and dryrunner list in runCLVerifier. Then `newRunCLVerifier` and `verify` have clearer separation in responsibility.\n\n`newRunCLVerifier` is to extract information that is statically available in RunCL, Project Config and is needed for verification. `verify` is purely doing verification, e.g. looking at the data available and perform external communication if needed.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 3
+      },
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2c36a8_3c862bbd",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-08T02:09:59Z",
+      "side": 1,
+      "message": "trigger",
+      "range": {
+        "startLine": 187,
+        "startChar": 33,
+        "endLine": 187,
+        "endChar": 42
+      },
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380f0681_b57bbc1c",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-08T02:09:59Z",
+      "side": 1,
+      "message": "dependencies",
+      "range": {
+        "startLine": 188,
+        "startChar": 31,
+        "endLine": 188,
+        "endChar": 40
+      },
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44436c23_54f4e14c",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-08T02:09:59Z",
+      "side": 1,
+      "message": "I think this should be\n\n``` \nif !v.isDryRunner {\n  switch v.allowOwnerIfSubmittable {\n  case cfgpb.Verifiers_GerritCQAbility_DRY_RUN, cfgpb.Verifiers_GerritCQAbility_COMMIT:\n  default:\n    return false, fmt.Sprintf(ownerNotDryRunner, v.triggerer, v.triggerer)\n  }\n  if !v.isApproved {\n    return false, noLGTM\n  }\n}\n```\n\nIf I understand the CQ code correctly, if the triggerer/owner has the dry run privilege, CQ should allow that. However, in your current code, the change needs to be approved as well, which seems to be unnecessary for dryrun.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 2
+      },
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
