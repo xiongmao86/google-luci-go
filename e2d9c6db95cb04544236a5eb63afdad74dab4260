@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb15aa8_59543db0",
+        "filename": "milo/buildsource/buildbucket/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-08T23:44:18Z",
+      "side": 1,
+      "message": "\u003e SA1019: package github.com/golang/protobuf/ptypes is deprecated: Well-known types have specialized functionality directly injected into the generated packages for each message type. See the deprecation notice for each function for the suggested alternative. \n\nNot relevant to this CL. Will fix in a future CL.",
+      "parentUuid": "8b259f1a_dfa83c92",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "e2d9c6db95cb04544236a5eb63afdad74dab4260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
