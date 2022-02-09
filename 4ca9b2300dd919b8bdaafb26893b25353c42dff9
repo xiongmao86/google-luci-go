@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "4ca9b2300dd919b8bdaafb26893b25353c42dff9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa764e7_4e543548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-09T06:22:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4ca9b2300dd919b8bdaafb26893b25353c42dff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e11086f9_694ab816",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-09T06:22:33Z",
+      "side": 1,
+      "message": "maybe just:\n\n```\nIf this is omitted, Buildbucket will update the Build\u0027s update_time, but nothing else.\n```\n\nand leave it at that?",
+      "revId": "4ca9b2300dd919b8bdaafb26893b25353c42dff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
