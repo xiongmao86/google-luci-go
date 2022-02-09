@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adde2f75_66cd2b7c",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-09T05:33:14Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to specify this. everything needs to be applied manually IIUC.",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 22
+      },
+      "revId": "c8f8952dcfff66e679d7d0ba0ffad309dda28e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6736d5ca_b16a57b3",
+        "filename": "resultdb/script/sql/spanner/2022-02-07-clean-old-data-for-ttl.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-09T05:33:14Z",
+      "side": 1,
+      "message": "will this work? IIRC spanner has a 2000 mutation limit per transaction.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 72
+      },
+      "revId": "c8f8952dcfff66e679d7d0ba0ffad309dda28e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
