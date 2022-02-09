@@ -23,14 +23,18 @@ package cancel
 
 import (
 	"context"
+	"fmt"
 	"time"
 
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/notify"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
@@ -41,8 +45,16 @@ import (
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
+func init() {
+	tasks.CancelBuildTask.AttachHandler(func(ctx context.Context, payload proto.Message) error {
+		t := payload.(*taskdefs.CancelBuildTask)
+		_, err := Do(ctx, t.BuildId)
+		return err
+	})
+}
+
 // Do cancels a build.
-func Do(ctx context.Context, bID int64, summary string) (*model.Build, error) {
+func Do(ctx context.Context, bID int64) (*model.Build, error) {
 	bld := &model.Build{ID: bID}
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		inf := &model.BuildInfra{Build: datastore.KeyForObj(ctx, bld)}
@@ -100,7 +112,6 @@ func Do(ctx context.Context, bID int64, summary string) (*model.Build, error) {
 
 		bld.Proto.CanceledBy = string(auth.CurrentIdentity(ctx))
 		protoutil.SetStatus(now, bld.Proto, pb.Status_CANCELED)
-		bld.Proto.SummaryMarkdown = summary
 
 		toPut := []interface{}{bld}
 
@@ -123,4 +134,15 @@ func Do(ctx context.Context, bID int64, summary string) (*model.Build, error) {
 	}
 
 	return bld, nil
+}
+
+// ScheduleCancelBuildTask enqueues a CancelBuildTask.
+func ScheduleCancelBuildTask(ctx context.Context, bID int64, delay *durationpb.Duration) error {
+	return tq.AddTask(ctx, &tq.Task{
+		Title: fmt.Sprintf("cancel-%d", bID),
+		Payload: &taskdefs.CancelBuildTask{
+			BuildId: bID,
+		},
+		Delay: delay.AsDuration(),
+	})
 }
