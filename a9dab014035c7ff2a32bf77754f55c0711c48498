@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53f143f_c12c1368",
+        "filename": "server/quota/quotaconfig/configservice/configservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-09T06:03:58Z",
+      "side": 1,
+      "message": "ultranit: errors.New(\"...\") is a bit more concise",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "a9dab014035c7ff2a32bf77754f55c0711c48498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
