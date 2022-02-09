@@ -120,6 +120,42 @@ func TestUpdaterBackend(t *testing.T) {
 				So(acfg.GetProjects(), ShouldHaveLength, 2)
 			})
 		})
+
+		Convey("HasChanged", func() {
+			cvCurrentCI := gf.CI(1, gf.Updated(ct.Clock.Now()), gf.MetaRevID("deadbeef"))
+			backendCurrentCI := proto.Clone(cvCurrentCI).(*gerritpb.ChangeInfo)
+			cvCurrentSnapShot := &changelist.Snapshot{
+				Kind: &changelist.Snapshot_Gerrit{
+					Gerrit: &changelist.Gerrit{
+						Info: cvCurrentCI,
+					},
+				},
+			}
+			backendCurrentSnapShot := &changelist.Snapshot{
+				Kind: &changelist.Snapshot_Gerrit{
+					Gerrit: &changelist.Gerrit{
+						Info: backendCurrentCI,
+					},
+				},
+			}
+			Convey("Return false for exact same snapshot", func() {
+				So(gu.HasChanged(cvCurrentSnapShot, backendCurrentSnapShot), ShouldBeFalse)
+			})
+			Convey("Return true for greater update time at backend", func() {
+				ct.Clock.Add(1 * time.Minute)
+				gf.Updated(ct.Clock.Now())(backendCurrentCI)
+				So(gu.HasChanged(cvCurrentSnapShot, backendCurrentSnapShot), ShouldBeTrue)
+			})
+			Convey("Return false for greater update time in CV", func() {
+				ct.Clock.Add(1 * time.Minute)
+				gf.Updated(ct.Clock.Now())(cvCurrentCI)
+				So(gu.HasChanged(cvCurrentSnapShot, backendCurrentSnapShot), ShouldBeFalse)
+			})
+			Convey("Return true if meta rev id is different", func() {
+				gf.MetaRevID("cafecafe")(backendCurrentCI)
+				So(gu.HasChanged(cvCurrentSnapShot, backendCurrentSnapShot), ShouldBeTrue)
+			})
+		})
 	})
 }
 
