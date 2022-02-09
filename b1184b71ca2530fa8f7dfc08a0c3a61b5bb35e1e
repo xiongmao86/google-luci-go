@@ -34,6 +34,24 @@
       "parentUuid": "7474476a_ca6bed73",
       "revId": "b1184b71ca2530fa8f7dfc08a0c3a61b5bb35e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc9ea67_4a6c01ca",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-09T06:16:20Z",
+      "side": 1,
+      "message": "\u003e To double check, that means all batch request would have it. \n\nYep\n\n\u003e I agree it can\u0027t hurt anything, but do we want it?\n\nI\u0027m generally opposed to adding flags which aren\u0027t strictly needed, since each flag increases the dimensionality of the interaction/testing matrix, and thus adds cognitive overhead.\n\nIn this case, we always want to track the parent-child relationship (unlike swarming, this doesn\u0027t automatically imply functionality differences). Adding a flag here means that we\u0027ll end up chasing down bugs where some _particular_ invocation of `bb batch` forgot to add the flag (e.g. in a shell script owned by some other team, maybe on a branch which is difficult to patch).\n\nI\u0027m not seeing an advantage to a flag here, but I also feel like maybe I\u0027m missing something obvious?",
+      "parentUuid": "57c1a46e_58fdd597",
+      "revId": "b1184b71ca2530fa8f7dfc08a0c3a61b5bb35e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
