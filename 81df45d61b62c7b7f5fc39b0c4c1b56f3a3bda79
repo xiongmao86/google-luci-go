@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "226f83f1_c2158f60",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-09T00:57:20Z",
+      "side": 1,
+      "message": "The problem with following the second path is that folks file (lots) of bugs about being able to do \u0027cleanup\u0027 when the builds are canceled. I think we actually need to do the first one :/",
+      "parentUuid": "709c0134_d2815090",
+      "range": {
+        "startLine": 286,
+        "startChar": 15,
+        "endLine": 286,
+        "endChar": 21
+      },
+      "revId": "81df45d61b62c7b7f5fc39b0c4c1b56f3a3bda79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7510020_def4e17e",
         "filename": "buildbucket/appengine/rpc/update_build.go",
         "patchSetId": 2
