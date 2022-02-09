@@ -34,6 +34,24 @@
       "parentUuid": "c0014986_0170adaf",
       "revId": "9c1f40b4d12fe61cb21586ce200c5d1e3ffa2215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214014a0_c9221516",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-09T06:07:06Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure what do you mean. currently it\u0027s only set if it\u0027s not already there.\n\nI\u0027m meaning that, once bbagent IS setting this, if we write tests for bbagent which run on a bot, this will potentially introduce spooky interactions (i.e. this code will behave differently under test on the bot vs. on a workstation).\n\n\u003e Do you mean we should also overwrite it and log a warning?\n\nYep",
+      "parentUuid": "d13a2449_8de6d03b",
+      "revId": "9c1f40b4d12fe61cb21586ce200c5d1e3ffa2215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
