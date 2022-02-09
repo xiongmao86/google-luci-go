@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4210281d_1a208921",
+        "filename": "server/quota/quotaconfig/configservice/configservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-02-09T19:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a53f143f_c12c1368",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "a9dab014035c7ff2a32bf77754f55c0711c48498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70a4368f_b00f2d64",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e0d571_1481d464",
+        "filename": "server/quota/quotaconfig/configservice/configservice_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-02-09T19:55:10Z",
+      "side": 1,
+      "message": "The way it is now matches everything under server/quota (e.g. quotaconfig_test.go in this CL).\n\u003ccopyright\u003e\n\u003cblank line\u003e\n\u003cpackage doc (only in one file in each package)\u003e\npackage \u003cpackage name\u003e",
+      "parentUuid": "70a4368f_b00f2d64",
+      "revId": "a9dab014035c7ff2a32bf77754f55c0711c48498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0010fe9c_62935b44",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-02-09T07:28:56Z",
       "side": 1,
       "message": "I\u0027d remove this. It\u0027s already obvious enough that p.Resources !\u003d 1.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 6
+      },
+      "revId": "a9dab014035c7ff2a32bf77754f55c0711c48498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35aeb921_05c907a1",
+        "filename": "server/quota/quotaconfig/configservice/configservice_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-02-09T19:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0010fe9c_62935b44",
       "range": {
         "startLine": 100,
         "startChar": 0,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c844a9bf_c6f31b4c",
+        "filename": "server/quota/quotaconfig/configservice/configservice_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-02-09T19:55:10Z",
+      "side": 1,
+      "message": "I don\u0027t like putting helper functions or really any kind of \"logic\" in tests, I think it\u0027s easier to read and reason about any individual test case in isolation without them.",
+      "parentUuid": "97a80808_23110a83",
+      "range": {
+        "startLine": 139,
+        "startChar": 11,
+        "endLine": 143,
+        "endChar": 7
+      },
+      "revId": "a9dab014035c7ff2a32bf77754f55c0711c48498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c78b894a_99c1932f",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-02-09T07:28:56Z",
       "side": 1,
       "message": "I\u0027d use the same way to mock data.\ni.e.,\n```\nConvey(\"update\",func() {\n  ctx :\u003d cfgclient.Use(...,\n      policy {\n        resources: 1,\n       }\n  )\n  So(c.Refresh(ctx), ShouldBeNil)\n  p, _ :\u003d c.Get(\"name\")\n  So(p.Resource, ShouldEqual, 1)\n  \n  ctx \u003d cfgclient.Use(...,\n      policy {\n        resources: 2,\n       }\n  )\n  So(c.Refresh(ctx), ShouldBeNil)\n  p, _ :\u003d c.Get(\"name\")\n  So(p.Resource, ShouldEqual, 2)\n```  \n\nIt feels more that the Convey() tests a series of Refresh()es updates the cache, if the cfg has an update.",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 6
+      },
+      "revId": "a9dab014035c7ff2a32bf77754f55c0711c48498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4584b095_8c383c18",
+        "filename": "server/quota/quotaconfig/configservice/configservice_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-02-09T19:55:10Z",
+      "side": 1,
+      "message": "It\u0027s to set up the \"base state\" from where the test starts, without relying on the code under test, but I\u0027ve added a second Refresh to make sure a series of Refresh calls works too.",
+      "parentUuid": "c78b894a_99c1932f",
       "range": {
         "startLine": 230,
         "startChar": 4,
