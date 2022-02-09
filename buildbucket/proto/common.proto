@@ -29,6 +29,11 @@ enum Status {
   SCHEDULED = 1;
   // Build/step has started.
   STARTED = 2;
+  // Build is in the process of being canceled.
+  // During this stage, the build still accepts updates.
+  // A delayed task will be executed after the build's grace period to finally
+  // cancel the build.
+  CANCELING = 3;
   // A union of all terminal statuses.
   // Can be used in BuildPredicate.status.
   // A concrete build/step cannot have this status.

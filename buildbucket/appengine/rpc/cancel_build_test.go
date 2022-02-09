@@ -161,11 +161,9 @@ func TestCancelBuild(t *testing.T) {
 						Builder: "builder",
 					},
 					UpdateTime: timestamppb.New(now),
-					EndTime:    timestamppb.New(now),
 					Input:      &pb.Build_Input{},
-					Status:     pb.Status_CANCELED,
+					Status:     pb.Status_CANCELING,
 				})
-				So(sch.Tasks(), ShouldHaveLength, 2)
 			})
 
 			Convey("ended", func() {
@@ -212,122 +210,6 @@ func TestCancelBuild(t *testing.T) {
 					Status: pb.Status_SUCCESS,
 				})
 				So(sch.Tasks(), ShouldBeEmpty)
-			})
-
-			Convey("task cancellation", func() {
-				ctx = auth.WithState(ctx, &authtest.FakeState{
-					Identity: "user:user",
-				})
-				now := testclock.TestRecentTimeLocal
-				ctx, _ = testclock.UseTime(ctx, now)
-				So(datastore.Put(ctx, &model.Bucket{
-					ID:     "bucket",
-					Parent: model.ProjectKey(ctx, "project"),
-					Proto: &pb.Bucket{
-						Acls: []*pb.Acl{
-							{
-								Identity: "user:user",
-								Role:     pb.Acl_SCHEDULER,
-							},
-						},
-					},
-				}), ShouldBeNil)
-				So(datastore.Put(ctx, &model.Build{
-					Proto: &pb.Build{
-						Id: 1,
-						Builder: &pb.BuilderID{
-							Project: "project",
-							Bucket:  "bucket",
-							Builder: "builder",
-						},
-					},
-				}), ShouldBeNil)
-				So(datastore.Put(ctx, &model.BuildInfra{
-					Build: datastore.MakeKey(ctx, "Build", 1),
-					Proto: &pb.BuildInfra{
-						Swarming: &pb.BuildInfra_Swarming{
-							Hostname: "example.com",
-							TaskId:   "id",
-						},
-					},
-				}), ShouldBeNil)
-				req := &pb.CancelBuildRequest{
-					Id:              1,
-					SummaryMarkdown: "summary",
-				}
-				rsp, err := srv.CancelBuild(ctx, req)
-				So(err, ShouldBeNil)
-				So(rsp, ShouldResembleProto, &pb.Build{
-					Id: 1,
-					Builder: &pb.BuilderID{
-						Project: "project",
-						Bucket:  "bucket",
-						Builder: "builder",
-					},
-					UpdateTime: timestamppb.New(now),
-					EndTime:    timestamppb.New(now),
-					Input:      &pb.Build_Input{},
-					Status:     pb.Status_CANCELED,
-				})
-				So(sch.Tasks(), ShouldHaveLength, 3)
-			})
-
-			Convey("resultdb finalization", func() {
-				ctx = auth.WithState(ctx, &authtest.FakeState{
-					Identity: "user:user",
-				})
-				now := testclock.TestRecentTimeLocal
-				ctx, _ = testclock.UseTime(ctx, now)
-				So(datastore.Put(ctx, &model.Bucket{
-					ID:     "bucket",
-					Parent: model.ProjectKey(ctx, "project"),
-					Proto: &pb.Bucket{
-						Acls: []*pb.Acl{
-							{
-								Identity: "user:user",
-								Role:     pb.Acl_SCHEDULER,
-							},
-						},
-					},
-				}), ShouldBeNil)
-				So(datastore.Put(ctx, &model.Build{
-					Proto: &pb.Build{
-						Id: 1,
-						Builder: &pb.BuilderID{
-							Project: "project",
-							Bucket:  "bucket",
-							Builder: "builder",
-						},
-					},
-				}), ShouldBeNil)
-				So(datastore.Put(ctx, &model.BuildInfra{
-					Build: datastore.MakeKey(ctx, "Build", 1),
-					Proto: &pb.BuildInfra{
-						Resultdb: &pb.BuildInfra_ResultDB{
-							Hostname:   "example.com",
-							Invocation: "id",
-						},
-					},
-				}), ShouldBeNil)
-				req := &pb.CancelBuildRequest{
-					Id:              1,
-					SummaryMarkdown: "summary",
-				}
-				rsp, err := srv.CancelBuild(ctx, req)
-				So(err, ShouldBeNil)
-				So(rsp, ShouldResembleProto, &pb.Build{
-					Id: 1,
-					Builder: &pb.BuilderID{
-						Project: "project",
-						Bucket:  "bucket",
-						Builder: "builder",
-					},
-					UpdateTime: timestamppb.New(now),
-					EndTime:    timestamppb.New(now),
-					Input:      &pb.Build_Input{},
-					Status:     pb.Status_CANCELED,
-				})
-				So(sch.Tasks(), ShouldHaveLength, 3)
 			})
 		})
 	})

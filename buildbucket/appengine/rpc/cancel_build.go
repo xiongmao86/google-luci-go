@@ -19,7 +19,9 @@ import (
 
 	"google.golang.org/grpc/codes"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/appstatus"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/cancel"
@@ -41,6 +43,35 @@ func validateCancel(req *pb.CancelBuildRequest) error {
 		return errors.Annotate(err, "summary_markdown").Err()
 	}
 	return nil
+}
+
+// cancelingBuild sets a build's status to CANCELING.
+func cancelingBuild(ctx context.Context, bID int64, summary string) (*model.Build, error) {
+	bld := &model.Build{ID: bID}
+	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		switch err := datastore.Get(ctx, bld); {
+		case err == datastore.ErrNoSuchEntity:
+			return perm.NotFoundErr(ctx)
+		case err != nil:
+			return errors.Annotate(err, "failed to fetch build: %d", bld.ID).Err()
+		case protoutil.IsEnded(bld.Proto.Status):
+			return nil
+		}
+		now := clock.Now(ctx).UTC()
+		protoutil.SetStatus(now, bld.Proto, pb.Status_CANCELING)
+		bld.Proto.SummaryMarkdown = summary
+		if err := datastore.Put(ctx, bld); err != nil {
+			return errors.Annotate(err, "failed to store build: %d", bld.ID).Err()
+		}
+		return nil
+	}, nil)
+	if err != nil {
+		return bld, errors.Annotate(err, "failed to set the build to CANCELING: %d", bID).Err()
+	}
+
+	// Enqueue the task to finally cancel the build.
+	err = cancel.ScheduleCancelBuildTask(ctx, bID, bld.Proto.GracePeriod)
+	return bld, err
 }
 
 // CancelBuild handles a request to cancel a build. Implements pb.BuildsServer.
@@ -65,9 +96,10 @@ func (*Builds) CancelBuild(ctx context.Context, req *pb.CancelBuildRequest) (*pb
 		return bld.ToProto(ctx, m)
 	}
 
-	bld, err = cancel.Do(ctx, req.Id, req.SummaryMarkdown)
+	bld, err = cancelingBuild(ctx, req.Id, req.SummaryMarkdown)
 	if err != nil {
 		return nil, err
 	}
+
 	return bld.ToProto(ctx, m)
 }
