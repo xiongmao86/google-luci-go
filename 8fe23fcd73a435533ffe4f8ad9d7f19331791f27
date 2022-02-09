@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff35d49a_eaa35aca",
+        "filename": "buildbucket/appengine/internal/search/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-09T06:30:40Z",
+      "side": 1,
+      "message": "Huh... for some reason when I reviewed this before I didn\u0027t see the tests... I blame gerrit?",
+      "parentUuid": "82f891af_36571072",
+      "revId": "8fe23fcd73a435533ffe4f8ad9d7f19331791f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edad7282_70badd07",

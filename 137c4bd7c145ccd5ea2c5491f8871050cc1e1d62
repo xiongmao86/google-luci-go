@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0138fc21_193b54e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-09T06:30:40Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "137c4bd7c145ccd5ea2c5491f8871050cc1e1d62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4cfc66e_505d018c",
+        "filename": "buildbucket/appengine/internal/search/query_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-09T06:30:40Z",
+      "side": 1,
+      "message": "can you agument these tests to differentiate the functionality of the two query methods?\n\ne.g. have a tree like:\n\n```\n1\n  2\n    4\n  3\n10\n  20\n    30\n```\n\nwith consistent ids and ancestors? This way `DescendantOf: 1` would return `{2, 3, 4}`, and `ChildOf: 1` would return `{2, 3}`",
+      "revId": "137c4bd7c145ccd5ea2c5491f8871050cc1e1d62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a86f9ce_64c60ccc",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-09T06:30:40Z",
+      "side": 1,
+      "message": "Returned builds will be descendants of this build (e.g. \"100\" means \"any build transitively scheduled starting from build 100\")",
+      "revId": "137c4bd7c145ccd5ea2c5491f8871050cc1e1d62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e38b076_fa978d4b",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-09T06:30:40Z",
+      "side": 1,
+      "message": "Returned builds will be only the immediate children of this build.",
+      "revId": "137c4bd7c145ccd5ea2c5491f8871050cc1e1d62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
