@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0cb0d57_ef0395ef",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-09T06:33:39Z",
+      "side": 1,
+      "message": "I was meaning; in this CL it should be empty, and then when you make it respond to status you could change it (since changing the mask and using the returned build is a single atomic change). I don\u0027t mind either way though.",
+      "parentUuid": "770061c4_02473019",
+      "revId": "c9ecda16e112c3c2847e7b19a652a243d665219a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "850ad2ec_2768bbe1",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 1
