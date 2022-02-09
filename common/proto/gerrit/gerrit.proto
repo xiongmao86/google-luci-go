@@ -455,6 +455,9 @@ message ChangeInfo {
 
   // The users who have been added in and removed from the change.
   ReviewerStatusMap reviewers = 17;
+
+  // The SHA-1 of the NoteDb meta ref.
+  string metaRevID = 18;
 }
 
 enum ChangeStatus {
