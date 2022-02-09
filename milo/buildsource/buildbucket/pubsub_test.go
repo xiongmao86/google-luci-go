@@ -354,7 +354,7 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 				}
 
 				tasks <- func() error {
-					time.Sleep(5 * time.Millisecond)
+					time.Sleep(20 * time.Millisecond)
 					createdAt := pivot.Add(15 * time.Millisecond)
 					shouldUpdate, err := shouldUpdateBuilderSummary(ctx, createBuildSummary("test-builder-id-2", buildbucketpb.Status_SUCCESS, createdAt))
 					shouldUpdates[2] = shouldUpdate
@@ -362,7 +362,7 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 				}
 
 				tasks <- func() error {
-					time.Sleep(10 * time.Millisecond)
+					time.Sleep(40 * time.Millisecond)
 					createdAt := pivot.Add(15 * time.Millisecond)
 					shouldUpdate, err := shouldUpdateBuilderSummary(ctx, createBuildSummary("test-builder-id-2", buildbucketpb.Status_SUCCESS, createdAt))
 					shouldUpdates[3] = shouldUpdate
@@ -408,7 +408,7 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 				}
 
 				tasks <- func() error {
-					time.Sleep(5 * time.Millisecond)
+					time.Sleep(20 * time.Millisecond)
 					createdAt := pivot.Add(2 * time.Nanosecond)
 					shouldUpdate, err := shouldUpdateBuilderSummary(ctx, createBuildSummary("test-builder-id-3", buildbucketpb.Status_SUCCESS, createdAt))
 					shouldUpdates[2] = shouldUpdate
@@ -416,7 +416,7 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 				}
 
 				tasks <- func() error {
-					time.Sleep(10 * time.Millisecond)
+					time.Sleep(40 * time.Millisecond)
 					createdAt := pivot.Add(2 * time.Nanosecond)
 					shouldUpdate, err := shouldUpdateBuilderSummary(ctx, createBuildSummary("test-builder-id-3", buildbucketpb.Status_SUCCESS, createdAt))
 					shouldUpdates[3] = shouldUpdate
@@ -461,7 +461,7 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 				}
 
 				tasks <- func() error {
-					time.Sleep(5 * time.Millisecond)
+					time.Sleep(20 * time.Millisecond)
 					createdAt := pivot.Add(15 * time.Millisecond)
 					shouldUpdate, err := shouldUpdateBuilderSummary(ctx, createBuildSummary("test-builder-id-4", buildbucketpb.Status_SUCCESS, createdAt))
 					shouldUpdates[2] = shouldUpdate
@@ -469,7 +469,7 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 				}
 
 				tasks <- func() error {
-					time.Sleep(10 * time.Millisecond)
+					time.Sleep(40 * time.Millisecond)
 					createdAt := pivot.Add(20 * time.Millisecond)
 					shouldUpdate, err := shouldUpdateBuilderSummary(ctx, createBuildSummary("test-builder-id-4", buildbucketpb.Status_SUCCESS, createdAt))
 					shouldUpdates[3] = shouldUpdate
