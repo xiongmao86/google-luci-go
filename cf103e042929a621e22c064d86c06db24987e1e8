@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc815994_5f5a3884",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-09T23:54:13Z",
+      "side": 1,
+      "message": "I had added the trigger time because I want us to be able to retry a run that probabilistically triggered an equivalent builder (and maybe failed) and let it have a chance of not hitting it again on the re-run. I.e. I don\u0027t want a CL to keep hitting the same builder if it\u0027s only supposed to apply to a percentage of Runs.\n\nIs this what is expected?\n\nI have modified it to use all CLIds, _and_ the trigger times. \n\nI don\u0027t follow why 2. is required. Is it about config changes _while_ the run executes?",
+      "parentUuid": "2307d4ea_678c67b7",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 87
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45ba249f_bb60ea17",
         "filename": "cv/internal/tryjob/requirement/requirement.go",
         "patchSetId": 4
@@ -72,6 +96,30 @@
       "writtenOn": "2022-01-29T01:21:08Z",
       "side": 1,
       "message": "I just come to realize that it\u0027s more than RunOwner. all owners of the CL should be in the one of those groups: \nhttp://cs/chromium_infra_internal/infra_internal/services/cq/verification/tryjob.py;l\u003d184-188;rcl\u003df1d2a85da440c32462fc1261a7e57368b2704fe3",
+      "range": {
+        "startLine": 196,
+        "startChar": 61,
+        "endLine": 196,
+        "endChar": 72
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55277406_609cd716",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-09T23:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45ba249f_bb60ea17",
       "range": {
         "startLine": 196,
         "startChar": 61,
@@ -105,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e63f684_d25718fc",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-09T23:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54134018_8674720e",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 0
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1f10c38_33a0619a",
@@ -124,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bce603a8_8f8a3394",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-09T23:54:13Z",
+      "side": 1,
+      "message": "Should we still implement it? The docco says it\u0027s deprecated: http://shortn/_julCBMyG3d\n\nEdit: I\u0027ve added the check since it\u0027s trivial.",
+      "parentUuid": "e1f10c38_33a0619a",
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7a17bf6_a7a2c07c",
         "filename": "cv/internal/tryjob/requirement/requirement.go",
         "patchSetId": 4
@@ -135,6 +225,30 @@
       "writtenOn": "2022-01-29T01:21:08Z",
       "side": 1,
       "message": "Del",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 10
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74d61f5_05e19b0b",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-09T23:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7a17bf6_a7a2c07c",
       "range": {
         "startLine": 232,
         "startChar": 0,
@@ -168,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "216489d5_08eeb740",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-09T23:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7d7d05_18795a14",
+      "range": {
+        "startLine": 262,
+        "startChar": 7,
+        "endLine": 262,
+        "endChar": 46
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bee0fd6_bd6f071a",
@@ -191,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4caf643_1fdabb74",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-09T23:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bee0fd6_bd6f071a",
+      "range": {
+        "startLine": 271,
+        "startChar": 3,
+        "endLine": 272,
+        "endChar": 3
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c639c22_5725e073",
@@ -204,6 +366,30 @@
       "writtenOn": "2022-01-29T01:21:08Z",
       "side": 1,
       "message": "1. This is okay\n2. I think this is not the purpose I create ComputationFailure interface. For example, I would imagine we return something like.\n\n\n```\ntype includedBuildersNotDefinedFailure struct{\n  builders []string\n}\n\nfunc (f includedBuildersNotDefinedFailure) Reason() string {\n  return fmt.Sprintf(\"following builders are included but not defined in Project Config: %s\", strings.Join(explicitlyRequested, \", \"))\n}\n\n// ...\n\nif len(explicitlyRequested) \u003e 0 {\n  return \u0026ComputationResult{ComputationFailure: includedBuildersNotDefinedFailure{builders: explicitlyRequested}}, nil\n}\n```\n\nso that each failure has a concrete type to improve the readability and differ itself from other errors.",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 116
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5facffc4_accfcf9a",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-09T23:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c639c22_5725e073",
       "range": {
         "startLine": 278,
         "startChar": 0,

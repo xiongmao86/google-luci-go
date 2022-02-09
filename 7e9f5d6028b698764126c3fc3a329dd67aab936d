@@ -335,6 +335,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a504f8_f9a6ee2a",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-09T23:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45460d9d_21bf4b3a",
+      "range": {
+        "startLine": 184,
+        "startChar": 5,
+        "endLine": 184,
+        "endChar": 30
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12d4a832_1e5a21c6",
@@ -431,6 +455,30 @@
       "side": 1,
       "message": "\u003e How about when the owner does have access to the builder, should we still check mode, location and experiment?\n\nNo, see: https://chrome-internal.googlesource.com/infra/infra_internal/+/739f582b8d6e8c68efb1cc3d539472140f8e9422/infra_internal/services/cq/verification/tryjob_utils.py#160",
       "parentUuid": "dc802451_f557e388",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 83
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2fa62aa_b3a6699d",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-09T23:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f126bb_0381bc3b",
       "range": {
         "startLine": 188,
         "startChar": 0,
@@ -559,6 +607,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0fea6e9_ee4dc374",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-09T23:54:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc942dce_490c48c3",
+      "range": {
+        "startLine": 198,
+        "startChar": 32,
+        "endLine": 198,
+        "endChar": 33
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d12d129_43d44cc7",
@@ -620,6 +692,30 @@
       "side": 1,
       "message": "I think we should assume config is always valid at this point. regular expression will be validated when ingesting the config.",
       "parentUuid": "cb2b2b22_204c9c64",
+      "range": {
+        "startLine": 199,
+        "startChar": 19,
+        "endLine": 199,
+        "endChar": 26
+      },
+      "revId": "7e9f5d6028b698764126c3fc3a329dd67aab936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e1ced9_95c2ef0c",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-09T23:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa0f6397_f7218d21",
       "range": {
         "startLine": 199,
         "startChar": 19,
