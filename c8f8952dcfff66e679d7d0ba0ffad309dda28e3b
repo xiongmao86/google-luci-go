@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e757a5a_5db18843",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-02-09T18:57:07Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "adde2f75_66cd2b7c",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 22
+      },
+      "revId": "c8f8952dcfff66e679d7d0ba0ffad309dda28e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6736d5ca_b16a57b3",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-09T05:33:14Z",
       "side": 1,
       "message": "will this work? IIRC spanner has a 2000 mutation limit per transaction.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 72
+      },
+      "revId": "c8f8952dcfff66e679d7d0ba0ffad309dda28e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e7b2bf_89fa941e",
+        "filename": "resultdb/script/sql/spanner/2022-02-07-clean-old-data-for-ttl.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-02-09T18:57:07Z",
+      "side": 1,
+      "message": "I believe so. The official guide recommends to use Partitioned DML (see gcloud CLI in comment) instead of the DML. (https://cloud.google.com/spanner/docs/ttl/working-with-ttl#cleaning_up_old_data)\n\nAccording to the Partiioned DML introduction, it can handles the transaction limits and per-transaction concurrency limits because it can partition the key space and then run the DML statement over partitions in separate, smaller-scoped transactions. (https://cloud.google.com/spanner/docs/dml-partitioned#dml_and_partitioned_dml)\n\nThat\u0027s why I suggest we might want to do the pre cleanup via Partitioned DML instead of falling back to the first-time TTL cleanup. IIUC, TTL relies on DML which is restricted by the transaction size limits and our prod db instance is quite large (114 TB).",
+      "parentUuid": "6736d5ca_b16a57b3",
       "range": {
         "startLine": 14,
         "startChar": 0,
