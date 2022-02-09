@@ -33,6 +33,24 @@
       "message": "The way this status is structured, currently, is as a bit field; I don\u0027t know if that\u0027s actually important for anything, though (with the exception of ENDED_MASK).\n\nWe will probably need to track down a whole bunch of places where Status is used, too, which could be a headache.\n\nWDYT about being slightly sneaky about this, and instead add a new field to build `canceled_ts` (alongside the existing `canceled_by`) which records the timestamp of when the cancelation process started.\n\nThis would then have the effect that RUNNING (where canceled_ts is set) means the build is in the process of canceling. It would also allow us to compute when we\u0027ve waited \"too long\" after cancellation started for grace period, which could be useful when doing eventually-consistent catch-up type things.",
       "revId": "bf6af4d525139ccbddda00e9f370b07c9a92a064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07d2e13_93b3fff1",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-09T20:01:46Z",
+      "side": 1,
+      "message": "\u003e WDYT about being slightly sneaky about this, and instead add a new field to build `canceled_ts` (alongside the existing `canceled_by`) which records the timestamp of when the cancelation process started.\n\nI think this should work. So bbagent should also read this field from UpdateBuildResponse, instead of status, which is trivial.\n\n\u003e This would then have the effect that RUNNING (where canceled_ts is set) means the build is in the process of canceling. It would also allow us to compute when we\u0027ve waited \"too long\" after cancellation started for grace period, which could be useful when doing eventually-consistent catch-up type things.\n\nYeah this is a good point.",
+      "parentUuid": "ad7e9ebd_5d31094d",
+      "revId": "bf6af4d525139ccbddda00e9f370b07c9a92a064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
