@@ -16,13 +16,22 @@ package requirement
 
 import (
 	"context"
+	"crypto"
+	"encoding/binary"
 	"fmt"
+	"math/rand"
+	"sort"
+	"strings"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
 
+	"go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
+	"go.chromium.org/luci/cv/internal/tryjob/buildbucket"
 )
 
 // Input contains all info needed to compute the tryjob requirement.
@@ -31,6 +40,7 @@ type Input struct {
 	RunOwner    identity.Identity
 	CLs         []*run.RunCL
 	RunOptions  *run.Options
+	RunMode     run.Mode
 }
 
 // ComputationFailure is what fails the tryjob requirement computation.
@@ -80,8 +90,287 @@ func (r ComputationResult) OK() bool {
 	}
 }
 
-// Compute computes the tryjob requirement to verify the run.
-func Compute(ctx context.Context, in Input) (ComputationResult, error) {
+// allOwnersOnBuilderAllowlist checks whether all the owner emails given belong
+// each to at least one of the given allowKLists.
+//
+// NOTE: if no allowLists are given, the return value defaults to true.
+//       This may be unexpected, and has security implications.
+//       This behavior is valid in regards to checking whether the owners are
+//       allowed to use a certain builder, if no allowList groups are defined,
+//       then the expectation is that the action is allowed by default.
+func allOwnersOnBuilderAllowlist(ctx context.Context, allOwnerEmails []string, allowLists ...string) (bool, ComputationFailure, error) {
+	switch {
+	case len(allOwnerEmails) == 0:
+		panic(fmt.Errorf("cannot check membership of nil user"))
+	case len(allowLists) == 0:
+		return true, nil, nil
+	}
+	return false, nil, nil
+	// TODO(crbug/1257922): implement actual check.
+
+}
+
+// getIncludedTryjobs checks the given CLs for footers and tags that request
+// specific builders to be included in the tryjobs to require.
+func getIncludedTryjobs(ctx context.Context, cls []*run.RunCL) (stringset.Set, error) {
 	// TODO(crbug/1257922): implement
-	return ComputationResult{Requirement: &tryjob.Requirement{}}, nil
+	return nil, nil
+}
+
+// locationMatch checks the list of files affected by the given CLs against the
+// given regexes.
+//
+// First removing from the list the files that match locationRegexpExclude, and
+// then matching the remainder against locationRegexp, returning true if
+// there's a match.
+//
+// Note that an empty locationRegexp is treated equivalently to a `.*` value.
+//
+// Panincs if any regex is invalid.
+func locationMatch(ctx context.Context, locationRegexp, locationRegexpExclude []string, cls []*run.RunCL) (bool, error) {
+	// TODO(crbug/1257922): implement
+	return true, nil
+}
+
+// makeBuildbucketDefinition converts a builder name to a minimal Definition.
+func makeBuildbucketDefinition(builderName string) *tryjob.Definition {
+	if builderName == "" {
+		panic(fmt.Errorf("builderName unexpectedly empty"))
+	}
+	builderID, err := buildbucket.ParseBuilderID(builderName)
+	if err != nil {
+		panic(err)
+	}
+
+	return &tryjob.Definition{
+		Backend: &tryjob.Definition_Buildbucket_{
+			Buildbucket: &tryjob.Definition_Buildbucket{
+				Host:    chromeinfra.BuildbucketHost,
+				Builder: builderID,
+			},
+		},
+	}
+}
+
+// makeDefinition creates a tryjob definition for the given builder names and
+// reuse flag.
+func makeDefinition(builderName, equivalentBuilderName string, disableReuse bool) *tryjob.Definition {
+	definition := makeBuildbucketDefinition(builderName)
+
+	definition.DisableReuse = disableReuse
+	if equivalentBuilderName != "" {
+		definition.EquivalentTo = makeBuildbucketDefinition(equivalentBuilderName)
+	}
+	return definition
+}
+
+func isModeAllowed(mode run.Mode, allowedModes []string) bool {
+	if len(allowedModes) == 0 {
+		// If allowedModes is unspecified, a builder is allowed in all modes.
+		return true
+	}
+	for _, allowed := range allowedModes {
+		if string(mode) == allowed {
+			return true
+		}
+	}
+	return false
+}
+
+// makeRand makes a new pseudo-random generator to be used for the tryjob
+// requirent computation's random selections (experiment, equivalentBuilder)
+//
+// The generator is seeded deterministically based on the set of CLs (their
+// IDs, specifically) and their trigger times.
+// We do it this way so that recomputing the requirement for the same run yields
+// the same result, but triggering the same set of CLs subsequent times has a
+// chance of generating a different set of random selections.
+func makeRand(in Input) *rand.Rand {
+	// Though MD5 is cryptographically broken, it's not being used here for
+	// security purposes, and it's faster than SHA.
+	h := crypto.MD5.New()
+	buf := make([]byte, 8)
+	cls := in.CLs
+	sort.Slice(cls, func(i, j int) bool { return cls[i].ID < cls[j].ID })
+	var err error
+	for _, cl := range cls {
+		binary.LittleEndian.PutUint64(buf, uint64(cl.ID))
+		_, err = h.Write(buf)
+		if err == nil && cl.Trigger != nil {
+			binary.LittleEndian.PutUint64(buf, uint64(cl.Trigger.Time.Seconds))
+			_, err = h.Write(buf)
+		}
+		if err != nil {
+			panic(err)
+		}
+	}
+	digest := h.Sum(nil)
+	// take the first 8 bytes of the digest and use it as an int64.
+	seed := binary.LittleEndian.Uint64(digest[:8])
+	return rand.New(rand.NewSource(int64(seed)))
+}
+
+func isPresubmit(builder *config.Verifiers_Tryjob_Builder) bool {
+	// TODO(crbug.com/1292195): Implement a different way of deciding a that a
+	// builder is presubmit.
+	return builder.DisableReuse
+}
+
+// Compute computes the tryjob requirement to verify the run.
+func Compute(ctx context.Context, in Input) (*ComputationResult, error) {
+	ret := &ComputationResult{Requirement: &tryjob.Requirement{
+		RetryConfig: in.ConfigGroup.Content.Verifiers.Tryjob.RetryConfig,
+	}}
+
+	explicitlyRequested, err := getIncludedTryjobs(ctx, in.CLs)
+	if err != nil {
+		return nil, err
+	}
+
+	var allOwnerEmails []string
+	for _, cl := range in.CLs {
+		curr := cl.Detail.GetGerrit().GetInfo().GetOwner().GetEmail()
+		if curr != "" {
+			allOwnerEmails = append(allOwnerEmails, curr)
+		}
+	}
+
+	db := &definitionsBuilder{
+		Rand:           makeRand(in),
+		CLOwnersEmails: allOwnerEmails,
+		SkipEquiv:      in.RunOptions.SkipEquivalentBuilders,
+	}
+
+	for _, builder := range in.ConfigGroup.Content.Verifiers.Tryjob.Builders {
+		switch ps := isPresubmit(builder); {
+		case in.RunOptions.SkipTryjobs && !ps:
+			continue
+		case in.RunOptions.SkipPresubmit && ps:
+			continue
+		}
+
+		// If the builder is triggered by another builder, it does not need to
+		// be considered as a required tryjob.
+		if builder.TriggeredBy != "" {
+			continue
+		}
+
+		switch {
+		case explicitlyRequested.Del(builder.Name):
+			fallthrough
+		case builder.EquivalentTo != nil && explicitlyRequested.Del(builder.EquivalentTo.Name):
+			allowed, compFail, err := allOwnersOnBuilderAllowlist(ctx, allOwnerEmails, builder.OwnerWhitelistGroup...)
+			switch {
+			case err != nil:
+				return nil, err
+			case compFail != nil:
+				return &ComputationResult{ComputationFailure: compFail}, nil
+			case !allowed:
+				// The requested builder is defined, but the owner is not allowed to include it.
+				return &ComputationResult{
+					ComputationFailure: &NotAllowedToTrigger{
+						User:    fmt.Sprintf("at least one of %q", strings.Join(allOwnerEmails, ", ")),
+						Builder: builder.Name,
+					},
+				}, nil
+			}
+			db.Add(builder)
+			continue
+		}
+
+		if builder.IncludableOnly {
+			continue
+		}
+
+		if !isModeAllowed(in.RunMode, builder.ModeAllowlist) {
+			continue
+		}
+
+		switch matched, err := locationMatch(ctx, builder.LocationRegexp, builder.LocationRegexpExclude, in.CLs); {
+		case err != nil:
+			return ret, err
+		case !matched:
+			continue
+		}
+
+		if builder.ExperimentPercentage != 0 && rand.Float32()*100 > builder.ExperimentPercentage {
+			continue
+		}
+		db.Add(builder)
+	}
+
+	if len(explicitlyRequested) > 0 {
+		return &ComputationResult{ComputationFailure: &BuilderNotDefined{
+			// CLARIFY: Is this okay? i.e. It shouldn't leak anything other
+			// than the names of the explicitly requested builders.
+			explicitlyRequested.ToSortedSlice(),
+		}}, nil
+	}
+	switch defs, compFail, err := db.Generate(ctx); {
+	case err != nil:
+		return nil, err
+	case compFail != nil:
+		return &ComputationResult{ComputationFailure: compFail}, nil
+	default:
+		ret.Requirement.Definitions = defs
+	}
+	return ret, nil
+}
+
+type definitionsBuilder struct {
+	Rand           *rand.Rand
+	CLOwnersEmails []string
+	SkipEquiv      bool
+	builders       []*config.Verifiers_Tryjob_Builder
+}
+
+func (db *definitionsBuilder) Add(b *config.Verifiers_Tryjob_Builder) {
+	db.builders = append(db.builders, b)
+}
+
+func (db *definitionsBuilder) Generate(ctx context.Context) ([]*tryjob.Definition, ComputationFailure, error) {
+	ret := make([]*tryjob.Definition, 0, len(db.builders))
+	var triggerBuilder, equiBuilder string
+	for _, builder := range db.builders {
+		triggerBuilder = builder.Name
+		equiBuilder = ""
+
+		if builder.EquivalentTo != nil && !db.SkipEquiv {
+			equiBuilder = builder.EquivalentTo.Name
+			switch allowed, compFail, err := allOwnersOnBuilderAllowlist(ctx, db.CLOwnersEmails, builder.EquivalentTo.OwnerWhitelistGroup); {
+			case err != nil:
+				return nil, nil, err
+			case compFail != nil:
+				return nil, compFail, nil
+			case allowed:
+				if db.Rand.Float32()*100 <= builder.EquivalentTo.Percentage {
+					// invert equivalence: trigger equivalent, but accept reusing original too.
+					triggerBuilder, equiBuilder = equiBuilder, triggerBuilder
+				}
+			}
+		}
+
+		ret = append(ret, makeDefinition(triggerBuilder, equiBuilder, builder.DisableReuse))
+	}
+	return ret, nil, nil
+}
+
+// NotAllowedToTrigger is a computation failure where a user is not allowed to
+// trigger a certain builder.
+type NotAllowedToTrigger struct {
+	User, Builder string
+}
+
+func (natt *NotAllowedToTrigger) Reason() string {
+	return fmt.Sprintf("%s not allowed to trigger %q", natt.User, natt.Builder)
+}
+
+// BuilderNotDefined represents a computation failure where builders explicitly
+// requested in the Run are not known to CV.
+type BuilderNotDefined struct {
+	Builders []string
+}
+
+func (bnd *BuilderNotDefined) Reason() string {
+	return fmt.Sprintf("the following builder(s) is/are not defined: %q", strings.Join(bnd.Builders, ", "))
 }
