@@ -1,0 +1,239 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43191755_6872284e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:09:38Z",
+      "side": 1,
+      "message": "some initial comment on the source code.",
+      "revId": "7ff0796218f2b651be5b2d9408b023fee7262035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58631ef_1bbd65f9",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:09:38Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be the responsibility of this method. The caller has the full context to generate Computation failure.",
+      "range": {
+        "startLine": 101,
+        "startChar": 108,
+        "endLine": 101,
+        "endChar": 126
+      },
+      "revId": "7ff0796218f2b651be5b2d9408b023fee7262035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f33739ea_9cd542ea",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:09:38Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 192,
+        "startChar": 5,
+        "endLine": 192,
+        "endChar": 14
+      },
+      "revId": "7ff0796218f2b651be5b2d9408b023fee7262035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f3024d_8cc351c7",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:09:38Z",
+      "side": 1,
+      "message": "This would still change the order in `in.CLs`, you will need to do a shallow copy.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 70
+      },
+      "revId": "7ff0796218f2b651be5b2d9408b023fee7262035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4645b8_c7671799",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:09:38Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 219,
+        "startChar": 67,
+        "endLine": 219,
+        "endChar": 68
+      },
+      "revId": "7ff0796218f2b651be5b2d9408b023fee7262035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab84081_7de7bcc3",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:09:38Z",
+      "side": 1,
+      "message": "nit: explicitlyIncluded",
+      "range": {
+        "startLine": 230,
+        "startChar": 1,
+        "endLine": 230,
+        "endChar": 20
+      },
+      "revId": "7ff0796218f2b651be5b2d9408b023fee7262035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac5c0f5_35c7ed86",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:09:38Z",
+      "side": 1,
+      "message": "nit: from here to L303, I would put them into a function maybe called as `shouldSkipBuilder(builder, ...) (bool, ComputationFailure, error)` to make this loop body clear and more readable.",
+      "revId": "7ff0796218f2b651be5b2d9408b023fee7262035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78cfa9ef_92edea5a",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:09:38Z",
+      "side": 1,
+      "message": "This looks weird, so if an equivalent builder is requested, we still bail if owners don\u0027t have access to the main builder?",
+      "revId": "7ff0796218f2b651be5b2d9408b023fee7262035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a4a366_e951c630",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:09:38Z",
+      "side": 1,
+      "message": "nil",
+      "range": {
+        "startLine": 296,
+        "startChar": 10,
+        "endLine": 296,
+        "endChar": 13
+      },
+      "revId": "7ff0796218f2b651be5b2d9408b023fee7262035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9772bb5c_374a1873",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:09:38Z",
+      "side": 1,
+      "message": "I think it\u0027s fine",
+      "range": {
+        "startLine": 309,
+        "startChar": 6,
+        "endLine": 309,
+        "endChar": 28
+      },
+      "revId": "7ff0796218f2b651be5b2d9408b023fee7262035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f1a12b_3668a855",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:09:38Z",
+      "side": 1,
+      "message": "I\u0027m trying to justify the necessity of this struct. What prevents us generating the definition on the flight (i.e. while you are iterating the builders for the first time)? I don\u0027t see anything we need to wait on until we finish the first pass in order to generate the definition. imo, I would just create a list of definitions and append to it while iterating the builders (I think your previous PS did exactly that, I\u0027m wondering what makes you shift to this structure).",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 32
+      },
+      "revId": "7ff0796218f2b651be5b2d9408b023fee7262035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

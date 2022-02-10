@@ -262,6 +262,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "087a65fb_344bda14",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:09:38Z",
+      "side": 1,
+      "message": "But we don\u0027t know if ppl are still using this footer out there 😞 Thanks for adding that and maybe add a TODO to clean up this run option.",
+      "parentUuid": "bce603a8_8f8a3394",
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7a17bf6_a7a2c07c",
         "filename": "cv/internal/tryjob/requirement/requirement.go",
         "patchSetId": 4
