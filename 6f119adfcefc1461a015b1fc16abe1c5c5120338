@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b3ae213e_dde8382f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-10T02:00:45Z",
+      "side": 1,
+      "message": "That does look like a bug: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/clock/clockcontext.go;l\u003d66\n\nHowever... it\u0027s not clear to me WHY, since context.WithDeadline does approximately the same thing: https://cs.opensource.google/go/go/+/refs/tags/go1.17.6:src/context/context.go;l\u003d438;drc\u003drefs%2Ftags%2Fgo1.17.6\n\n",
+      "revId": "6f119adfcefc1461a015b1fc16abe1c5c5120338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4716fd47_aea19f46",
         "filename": "common/clock/clockcontext_test.go",
         "patchSetId": 1
