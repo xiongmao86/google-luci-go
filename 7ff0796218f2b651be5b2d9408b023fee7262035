@@ -169,6 +169,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2ee401c_d03d5cc5",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T20:26:06Z",
+      "side": 1,
+      "message": "somehow, I feel like CQ will silently ignore the included equivalent builder if I read the CQ code correctly. Do you read the same?",
+      "parentUuid": "78cfa9ef_92edea5a",
+      "revId": "7ff0796218f2b651be5b2d9408b023fee7262035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54a4a366_e951c630",
         "filename": "cv/internal/tryjob/requirement/requirement.go",
         "patchSetId": 9
