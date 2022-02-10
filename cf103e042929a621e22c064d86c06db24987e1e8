@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca342660_87affbb1",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-10T15:57:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f3e3d4_56a8703c",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 87
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45ba249f_bb60ea17",
