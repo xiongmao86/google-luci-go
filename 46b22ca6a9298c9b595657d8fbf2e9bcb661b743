@@ -16,6 +16,24 @@
       "message": "I didn\u0027t check very carefully, but what is the difference between this CL and https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3447850 that you reverted?",
       "revId": "46b22ca6a9298c9b595657d8fbf2e9bcb661b743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b75d857_8c3cca60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-10T23:00:21Z",
+      "side": 1,
+      "message": "Comparing to the previous version, this updated the unit tests to make it less likely to run into race conditions.\n\nThe only case is that may still run into this issue is\npubsub_test.go:L335.\nI can\u0027t think of a good way to test it without some possibility of a racing condition. (we can reduce the chance by increasing the accepted duration).\n\nAlso I fixed the redis connection not being closed.",
+      "parentUuid": "65b3e062_b1cb5386",
+      "revId": "46b22ca6a9298c9b595657d8fbf2e9bcb661b743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
