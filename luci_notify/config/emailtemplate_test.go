@@ -15,13 +15,16 @@
 package config
 
 import (
+	"context"
 	"testing"
 
-	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/impl/memory"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/signing"
+	"go.chromium.org/luci/server/auth/signing/signingtest"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -30,9 +33,15 @@ func TestEmailTemplate(t *testing.T) {
 	t.Parallel()
 
 	Convey("fetchAllEmailTemplates", t, func() {
-		c := gaetesting.TestingContextWithAppID("luci-notify")
-		c = gologger.StdConfig.Use(c)
+		c := gologger.StdConfig.Use(context.Background())
 		c = logging.SetLevel(c, logging.Debug)
+
+		c = auth.ModifyConfig(c, func(cfg auth.Config) auth.Config {
+			cfg.Signer = signingtest.NewSigner(&signing.ServiceInfo{
+				AppID: "luci-notify",
+			})
+			return cfg
+		})
 
 		cfgService := memory.New(map[config.Set]memory.Files{
 			"projects/x": {
