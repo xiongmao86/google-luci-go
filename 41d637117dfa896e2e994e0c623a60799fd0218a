@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d7aaabd_6b8ff8ec",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:56:24Z",
+      "side": 1,
+      "message": "As discussed in the last team meeting, we don\u0027t need to worry about scheduling the CL update here. CL entity is updated asynchronously with all the other infrastructure we have (gerrit pollor -\u003e cl updater). Therefore, we just need to load the CL entity (presumably at the callsite and pass into this function) and assume CL entity is the latest. Even if it is not true at Gerrit backend, LUCI CV will eventually discover the change on CL and notify RunManager, RM should anyway check again at that time by loading the latest CL entity.\n\nfollow up CL is totally fine.",
+      "parentUuid": "cad3f6e9_4240c5ca",
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67a80350_ef3e1946",
         "filename": "cv/internal/acls/run_create.go",
         "patchSetId": 4
@@ -154,6 +172,30 @@
       "side": 1,
       "message": "It\u0027s actually that `verify` is purely doing verification w/o performing external communication. That\u0027s why it doesn\u0027t return an error, and doesn\u0027t take ctx as input.\n\nI\u0027d like to keep `verify` w/o ctx and returning error. would the following *renaming* make it looking better? Then, runCLVerifier deals nothing w/ dynamic data.\n\n```\nfunc evaluateCL(ctx, cg, cl) (runCLVerifier, error) {\n    isDryRunner, err :\u003d ...\n    if err !\u003d nil {\n       ....\n    }\n    isCommitter, err :\u003d ...\n    if err !\u003d nil {\n       ....\n    }\n    return runCLVerifier{\n        isDryRunner: isDryRunner,\n        ...\n    }\n}\n```",
       "parentUuid": "6c33f5ab_938d40e4",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 3
+      },
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3b5fa2_391a4a31",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:56:24Z",
+      "side": 1,
+      "message": "\u003e It\u0027s actually that  verify  is purely doing verification w/o performing external communication. That\u0027s why it doesn\u0027t return an error, and doesn\u0027t take ctx as input.\n\nsure, you can model it that way. I guess it\u0027s just the current naming isn\u0027t intuitive to me that it works that way.\n\n\nI would suggest following renaming\n\nrunCLVerifier -\u003e clInfo\nnewRunCLVerifier -\u003e evaluateCLInfo\nverify -\u003e canCreateRun (maybe?)\n\nI would also put `mode` into clinfo since it should be a property of clinfo.",
+      "parentUuid": "3dc12b58_c431d430",
       "range": {
         "startLine": 121,
         "startChar": 0,

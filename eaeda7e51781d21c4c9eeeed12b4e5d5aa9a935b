@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e496da_e2fccb88",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T19:56:24Z",
+      "side": 1,
+      "message": "nit-nit: Not sure how expensive this call is, consider only initialize once outside of the loop and pass it in as an input arg.",
+      "range": {
+        "startLine": 123,
+        "startChar": 26,
+        "endLine": 123,
+        "endChar": 50
+      },
+      "revId": "eaeda7e51781d21c4c9eeeed12b4e5d5aa9a935b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
