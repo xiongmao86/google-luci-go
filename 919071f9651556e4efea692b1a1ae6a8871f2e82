@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1246c2c_5e2e41f1",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-10T06:43:06Z",
+      "side": 1,
+      "message": "Do we really want to do this on EVERY UpdateBuild? Or only when CancelTime hasn\u0027t been set yet?",
+      "range": {
+        "startLine": 351,
+        "startChar": 7,
+        "endLine": 351,
+        "endChar": 15
+      },
+      "revId": "919071f9651556e4efea692b1a1ae6a8871f2e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cef8a02_e1a87f53",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-10T06:43:06Z",
+      "side": 1,
+      "message": "isn\u0027t b.ParentID a derived value set at the time b is saved? Should this check b.Proto.XXX instead?\n\nIn general, I think it\u0027s safest to always operate on the Proto, and then just have the generated fields on b be reserved for datastore purposes (actually... we could probably change the datastore implementation of Build so that it just synthesizes derived properties directly on Save and discards them on Load to avoid having them show up as fields in the model...)",
+      "revId": "919071f9651556e4efea692b1a1ae6a8871f2e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9b4edc_ebf561db",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-10T06:43:06Z",
+      "side": 1,
+      "message": "I think in theory this should be \u0027impossible\u0027, right? If this DOES happen, does it mean that this Build will be stuck forever? Should we handle this by immediately canceling this build?\n\nOn this topic, I\u0027ve been wondering if we should add a `repeated string errors` on the Build message to be able to directly associate Buildbucket level errors with the Build so that we could show this in e.g. Milo. I know in some places we do stuff like overwrite SummaryMarkdown, but this has always felt weird to me (because that markdown field is presumably for the user\u0027s stuff).",
+      "range": {
+        "startLine": 354,
+        "startChar": 20,
+        "endLine": 354,
+        "endChar": 21
+      },
+      "revId": "919071f9651556e4efea692b1a1ae6a8871f2e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb77441_4abd9619",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-10T06:43:06Z",
+      "side": 1,
+      "message": "speaking of... Note that if UpdateBuild is subsequently called and sets SummaryMarkdown to something, this would be lost?",
+      "revId": "919071f9651556e4efea692b1a1ae6a8871f2e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5755a1f5_fb8e5b39",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-10T06:43:06Z",
+      "side": 1,
+      "message": "I think we can do this transactionally, right? Otherwise I think you would end up creating a whole bunch of these cancelation tasks (one per UpdateBuild RPC)",
+      "revId": "919071f9651556e4efea692b1a1ae6a8871f2e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
