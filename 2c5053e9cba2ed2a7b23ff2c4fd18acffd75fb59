@@ -34,6 +34,24 @@
       "parentUuid": "90bf7ae5_420b660e",
       "revId": "2c5053e9cba2ed2a7b23ff2c4fd18acffd75fb59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b26e80c_8a977e00",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-02-10T23:20:21Z",
+      "side": 1,
+      "message": "Thanks for the instructions.\n\nI talked to Weiwei at the beginning and we thought this change could pass the integration if the CQ dry run could pass. Then I triggered the dry run several times and they all passed.\n\nThis time I ran the local integration tests by the commands in Patrick\u0027s commend above, but the cloud-spanner-emulator failed for the ALTER TABLE commands. Thus, I commented them out again.\n\nOne interesting thing is that the dry run could pass while the local integration tests didn\u0027t. Not sure if it\u0027s because they run on different env or the CQ dry run doesn\u0027t configure the integration tests completely.",
+      "parentUuid": "627941e4_55a23cf5",
+      "revId": "2c5053e9cba2ed2a7b23ff2c4fd18acffd75fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
