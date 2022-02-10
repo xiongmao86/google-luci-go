@@ -19,9 +19,11 @@ import (
 	"fmt"
 	"testing"
 
-	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/config/validation"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/signing"
+	"go.chromium.org/luci/server/auth/signing/signingtest"
 
 	"go.chromium.org/luci/luci_notify/testutil"
 
@@ -247,7 +249,13 @@ func TestValidation(t *testing.T) {
 	})
 
 	Convey("email template filename validation", t, func() {
-		ctx := &validation.Context{Context: gaetesting.TestingContextWithAppID("luci-notify")}
+		c := auth.ModifyConfig(context.Background(), func(cfg auth.Config) auth.Config {
+			cfg.Signer = signingtest.NewSigner(&signing.ServiceInfo{
+				AppID: "luci-notify",
+			})
+			return cfg
+		})
+		ctx := &validation.Context{Context: c}
 		validFileContent := []byte("a\n\nb")
 
 		Convey("valid", func() {
