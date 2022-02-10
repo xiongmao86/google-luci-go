@@ -34,6 +34,7 @@ import (
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/cancel"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/internal/notify"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
@@ -271,8 +272,7 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, updateMask 
 			}
 			return appstatus.Errorf(codes.Internal, "failed to get build %d: %s", req.Build.Id, err)
 		}
-		err = checkBuildForUpdate(updateMask, req, b)
-		if err != nil {
+		if err = checkBuildForUpdate(updateMask, req, b); err != nil {
 			return err
 		}
 		toSave := []interface{}{b}
@@ -347,6 +347,19 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, updateMask 
 			panic(fmt.Sprintf("invalid status %q for UpdateBuild", b.Proto.Status))
 		}
 
+		// Check parent.
+		if b.ParentID != 0 && !b.Proto.CanOutliveParent {
+			parent, err := getBuild(ctx, b.ParentID)
+			if err != nil {
+				return appstatus.Errorf(codes.Internal, "failed to get build %d's parent %d: %s", b.ID, b.ParentID, err)
+			}
+			if protoutil.IsEnded(parent.Status) && !isEndedStatus {
+				// Start the cancel process.
+				b.Proto.CancelTime = timestamppb.New(now)
+				b.Proto.SummaryMarkdown = fmt.Sprintf("canceled because its parent %d has terminated", b.ParentID)
+			}
+		}
+
 		// steps
 		if updateMask.MustIncludes("steps") == mask.IncludeEntirely {
 			steps.Build = bk
@@ -369,9 +382,12 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, updateMask 
 		return datastore.Put(ctx, toSave)
 	}, nil)
 
+	if txErr != nil {
+		return b, txErr
+	}
+
 	// send pubsub notifications and update metrics.
 	switch {
-	case txErr != nil: // skip, if the txn failed.
 	case origStatus == b.Status: // skip, if no status changed.
 	case protoutil.IsEnded(b.Status):
 		logging.Infof(ctx, "Build %d: completed by %q with status %q", b.ID, auth.CurrentIdentity(ctx), b.Status)
@@ -380,7 +396,13 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, updateMask 
 		logging.Infof(ctx, "Build %d: started", b.ID)
 		metrics.BuildStarted(ctx, b)
 	}
-	return b, txErr
+
+	// Schedule CancelBuild task if the cancel process started.
+	if b.Proto.CancelTime != nil {
+		return b, cancel.ScheduleCancelBuildTask(ctx, b.ID, b.Proto.GracePeriod)
+	}
+
+	return b, nil
 }
 
 // UpdateBuild handles a request to update a build. Implements pb.UpdateBuild.
@@ -415,7 +437,8 @@ func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb
 	}
 
 	// pre-check if the build can be updated before updating it with a transaction.
-	if err := checkBuildForUpdate(updateMask, req, build); err != nil {
+	err = checkBuildForUpdate(updateMask, req, build)
+	if err != nil {
 		return nil, err
 	}
 
