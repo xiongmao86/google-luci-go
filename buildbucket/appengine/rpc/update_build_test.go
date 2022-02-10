@@ -711,5 +711,117 @@ func TestUpdateBuild(t *testing.T) {
 				So(b, ShouldResembleProto, &pb.Build{})
 			})
 		})
+
+		Convey("update build with parent", func() {
+			parent := &model.Build{
+				ID: 10,
+				Proto: &pb.Build{
+					Id: 10,
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					Status: pb.Status_SUCCESS,
+				},
+				CreateTime:  t0,
+				UpdateToken: tk,
+			}
+			So(datastore.Put(ctx, parent), ShouldBeNil)
+
+			Convey("child can outlive parent", func() {
+				child := &model.Build{
+					ID: 11,
+					Proto: &pb.Build{
+						Id: 11,
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "bucket",
+							Builder: "builder",
+						},
+						Status:           pb.Status_SCHEDULED,
+						AncestorIds:      []int64{10},
+						CanOutliveParent: true,
+					},
+					CreateTime:  t0,
+					UpdateToken: tk,
+				}
+				So(datastore.Put(ctx, child), ShouldBeNil)
+				req.UpdateMask.Paths[0] = "build.status"
+				req.Build.Status = pb.Status_STARTED
+				So(updateBuild(ctx, req), ShouldBeRPCOK)
+			})
+
+			Convey("child cannot outlive parent", func() {
+				child := &model.Build{
+					ID: 11,
+					Proto: &pb.Build{
+						Id: 11,
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "bucket",
+							Builder: "builder",
+						},
+						Status:           pb.Status_SCHEDULED,
+						AncestorIds:      []int64{10},
+						CanOutliveParent: false,
+					},
+					CreateTime:  t0,
+					UpdateToken: tk,
+				}
+				So(datastore.Put(ctx, child), ShouldBeNil)
+
+				Convey("request is to terminate the child", func() {
+					req.UpdateMask.Paths[0] = "build.status"
+					req.Build.Id = 11
+					req.Build.Status = pb.Status_SUCCESS
+					build, err := srv.UpdateBuild(ctx, req)
+					So(err, ShouldBeRPCOK)
+					So(build.Status, ShouldEqual, pb.Status_SUCCESS)
+
+					tasks := sch.Tasks()
+					So(tasks, ShouldHaveLength, 3)
+					sum := 0
+					for _, task := range tasks {
+						switch v := task.Payload.(type) {
+						case *taskdefs.NotifyPubSub:
+							sum++
+							So(v.GetBuildId(), ShouldEqual, req.Build.Id)
+						case *taskdefs.ExportBigQuery:
+							sum += 2
+							So(v.GetBuildId(), ShouldEqual, req.Build.Id)
+						case *taskdefs.FinalizeResultDB:
+							sum += 4
+							So(v.GetBuildId(), ShouldEqual, req.Build.Id)
+						default:
+							panic("invalid task payload")
+						}
+					}
+					So(sum, ShouldEqual, 7)
+
+					// BuildCompleted metric should be set to 1 with SUCCESS.
+					fvs := fv(model.Success.String(), "", "", false)
+					So(store.Get(ctx, metrics.V1.BuildCountCompleted, time.Time{}, fvs), ShouldEqual, 1)
+				})
+
+				Convey("start the cancel process if parent has ended", func() {
+					req.Build.Id = 11
+					req.Build.Status = pb.Status_STARTED
+					req.UpdateMask.Paths[0] = "build.status"
+					req.Mask = &pb.BuildMask{
+						Fields: &fieldmaskpb.FieldMask{
+							Paths: []string{
+								"status",
+								"cancel_time",
+							},
+						},
+					}
+					build, err := srv.UpdateBuild(ctx, req)
+					So(err, ShouldBeRPCOK)
+					So(build.CancelTime.AsTime(), ShouldEqual, t0)
+					So(sch.Tasks(), ShouldHaveLength, 2)
+				})
+			})
+		})
 	})
 }
