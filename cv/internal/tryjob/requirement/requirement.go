@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
+	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
@@ -98,15 +99,26 @@ func (r ComputationResult) OK() bool {
 //       This behavior is valid in regards to checking whether the owners are
 //       allowed to use a certain builder, if no allowList groups are defined,
 //       then the expectation is that the action is allowed by default.
-func allOwnersOnBuilderAllowlist(ctx context.Context, allOwnerEmails []string, allowLists ...string) (bool, ComputationFailure, error) {
+func allOwnersOnBuilderAllowlist(ctx context.Context, allOwnerEmails []string, allowLists ...string) (bool, error) {
 	switch {
 	case len(allOwnerEmails) == 0:
 		panic(fmt.Errorf("cannot check membership of nil user"))
 	case len(allowLists) == 0:
-		return true, nil, nil
+		return true, nil
 	}
-	return false, nil, nil
-	// TODO(crbug/1257922): implement actual check.
+	for _, userEmail := range allOwnerEmails {
+		id, err := identity.MakeIdentity(fmt.Sprintf("user:%s", userEmail))
+		if err != nil {
+			return false, err
+		}
+		switch allowed, err := auth.GetState(ctx).DB().IsMember(ctx, id, allowLists); {
+		case err != nil:
+			return false, err
+		case !allowed:
+			return false, nil
+		}
+	}
+	return true, nil
 
 }
 
@@ -264,12 +276,10 @@ func Compute(ctx context.Context, in Input) (*ComputationResult, error) {
 		case explicitlyRequested.Del(builder.Name):
 			fallthrough
 		case builder.EquivalentTo != nil && explicitlyRequested.Del(builder.EquivalentTo.Name):
-			allowed, compFail, err := allOwnersOnBuilderAllowlist(ctx, allOwnerEmails, builder.OwnerWhitelistGroup...)
+			allowed, err := allOwnersOnBuilderAllowlist(ctx, allOwnerEmails, builder.OwnerWhitelistGroup...)
 			switch {
 			case err != nil:
 				return nil, err
-			case compFail != nil:
-				return &ComputationResult{ComputationFailure: compFail}, nil
 			case !allowed:
 				// The requested builder is defined, but the owner is not allowed to include it.
 				return &ComputationResult{
@@ -342,11 +352,9 @@ func (db *definitionsBuilder) Generate(ctx context.Context) ([]*tryjob.Definitio
 
 		if builder.EquivalentTo != nil && !db.SkipEquiv {
 			equiBuilder = builder.EquivalentTo.Name
-			switch allowed, compFail, err := allOwnersOnBuilderAllowlist(ctx, db.CLOwnersEmails, builder.EquivalentTo.OwnerWhitelistGroup); {
+			switch allowed, err := allOwnersOnBuilderAllowlist(ctx, db.CLOwnersEmails, builder.EquivalentTo.OwnerWhitelistGroup); {
 			case err != nil:
 				return nil, nil, err
-			case compFail != nil:
-				return nil, compFail, nil
 			case allowed:
 				if db.EquivalentBuilderRand.Float32()*100 <= builder.EquivalentTo.Percentage {
 					// invert equivalence: trigger equivalent, but accept reusing original too.
@@ -354,7 +362,6 @@ func (db *definitionsBuilder) Generate(ctx context.Context) ([]*tryjob.Definitio
 				}
 			}
 		}
-
 		ret = append(ret, makeDefinition(triggerBuilder, equiBuilder, builder.DisableReuse))
 	}
 	return ret, nil, nil
