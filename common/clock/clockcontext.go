@@ -31,7 +31,12 @@ type clockContext struct {
 	context.Context
 
 	deadline time.Time
+	doneCh   chan struct{}
 	err      error // The error to return, in place of the embedded Context's.
+}
+
+func (c *clockContext) Done() <-chan struct{} {
+	return c.doneCh
 }
 
 func (c *clockContext) Deadline() (time.Time, bool) {
@@ -72,6 +77,7 @@ func WithDeadline(parent context.Context, deadline time.Time) (context.Context, 
 	c := &clockContext{
 		Context:  parent,
 		deadline: deadline,
+		doneCh:   make(chan struct{}),
 	}
 
 	d := deadline.Sub(Now(c))
@@ -79,6 +85,7 @@ func WithDeadline(parent context.Context, deadline time.Time) (context.Context, 
 		// Deadline has already passed.
 		c.setError(context.DeadlineExceeded)
 		cancelFunc()
+		close(c.doneCh)
 		return c, cancelFunc
 	}
 
@@ -89,6 +96,7 @@ func WithDeadline(parent context.Context, deadline time.Time) (context.Context, 
 	t.Reset(d)
 	go func() {
 		defer t.Stop()
+		defer close(c.doneCh)
 
 		select {
 		case ar := <-t.GetC():
@@ -97,7 +105,7 @@ func WithDeadline(parent context.Context, deadline time.Time) (context.Context, 
 				c.setError(context.DeadlineExceeded)
 				cancelFunc()
 			}
-		case <-c.Done():
+		case <-parent.Done():
 			// Context was canceled, can stop the timer / goroutine.
 			break
 		}
