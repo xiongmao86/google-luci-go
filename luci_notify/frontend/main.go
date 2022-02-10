@@ -25,15 +25,19 @@ import (
 	"google.golang.org/appengine"
 	taskspb "google.golang.org/genproto/googleapis/cloud/tasks/v2"
 
-	"go.chromium.org/luci/appengine/gaemiddleware"
-	"go.chromium.org/luci/appengine/gaemiddleware/standard"
-	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
+	"go.chromium.org/luci/config/server/cfgmodule"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/cron"
+	"go.chromium.org/luci/server/gaeemulation"
+	"go.chromium.org/luci/server/mailer"
+	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/luci_notify/config"
 	"go.chromium.org/luci/luci_notify/notify"
@@ -82,20 +86,21 @@ func newProdCloudTasksClient(ctx context.Context, projectID string, locationID s
 }
 
 func main() {
-	r := router.New()
-	standard.InstallHandlers(r)
+	opts := server.Options{
+		AuthServiceHost: os.Getenv("AUTH_SERVICE_HOST"),
+		TsMonAccount:    os.Getenv("TS_MON_ACCOUNT"),
+	}
+	modules := []module.Module{
+		cfgmodule.NewModuleFromFlags(),
+		cron.NewModuleFromFlags(),
+		gaeemulation.NewModuleFromFlags(),
+		mailer.NewModuleFromFlags(),
+		tq.NewModuleFromFlags(),
+	}
 
-	basemw := standard.Base()
+	notify.InitDispatcher(&tq.Default)
 
-	taskDispatcher := tq.Dispatcher{BaseURL: "/internal/tasks/"}
-	notify.InitDispatcher(&taskDispatcher)
-	taskDispatcher.InstallRoutes(r, basemw)
-
-	// Cron endpoints.
-	r.GET("/internal/cron/update-config", basemw.Extend(gaemiddleware.RequireCron), config.UpdateHandler)
-	r.GET("/internal/cron/update-tree-status", basemw.Extend(gaemiddleware.RequireCron), notify.UpdateTreeStatus)
-
-	// Pub/Sub endpoint.
+	// Set up a Cloud Tasks client for the Pub/Sub endpoint.
 	appID := os.Getenv("GAE_APPLICATION")
 	// This can be extended to handle other region codes if needed.
 	if len(appID) < 3 || !strings.HasPrefix(appID, "s~") {
@@ -108,31 +113,42 @@ func main() {
 	}
 
 	defer ct.ct.Close()
-	r.POST("/_ah/push-handlers/buildbucket", basemw,
-		func(c *router.Context) {
-			ctx, cancel := context.WithTimeout(c.Context, notify.PUBSUB_POST_REQUEST_TIMEOUT)
-			defer cancel()
-			c.Context = ctx
 
-			status := ""
-			switch err := notify.BuildbucketPubSubHandler(c, ct); {
-			case transient.Tag.In(err) || appengine.IsTimeoutError(errors.Unwrap(err)):
-				status = "transient-failure"
-				logging.Errorf(ctx, "transient failure: %s", err)
-				// Retry the message.
-				c.Writer.WriteHeader(http.StatusInternalServerError)
+	server.Main(&opts, modules, func(srv *server.Server) error {
+		// Cron endpoints.
+		// Task Queue dispatcher endpoint.
+		cron.RegisterHandler("read-config", config.UpdateHandler)
+		cron.RegisterHandler("update-tree-status", notify.UpdateTreeStatus)
 
-			case err != nil:
-				status = "permanent-failure"
-				logging.Errorf(ctx, "permanent failure: %s", err)
+		// Task Queue dispatcher endpoint.
+		tq.Default.InstallTasksRoutes(srv.Routes, "")
 
-			default:
-				status = "success"
-			}
+		// Buildbucket Pub/Sub endpoint.
+		srv.Routes.POST("/_ah/push-handlers/buildbucket", nil,
+			func(c *router.Context) {
+				ctx, cancel := context.WithTimeout(c.Context, notify.PUBSUB_POST_REQUEST_TIMEOUT)
+				defer cancel()
+				c.Context = ctx
 
-			buildbucketPubSub.Add(ctx, 1, status)
-		})
+				status := ""
+				switch err := notify.BuildbucketPubSubHandler(c, ct); {
+				case transient.Tag.In(err) || appengine.IsTimeoutError(errors.Unwrap(err)):
+					status = "transient-failure"
+					logging.Errorf(ctx, "transient failure: %s", err)
+					// Retry the message.
+					c.Writer.WriteHeader(http.StatusInternalServerError)
 
-	http.Handle("/", r)
-	appengine.Main()
+				case err != nil:
+					status = "permanent-failure"
+					logging.Errorf(ctx, "permanent failure: %s", err)
+
+				default:
+					status = "success"
+				}
+
+				buildbucketPubSub.Add(ctx, 1, status)
+			})
+
+		return nil
+	})
 }

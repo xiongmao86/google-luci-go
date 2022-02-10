@@ -18,9 +18,12 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/appengine/gaetesting"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/signing"
+	"go.chromium.org/luci/server/auth/signing/signingtest"
+
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
@@ -38,9 +41,16 @@ func TestConfigIngestion(t *testing.T) {
 	t.Parallel()
 
 	Convey(`updateProjects`, t, func() {
-		c := gaetesting.TestingContextWithAppID("luci-notify")
-		c = gologger.StdConfig.Use(c)
+		c := gologger.StdConfig.Use(gaetesting.TestingContext())
 		c = logging.SetLevel(c, logging.Debug)
+
+		c = auth.ModifyConfig(c, func(cfg auth.Config) auth.Config {
+			cfg.Signer = signingtest.NewSigner(&signing.ServiceInfo{
+				AppID: "luci-notify",
+			})
+			return cfg
+		})
+
 		cfg := map[config.Set]memory.Files{
 			"projects/chromium": {
 				"luci-notify.cfg": `
