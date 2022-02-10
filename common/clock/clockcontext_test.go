@@ -97,6 +97,34 @@ func wait(c context.Context) error {
 	return c.Err()
 }
 
+func TestParentChildContext(t *testing.T) {
+	t.Parallel()
+
+	Convey(`using`, t, func() {
+		Convey("clock", func() {
+			rootCtx := context.Background()
+			parentCtx, parentCancel := WithDeadline(rootCtx, Now(rootCtx).Add(500*time.Millisecond))
+			defer parentCancel()
+			childCtx, cancel := WithDeadline(parentCtx, Now(parentCtx).Add(10000*time.Millisecond))
+			defer cancel()
+			<-childCtx.Done()
+			So(parentCtx.Err(), ShouldBeError, context.DeadlineExceeded)
+			So(childCtx.Err(), ShouldBeError, context.DeadlineExceeded)
+		})
+
+		Convey("standard context lib", func() {
+			rootCtx := context.Background()
+			parentCtx, parentCancel := context.WithDeadline(rootCtx, time.Now().Add(500*time.Millisecond))
+			defer parentCancel()
+			childCtx, cancel := context.WithDeadline(parentCtx, time.Now().Add(10000*time.Millisecond))
+			defer cancel()
+			<-childCtx.Done()
+			So(parentCtx.Err(), ShouldBeError, context.DeadlineExceeded)
+			So(childCtx.Err(), ShouldBeError, context.DeadlineExceeded)
+		})
+	})
+}
+
 func TestClockContext(t *testing.T) {
 	t.Parallel()
 
