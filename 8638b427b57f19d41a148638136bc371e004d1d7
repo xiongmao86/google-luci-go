@@ -68,6 +68,30 @@
       },
       "revId": "8638b427b57f19d41a148638136bc371e004d1d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a9bb9c_ada8704b",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-10T20:01:29Z",
+      "side": 1,
+      "message": "It\u0027s Build -\u003e LegacyProperties -\u003e LeaseProperties\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/model/build.go;l\u003d76\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/model/legacy.go;l\u003d134\n\nWe don\u0027t need this for V2 builds, but this cron should work until V1 leases are completely retired? Otherwise, we need to keep the pycron for lease clear.",
+      "parentUuid": "198cb888_ee2191b0",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 1
+      },
+      "revId": "8638b427b57f19d41a148638136bc371e004d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
