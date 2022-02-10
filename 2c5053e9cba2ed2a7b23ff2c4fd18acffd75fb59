@@ -16,6 +16,24 @@
       "message": "This was commented out so that the integration tests would still pass.\n\nHave you verified that the integration tests still pass (by setting enviroment var INTEGRATION_TESTS\u003d1 when running go test)?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/README.md;l\u003d29?q\u003dresultdb%20integration_tests%3D\u0026ss\u003dchromium",
       "revId": "2c5053e9cba2ed2a7b23ff2c4fd18acffd75fb59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627941e4_55a23cf5",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-10T07:16:54Z",
+      "side": 1,
+      "message": "For ResultDB, I believe emulator is exercised with INTEGRATION_TESTS\u003d1 SPANNER_EMULATOR\u003d1 go test go.chromium.org/luci/resultdb/...",
+      "parentUuid": "90bf7ae5_420b660e",
+      "revId": "2c5053e9cba2ed2a7b23ff2c4fd18acffd75fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
