@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cad3f6e9_4240c5ca",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-10T18:56:54Z",
+      "side": 1,
+      "message": "changelist/Updater doesn\u0027t provide a method to retrieve the latest snapshot synchronously, except TestingForceUpdate().\n\nI can think of 2 solutions.\n1) rename Updater.TestingForceUpdate() to ForceUpdate(), and use it in CheckRunCreate().\n2) schedule a CL update, and return an error to retry the build, if cl.UpdateTime is a certain long ago, like a minute.\n\nI need to investigate more to pick a solution, but it\u0027d be better to make the changes in a separate CL. WDYT?",
+      "parentUuid": "e06436c6_e93315b5",
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67a80350_ef3e1946",
         "filename": "cv/internal/acls/run_create.go",
         "patchSetId": 4
@@ -65,6 +83,30 @@
       "writtenOn": "2022-02-08T02:09:59Z",
       "side": 1,
       "message": "triggerer",
+      "range": {
+        "startLine": 129,
+        "startChar": 78,
+        "endLine": 129,
+        "endChar": 83
+      },
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c0c8a0_2e672579",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-10T18:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67a80350_ef3e1946",
       "range": {
         "startLine": 129,
         "startChar": 78,
@@ -100,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3dc12b58_c431d430",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-10T18:56:54Z",
+      "side": 1,
+      "message": "It\u0027s actually that `verify` is purely doing verification w/o performing external communication. That\u0027s why it doesn\u0027t return an error, and doesn\u0027t take ctx as input.\n\nI\u0027d like to keep `verify` w/o ctx and returning error. would the following *renaming* make it looking better? Then, runCLVerifier deals nothing w/ dynamic data.\n\n```\nfunc evaluateCL(ctx, cg, cl) (runCLVerifier, error) {\n    isDryRunner, err :\u003d ...\n    if err !\u003d nil {\n       ....\n    }\n    isCommitter, err :\u003d ...\n    if err !\u003d nil {\n       ....\n    }\n    return runCLVerifier{\n        isDryRunner: isDryRunner,\n        ...\n    }\n}\n```",
+      "parentUuid": "6c33f5ab_938d40e4",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 3
+      },
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad2c36a8_3c862bbd",
         "filename": "cv/internal/acls/run_create.go",
         "patchSetId": 4
@@ -111,6 +177,30 @@
       "writtenOn": "2022-02-08T02:09:59Z",
       "side": 1,
       "message": "trigger",
+      "range": {
+        "startLine": 187,
+        "startChar": 33,
+        "endLine": 187,
+        "endChar": 42
+      },
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639087c8_9c6aa28d",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-10T18:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2c36a8_3c862bbd",
       "range": {
         "startLine": 187,
         "startChar": 33,
@@ -134,6 +224,30 @@
       "writtenOn": "2022-02-08T02:09:59Z",
       "side": 1,
       "message": "dependencies",
+      "range": {
+        "startLine": 188,
+        "startChar": 31,
+        "endLine": 188,
+        "endChar": 40
+      },
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c12531a_51f9e965",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-10T18:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "380f0681_b57bbc1c",
       "range": {
         "startLine": 188,
         "startChar": 31,
@@ -181,6 +295,30 @@
       "side": 1,
       "message": "👍\n\nYou are right. dry-runners don\u0027t need to get approved to trigger a dry-run. I will update the comment and check.",
       "parentUuid": "44436c23_54f4e14c",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 2
+      },
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a13d2c_ae59844d",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-10T18:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e06f694_4fdce0bb",
       "range": {
         "startLine": 213,
         "startChar": 0,
