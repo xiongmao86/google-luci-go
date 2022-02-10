@@ -32,6 +32,7 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/tq"
@@ -133,7 +134,40 @@ func Do(ctx context.Context, bID int64) (*model.Build, error) {
 		return nil, err
 	}
 
+	// Look for the build's children to cancel.
+	children, err := childrenToCancel(ctx, bID)
+	if err != nil {
+		// No need to fail canceling the main build, because we can still cancel
+		// children when bbagent tries to update them.
+		return bld, nil
+	}
+	for _, child := range children {
+		if err := ScheduleCancelBuildTask(ctx, child.ID, child.Proto.GracePeriod); err != nil {
+			// Errors when schedule CancelBuildTask for children are ignored, since
+			// we still have the chance to cancel them in UpdateBuild.
+			logging.Debugf(ctx, "failed to schedule CancelBuildTask for %d: %s", child.ID, err)
+		}
+	}
+
 	return bld, nil
+}
+
+//childrenToCancel returns the child build ids that should be canceled with
+// the parent.
+func childrenToCancel(ctx context.Context, bID int64) (children []*model.Build, err error) {
+	q := datastore.NewQuery(model.BuildKind).Eq("parent_id", bID)
+	err = datastore.Run(ctx, q, func(bld *model.Build) error {
+		switch {
+		case protoutil.IsEnded(bld.Proto.Status):
+			return nil
+		case bld.Proto.CanOutliveParent:
+			return nil
+		default:
+			children = append(children, bld)
+			return nil
+		}
+	})
+	return
 }
 
 // ScheduleCancelBuildTask enqueues a CancelBuildTask.
