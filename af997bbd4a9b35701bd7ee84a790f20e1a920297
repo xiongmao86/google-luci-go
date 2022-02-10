@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7bc46ab_e9c937aa",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2022-02-10T06:30:26Z",
+      "side": 1,
+      "message": "I see. Fixed.",
+      "parentUuid": "17ccbce7_e9bde2bc",
+      "revId": "af997bbd4a9b35701bd7ee84a790f20e1a920297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed5b744f_4a710df3",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-08T03:33:50Z",
       "side": 1,
       "message": "this is unnecessary, `nil` slice is a valid slice with 0 capacity, i.e. append(nil, change) will properly allocate new slice.",
+      "range": {
+        "startLine": 266,
+        "startChar": 1,
+        "endLine": 266,
+        "endChar": 35
+      },
+      "revId": "af997bbd4a9b35701bd7ee84a790f20e1a920297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e88ba40c_f3726da8",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2022-02-10T06:30:26Z",
+      "side": 1,
+      "message": "Oh I see. Removed.",
+      "parentUuid": "ed5b744f_4a710df3",
       "range": {
         "startLine": 266,
         "startChar": 1,
