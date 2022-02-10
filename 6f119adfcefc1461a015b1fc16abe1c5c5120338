@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fe90e87d_a4b5f311",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-10T02:12:40Z",
+      "side": 1,
+      "message": "Actually, this is the bug: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/clock/clockcontext.go;l\u003d71\n\nI think that https://cs.opensource.google/go/go/+/refs/tags/go1.17.6:src/context/context.go;l\u003d294;drc\u003drefs%2Ftags%2Fgo1.17.6 is causing the context lib to find the \"real\" cancel context.\n\nThe general advice is to not implement your own context objects, but unfortunately the clock library does exactly that :(. Maybe we need to \"go all the way\" with our context implementation though to fix this...\n",
+      "revId": "6f119adfcefc1461a015b1fc16abe1c5c5120338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4716fd47_aea19f46",
         "filename": "common/clock/clockcontext_test.go",
         "patchSetId": 1
