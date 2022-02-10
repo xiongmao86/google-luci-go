@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4f3e3d4_56a8703c",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-10T01:43:55Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t follow why 2. is required. Is it about config changes _while_ the run executes?\n\nYes, this is possible especially for those long-running cros run which lasts for several hours. LUCI CV will launch additional builders defined in the Project Config while keep the existing run running.",
+      "parentUuid": "dc815994_5f5a3884",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 87
+      },
+      "revId": "cf103e042929a621e22c064d86c06db24987e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45ba249f_bb60ea17",
         "filename": "cv/internal/tryjob/requirement/requirement.go",
         "patchSetId": 4
