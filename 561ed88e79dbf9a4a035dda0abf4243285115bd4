@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f704746_e28bd05e",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-10T23:42:41Z",
+      "side": 1,
+      "message": "Yeah I think it\u0027s not a big deal.",
+      "parentUuid": "16858be9_5d4adcb0",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "561ed88e79dbf9a4a035dda0abf4243285115bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80c210e4_ea1db0b6",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "IMO it\u0027s not worth worrying about. Practically speaking the builds being trimmed here are ancient so I think it\u0027s unlikely that someone would run into trouble querying for these old builds and realize that a parent build was missing. Keeping this cron stupidly simple is, I think, a big plus.",
       "parentUuid": "80c210e4_ea1db0b6",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "561ed88e79dbf9a4a035dda0abf4243285115bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9999bf24_621789ae",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-10T23:42:41Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "da38405e_34a5fcfa",
       "range": {
         "startLine": 44,
         "startChar": 5,
