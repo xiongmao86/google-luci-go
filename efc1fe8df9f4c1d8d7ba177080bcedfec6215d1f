@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbbbf1f_a54ceeb2",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-11T23:41:23Z",
+      "side": 1,
+      "message": "\u003e\u003e currently used  \nunnecessary; I\u0027d remove\n\n\u003e\u003e decide user has access to Run detail in LUCI CV UI.\nI think the original description \"the hostname of ...\" sounds more intuitive, as param name is `status_*host*`.\n\n\u003e\u003e Optional\nnit; I\u0027d put it first.\n\nWDYT of\n\n```\nstatus: Optional; the hostname of the CV status app, where users can access\n  Run detail. Currently, only the following hosts are acceptable:\n  - chromium-cq-status.appspot.com, where everyone can access Run details.\n  - internal-cq-status.appspot.com, where only Googlers can access Run details.\n  Please don\u0027t use the public host if the Project launches internal builders\n  for public repos. It can leak the builder names, which may be confidential.\n```",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 79
+      },
+      "revId": "efc1fe8df9f4c1d8d7ba177080bcedfec6215d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
