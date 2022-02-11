@@ -339,6 +339,13 @@ func (b *Build) ToSimpleBuildProto(ctx context.Context) *pb.Build {
 	return p
 }
 
+func (b *Build) GetParentID() int64 {
+	if len(b.Proto.AncestorIds) > 0 {
+		return b.Proto.AncestorIds[len(b.Proto.AncestorIds)-1]
+	}
+	return 0
+}
+
 // LoadBuildDetails loads the details of the given builds, trimming them
 // according to the mask.
 func LoadBuildDetails(ctx context.Context, m *BuildMask, builds ...*pb.Build) error {
