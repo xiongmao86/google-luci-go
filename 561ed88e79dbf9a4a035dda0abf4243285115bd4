@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ca9c1b_22a5bfe3",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-11T02:15:26Z",
+      "side": 1,
+      "message": "Thanks for a precise look! I agree all you said, but here is how I come up w/ this.\n\nI read the comment as \"how long we should keep a build in the storage\".\nhttps://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/model.py;l\u003d30-31\n\nIn other words, this cron shouldn\u0027t remove a build unless the age goes above model.BuildStorageDuration.",
+      "parentUuid": "1f704746_e28bd05e",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "561ed88e79dbf9a4a035dda0abf4243285115bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80c210e4_ea1db0b6",
@@ -160,6 +184,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa3c721_1c53b65c",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-11T02:15:26Z",
+      "side": 1,
+      "message": "- \"now\" is picked inside `buildKeyByAge()`.\n- Removed Limit(512) and use RunBatch() to remove all. PTAL",
+      "parentUuid": "c67add0a_dea85386",
+      "revId": "561ed88e79dbf9a4a035dda0abf4243285115bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e47e9490_8c5f8776",
@@ -173,6 +215,24 @@
       "writtenOn": "2022-02-10T23:38:13Z",
       "side": 1,
       "message": "note that datastore.Delete on a slice of Keys is going to return a MultiError; this switch isn\u0027t going to hit datastore.NoSuchEntity directly. I would consider using errors.Filter to just remove ErrNoSuchEntity from the returned error and not even logging them.",
+      "revId": "561ed88e79dbf9a4a035dda0abf4243285115bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "315fdf3a_ae792919",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-11T02:15:26Z",
+      "side": 1,
+      "message": "TIL; PTAL.",
+      "parentUuid": "e47e9490_8c5f8776",
       "revId": "561ed88e79dbf9a4a035dda0abf4243285115bd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
