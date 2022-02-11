@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "243af19d_c7d18257",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T20:09:26Z",
+      "side": 1,
+      "message": "much nicer 😊",
+      "revId": "ac9000abe7e2d87105ff97015f97eb751ce69c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadcba25_b803278b",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T20:09:26Z",
+      "side": 1,
+      "message": "you could actually have a mix of success, NoSuchEntity and failures. Maybe:\n\n  allErrs :\u003d 0\n  badErrs :\u003d 0\n  err :\u003d errors.Flatten(datastore.Delete(ctx, keys))\n  if err !\u003d nil {\n    allErrs \u003d len(err.(errors.MultiError))\n    err \u003d errors.Flatten(errors.Filter(err, datastore.ErrNoSuchEntity))\n    badErrs \u003d len(err.(errors.MultiError))\n  }\n  if allErrs \u003c len(keys) {\n    logging.Infof(ctx, \"Removed %d out of %d builds (%d errors, %d already gone)\",\n      len(keys)-(allErrs-badErrs), len(keys), badErrs, allErrs-badErrs)\n  }\n  return err\n\n?",
+      "revId": "ac9000abe7e2d87105ff97015f97eb751ce69c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5bd81e6_bd90b27b",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T20:09:26Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need this part in another goroutine (can be in-line)",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 6
+      },
+      "revId": "ac9000abe7e2d87105ff97015f97eb751ce69c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b093dd07_718144da",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T20:09:26Z",
+      "side": 1,
+      "message": "however, you could definitely farm deleteBuilds calls out to goroutines (to allow deleting multiple batches in parallel). You\u0027ll definitely want to limit the parallelism though.",
+      "revId": "ac9000abe7e2d87105ff97015f97eb751ce69c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
