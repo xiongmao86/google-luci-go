@@ -116,6 +116,30 @@
       },
       "revId": "07a28f7f77f382f7d368cc3d346b124a789a56f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a64153_cfec39f2",
+        "filename": "server/quota/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T20:55:57Z",
+      "side": 1,
+      "message": "I think it\u0027s OK to do a best-effort Refresh here (just comment that it\u0027s best effort and then do `_ \u003d cfg.Refresh` to make GoLint go away)",
+      "parentUuid": "cc6f9965_bed63cb7",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 13
+      },
+      "revId": "07a28f7f77f382f7d368cc3d346b124a789a56f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
