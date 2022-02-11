@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "991a1bf3_728fdbe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T20:56:51Z",
+      "side": 1,
+      "message": "also **** you gerrit UI for removing my code-review label 😠",
+      "revId": "e62f7cd0eedbf5b4be7c9d6f0636ac3af253bc60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
