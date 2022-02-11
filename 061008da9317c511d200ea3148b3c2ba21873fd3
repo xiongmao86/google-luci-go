@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "061008da9317c511d200ea3148b3c2ba21873fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f92c6b4_3cc1e62b",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-11T23:59:40Z",
+      "side": 1,
+      "message": "IIUC, what has been deprecated is \"CQ status app\", not this field. Also, the description doesn\u0027t clearly describe whether this field will be deprecated or not. It doesn\u0027t provide an alternative either. (It provides an alternative to CQ status app, but not to this field)\n\nI understand the intent of changing \"deprecated\" to \"to be deprecated\", but can we simply say this field is optional w/o marking it deprecated? We shouldn\u0027t mark this as deprecated, until we provide an alternative or the feature is no longer supported. However, I see that this field still has own role, and there is no replacement.",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "061008da9317c511d200ea3148b3c2ba21873fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd251851_cc06e4e4",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-11T23:59:40Z",
+      "side": 1,
+      "message": "This sounds like it\u0027s written to the engineers who already knows the previous meaning of this param, and CQ status app. It may be not intuitive to ones who never knew about CQ status app.\n\nWDYT of this\n\n// Optional\n//\n// Originally, this was used to specify the URL of the CQ status app,\n// where users have access to their Run details. Currently, the value on\n// this field no longer has the original meaning, but is used to\n// decide the visibility of the Run details via LUCI CV UI at\n// https://luci-change-verifier.appspot.com/ui/recents\n//\n// The field accepts the following values.\n// * \"chromium-cq-status.appspot.com\": all Runs in this project are public.\n// * \"internal-...\": all Runs are visible to Googlers only.",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "061008da9317c511d200ea3148b3c2ba21873fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
