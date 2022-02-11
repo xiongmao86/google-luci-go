@@ -16,14 +16,88 @@ package buildcron
 
 import (
 	"context"
+	"time"
 
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/gae/service/datastore"
+
+	"go.chromium.org/luci/buildbucket/appengine/internal/buildid"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 )
+
+// buildKeyByAge returns a datastore key for a given age old Build.
+func buildKeyByAge(ctx context.Context, age time.Duration) *datastore.Key {
+	now := clock.Now(ctx)
+	// the low time yields the high ID.
+	// i.e., 1st param yields 2nd element in the return tuple.
+	_, idHigh := buildid.IDRange(
+		now.Add(-age), /* low time */
+		now,           /* high time */
+	)
+	return datastore.KeyForObj(ctx, &model.Build{ID: idHigh})
+}
+
+func deleteBuilds(ctx context.Context, keys []*datastore.Key) error {
+	if len(keys) == 0 {
+		return nil
+	}
+	// flatten first w/o filtering to calculate how many builds were actually
+	// removed.
+	allErrs := 0
+	badErrs := 0
+	err := errors.Flatten(datastore.Delete(ctx, keys))
+	if err != nil {
+		allErrs = len(err.(errors.MultiError))
+		// ignore it; multiple crons are running??
+		err = errors.Filter(err, datastore.ErrNoSuchEntity)
+		err = errors.Flatten(err)
+		badErrs = len(err.(errors.MultiError))
+	}
+	if allErrs < len(keys) {
+		logging.Infof(ctx, "Removed %d out of %d builds (%d errors, %d already gone)",
+			len(keys)-(allErrs-badErrs), len(keys), badErrs, allErrs-badErrs)
+	}
+	return err
+}
+
+func scheduleBatchDeletion(ctx context.Context, mr parallel.MultiRunner) error {
+	const bufSize = 64
+	q := datastore.NewQuery(model.BuildKind).
+		Gt("__key__", buildKeyByAge(ctx, model.BuildStorageDuration)).
+		KeysOnly(true)
+
+	bks := make([]*datastore.Key, 0, bufSize)
+	err := datastore.RunBatch(ctx, int32(bufSize), q, func(k *datastore.Key) error {
+		bks = append(bks, k)
+		if len(bks) == bufSize {
+			mr.RunMulti(func(workC chan<- func() error) {
+				workC <- func() error { return deleteBuilds(ctx, bks) }
+			})
+			bks = make([]*datastore.Key, 0, bufSize)
+		}
+		return nil
+	})
+	// either err == nil or not, schedule a batch deletion
+	// w/ the buffered builds.
+	if len(bks) > 0 {
+		mr.RunMulti(func(workC chan<- func() error) {
+			workC <- func() error { return deleteBuilds(ctx, bks) }
+		})
+	}
+	return err
+}
 
 // DeleteOldBuilds deletes builds that were created longer than
 // model.BuildStorageDuration ago.
 func DeleteOldBuilds(ctx context.Context) error {
-	// TODO: implement me
-	_ = model.BuildStorageDuration
-	return nil
+	return parallel.RunMulti(ctx, 4, func(mr parallel.MultiRunner) error {
+		return mr.RunMulti(func(workC chan<- func() error) {
+			workC <- func() error {
+				return scheduleBatchDeletion(ctx, mr)
+			}
+		})
+	})
 }
