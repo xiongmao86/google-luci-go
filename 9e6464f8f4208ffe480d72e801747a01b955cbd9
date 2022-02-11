@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "680e6f27_2c051073",
+        "filename": "buildbucket/appengine/internal/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T01:51:08Z",
+      "side": 1,
+      "message": "what\u0027s the point of an error group if you don\u0027t check the errors? 😄",
+      "range": {
+        "startLine": 109,
+        "startChar": 10,
+        "endLine": 109,
+        "endChar": 14
+      },
+      "revId": "9e6464f8f4208ffe480d72e801747a01b955cbd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76457b6_c539157e",
+        "filename": "buildbucket/appengine/internal/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T01:51:08Z",
+      "side": 1,
+      "message": "\u003e loopclosure: loop variable child captured by func literal\n\nPlease fix; putting `child :\u003d child` above `eg.Go` would be sufficient.",
+      "parentUuid": "534db8c0_604ec731",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 0
+      },
+      "revId": "9e6464f8f4208ffe480d72e801747a01b955cbd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
