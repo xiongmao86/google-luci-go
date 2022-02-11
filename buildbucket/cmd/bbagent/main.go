@@ -155,6 +155,18 @@ func mainImpl() int {
 		check(errors.Reason("-host and -build-id are required").Err())
 	}
 
+	// Set `buildbucket` in the context.
+	bbCtx := lucictx.GetBuildbucket(ctx)
+	if bbCtx == nil || bbCtx.Hostname != *hostname || bbCtx.ScheduleBuildToken != secrets.BuildToken {
+		ctx = lucictx.SetBuildbucket(ctx, &lucictx.Buildbucket{
+			Hostname:           *hostname,
+			ScheduleBuildToken: secrets.BuildToken,
+		})
+		if bbCtx != nil {
+			logging.Warning(ctx, "buildbucket context is overwritten.")
+		}
+	}
+
 	// Populate `realm` in the context based on the build's bucket if there's no
 	// realm there already.
 	if lucictx.GetRealm(ctx).GetName() == "" {
@@ -492,7 +504,7 @@ func resolveExe(path string) (string, error) {
 // This includes resolving paths relative to the current working directory
 // (expected to be the task's root).
 func processExeArgs(input *bbpb.BBAgentArgs, check func(err error)) []string {
-	exeArgs := make([]string, 0, len(input.Build.Exe.Wrapper) + len(input.Build.Exe.Cmd) + 1)
+	exeArgs := make([]string, 0, len(input.Build.Exe.Wrapper)+len(input.Build.Exe.Cmd)+1)
 
 	if len(input.Build.Exe.Wrapper) != 0 {
 		exeArgs = append(exeArgs, input.Build.Exe.Wrapper...)
