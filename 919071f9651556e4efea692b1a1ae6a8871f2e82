@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6a1dd6_7fe9242a",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T02:03:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1246c2c_5e2e41f1",
+      "range": {
+        "startLine": 351,
+        "startChar": 7,
+        "endLine": 351,
+        "endChar": 15
+      },
+      "revId": "919071f9651556e4efea692b1a1ae6a8871f2e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6772d606_a40fb1d3",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T02:03:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cef8a02_e1a87f53",
+      "revId": "919071f9651556e4efea692b1a1ae6a8871f2e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d9b4edc_ebf561db",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-02-10T06:43:06Z",
       "side": 1,
       "message": "I think in theory this should be \u0027impossible\u0027, right? If this DOES happen, does it mean that this Build will be stuck forever? Should we handle this by immediately canceling this build?\n\nOn this topic, I\u0027ve been wondering if we should add a `repeated string errors` on the Build message to be able to directly associate Buildbucket level errors with the Build so that we could show this in e.g. Milo. I know in some places we do stuff like overwrite SummaryMarkdown, but this has always felt weird to me (because that markdown field is presumably for the user\u0027s stuff).",
+      "range": {
+        "startLine": 354,
+        "startChar": 20,
+        "endLine": 354,
+        "endChar": 21
+      },
+      "revId": "919071f9651556e4efea692b1a1ae6a8871f2e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe500047_852313dd",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T02:03:16Z",
+      "side": 1,
+      "message": "\u003e I think in theory this should be \u0027impossible\u0027, right? If this DOES happen, does it mean that this Build will be stuck forever? Should we handle this by immediately canceling this build?\n\nYeah in theory this should never happen, unless for some reason the parent is deleted from the datastore. And canceling it sound good (I was thinking of infra_fail it, but that\u0027ll be a little bit more complicate than canceling).\n\n\u003e On this topic, I\u0027ve been wondering if we should add a `repeated string errors` on the Build message to be able to directly associate Buildbucket level errors with the Build so that we could show this in e.g. Milo. I know in some places we do stuff like overwrite SummaryMarkdown, but this has always felt weird to me (because that markdown field is presumably for the user\u0027s stuff).\n\nI\u0027m not sure... If users have been used to check summary_markdown to find out what\u0027s going on with the build (from either buildbucket or from the user), this change may confuse them.",
+      "parentUuid": "3d9b4edc_ebf561db",
       "range": {
         "startLine": 354,
         "startChar": 20,
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ecdf950_8410eef0",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T02:03:16Z",
+      "side": 1,
+      "message": "I assume we\u0027d want to keep this one (which matches cancel is worst than fail status), right? Done.",
+      "parentUuid": "5bb77441_4abd9619",
+      "revId": "919071f9651556e4efea692b1a1ae6a8871f2e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5755a1f5_fb8e5b39",
@@ -94,6 +178,24 @@
       "writtenOn": "2022-02-10T06:43:06Z",
       "side": 1,
       "message": "I think we can do this transactionally, right? Otherwise I think you would end up creating a whole bunch of these cancelation tasks (one per UpdateBuild RPC)",
+      "revId": "919071f9651556e4efea692b1a1ae6a8871f2e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2588d8d6_698ec9a3",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T02:03:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5755a1f5_fb8e5b39",
       "revId": "919071f9651556e4efea692b1a1ae6a8871f2e82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
