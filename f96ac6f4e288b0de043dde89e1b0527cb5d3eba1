@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "688dc444_aa999f03",
+        "filename": "buildbucket/appengine/internal/cancel/cancel_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T01:32:28Z",
+      "side": 1,
+      "message": "In the event that the cancelation happens due to the parent build being canceled, how would the viewer of the child build see this? Is it just the summary markdown?",
+      "revId": "f96ac6f4e288b0de043dde89e1b0527cb5d3eba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
