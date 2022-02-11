@@ -16,6 +16,24 @@
       "message": "(this CL likely will change as a result of the other one re: status states)",
       "revId": "40a313f4265a372f7e648e898fbbfeae2306d49f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8ce506_75eabb39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T05:22:11Z",
+      "side": 1,
+      "message": "This CL has been updated. PTAL",
+      "parentUuid": "05aed31c_f4ddcad3",
+      "revId": "40a313f4265a372f7e648e898fbbfeae2306d49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
