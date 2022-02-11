@@ -34,6 +34,24 @@
       "parentUuid": "688dc444_aa999f03",
       "revId": "f96ac6f4e288b0de043dde89e1b0527cb5d3eba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "412c8ad8_819ba76a",
+        "filename": "buildbucket/appengine/internal/cancel/cancel_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T20:58:43Z",
+      "side": 1,
+      "message": "Well... if the parent build crashes, there\u0027s not going to be a CurrentIdentity :/",
+      "parentUuid": "0f58149c_4052dd7b",
+      "revId": "f96ac6f4e288b0de043dde89e1b0527cb5d3eba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
