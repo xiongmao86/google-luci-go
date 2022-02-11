@@ -63,6 +63,30 @@
       },
       "revId": "d11584cf6919432018c0ceea43c949cfa7fb5edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16120800_16ad85f6",
+        "filename": "milo/buildsource/buildbucket/pubsub_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-11T02:04:42Z",
+      "side": 1,
+      "message": "I think it depends on how the bot is configured, if the bot is slow, then it will take longer. In the worse case, this test will be slightly flaky. So I think it\u0027s fine.\n\nthis won\u0027t take forever in prod as long as the redis connection pool is not exhausted, which is very unlikely unless we didn\u0027t close the connection properly.",
+      "parentUuid": "30bb2bf8_d1ca18d5",
+      "range": {
+        "startLine": 335,
+        "startChar": 3,
+        "endLine": 335,
+        "endChar": 63
+      },
+      "revId": "d11584cf6919432018c0ceea43c949cfa7fb5edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
