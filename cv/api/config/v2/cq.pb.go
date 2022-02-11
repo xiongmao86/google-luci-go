@@ -213,8 +213,25 @@ type Config struct {
 	//
 	// Deprecated: Do not use.
 	DrainingStartTime string `protobuf:"bytes,1,opt,name=draining_start_time,json=drainingStartTime,proto3" json:"draining_start_time,omitempty"`
-	// Optional and deprecated.
-	// URL of the CQ status app to push updates to.
+	// Optional and to be deprecated.
+	//
+	// CQ status app is deprecated and replaced by LUCI CV UI.
+	// See https://luci-change-verifier.appspot.com/ui/recents
+	//
+	// This property is still used by LUCI CV to decide the visibility of the Run
+	// in this Project. Visibility includes whehter Runs in this Project will
+	// show up in the recent Run list and details of the Run (e.g. invovled CL,
+	// triggered builders).
+	//   * If "chromium-cq-status.appspot.com" is provided, all Runs in this
+	//      Project are public.
+	//   * If "internal-cq-status.appspot.com" is provided, all Runs in this
+	//     Project are visible to Google internally.
+	//   * All other hosts are prohibited.
+	//
+	// Note that the Run page contains the name of the builders launched to
+	// verify CL(s). Therefore, if this Project launches internal builders for
+	// public repos and the builder names are confidential, please don't
+	// use public host.
 	//
 	// Deprecated: Do not use.
 	CqStatusHost string `protobuf:"bytes,2,opt,name=cq_status_host,json=cqStatusHost,proto3" json:"cq_status_host,omitempty"`
