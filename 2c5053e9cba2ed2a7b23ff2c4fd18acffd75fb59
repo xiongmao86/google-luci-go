@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8399aefa_3081160a",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-02-11T01:58:45Z",
+      "side": 1,
+      "message": "I\u0027ve commented out. It seems you didn\u0027t comment on the latest patchset. The latest patchset is 8.",
+      "parentUuid": "ea4ee11b_2adb0a3a",
+      "revId": "2c5053e9cba2ed2a7b23ff2c4fd18acffd75fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0558ee1f_c0118203",
@@ -84,6 +102,24 @@
       "writtenOn": "2022-02-11T01:40:46Z",
       "side": 1,
       "message": "does this invoke a background job that would surive if the gcloud spanner cmd gets disconnected? I\u0027m thinking to just let the cleaner does it\u0027s job without explicitly invoking this.",
+      "revId": "2c5053e9cba2ed2a7b23ff2c4fd18acffd75fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72bf8912_0df77e9d",
+        "filename": "resultdb/script/sql/spanner/2022-02-07-clean-old-data-for-ttl.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-02-11T01:58:45Z",
+      "side": 1,
+      "message": "I am not quite sure. When I tested it on the staging database, it finished very fast and returned how many row were deleted. I guess the gcloud spanner cmd needs to be connected, but I don\u0027t think we need to concern about this. If the partitioned DML would fail for the deadline exceeded error, the normal DML would fail as well.\n\nWe don\u0027t need to execute this if there is any concern. We could wait for the TTL background process first. If TTL works successfully, we could skip this script.",
+      "parentUuid": "0558ee1f_c0118203",
       "revId": "2c5053e9cba2ed2a7b23ff2c4fd18acffd75fb59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
