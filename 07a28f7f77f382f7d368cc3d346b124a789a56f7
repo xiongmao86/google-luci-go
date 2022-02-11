@@ -34,6 +34,46 @@
       "parentUuid": "f6e9fac7_cfda4b9b",
       "revId": "07a28f7f77f382f7d368cc3d346b124a789a56f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ad342f_244d5522",
+        "filename": "server/quota/examples/ratelimit/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T19:54:55Z",
+      "side": 1,
+      "message": "maybe a comment that this is going to implement a 1/minute limit by debiting 60 each time?",
+      "revId": "07a28f7f77f382f7d368cc3d346b124a789a56f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1800fab3_58f34579",
+        "filename": "server/quota/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T19:54:55Z",
+      "side": 1,
+      "message": "what happens if this fails?",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 13
+      },
+      "revId": "07a28f7f77f382f7d368cc3d346b124a789a56f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
