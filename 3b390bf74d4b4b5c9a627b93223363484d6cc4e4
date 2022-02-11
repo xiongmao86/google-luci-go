@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c497976d_20be4025",
+        "filename": "buildbucket/appengine/internal/cancel/cancel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T01:32:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb8ff590_093091b3",
+      "revId": "3b390bf74d4b4b5c9a627b93223363484d6cc4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "777ae9e3_b1a60a44",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Thanks for point this out! It was fine to be NonTransactional before since the task was only used to cancel a build\u0027s children (so it\u0027s not related to any updates on the parent). But now we need to make it Transactional.",
       "parentUuid": "417a43bd_b5d6f704",
+      "revId": "3b390bf74d4b4b5c9a627b93223363484d6cc4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a8d50d_f13c5425",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-11T01:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07a425bd_7c330266",
       "revId": "3b390bf74d4b4b5c9a627b93223363484d6cc4e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
