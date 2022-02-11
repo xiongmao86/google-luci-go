@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "c2d8d8c74bb6de18442a21985268243902d6d43f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13afe31e_7b2e2afe",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-11T20:18:20Z",
+      "side": 1,
+      "message": ", in this case CQ",
+      "range": {
+        "startLine": 482,
+        "startChar": 18,
+        "endLine": 482,
+        "endChar": 22
+      },
+      "revId": "c2d8d8c74bb6de18442a21985268243902d6d43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
