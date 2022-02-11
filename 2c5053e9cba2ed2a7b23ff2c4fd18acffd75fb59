@@ -52,6 +52,40 @@
       "parentUuid": "627941e4_55a23cf5",
       "revId": "2c5053e9cba2ed2a7b23ff2c4fd18acffd75fb59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea4ee11b_2adb0a3a",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-02-11T01:40:46Z",
+      "side": 1,
+      "message": "Do these need to be commented out again to make the emulator happy?",
+      "revId": "2c5053e9cba2ed2a7b23ff2c4fd18acffd75fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0558ee1f_c0118203",
+        "filename": "resultdb/script/sql/spanner/2022-02-07-clean-old-data-for-ttl.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-02-11T01:40:46Z",
+      "side": 1,
+      "message": "does this invoke a background job that would surive if the gcloud spanner cmd gets disconnected? I\u0027m thinking to just let the cleaner does it\u0027s job without explicitly invoking this.",
+      "revId": "2c5053e9cba2ed2a7b23ff2c4fd18acffd75fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
