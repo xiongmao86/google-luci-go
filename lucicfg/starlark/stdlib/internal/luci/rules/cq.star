@@ -51,8 +51,13 @@ def _cq(
         on which CQ was triggered after the specified time. This is an UTC
         RFC3339 string representing the time, e.g. `2017-12-23T15:47:58Z` and Z
         is mandatory.
-      status_host: hostname of the CQ status app to push updates to. Optional
-        and deprecated.
+      status_host: currently used to decide whether user has access to Run
+        detail in LUCI CV UI. "chromium-cq-status.appspot.com" means runs are
+        public and "internal-cq-status.appspot.com" means runs are internal to
+        Google only. All other hosts are prohitbited. Note that the Run page
+        contains the name of the builders launched to verify CL(s). Therefore,
+        if this Project launches internal builders for public repos and the
+        builder names are confidential, please don't use public host. Optional.
     """
     submit_max_burst = validate.int("submit_max_burst", submit_max_burst, required = False)
     submit_burst_delay = validate.duration("submit_burst_delay", submit_burst_delay, required = False)
