@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb8ff590_093091b3",
+        "filename": "buildbucket/appengine/internal/cancel/cancel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T00:17:50Z",
+      "side": 1,
+      "message": "Based on https://pkg.go.dev/go.chromium.org/luci/server/tq#Task, Title \"exists exclusively to simplify reading server logs\".\n\nAnd this this task is transactional, so we don\u0027t need to (and can\u0027t) use DeduplicationKey either.",
+      "parentUuid": "48b34694_a6d0e70e",
+      "revId": "3b390bf74d4b4b5c9a627b93223363484d6cc4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "777ae9e3_b1a60a44",
         "filename": "buildbucket/appengine/rpc/cancel_build.go",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-10T06:46:08Z",
       "side": 1,
       "message": "What if CancelTime is already set?",
+      "revId": "3b390bf74d4b4b5c9a627b93223363484d6cc4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c514b267_d1eed3cb",
+        "filename": "buildbucket/appengine/rpc/cancel_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T00:17:50Z",
+      "side": 1,
+      "message": "Thanks for catching this! Done",
+      "parentUuid": "777ae9e3_b1a60a44",
       "revId": "3b390bf74d4b4b5c9a627b93223363484d6cc4e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2022-02-10T06:46:08Z",
       "side": 1,
       "message": "why?",
+      "revId": "3b390bf74d4b4b5c9a627b93223363484d6cc4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a425bd_7c330266",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T00:17:50Z",
+      "side": 1,
+      "message": "Thanks for point this out! It was fine to be NonTransactional before since the task was only used to cancel a build\u0027s children (so it\u0027s not related to any updates on the parent). But now we need to make it Transactional.",
+      "parentUuid": "417a43bd_b5d6f704",
       "revId": "3b390bf74d4b4b5c9a627b93223363484d6cc4e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e35bc0d_4da26bb3",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T00:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be0d39e5_44eb6e74",
+      "range": {
+        "startLine": 178,
+        "startChar": 42,
+        "endLine": 178,
+        "endChar": 50
+      },
+      "revId": "3b390bf74d4b4b5c9a627b93223363484d6cc4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d238255_6331edc0",
@@ -88,6 +166,30 @@
       "writtenOn": "2022-02-10T06:46:08Z",
       "side": 1,
       "message": "maybe \"terminate\"?",
+      "range": {
+        "startLine": 183,
+        "startChar": 5,
+        "endLine": 183,
+        "endChar": 11
+      },
+      "revId": "3b390bf74d4b4b5c9a627b93223363484d6cc4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04af4551_6571d3d2",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T00:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d238255_6331edc0",
       "range": {
         "startLine": 183,
         "startChar": 5,
