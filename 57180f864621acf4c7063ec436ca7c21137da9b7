@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30069c66_12d68edd",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T05:52:01Z",
+      "side": 1,
+      "message": "nit: flatten?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 12
+      },
+      "revId": "57180f864621acf4c7063ec436ca7c21137da9b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b351ea_e2ff3a08",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T05:52:01Z",
+      "side": 1,
+      "message": "Maybe\n\nfor bk :\u003d range ch {\n  bks \u003d append(bks, bk)\n  if len(bks) \u003d\u003d bufSize {\n    if err :\u003d deleteBuilds(ctx, bks); err !\u003d nil {\n\treturn err\n    }\n    bks \u003d make([]*datastore.Key, 0, bufSize)\n}\nif len(bks) \u003e 0 {\n  if err :\u003d deleteBuilds(ctx, bks); err !\u003d nil {\n    return err\n  }\n}",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 3
+      },
+      "revId": "57180f864621acf4c7063ec436ca7c21137da9b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
