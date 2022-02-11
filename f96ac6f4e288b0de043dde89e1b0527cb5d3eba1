@@ -16,6 +16,24 @@
       "message": "In the event that the cancelation happens due to the parent build being canceled, how would the viewer of the child build see this? Is it just the summary markdown?",
       "revId": "f96ac6f4e288b0de043dde89e1b0527cb5d3eba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f58149c_4052dd7b",
+        "filename": "buildbucket/appengine/internal/cancel/cancel_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-11T06:00:34Z",
+      "side": 1,
+      "message": "Since CanceledBy is set by string(auth.CurrentIdentity(ctx)). I think the child should have the same CanceledBy as the parent.\n\n(This is a bug in Ps6, since CanceledBy is set in cancel.Do). I\u0027ll move it to cancel.Start.",
+      "parentUuid": "688dc444_aa999f03",
+      "revId": "f96ac6f4e288b0de043dde89e1b0527cb5d3eba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
