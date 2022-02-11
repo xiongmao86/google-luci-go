@@ -16,6 +16,24 @@
       "message": "This CL itself LGTM. But before we commit the CL, can we ensure the QueryTestVariants RPC (and others) work properly when child invocations are deleted?",
       "revId": "a567833845e83b08a3d6a42ef6016dd97f12eda8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69cfa2ef_3913339e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-02-11T06:28:45Z",
+      "side": 1,
+      "message": "Sure. I won\u0027t submit this CL until the proposal gets all approvals. I saw your comment in my proposal and we can wait for Matthew to see if he has any concern.",
+      "parentUuid": "7561b071_01e6663d",
+      "revId": "a567833845e83b08a3d6a42ef6016dd97f12eda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
