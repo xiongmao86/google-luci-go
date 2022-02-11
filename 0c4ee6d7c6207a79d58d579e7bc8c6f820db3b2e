@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d949865c_0c6d069b",
+        "filename": "luci_notify/frontend/app.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-11T01:55:33Z",
+      "side": 1,
+      "message": "need to enable\n\n  app_engine_apis: true\n  \nto use mailer and \"login: admin\"",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 14
+      },
+      "revId": "0c4ee6d7c6207a79d58d579e7bc8c6f820db3b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62b0cae_3933fdff",
+        "filename": "luci_notify/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-11T01:55:33Z",
+      "side": 1,
+      "message": "these (and other configuration) are usually passed via command line flags, e.g. https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/milo/frontend/appengine/app.yaml#83",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "0c4ee6d7c6207a79d58d579e7bc8c6f820db3b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527e9031_35ea87de",
+        "filename": "luci_notify/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-11T01:55:33Z",
+      "side": 1,
+      "message": "This should be replaced with https://pkg.go.dev/go.chromium.org/luci/server/tq#AddTask",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "revId": "0c4ee6d7c6207a79d58d579e7bc8c6f820db3b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a039028f_ff662dd9",
+        "filename": "luci_notify/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-11T01:55:33Z",
+      "side": 1,
+      "message": "tq.NewModuleFromFlags already installs the handler",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 47
+      },
+      "revId": "0c4ee6d7c6207a79d58d579e7bc8c6f820db3b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e7e242_cc42f0e9",
+        "filename": "luci_notify/notify/notify.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-11T01:55:33Z",
+      "side": 1,
+      "message": "Please either implement this TODO now or remove usage of server/tq from this CL. The code as is depends on implementation details of server/tq, which makes it brittle and which complicates making changes to server/tq. Also I suspect it will not work at all, since `blob` is not in the format expected by server/tq handler.",
+      "range": {
+        "startLine": 501,
+        "startChar": 5,
+        "endLine": 501,
+        "endChar": 63
+      },
+      "revId": "0c4ee6d7c6207a79d58d579e7bc8c6f820db3b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3505d32c_cf8a2813",
+        "filename": "luci_notify/notify/notify.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-11T01:55:33Z",
+      "side": 1,
+      "message": "this can be removed, it is default: https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20220210070211-e4bed955ea9f/server/mailer#ModuleOptions",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 71
+      },
+      "revId": "0c4ee6d7c6207a79d58d579e7bc8c6f820db3b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
