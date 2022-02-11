@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4b6d3a_78df0eb6",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-11T22:23:18Z",
+      "side": 1,
+      "message": "actually, this blocks until all the works it finishes all the tasks that its generator produced. Thus, this won\u0027t work as I expected, and the actual parallel level will be one....let me rethink. I may have to use different strategy.",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "5282763ba6656930815faf76800bb2c34786b132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
