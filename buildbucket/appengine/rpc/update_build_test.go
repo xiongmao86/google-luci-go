@@ -73,15 +73,6 @@ func TestValidateUpdate(t *testing.T) {
 		})
 
 		Convey("fails", func() {
-			Convey("with nil mask", func() {
-				So(validateUpdate(req, nil), ShouldErrLike, "build.update_mask: required")
-			})
-
-			Convey("without paths", func() {
-				req.UpdateMask = &field_mask.FieldMask{}
-				So(validateUpdate(req, nil), ShouldErrLike, "build.update_mask: required")
-			})
-
 			Convey("with nil request", func() {
 				So(validateUpdate(nil, nil), ShouldErrLike, "build.id: required")
 			})
@@ -931,7 +922,25 @@ func TestUpdateBuild(t *testing.T) {
 					So(build.SummaryMarkdown, ShouldEqual, "original summary")
 					So(sch.Tasks(), ShouldBeEmpty)
 				})
+
+				Convey("cancel the child in an empty call", func() {
+					req.Build.Id = 11
+					req.UpdateMask = nil
+					req.Mask = &pb.BuildMask{
+						Fields: &fieldmaskpb.FieldMask{
+							Paths: []string{
+								"status",
+								"cancel_time",
+							},
+						},
+					}
+					build, err := srv.UpdateBuild(ctx, req)
+					So(err, ShouldBeRPCOK)
+					So(build.CancelTime.AsTime(), ShouldEqual, t0)
+					So(sch.Tasks(), ShouldHaveLength, 1)
+				})
 			})
 		})
+
 	})
 }
