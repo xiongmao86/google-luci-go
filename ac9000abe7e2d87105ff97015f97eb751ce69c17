@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d083ce98_ba07e679",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-11T22:06:42Z",
+      "side": 1,
+      "message": "Chan and Robbie, PTAL. I replaced errgroup w/ parallel.RunMultil().",
+      "revId": "ac9000abe7e2d87105ff97015f97eb751ce69c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cadcba25_b803278b",
@@ -48,6 +65,24 @@
       "writtenOn": "2022-02-11T20:09:26Z",
       "side": 1,
       "message": "you could actually have a mix of success, NoSuchEntity and failures. Maybe:\n\n  allErrs :\u003d 0\n  badErrs :\u003d 0\n  err :\u003d errors.Flatten(datastore.Delete(ctx, keys))\n  if err !\u003d nil {\n    allErrs \u003d len(err.(errors.MultiError))\n    err \u003d errors.Flatten(errors.Filter(err, datastore.ErrNoSuchEntity))\n    badErrs \u003d len(err.(errors.MultiError))\n  }\n  if allErrs \u003c len(keys) {\n    logging.Infof(ctx, \"Removed %d out of %d builds (%d errors, %d already gone)\",\n      len(keys)-(allErrs-badErrs), len(keys), badErrs, allErrs-badErrs)\n  }\n  return err\n\n?",
+      "revId": "ac9000abe7e2d87105ff97015f97eb751ce69c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e8d5e0_1fe0ac7f",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-11T22:06:42Z",
+      "side": 1,
+      "message": "ah, I didn\u0027t carefully realize that this is not all-or-nothing. 😞\nThanks for the snippet. done",
+      "parentUuid": "cadcba25_b803278b",
       "revId": "ac9000abe7e2d87105ff97015f97eb751ce69c17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac304707_40067f2c",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-11T22:06:42Z",
+      "side": 1,
+      "message": "no longer use errgroup",
+      "parentUuid": "c5bd81e6_bd90b27b",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 6
+      },
+      "revId": "ac9000abe7e2d87105ff97015f97eb751ce69c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b093dd07_718144da",
@@ -88,6 +147,24 @@
       "writtenOn": "2022-02-11T20:09:26Z",
       "side": 1,
       "message": "however, you could definitely farm deleteBuilds calls out to goroutines (to allow deleting multiple batches in parallel). You\u0027ll definitely want to limit the parallelism though.",
+      "revId": "ac9000abe7e2d87105ff97015f97eb751ce69c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48009843_1699d23e",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-11T22:06:42Z",
+      "side": 1,
+      "message": "done. PTAL",
+      "parentUuid": "b093dd07_718144da",
       "revId": "ac9000abe7e2d87105ff97015f97eb751ce69c17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
