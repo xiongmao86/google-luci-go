@@ -164,6 +164,30 @@
       },
       "revId": "8638b427b57f19d41a148638136bc371e004d1d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be6294e_adc8a5da",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-12T00:39:58Z",
+      "side": 1,
+      "message": "This cron is currently performing the 4 work for all of V1 and V2 builds. (4) is not necessary for the builds created via V2 APIs, but this cron needs to work for both V1 and V2 builds, until we drop support for V1 APIs.\n\ni.e., if we want to move this cron from pybb to gobb, the cron needs to cover both V1 and V2 builds, unless we split this cron into 2, like below\n- pybb.expire_builds(), which expires overly running V1 builds only.\n- gobb.expire_builds(), which expires overly running V2 builds only.",
+      "parentUuid": "058c9ad9_8feb9dcc",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 1
+      },
+      "revId": "8638b427b57f19d41a148638136bc371e004d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
