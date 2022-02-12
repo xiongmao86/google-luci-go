@@ -70,6 +70,30 @@
       },
       "revId": "5282763ba6656930815faf76800bb2c34786b132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32e7406_004f45e0",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-12T01:17:55Z",
+      "side": 1,
+      "message": "Oh derp, I missed the outer multi-runner in the outer function. Definitely not what you wanted 😄",
+      "parentUuid": "b033bf8e_c12f05c8",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "5282763ba6656930815faf76800bb2c34786b132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

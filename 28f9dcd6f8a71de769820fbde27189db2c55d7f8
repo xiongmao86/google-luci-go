@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "178837ef_e1419fcd",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-12T01:17:55Z",
+      "side": 1,
+      "message": "nit; I would move this to line 76 (just inside the WorkPool callback)",
+      "revId": "28f9dcd6f8a71de769820fbde27189db2c55d7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f2a5bf_56dd71d2",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-12T01:17:55Z",
+      "side": 1,
+      "message": "nit: I would consider changing `ch` to be `chan []*datastore.Key` and pushing full batches through it. This means that you\u0027d only have to context-switch goroutines every batchSize Keys instead of for each one.",
+      "revId": "28f9dcd6f8a71de769820fbde27189db2c55d7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
