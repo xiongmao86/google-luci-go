@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b91611aa_8e6bb538",
+        "filename": "buildbucket/cli/baserun.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-12T02:02:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fce7176_b71c963c",
+      "revId": "25c2dd33bb4c647c8755ce72fccec9b954a1a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ecae94c1_90e13e23",
         "filename": "buildbucket/cli/baserun.go",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2022-02-12T00:52:16Z",
       "side": 1,
       "message": "can we make this \u0027x-buildbucket-token\u0027? I guess \"x-build-token\" is fine, too, but an external observer wouldn\u0027t know it\u0027s related to buildbucket, probably.",
+      "revId": "25c2dd33bb4c647c8755ce72fccec9b954a1a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663dea57_17abf04b",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-12T02:02:05Z",
+      "side": 1,
+      "message": "I think we could, but it\u0027ll involve changes in bbagent and buildbucket as well. I can do this in a separate CL. WDYT?",
+      "parentUuid": "c398376d_ef490a77",
       "revId": "25c2dd33bb4c647c8755ce72fccec9b954a1a55e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
