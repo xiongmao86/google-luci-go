@@ -22,6 +22,30 @@
       },
       "revId": "efc1fe8df9f4c1d8d7ba177080bcedfec6215d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af5b353_dc21d73d",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-12T04:52:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcbbbf1f_a54ceeb2",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 79
+      },
+      "revId": "efc1fe8df9f4c1d8d7ba177080bcedfec6215d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
