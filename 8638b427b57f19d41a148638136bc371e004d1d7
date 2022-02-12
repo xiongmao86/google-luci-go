@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d13faff_3f966404",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-12T04:12:20Z",
+      "side": 1,
+      "message": "Previously, it was Limit(256), because I thought that 256 would be\n\n* large enough to cover # of usual amount of expiring builds.\nNot based on any technical reasons or evidence.\n\n* small enough such that the execution of the transaction is reasonably short.\nThis basically executes\n- 2 of range queries to scan expiring builds.\n- 1 transaction w/ 3 * # of expiring builds + 1, if I assume that adding a TQ task executes one datastore Put().\n\nIf Limit() was given a too big number, like 1k, the transaction could create a big transaction that runs 3k datastore.Put(), which sounds too heavy to me.\n\n-------------\nNow, it is configured w/ `batchSize \u003d 32` and `nWorkers \u003d 128`.\n- 2 of range queries to scan expiring builds.\n- N transactions, where N is # of expiring builds / batchSize.\n- Each transaction executes (when batch is full) 3 * batchSize + 1.\n\nThis is similar to previous, but each transaction is limited to 3 * batchSize.\nTherefore, the transaction will always be reasonably light, as it executes only 3 * 32 + 1 datastore.Put()s at most.\n\nMoreover, this executes each transaction in parallel. Why `nWorkers \u003d 128`? Each call of `expireBuilds()` requires 5 goroutines, including the outer goroutine and the nested works for TQ-ing and datastore.put().\n\n`128` workers are big enough to run at most 25 transactions at the worst case where datastore Put()s are much slower than datastore.Get(). Maybe, I need to make it smaller...to limit # of transactions in parallel.\n\nIn short, a mix of some random numbers, but I\u0027d like to *avoid*\n- A too big transaction that executes a big number of datastore.Put()\n- To small throughput by limiting # of transactionss in parallel to be too small.\n\nI actually need to run benchmarks, if I want to find more realistic numbers, though. Please feel free to propose other numbers.",
+      "parentUuid": "0e2c4274_165c2231",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 11
+      },
+      "revId": "8638b427b57f19d41a148638136bc371e004d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0154d37e_38c9a069",
