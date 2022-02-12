@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fce7176_b71c963c",
+        "filename": "buildbucket/cli/baserun.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-12T00:52:16Z",
+      "side": 1,
+      "message": "since you\u0027re pulling this from lucictx here, can you stash the token as well so we don\u0027t need the lucictx call in batch?",
+      "revId": "25c2dd33bb4c647c8755ce72fccec9b954a1a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecae94c1_90e13e23",
+        "filename": "buildbucket/cli/baserun.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-12T00:52:16Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "25c2dd33bb4c647c8755ce72fccec9b954a1a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c398376d_ef490a77",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-12T00:52:16Z",
+      "side": 1,
+      "message": "can we make this \u0027x-buildbucket-token\u0027? I guess \"x-build-token\" is fine, too, but an external observer wouldn\u0027t know it\u0027s related to buildbucket, probably.",
+      "revId": "25c2dd33bb4c647c8755ce72fccec9b954a1a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
