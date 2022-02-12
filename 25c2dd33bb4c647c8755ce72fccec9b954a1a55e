@@ -86,6 +86,24 @@
       "parentUuid": "c398376d_ef490a77",
       "revId": "25c2dd33bb4c647c8755ce72fccec9b954a1a55e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13cd9362_19fb847e",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-12T02:18:25Z",
+      "side": 1,
+      "message": "I mean, we can just pick the new one here, right? Nothing on the server side is responding to this in Batch yet.",
+      "parentUuid": "663dea57_17abf04b",
+      "revId": "25c2dd33bb4c647c8755ce72fccec9b954a1a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
