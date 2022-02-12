@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63817b57_13e2b667",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-12T00:33:41Z",
+      "side": 1,
+      "message": "Inequality filters are limited to at most one property.\n(cannot have it for __key__ and status_v2 together in the same query)\n\nhttps://cloud.google.com/appengine/docs/standard/go111/datastore/query-restrictions#inequality_filters_are_limited_to_at_most_one_property",
+      "parentUuid": "0154d37e_38c9a069",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "8638b427b57f19d41a148638136bc371e004d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "198cb888_ee2191b0",
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "I think that would be fine? IIUC, you want to move the cron so the v2 build metrics can have all the data, right?",
       "parentUuid": "e0a9bb9c_ada8704b",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 1
+      },
+      "revId": "8638b427b57f19d41a148638136bc371e004d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058c9ad9_8feb9dcc",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-12T00:33:41Z",
+      "side": 1,
+      "message": "Yes, I want to move the cron for the metric, but the cron is responsible for all of the following\n1) update builds w/ infra-failure if run over \u003e 2.\n2) report the build event to tsmon\n3) enqueue tasks for pubsub, bqexport, finalizing invocation\n4) clear the lease\n\nIf default-go doesn\u0027t do all, but only (1), (2), and (3), who\u0027s gonna do (4)?",
+      "parentUuid": "c67ea0de_91a5cfa9",
       "range": {
         "startLine": 345,
         "startChar": 0,
