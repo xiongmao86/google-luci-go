@@ -22,6 +22,30 @@
       },
       "revId": "5282763ba6656930815faf76800bb2c34786b132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70764670_48c80d6c",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-12T00:47:27Z",
+      "side": 1,
+      "message": "I think you want to invert this\n\n```\nvar qerr error\ndelErrs :\u003d mr.RunMulti(func(workC chan\u003c-func() error) {\n  bks :\u003d make([]*datastore.Key, 0, bufSize)\n  qerr \u003d ds.RunBatch(ctx, int32(bufSize), q, func(k *datastore.Key) error {\n    bks \u003d append(bks, k)\n    if len(bks) \u003d\u003d bufSize {\n       workC \u003c- func() error { return deleteBuilds(ctx, bks) }\n       bks \u003d make([]*datastore.Key, 0, bufSize)\n    }\n  })\n})\n// check qerr to see if the query broke\n// check delErrs to see if any deleteBuilds broke\n```",
+      "parentUuid": "5e4b6d3a_78df0eb6",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "5282763ba6656930815faf76800bb2c34786b132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
