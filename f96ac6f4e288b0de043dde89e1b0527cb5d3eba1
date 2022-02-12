@@ -52,6 +52,24 @@
       "parentUuid": "0f58149c_4052dd7b",
       "revId": "f96ac6f4e288b0de043dde89e1b0527cb5d3eba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f805a51_ecd83d06",
+        "filename": "buildbucket/appengine/internal/cancel/cancel_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-12T01:36:25Z",
+      "side": 1,
+      "message": "Set CanceledBy to \"buildbucket\" if there\u0027s not a CurrentIdentity",
+      "parentUuid": "412c8ad8_819ba76a",
+      "revId": "f96ac6f4e288b0de043dde89e1b0527cb5d3eba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
