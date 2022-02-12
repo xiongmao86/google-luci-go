@@ -46,6 +46,30 @@
       },
       "revId": "5282763ba6656930815faf76800bb2c34786b132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b033bf8e_c12f05c8",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-12T01:02:24Z",
+      "side": 1,
+      "message": "If the outer generator directly executes ds.RunBatch(), there is no reason to use RunMulti(). It\u0027s effectively same as\n\n```\nWorkPool(4, func(workC ...) {\n  qerr :\u003d ds.RunBatch(..., func(k *datastore.Key) error {\n    ...\n    if len(bks) \u003d\u003d bufSize {\n      workC \u003c- func() error { return deleteBuilds(ctx, bks) }\n    }\n  }\n}\n```\n\nAfter a few tries w/ different approaches, I decided to use a channel. PTAL. qerr also works, though.",
+      "parentUuid": "70764670_48c80d6c",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "5282763ba6656930815faf76800bb2c34786b132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
