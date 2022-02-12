@@ -46,6 +46,30 @@
       },
       "revId": "9b9ea5d316008475735bacaeb1d2ebd40ff10a0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cee98e8_e578af05",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-12T00:20:19Z",
+      "side": 1,
+      "message": "Oh yrah that\u0027s actually the key for the update token: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/common.go;l\u003d63;drc\u003dd7ffe7d632781dd9c41fd0899e6a61beba5e6c9e\n\nAnd I assume it\u0027s fine for now since the schedule_build_token is actually the same as the update token.",
+      "parentUuid": "b92094e2_c93db0c2",
+      "range": {
+        "startLine": 98,
+        "startChar": 57,
+        "endLine": 98,
+        "endChar": 68
+      },
+      "revId": "9b9ea5d316008475735bacaeb1d2ebd40ff10a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
