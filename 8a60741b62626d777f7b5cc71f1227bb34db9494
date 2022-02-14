@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4a9e02_7ad2b104",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-02-14T22:47:40Z",
+      "side": 1,
+      "message": "We could also separate Debit and Credit, since Credit has simpler semantics (e.g. no need to compute replenishment), but I figured it would be pointless to split the functions just to optimize Credit, since Debit is the one that needs to be fast. Debit already supported negative debits, so I just swapped the signs, renamed, and updated some comments.",
+      "revId": "8a60741b62626d777f7b5cc71f1227bb34db9494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
