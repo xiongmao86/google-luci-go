@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16413cfe_568fb939",
+        "filename": "luci_notify/frontend/app.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-14T03:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d949865c_0c6d069b",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 14
+      },
+      "revId": "0c4ee6d7c6207a79d58d579e7bc8c6f820db3b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f62b0cae_3933fdff",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-11T01:55:33Z",
       "side": 1,
       "message": "these (and other configuration) are usually passed via command line flags, e.g. https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/milo/frontend/appengine/app.yaml#83",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "0c4ee6d7c6207a79d58d579e7bc8c6f820db3b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340cb801_bce8d043",
+        "filename": "luci_notify/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-14T03:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f62b0cae_3933fdff",
       "range": {
         "startLine": 90,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d31a3c_a3ea46be",
+        "filename": "luci_notify/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-14T03:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "527e9031_35ea87de",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "revId": "0c4ee6d7c6207a79d58d579e7bc8c6f820db3b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a039028f_ff662dd9",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-02-11T01:55:33Z",
       "side": 1,
       "message": "tq.NewModuleFromFlags already installs the handler",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 47
+      },
+      "revId": "0c4ee6d7c6207a79d58d579e7bc8c6f820db3b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "382b3d70_e36d2da3",
+        "filename": "luci_notify/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-14T03:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a039028f_ff662dd9",
       "range": {
         "startLine": 123,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ba66c2_e5d038d3",
+        "filename": "luci_notify/notify/notify.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-14T03:18:05Z",
+      "side": 1,
+      "message": "My bad, came back to this CL after a while not working on it, forgot I was part-way through migrating to `server/tq`. Done.",
+      "parentUuid": "29e7e242_cc42f0e9",
+      "range": {
+        "startLine": 501,
+        "startChar": 5,
+        "endLine": 501,
+        "endChar": 63
+      },
+      "revId": "0c4ee6d7c6207a79d58d579e7bc8c6f820db3b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3505d32c_cf8a2813",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-02-11T01:55:33Z",
       "side": 1,
       "message": "this can be removed, it is default: https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20220210070211-e4bed955ea9f/server/mailer#ModuleOptions",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 71
+      },
+      "revId": "0c4ee6d7c6207a79d58d579e7bc8c6f820db3b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "594a836c_1cda0289",
+        "filename": "luci_notify/notify/notify.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-14T03:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3505d32c_cf8a2813",
       "range": {
         "startLine": 526,
         "startChar": 0,
