@@ -22,6 +22,30 @@
       },
       "revId": "a4969d622e54b259894bb92340ad324da66ef7ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44bfde81_03c1b503",
+        "filename": "buildbucket/appengine/frontend/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-14T23:18:15Z",
+      "side": 1,
+      "message": "They are still being served by `backend`\n(L16 and L21)\n\nThe ID restriction is only enforced by luci-go.\nI will update these metric paths, in the CL where the Go-port is added, like https://crrev.com/c/3449847",
+      "parentUuid": "f3403d54_1eaf8654",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 47
+      },
+      "revId": "a4969d622e54b259894bb92340ad324da66ef7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
