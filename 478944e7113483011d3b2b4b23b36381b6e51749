@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "573c0435_eff22a6e",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-14T14:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "918cd45b_0451cda9",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 86
+      },
+      "revId": "478944e7113483011d3b2b4b23b36381b6e51749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e23c17bf_0e8c7ec4",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-10T19:09:38Z",
       "side": 1,
       "message": "some Project may even have empty Verifier defined (for those who just want to use CQ to land change without doing any verification). Therefore, better use Getter here to handle nil pointer. \n\n`in.ConfigGroup.Content.GetVerfiers().GetTryjob().GetRetryConfig()`\n\nSame for L249",
+      "range": {
+        "startLine": 227,
+        "startChar": 15,
+        "endLine": 227,
+        "endChar": 66
+      },
+      "revId": "478944e7113483011d3b2b4b23b36381b6e51749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b756317_ec9915ad",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-14T14:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e23c17bf_0e8c7ec4",
       "range": {
         "startLine": 227,
         "startChar": 15,
