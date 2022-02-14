@@ -16,6 +16,52 @@
       "message": "This is readier for a review. PTAL.",
       "revId": "05fa88bda674672f64814c86f73ae438a750b0e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4d3f09_0a09c85a",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-14T19:42:54Z",
+      "side": 1,
+      "message": "I feel this piece of code is a bit hard to read. I\u0027d suggest you to use another slice to store all the builds that needs to update.",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 4
+      },
+      "revId": "05fa88bda674672f64814c86f73ae438a750b0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dffb9970_0e7a3f6a",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-14T19:42:54Z",
+      "side": 1,
+      "message": "Curious: how do you decide these numbers?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 21
+      },
+      "revId": "05fa88bda674672f64814c86f73ae438a750b0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

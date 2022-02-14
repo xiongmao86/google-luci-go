@@ -260,6 +260,30 @@
       },
       "revId": "8638b427b57f19d41a148638136bc371e004d1d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d01d05_63cd488d",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-14T19:42:54Z",
+      "side": 1,
+      "message": "Thanks for the explanation. If we have an easy way to decide if a build is v1 or v2, maybe we could do the split. Otherwise this change LGTM.",
+      "parentUuid": "7be6294e_adc8a5da",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 1
+      },
+      "revId": "8638b427b57f19d41a148638136bc371e004d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
