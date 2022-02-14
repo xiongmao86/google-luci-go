@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d560d9_763235a2",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-14T18:48:17Z",
+      "side": 1,
+      "message": "will do in a separate CL.",
+      "parentUuid": "0d7aaabd_6b8ff8ec",
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67a80350_ef3e1946",
@@ -196,6 +214,30 @@
       "side": 1,
       "message": "\u003e It\u0027s actually that  verify  is purely doing verification w/o performing external communication. That\u0027s why it doesn\u0027t return an error, and doesn\u0027t take ctx as input.\n\nsure, you can model it that way. I guess it\u0027s just the current naming isn\u0027t intuitive to me that it works that way.\n\n\nI would suggest following renaming\n\nrunCLVerifier -\u003e clInfo\nnewRunCLVerifier -\u003e evaluateCLInfo\nverify -\u003e canCreateRun (maybe?)\n\nI would also put `mode` into clinfo since it should be a property of clinfo.",
       "parentUuid": "3dc12b58_c431d430",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 3
+      },
+      "revId": "41d637117dfa896e2e994e0c623a60799fd0218a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1d6cf4_9b2b5546",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-14T18:48:17Z",
+      "side": 1,
+      "message": "done w/ slight modifications. PTAL",
+      "parentUuid": "6f3b5fa2_391a4a31",
       "range": {
         "startLine": 121,
         "startChar": 0,

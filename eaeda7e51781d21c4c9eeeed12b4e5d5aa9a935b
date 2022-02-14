@@ -22,6 +22,30 @@
       },
       "revId": "eaeda7e51781d21c4c9eeeed12b4e5d5aa9a935b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9fcb47f_8cc2677e",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-14T18:48:17Z",
+      "side": 1,
+      "message": "This is what\u0027s being called, when a service calls auth.IsMember()\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/auth/state.go;l\u003d144-146?q\u003dauth.ismember\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2F\n\nI assume that it\u0027s cheap enough.",
+      "parentUuid": "90e496da_e2fccb88",
+      "range": {
+        "startLine": 123,
+        "startChar": 26,
+        "endLine": 123,
+        "endChar": 50
+      },
+      "revId": "eaeda7e51781d21c4c9eeeed12b4e5d5aa9a935b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
