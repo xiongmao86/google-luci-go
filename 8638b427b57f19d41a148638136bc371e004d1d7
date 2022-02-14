@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50bffbc4_6577eeba",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-14T20:08:19Z",
+      "side": 1,
+      "message": "Here, I explained the reasons for the numbers. I changed nWorkers to be 32.",
+      "parentUuid": "3d13faff_3f966404",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 11
+      },
+      "revId": "8638b427b57f19d41a148638136bc371e004d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0154d37e_38c9a069",
@@ -276,6 +300,30 @@
       "side": 1,
       "message": "Thanks for the explanation. If we have an easy way to decide if a build is v1 or v2, maybe we could do the split. Otherwise this change LGTM.",
       "parentUuid": "7be6294e_adc8a5da",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 1
+      },
+      "revId": "8638b427b57f19d41a148638136bc371e004d1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f2f5aa_ac66f806",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-14T20:08:19Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "91d01d05_63cd488d",
       "range": {
         "startLine": 345,
         "startChar": 0,

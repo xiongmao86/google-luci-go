@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c306392e_949f278e",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-14T20:08:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e4d3f09_0a09c85a",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 4
+      },
+      "revId": "05fa88bda674672f64814c86f73ae438a750b0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dffb9970_0e7a3f6a",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-14T19:42:54Z",
       "side": 1,
       "message": "Curious: how do you decide these numbers?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 21
+      },
+      "revId": "05fa88bda674672f64814c86f73ae438a750b0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3703cef7_f01cc921",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-14T20:08:19Z",
+      "side": 1,
+      "message": "I left a comment in one of your other comments to explain about these numbers.",
+      "parentUuid": "dffb9970_0e7a3f6a",
       "range": {
         "startLine": 101,
         "startChar": 0,
