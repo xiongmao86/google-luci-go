@@ -104,6 +104,24 @@
       "parentUuid": "663dea57_17abf04b",
       "revId": "25c2dd33bb4c647c8755ce72fccec9b954a1a55e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "921406f2_c736062e",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-14T20:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13cd9362_19fb847e",
+      "revId": "25c2dd33bb4c647c8755ce72fccec9b954a1a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
