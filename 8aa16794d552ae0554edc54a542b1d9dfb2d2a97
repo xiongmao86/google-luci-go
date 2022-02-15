@@ -16,6 +16,115 @@
       "message": "PTAL at DisableReuse field.",
       "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706f62ae_0d1c007b",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-15T22:36:12Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 95,
+        "startChar": 37,
+        "endLine": 95,
+        "endChar": 48
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e63fec5_77024282",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-15T22:36:12Z",
+      "side": 1,
+      "message": "Optionally, in general we could capitalize names that correspond to particular structs and messages, like Tryjob and Definition.",
+      "range": {
+        "startLine": 207,
+        "startChar": 28,
+        "endLine": 207,
+        "endChar": 44
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd0f6f3_c857020a",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-15T22:36:12Z",
+      "side": 1,
+      "message": "extra `",
+      "range": {
+        "startLine": 232,
+        "startChar": 22,
+        "endLine": 232,
+        "endChar": 23
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38dd4ee_0576088f",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-15T22:36:12Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 233,
+        "startChar": 3,
+        "endLine": 233,
+        "endChar": 12
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e483046_a37d1604",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-15T22:36:12Z",
+      "side": 1,
+      "message": "Yeah, I think the whole point of the name of the option disable_reuse was to avoid tying this to \"presubmit\"",
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
