@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d74a062_a88a384a",
+        "filename": "common/sync/dispatcher/channel_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-15T22:13:40Z",
+      "side": 1,
+      "message": "(note that `So(numBatches, ShouldBeBetween, 15, 25)` works)",
+      "parentUuid": "190ca069_9dc734af",
+      "range": {
+        "startLine": 698,
+        "startChar": 8,
+        "endLine": 698,
+        "endChar": 9
+      },
+      "revId": "bbdd6b0140b62de7886822725456d457a6f19385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bc8f083_8e599de2",
         "filename": "common/sync/dispatcher/channel_test.go",
         "patchSetId": 2
