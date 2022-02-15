@@ -115,7 +115,17 @@ func evaluateRunCL(ctx context.Context, cg *prjcfg.ConfigGroup, cl *run.RunCL, m
 	if info.owner, err = cl.Detail.OwnerIdentity(); err != nil {
 		return info, errors.Annotate(err, "CL owner identity").Err()
 	}
-	if info.isApproved, err = cl.Detail.IsSubmittable(); err != nil {
+
+	// Use the latest snapshot of the CL entity for the approved status.
+	fresh, err := cl.ExternalID.Load(ctx)
+	switch {
+	case err != nil:
+		return info, errors.Annotate(err, "fetching the latest CL entity").Err()
+	case fresh == nil:
+		// The CL entity no longer exists?
+		return info, errors.New("FIXME bug in CV; CL entity is nil")
+	}
+	if info.isApproved, err = fresh.Snapshot.IsSubmittable(); err != nil {
 		return info, errors.Annotate(err, "checking if CL is submittable").Err()
 	}
 
