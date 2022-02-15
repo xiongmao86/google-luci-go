@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4f242d9_0da4eaf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-15T19:54:58Z",
+      "side": 1,
+      "message": "I highly doubt if anyone is using the metric. That said, I can see that pybb still reports data into the metric once in a while. The last occurrence was 6 hrs ago.\nhttps://screenshot.googleplex.com/7JCwnsSCGWjEZxz\n\nThis cron not only reports metrics, but also sends pubsub for expired leases.\n\nIf we assume that nobody cares about expired leases, then we should stop sending pubsub messages and reporting metrics.\nIf we assume that somebody cares about expired leases, then we should continue sending pubsub and reporting metrics?\n\nWDYT?",
+      "parentUuid": "001a815f_b4e26e10",
+      "revId": "95eb1896e234de54798a3dabc488c93b5477dc05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53976c42_ab6a09cb",
         "filename": "buildbucket/appengine/internal/metrics/build_events.go",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-15T19:43:23Z",
       "side": 1,
       "message": "Do we really need this in v2 metrics?",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "95eb1896e234de54798a3dabc488c93b5477dc05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3bcde87_aaa403da",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-15T19:54:58Z",
+      "side": 1,
+      "message": "This is a V1 metric, and this CL adds `ExpiredLeaseReset` in v1.go.\n\nIf we dont want to port this V1 metric from pybb to gobb, then we need to announce that the metric will no longer be reported after a rollout w/ this change.",
+      "parentUuid": "53976c42_ab6a09cb",
       "range": {
         "startLine": 101,
         "startChar": 5,
