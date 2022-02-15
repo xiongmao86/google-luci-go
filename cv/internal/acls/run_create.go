@@ -109,13 +109,25 @@ func evaluateRunCL(ctx context.Context, cg *prjcfg.ConfigGroup, cl *run.RunCL, m
 	var info clInfo
 	var err error
 
+	// ensure that the evaluation is performed over
+	// the latest snapshot of the Gerrit CL.
+	fresh, err := cl.ExternalID.Load(ctx)
+	switch {
+	case err != nil:
+		return info, errors.Annotate(err, "fetching the latest CL entity").Err()
+	case fresh == nil:
+		// The CL entity no longer exists?
+		return info, errors.New("FIXME bug in CV; CL entity is nil")
+	case fresh.Snapshot == nil:
+		return info, errors.New("CL entity w/ nil snapshot")
+	}
 	if info.triggerer, err = identity.MakeIdentity("user:" + cl.Trigger.Email); err != nil {
 		return info, errors.Annotate(err, "triggerer %q", cl.Trigger.Email).Err()
 	}
-	if info.owner, err = cl.Detail.OwnerIdentity(); err != nil {
+	if info.owner, err = fresh.Snapshot.OwnerIdentity(); err != nil {
 		return info, errors.Annotate(err, "CL owner identity").Err()
 	}
-	if info.isApproved, err = cl.Detail.IsSubmittable(); err != nil {
+	if info.isApproved, err = fresh.Snapshot.IsSubmittable(); err != nil {
 		return info, errors.Annotate(err, "checking if CL is submittable").Err()
 	}
 

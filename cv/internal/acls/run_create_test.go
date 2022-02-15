@@ -79,7 +79,7 @@ func TestCheckRunCLs(t *testing.T) {
 		rid := common.MakeRunID(lProject, ct.Clock.Now(), 1, []byte("deadbeef"))
 		addRunCL := func(trigger, owner string) *run.RunCL {
 			id := len(rCLs) + 1
-			rCLs = append(rCLs, &run.RunCL{
+			rCL := &run.RunCL{
 				ID:         common.CLID(id),
 				Run:        datastore.MakeKey(ctx, run.RunKind, string(rid)),
 				ExternalID: changelist.MustGobID(gerritHost, int64(id)),
@@ -96,22 +96,33 @@ func TestCheckRunCLs(t *testing.T) {
 					},
 				},
 				Trigger: &run.Trigger{Email: trigger},
-			})
-			return rCLs[len(rCLs)-1]
+			}
+			rCL.ExternalID.MustCreateIfNotExists(ctx)
+			cl, err := rCL.ExternalID.Load(ctx)
+			So(err, ShouldBeNil)
+			cl.Snapshot = rCL.Detail
+			So(datastore.Put(ctx, cl), ShouldBeNil)
+
+			rCLs = append(rCLs, rCL)
+			return rCL
 		}
 		mustOK := func(m run.Mode) {
 			res, err := CheckRunCreate(ctx, &cg, rCLs, m)
 			So(err, ShouldBeNil)
 			So(res.OK(), ShouldBeTrue)
 		}
-		mustFailWith := func(m run.Mode, cl *run.RunCL, format string, args ...interface{}) {
+		mustFailWith := func(m run.Mode, rcl *run.RunCL, format string, args ...interface{}) {
 			res, err := CheckRunCreate(ctx, &cg, rCLs, m)
 			So(err, ShouldBeNil)
 			So(res.OK(), ShouldBeFalse)
-			So(res.Failure(cl), ShouldContainSubstring, fmt.Sprintf(format, args...))
+			So(res.Failure(rcl), ShouldContainSubstring, fmt.Sprintf(format, args...))
 		}
-		approveCL := func(cl *run.RunCL) {
-			cl.Detail.GetGerrit().GetInfo().Submittable = true
+		approveCL := func(rcl *run.RunCL) {
+			cl, err := rcl.ExternalID.Load(ctx)
+			So(err, ShouldBeNil)
+			cl.Snapshot.GetGerrit().GetInfo().Submittable = true
+			So(datastore.Put(ctx, cl), ShouldBeNil)
+			rcl.Detail.GetGerrit().GetInfo().Submittable = true
 		}
 		setAllowOwner := func(action cfgpb.Verifiers_GerritCQAbility_CQAction) {
 			cg.Content.Verifiers.GerritCqAbility.AllowOwnerIfSubmittable = action
@@ -122,52 +133,52 @@ func TestCheckRunCLs(t *testing.T) {
 
 			Convey("triggerer == owner", func() {
 				owner := "o@example.org"
-				cl := addRunCL(owner, owner)
+				rcl := addRunCL(owner, owner)
 
 				Convey("triggerer is a committer", func() {
 					addCommitter(owner)
 
 					// Should succeed w/ approval.
-					mustFailWith(m, cl, noLGTM)
-					approveCL(cl)
+					mustFailWith(m, rcl, noLGTM)
+					approveCL(rcl)
 					mustOK(m)
 				})
 				Convey("triggerer is a dry-runner", func() {
 					addDryRunner(owner)
 
 					// Dry-runner can trigger a full-run for own CL w/ approval.
-					mustFailWith(m, cl, noLGTM)
-					approveCL(cl)
+					mustFailWith(m, rcl, noLGTM)
+					approveCL(rcl)
 					mustOK(m)
 				})
 				Convey("triggerer is neither dry-runner nor committer", func() {
 					Convey("CL approved", func() {
 						// Should fail, even if it was approved.
-						approveCL(cl)
-						mustFailWith(m, cl, "%q is not a committer", "user:"+owner)
+						approveCL(rcl)
+						mustFailWith(m, rcl, "%q is not a committer", "user:"+owner)
 						// unless AllowOwnerIfSubmittable == COMMIT
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
 						mustOK(m)
 					})
 					Convey("CL not approved", func() {
 						// Should fail always.
-						mustFailWith(m, cl, "%q is not a committer", "user:"+owner)
+						mustFailWith(m, rcl, "%q is not a committer", "user:"+owner)
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
-						mustFailWith(m, cl, noLGTM)
+						mustFailWith(m, rcl, noLGTM)
 					})
 				})
 			})
 
 			Convey("triggerer != owner", func() {
 				owner, triggerer := "o@exmaple.org", "t@example.org"
-				cl := addRunCL(triggerer, owner)
+				rcl := addRunCL(triggerer, owner)
 
 				Convey("triggerer is a committer", func() {
 					addCommitter(triggerer)
 
 					// Should succeed w/ approval.
-					mustFailWith(m, cl, noLGTM)
-					approveCL(cl)
+					mustFailWith(m, rcl, noLGTM)
+					approveCL(rcl)
 					mustOK(m)
 				})
 				Convey("triggerer is a dry-runner", func() {
@@ -175,20 +186,20 @@ func TestCheckRunCLs(t *testing.T) {
 
 					// Dry-runner cannot trigger a full-run for someone else' CL,
 					// w/ or w/o approval.
-					mustFailWith(m, cl, "neither the CL owner nor a committer")
-					approveCL(cl)
-					mustFailWith(m, cl, "neither the CL owner nor a committer")
+					mustFailWith(m, rcl, "neither the CL owner nor a committer")
+					approveCL(rcl)
+					mustFailWith(m, rcl, "neither the CL owner nor a committer")
 
 					// AllowOwnerIfSubmittable doesn't change the decision, either.
 					setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
-					mustFailWith(m, cl, "neither the CL owner nor a committer")
+					mustFailWith(m, rcl, "neither the CL owner nor a committer")
 				})
 				Convey("triggerer is neither dry-runner nor committer", func() {
 					// Should fail always.
-					mustFailWith(m, cl, "neither the CL owner nor a committer")
-					approveCL(cl)
+					mustFailWith(m, rcl, "neither the CL owner nor a committer")
+					approveCL(rcl)
 					setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
-					mustFailWith(m, cl, "neither the CL owner nor a committer")
+					mustFailWith(m, rcl, "neither the CL owner nor a committer")
 				})
 			})
 		})
@@ -198,7 +209,7 @@ func TestCheckRunCLs(t *testing.T) {
 
 			Convey("triggerer == owner", func() {
 				owner := "o@example.org"
-				cl := addRunCL(owner, owner)
+				rcl := addRunCL(owner, owner)
 
 				Convey("triggerer is a committer", func() {
 					// Committers can trigger a dry-run for someone else' CL
@@ -214,8 +225,8 @@ func TestCheckRunCLs(t *testing.T) {
 				Convey("triggerer is neither dry-runner nor committer", func() {
 					Convey("CL approved", func() {
 						// Should fail, even if it was approved.
-						approveCL(cl)
-						mustFailWith(m, cl, "%q is not a dry-runner", "user:"+owner)
+						approveCL(rcl)
+						mustFailWith(m, rcl, "%q is not a dry-runner", "user:"+owner)
 						// Unless AllowOwnerIfSubmittable == DRY_RUN
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_DRY_RUN)
 						mustOK(m)
@@ -225,72 +236,111 @@ func TestCheckRunCLs(t *testing.T) {
 					})
 					Convey("CL not approved", func() {
 						// Should fail always.
-						mustFailWith(m, cl, "%q is not a dry-runner", "user:"+owner)
+						mustFailWith(m, rcl, "%q is not a dry-runner", "user:"+owner)
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
-						mustFailWith(m, cl, noLGTM)
+						mustFailWith(m, rcl, noLGTM)
 					})
 				})
 			})
 
 			Convey("triggerer != owner", func() {
 				owner, triggerer := "o@exmaple.org", "t@example.org"
-				cl := addRunCL(triggerer, owner)
+				rcl := addRunCL(triggerer, owner)
 
 				Convey("triggerer is a committer", func() {
 					addCommitter(triggerer)
 
 					// Should suceed w/ or w/o approval.
 					mustOK(m)
-					approveCL(cl)
+					approveCL(rcl)
 					mustOK(m)
 				})
 				Convey("triggerer is a dry-runner", func() {
 					addDryRunner(triggerer)
 
 					// Only committers can trigger a dry-run for someone else' CL.
-					mustFailWith(m, cl, "neither the CL owner nor a committer")
-					approveCL(cl)
-					mustFailWith(m, cl, "neither the CL owner nor a committer")
+					mustFailWith(m, rcl, "neither the CL owner nor a committer")
+					approveCL(rcl)
+					mustFailWith(m, rcl, "neither the CL owner nor a committer")
 					// AllowOwnerIfSubmittable doesn't change the decision, either.
 					setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
-					mustFailWith(m, cl, "neither the CL owner nor a committer")
+					mustFailWith(m, rcl, "neither the CL owner nor a committer")
 					setAllowOwner(cfgpb.Verifiers_GerritCQAbility_DRY_RUN)
-					mustFailWith(m, cl, "neither the CL owner nor a committer")
+					mustFailWith(m, rcl, "neither the CL owner nor a committer")
 				})
 				Convey("triggerer is neither dry-runner nor committer", func() {
 					// Only committers can trigger a dry-run for someone else' CL.
-					mustFailWith(m, cl, "neither the CL owner nor a committer")
-					approveCL(cl)
-					mustFailWith(m, cl, "neither the CL owner nor a committer")
+					mustFailWith(m, rcl, "neither the CL owner nor a committer")
+					approveCL(rcl)
+					mustFailWith(m, rcl, "neither the CL owner nor a committer")
 					// AllowOwnerIfSubmittable doesn't change the decision, either.
 					setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
-					mustFailWith(m, cl, "neither the CL owner nor a committer")
+					mustFailWith(m, rcl, "neither the CL owner nor a committer")
 					setAllowOwner(cfgpb.Verifiers_GerritCQAbility_DRY_RUN)
-					mustFailWith(m, cl, "neither the CL owner nor a committer")
+					mustFailWith(m, rcl, "neither the CL owner nor a committer")
 				})
 			})
 		})
 
 		Convey("multiple CLs", func() {
 			owner := "o@example.org"
-			cl1 := addRunCL(owner, owner)
-			cl2 := addRunCL(owner, owner)
+			rcl1 := addRunCL(owner, owner)
+			rcl2 := addRunCL(owner, owner)
 			setAllowOwner(cfgpb.Verifiers_GerritCQAbility_DRY_RUN)
 			m := run.DryRun
 
 			Convey("all CLs passed", func() {
-				approveCL(cl1)
-				approveCL(cl2)
+				approveCL(rcl1)
+				approveCL(rcl2)
 				mustOK(m)
 			})
 			Convey("all CLs failed", func() {
-				mustFailWith(m, cl1, noLGTM)
-				mustFailWith(m, cl2, noLGTM)
+				mustFailWith(m, rcl1, noLGTM)
+				mustFailWith(m, rcl2, noLGTM)
 			})
 			Convey("Some CLs failed", func() {
-				approveCL(cl1)
-				mustFailWith(m, cl1, "CV cannot continue this run due to errors on the other CL(s)")
-				mustFailWith(m, cl2, noLGTM)
+				approveCL(rcl1)
+				mustFailWith(m, rcl1, "CV cannot continue this run due to errors on the other CL(s)")
+				mustFailWith(m, rcl2, noLGTM)
+			})
+		})
+
+		Convey("uses the latest Snapshot", func() {
+			// These are the scenarios where the Snapshot
+			// in the RunCL is stale.
+			m := run.DryRun
+			owner := "o@example.org"
+			setAllowOwner(cfgpb.Verifiers_GerritCQAbility_DRY_RUN)
+			rcl := addRunCL(owner, owner)
+
+			Convey("LGTM was removed after RunCL creation", func() {
+				// The CL was approved at the time of the RunCL creation.
+				approveCL(rcl)
+				// and then the reviewer removed LGTM.
+				cl, err := rcl.ExternalID.Load(ctx)
+				So(err, ShouldBeNil)
+				cl.Snapshot.GetGerrit().GetInfo().Submittable = false
+				So(datastore.Put(ctx, cl), ShouldBeNil)
+				// Now, the cached Snapshot in the RunCL is stale, and
+				// it is still makred as LGTMed.
+				So(rcl.Detail.GetGerrit().GetInfo().Submittable, ShouldBeTrue)
+
+				// CheckRunCreate() should fail w/ LGTM, because it refreshes
+				// the CL entity w/ the latest copy.
+				mustFailWith(m, rcl, noLGTM)
+			})
+
+			Convey("LGTMed after RunCL creation", func() {
+				// The cached Snapshot claims that it hasn't been approved.
+				So(rcl.Detail.GetGerrit().GetInfo().Submittable, ShouldBeFalse)
+				// and then the Gerrit CL got approved.
+				cl, err := rcl.ExternalID.Load(ctx)
+				So(err, ShouldBeNil)
+				cl.Snapshot.GetGerrit().GetInfo().Submittable = true
+				So(datastore.Put(ctx, cl), ShouldBeNil)
+
+				// CheckRunCreate() should succeed.
+				mustOK(m)
 			})
 		})
 	})
