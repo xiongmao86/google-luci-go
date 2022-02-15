@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc77bede_f58b8267",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-15T01:51:55Z",
+      "side": 1,
+      "message": "This returns true only for internal, unknown, and unavailable.\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/d48bc284690e/grpc/grpcutil/errors.go#216\n\nshouldn\u0027t we also treat `codes.DeadlineExceeded` as a transient error?",
+      "range": {
+        "startLine": 208,
+        "startChar": 7,
+        "endLine": 208,
+        "endChar": 37
+      },
+      "revId": "ce0ab1f680aad3ce2a65ea57cf1f1b7668836242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec0eb895_544bc97b",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 1
