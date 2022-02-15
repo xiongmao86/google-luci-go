@@ -149,8 +149,92 @@ func TimeoutExpiredBuilds(ctx context.Context) error {
 	})
 }
 
+func resetLeases(ctx context.Context, bs []*model.Build, mr parallel.MultiRunner) error {
+	nOrig := len(bs)
+	if nOrig == 0 {
+		return nil
+	}
+
+	toReset := make([]*model.Build, 0, len(bs))
+	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		if err := datastore.Get(ctx, bs); err != nil {
+			return err
+		}
+
+		now := clock.Now(ctx)
+		for _, b := range bs {
+			if b.IsLeased == false || b.LeaseExpirationDate.After(now) {
+				continue
+			}
+			protoutil.SetStatus(now, b.Proto, pb.Status_SCHEDULED)
+			b.ClearLease()
+			toReset = append(toReset, b)
+		}
+
+		if len(toReset) == 0 {
+			return nil
+		}
+		return mr.RunMulti(func(workC chan<- func() error) {
+			for _, b := range toReset {
+				b := b
+				workC <- func() error { return notify.NotifyPubSub(ctx, b) }
+			}
+			workC <- func() error { return datastore.Put(ctx, toReset) }
+		})
+	}, nil)
+
+	switch {
+	case err != nil:
+	case len(bs) == 0:
+		logging.Infof(
+			ctx, "Skipped resetting %d leased builds, because they were no longer in lease.",
+			nOrig)
+	default:
+		for _, b := range toReset {
+			logging.Infof(ctx, "Build %d: expired lease was reset", b.ID)
+			metrics.ExpiredLeaseReset(ctx, b)
+		}
+	}
+	return err
+}
+
 // ResetExpiredLeases resets expired leases.
 func ResetExpiredLeases(ctx context.Context) error {
-	// TODO: implement me
-	return nil
+	const batchSize = 32
+	const nWorkers = 12
+	q := datastore.NewQuery(model.BuildKind).
+		Eq("is_leased", true).
+		Gte("lease_expiration_date", clock.Now(ctx).UTC()).
+		KeysOnly(true)
+
+	return parallel.RunMulti(ctx, nWorkers, func(mr parallel.MultiRunner) error {
+		return mr.RunMulti(func(workC chan<- func() error) {
+			ch := make(chan []*model.Build, nWorkers)
+			workC <- func() error {
+				defer close(ch)
+
+				bs := make([]*model.Build, 0, batchSize)
+				err := datastore.RunBatch(ctx, int32(batchSize), q, func(b *model.Build) error {
+					bs = append(bs, b)
+					if len(bs) == batchSize {
+						ch <- bs
+						bs = make([]*model.Build, 0, batchSize)
+					}
+					return nil
+				})
+				if len(bs) > 0 {
+					ch <- bs
+				}
+				return errors.Annotate(err, "querying expired, leased builds").Err()
+			}
+
+			for bs := range ch {
+				bs := bs
+				workC <- func() error {
+					return errors.Annotate(resetLeases(ctx, bs, mr),
+						"resetting %d expired leases", len(bs)).Err()
+				}
+			}
+		})
+	})
 }

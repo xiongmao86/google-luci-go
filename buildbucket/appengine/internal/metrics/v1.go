@@ -49,6 +49,7 @@ var (
 		BuildDurationCycle      metric.CumulativeDistribution
 		BuildDurationRun        metric.CumulativeDistribution
 		BuildDurationScheduling metric.CumulativeDistribution
+		ExpiredLeaseReset       metric.Counter
 		MaxAgeScheduled         metric.Float
 	}{
 		BuildCount: metric.NewInt(
@@ -82,6 +83,11 @@ var (
 		BuildDurationScheduling: newbuildDurationMetric(
 			"buildbucket/builds/scheduling_durations",
 			"Duration between build creation and start",
+		),
+		ExpiredLeaseReset: metric.NewCounter(
+			"buildbucket/builds/lease_expired",
+			"Build lease expirations", nil,
+			bFields("status")...,
 		),
 		MaxAgeScheduled: metric.NewFloat(
 			"buildbucket/builds/max_age_scheduled",
