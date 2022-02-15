@@ -16,6 +16,7 @@ package metrics
 
 import (
 	"context"
+	"fmt"
 
 	"go.chromium.org/luci/common/data/strpair"
 
@@ -95,4 +96,32 @@ func BuildCompleted(ctx context.Context, b *model.Build) {
 	if b.Proto.StartTime != nil {
 		V2.BuildDurationRun.Add(ctx, runD, status, exps)
 	}
+}
+
+// ExpiredLeaseReset updates metrics for an expired lease reset.
+func ExpiredLeaseReset(ctx context.Context, b *model.Build) {
+	// status_legacy and status use the same codes for non-terminal statuses,
+	// whereas they use different codes for terminal statuses.
+	// e.g.,
+	// | non-legacy | legacy |
+	// --------------------------
+	// | scheduled  | scheduled  |
+	// | started    | started    |
+	// | failure    | completed  |
+	//
+	// The callsite determines what the status should be after a lease reset,
+	// but
+	// 1) lease has been deprecated
+	// 2) this metric is only used by buildcron.ResetExpiredLeass, which
+	// sets the build status w/ SCHEDULED always.
+	//
+	// Therefore, this just sets the status w/ SCHEDULED.
+	if b.Status != pb.Status_SCHEDULED {
+		panic(fmt.Errorf(
+			"ExpiredLeaseReset got a build w/ status code %q other than SCHEDULED", b.Status))
+	}
+	legacyBucket := legacyBucketName(b.Proto.Builder.Project, b.Proto.Builder.Bucket)
+	V1.ExpiredLeaseReset.Add(
+		ctx, 1, legacyBucket, b.Proto.Builder.Builder,
+		model.Scheduled.String())
 }
