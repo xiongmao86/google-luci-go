@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1503a2c_7d8463eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-02-15T03:42:57Z",
+      "side": 1,
+      "message": "Changed to int32 in a few places to maintain consistency. Removed mentions of ownership.",
+      "revId": "fdea76d4a5e914efdc0f2cebee2705752c788251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
