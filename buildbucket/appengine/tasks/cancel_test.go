@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package cancel
+package tasks
 
 import (
 	"context"
@@ -45,7 +45,7 @@ func TestCancelBuild(t *testing.T) {
 		ctx, sch := tq.TestingContext(ctx, nil)
 
 		Convey("not found", func() {
-			bld, err := Do(ctx, 1)
+			bld, err := Cancel(ctx, 1)
 			So(err, ShouldErrLike, "not found")
 			So(bld, ShouldBeNil)
 			So(sch.Tasks(), ShouldBeEmpty)
@@ -64,7 +64,7 @@ func TestCancelBuild(t *testing.T) {
 					},
 				},
 			}), ShouldBeNil)
-			bld, err := Do(ctx, 1)
+			bld, err := Cancel(ctx, 1)
 			So(err, ShouldBeNil)
 			So(bld.Proto, ShouldResembleProto, &pb.Build{
 				Id: 1,
@@ -92,7 +92,7 @@ func TestCancelBuild(t *testing.T) {
 					Status: pb.Status_SUCCESS,
 				},
 			}), ShouldBeNil)
-			bld, err := Do(ctx, 1)
+			bld, err := Cancel(ctx, 1)
 			So(err, ShouldBeNil)
 			So(bld.Proto, ShouldResembleProto, &pb.Build{
 				Id: 1,
@@ -128,7 +128,7 @@ func TestCancelBuild(t *testing.T) {
 					},
 				},
 			}), ShouldBeNil)
-			bld, err := Do(ctx, 1)
+			bld, err := Cancel(ctx, 1)
 			So(err, ShouldBeNil)
 			So(bld.Proto, ShouldResembleProto, &pb.Build{
 				Id: 1,
@@ -166,7 +166,7 @@ func TestCancelBuild(t *testing.T) {
 					},
 				},
 			}), ShouldBeNil)
-			bld, err := Do(ctx, 1)
+			bld, err := Cancel(ctx, 1)
 			So(err, ShouldBeNil)
 			So(bld.Proto, ShouldResembleProto, &pb.Build{
 				Id: 1,
@@ -192,7 +192,7 @@ func TestCancelBuild(t *testing.T) {
 		ctx, _ = testclock.UseTime(ctx, now)
 
 		Convey("not found", func() {
-			_, err := Start(ctx, 1, "")
+			_, err := StartCancel(ctx, 1, "")
 			So(err, ShouldErrLike, "not found")
 			So(sch.Tasks(), ShouldBeEmpty)
 		})
@@ -209,7 +209,7 @@ func TestCancelBuild(t *testing.T) {
 					Status: pb.Status_STARTED,
 				},
 			}), ShouldBeNil)
-			bld, err := Start(ctx, 1, "summary")
+			bld, err := StartCancel(ctx, 1, "summary")
 			So(err, ShouldBeNil)
 			So(bld.Proto, ShouldResembleProto, &pb.Build{
 				Id: 1,
@@ -239,7 +239,7 @@ func TestCancelBuild(t *testing.T) {
 					Status: pb.Status_SUCCESS,
 				},
 			}), ShouldBeNil)
-			bld, err := Start(ctx, 1, "summary")
+			bld, err := StartCancel(ctx, 1, "summary")
 			So(err, ShouldBeNil)
 			So(bld.Proto, ShouldResembleProto, &pb.Build{
 				Id: 1,
@@ -266,7 +266,7 @@ func TestCancelBuild(t *testing.T) {
 					CancelTime: timestamppb.New(now.Add(-time.Minute)),
 				},
 			}), ShouldBeNil)
-			bld, err := Start(ctx, 1, "summary")
+			bld, err := StartCancel(ctx, 1, "summary")
 			So(err, ShouldBeNil)
 			So(bld.Proto, ShouldResembleProto, &pb.Build{
 				Id: 1,

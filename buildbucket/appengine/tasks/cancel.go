@@ -12,21 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package cancel implements tasks to do when canceling a build.
-//
-// The functions will need to be used from multiple places in the buildbucket flow:
-// * in CancelBuild,
-// * in CancelBuildTask,
-// * in UpdateBuild, if the build's parent has terminated and the build cannot
-//   outlive its parent.
-package cancel
+package tasks
 
 import (
 	"context"
 	"fmt"
 	"time"
 
-	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -37,25 +29,15 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/tq"
 
-	"go.chromium.org/luci/buildbucket/appengine/internal/notify"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
-	"go.chromium.org/luci/buildbucket/appengine/tasks"
 	taskdefs "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
-func init() {
-	tasks.CancelBuildTask.AttachHandler(func(ctx context.Context, payload proto.Message) error {
-		t := payload.(*taskdefs.CancelBuildTask)
-		_, err := Do(ctx, t.BuildId)
-		return err
-	})
-}
-
-// Start starts canceling a build and schedules the delayed task to finally cancel it
-func Start(ctx context.Context, bID int64, summary string) (*model.Build, error) {
+// StartCancel starts canceling a build and schedules the delayed task to finally cancel it
+func StartCancel(ctx context.Context, bID int64, summary string) (*model.Build, error) {
 	bld := &model.Build{ID: bID}
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		switch err := datastore.Get(ctx, bld); {
@@ -94,8 +76,8 @@ func Start(ctx context.Context, bID int64, summary string) (*model.Build, error)
 	return bld, err
 }
 
-// Do cancels a build.
-func Do(ctx context.Context, bID int64) (*model.Build, error) {
+// Cancel actually cancels a build.
+func Cancel(ctx context.Context, bID int64) (*model.Build, error) {
 	bld := &model.Build{ID: bID}
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		inf := &model.BuildInfra{Build: datastore.KeyForObj(ctx, bld)}
@@ -121,7 +103,7 @@ func Do(ctx context.Context, bID int64) (*model.Build, error) {
 			}
 		}
 		if sw := inf.Proto.GetSwarming(); sw.GetHostname() != "" && sw.TaskId != "" {
-			if err := tasks.CancelSwarmingTask(ctx, &taskdefs.CancelSwarmingTask{
+			if err := CancelSwarmingTask(ctx, &taskdefs.CancelSwarmingTask{
 				Hostname: sw.Hostname,
 				TaskId:   sw.TaskId,
 				Realm:    bld.Realm(),
@@ -130,18 +112,18 @@ func Do(ctx context.Context, bID int64) (*model.Build, error) {
 			}
 		}
 		if rdb := inf.Proto.GetResultdb(); rdb.GetHostname() != "" && rdb.Invocation != "" {
-			if err := tasks.FinalizeResultDB(ctx, &taskdefs.FinalizeResultDB{
+			if err := FinalizeResultDB(ctx, &taskdefs.FinalizeResultDB{
 				BuildId: bld.ID,
 			}); err != nil {
 				return errors.Annotate(err, "failed to enqueue resultdb finalization task: %d", bld.ID).Err()
 			}
 		}
-		if err := tasks.ExportBigQuery(ctx, &taskdefs.ExportBigQuery{
+		if err := ExportBigQuery(ctx, &taskdefs.ExportBigQuery{
 			BuildId: bld.ID,
 		}); err != nil {
 			return errors.Annotate(err, "failed to enqueue bigquery export task: %d", bld.ID).Err()
 		}
-		if err := notify.NotifyPubSub(ctx, bld); err != nil {
+		if err := NotifyPubSub(ctx, bld); err != nil {
 			return errors.Annotate(err, "failed to enqueue pubsub notification task: %d", bld.ID).Err()
 		}
 
