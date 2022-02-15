@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a375333b_9613d0ac",
+        "filename": "common/sync/dispatcher/channel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-15T23:09:04Z",
+      "side": 1,
+      "message": "this timing still seems pretty tight to me; did you try running this with your CPU at 100%? The tester bots run with very heavy CPU usage",
+      "revId": "1a0e20a52ef1879dc9275a8966f653c5726b77f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
