@@ -16,6 +16,46 @@
       "message": "PTAL.\n\nI made the test sleep longer and also made the test only check nil batch if the number of sent batches is greater than the 20 normal batches.",
       "revId": "bbdd6b0140b62de7886822725456d457a6f19385",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190ca069_9dc734af",
+        "filename": "common/sync/dispatcher/channel_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-15T22:11:49Z",
+      "side": 1,
+      "message": "can we just sleep for 2s, see how many nil batches were sent, and then assert that it\u0027s within a range?",
+      "range": {
+        "startLine": 698,
+        "startChar": 8,
+        "endLine": 698,
+        "endChar": 9
+      },
+      "revId": "bbdd6b0140b62de7886822725456d457a6f19385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc8f083_8e599de2",
+        "filename": "common/sync/dispatcher/channel_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-15T22:11:49Z",
+      "side": 1,
+      "message": "I don\u0027t think this will ever be true?",
+      "revId": "bbdd6b0140b62de7886822725456d457a6f19385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
