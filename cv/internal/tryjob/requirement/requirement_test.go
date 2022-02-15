@@ -153,7 +153,6 @@ func TestCompute(t *testing.T) {
 				mockBuilderConfig{Name: "luci/test/builder1"},
 				mockBuilderConfig{Name: "luci/test/builder2", IncludableOnly: true},
 			)
-
 			Convey("skips by default", func() {
 				res, err := Compute(ctx, in)
 				So(err, ShouldBeNil)
@@ -167,7 +166,6 @@ func TestCompute(t *testing.T) {
 				So(builder.Bucket, ShouldEqual, "test")
 				So(builder.Builder, ShouldEqual, "builder1")
 			})
-
 			Convey("included", func() {
 				in.CLs[0].Detail.Metadata = append(in.CLs[0].Detail.Metadata, &changelist.StringPair{Key: "Cq-Include-Trybots", Value: "luci/test:builder2"})
 				res, err := Compute(ctx, in)
@@ -185,7 +183,6 @@ func TestCompute(t *testing.T) {
 			})
 		})
 		Convey("includes equivalent builder explicitly", func() {
-
 			Convey("unauthorized", func() {
 				in := mockComputeInput{}.Generate(ctx, mockBuilderConfig{
 					Name:          "luci/test/builder1",
@@ -200,7 +197,6 @@ func TestCompute(t *testing.T) {
 				So(res.OK(), ShouldBeFalse)
 				So(res.ComputationFailure.Reason(), ShouldContainSubstring, "not allowed to trigger")
 			})
-
 			Convey("authorized", func() {
 				in := mockComputeInput{}.Generate(ctx, mockBuilderConfig{
 					Name:          "luci/test/builder1",
@@ -247,24 +243,134 @@ func TestCompute(t *testing.T) {
 			So(builder.Builder, ShouldEqual, "expbuilder")
 
 		})
+		Convey("with location matching", func() {
+			Convey("by default accept any files", func() {
+				in := mockComputeInput{}.Generate(ctx, mockBuilderConfig{Name: "luci/test/builder1"})
+
+				res, err := Compute(ctx, in)
+				So(err, ShouldBeNil)
+				So(res.ComputationFailure, ShouldBeNil)
+
+				req := res.Requirement
+				So(req.Definitions, ShouldHaveLength, 1)
+
+				builder := req.Definitions[0].Backend.(*tryjob.Definition_Buildbucket_).Buildbucket.Builder
+				So(builder.Project, ShouldEqual, "luci")
+				So(builder.Bucket, ShouldEqual, "test")
+				So(builder.Builder, ShouldEqual, "builder1")
+			})
+			Convey("empty change after location exclusions skips builder", func() {
+				in := mockComputeInput{}.Generate(ctx,
+					mockBuilderConfig{
+						Name:                  "luci/test/builder1",
+						LocationRegexpExclude: []string{"https://example.com/repo/[+]/some/.+"},
+					},
+				)
+				in.CLs[0].Detail.GetGerrit().Files = []string{
+					"https://example.com/repo/+/some/directory/contains/some/file",
+				}
+				res, err := Compute(ctx, in)
+				So(err, ShouldBeNil)
+				So(res.ComputationFailure, ShouldBeNil)
+
+				req := res.Requirement
+				So(req.Definitions, ShouldHaveLength, 0)
+			})
+			Convey("with location regex", func() {
+				in := mockComputeInput{}.Generate(ctx,
+					mockBuilderConfig{
+						Name:           "luci/test/builder1",
+						LocationRegexp: []string{"https://example.com/repo/[+]/some/.+"},
+					},
+				)
+				Convey("matching CL", func() {
+
+					in.CLs[0].Detail.GetGerrit().Files = []string{
+						"https://example.com/repo/+/some/directory/contains/some/file",
+					}
+					res, err := Compute(ctx, in)
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+
+					req := res.Requirement
+					So(req.Definitions, ShouldHaveLength, 1)
+
+					builder := req.Definitions[0].Backend.(*tryjob.Definition_Buildbucket_).Buildbucket.Builder
+					So(builder.Project, ShouldEqual, "luci")
+					So(builder.Bucket, ShouldEqual, "test")
+					So(builder.Builder, ShouldEqual, "builder1")
+				})
+				Convey("non-matching CL", func() {
+					in.CLs[0].Detail.GetGerrit().Files = []string{
+						"https://example.com/repo/+/other/directory/contains/some/file",
+					}
+					res, err := Compute(ctx, in)
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+
+					req := res.Requirement
+					So(req.Definitions, ShouldHaveLength, 0)
+				})
+			})
+			Convey("with location regex and exclusion", func() {
+				in := mockComputeInput{}.Generate(ctx,
+					mockBuilderConfig{
+						Name:                  "luci/test/builder1",
+						LocationRegexp:        []string{"https://example.com/repo/[+]/some/.+"},
+						LocationRegexpExclude: []string{"https://example.com/repo/[+]/some/excluded/.."},
+					},
+				)
+				Convey("matching CL skipping builder", func() {
+
+					in.CLs[0].Detail.GetGerrit().Files = []string{
+						"https://example.com/repo/+/some/excluded/file",
+					}
+					res, err := Compute(ctx, in)
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+					req := res.Requirement
+					So(req.Definitions, ShouldHaveLength, 0)
+
+				})
+				Convey("matching CL not skipping builder", func() {
+					in.CLs[0].Detail.GetGerrit().Files = []string{
+						"https://example.com/repo/+/some/excluded/file",
+						"https://example.com/repo/+/some/readme.md",
+					}
+					res, err := Compute(ctx, in)
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+
+					req := res.Requirement
+					So(req.Definitions, ShouldHaveLength, 1)
+
+					builder := req.Definitions[0].Backend.(*tryjob.Definition_Buildbucket_).Buildbucket.Builder
+					So(builder.Project, ShouldEqual, "luci")
+					So(builder.Bucket, ShouldEqual, "test")
+					So(builder.Builder, ShouldEqual, "builder1")
+				})
+			})
+		})
 	})
 }
 
 type mockBuilderConfig struct {
-	Name                 string
-	Allowlist            string
-	IncludableOnly       bool
-	EquiName             string
-	EquiAllowlist        string
-	ExperimentPercentage float32
+	Name                  string
+	Allowlist             string
+	IncludableOnly        bool
+	EquiName              string
+	EquiAllowlist         string
+	ExperimentPercentage  float32
+	LocationRegexp        []string
+	LocationRegexpExclude []string
 }
 
 func (mbc mockBuilderConfig) Generate(ctx context.Context) *config.Verifiers_Tryjob_Builder {
-
 	ret := &config.Verifiers_Tryjob_Builder{
-		Name: mbc.Name,
-
-		IncludableOnly: mbc.IncludableOnly,
+		Name:                  mbc.Name,
+		IncludableOnly:        mbc.IncludableOnly,
+		LocationRegexp:        mbc.LocationRegexp,
+		LocationRegexpExclude: mbc.LocationRegexpExclude,
 	}
 	if mbc.Allowlist != "" {
 		ret.OwnerWhitelistGroup = []string{mbc.Allowlist}
@@ -323,6 +429,7 @@ func (mci mockComputeInput) Generate(ctx context.Context, builderConfigs ...mock
 									Email: "someuser@example.com",
 								},
 							},
+							Files: []string{"https://example.org/repo/+/readme.md"},
 						},
 					},
 					Metadata: []*changelist.StringPair{}},
