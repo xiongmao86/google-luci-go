@@ -165,6 +165,9 @@ func (client *Client) GetRelatedChanges(ctx context.Context, in *gerritpb.GetRel
 			}
 			cc.GetCommit().Parents = append(cc.GetCommit().Parents, &gerritpb.CommitInfo_Parent{Id: parentRev})
 		}
+		if len(cc.GetCommit().Parents) == 0 {
+			cc.GetCommit().Parents = change.Info.GetRevisions()[change.Info.GetCurrentRevision()].GetCommit().GetParents()
+		}
 		res.Changes = append(res.Changes, cc)
 		return nil
 	}
@@ -199,6 +202,9 @@ func (client *Client) ListFiles(ctx context.Context, in *gerritpb.ListFilesReque
 	_, ri, err := change.resolveRevision(in.GetRevisionId())
 	if err != nil {
 		return nil, err
+	}
+	if in.Parent != 0 && len(ri.GetCommit().GetParents()) == 0 {
+		return nil, status.Errorf(codes.InvalidArgument, "invalid parent number: %d", in.Parent)
 	}
 	// Note: for simplicity of fake, use files inside a revision, even though it
 	// differs from what ListFiles may return for merge commit in Gerrit.
