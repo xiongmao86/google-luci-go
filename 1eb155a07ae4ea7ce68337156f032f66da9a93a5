@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56700524_d47d25e4",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:20:41Z",
+      "side": 1,
+      "message": "I wouldn\u0027t test it separately, instead, I would blend in the test like: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3418316/11/cv/internal/tryjob/requirement/requirement_test.go#209 and adjust whether the owner is in the group dynamically.",
+      "revId": "1eb155a07ae4ea7ce68337156f032f66da9a93a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
