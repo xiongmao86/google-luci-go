@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de4e2d7_0c43c930",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:15:11Z",
+      "side": 1,
+      "message": "return true if len(allFiles) \u003d\u003d0\n\nSee: https://chrome-internal.googlesource.com/infra/infra_internal/+/HEAD/infra_internal/services/cq/verification/tryjob_utils.py#276",
+      "revId": "88abd263bfa32e5782ece7a5202bacd8494660a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0e7fcf_7b2fbb90",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:15:11Z",
+      "side": 1,
+      "message": "nit: `for _, cl :\u003d range cls[1:]`",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 2
+      },
+      "revId": "88abd263bfa32e5782ece7a5202bacd8494660a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7902c65_2bf1b06a",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:15:11Z",
+      "side": 1,
+      "message": "This will always be false because files are only file paths (Example[1]) while location is supposed to be full url.\n\n[1]: https://luci-change-verifier.appspot.com/rpcexplorer/services/cv.internal.rpc.admin.api.Admin/GetCL?request\u003d{%20%20%20%20%22external_id%22:%20%22gerrit/chromium-review.googlesource.com/3465295%22}\n\nSee how CQ computes location: https://chrome-internal.googlesource.com/infra/infra_internal/+/HEAD/infra_internal/services/cq/pending_manager/base.py#142",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 23
+      },
+      "revId": "88abd263bfa32e5782ece7a5202bacd8494660a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1b9a2f_82ce1704",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:15:11Z",
+      "side": 1,
+      "message": "This have already been covered by simple usecase.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 5
+      },
+      "revId": "88abd263bfa32e5782ece7a5202bacd8494660a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "764562be_393b3d1c",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:15:11Z",
+      "side": 1,
+      "message": "Del. File won\u0027t contain this.",
+      "range": {
+        "startLine": 261,
+        "startChar": 6,
+        "endLine": 261,
+        "endChar": 33
+      },
+      "revId": "88abd263bfa32e5782ece7a5202bacd8494660a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
