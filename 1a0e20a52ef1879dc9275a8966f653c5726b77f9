@@ -34,6 +34,24 @@
       "parentUuid": "a375333b_9613d0ac",
       "revId": "1a0e20a52ef1879dc9275a8966f653c5726b77f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f33136_62b0653a",
+        "filename": "common/sync/dispatcher/channel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-16T00:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e5d9b6a_1469b7d5",
+      "revId": "1a0e20a52ef1879dc9275a8966f653c5726b77f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
