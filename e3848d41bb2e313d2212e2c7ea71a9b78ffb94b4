@@ -33,6 +33,104 @@
       "message": "friendly ping:)",
       "revId": "e3848d41bb2e313d2212e2c7ea71a9b78ffb94b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c48c8cb_f6cfad59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-16T19:02:41Z",
+      "side": 1,
+      "message": "oops.",
+      "revId": "e3848d41bb2e313d2212e2c7ea71a9b78ffb94b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24fa569e_44a7d6d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-16T19:02:41Z",
+      "side": 1,
+      "message": "oops. I didn\u0027t click to post my draft commments.",
+      "parentUuid": "252d7ac6_ea351b51",
+      "revId": "e3848d41bb2e313d2212e2c7ea71a9b78ffb94b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9c37e0_3428a95f",
+        "filename": "cv/internal/changelist/updater_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-16T19:02:41Z",
+      "side": 1,
+      "message": "why is this implementation different to updaterBackend.HasChanged()?\nFor example, this compares the patchset, whereas updaterBackend doesn\u0027t.\nAlso, this doesn\u0027t check meta_rev_id.",
+      "revId": "e3848d41bb2e313d2212e2c7ea71a9b78ffb94b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66135720_ae85b10c",
+        "filename": "cv/internal/changelist/updater_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-16T19:02:41Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 969,
+        "startChar": 39,
+        "endLine": 969,
+        "endChar": 41
+      },
+      "revId": "e3848d41bb2e313d2212e2c7ea71a9b78ffb94b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bbbdb78_23cf557c",
+        "filename": "cv/internal/gerrit/updater/updater_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-16T19:02:41Z",
+      "side": 1,
+      "message": "Returns (here and below)\n\nL115 starts w/ \"Works\", not \"Work\"",
+      "range": {
+        "startLine": 141,
+        "startChar": 11,
+        "endLine": 141,
+        "endChar": 17
+      },
+      "revId": "e3848d41bb2e313d2212e2c7ea71a9b78ffb94b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
