@@ -62,6 +62,54 @@
       },
       "revId": "928b4de3b5dbffe99576a03e7d23a8272d7d5be5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "055404d4_4a4448db",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T21:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13158143_68196ede",
+      "range": {
+        "startLine": 54,
+        "startChar": 29,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "928b4de3b5dbffe99576a03e7d23a8272d7d5be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e8b719b_d80aa189",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T21:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "618899d1_adc90467",
+      "range": {
+        "startLine": 54,
+        "startChar": 67,
+        "endLine": 54,
+        "endChar": 73
+      },
+      "revId": "928b4de3b5dbffe99576a03e7d23a8272d7d5be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
