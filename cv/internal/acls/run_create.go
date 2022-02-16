@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/auth"
 
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
 
@@ -95,62 +96,77 @@ func (res CheckResult) FailuresSummary() string {
 }
 
 type clInfo struct {
-	owner     identity.Identity
-	triggerer identity.Identity
-
-	isApproved  bool // if the CL has been approved (LGTMed) in Gerrit
-	isCommitter bool // if the triggerer is a committer
-	isDryRunner bool // if the triggerer is a dry runner
+	committerGroups []string
+	dryRunnerGroups []string
+	externalID      changelist.ExternalID
+	owner           identity.Identity
+	triggerer       identity.Identity
 
 	allowOwnerIfSubmittable cfgpb.Verifiers_GerritCQAbility_CQAction
 }
 
-func evaluateRunCL(ctx context.Context, cg *prjcfg.ConfigGroup, cl *run.RunCL) (clInfo, error) {
-	var info clInfo
-	var err error
-
-	if info.triggerer, err = identity.MakeIdentity("user:" + cl.Trigger.Email); err != nil {
-		return info, errors.Annotate(err, "triggerer %q", cl.Trigger.Email).Err()
+func (i clInfo) isCommitter(ctx context.Context) (bool, error) {
+	if len(i.committerGroups) > 0 {
+		return auth.GetState(ctx).DB().IsMember(ctx, i.triggerer, i.committerGroups)
 	}
-	if info.owner, err = cl.Detail.OwnerIdentity(); err != nil {
-		return info, errors.Annotate(err, "CL owner identity").Err()
-	}
-
-	// Use the latest snapshot of the CL entity for the approval status.
-	fresh, err := cl.ExternalID.Load(ctx)
-	switch {
-	case err != nil:
-		return info, errors.Annotate(err, "fetching the latest CL entity").Err()
-	case fresh == nil:
-		// The CL entity no longer exists?
-		return info, errors.New("FIXME bug in CV; CL entity is nil")
-	}
-	if info.isApproved, err = fresh.Snapshot.IsSubmittable(); err != nil {
-		return info, errors.Annotate(err, "checking if CL is submittable").Err()
-	}
-
-	gVerifier := cg.Content.Verifiers.GetGerritCqAbility()
-	if grps := gVerifier.GetCommitterList(); len(grps) > 0 {
-		if info.isCommitter, err = auth.GetState(ctx).DB().IsMember(ctx, info.triggerer, grps); err != nil {
-			return info, errors.Annotate(err, "checking if triggerer %q is committer", info.triggerer).Err()
-		}
-	}
-	if grps := gVerifier.GetDryRunAccessList(); len(grps) > 0 {
-		if info.isDryRunner, err = auth.GetState(ctx).DB().IsMember(ctx, info.triggerer, grps); err != nil {
-			return info, errors.Annotate(err, "checking if triggerer %q is dry-runner", info.triggerer).Err()
-		}
-	}
-	info.allowOwnerIfSubmittable = gVerifier.GetAllowOwnerIfSubmittable()
-	return info, nil
+	return false, nil
 }
 
-func canCreateFullRun(info clInfo) (bool, string) {
+func (i clInfo) isDryRunner(ctx context.Context) (bool, error) {
+	if len(i.dryRunnerGroups) > 0 {
+		return auth.GetState(ctx).DB().IsMember(ctx, i.triggerer, i.dryRunnerGroups)
+	}
+	return false, nil
+}
+
+func (i clInfo) isApproved(ctx context.Context) (bool, error) {
+	// Use the latest snapshot to find the approval status.
+	fresh, err := i.externalID.Load(ctx)
+	switch {
+	case err != nil:
+		return false, errors.Annotate(err, "fetching the latest CL entity").Err()
+	case fresh == nil:
+		// The CL entity no longer exists?
+		return false, errors.New("FIXME bug in CV; CL entity is nil")
+	}
+	yes, err := fresh.Snapshot.IsSubmittable()
+	return yes, errors.Annotate(err, "checking if CL is submittable").Err()
+}
+
+func evaluateRunCL(ctx context.Context, cg *prjcfg.ConfigGroup, cl *run.RunCL) (clInfo, error) {
+	var err error
+	var triggerer, owner identity.Identity
+	if triggerer, err = identity.MakeIdentity("user:" + cl.Trigger.Email); err != nil {
+		return clInfo{}, errors.Annotate(err, "triggerer %q", cl.Trigger.Email).Err()
+	}
+	if owner, err = cl.Detail.OwnerIdentity(); err != nil {
+		return clInfo{}, errors.Annotate(err, "CL owner identity").Err()
+	}
+	gVerifier := cg.Content.Verifiers.GetGerritCqAbility()
+	return clInfo{
+		allowOwnerIfSubmittable: gVerifier.GetAllowOwnerIfSubmittable(),
+		committerGroups:         gVerifier.GetCommitterList(),
+		dryRunnerGroups:         gVerifier.GetDryRunAccessList(),
+		externalID:              cl.ExternalID,
+		owner:                   owner,
+		triggerer:               triggerer,
+	}, nil
+}
+
+func canCreateFullRun(ctx context.Context, info clInfo) (bool, string, error) {
 	// A committer can run a full run, as long as the CL has been approved.
-	if info.isCommitter {
-		if info.isApproved {
-			return true, ""
+	isCommitter, err := info.isCommitter(ctx)
+	if err != nil {
+		return false, "", errors.Annotate(err, "checking %q is a committer", info.triggerer).Err()
+	}
+	if isCommitter {
+		switch isApproved, err := info.isApproved(ctx); {
+		case err != nil:
+			return false, "", errors.Annotate(err, "checking if CL is approved").Err()
+		case isApproved:
+			return true, "", nil
 		}
-		return false, noLGTM
+		return false, noLGTM, nil
 	}
 
 	// A non-committer can trigger a full-run,
@@ -165,22 +181,34 @@ func canCreateFullRun(info clInfo) (bool, string) {
 	//
 	// For more context, crbug.com/692611 and go/cq-after-lgtm.
 	if info.triggerer != info.owner {
-		return false, fmt.Sprintf(notOwnerNotCommitter, info.triggerer, info.triggerer)
+		return false, fmt.Sprintf(notOwnerNotCommitter, info.triggerer, info.triggerer), nil
 	}
-	if !info.isDryRunner && info.allowOwnerIfSubmittable != cfgpb.Verifiers_GerritCQAbility_COMMIT {
-		return false, fmt.Sprintf(ownerNotCommitter, info.triggerer, info.triggerer)
+	isDryRunner, err := info.isDryRunner(ctx)
+	if err != nil {
+		return false, "", errors.Annotate(err, "checking %q is a dry runner", info.triggerer).Err()
 	}
-	if !info.isApproved {
-		return false, noLGTM
+	if !isDryRunner && info.allowOwnerIfSubmittable != cfgpb.Verifiers_GerritCQAbility_COMMIT {
+		return false, fmt.Sprintf(ownerNotCommitter, info.triggerer, info.triggerer), nil
 	}
-	return true, ""
+	isApproved, err := info.isApproved(ctx)
+	if err != nil {
+		return false, "", errors.Annotate(err, "checking if CL appro ed").Err()
+	}
+	if !isApproved {
+		return false, noLGTM, nil
+	}
+	return true, "", nil
 }
 
-func canCreateDryRun(info clInfo) (bool, string) {
+func canCreateDryRun(ctx context.Context, info clInfo) (bool, string, error) {
 	// A committer can trigger a [Quick]DryRun w/o approval for own CLs.
-	if info.isCommitter {
+	isCommitter, err := info.isCommitter(ctx)
+	if err != nil {
+		return false, "", errors.Annotate(err, "checking %q is a committer", info.triggerer).Err()
+	}
+	if isCommitter {
 		if info.triggerer == info.owner {
-			return true, ""
+			return true, "", nil
 		}
 		// In order for a committer to trigger a dry-run for
 		// someone else' CL, all the dependencies, of which owner
@@ -188,7 +216,7 @@ func canCreateDryRun(info clInfo) (bool, string) {
 		//
 		// TODO(ddoman): return false if there is an unapproved dependeny
 		// of which owner is not a committer.
-		return true, ""
+		return true, "", nil
 	}
 
 	// A non-committer can trigger a dry-run,
@@ -207,22 +235,31 @@ func canCreateDryRun(info clInfo) (bool, string) {
 	//
 	// For more context, crbug.com/692611 and go/cq-after-lgtm.
 	if info.triggerer != info.owner {
-		return false, fmt.Sprintf(notOwnerNotCommitter, info.triggerer, info.triggerer)
+		return false, fmt.Sprintf(notOwnerNotCommitter, info.triggerer, info.triggerer), nil
 	}
-	if !info.isDryRunner {
+
+	isDryRunner, err := info.isDryRunner(ctx)
+	if err != nil {
+		return false, "", errors.Annotate(err, "checking %q is a dry runner", info.triggerer).Err()
+	}
+	if !isDryRunner {
 		switch info.allowOwnerIfSubmittable {
 		case cfgpb.Verifiers_GerritCQAbility_DRY_RUN:
 		case cfgpb.Verifiers_GerritCQAbility_COMMIT:
 		default:
-			return false, fmt.Sprintf(ownerNotDryRunner, info.triggerer, info.triggerer)
+			return false, fmt.Sprintf(ownerNotDryRunner, info.triggerer, info.triggerer), nil
 		}
-		if !info.isApproved {
-			return false, noLGTM
+		isApproved, err := info.isApproved(ctx)
+		if err != nil {
+			return false, "", errors.Annotate(err, "checking if CL appro ed").Err()
+		}
+		if !isApproved {
+			return false, noLGTM, nil
 		}
 	}
 	// TODO(ddoman): return false if there is an unapproved dependeny
 	// of which owner is not a committer.
-	return true, ""
+	return true, "", nil
 }
 
 // CheckRunCreate verifies that the user(s) who triggered Run are authorized
@@ -235,18 +272,21 @@ func CheckRunCreate(ctx context.Context, cg *prjcfg.ConfigGroup, cls []*run.RunC
 			return nil, errors.Annotate(err, "CL(%d)", cl.ID).Err()
 		}
 
-		ok, msg := false, ""
+		ok, msg, err := false, "", nil
 		switch mode {
 		case run.FullRun:
-			ok, msg = canCreateFullRun(info)
+			ok, msg, err = canCreateFullRun(ctx, info)
 		case run.DryRun, run.QuickDryRun:
-			ok, msg = canCreateDryRun(info)
+			ok, msg, err = canCreateDryRun(ctx, info)
 		default:
 			panic(fmt.Errorf("unknown mode %q", mode))
 		}
-		if !ok {
+
+		switch {
+		case err != nil:
+			return nil, errors.Annotate(err, "CL(%d)", cl.ID).Err()
+		case !ok:
 			res[cl] = msg
-			continue
 		}
 	}
 	return res, nil
