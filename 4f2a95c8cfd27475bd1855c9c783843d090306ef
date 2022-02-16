@@ -16,6 +16,23 @@
       "message": "This is what this change would look like: screen/8zY43oZt2fnPDDU",
       "revId": "4f2a95c8cfd27475bd1855c9c783843d090306ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab514575_7fcd920a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-16T17:52:10Z",
+      "side": 1,
+      "message": "And without the CB emulation: screen/AwQjGubYjoNK9T9",
+      "revId": "4f2a95c8cfd27475bd1855c9c783843d090306ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
