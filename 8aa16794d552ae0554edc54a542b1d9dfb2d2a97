@@ -77,6 +77,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb1a8b7c_a3480afa",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:03:34Z",
+      "side": 1,
+      "message": "Also, these failures could be private",
+      "parentUuid": "03691ebe_4bc818b8",
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5bf14c6c_fcda2f1f",
         "filename": "cv/internal/tryjob/requirement/requirement.go",
         "patchSetId": 11
@@ -409,6 +427,207 @@
         "startChar": 1,
         "endLine": 448,
         "endChar": 104
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab76f8dc_469b3860",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:03:34Z",
+      "side": 1,
+      "message": "nit: I\u0027d just compare the whole like\n\n```\nSo(def, ShouldResembleproto, \u0026tryjob.Definition{\n Backend: ...\n DisableReuse: false\n EquivalentTo: ...\n}\n```\n\nProbably can just merge TestMakeBuildbucketDefinition as well.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f574c64a_8e264336",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:03:34Z",
+      "side": 1,
+      "message": "Use resemeble proto instead for better readablitlity.\n\nSo(req.Definitions, ShouldResembleProto, []*tryjob.Defintion{...})",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 47
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e67b09_374ddd40",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:03:34Z",
+      "side": 1,
+      "message": "I think we can just assert the failure like `So(res.ComputationFailure, ShouldResemble, BuilderNotDefined{Builders: \"luci/test:unlisted\"})`\n\nSame comment applies to all other failures.",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 137,
+        "endChar": 77
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d6522c_dcbad451",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:03:34Z",
+      "side": 1,
+      "message": "Just assert the proto here, I think the definitions should followed the order that they are defined in the Project Config.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 5
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bdb6663_461dcea6",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:03:34Z",
+      "side": 1,
+      "message": "why? the seed should be same across every test execution right since the seed is based on CLID + trigger time.\n\nUpdate: ah, I see CLID and trigger time is non-deterministic. I think we should just make it fixed.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 56
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff51856_c30b5bc3",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:03:34Z",
+      "side": 1,
+      "message": "nit-nit: I\u0027d rename it to builderConfigGenerator",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 253,
+        "endChar": 22
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db82228_d102383d",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:03:34Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 262,
+        "startChar": 38,
+        "endLine": 262,
+        "endChar": 57
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208d865d_b321cf05",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:03:34Z",
+      "side": 1,
+      "message": "Del, I don\u0027t think we need this.",
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58748a50_67628b1f",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:03:34Z",
+      "side": 1,
+      "message": "I think function signature could just be \n\n`func makeInput(ctx context.COntext, builders []*config.Verifiers_Tryjob_Builder) Input`\n\nto make it more extensible (e.g. providing arbitrary builders) instead of couple it with mockBuilderConfig.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 100
       },
       "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
