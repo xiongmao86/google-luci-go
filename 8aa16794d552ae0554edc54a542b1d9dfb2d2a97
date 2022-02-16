@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aaed1d6_196415c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T01:25:26Z",
+      "side": 1,
+      "message": "looks good % the MAJOR comment.",
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "706f62ae_0d1c007b",
@@ -36,6 +53,69 @@
         "startChar": 37,
         "endLine": 95,
         "endChar": 48
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03691ebe_4bc818b8",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T01:25:26Z",
+      "side": 1,
+      "message": "nit-nit: considered move this and other errors to a separate file like errors.go as this is an pretty densed file already.",
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf14c6c_fcda2f1f",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T01:25:26Z",
+      "side": 1,
+      "message": "nit: pin to a specific commit, otherwise, the line number is likely to be stale as new commit lands. same for L127\n\ni.e. https://chromium.googlesource.com/infra/luci/luci-go/+/b829424977f4752c8f5e2d3451ec2d7f1a7dc9e2/buildbucket/proto/project_config.proto#220",
+      "range": {
+        "startLine": 123,
+        "startChar": 58,
+        "endLine": 123,
+        "endChar": 62
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad21336_54524d68",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T01:25:26Z",
+      "side": 1,
+      "message": "MAJOR: We shouldn\u0027t iterate the metadata of each CL here. Instead, we should do it altogether at [1] along with parsing all other git footers for the Run. I would define another property in RunOptions, possibly `repeated string included_tryjobs`. which holds the string value of each \"Cq-Include-Trybots\" in all CLs.\n\nfwiw, I wish we could move the parsing functionality there as well. But I realized it\u0027s not easy to reject malformed builder directives there 😞 Maybe you can just leave a TODO to consider moving parsing the included tryjob definiton to where run.Options is calculated. \n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/options.go;l\u003d80;drc\u003d285c7901e62cad540e6c402791f8d96d88863aa6",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 45
       },
       "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -110,6 +190,52 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb8caaf_299221ff",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T01:25:26Z",
+      "side": 1,
+      "message": "nit-nit: This is a good comment, but should be moved to where two rands are declared.",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 41
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7413f417_36d387cb",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T01:25:26Z",
+      "side": 1,
+      "message": "nit: `cl.Trigger.Time.AsTime().Unix()` so that it doesn\u0027t rely on protobuf lib.",
+      "range": {
+        "startLine": 257,
+        "startChar": 45,
+        "endLine": 257,
+        "endChar": 68
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7e483046_a37d1604",
@@ -123,6 +249,167 @@
       "writtenOn": "2022-02-15T22:36:12Z",
       "side": 1,
       "message": "Yeah, I think the whole point of the name of the option disable_reuse was to avoid tying this to \"presubmit\"",
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c072544d_49ad575d",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T01:25:26Z",
+      "side": 1,
+      "message": "1. I think we can just pass the user instead of constructing the message here. Message construction can be done in `Reason` function.\n2. Is it possible for allOwnersOnBuilderAllowlist to return a list of users that are not in the allowlist so that we can just provide the users with denied access here?",
+      "range": {
+        "startLine": 314,
+        "startChar": 4,
+        "endLine": 314,
+        "endChar": 74
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d668c8_9123270a",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T01:25:26Z",
+      "side": 1,
+      "message": "I think we need to dedupe.",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 2
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca6c6c3_04559c67",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T01:25:26Z",
+      "side": 1,
+      "message": "What about main is explicitly included? shall we disable the reusing for its equivalent builder if any?",
+      "range": {
+        "startLine": 406,
+        "startChar": 3,
+        "endLine": 406,
+        "endChar": 53
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fbde85d_4f999a51",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T01:25:26Z",
+      "side": 1,
+      "message": "nit: should this be default section in the switch statement?",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 134
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf2a0b3_0be33dd6",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T01:25:26Z",
+      "side": 1,
+      "message": "included",
+      "range": {
+        "startLine": 442,
+        "startChar": 3,
+        "endLine": 442,
+        "endChar": 12
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df68bde_fdb8f04e",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T01:25:26Z",
+      "side": 1,
+      "message": "Builders",
+      "range": {
+        "startLine": 443,
+        "startChar": 5,
+        "endLine": 443,
+        "endChar": 12
+      },
+      "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f713e08_d03f463f",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T01:25:26Z",
+      "side": 1,
+      "message": "nit-nit:\n 1) I would handle singular and multiple builders separately since it\u0027s trivial to do an reads better\n 2) Emphasize this is a included builder.\n\nFor example:\n```\nswitch len(bnd.Builders) {\ncase 0:\n  panic(\"impossible; must have at least 1 builder\")\ncase 1:\n  fmt.Sprintf(\"builder %q is included but not defined in the LUCI Project\", bnd.Builders[0])\ndefault:\n  fmt.Sprintf(\"following builders are included but not defined in the LUCI Project: \\n  - %s\", strings.Join(bnd.Builders, \"\\n  -\")\n}\n```",
+      "range": {
+        "startLine": 448,
+        "startChar": 1,
+        "endLine": 448,
+        "endChar": 104
+      },
       "revId": "8aa16794d552ae0554edc54a542b1d9dfb2d2a97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
