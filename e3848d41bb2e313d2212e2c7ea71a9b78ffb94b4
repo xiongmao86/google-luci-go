@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cb980d6_9ee40743",
+        "filename": "cv/internal/changelist/updater_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T19:19:05Z",
+      "side": 1,
+      "message": "updaterBackend is the backend specific (i.e. Gerrit) implementation and updater is the common logic for cl updater while abstracting out the backend specific behavior. For example, Gerrit implementation would check meta_rev_id while a Github implementation (may be in the future) should check something else because meta_rev_id is a Gerrit concept. Now, the reason I check patchset in the fake implementation is that I think it is okay for the fake impl to check anything in the Snapshot[1] except for going into the backend specific data (unless we create a fake kind which doesn\u0027t add too much value). Therefore, strictly speaking, patchset isn\u0027t a Gerrit specific thing because it has been promoted to top-level and expected to be used by all implementation so it\u0027s okay to check.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/storage.proto;l\u003d24-88;drc\u003d07315228cc4d752d07183f6392a911777df4a8a2",
+      "parentUuid": "bb9c37e0_3428a95f",
+      "revId": "e3848d41bb2e313d2212e2c7ea71a9b78ffb94b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66135720_ae85b10c",
         "filename": "cv/internal/changelist/updater_test.go",
         "patchSetId": 2
@@ -100,6 +118,30 @@
       "writtenOn": "2022-02-16T19:02:41Z",
       "side": 1,
       "message": "a",
+      "range": {
+        "startLine": 969,
+        "startChar": 39,
+        "endLine": 969,
+        "endChar": 41
+      },
+      "revId": "e3848d41bb2e313d2212e2c7ea71a9b78ffb94b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718dd985_0bc209cf",
+        "filename": "cv/internal/changelist/updater_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T19:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66135720_ae85b10c",
       "range": {
         "startLine": 969,
         "startChar": 39,
@@ -123,6 +165,30 @@
       "writtenOn": "2022-02-16T19:02:41Z",
       "side": 1,
       "message": "Returns (here and below)\n\nL115 starts w/ \"Works\", not \"Work\"",
+      "range": {
+        "startLine": 141,
+        "startChar": 11,
+        "endLine": 141,
+        "endChar": 17
+      },
+      "revId": "e3848d41bb2e313d2212e2c7ea71a9b78ffb94b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae3db8f_0cc96ed7",
+        "filename": "cv/internal/gerrit/updater/updater_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T19:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bbbdb78_23cf557c",
       "range": {
         "startLine": 141,
         "startChar": 11,
