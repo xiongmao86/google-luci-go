@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5cbc435_5272d78f",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-16T02:25:07Z",
+      "side": 1,
+      "message": "I think this would be suboptimal because every RunCL would require one DS.Get. We should load CLs in batch. In fact I\u0027d suggest add another input args to CheckRunCreate (i.e. `cls []*changelist.CL`, rename the current `cls` to runCLs`). cls and runCLs should be one-to-one mapped. \n\nThis way, at the callsite, we could batch load all *changelist.CL or if we already have them in hand, we can directly pass them in.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 38
+      },
+      "revId": "fde83a4aadbc20b4135a9347049085504d14d9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
