@@ -20,6 +20,11 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/proto/gerrit"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
+	"google.golang.org/protobuf/types/known/timestamppb"
+
 	"go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -27,10 +32,8 @@ import (
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
-	"google.golang.org/protobuf/types/known/timestamppb"
 
 	. "github.com/smartystreets/goconvey/convey"
-	"go.chromium.org/luci/common/proto/gerrit"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
@@ -408,4 +411,62 @@ func makeInput(ctx context.Context, builders []*config.Verifiers_Tryjob_Builder)
 			},
 		},
 	}
+}
+
+func TestAllOwnersOnBuilderAllowlist(t *testing.T) {
+	ctx := context.Background()
+	group1 := "group-one"
+	userA := identity.Identity("user:usera@example.com")
+	userB := identity.Identity("user:userb@example.com")
+	userC := identity.Identity("user:userc@example.com")
+
+	group2 := "group-two"
+	userD := identity.Identity("user:userd@example.com")
+
+	ctx = auth.WithState(ctx, &authtest.FakeState{
+		FakeDB: authtest.NewFakeDB(
+			authtest.MockMembership(userA, group1),
+			authtest.MockMembership(userB, group1),
+			authtest.MockMembership(userC, group1),
+			authtest.MockMembership(userD, group2),
+		),
+	})
+	Convey("allOwnersOnBuilderAllowlist", t, func() {
+		Convey("works", func() {
+			Convey("with a single authorized user", func() {
+				allowed, err := allOwnersOnBuilderAllowlist(ctx, []string{userA.Email()}, group1, group2)
+				So(err, ShouldBeNil)
+				So(allowed, ShouldBeTrue)
+			})
+			Convey("with a single unauthorized user", func() {
+				allowed, err := allOwnersOnBuilderAllowlist(ctx, []string{userA.Email()}, group2)
+				So(err, ShouldBeNil)
+				So(allowed, ShouldBeFalse)
+			})
+			Convey("with no allowlists", func() {
+				allowed, err := allOwnersOnBuilderAllowlist(ctx, []string{userA.Email()})
+				So(err, ShouldBeNil)
+				So(allowed, ShouldBeTrue)
+			})
+			Convey("With multiple authorized users", func() {
+				allowed, err := allOwnersOnBuilderAllowlist(ctx, []string{userA.Email(), userB.Email(), userC.Email(), userD.Email()}, group1, group2)
+				So(err, ShouldBeNil)
+				So(allowed, ShouldBeTrue)
+			})
+			Convey("With multiple users, some of which are unauthorized", func() {
+				allowed, err := allOwnersOnBuilderAllowlist(ctx, []string{userA.Email(), userB.Email(), userC.Email(), userD.Email()}, group1)
+				So(err, ShouldBeNil)
+				So(allowed, ShouldBeFalse)
+			})
+		})
+
+		Convey("panics", func() {
+			Convey("with nil users", func() {
+				So(func() { allOwnersOnBuilderAllowlist(ctx, nil, group1) }, ShouldPanicLike, "nil user")
+			})
+			Convey("with zero users", func() {
+				So(func() { allOwnersOnBuilderAllowlist(ctx, []string{}, group1) }, ShouldPanicLike, "nil user")
+			})
+		})
+	})
 }

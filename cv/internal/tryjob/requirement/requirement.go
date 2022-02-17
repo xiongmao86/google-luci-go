@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
+	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
@@ -106,8 +107,19 @@ func allOwnersOnBuilderAllowlist(ctx context.Context, allOwnerEmails []string, a
 	case len(allowLists) == 0:
 		return true, nil
 	}
-	return false, nil
-	// TODO(crbug/1257922): implement actual check.
+	for _, userEmail := range allOwnerEmails {
+		id, err := identity.MakeIdentity(fmt.Sprintf("user:%s", userEmail))
+		if err != nil {
+			return false, err
+		}
+		switch allowed, err := auth.GetState(ctx).DB().IsMember(ctx, id, allowLists); {
+		case err != nil:
+			return false, err
+		case !allowed:
+			return false, nil
+		}
+	}
+	return true, nil
 }
 
 // https://chromium.googlesource.com/infra/luci/luci-go/+/b829424977f4752c8f5e2d3451ec2d7f1a7dc9e2/buildbucket/proto/project_config.proto#220
