@@ -1,0 +1,267 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41c2614_dd698c06",
+        "filename": "cv/internal/run/options.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T20:22:11Z",
+      "side": 1,
+      "message": "`\"CQ_INCLUDE_TRYBOTS\"`\n\nCQ supports legacy key. See: https://source.chromium.org/search?q\u003dCQ_INCLUDE_TRYBOTS",
+      "range": {
+        "startLine": 80,
+        "startChar": 80,
+        "endLine": 80,
+        "endChar": 82
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a570a48b_dc19f433",
+        "filename": "cv/internal/run/options.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T20:22:11Z",
+      "side": 1,
+      "message": "I think you\u0027ll need to change this as well because `ExtractOptions` extract options from only one CL and for multi-CL, `MergeOptions` will be called to merge options extracted from all CLs.\n\nConsider adding test as well.",
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67857806_21395e29",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T20:22:11Z",
+      "side": 1,
+      "message": "Del and add comments.",
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c4a80c_150685c6",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T20:22:11Z",
+      "side": 1,
+      "message": "nit: add a space before",
+      "range": {
+        "startLine": 157,
+        "startChar": 38,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7044530_e0c69e4d",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T20:22:11Z",
+      "side": 1,
+      "message": "I would just name it included_tryjobs rather than using the footer name because included_tryjobs already express the meaning well without adding the cq prefix. We can think about rename the footer after deprecation of CQ later.",
+      "range": {
+        "startLine": 157,
+        "startChar": 18,
+        "endLine": 157,
+        "endChar": 36
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feea799e_9ed18980",
+        "filename": "cv/internal/tryjob/requirement/errors.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T20:22:11Z",
+      "side": 1,
+      "message": "Del",
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fdf70b1_db093a70",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T20:22:11Z",
+      "side": 1,
+      "message": "I\u0027m afraid there could be space around colon and comma and you will need to trim them properly during parsing.",
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4794d880_1fa8f853",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T20:22:11Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e11be3e7_8811a724",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T20:22:11Z",
+      "side": 1,
+      "message": "Del to make the type name shorter, I don\u0027t think it\u0027s adding too much value (as we don\u0027t have multiBuilderInclusionResult).",
+      "range": {
+        "startLine": 266,
+        "startChar": 5,
+        "endLine": 266,
+        "endChar": 18
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f8823c_a81ea4c1",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T20:22:11Z",
+      "side": 1,
+      "message": "It just occurred to me that CQ allows including a triggered by and CQ would walk up the tree to find the top-level builder and trigger it. However, this is not possible after go/luci-cv-triggered-by. We will only allow user to include top-level builders.\n\nTherefore, tl;dr, you will need to filter out triggered by builder here. A better UX would be return both includeableBuilders and triggeredByBuilders here and add another error that detects whether an included builder is a triggered_by builder.",
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "094154f9_5f4959ff",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T20:22:11Z",
+      "side": 1,
+      "message": "experimental tryjob",
+      "range": {
+        "startLine": 381,
+        "startChar": 66,
+        "endLine": 381,
+        "endChar": 76
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27dda0de_6f96201f",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T20:22:11Z",
+      "side": 1,
+      "message": "nit: Please fix the import order. Normally, in CV, the order is\n```\n(\n // block for standard lib\n \n // block for third-party packages like protobuf\n \n // block for luci-go packages except for cv\n \n // block for other packages in cv\n \n // block for dot import\n \n)\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eecb4f56_ea7d385a",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T20:22:11Z",
+      "side": 1,
+      "message": "nit; just inline panicker like what you\u0027ve done on L118",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 53
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
