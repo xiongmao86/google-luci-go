@@ -154,6 +154,7 @@ message Options {
   bool skip_presubmit = 5;
 
   // TODO(tandrii): add CQ_INCLUDE_TRYBOTS / Cq-Include-Trybots.
+  repeated string cq_include_trybots =6;
 }
 
 // LogEntries contains 1+ LogEntry ordered from logically oldest to newest.
