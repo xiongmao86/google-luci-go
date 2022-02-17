@@ -46,6 +46,30 @@
       },
       "revId": "fde83a4aadbc20b4135a9347049085504d14d9c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d30005_dbdbcd32",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-17T00:48:11Z",
+      "side": 1,
+      "message": "Very good point. I think this sgtm as long as this function doesn\u0027t require any information from the snapshot of CL when the Run is just created. But note that trigger isn\u0027t singular. Every CL has a trigger and could be from different ppl (e.g. user 1 vote +1 to CL A and user 2 vote +1 to CL B and LUCI CV will create a Run involving both CL A and B.).",
+      "parentUuid": "5cf28d12_9cc554f5",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 38
+      },
+      "revId": "fde83a4aadbc20b4135a9347049085504d14d9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
