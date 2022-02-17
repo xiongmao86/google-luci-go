@@ -77,7 +77,7 @@ func ExtractOptions(snapshot *changelist.Snapshot) *Options {
 	if isTrue("No-Presubmit", "NOPRESUBMIT") {
 		o.SkipPresubmit = true
 	}
-	// TODO(tandrii): parse CQ-IncludeTrybots.
+	o.CqIncludeTrybots = append(o.CqIncludeTrybots, valuesOf("Cq-Include-Trybots", "")...)
 	return o
 }
 
