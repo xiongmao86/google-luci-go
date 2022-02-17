@@ -169,8 +169,33 @@ func getIncludedTryjobs(directives []string) (stringset.Set, ComputationFailure)
 //
 // Panincs if any regex is invalid.
 func locationMatch(ctx context.Context, locationRegexp, locationRegexpExclude []string, cls []*run.RunCL) (bool, error) {
-	// TODO(crbug/1257922): implement
-	return true, nil
+	if len(locationRegexp) == 0 {
+		locationRegexp = append(locationRegexp, ".*")
+	}
+
+	allFiles := stringset.NewFromSlice(cls[0].Detail.GetGerrit().GetFiles()...)
+	for i, cl := range cls {
+		if i != 0 {
+			allFiles.AddAll(cl.Detail.GetGerrit().Files)
+		}
+	}
+	for _, lre := range locationRegexpExclude {
+		re := regexp.MustCompile(fmt.Sprintf("^%s$", lre))
+		for f := range allFiles {
+			if re.MatchString(f) {
+				allFiles.Del(f)
+			}
+		}
+	}
+	for _, lri := range locationRegexp {
+		re := regexp.MustCompile(fmt.Sprintf("^%s$", lri))
+		for f := range allFiles {
+			if re.MatchString(f) {
+				return true, nil
+			}
+		}
+	}
+	return false, nil
 }
 
 // makeBuildbucketDefinition converts a builder name to a minimal Definition.
