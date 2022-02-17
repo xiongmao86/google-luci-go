@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e4ca16_dfd72518",
+        "filename": "cv/internal/run/options.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-17T22:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e41c2614_dd698c06",
+      "range": {
+        "startLine": 80,
+        "startChar": 80,
+        "endLine": 80,
+        "endChar": 82
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a570a48b_dc19f433",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee84dee_cdd30ba7",
+        "filename": "cv/internal/run/options.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-17T22:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a570a48b_dc19f433",
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67857806_21395e29",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-02-17T20:22:11Z",
       "side": 1,
       "message": "Del and add comments.",
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f463457_2a9a4ad2",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-17T22:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67857806_21395e29",
       "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +164,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f38c28d_c1ab5153",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-17T22:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11c4a80c_150685c6",
+      "range": {
+        "startLine": 157,
+        "startChar": 38,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3226b6_46873dad",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-17T22:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7044530_e0c69e4d",
+      "range": {
+        "startLine": 157,
+        "startChar": 18,
+        "endLine": 157,
+        "endChar": 36
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feea799e_9ed18980",
@@ -121,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ea256b_93c5204f",
+        "filename": "cv/internal/tryjob/requirement/errors.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-17T22:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feea799e_9ed18980",
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fdf70b1_db093a70",
@@ -134,6 +260,24 @@
       "writtenOn": "2022-02-17T20:22:11Z",
       "side": 1,
       "message": "I\u0027m afraid there could be space around colon and comma and you will need to trim them properly during parsing.",
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3b363c_d3f397e9",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-17T22:09:08Z",
+      "side": 1,
+      "message": "SG. Though this has the effect that builder names cannot start or end with spaces (Which seems safe to assume, but I don\u0027t know where to confirm it)",
+      "parentUuid": "9fdf70b1_db093a70",
       "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -178,6 +322,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1f70ba_f13b3632",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-17T22:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e11be3e7_8811a724",
+      "range": {
+        "startLine": 266,
+        "startChar": 5,
+        "endLine": 266,
+        "endChar": 18
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04f8823c_a81ea4c1",
@@ -195,6 +363,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0af7817_9aae1ddc",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-17T22:09:08Z",
+      "side": 1,
+      "message": "SG. Returning the two stringsets now, added new error ptal",
+      "parentUuid": "04f8823c_a81ea4c1",
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "094154f9_5f4959ff",
@@ -208,6 +394,30 @@
       "writtenOn": "2022-02-17T20:22:11Z",
       "side": 1,
       "message": "experimental tryjob",
+      "range": {
+        "startLine": 381,
+        "startChar": 66,
+        "endLine": 381,
+        "endChar": 76
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8bd5ff_9e5e3d4e",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-17T22:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "094154f9_5f4959ff",
       "range": {
         "startLine": 381,
         "startChar": 66,
@@ -241,6 +451,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5856f0fa_f6318254",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-17T22:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27dda0de_6f96201f",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eecb4f56_ea7d385a",
@@ -254,6 +488,30 @@
       "writtenOn": "2022-02-17T20:22:11Z",
       "side": 1,
       "message": "nit; just inline panicker like what you\u0027ve done on L118",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 53
+      },
+      "revId": "fd3778d7ac22eda209859ff32f6436bc35444ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d994836_ddf83503",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-17T22:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eecb4f56_ea7d385a",
       "range": {
         "startLine": 112,
         "startChar": 2,
