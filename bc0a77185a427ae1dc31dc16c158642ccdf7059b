@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30ee4d9_e52582ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-17T22:27:26Z",
+      "side": 1,
+      "message": "Could you make sure https://chromium.googlesource.com/infra/infra/+/main/doc/users/vpython.md#Specification-Probing is up-to-date with the logic changes?\n",
+      "revId": "bc0a77185a427ae1dc31dc16c158642ccdf7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
