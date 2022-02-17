@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e17e92_33270851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-17T23:57:02Z",
+      "side": 1,
+      "message": "I can also remove v4 from this CL, I just needed two versions to test the script works. It will not be actually referenced by anything.",
+      "revId": "a015b5f15628814b1335d0f486606e35cde76afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
