@@ -224,7 +224,7 @@ func (opts *EditRecipeBundleOpts) prepBundle(ctx context.Context, inDir, recipes
 		args = append(args, "-O", fmt.Sprintf("%s=%s", projID, path))
 	}
 	args = append(args, "bundle", "--destination", filepath.Join(toDirectory))
-	cmd := logCmd(ctx, inDir, "python", args...)
+	cmd := logCmd(ctx, inDir, "python3", args...)
 	if logging.GetLevel(ctx) < logging.Info {
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr
