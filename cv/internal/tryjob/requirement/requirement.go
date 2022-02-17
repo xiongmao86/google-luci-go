@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
+	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
@@ -100,14 +101,26 @@ func (r ComputationResult) OK() bool {
 //       allowed to use a certain builder, if no allowList groups are defined,
 //       then the expectation is that the action is allowed by default.
 func getDisallowedOwners(ctx context.Context, allOwnerEmails []string, allowLists ...string) ([]string, error) {
+	var disallowed []string
 	switch {
 	case len(allOwnerEmails) == 0:
 		panic(fmt.Errorf("cannot check membership of nil user"))
 	case len(allowLists) == 0:
 		return nil, nil
 	}
-	return allOwnerEmails, nil
-	// TODO(crbug/1257922): implement actual check.
+	for _, userEmail := range allOwnerEmails {
+		id, err := identity.MakeIdentity(fmt.Sprintf("user:%s", userEmail))
+		if err != nil {
+			return nil, err
+		}
+		switch allowed, err := auth.GetState(ctx).DB().IsMember(ctx, id, allowLists); {
+		case err != nil:
+			return nil, err
+		case !allowed:
+			disallowed = append(disallowed, userEmail)
+		}
+	}
+	return disallowed, nil
 }
 
 // https://chromium.googlesource.com/infra/luci/luci-go/+/b829424977f4752c8f5e2d3451ec2d7f1a7dc9e2/buildbucket/proto/project_config.proto#220
@@ -126,7 +139,7 @@ var includeLineRegexp = regexp.MustCompile(
 
 // TODO(robertocn): Consider moving the parsing of the Cq-Include-Trybots
 // directives to the place where the footer values are extracted, and refactor
-// RunOptions.CqIncludeTrybots accordingly (e.g. to be a list of builder ids).
+// RunOptions.IncludeTrybots accordingly (e.g. to be a list of builder ids).
 func parseBuilderStrings(line string) ([]string, ComputationFailure) {
 	if !includeLineRegexp.MatchString(line) {
 		return nil, &invalidCQIncludedTryjobs{line}
@@ -369,7 +382,7 @@ func Compute(ctx context.Context, in Input) (*ComputationResult, error) {
 		RetryConfig: in.ConfigGroup.Content.GetVerifiers().GetTryjob().GetRetryConfig(),
 	}}
 
-	explicitlyIncluded, compFail := getIncludedTryjobs(in.RunOptions.GetCqIncludeTrybots())
+	explicitlyIncluded, compFail := getIncludedTryjobs(in.RunOptions.GetIncludedTrybots())
 	if compFail != nil {
 		return &ComputationResult{ComputationFailure: compFail}, nil
 	}

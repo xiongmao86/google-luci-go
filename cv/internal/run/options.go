@@ -77,7 +77,7 @@ func ExtractOptions(snapshot *changelist.Snapshot) *Options {
 	if isTrue("No-Presubmit", "NOPRESUBMIT") {
 		o.SkipPresubmit = true
 	}
-	o.CqIncludeTrybots = append(o.CqIncludeTrybots, valuesOf("Cq-Include-Trybots", "")...)
+	o.IncludedTrybots = append(o.IncludedTrybots, valuesOf("Cq-Include-Trybots", "CQ_INCLUDE_TRYBOTS")...)
 	return o
 }
 
@@ -97,5 +97,6 @@ func MergeOptions(a, b *Options) *Options {
 		SkipPresubmit:          a.SkipPresubmit || b.SkipPresubmit,
 		SkipEquivalentBuilders: a.SkipEquivalentBuilders || b.SkipEquivalentBuilders,
 		SkipTreeChecks:         a.SkipTreeChecks || b.SkipTreeChecks,
+		IncludedTrybots:        append(a.IncludedTrybots, b.IncludedTrybots...),
 	}
 }
