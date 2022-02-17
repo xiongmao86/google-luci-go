@@ -70,6 +70,30 @@
       },
       "revId": "fde83a4aadbc20b4135a9347049085504d14d9c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77b22006_88134249",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-17T00:55:49Z",
+      "side": 1,
+      "message": "ah. you are right. Then, it should take []*run.Trigger, and []*changelist.CL.\n\nIt\u0027s guaranteed that the following is always true?\n```\nall(tr.Mode \u003d\u003d triggers[0].Mode for tr in triggers)\n```",
+      "parentUuid": "64d30005_dbdbcd32",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 38
+      },
+      "revId": "fde83a4aadbc20b4135a9347049085504d14d9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
