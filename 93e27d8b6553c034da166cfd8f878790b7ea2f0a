@@ -33,6 +33,24 @@
       "message": "nit; since this is actually all in Go, we could put this as a constant in the buildbucket root package (so then the server can use it too)",
       "revId": "93e27d8b6553c034da166cfd8f878790b7ea2f0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "137d7434_cc069ba8",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-18T03:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ef9a60_d9f4e5fe",
+      "revId": "93e27d8b6553c034da166cfd8f878790b7ea2f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
