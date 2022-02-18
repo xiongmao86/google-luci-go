@@ -81,6 +81,30 @@
       },
       "revId": "95eb1896e234de54798a3dabc488c93b5477dc05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a84f89_02599479",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-18T20:11:14Z",
+      "side": 1,
+      "message": "Hmm, I didn\u0027t noticed that v1.go... Well if there\u0027re already v1 metrics served by gobb, then it\u0027s fine.",
+      "parentUuid": "e3bcde87_aaa403da",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "95eb1896e234de54798a3dabc488c93b5477dc05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

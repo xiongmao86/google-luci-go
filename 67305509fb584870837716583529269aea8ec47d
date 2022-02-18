@@ -16,6 +16,103 @@
       "message": "ping 😊",
       "revId": "67305509fb584870837716583529269aea8ec47d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7cf6717_9c6eb829",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-18T20:11:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t nOrig be deducted here?\n\nSame for L49",
+      "revId": "67305509fb584870837716583529269aea8ec47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be6bf54_e0dc76af",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-18T20:11:14Z",
+      "side": 1,
+      "message": "So we log an error but still clear its lease?",
+      "revId": "67305509fb584870837716583529269aea8ec47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137e3e41_64962d50",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-18T20:11:14Z",
+      "side": 1,
+      "message": "So if b.Proto.Status is pb.Status_STARTED, it\u0027ll be reset back to pb.Status_SCHEDULED?",
+      "revId": "67305509fb584870837716583529269aea8ec47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42795e78_22022c9b",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-18T20:11:14Z",
+      "side": 1,
+      "message": "My recent change https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3462315 merged this into appengine/tasks. You need to rebase.\n\nBut OTOH, do we need to notify pubsub here? I mean IIUC we only notify pubsub if a build just starts or ends.",
+      "range": {
+        "startLine": 184,
+        "startChar": 35,
+        "endLine": 184,
+        "endChar": 41
+      },
+      "revId": "67305509fb584870837716583529269aea8ec47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80374ae6_b06e7207",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-18T20:11:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be Lte?",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 5
+      },
+      "revId": "67305509fb584870837716583529269aea8ec47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
