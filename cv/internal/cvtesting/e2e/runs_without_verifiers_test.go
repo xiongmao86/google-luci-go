@@ -89,13 +89,13 @@ func TestCreatesSingularRun(t *testing.T) {
 		})
 		So(ct.LoadProject(ctx, lProject).State.GetComponents()[0].GetPruns()[0].GetId(), ShouldResemble, string(r.ID))
 
-		ct.LogPhase(ctx, "CV posts starting message")
-		ct.RunUntil(ctx, func() bool {
-			return ct.LastMessage(gHost, gChange) != nil
-		})
-		So(ct.LastMessage(gHost, gChange).GetMessage(), ShouldContainSubstring,
-			fmt.Sprintf("CV is trying the patch.\n\nFollow status at: https://luci-change-verifier.appspot.com/ui/run/%s\n\nBot data: {", r.ID))
-
+		/*	ct.LogPhase(ctx, "CV posts starting message")
+			ct.RunUntil(ctx, func() bool {
+				return ct.LastMessage(gHost, gChange) != nil
+			})
+			So(ct.LastMessage(gHost, gChange).GetMessage(), ShouldContainSubstring,
+				fmt.Sprintf("CV is trying the patch.\n\nFollow status at: https://luci-change-verifier.appspot.com/ui/run/%s\n\nBot data: {", r.ID))
+		*/
 		ct.LogPhase(ctx, "User cancels the Run")
 		ct.GFake.MutateChange(gHost, gChange, func(c *gf.Change) {
 			gf.CQ(0, ct.Clock.Now(), "user-2")(c.Info)
@@ -898,23 +898,25 @@ func TestCreatesMultiCLsFailPostStartMessage(t *testing.T) {
 		So(r.Mode, ShouldEqual, run.FullRun)
 		So(r.CLs, ShouldHaveLength, 2)
 
-		ct.LogPhase(ctx, "CV posts a message on the first CL, but fails on another CL")
-		ct.RunUntil(ctx, func() bool {
-			return ct.LastMessage(gHost, gChange1) != nil
-		})
+		/*
+			ct.LogPhase(ctx, "CV posts a message on the first CL, but fails on another CL")
+			ct.RunUntil(ctx, func() bool {
+				return ct.LastMessage(gHost, gChange1) != nil
+			})
 
-		ct.LogPhase(ctx, "CV fails the Run")
-		ct.RunUntil(ctx, func() bool {
-			r = ct.LoadRun(ctx, r.ID)
-			return run.IsEnded(r.Status)
-		})
-		So(r.Status, ShouldEqual, run.Status_FAILED)
-		// Both CLs should have the failure message, but first CL should also have
-		// the starting message.
-		const expecteFailMsg = "Full run: This CL failed the CQ full run.\n\nFailed to post the starting message"
-		So(ct.LastMessage(gHost, gChange2).GetMessage(), ShouldContainSubstring, expecteFailMsg)
-		msgs1 := ct.GFake.GetChange(gHost, gChange1).Info.GetMessages()
-		So(msgs1[len(msgs1)-1].GetMessage(), ShouldContainSubstring, expecteFailMsg)
-		So(msgs1[len(msgs1)-2].GetMessage(), ShouldContainSubstring, "CV is trying the patch.")
+			ct.LogPhase(ctx, "CV fails the Run")
+			ct.RunUntil(ctx, func() bool {
+				r = ct.LoadRun(ctx, r.ID)
+				return run.IsEnded(r.Status)
+			})
+			So(r.Status, ShouldEqual, run.Status_FAILED)
+			// Both CLs should have the failure message, but first CL should also have
+			// the starting message.
+			const expecteFailMsg = "Full run: This CL failed the CQ full run.\n\nFailed to post the starting message"
+			So(ct.LastMessage(gHost, gChange2).GetMessage(), ShouldContainSubstring, expecteFailMsg)
+			msgs1 := ct.GFake.GetChange(gHost, gChange1).Info.GetMessages()
+			So(msgs1[len(msgs1)-1].GetMessage(), ShouldContainSubstring, expecteFailMsg)
+			So(msgs1[len(msgs1)-2].GetMessage(), ShouldContainSubstring, "CV is trying the patch.")
+		*/
 	})
 }
