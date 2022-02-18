@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e165ede_9ac4a7ef",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-18T23:29:27Z",
+      "side": 1,
+      "message": "why do you have KeysOnly(true), but then have the callback take *model.Build?\n\nIMO drop KeysOnly(true) from up top; If you want keys, then have this callback accept *Key (and RunBatch will automatically convert it to keys-only query)",
+      "range": {
+        "startLine": 220,
+        "startChar": 64,
+        "endLine": 220,
+        "endChar": 69
+      },
+      "revId": "c790cc80009c668e38d09392b6ceb989f4e4bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
