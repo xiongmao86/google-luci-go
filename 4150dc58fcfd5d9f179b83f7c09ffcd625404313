@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a394754_32ca85e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-18T20:20:19Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3473398",
+      "parentUuid": "ba735203_2b03c042",
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cd92777_ad4a3a66",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62905f5f_fc960f74",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-18T20:20:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd92777_ad4a3a66",
+      "range": {
+        "startLine": 163,
+        "startChar": 30,
+        "endLine": 163,
+        "endChar": 33
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e67e661_48151154",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-02-18T01:58:59Z",
       "side": 1,
       "message": "Del, they are all not allowed now.",
+      "range": {
+        "startLine": 48,
+        "startChar": 22,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002ddde5_1ae537a5",
+        "filename": "cv/internal/tryjob/requirement/errors.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-18T20:20:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e67e661_48151154",
       "range": {
         "startLine": 48,
         "startChar": 22,
@@ -110,6 +176,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb5acbd_be822516",
+        "filename": "cv/internal/tryjob/requirement/errors.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-18T20:20:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4ad2de7_76a73d5b",
+      "range": {
+        "startLine": 81,
+        "startChar": 35,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389f7ee3_923bc417",
+        "filename": "cv/internal/tryjob/requirement/errors.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-18T20:20:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89bda9db_8b44fb27",
+      "range": {
+        "startLine": 81,
+        "startChar": 84,
+        "endLine": 81,
+        "endChar": 86
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a98e8d9_4bc80bde",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-02-18T01:58:59Z",
       "side": 1,
       "message": "I think you mean `\\s*`. also, I wouldn\u0027t add it here because spaces are not part of `project/bucket`. Consider following structure\n\n```\nvar builderRE \u003d `[a-zA-Z0-9\\-_.\\(\\) ]+`\nvar projectRE \u003d `[a-z0-9\\-_.]+`\nvar bucketRE \u003d `[a-z0-9\\-_.]+`\nvar buildersRE \u003d fmt.Sprintf(`%s/%s\\s*:\\s*%s(\\s*,\\s*%s)*`,projectRE, bucketRE, builderRE)\nvar includeLineRegexp \u003d fmt.Sprintf(`^\\s*%s(\\s*;\\s*%s)*\\s*$`, buildersRE, buildersRE)\n```",
+      "range": {
+        "startLine": 119,
+        "startChar": 23,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46e4b9c_7220c02f",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-18T20:20:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a98e8d9_4bc80bde",
       "range": {
         "startLine": 119,
         "startChar": 23,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3813616e_bfec6182",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-18T20:20:19Z",
+      "side": 1,
+      "message": "Added for consistency, but wouldn\u0027t the trimspace on bucketSegment below have the same effect?",
+      "parentUuid": "ca5d9c31_d7969d8d",
+      "range": {
+        "startLine": 135,
+        "startChar": 45,
+        "endLine": 135,
+        "endChar": 49
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c24628cd_8ec48f5e",
@@ -169,6 +331,30 @@
       "writtenOn": "2022-02-18T01:58:59Z",
       "side": 1,
       "message": "Is this necessary? undefined is anyway 0 length.",
+      "range": {
+        "startLine": 383,
+        "startChar": 89,
+        "endLine": 383,
+        "endChar": 123
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d3aee6_ba3e19a2",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-18T20:20:19Z",
+      "side": 1,
+      "message": "Good point. I coded this before adding the switch structure. Fixed.",
+      "parentUuid": "c24628cd_8ec48f5e",
       "range": {
         "startLine": 383,
         "startChar": 89,
