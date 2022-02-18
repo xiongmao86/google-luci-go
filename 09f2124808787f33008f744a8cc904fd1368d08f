@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68e1d5a7_c2a5c1b8",
+        "filename": "cv/internal/cvtesting/e2e/runs_without_verifiers_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-18T22:35:06Z",
+      "side": 1,
+      "message": "hmmm.. this test has nothing to do with tryjob requirement. Why does it fail?",
+      "revId": "09f2124808787f33008f744a8cc904fd1368d08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac01a8fb_3c5de07d",
         "filename": "cv/internal/run/impl/handler/start.go",
         "patchSetId": 3
