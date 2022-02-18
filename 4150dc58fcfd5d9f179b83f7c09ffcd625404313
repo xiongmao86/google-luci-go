@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba735203_2b03c042",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-18T01:58:59Z",
+      "side": 1,
+      "message": "Before you land this change, Cna you comment out these two cases[1]? Because compute now may return incorrect requirement or fail the computation incorrectly.\n\n[1]:https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start.go;l\u003d109-128;drc\u003ddac816e3aa366003ab57a28cbc9b9ccb442ee3b2",
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd92777_ad4a3a66",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-18T01:58:59Z",
+      "side": 1,
+      "message": "I\u0027d use tryjobs for consistency in terminologies.",
+      "range": {
+        "startLine": 163,
+        "startChar": 30,
+        "endLine": 163,
+        "endChar": 33
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e67e661_48151154",
+        "filename": "cv/internal/tryjob/requirement/errors.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-18T01:58:59Z",
+      "side": 1,
+      "message": "Del, they are all not allowed now.",
+      "range": {
+        "startLine": 48,
+        "startChar": 22,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89bda9db_8b44fb27",
+        "filename": "cv/internal/tryjob/requirement/errors.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-18T01:58:59Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 81,
+        "startChar": 84,
+        "endLine": 81,
+        "endChar": 86
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ad2de7_76a73d5b",
+        "filename": "cv/internal/tryjob/requirement/errors.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-18T01:58:59Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 81,
+        "startChar": 35,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a98e8d9_4bc80bde",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-18T01:58:59Z",
+      "side": 1,
+      "message": "I think you mean `\\s*`. also, I wouldn\u0027t add it here because spaces are not part of `project/bucket`. Consider following structure\n\n```\nvar builderRE \u003d `[a-zA-Z0-9\\-_.\\(\\) ]+`\nvar projectRE \u003d `[a-z0-9\\-_.]+`\nvar bucketRE \u003d `[a-z0-9\\-_.]+`\nvar buildersRE \u003d fmt.Sprintf(`%s/%s\\s*:\\s*%s(\\s*,\\s*%s)*`,projectRE, bucketRE, builderRE)\nvar includeLineRegexp \u003d fmt.Sprintf(`^\\s*%s(\\s*;\\s*%s)*\\s*$`, buildersRE, buildersRE)\n```",
+      "range": {
+        "startLine": 119,
+        "startChar": 23,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca5d9c31_d7969d8d",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-18T01:58:59Z",
+      "side": 1,
+      "message": "strings.TrimSpace(line)",
+      "range": {
+        "startLine": 135,
+        "startChar": 45,
+        "endLine": 135,
+        "endChar": 49
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24628cd_8ec48f5e",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-18T01:58:59Z",
+      "side": 1,
+      "message": "Is this necessary? undefined is anyway 0 length.",
+      "range": {
+        "startLine": 383,
+        "startChar": 89,
+        "endLine": 383,
+        "endChar": 123
+      },
+      "revId": "4150dc58fcfd5d9f179b83f7c09ffcd625404313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
