@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b303269_8534497e",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-18T22:17:28Z",
+      "side": 1,
+      "message": "10 builds are caught by the search query, but it doesn\u0027t mean we\u0027ll skip expiring all of them, right?",
+      "parentUuid": "82199a73_642d10b1",
+      "revId": "67305509fb584870837716583529269aea8ec47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3be6bf54_e0dc76af",
         "filename": "buildbucket/appengine/internal/buildcron/expired.go",
         "patchSetId": 5
@@ -125,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f976f69_add15019",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-18T22:17:28Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with v1 builds so I don\u0027t really know the expected behavior. Robbie, WDYT?",
+      "parentUuid": "caaa1727_6f7db352",
+      "revId": "67305509fb584870837716583529269aea8ec47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42795e78_22022c9b",
         "filename": "buildbucket/appengine/internal/buildcron/expired.go",
         "patchSetId": 5
@@ -160,6 +196,30 @@
       "side": 1,
       "message": "done.\n\n\u003e\u003e IIUC we only notify pubsub if a build just starts or ends.\nDo you mean that we intend to notify pubsub for build starts and ends only?\nI glanced at notification.go but don\u0027t find a filtering statement.\n\n\u003e\u003e  do we need to notify pubsub here?\nI think only the project owners can answer the question. From what I can tell, pybb has sent a notification for lease resets.",
       "parentUuid": "42795e78_22022c9b",
+      "range": {
+        "startLine": 184,
+        "startChar": 35,
+        "endLine": 184,
+        "endChar": 41
+      },
+      "revId": "67305509fb584870837716583529269aea8ec47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3708f7e_80f1941f",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-18T22:17:28Z",
+      "side": 1,
+      "message": "\u003e done.\n\u003e \n\u003e \u003e\u003e IIUC we only notify pubsub if a build just starts or ends.\n\u003e Do you mean that we intend to notify pubsub for build starts and ends only?\n\u003e I glanced at notification.go but don\u0027t find a filtering statement.\n\nThat\u0027s based on the code search I did on NotifyPubSub. I didn\u0027t find NotifyPubSub is called in schedule_build.go, so I assume we don\u0027t notify pubsub on a scheduled build.\n\u003e \n\u003e \u003e\u003e  do we need to notify pubsub here?\n\u003e I think only the project owners can answer the question. From what I can tell, pybb has sent a notification for lease resets.\nCould you share the code search link here?",
+      "parentUuid": "8470a152_31ffddd6",
       "range": {
         "startLine": 184,
         "startChar": 35,
