@@ -16,6 +16,41 @@
       "message": "I can also remove v4 from this CL, I just needed two versions to test the script works. It will not be actually referenced by anything.",
       "revId": "a015b5f15628814b1335d0f486606e35cde76afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d518f8_4f40c4db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-18T00:22:41Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "83e17e92_33270851",
+      "revId": "a015b5f15628814b1335d0f486606e35cde76afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b40b3b_22b76477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-18T00:22:41Z",
+      "side": 1,
+      "message": "lgtm\n\nwdyt about also generating a go module per version (probably just a go:embed) statement which would let this be easily served from e.g. \u0027static/bootstrap/vX\u0027?",
+      "revId": "a015b5f15628814b1335d0f486606e35cde76afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
