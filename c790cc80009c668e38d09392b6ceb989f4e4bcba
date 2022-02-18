@@ -46,6 +46,30 @@
       },
       "revId": "c790cc80009c668e38d09392b6ceb989f4e4bcba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1faf65e0_9fe120f1",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-18T23:40:57Z",
+      "side": 1,
+      "message": "actually, it could have. The test didn\u0027t verify whether the field reset was due to reset_lease(), or KeysOnly(true).",
+      "parentUuid": "97a5e0f0_d6e144af",
+      "range": {
+        "startLine": 220,
+        "startChar": 64,
+        "endLine": 220,
+        "endChar": 69
+      },
+      "revId": "c790cc80009c668e38d09392b6ceb989f4e4bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
