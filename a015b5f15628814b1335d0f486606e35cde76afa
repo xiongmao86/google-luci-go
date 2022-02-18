@@ -51,6 +51,42 @@
       "message": "lgtm\n\nwdyt about also generating a go module per version (probably just a go:embed) statement which would let this be easily served from e.g. \u0027static/bootstrap/vX\u0027?",
       "revId": "a015b5f15628814b1335d0f486606e35cde76afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc401ef7_09c68d5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-18T00:37:06Z",
+      "side": 1,
+      "message": "Removed v4.",
+      "parentUuid": "e4d518f8_4f40c4db",
+      "revId": "a015b5f15628814b1335d0f486606e35cde76afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7989aff7_6e82b594",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-18T00:37:06Z",
+      "side": 1,
+      "message": "I don\u0027t think it is necessary currently, we have no trouble serving it as static on GAE. Embedding it would slow down compilation a bit and increase binary size and its memory footprint by 1.5MB.",
+      "parentUuid": "47b40b3b_22b76477",
+      "revId": "a015b5f15628814b1335d0f486606e35cde76afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
