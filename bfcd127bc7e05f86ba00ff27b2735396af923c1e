@@ -16,6 +16,24 @@
       "message": "Do you have a demo/screenshot?",
       "revId": "bfcd127bc7e05f86ba00ff27b2735396af923c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3115445_d1d264d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-18T03:55:31Z",
+      "side": 1,
+      "message": "https://11024-7c3dfb7-weiweilin-schedule-cancel-build-dot-luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/android-marshmallow-arm64-rel-swarming/23741/overview\n\nYou can retry that build, then cancel it.",
+      "parentUuid": "c5342c99_eb675866",
+      "revId": "bfcd127bc7e05f86ba00ff27b2735396af923c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
