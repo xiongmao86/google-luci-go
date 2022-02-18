@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16be2b8e_4ff61dc2",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-18T23:53:28Z",
+      "side": 1,
+      "message": "Let\u0027s just make isleased\u003dfalse after the log here? Otherwise these entities will clog up this query indefinitely.",
+      "revId": "18cc497a2b48c9d2d31ea67b9ce020ca66f9b921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27269bcd_5c3770bf",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-18T23:53:28Z",
+      "side": 1,
+      "message": "\"Reset X/Y expired leases\"?",
+      "range": {
+        "startLine": 187,
+        "startChar": 37,
+        "endLine": 187,
+        "endChar": 63
+      },
+      "revId": "18cc497a2b48c9d2d31ea67b9ce020ca66f9b921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

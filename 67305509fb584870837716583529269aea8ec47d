@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be96b07e_f241c92f",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-18T23:53:28Z",
+      "side": 1,
+      "message": "I think we should keep the same behavior for now.\n\nSo in v1 there\u0027s no guarantee of what, exactly, \"has\" the lease. There\u0027s no cancel API available.",
+      "parentUuid": "4f976f69_add15019",
+      "revId": "67305509fb584870837716583529269aea8ec47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42795e78_22022c9b",
         "filename": "buildbucket/appengine/internal/buildcron/expired.go",
         "patchSetId": 5
