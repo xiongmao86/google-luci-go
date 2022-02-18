@@ -70,6 +70,30 @@
       },
       "revId": "c790cc80009c668e38d09392b6ceb989f4e4bcba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e2a255_92d1e536",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-18T23:55:03Z",
+      "side": 1,
+      "message": "It is actually that KeysOnly(true) was correct. resetLeases() re-fetches a given build for a verification, so this search query only needs to pass a key.\n\nYes, you are right that the param in the search cb could have been typed as *datastore.Key, but I typed it as *model.Build, so that I can just pass it into batch, and resetLeases() pass the given slice to datastore.Get() w/o additional construction.",
+      "parentUuid": "1faf65e0_9fe120f1",
+      "range": {
+        "startLine": 220,
+        "startChar": 64,
+        "endLine": 220,
+        "endChar": 69
+      },
+      "revId": "c790cc80009c668e38d09392b6ceb989f4e4bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
