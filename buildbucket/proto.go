@@ -36,6 +36,9 @@ const BuildTokenHeader = "x-build-token"
 // TODO(crbug.com/1031205) Replace BuildTokenHeader with this.
 const BuildbucketTokenHeader = "x-buildbucket-token"
 
+// MinUpdateBuildInterval is the minimum interval bbagent should call UpdateBuild.
+const MinUpdateBuildInterval = 30 * time.Second
+
 // Well-known experiment strings.
 //
 // See the Builder.experiments field documentation.

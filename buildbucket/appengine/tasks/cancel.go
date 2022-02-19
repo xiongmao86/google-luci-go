@@ -29,6 +29,7 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/tq"
 
+	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	taskdefs "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
@@ -64,7 +65,7 @@ func StartCancel(ctx context.Context, bID int64, summary string) (*model.Build, 
 			return errors.Annotate(err, "failed to store build: %d", bld.ID).Err()
 		}
 		// Enqueue the task to finally cancel the build.
-		if err := ScheduleCancelBuildTask(ctx, bID, bld.Proto.GracePeriod); err != nil {
+		if err := ScheduleCancelBuildTask(ctx, bID, buildbucket.MinUpdateBuildInterval + bld.Proto.GracePeriod); err != nil {
 			return errors.Annotate(err, "failed to enqueue cancel task for build: %d", bld.ID).Err()
 		}
 		return nil
