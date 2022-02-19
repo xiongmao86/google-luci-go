@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "496b53c7_eb88e5e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-19T00:22:38Z",
+      "side": 1,
+      "message": "Marking as resolved; I think this was addressed in another comment. gobb is already supporting both v1 and v2 metrics.",
+      "parentUuid": "f4f242d9_0da4eaf5",
+      "revId": "95eb1896e234de54798a3dabc488c93b5477dc05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53976c42_ab6a09cb",

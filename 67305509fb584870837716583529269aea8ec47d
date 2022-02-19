@@ -195,6 +195,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "772c89ae_090bb015",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-19T00:22:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be96b07e_f241c92f",
+      "revId": "67305509fb584870837716583529269aea8ec47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42795e78_22022c9b",
@@ -280,6 +298,30 @@
       "side": 1,
       "message": "- https://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-[2]: buildbucket/expiration.py;l\u003d58?q\u003don_build_resetting\n- https://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/expiration.py;l\u003d101?q\u003don_build\n- https://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/events.py;l\u003d91?q\u003dnotifications.enqueue",
       "parentUuid": "d3708f7e_80f1941f",
+      "range": {
+        "startLine": 184,
+        "startChar": 35,
+        "endLine": 184,
+        "endChar": 41
+      },
+      "revId": "67305509fb584870837716583529269aea8ec47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887ba069_73201ba7",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-19T00:22:38Z",
+      "side": 1,
+      "message": "marking as resolved; let me know if you have more questions.",
+      "parentUuid": "c2347d59_dc7c6393",
       "range": {
         "startLine": 184,
         "startChar": 35,
