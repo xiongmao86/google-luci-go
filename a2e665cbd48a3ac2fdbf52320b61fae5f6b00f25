@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89f6ea8_d1fbd17a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-19T18:29:56Z",
+      "side": 1,
+      "message": "nit: linewrap",
+      "revId": "a2e665cbd48a3ac2fdbf52320b61fae5f6b00f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0bad9f1a_5f7c4d5a",
@@ -14,6 +31,40 @@
       "writtenOn": "2022-02-19T07:56:34Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "a2e665cbd48a3ac2fdbf52320b61fae5f6b00f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e13c719_53150ea5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-19T18:29:56Z",
+      "side": 1,
+      "message": "(I considered suggesting that bbagent should be adjusted to include a non-nil but empty FieldMask, but I realize there\u0027s no \"convenience\" argument for UpdateBuild - it\u0027s always going to be low-level plumbing, and so explicitness at 100% of the callsites is fine)",
+      "revId": "a2e665cbd48a3ac2fdbf52320b61fae5f6b00f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd24f5cb_81231f99",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-19T18:29:56Z",
+      "side": 1,
+      "message": "nit: gofmt",
       "revId": "a2e665cbd48a3ac2fdbf52320b61fae5f6b00f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
