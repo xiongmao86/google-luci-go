@@ -220,7 +220,7 @@ func TestUpdateConfig(t *testing.T) {
 						ConfigGroupIndexes: []int32{0}, // g0
 						Status:             prjpb.PCL_OK,
 						Trigger: &run.Trigger{
-							Mode: string(run.FullRun),
+							Mode: string(common.FullRun),
 							Time: triggerTS,
 						},
 					},
@@ -230,7 +230,7 @@ func TestUpdateConfig(t *testing.T) {
 						ConfigGroupIndexes: []int32{1}, // g1
 						Status:             prjpb.PCL_OK,
 						Trigger: &run.Trigger{
-							Mode: string(run.DryRun),
+							Mode: string(common.DryRun),
 							Time: triggerTS,
 						},
 					},
@@ -240,7 +240,7 @@ func TestUpdateConfig(t *testing.T) {
 						ConfigGroupIndexes: []int32{1}, // g1
 						Status:             prjpb.PCL_OK,
 						Trigger: &run.Trigger{
-							Mode: string(run.DryRun),
+							Mode: string(common.DryRun),
 							Time: triggerTS,
 						},
 						Deps: []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
@@ -294,7 +294,7 @@ func TestUpdateConfig(t *testing.T) {
 							ConfigGroupIndexes: []int32{0, 1}, // +g1, because g1 is no longer "fallback: YES"
 							Status:             prjpb.PCL_OK,
 							Trigger: &run.Trigger{
-								Mode: string(run.FullRun),
+								Mode: string(common.FullRun),
 								Time: triggerTS,
 							},
 						},
@@ -408,7 +408,7 @@ func TestUpdateConfig(t *testing.T) {
 					Eversion:           cl101.EVersion,
 					ConfigGroupIndexes: []int32{0}, // g0
 					Trigger: &run.Trigger{
-						Mode: string(run.FullRun),
+						Mode: string(common.FullRun),
 						Time: triggerTS,
 					},
 				}
@@ -477,7 +477,7 @@ func TestUpdateConfig(t *testing.T) {
 					Status:             prjpb.PCL_OK,
 					ConfigGroupIndexes: []int32{0}, // g0
 					Trigger: &run.Trigger{
-						Mode: string(run.FullRun),
+						Mode: string(common.FullRun),
 						Time: triggerTS,
 					},
 					Errors: []*changelist.CLError{
@@ -584,7 +584,7 @@ func TestOnCLsUpdated(t *testing.T) {
 					ConfigGroupIndexes: []int32{0}, // g0
 					Status:             prjpb.PCL_OK,
 					Trigger: &run.Trigger{
-						Mode: string(run.FullRun),
+						Mode: string(common.FullRun),
 						Time: triggerTS,
 					},
 				},
@@ -641,7 +641,7 @@ func TestOnCLsUpdated(t *testing.T) {
 						ConfigGroupIndexes: []int32{1}, // g1
 						Status:             prjpb.PCL_OK,
 						Trigger: &run.Trigger{
-							Mode: string(run.DryRun),
+							Mode: string(common.DryRun),
 							Time: triggerTS,
 						},
 						Deps: []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
@@ -672,7 +672,7 @@ func TestOnCLsUpdated(t *testing.T) {
 				ConfigGroupIndexes: []int32{0}, // g0
 				Status:             prjpb.PCL_OK,
 				Trigger: &run.Trigger{
-					Mode: string(run.FullRun),
+					Mode: string(common.FullRun),
 					Time: triggerTS,
 				},
 			}
@@ -689,7 +689,7 @@ func TestOnCLsUpdated(t *testing.T) {
 						ConfigGroupIndexes: []int32{1}, // g1
 						Status:             prjpb.PCL_OK,
 						Trigger: &run.Trigger{
-							Mode: string(run.DryRun),
+							Mode: string(common.DryRun),
 							Time: triggerTS,
 						},
 						Deps: []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},
@@ -725,7 +725,7 @@ func TestOnCLsUpdated(t *testing.T) {
 						ConfigGroupIndexes: []int32{1}, // g1
 						Status:             prjpb.PCL_OK,
 						Trigger: &run.Trigger{
-							Mode: string(run.DryRun),
+							Mode: string(common.DryRun),
 							Time: triggerTS,
 						},
 					},
@@ -735,7 +735,7 @@ func TestOnCLsUpdated(t *testing.T) {
 						ConfigGroupIndexes: []int32{1}, // g1
 						Status:             prjpb.PCL_OK,
 						Trigger: &run.Trigger{
-							Mode: string(run.DryRun),
+							Mode: string(common.DryRun),
 							Time: triggerTS,
 						},
 						Deps: []*changelist.Dep{{Clid: int64(cl202.ID), Kind: changelist.DepKind_HARD}},

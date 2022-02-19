@@ -167,7 +167,7 @@ func Cancel(ctx context.Context, gFactory gerrit.Factory, in Input) error {
 	c := change{
 		Host:        in.CL.Snapshot.GetGerrit().GetHost(),
 		LUCIProject: in.LUCIProject,
-		RunMode:     run.Mode(in.Trigger.GetMode()),
+		RunMode:     common.Mode(in.Trigger.GetMode()),
 		Project:     in.CL.Snapshot.GetGerrit().GetInfo().GetProject(),
 		Number:      in.CL.Snapshot.GetGerrit().GetInfo().GetNumber(),
 		Revision:    in.CL.Snapshot.GetGerrit().GetInfo().GetCurrentRevision(),
@@ -257,7 +257,7 @@ type change struct {
 	Project     string
 	Number      int64
 	Revision    string
-	RunMode     run.Mode
+	RunMode     common.Mode
 
 	gf gerrit.Factory
 	gc gerrit.Client

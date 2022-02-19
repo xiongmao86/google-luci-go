@@ -21,6 +21,7 @@ import (
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/gerrit/botdata"
 	"go.chromium.org/luci/cv/internal/run"
 )
@@ -29,13 +30,13 @@ import (
 // known as CQ.
 const CQLabelName = "Commit-Queue"
 
-var voteToMode = map[int32]run.Mode{
-	1: run.DryRun,
-	2: run.FullRun,
+var voteToMode = map[int32]common.Mode{
+	1: common.DryRun,
+	2: common.FullRun,
 }
-var modeToVote = map[run.Mode]int32{
-	run.DryRun:  1,
-	run.FullRun: 2,
+var modeToVote = map[common.Mode]int32{
+	common.DryRun:  1,
+	common.FullRun: 2,
 }
 
 // Find computes the latest trigger based on CQ+1 and CQ+2 votes.
@@ -136,7 +137,7 @@ func applyAdditionalMode(ci *gerritpb.ChangeInfo, mode *cfgpb.Mode, res *run.Tri
 	switch {
 	case labelVotes == nil:
 		return false
-	case mode.GetCqLabelValue() != modeToVote[run.Mode(res.GetMode())]:
+	case mode.GetCqLabelValue() != modeToVote[common.Mode(res.GetMode())]:
 		return false
 	}
 

@@ -137,7 +137,7 @@ func TestCreatesSingularQuickDryRunSuccess(t *testing.T) {
 
 		cfg := MakeCfgSingular("cg0", gHost, gRepo, gRef)
 		cfg.GetConfigGroups()[0].AdditionalModes = []*cfgpb.Mode{{
-			Name:            string(run.QuickDryRun),
+			Name:            string(common.QuickDryRun),
 			CqLabelValue:    1,
 			TriggeringValue: 1,
 			TriggeringLabel: quickLabel,
@@ -164,7 +164,7 @@ func TestCreatesSingularQuickDryRunSuccess(t *testing.T) {
 			r = ct.EarliestCreatedRunOf(ctx, lProject)
 			return r != nil && r.Status == run.Status_RUNNING
 		})
-		So(r.Mode, ShouldEqual, run.QuickDryRun)
+		So(r.Mode, ShouldEqual, common.QuickDryRun)
 
 		ct.LogPhase(ctx, "CQDaemon decides that QuickDryRun has passed and notifies CV")
 		ct.Clock.Add(time.Minute)
@@ -233,7 +233,7 @@ func TestCreatesSingularQuickDryRunThenUpgradeToFullRunFailed(t *testing.T) {
 
 		cfg := MakeCfgSingular("cg0", gHost, gRepo, gRef)
 		cfg.GetConfigGroups()[0].AdditionalModes = []*cfgpb.Mode{{
-			Name:            string(run.QuickDryRun),
+			Name:            string(common.QuickDryRun),
 			CqLabelValue:    1,
 			TriggeringValue: 1,
 			TriggeringLabel: quickLabel,
@@ -258,7 +258,7 @@ func TestCreatesSingularQuickDryRunThenUpgradeToFullRunFailed(t *testing.T) {
 			qdr = ct.EarliestCreatedRunOf(ctx, lProject)
 			return qdr != nil && qdr.Status == run.Status_RUNNING
 		})
-		So(qdr.Mode, ShouldEqual, run.QuickDryRun)
+		So(qdr.Mode, ShouldEqual, common.QuickDryRun)
 
 		ct.LogPhase(ctx, "User upgrades to Full Run but doesn't unvote Quick-Label")
 		tStart2 := ct.Clock.Now()
@@ -282,7 +282,7 @@ func TestCreatesSingularQuickDryRunThenUpgradeToFullRunFailed(t *testing.T) {
 			}
 			return qdr.Status == run.Status_CANCELLED && (fr != nil && fr.Status == run.Status_RUNNING)
 		})
-		So(fr.Mode, ShouldEqual, run.FullRun)
+		So(fr.Mode, ShouldEqual, common.FullRun)
 
 		ct.LogPhase(ctx, "CQDaemon decides that Full Run has failed and notifies CV")
 		ct.Clock.Add(time.Minute)
@@ -373,7 +373,7 @@ func TestCreatesSingularFullRunSuccess(t *testing.T) {
 			r = ct.EarliestCreatedRunOf(ctx, lProject)
 			return r != nil && r.Status == run.Status_RUNNING
 		})
-		So(r.Mode, ShouldEqual, run.FullRun)
+		So(r.Mode, ShouldEqual, common.FullRun)
 
 		ct.LogPhase(ctx, "CQDaemon decides that FullRun has passed and notifies CV to submit")
 		ct.Clock.Add(time.Minute)
@@ -458,7 +458,7 @@ func TestCreatesSingularDryRunAborted(t *testing.T) {
 			r = ct.EarliestCreatedRunOf(ctx, lProject)
 			return r != nil && r.Status == run.Status_RUNNING
 		})
-		So(r.Mode, ShouldEqual, run.DryRun)
+		So(r.Mode, ShouldEqual, common.DryRun)
 
 		ct.LogPhase(ctx, "User aborts the run by removing a vote")
 		ct.Clock.Add(time.Minute)
@@ -528,7 +528,7 @@ func TestCreatesSingularRunWithDeps(t *testing.T) {
 			r13 = ct.EarliestCreatedRunOf(ctx, lProject)
 			return r13 != nil && r13.Status == run.Status_RUNNING
 		})
-		So(r13.Mode, ShouldResemble, run.DryRun)
+		So(r13.Mode, ShouldResemble, common.DryRun)
 		So(r13.CLs, ShouldResemble, common.CLIDs{ct.LoadGerritCL(ctx, gHost, 13).ID})
 
 		ct.LogPhase(ctx, "User votes CQ+2 on 12, CV starts Run on just 12 and doesn't touch 13")
@@ -541,7 +541,7 @@ func TestCreatesSingularRunWithDeps(t *testing.T) {
 			return len(ct.LoadGerritCL(ctx, gHost, 12).IncompleteRuns) > 0
 		})
 		r12 := ct.LoadRun(ctx, ct.LoadGerritCL(ctx, gHost, 12).IncompleteRuns[0])
-		So(r12.Mode, ShouldResemble, run.FullRun)
+		So(r12.Mode, ShouldResemble, common.FullRun)
 		So(r12.CLs, ShouldResemble, common.CLIDs{ct.LoadGerritCL(ctx, gHost, 12).ID})
 		So(ct.LoadRun(ctx, r13.ID).Status, ShouldEqual, run.Status_RUNNING)
 		So(r12.CreateTime, ShouldHappenAfter, r13.CreateTime)
@@ -635,7 +635,7 @@ func TestCreatesMultiCLsFullRunSuccess(t *testing.T) {
 			r = ct.EarliestCreatedRunOf(ctx, lProject)
 			return r != nil && r.Status == run.Status_RUNNING
 		})
-		So(r.Mode, ShouldEqual, run.FullRun)
+		So(r.Mode, ShouldEqual, common.FullRun)
 		runCLIDs := r.CLs
 		sort.Sort(runCLIDs)
 		So(r.CLs, ShouldResemble, clids)
@@ -780,7 +780,7 @@ func TestCreatesSingularFullRunWithAllowOpenDeps(t *testing.T) {
 			r = ct.EarliestCreatedRunOf(ctx, lProject)
 			return r != nil && r.Status == run.Status_RUNNING
 		})
-		So(r.Mode, ShouldEqual, run.FullRun)
+		So(r.Mode, ShouldEqual, common.FullRun)
 		So(r.CLs, ShouldResemble, common.CLIDs{ct.LoadGerritCL(ctx, gHost, gChange3).ID})
 
 		ct.LogPhase(ctx, "CQDaemon decides that FullRun has passed and notifies CV to submit")
@@ -895,7 +895,7 @@ func TestCreatesMultiCLsFailPostStartMessage(t *testing.T) {
 			r = ct.EarliestCreatedRunOf(ctx, lProject)
 			return r != nil
 		})
-		So(r.Mode, ShouldEqual, run.FullRun)
+		So(r.Mode, ShouldEqual, common.FullRun)
 		So(r.CLs, ShouldHaveLength, 2)
 
 		ct.LogPhase(ctx, "CV posts a message on the first CL, but fails on another CL")

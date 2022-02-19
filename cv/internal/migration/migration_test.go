@@ -113,7 +113,7 @@ func TestPostGerritMessage(t *testing.T) {
 			// Put a Run.
 			r := &run.Run{
 				ID:         common.RunID(req.GetRunId()),
-				Mode:       run.DryRun,
+				Mode:       common.DryRun,
 				Status:     run.Status_RUNNING,
 				CreateTime: ct.Clock.Now().Add(-time.Hour).UTC(),
 			}

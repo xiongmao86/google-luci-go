@@ -362,7 +362,7 @@ func TestPartitionSpecialCases(t *testing.T) {
 						Status: prjpb.PCL_OK,
 						Trigger: &run.Trigger{
 							Time: timestamppb.New(epoch.Add(1 * time.Minute)),
-							Mode: string(run.DryRun),
+							Mode: string(common.DryRun),
 						},
 					},
 					{
@@ -384,7 +384,7 @@ func TestPartitionSpecialCases(t *testing.T) {
 						Status: prjpb.PCL_OK,
 						Trigger: &run.Trigger{
 							Time: timestamppb.New(epoch.Add(2 * time.Minute)),
-							Mode: string(run.DryRun),
+							Mode: string(common.DryRun),
 						},
 					},
 				},

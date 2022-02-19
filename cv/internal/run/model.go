@@ -65,7 +65,7 @@ type Run struct {
 	// CreationOperationID is a string used to de-dup Run creation attempts.
 	CreationOperationID string `gae:",noindex"`
 	// Mode dictates the behavior of this Run.
-	Mode Mode `gae:",noindex"`
+	Mode common.Mode `gae:",noindex"`
 	// Status describes the status of this Run.
 	Status Status
 	// EVersion is the entity version.

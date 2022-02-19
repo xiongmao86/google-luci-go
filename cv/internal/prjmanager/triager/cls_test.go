@@ -27,6 +27,7 @@ import (
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
@@ -82,10 +83,10 @@ func TestCLsTriage(t *testing.T) {
 		// Truncate start time point s.t. easy to see diff in test failures.
 		epoch := testclock.TestRecentTimeUTC.Truncate(10000 * time.Second)
 		dryRun := func(t time.Time) *run.Trigger {
-			return &run.Trigger{Mode: string(run.DryRun), Time: timestamppb.New(t)}
+			return &run.Trigger{Mode: string(common.DryRun), Time: timestamppb.New(t)}
 		}
 		fullRun := func(t time.Time) *run.Trigger {
-			return &run.Trigger{Mode: string(run.FullRun), Time: timestamppb.New(t)}
+			return &run.Trigger{Mode: string(common.FullRun), Time: timestamppb.New(t)}
 		}
 
 		sup := &simplePMState{

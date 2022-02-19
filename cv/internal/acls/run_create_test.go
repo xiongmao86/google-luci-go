@@ -99,12 +99,12 @@ func TestCheckRunCLs(t *testing.T) {
 			})
 			return rCLs[len(rCLs)-1]
 		}
-		mustOK := func(m run.Mode) {
+		mustOK := func(m common.Mode) {
 			res, err := CheckRunCreate(ctx, &cg, rCLs, m)
 			So(err, ShouldBeNil)
 			So(res.OK(), ShouldBeTrue)
 		}
-		mustFailWith := func(m run.Mode, cl *run.RunCL, format string, args ...interface{}) {
+		mustFailWith := func(m common.Mode, cl *run.RunCL, format string, args ...interface{}) {
 			res, err := CheckRunCreate(ctx, &cg, rCLs, m)
 			So(err, ShouldBeNil)
 			So(res.OK(), ShouldBeFalse)
@@ -118,7 +118,7 @@ func TestCheckRunCLs(t *testing.T) {
 		}
 
 		Convey("mode == FullRun", func() {
-			m := run.FullRun
+			m := common.FullRun
 
 			Convey("triggerer == owner", func() {
 				owner := "o@example.org"
@@ -194,7 +194,7 @@ func TestCheckRunCLs(t *testing.T) {
 		})
 
 		Convey("mode == DryRun", func() {
-			m := run.DryRun
+			m := common.DryRun
 
 			Convey("triggerer == owner", func() {
 				owner := "o@example.org"
@@ -276,7 +276,7 @@ func TestCheckRunCLs(t *testing.T) {
 			cl1 := addRunCL(owner, owner)
 			cl2 := addRunCL(owner, owner)
 			setAllowOwner(cfgpb.Verifiers_GerritCQAbility_DRY_RUN)
-			m := run.DryRun
+			m := common.DryRun
 
 			Convey("all CLs passed", func() {
 				approveCL(cl1)

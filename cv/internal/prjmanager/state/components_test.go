@@ -393,7 +393,7 @@ func TestComponentsActions(t *testing.T) {
 				return &runcreator.Creator{
 					LUCIProject:   lProject,
 					ConfigGroupID: cfgGroups[0].ID,
-					Mode:          run.DryRun,
+					Mode:          common.DryRun,
 					OperationID:   fmt.Sprintf("op-%d-%t", clid, fail),
 					Owner:         identity.Identity("user:user-1@example.com"),
 					Options:       &run.Options{},

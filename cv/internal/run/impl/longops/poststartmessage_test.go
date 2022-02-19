@@ -28,6 +28,7 @@ import (
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	"go.chromium.org/luci/cv/internal/configs/validation"
 	"go.chromium.org/luci/cv/internal/cvtesting"
@@ -128,7 +129,7 @@ func TestPostStartMessage(t *testing.T) {
 				r.CLs = append(r.CLs, rcl.ID)
 			}
 			if r.Mode == "" {
-				r.Mode = run.FullRun
+				r.Mode = common.FullRun
 			}
 			if r.ConfigGroupID == "" {
 				r.ConfigGroupID = prjcfgtest.MustExist(ctx, lProject).ConfigGroupIDs[0]
@@ -187,7 +188,7 @@ func TestPostStartMessage(t *testing.T) {
 
 		Convey("Happy path with multiple CLs", func() {
 			op := makeOp(makeRunWithCLs(
-				&run.Run{Mode: run.DryRun},
+				&run.Run{Mode: common.DryRun},
 				gf.CI(gChange1, gf.CQ(+1)),
 				gf.CI(gChange2, gf.CQ(+1)),
 			))
@@ -255,7 +256,7 @@ func TestPostStartMessage(t *testing.T) {
 
 		Convey("Failures", func() {
 			op := makeOp(makeRunWithCLs(
-				&run.Run{Mode: run.DryRun},
+				&run.Run{Mode: common.DryRun},
 				gf.CI(gChange1, gf.CQ(+1)),
 				gf.CI(gChange2, gf.CQ(+1)),
 			))

@@ -383,7 +383,7 @@ func TestCategorizeAndLoadActiveIntoPCLs(t *testing.T) {
 					Deps:     deps,
 					Trigger: &run.Trigger{
 						GerritAccountId: 1,
-						Mode:            string(run.DryRun),
+						Mode:            string(common.DryRun),
 						Time:            timestamppb.New(t),
 					},
 				}

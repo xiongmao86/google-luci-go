@@ -238,7 +238,7 @@ func makeGerritSetReviewRequest(r *run.Run, ci *gerritpb.ChangeInfo, msg, curRev
 	switch {
 	case !sendEmail:
 		req.Notify = gerritpb.Notify_NOTIFY_NONE
-	case r.Mode == run.FullRun:
+	case r.Mode == common.FullRun:
 		req.Notify = gerritpb.Notify_NOTIFY_OWNER_REVIEWERS
 		fallthrough
 	default:

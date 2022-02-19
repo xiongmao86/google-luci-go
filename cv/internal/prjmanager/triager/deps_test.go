@@ -26,6 +26,7 @@ import (
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
@@ -42,10 +43,10 @@ func TestDepsTriage(t *testing.T) {
 		// Truncate start time point s.t. easy to see diff in test failures.
 		epoch := testclock.TestRecentTimeUTC.Truncate(10000 * time.Second)
 		dryRun := func(t time.Time) *run.Trigger {
-			return &run.Trigger{Mode: string(run.DryRun), Time: timestamppb.New(t)}
+			return &run.Trigger{Mode: string(common.DryRun), Time: timestamppb.New(t)}
 		}
 		fullRun := func(t time.Time) *run.Trigger {
-			return &run.Trigger{Mode: string(run.FullRun), Time: timestamppb.New(t)}
+			return &run.Trigger{Mode: string(common.FullRun), Time: timestamppb.New(t)}
 		}
 
 		sup := &simplePMState{
@@ -232,7 +233,7 @@ func TestDepsTriage(t *testing.T) {
 			})
 			Convey("quick dry run doesn't care about deps' triggers", func() {
 				pcl33 := sup.PCL(33)
-				pcl33.Trigger.Mode = string(run.QuickDryRun)
+				pcl33.Trigger.Mode = string(common.QuickDryRun)
 				td := do(pcl33, singIdx)
 				So(td, cvtesting.SafeShouldResemble, &triagedDeps{
 					lastTriggered: epoch.Add(3 * time.Second),
@@ -308,7 +309,7 @@ func TestDepsTriage(t *testing.T) {
 
 				Convey("... not full runs", func() {
 					// TODO(tandrii): this can and should be supported.
-					sup.PCL(31).Trigger.Mode = string(run.FullRun)
+					sup.PCL(31).Trigger.Mode = string(common.FullRun)
 					td := do(pcl32, combIdx)
 					So(td, cvtesting.SafeShouldResemble, &triagedDeps{
 						lastTriggered: epoch.Add(3 * time.Second),
@@ -322,13 +323,13 @@ func TestDepsTriage(t *testing.T) {
 				pcl33 := sup.PCL(33)
 				Convey("ok", func() {
 					for _, pcl := range sup.pb.GetPcls() {
-						pcl.Trigger.Mode = string(run.FullRun)
+						pcl.Trigger.Mode = string(common.FullRun)
 					}
 					td := do(pcl33, combIdx)
 					So(td, cvtesting.SafeShouldResemble, &triagedDeps{lastTriggered: epoch.Add(3 * time.Second)})
 				})
 				Convey("... not dry runs", func() {
-					sup.PCL(32).Trigger.Mode = string(run.FullRun)
+					sup.PCL(32).Trigger.Mode = string(common.FullRun)
 					td := do(pcl33, combIdx)
 					So(td, cvtesting.SafeShouldResemble, &triagedDeps{
 						lastTriggered: epoch.Add(3 * time.Second),

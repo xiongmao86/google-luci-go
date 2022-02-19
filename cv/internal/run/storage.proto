@@ -72,7 +72,7 @@ enum Status {
 // Trigger describes who/how CV was triggered on a specific CL.
 message Trigger {
   google.protobuf.Timestamp time = 1;
-  // Mode is string value of run.Mode.
+  // Mode is string value of common.Mode.
   string mode = 2;
   // Additional label is recorded in case applicable ConfigGroup had additional
   // modes, e.g. for QUICK_DRY_RUN mode.

@@ -73,7 +73,7 @@ func TestTriage(t *testing.T) {
 		So(err, ShouldBeNil)
 
 		dryRun := func(t time.Time) *run.Trigger {
-			return &run.Trigger{Mode: string(run.DryRun), Time: timestamppb.New(t)}
+			return &run.Trigger{Mode: string(common.DryRun), Time: timestamppb.New(t)}
 		}
 
 		triage := func(c *prjpb.Component) (itriager.Result, error) {
@@ -101,13 +101,13 @@ func TestTriage(t *testing.T) {
 			return c
 		}
 
-		putPCL := func(clid int, grpIndex int32, mode run.Mode, triggerTime time.Time, depsCLIDs ...int) (*changelist.CL, *prjpb.PCL) {
+		putPCL := func(clid int, grpIndex int32, mode common.Mode, triggerTime time.Time, depsCLIDs ...int) (*changelist.CL, *prjpb.PCL) {
 			mods := []gf.CIModifier{gf.PS(1), gf.Updated(triggerTime)}
 			u := gf.U("user-1")
 			switch mode {
-			case run.FullRun:
+			case common.FullRun:
 				mods = append(mods, gf.CQ(+2, triggerTime, u))
-			case run.DryRun:
+			case common.DryRun:
 				mods = append(mods, gf.CQ(+1, triggerTime, u))
 			default:
 				panic(fmt.Errorf("unsupported %s", mode))
@@ -205,8 +205,8 @@ func TestTriage(t *testing.T) {
 				So(res.RunsToCreate, ShouldBeEmpty)
 			})
 			Convey("with already existing Run:", func() {
-				_, pcl32 := putPCL(32, combIdx, run.FullRun, ct.Clock.Now().Add(-time.Second))
-				_, pcl33 := putPCL(33, combIdx, run.FullRun, ct.Clock.Now(), 32)
+				_, pcl32 := putPCL(32, combIdx, common.FullRun, ct.Clock.Now().Add(-time.Second))
+				_, pcl33 := putPCL(33, combIdx, common.FullRun, ct.Clock.Now(), 32)
 				pm.pb.Pcls = []*prjpb.PCL{pcl32, pcl33}
 				oldC := &prjpb.Component{Clids: []int64{32, 33}, TriageRequired: true}
 				ct.Clock.Add(stabilizationDelay)
@@ -255,7 +255,7 @@ func TestTriage(t *testing.T) {
 		Convey("Creates Runs", func() {
 			Convey("Singular", func() {
 				Convey("OK", func() {
-					_, pcl := putPCL(33, singIdx, run.DryRun, ct.Clock.Now())
+					_, pcl := putPCL(33, singIdx, common.DryRun, ct.Clock.Now())
 					pm.pb.Pcls = []*prjpb.PCL{pcl}
 					oldC := &prjpb.Component{Clids: []int64{33}, TriageRequired: true}
 					res := mustTriage(oldC)
@@ -264,13 +264,13 @@ func TestTriage(t *testing.T) {
 					So(res.RunsToCreate, ShouldHaveLength, 1)
 					rc := res.RunsToCreate[0]
 					So(rc.ConfigGroupID.Name(), ShouldResemble, "singular")
-					So(rc.Mode, ShouldResemble, run.DryRun)
+					So(rc.Mode, ShouldResemble, common.DryRun)
 					So(rc.InputCLs, ShouldHaveLength, 1)
 					So(rc.InputCLs[0].ID, ShouldEqual, 33)
 				})
 
 				Convey("Noop when Run already exists", func() {
-					_, pcl := putPCL(33, singIdx, run.DryRun, ct.Clock.Now())
+					_, pcl := putPCL(33, singIdx, common.DryRun, ct.Clock.Now())
 					pm.pb.Pcls = []*prjpb.PCL{pcl}
 					oldC := &prjpb.Component{Clids: []int64{33}, TriageRequired: true, Pruns: makePruns("run-id", 33)}
 					res := mustTriage(oldC)
@@ -280,7 +280,7 @@ func TestTriage(t *testing.T) {
 				})
 
 				Convey("EVersion mismatch is an ErrOutdatedPMState", func() {
-					cl, pcl := putPCL(33, singIdx, run.DryRun, ct.Clock.Now())
+					cl, pcl := putPCL(33, singIdx, common.DryRun, ct.Clock.Now())
 					cl.EVersion = 2
 					So(datastore.Put(ctx, cl), ShouldBeNil)
 					pm.pb.Pcls = []*prjpb.PCL{pcl}
@@ -290,8 +290,8 @@ func TestTriage(t *testing.T) {
 				})
 
 				Convey("OK with resolved deps", func() {
-					_, pcl32 := putPCL(32, singIdx, run.FullRun, ct.Clock.Now())
-					_, pcl33 := putPCL(33, singIdx, run.DryRun, ct.Clock.Now(), 32)
+					_, pcl32 := putPCL(32, singIdx, common.FullRun, ct.Clock.Now())
+					_, pcl33 := putPCL(33, singIdx, common.DryRun, ct.Clock.Now(), 32)
 					pm.pb.Pcls = []*prjpb.PCL{pcl32, pcl33}
 					oldC := &prjpb.Component{Clids: []int64{32, 33}, TriageRequired: true}
 					res := mustTriage(oldC)
@@ -300,15 +300,15 @@ func TestTriage(t *testing.T) {
 					So(res.RunsToCreate, ShouldHaveLength, 2)
 					sortRunsToCreateByFirstCL(&res)
 					So(res.RunsToCreate[0].InputCLs[0].ID, ShouldEqual, 32)
-					So(res.RunsToCreate[0].Mode, ShouldResemble, run.FullRun)
+					So(res.RunsToCreate[0].Mode, ShouldResemble, common.FullRun)
 					So(res.RunsToCreate[1].InputCLs[0].ID, ShouldEqual, 33)
-					So(res.RunsToCreate[1].Mode, ShouldResemble, run.DryRun)
+					So(res.RunsToCreate[1].Mode, ShouldResemble, common.DryRun)
 				})
 
 				Convey("OK with existing Runs but on different CLs", func() {
-					_, pcl31 := putPCL(31, singIdx, run.FullRun, ct.Clock.Now())
-					_, pcl32 := putPCL(32, singIdx, run.DryRun, ct.Clock.Now(), 31)
-					_, pcl33 := putPCL(33, singIdx, run.DryRun, ct.Clock.Now(), 32)
+					_, pcl31 := putPCL(31, singIdx, common.FullRun, ct.Clock.Now())
+					_, pcl32 := putPCL(32, singIdx, common.DryRun, ct.Clock.Now(), 31)
+					_, pcl33 := putPCL(33, singIdx, common.DryRun, ct.Clock.Now(), 32)
 					pm.pb.Pcls = []*prjpb.PCL{pcl31, pcl32, pcl33}
 					oldC := &prjpb.Component{
 						Clids:          []int64{31, 32, 33},
@@ -320,12 +320,12 @@ func TestTriage(t *testing.T) {
 					So(res.CLsToPurge, ShouldBeEmpty)
 					So(res.RunsToCreate, ShouldHaveLength, 1)
 					So(res.RunsToCreate[0].InputCLs[0].ID, ShouldEqual, 32)
-					So(res.RunsToCreate[0].Mode, ShouldResemble, run.DryRun)
+					So(res.RunsToCreate[0].Mode, ShouldResemble, common.DryRun)
 				})
 
 				Convey("Waits for unresolved dep without an error", func() {
 					pcl32 := &prjpb.PCL{Clid: 32, Eversion: 1, Status: prjpb.PCL_UNKNOWN}
-					_, pcl33 := putPCL(33, singIdx, run.DryRun, ct.Clock.Now(), 32)
+					_, pcl33 := putPCL(33, singIdx, common.DryRun, ct.Clock.Now(), 32)
 					pm.pb.Pcls = []*prjpb.PCL{pcl32, pcl33}
 					oldC := &prjpb.Component{Clids: []int64{33}, TriageRequired: true}
 					res := mustTriage(oldC)
@@ -343,9 +343,9 @@ func TestTriage(t *testing.T) {
 				Convey("OK after obeying stabilization delay", func() {
 					// Simulate a CL stack <base> -> 31 -> 32 -> 33, which user wants
 					// to land at the same time by making 31 depend on 33.
-					_, pcl31 := putPCL(31, combIdx, run.FullRun, ct.Clock.Now().Add(-time.Minute), 33)
-					_, pcl32 := putPCL(32, combIdx, run.FullRun, ct.Clock.Now().Add(-time.Second), 31)
-					_, pcl33 := putPCL(33, combIdx, run.FullRun, ct.Clock.Now(), 32, 31)
+					_, pcl31 := putPCL(31, combIdx, common.FullRun, ct.Clock.Now().Add(-time.Minute), 33)
+					_, pcl32 := putPCL(32, combIdx, common.FullRun, ct.Clock.Now().Add(-time.Second), 31)
+					_, pcl33 := putPCL(33, combIdx, common.FullRun, ct.Clock.Now(), 32, 31)
 					pm.pb.Pcls = []*prjpb.PCL{pcl31, pcl32, pcl33}
 					oldC := &prjpb.Component{Clids: []int64{31, 32, 33}, TriageRequired: true}
 					res := mustTriage(oldC)
@@ -362,13 +362,13 @@ func TestTriage(t *testing.T) {
 					So(res.NewValue.GetDecisionTime(), ShouldBeNil)
 					rc := res.RunsToCreate[0]
 					So(rc.ConfigGroupID.Name(), ShouldResemble, "combinable")
-					So(rc.Mode, ShouldResemble, run.FullRun)
+					So(rc.Mode, ShouldResemble, common.FullRun)
 					So(rc.CreateTime, ShouldEqual, pcl33.GetTrigger().GetTime().AsTime())
 					So(rc.InputCLs, ShouldHaveLength, 3)
 				})
 
 				Convey("Even a single CL should wait for stabilization delay", func() {
-					_, pcl := putPCL(33, combIdx, run.FullRun, ct.Clock.Now())
+					_, pcl := putPCL(33, combIdx, common.FullRun, ct.Clock.Now())
 					pm.pb.Pcls = []*prjpb.PCL{pcl}
 					oldC := &prjpb.Component{Clids: []int64{33}, TriageRequired: true}
 					res := mustTriage(oldC)
@@ -385,14 +385,14 @@ func TestTriage(t *testing.T) {
 					So(res.NewValue.GetDecisionTime(), ShouldBeNil)
 					rc := res.RunsToCreate[0]
 					So(rc.ConfigGroupID.Name(), ShouldResemble, "combinable")
-					So(rc.Mode, ShouldResemble, run.FullRun)
+					So(rc.Mode, ShouldResemble, common.FullRun)
 					So(rc.InputCLs, ShouldHaveLength, 1)
 					So(rc.InputCLs[0].ID, ShouldEqual, 33)
 				})
 
 				Convey("Waits for unresolved dep, even after stabilization delay", func() {
 					pcl32 := &prjpb.PCL{Clid: 32, Eversion: 1, Status: prjpb.PCL_UNKNOWN}
-					_, pcl33 := putPCL(33, combIdx, run.FullRun, ct.Clock.Now(), 32)
+					_, pcl33 := putPCL(33, combIdx, common.FullRun, ct.Clock.Now(), 32)
 					pm.pb.Pcls = []*prjpb.PCL{pcl32, pcl33}
 					oldC := &prjpb.Component{Clids: []int64{33}, TriageRequired: true}
 					res := mustTriage(oldC)
@@ -412,8 +412,8 @@ func TestTriage(t *testing.T) {
 				})
 
 				Convey("Noop if there is existing Run encompassing all the CLs", func() {
-					_, pcl31 := putPCL(31, combIdx, run.FullRun, ct.Clock.Now().Add(-time.Hour), 32)
-					_, pcl32 := putPCL(32, combIdx, run.FullRun, ct.Clock.Now().Add(-time.Hour), 31)
+					_, pcl31 := putPCL(31, combIdx, common.FullRun, ct.Clock.Now().Add(-time.Hour), 32)
+					_, pcl32 := putPCL(32, combIdx, common.FullRun, ct.Clock.Now().Add(-time.Hour), 31)
 					pm.pb.Pcls = []*prjpb.PCL{pcl31, pcl32}
 					oldC := &prjpb.Component{Clids: []int64{31, 32}, TriageRequired: true, Pruns: makePruns("runID", 31, 32)}
 					res := mustTriage(oldC)
@@ -447,9 +447,9 @@ func TestTriage(t *testing.T) {
 					// This may change once postponeExpandingExistingRunScope() function is
 					// implemented, but for now test documents that CV will just wait
 					// until (31, 41) Run completes.
-					_, pcl31 := putPCL(31, combIdx, run.FullRun, ct.Clock.Now().Add(-time.Hour))
-					_, pcl41 := putPCL(41, combIdx, run.FullRun, ct.Clock.Now().Add(-time.Hour), 31)
-					_, pcl51 := putPCL(51, combIdx, run.FullRun, ct.Clock.Now(), 31)
+					_, pcl31 := putPCL(31, combIdx, common.FullRun, ct.Clock.Now().Add(-time.Hour))
+					_, pcl41 := putPCL(41, combIdx, common.FullRun, ct.Clock.Now().Add(-time.Hour), 31)
+					_, pcl51 := putPCL(51, combIdx, common.FullRun, ct.Clock.Now(), 31)
 					ct.Clock.Add(2 * stabilizationDelay)
 					pm.pb.Pcls = []*prjpb.PCL{pcl31, pcl41, pcl51}
 					oldC := &prjpb.Component{Clids: []int64{31, 41, 51}, TriageRequired: true, Pruns: makePruns("41-31", 31, 41)}
@@ -461,9 +461,9 @@ func TestTriage(t *testing.T) {
 				})
 
 				Convey("Doesn't react to updates that must be handled first by the Run Manager", func() {
-					_, pcl31 := putPCL(31, combIdx, run.DryRun, ct.Clock.Now().Add(-time.Hour), 31)
-					_, pcl41 := putPCL(41, combIdx, run.DryRun, ct.Clock.Now().Add(-time.Hour), 31)
-					_, pcl51 := putPCL(51, combIdx, run.DryRun, ct.Clock.Now().Add(-time.Hour), 31, 41)
+					_, pcl31 := putPCL(31, combIdx, common.DryRun, ct.Clock.Now().Add(-time.Hour), 31)
+					_, pcl41 := putPCL(41, combIdx, common.DryRun, ct.Clock.Now().Add(-time.Hour), 31)
+					_, pcl51 := putPCL(51, combIdx, common.DryRun, ct.Clock.Now().Add(-time.Hour), 31, 41)
 					pm.pb.Pcls = []*prjpb.PCL{pcl31, pcl41, pcl51}
 					oldC := &prjpb.Component{
 						Clids:          []int64{31, 41, 51},
@@ -505,9 +505,9 @@ func TestTriage(t *testing.T) {
 					// result yet PM's view of CL state has changed to look valid, and
 					// ready to trigger a Run.
 					// Then, PM must wait for the purge to complete.
-					_, pcl31 := putPCL(31, combIdx, run.DryRun, ct.Clock.Now())
-					_, pcl32 := putPCL(32, combIdx, run.DryRun, ct.Clock.Now(), 31)
-					_, pcl33 := putPCL(33, combIdx, run.DryRun, ct.Clock.Now(), 31)
+					_, pcl31 := putPCL(31, combIdx, common.DryRun, ct.Clock.Now())
+					_, pcl32 := putPCL(32, combIdx, common.DryRun, ct.Clock.Now(), 31)
+					_, pcl33 := putPCL(33, combIdx, common.DryRun, ct.Clock.Now(), 31)
 					ct.Clock.Add(2 * stabilizationDelay)
 					pm.pb.Pcls = []*prjpb.PCL{pcl31, pcl32, pcl33}
 					pm.pb.PurgingCls = []*prjpb.PurgingCL{

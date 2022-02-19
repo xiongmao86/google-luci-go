@@ -59,7 +59,7 @@ type Creator struct {
 	// Required.
 	InputCLs []CL
 	// Mode is the Run's mode. Required.
-	Mode run.Mode
+	Mode common.Mode
 	// Owner is the Run Owner. Required.
 	Owner identity.Identity
 	// Options is metadata of the Run. Required.

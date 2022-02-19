@@ -102,7 +102,7 @@ func TestFetchActiveRuns(t *testing.T) {
 				&run.Run{
 					ID:     rid,
 					Status: run.Status_RUNNING,
-					Mode:   run.DryRun,
+					Mode:   common.DryRun,
 					CLs:    common.CLIDs{1, 2},
 				},
 				&run.RunCL{
@@ -125,7 +125,7 @@ func TestFetchActiveRuns(t *testing.T) {
 					},
 					Trigger: &run.Trigger{
 						Time:            timestamppb.New(updateTime.AsTime().Add(-2 * time.Minute)),
-						Mode:            string(run.DryRun),
+						Mode:            string(common.DryRun),
 						Email:           "user@example.com",
 						GerritAccountId: 1,
 					},
@@ -147,7 +147,7 @@ func TestFetchActiveRuns(t *testing.T) {
 					},
 					Trigger: &run.Trigger{
 						Time:            timestamppb.New(updateTime.AsTime().Add(-3 * time.Minute)),
-						Mode:            string(run.DryRun),
+						Mode:            string(common.DryRun),
 						Email:           "user@example.com",
 						GerritAccountId: 1,
 					},
@@ -263,7 +263,7 @@ func TestFetchActiveRuns(t *testing.T) {
 						Detail: cl.Snapshot,
 						Trigger: &run.Trigger{
 							Time:            timestamppb.New(triggeredAt),
-							Mode:            string(run.DryRun),
+							Mode:            string(common.DryRun),
 							Email:           "user-1@example.com",
 							GerritAccountId: 1,
 						},
@@ -277,7 +277,7 @@ func TestFetchActiveRuns(t *testing.T) {
 			So(datastore.Put(ctx, &run.Run{
 				ID:     rid,
 				Status: run.Status_RUNNING,
-				Mode:   run.DryRun,
+				Mode:   common.DryRun,
 				CLs:    common.CLIDs{runCLID},
 			}), ShouldBeNil)
 			runs, err := fetchActiveRuns(ctx, "chromium")

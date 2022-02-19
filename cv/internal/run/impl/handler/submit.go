@@ -974,7 +974,7 @@ func postMsgForDependentFailures(ctx context.Context, gf gerrit.Factory, rcl *ru
 		Project:    ci.GetProject(),
 		RevisionId: ci.GetCurrentRevision(),
 		Message:    msg,
-		Tag:        run.FullRun.GerritMessageTag(),
+		Tag:        common.FullRun.GerritMessageTag(),
 		Notify:     gerritpb.Notify_NOTIFY_NONE,
 		NotifyDetails: &gerritpb.NotifyDetails{
 			Recipients: []*gerritpb.NotifyDetails_Recipient{

@@ -33,7 +33,6 @@ import (
 	"go.chromium.org/luci/cv/internal/gerrit/cfgmatcher"
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
-	"go.chromium.org/luci/cv/internal/run"
 )
 
 // reevalPCLs re-evaluates PCLs after a project config change.
@@ -277,7 +276,7 @@ func (s *State) makePCL(ctx context.Context, cl *changelist.CL) *prjpb.PCL {
 
 	// Check for "Commit: false" footer after setting Trigger, because this should
 	// only have an effect in the case of an attempted full run.
-	if hasCommitFalseFlag(cl.Snapshot.GetMetadata()) && run.Mode(pcl.Trigger.GetMode()) == run.FullRun {
+	if hasCommitFalseFlag(cl.Snapshot.GetMetadata()) && common.Mode(pcl.Trigger.GetMode()) == common.FullRun {
 		pcl.Errors = append(pcl.Errors, &changelist.CLError{
 			Kind: &changelist.CLError_CommitBlocked{CommitBlocked: true},
 		})
@@ -348,8 +347,8 @@ func (s *State) setTrigger(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
 		return
 	}
 
-	switch mode := run.Mode(t.GetMode()); mode {
-	case "", run.DryRun, run.FullRun, run.QuickDryRun:
+	switch mode := common.Mode(t.GetMode()); mode {
+	case "", common.DryRun, common.FullRun, common.QuickDryRun:
 	default:
 		pcl.Errors = append(pcl.Errors, &changelist.CLError{
 			Kind: &changelist.CLError_UnsupportedMode{UnsupportedMode: string(mode)},

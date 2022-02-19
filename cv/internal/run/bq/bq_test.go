@@ -81,7 +81,7 @@ func TestMakeAttempt(t *testing.T) {
 		}
 		prjcfgtest.Create(ctx, lProject, cfg)
 
-		makeRun := func(mode run.Mode, cls common.CLIDs, submission *run.Submission, tryjobs []*run.Tryjob) *run.Run {
+		makeRun := func(mode common.Mode, cls common.CLIDs, submission *run.Submission, tryjobs []*run.Tryjob) *run.Run {
 			r := &run.Run{
 				ID:            common.RunID(runID),
 				Status:        run.Status_SUCCEEDED,
@@ -126,7 +126,7 @@ func TestMakeAttempt(t *testing.T) {
 		}
 
 		Convey("with 1 CL", func() {
-			r := makeRun(run.DryRun, common.CLIDs{1}, nil, nil)
+			r := makeRun(common.DryRun, common.CLIDs{1}, nil, nil)
 			a, err := makeAttempt(ctx, r)
 			So(err, ShouldBeNil)
 			So(a, ShouldResembleProto, &cvbqpb.Attempt{
@@ -162,7 +162,7 @@ func TestMakeAttempt(t *testing.T) {
 				SubmittedCls: []int64{3},
 				FailedCls:    []int64{5},
 			}
-			r := makeRun(run.FullRun, common.CLIDs{3, 5, 7}, sub, nil)
+			r := makeRun(common.FullRun, common.CLIDs{3, 5, 7}, sub, nil)
 			a, err := makeAttempt(ctx, r)
 			So(err, ShouldBeNil)
 			So(a, ShouldResembleProto, &cvbqpb.Attempt{
@@ -284,7 +284,7 @@ func TestMakeAttempt(t *testing.T) {
 					Critical:   false,
 				},
 			}
-			r := makeRun(run.DryRun, nil, nil, tryjobs)
+			r := makeRun(common.DryRun, nil, nil, tryjobs)
 			a, err := makeAttempt(ctx, r)
 			So(err, ShouldBeNil)
 			So(a, ShouldResembleProto, &cvbqpb.Attempt{
@@ -344,7 +344,7 @@ func TestUsingAttemptInfoFromCQDaemon(t *testing.T) {
 			StartTime:     epoch.Add(time.Minute * 2),
 			EndTime:       epoch.Add(time.Minute * 25),
 			CLs:           common.CLIDs{1},
-			Mode:          run.DryRun,
+			Mode:          common.DryRun,
 		}
 		So(datastore.Put(ctx, r), ShouldBeNil)
 

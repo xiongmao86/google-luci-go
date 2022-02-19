@@ -272,7 +272,7 @@ func (m *MigrationServer) FetchRunStatus(ctx context.Context, req *migrationpb.F
 	}
 	switch r.Status {
 	case run.Status_SUCCEEDED:
-		if r.Mode == run.FullRun {
+		if r.Mode == common.FullRun {
 			res.Event = "patch_committed"
 		} else {
 			res.Event = "patch_ready_to_commit"

@@ -27,6 +27,7 @@ import (
 
 	cvbqpb "go.chromium.org/luci/cv/api/bigquery/v1"
 	migrationpb "go.chromium.org/luci/cv/api/migration"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
@@ -59,7 +60,7 @@ func TestConcurentRunsSingular(t *testing.T) {
 		actions := make([]struct {
 			gChange     int
 			user        string
-			mode        run.Mode
+			mode        common.Mode
 			triggerTime time.Time // ever-increasing
 			finishTime  time.Time // pseudo-random
 			finalStatus run.Status
@@ -73,15 +74,15 @@ func TestConcurentRunsSingular(t *testing.T) {
 				a.gChange, gf.Project(gRepo), gf.Ref(gRef), gf.PS(1), gf.Owner(a.user),
 				gf.Updated(ct.Clock.Now()),
 			)))
-			a.mode = run.DryRun
+			a.mode = common.DryRun
 			if i%3 == 0 {
-				a.mode = run.FullRun
+				a.mode = common.FullRun
 			}
 			a.triggerTime = ct.Clock.Now().Add(time.Duration(i*3) * time.Second)
 			a.finishTime = a.triggerTime.Add(time.Duration(i*13%5) * time.Minute)
 			if i%2 == 0 {
 				a.finalStatus = run.Status_SUCCEEDED
-				if a.mode == run.FullRun {
+				if a.mode == common.FullRun {
 					expectSubmitted = append(expectSubmitted, a.gChange)
 				} else {
 					expectFinished = append(expectFinished, a.gChange)
@@ -126,7 +127,7 @@ func TestConcurentRunsSingular(t *testing.T) {
 			}
 			ct.GFake.MutateChange(gHost, a.gChange, func(c *gf.Change) {
 				val := 1
-				if a.mode == run.FullRun {
+				if a.mode == common.FullRun {
 					val = 2
 				}
 				gf.CQ(val, a.triggerTime, gf.U(a.user))(c.Info)
@@ -157,10 +158,10 @@ func TestConcurentRunsSingular(t *testing.T) {
 			case r.Status == run.Status_FAILED:
 				actualFailed = append(actualFailed, a.gChange)
 				So(ct.MaxCQVote(ctx, gHost, int64(a.gChange)), ShouldEqual, 0)
-			case r.Status == run.Status_SUCCEEDED && a.mode == run.DryRun:
+			case r.Status == run.Status_SUCCEEDED && a.mode == common.DryRun:
 				actualFinished = append(actualFinished, a.gChange)
 				So(ct.MaxCQVote(ctx, gHost, int64(a.gChange)), ShouldEqual, 0)
-			case r.Status == run.Status_SUCCEEDED && a.mode == run.FullRun:
+			case r.Status == run.Status_SUCCEEDED && a.mode == common.FullRun:
 				actualSubmitted = append(actualSubmitted, a.gChange)
 				So(ct.GFake.GetChange(gHost, a.gChange).Info.GetStatus(), ShouldEqual, gerritpb.ChangeStatus_MERGED)
 			default:

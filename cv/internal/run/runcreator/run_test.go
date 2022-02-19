@@ -61,7 +61,7 @@ func TestComputeCLsDigest(t *testing.T) {
 			}
 		}
 		epoch := time.Date(2020, time.December, 31, 0, 0, 0, 0, time.UTC)
-		triggerAt := func(mode run.Mode, account int64, delay time.Duration) *run.Trigger {
+		triggerAt := func(mode common.Mode, account int64, delay time.Duration) *run.Trigger {
 			return &run.Trigger{
 				Time:            timestamppb.New(epoch.Add(delay)),
 				Mode:            string(mode),
@@ -73,11 +73,11 @@ func TestComputeCLsDigest(t *testing.T) {
 			InputCLs: []CL{
 				{
 					Snapshot:    snapshotOf("x-review.example.com", 1234567, "rev2"),
-					TriggerInfo: triggerAt(run.FullRun, 006, 49999*time.Microsecond),
+					TriggerInfo: triggerAt(common.FullRun, 006, 49999*time.Microsecond),
 				},
 				{
 					Snapshot:    snapshotOf("y-review.example.com", 7654321, "rev3"),
-					TriggerInfo: triggerAt(run.FullRun, 007, 777777*time.Microsecond),
+					TriggerInfo: triggerAt(common.FullRun, 007, 777777*time.Microsecond),
 				},
 			},
 		}
@@ -156,7 +156,7 @@ func TestRunBuilder(t *testing.T) {
 			LUCIProject:              lProject,
 			ConfigGroupID:            prjcfg.ConfigGroupID("sha256:cafe/cq-group"),
 			OperationID:              "this-operation-id",
-			Mode:                     run.DryRun,
+			Mode:                     common.DryRun,
 			Owner:                    owner,
 			Options:                  &run.Options{},
 			ExpectedIncompleteRunIDs: common.MakeRunIDs("expected/000-run"),

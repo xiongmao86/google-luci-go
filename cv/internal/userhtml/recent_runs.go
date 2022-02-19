@@ -69,7 +69,7 @@ func recentsPage(c *router.Context) {
 
 type recentRunsParams struct {
 	status          run.Status
-	mode            run.Mode
+	mode            common.Mode
 	pageTokenString string
 }
 
@@ -88,7 +88,7 @@ func parseFormParams(c *router.Context) (recentRunsParams, error) {
 		return params, fmt.Errorf("invalid Run status %q", s)
 	}
 
-	switch m := run.Mode(c.Request.Form.Get("mode")); {
+	switch m := common.Mode(c.Request.Form.Get("mode")); {
 	case m == "":
 	case m.Valid():
 		params.mode = m

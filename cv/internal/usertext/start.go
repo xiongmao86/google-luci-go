@@ -23,14 +23,14 @@ import (
 )
 
 // OnRunStarted generates a starting message for humans.
-func OnRunStarted(mode run.Mode) string {
+func OnRunStarted(mode common.Mode) string {
 	const body = "CV is trying the patch."
 	switch mode {
-	case run.QuickDryRun:
+	case common.QuickDryRun:
 		return "Quick dry run: " + body
-	case run.DryRun:
+	case common.DryRun:
 		return "Dry run: " + body
-	case run.FullRun:
+	case common.FullRun:
 		return body
 	default:
 		panic(fmt.Sprintf("impossible Run mode %q", mode))

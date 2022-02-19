@@ -21,6 +21,7 @@ import (
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
 )
@@ -187,10 +188,10 @@ func (t *triagedDeps) categorizeCombinable(tr, dtr *run.Trigger, dep *changelist
 
 func (t *triagedDeps) categorizeSingle(tr, dtr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
 	// dependent is guaranteed non-nil.
-	switch mode := run.Mode(tr.GetMode()); mode {
-	case run.DryRun, run.QuickDryRun:
+	switch mode := common.Mode(tr.GetMode()); mode {
+	case common.DryRun, common.QuickDryRun:
 		return // OK.
-	case run.FullRun:
+	case common.FullRun:
 		if cg.GetVerifiers().GetGerritCqAbility().GetAllowSubmitWithOpenDeps() && dep.GetKind() == changelist.DepKind_HARD {
 			// If configured, allow CV to submit the entire stack (HARD deps only) of
 			// changes.

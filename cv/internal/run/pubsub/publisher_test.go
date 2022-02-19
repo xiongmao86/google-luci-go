@@ -51,7 +51,7 @@ func TestExportRunToBQ(t *testing.T) {
 			EndTime:       epoch.Add(time.Minute * 25),
 			CLs:           common.CLIDs{1},
 			Submission:    nil,
-			Mode:          run.DryRun,
+			Mode:          common.DryRun,
 			EVersion:      123456,
 		}
 

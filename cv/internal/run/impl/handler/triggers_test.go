@@ -24,6 +24,7 @@ import (
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/run"
@@ -53,7 +54,7 @@ func TestOnCompletedCancelTriggers(t *testing.T) {
 			Run: run.Run{
 				ID:            lProject + "/1111111111111-1-deadbeef",
 				Status:        run.Status_RUNNING,
-				Mode:          run.DryRun,
+				Mode:          common.DryRun,
 				ConfigGroupID: prjcfgtest.MustExist(ctx, lProject).ConfigGroupIDs[0],
 				OngoingLongOps: &run.OngoingLongOps{
 					Ops: map[string]*run.OngoingLongOps_Op{

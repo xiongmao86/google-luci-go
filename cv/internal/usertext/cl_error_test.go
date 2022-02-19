@@ -26,8 +26,8 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/common"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
-	"go.chromium.org/luci/cv/internal/run"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -57,7 +57,7 @@ func TestFormatCLError(t *testing.T) {
 		Convey("Single CLError", func() {
 			// reason.Kind and mode are set in tests below as needed.
 			reason := &changelist.CLError{Kind: nil}
-			var mode run.Mode
+			var mode common.Mode
 			mustFormat := func() string {
 				s, err := SFormatCLError(ctx, reason, cl, mode)
 				So(err, ShouldBeNil)
@@ -159,7 +159,7 @@ func TestFormatCLError(t *testing.T) {
 			`))
 				})
 				Convey("Singular Full Run with open dependencies", func() {
-					mode = run.FullRun
+					mode = common.FullRun
 					invalidDeps.SingleFullDeps = []*changelist.Dep{deps[102], deps[101]}
 					s := mustFormat()
 					So(s, ShouldContainSubstring, text.Doc(`
@@ -178,7 +178,7 @@ func TestFormatCLError(t *testing.T) {
 			`))
 				})
 				Convey("Combinable mode mismatch", func() {
-					mode = run.FullRun
+					mode = common.FullRun
 					invalidDeps.CombinableMismatchedMode = []*changelist.Dep{deps[102], deps[101]}
 					s := mustFormat()
 					So(s, ShouldContainSubstring, text.Doc(`
@@ -212,7 +212,7 @@ func TestFormatCLError(t *testing.T) {
 					},
 				},
 			}
-			s, err := SFormatCLErrors(ctx, reasons, cl, run.DryRun)
+			s, err := SFormatCLErrors(ctx, reasons, cl, common.DryRun)
 			So(err, ShouldBeNil)
 			So(s, ShouldContainSubstring, "set preferred email")
 			So(s, ShouldContainSubstring, "more than 1 config group")

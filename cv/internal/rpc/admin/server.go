@@ -288,7 +288,7 @@ func (a *AdminServer) SearchRuns(ctx context.Context, req *adminpb.SearchRunsReq
 				return true
 			}
 		}
-		if m := req.GetMode(); m != "" && run.Mode(m) != r.Mode {
+		if m := req.GetMode(); m != "" && common.Mode(m) != r.Mode {
 			return true
 		}
 		return false

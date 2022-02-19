@@ -80,7 +80,7 @@ func TestOnVerificationCompleted(t *testing.T) {
 					AdditionalModes: []*cfgpb.Mode{
 						{
 							CqLabelValue:    1,
-							Name:            string(run.QuickDryRun),
+							Name:            string(common.QuickDryRun),
 							TriggeringLabel: quickLabel,
 							TriggeringValue: 1,
 						},
@@ -160,7 +160,7 @@ func TestOnVerificationCompleted(t *testing.T) {
 
 		now := ct.Clock.Now().UTC()
 		Convey("Submit", func() {
-			rs.Mode = run.FullRun
+			rs.Mode = common.FullRun
 			createCL(gf.CI(gChange,
 				gf.Owner("user-1"),
 				gf.CQ(+2, now.Add(-1*time.Minute), gf.U("user-2")),
@@ -202,7 +202,7 @@ func TestOnVerificationCompleted(t *testing.T) {
 			}
 			So(datastore.Put(ctx, &vr), ShouldBeNil)
 			Convey("Dry run", func() {
-				rs.Mode = run.DryRun
+				rs.Mode = common.DryRun
 				createCL(gf.CI(gChange,
 					gf.Owner("user-1"),
 					gf.CQ(+1, now.Add(-1*time.Minute), gf.U("user-2")),
@@ -219,7 +219,7 @@ func TestOnVerificationCompleted(t *testing.T) {
 			})
 
 			Convey("Quick dry run", func() {
-				rs.Mode = run.QuickDryRun
+				rs.Mode = common.QuickDryRun
 				createCL(gf.CI(gChange,
 					gf.Owner("user-1"),
 					gf.CQ(+1, now.Add(-1*time.Minute), gf.U("user-2")),
@@ -232,7 +232,7 @@ func TestOnVerificationCompleted(t *testing.T) {
 		})
 
 		Convey("Run fails verification", func() {
-			rs.Mode = run.FullRun
+			rs.Mode = common.FullRun
 			createCL(gf.CI(gChange,
 				gf.Owner("user-1"),
 				gf.CQ(+2, now.Add(-1*time.Minute), gf.U("user-2")),

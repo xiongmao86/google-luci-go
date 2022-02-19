@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/auth"
 
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
 
@@ -105,7 +106,7 @@ type clInfo struct {
 	allowOwnerIfSubmittable cfgpb.Verifiers_GerritCQAbility_CQAction
 }
 
-func evaluateRunCL(ctx context.Context, cg *prjcfg.ConfigGroup, cl *run.RunCL, mode run.Mode) (clInfo, error) {
+func evaluateRunCL(ctx context.Context, cg *prjcfg.ConfigGroup, cl *run.RunCL, mode common.Mode) (clInfo, error) {
 	var info clInfo
 	var err error
 
@@ -217,7 +218,7 @@ func canCreateDryRun(info clInfo) (bool, string) {
 
 // CheckRunCreate verifies that the user(s) who triggered Run are authorized
 // to create the Run for the CLs.
-func CheckRunCreate(ctx context.Context, cg *prjcfg.ConfigGroup, cls []*run.RunCL, mode run.Mode) (CheckResult, error) {
+func CheckRunCreate(ctx context.Context, cg *prjcfg.ConfigGroup, cls []*run.RunCL, mode common.Mode) (CheckResult, error) {
 	res := make(CheckResult, len(cls))
 	for _, cl := range cls {
 		info, err := evaluateRunCL(ctx, cg, cl, mode)
@@ -227,9 +228,9 @@ func CheckRunCreate(ctx context.Context, cg *prjcfg.ConfigGroup, cls []*run.RunC
 
 		ok, msg := false, ""
 		switch mode {
-		case run.FullRun:
+		case common.FullRun:
 			ok, msg = canCreateFullRun(info)
-		case run.DryRun, run.QuickDryRun:
+		case common.DryRun, common.QuickDryRun:
 			ok, msg = canCreateDryRun(info)
 		default:
 			panic(fmt.Errorf("unknown mode %q", mode))

@@ -17,7 +17,7 @@ package usertext
 import (
 	"fmt"
 
-	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/cv/internal/common"
 )
 
 // OnRunSucceeded returns notification messages for a Run success.
@@ -28,12 +28,12 @@ import (
 // reason is the message set in the attention set, so that the users can find
 // the reason of the attention set in UI. It's better to keep this message
 // as concise as possible.
-func OnRunSucceeded(mode run.Mode) (notify, reason string) {
+func OnRunSucceeded(mode common.Mode) (notify, reason string) {
 	switch mode {
-	case run.QuickDryRun:
+	case common.QuickDryRun:
 		notify = "Quick dry run: This CL passed the CQ quick dry run."
 		reason = "CQ quick dry run succeeded."
-	case run.DryRun:
+	case common.DryRun:
 		notify = "Dry run: This CL passed the CQ dry run."
 		reason = "CQ dry run succeeded."
 	default:
@@ -43,9 +43,9 @@ func OnRunSucceeded(mode run.Mode) (notify, reason string) {
 }
 
 // OnFullRunSucceeded returns a notification message for a successful full run.
-func OnFullRunSucceeded(mode run.Mode) string {
+func OnFullRunSucceeded(mode common.Mode) string {
 	switch mode {
-	case run.FullRun:
+	case common.FullRun:
 		return "Full run: This CL passed CQ and is ready for submission."
 	default:
 		panic(fmt.Sprintf("impossible Run mode %q", mode))
@@ -60,15 +60,15 @@ func OnFullRunSucceeded(mode run.Mode) string {
 // reason is the message set in the attention set, so that the users can find
 // the reason of the attention set in UI. It's better to keep this message
 // as concise as possible.
-func OnRunFailed(mode run.Mode) (notify, reason string) {
+func OnRunFailed(mode common.Mode) (notify, reason string) {
 	switch mode {
-	case run.QuickDryRun:
+	case common.QuickDryRun:
 		notify = "Quick dry run: This CL failed the CQ quick dry run."
 		reason = "CQ quick dry run failed."
-	case run.DryRun:
+	case common.DryRun:
 		notify = "Dry run: This CL failed the CQ dry run."
 		reason = "CQ dry run failed."
-	case run.FullRun:
+	case common.FullRun:
 		notify = "Full run: This CL failed the CQ full run."
 		reason = "CQ full run failed."
 	default:

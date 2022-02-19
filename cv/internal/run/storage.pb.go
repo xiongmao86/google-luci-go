@@ -193,7 +193,7 @@ type Trigger struct {
 	unknownFields protoimpl.UnknownFields
 
 	Time *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=time,proto3" json:"time,omitempty"`
-	// Mode is string value of run.Mode.
+	// Mode is string value of common.Mode.
 	Mode string `protobuf:"bytes,2,opt,name=mode,proto3" json:"mode,omitempty"`
 	// Additional label is recorded in case applicable ConfigGroup had additional
 	// modes, e.g. for QUICK_DRY_RUN mode.

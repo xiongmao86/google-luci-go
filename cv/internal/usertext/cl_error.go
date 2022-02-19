@@ -26,11 +26,10 @@ import (
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
-	"go.chromium.org/luci/cv/internal/run"
 )
 
 // SFormatCLErrors is the same as FormatCLErrors but returns a string.
-func SFormatCLErrors(ctx context.Context, reasons []*changelist.CLError, cl *changelist.CL, mode run.Mode) (string, error) {
+func SFormatCLErrors(ctx context.Context, reasons []*changelist.CLError, cl *changelist.CL, mode common.Mode) (string, error) {
 	var sb strings.Builder
 	if err := FormatCLErrors(ctx, reasons, cl, mode, &sb); err != nil {
 		return "", err
@@ -41,7 +40,7 @@ func SFormatCLErrors(ctx context.Context, reasons []*changelist.CLError, cl *cha
 // FormatCLError formats 1 CL error by writing it into strings.Builder.
 //
 // mode should be specified if known.
-func FormatCLErrors(ctx context.Context, reasons []*changelist.CLError, cl *changelist.CL, mode run.Mode, sb *strings.Builder) error {
+func FormatCLErrors(ctx context.Context, reasons []*changelist.CLError, cl *changelist.CL, mode common.Mode, sb *strings.Builder) error {
 	for i, r := range reasons {
 		if err := FormatCLError(ctx, r, cl, mode, sb); err != nil {
 			return err
@@ -54,7 +53,7 @@ func FormatCLErrors(ctx context.Context, reasons []*changelist.CLError, cl *chan
 }
 
 // SFormatCLError is the same as FormatCLError but returns a string.
-func SFormatCLError(ctx context.Context, reason *changelist.CLError, cl *changelist.CL, mode run.Mode) (string, error) {
+func SFormatCLError(ctx context.Context, reason *changelist.CLError, cl *changelist.CL, mode common.Mode) (string, error) {
 	var sb strings.Builder
 	if err := FormatCLError(ctx, reason, cl, mode, &sb); err != nil {
 		return "", err
@@ -65,7 +64,7 @@ func SFormatCLError(ctx context.Context, reason *changelist.CLError, cl *changel
 // FormatCLError formats 1 CL error by writing it into strings.Builder.
 //
 // mode should be specified if known.
-func FormatCLError(ctx context.Context, reason *changelist.CLError, cl *changelist.CL, mode run.Mode, sb *strings.Builder) error {
+func FormatCLError(ctx context.Context, reason *changelist.CLError, cl *changelist.CL, mode common.Mode, sb *strings.Builder) error {
 	switch v := reason.GetKind().(type) {
 	case *changelist.CLError_OwnerLacksEmail:
 		if !v.OwnerLacksEmail {

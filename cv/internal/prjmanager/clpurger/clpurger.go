@@ -37,7 +37,6 @@ import (
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/prjmanager"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
-	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/usertext"
 )
 
@@ -119,7 +118,7 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 		return nil
 	}
 
-	msg, err := usertext.SFormatCLErrors(ctx, task.GetReasons(), cl, run.Mode(task.GetTrigger().GetMode()))
+	msg, err := usertext.SFormatCLErrors(ctx, task.GetReasons(), cl, common.Mode(task.GetTrigger().GetMode()))
 	if err != nil {
 		return errors.Annotate(err, "CL %d of project %q", cl.ID, task.GetLuciProject()).Err()
 	}
@@ -174,7 +173,7 @@ func needsPurging(ctx context.Context, cl *changelist.CL, task *prjpb.PurgeCLTas
 	// We can't avoid entirely races with users modifying the CL (e.g. removing CQ
 	// votes). But do a best effort check that Trigger's timestamp is still the
 	// same to the best of CV's knowledge. Note that this ignores potentially
-	// configured additional modes such as run.QuickDryRun.
+	// configured additional modes such as common.QuickDryRun.
 	switch t := trigger.Find(ci, &cfgpb.ConfigGroup{}); {
 	case t == nil:
 		logging.Debugf(ctx, "CL is no longer triggered")

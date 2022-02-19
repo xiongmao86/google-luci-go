@@ -97,7 +97,7 @@ func TestCancelTriggers(t *testing.T) {
 				ID:            runID,
 				Status:        run.Status_RUNNING,
 				CLs:           clids,
-				Mode:          run.DryRun,
+				Mode:          common.DryRun,
 				ConfigGroupID: prjcfgtest.MustExist(ctx, lProject).ConfigGroupIDs[0],
 			}
 			So(datastore.Put(ctx, r, cls, runCLs), ShouldBeNil)

@@ -24,6 +24,7 @@ import (
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/gerrit/botdata"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
@@ -88,7 +89,7 @@ func TestTrigger(t *testing.T) {
 			trigger := Find(ci, cg)
 			So(trigger, ShouldResembleProto, &run.Trigger{
 				Time:            timestamppb.New(now.Add(-15 * time.Minute)),
-				Mode:            string(run.DryRun),
+				Mode:            string(common.DryRun),
 				GerritAccountId: user1.GetAccountId(),
 				Email:           user1.GetEmail(),
 			})
@@ -102,7 +103,7 @@ func TestTrigger(t *testing.T) {
 			trigger := Find(ci, cg)
 			So(trigger, ShouldResembleProto, &run.Trigger{
 				Time:            timestamppb.New(now.Add(-15 * time.Minute)),
-				Mode:            string(run.FullRun),
+				Mode:            string(common.FullRun),
 				GerritAccountId: user1.GetAccountId(),
 				Email:           user1.GetEmail(),
 			})
@@ -123,7 +124,7 @@ func TestTrigger(t *testing.T) {
 			trigger := Find(ci, cg)
 			So(trigger, ShouldResembleProto, &run.Trigger{
 				Time:            timestamppb.New(now.Add(-15 * time.Minute)),
-				Mode:            string(run.DryRun),
+				Mode:            string(common.DryRun),
 				GerritAccountId: user1.GetAccountId(),
 				Email:           user1.GetEmail(),
 			})
@@ -138,7 +139,7 @@ func TestTrigger(t *testing.T) {
 				trigger := Find(ci, cg)
 				So(trigger, ShouldResembleProto, &run.Trigger{
 					Time:            timestamppb.New(now.Add(-5 * time.Minute)),
-					Mode:            string(run.DryRun),
+					Mode:            string(common.DryRun),
 					GerritAccountId: user2.GetAccountId(),
 					Email:           user2.GetEmail(),
 				})
@@ -170,7 +171,7 @@ func TestTrigger(t *testing.T) {
 			trigger := Find(ci, cg)
 			So(trigger, ShouldResembleProto, &run.Trigger{
 				Time:            timestamppb.New(now.Add(-10 * time.Minute)),
-				Mode:            string(run.FullRun),
+				Mode:            string(common.FullRun),
 				GerritAccountId: user2.GetAccountId(),
 				Email:           user2.GetEmail(),
 			})
@@ -189,7 +190,7 @@ func TestTrigger(t *testing.T) {
 			trigger := Find(ci, cg)
 			So(trigger, ShouldResembleProto, &run.Trigger{
 				Time:            timestamppb.New(now.Add(-10 * time.Minute)),
-				Mode:            string(run.FullRun),
+				Mode:            string(common.FullRun),
 				GerritAccountId: user1.GetAccountId(),
 				Email:           user1.GetEmail(),
 			})
@@ -198,7 +199,7 @@ func TestTrigger(t *testing.T) {
 			const quickLabel = "Quick"
 			cg.AdditionalModes = []*cfgpb.Mode{
 				{
-					Name:            string(run.QuickDryRun),
+					Name:            string(common.QuickDryRun),
 					CqLabelValue:    +1,
 					TriggeringLabel: quickLabel,
 					TriggeringValue: +1,
@@ -222,7 +223,7 @@ func TestTrigger(t *testing.T) {
 				trigger := Find(ci, cg)
 				So(trigger, ShouldResembleProto, &run.Trigger{
 					Time:            timestamppb.New(now.Add(-15 * time.Minute)),
-					Mode:            string(run.QuickDryRun),
+					Mode:            string(common.QuickDryRun),
 					GerritAccountId: user1.GetAccountId(),
 					Email:           user1.GetEmail(),
 					AdditionalLabel: quickLabel,
@@ -254,7 +255,7 @@ func TestTrigger(t *testing.T) {
 					},
 				}}
 				trigger := Find(ci, cg)
-				So(trigger.GetMode(), ShouldEqual, run.QuickDryRun)
+				So(trigger.GetMode(), ShouldEqual, common.QuickDryRun)
 			})
 			Convey("Custom mode", func() {
 				cg.AdditionalModes[0].Name = "CUSTOM_RUN"
@@ -265,29 +266,29 @@ func TestTrigger(t *testing.T) {
 				Convey("Additional vote must have the same timestamp", func() {
 					Convey("before", func() {
 						ci.Labels[quickLabel].GetAll()[0].Date.Seconds++
-						So(Find(ci, cg).GetMode(), ShouldEqual, run.DryRun)
+						So(Find(ci, cg).GetMode(), ShouldEqual, common.DryRun)
 					})
 					Convey("after", func() {
 						ci.Labels[quickLabel].GetAll()[0].Date.Seconds--
-						So(Find(ci, cg).GetMode(), ShouldEqual, run.DryRun)
+						So(Find(ci, cg).GetMode(), ShouldEqual, common.DryRun)
 					})
 				})
 				Convey("Additional vote be from the same account", func() {
 					ci.Labels[quickLabel].GetAll()[0].User = user2
-					So(Find(ci, cg).GetMode(), ShouldEqual, run.DryRun)
+					So(Find(ci, cg).GetMode(), ShouldEqual, common.DryRun)
 				})
 				Convey("Additional vote must have expected value", func() {
 					ci.Labels[quickLabel].GetAll()[0].Value = 100
-					So(Find(ci, cg).GetMode(), ShouldEqual, run.DryRun)
+					So(Find(ci, cg).GetMode(), ShouldEqual, common.DryRun)
 				})
 				Convey("Additional vote must be for the correct label", func() {
 					ci.Labels[quickLabel+"-Other"] = ci.Labels[quickLabel]
 					delete(ci.Labels, quickLabel)
-					So(Find(ci, cg).GetMode(), ShouldEqual, run.DryRun)
+					So(Find(ci, cg).GetMode(), ShouldEqual, common.DryRun)
 				})
 				Convey("CQ vote must have correct value", func() {
 					ci.Labels[CQLabelName].GetAll()[0].Value = fullRunVote
-					So(Find(ci, cg).GetMode(), ShouldEqual, run.FullRun)
+					So(Find(ci, cg).GetMode(), ShouldEqual, common.FullRun)
 				})
 			})
 		})

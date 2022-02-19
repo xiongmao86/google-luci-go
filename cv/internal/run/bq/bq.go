@@ -156,7 +156,7 @@ func makeAttempt(ctx context.Context, r *run.Run) (*cvbqpb.Attempt, error) {
 // toGerritChange creates a GerritChange for the given RunCL.
 //
 // This includes the submit status of the CL.
-func toGerritChange(cl *run.RunCL, submitted, failed common.CLIDsSet, mode run.Mode) *cvbqpb.GerritChange {
+func toGerritChange(cl *run.RunCL, submitted, failed common.CLIDsSet, mode common.Mode) *cvbqpb.GerritChange {
 	detail := cl.Detail
 	ci := detail.GetGerrit().GetInfo()
 	gc := &cvbqpb.GerritChange{
@@ -170,7 +170,7 @@ func toGerritChange(cl *run.RunCL, submitted, failed common.CLIDsSet, mode run.M
 		SubmitStatus:               cvbqpb.GerritChange_PENDING,
 	}
 
-	if mode == run.FullRun {
+	if mode == common.FullRun {
 		// Mark the CL submit status as success if it appears in the submitted CLs
 		// list, and failure if it does not.
 		switch _, submitted := submitted[cl.ID]; {
