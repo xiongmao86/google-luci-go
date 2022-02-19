@@ -94,6 +94,30 @@
       },
       "revId": "c790cc80009c668e38d09392b6ceb989f4e4bcba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38de107_6510571c",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-19T00:10:41Z",
+      "side": 1,
+      "message": "Right, and crucially, gae library doesn\u0027t have a 1-line way to turn []*Key into []*Model.",
+      "parentUuid": "27e2a255_92d1e536",
+      "range": {
+        "startLine": 220,
+        "startChar": 64,
+        "endLine": 220,
+        "endChar": 69
+      },
+      "revId": "c790cc80009c668e38d09392b6ceb989f4e4bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
