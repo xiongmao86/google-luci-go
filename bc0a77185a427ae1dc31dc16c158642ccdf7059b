@@ -52,6 +52,29 @@
       "parentUuid": "2fb33b54_ff32bba1",
       "revId": "bc0a77185a427ae1dc31dc16c158642ccdf7059b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c4c758c_91f9a0ed",
+        "filename": "vpython/spec/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-21T00:01:34Z",
+      "side": 1,
+      "message": "symbolic",
+      "range": {
+        "startLine": 181,
+        "startChar": 27,
+        "endLine": 181,
+        "endChar": 33
+      },
+      "revId": "bc0a77185a427ae1dc31dc16c158642ccdf7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
