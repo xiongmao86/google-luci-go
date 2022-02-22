@@ -217,6 +217,24 @@
       "parentUuid": "842d4787_22746533",
       "revId": "a17dd19e19092c0b10122ed6122693151376825c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3eed0f8_9c9b4758",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-22T22:15:07Z",
+      "side": 1,
+      "message": "Very good point, Scott. I think there are two places that can be checked.\n\n  1) In recipe, at the time the regexp is added. https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/cq/api.py;l\u003d225-239;drc\u003dfad480e7fcd5488354eae43591b125d354454f0b\n  2) At the time tryjob/build is ingested into LUCI CV: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/buildbucket/recipe_output.go;l\u003d61-68;drc\u003d271ed9378cdb857cd12a457467378c0ca2cfe3d0\n  \nFor 1), somehow I thought I\u0027ve added the check but turns out I didn\u0027t. I will follow up on that. However, it has the limitation that it only applies to recipe and we do have some other non-recipe builder that make violating syntax possible.\n\nFor 2), I guess it\u0027s no different than validating it here. Maybe, it\u0027s even better we can validate it here because it\u0027s possible for us to add a log entry to explain why we don\u0027t reuse this builder.",
+      "parentUuid": "9968ccad_d72f852b",
+      "revId": "a17dd19e19092c0b10122ed6122693151376825c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
