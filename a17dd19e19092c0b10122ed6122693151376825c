@@ -199,6 +199,24 @@
       "message": "also log it as a warning so that it might be easier to figure out what\u0027s going on when debugging questions like \"why this build is not reused\".",
       "revId": "a17dd19e19092c0b10122ed6122693151376825c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9968ccad_d72f852b",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-22T21:29:18Z",
+      "side": 1,
+      "message": "regexp.MatchString() returns an error for regex compilation. Could the recipe proto be validated before this call being reached? If so, the validation error would be more visible to whoever writes to the recipe proto.\n\nThen, this should have log a regex compilation error as an error, because it indicates that the validation was buggy.",
+      "parentUuid": "842d4787_22746533",
+      "revId": "a17dd19e19092c0b10122ed6122693151376825c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
