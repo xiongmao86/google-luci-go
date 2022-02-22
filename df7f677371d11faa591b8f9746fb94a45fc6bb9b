@@ -39,6 +39,30 @@
       },
       "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d476ec6_ced2c6aa",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-22T23:55:42Z",
+      "side": 1,
+      "message": "actually, it doesn\u0027t have to be a static analysis test. The test can import two enums, and then iterates them to compare.",
+      "parentUuid": "344d1863_0785cbf8",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 30
+      },
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
