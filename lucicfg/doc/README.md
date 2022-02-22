@@ -1422,6 +1422,7 @@ luci.builder(
 
     # Optional arguments.
     description_html = None,
+    wrapper = None,
     properties = None,
     service_account = None,
     caches = None,
@@ -1501,6 +1502,7 @@ Buildbucket.
 * **bucket**: a bucket the builder is in, see [luci.bucket(...)](#luci.bucket) rule. Required.
 * **description_html**: description of the builder, will show up in UIs.
 * **executable**: an executable to run, e.g. a [luci.recipe(...)](#luci.recipe) or [luci.executable(...)](#luci.executable). Required.
+* **wrapper**: a command and args used to "wrap" the executable. Optional. If set, the `executable` is passed as an argument to the wrapper. The build owner is responsible for ensuring the existence of this wrapper.
 * **properties**: a dict with string keys and JSON-serializable values, defining properties to pass to the executable. Supports the module-scoped defaults. They are merged (non-recursively) with the explicitly passed properties.
 * **service_account**: an email of a service account to run the executable under: the executable (and various tools it calls, e.g. gsutil) will be able to make outbound HTTP calls that have an OAuth access token belonging to this service account (provided it is registered with LUCI). Supports the module-scoped default.
 * **caches**: a list of [swarming.cache(...)](#swarming.cache) objects describing Swarming named caches that should be present on the bot. See [swarming.cache(...)](#swarming.cache) doc for more details. Supports the module-scoped defaults. They are joined with the explicitly passed caches.

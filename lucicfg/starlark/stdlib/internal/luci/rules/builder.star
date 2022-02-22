@@ -30,6 +30,7 @@ def _builder(
         bucket = None,
         description_html = None,
         executable = None,
+        wrapper = None,
 
         # Execution environment parameters.
         properties = None,
@@ -117,6 +118,9 @@ def _builder(
       description_html: description of the builder, will show up in UIs.
       executable: an executable to run, e.g. a luci.recipe(...) or
         luci.executable(...). Required.
+      wrapper: a command and args used to "wrap" the executable. Optional.
+        If set, the `executable` is passed as an argument to the wrapper.
+        The build owner is responsible for ensuring the existence of this wrapper.
 
       properties: a dict with string keys and JSON-serializable values, defining
         properties to pass to the executable. Supports the module-scoped
@@ -225,6 +229,7 @@ def _builder(
     props = {
         "name": name,
         "bucket": bucket_key.id,
+        "wrapper": validate.string("wrapper", wrapper, required = False),
         "realm": bucket_key.id,
         "description_html": validate.string("description_html", description_html, required = False),
         "project": "",  # means "whatever is being defined right now"

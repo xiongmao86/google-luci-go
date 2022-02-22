@@ -148,6 +148,7 @@ kinds = struct(
     LOGDOG = "luci.logdog",
     BUCKET = "luci.bucket",
     EXECUTABLE = "luci.executable",
+    WRAPPER = "luci.wrapper",
     BUILDER = "luci.builder",
     GITILES_POLLER = "luci.gitiles_poller",
     MILO = "luci.milo",
@@ -182,6 +183,7 @@ keys = struct(
     logdog = lambda: _namespaced_key(kinds.LOGDOG, "..."),
     bucket = lambda ref: _project_scoped_key(kinds.BUCKET, "bucket", ref),
     executable = lambda ref: _project_scoped_key(kinds.EXECUTABLE, "executable", ref),
+    wrapper = lambda ref: _project_scoped_key(kinds.WRAPPER, "wrapper", ref),
 
     # TODO(vadimsh): Make them accept keysets if necessary. These currently
     # require strings, not keysets. They are currently not directly used by
