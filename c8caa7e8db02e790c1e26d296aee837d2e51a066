@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60b7531_6619d194",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-22T07:18:40Z",
+      "side": 1,
+      "message": "Yes, but why not put the reuse code into https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/cv/internal/tryjob/execute/\n\nThe execute package should be depending on both run package and tryjob package. In my mind, tryjob package and run package should contain code that is widely shared across all CV components but scoped to tryjob and run. for example, the data model of tryjobs or runs, the common utility functions to batchLoadTryjobs. All the implementation details of tryjob executor and run manager should be put in the sub-package for tryjobs and runs. \n\nIMO, reuse is considered as implementation details of tryjob executor. So WDYT of just put it into execute package?",
+      "range": {
+        "startLine": 9,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "c8caa7e8db02e790c1e26d296aee837d2e51a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
