@@ -16,6 +16,29 @@
       "message": "PTAL. Especially, Quinten.\n\nI propose we do this migration first so that your reusability check can avoid validating the regexp. fwiw, it is already a TODO idea before but never gets implemented: https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/cq/api.py;l\u003d235-236;drc\u003dfad480e7fcd5488354eae43591b125d354454f0b",
       "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "344d1863_0785cbf8",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-22T23:53:57Z",
+      "side": 1,
+      "message": "+1.\n\napi/runs.proto also has this field.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/v0/run.proto;l\u003d92-104\n\nWDYT of\n(1) add an enum set in api/v1/run.proto\n(2) type this field as the enum in both v0/run.proto and v1/cq.proto instead of string.\n(3) add a static test to ensure that the enum sets between api and internal/run are synced.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/static_test.go)",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 30
+      },
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
