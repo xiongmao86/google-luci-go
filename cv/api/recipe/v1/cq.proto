@@ -88,14 +88,18 @@ message Output {
 
   message Reuse {
     // Regular expression for modes of Runs for which this Reuse block applies.
-    // Required.
+    // Required. Deprecated in favor of modes.
     //
     // Implicitly wrapped with (?i)^...$  (= complete case-insensitive match).
     //
     // For example,
     //   ".+" will match all modes of Runs,
     //   "dryrun" and "fullrun" will match only Dry and Full runs, respectively.
-    string mode_regexp = 1;
+    string mode_regexp = 1 [deprecated=true];
+    // Modes of Runs for which this Reuse block applies.
+    //
+    // Required and SHOULD NOT be empty.
+    repeated string modes = 3;
     // If deny is true, then reuse of this build in the future Runs of the
     // matched mode is not allowed.
     //
@@ -118,10 +122,9 @@ message Output {
   // Examples:
   //
   //  1. To prohibit reuse only for Full runs, do:
-  //     {mode_regexp: "fullrun" deny: true}
-  //     {mode_regexp: ".+"      deny: false}
+  //     {modes: ["FULL_RUN"], deny: true}
   //
   //  2. To prohibit reuse for everything except Dry Runs, do:
-  //     {mode_regexp: "dryrun"}
+  //     {mode_regexp: ["DRY_RUN", "QUICK_DRY_RUN"]}
   repeated Reuse reuse = 3;
 }
