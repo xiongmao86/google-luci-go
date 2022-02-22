@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a006fc38_36d54b1d",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-22T22:49:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d629945e_98ee6e88",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "a17dd19e19092c0b10122ed6122693151376825c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c49b3613_960e8815",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-22T20:21:42Z",
       "side": 1,
       "message": "Make it private as well.",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "a17dd19e19092c0b10122ed6122693151376825c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9374a5_ac3a93fd",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-22T22:49:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c49b3613_960e8815",
       "range": {
         "startLine": 32,
         "startChar": 3,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0227732f_29e0b1dc",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-22T22:49:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "784cf24d_d377266f",
+      "revId": "a17dd19e19092c0b10122ed6122693151376825c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15fac595_9eda5e25",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-02-22T20:21:42Z",
       "side": 1,
       "message": "change to run.Mode",
+      "range": {
+        "startLine": 46,
+        "startChar": 93,
+        "endLine": 46,
+        "endChar": 99
+      },
+      "revId": "a17dd19e19092c0b10122ed6122693151376825c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9061d70d_04f159c1",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-22T22:49:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15fac595_9eda5e25",
       "range": {
         "startLine": 46,
         "startChar": 93,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d459ac9b_abcbfcd9",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-22T22:49:38Z",
+      "side": 1,
+      "message": "Done; logging a warning in this case.",
+      "parentUuid": "e139a042_d4e37bf0",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "a17dd19e19092c0b10122ed6122693151376825c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "775df43a_07a6ffe6",
@@ -140,6 +254,30 @@
       "writtenOn": "2022-02-22T20:21:42Z",
       "side": 1,
       "message": "There\u0027s no guarantee that result.Output is non-nil. use Getter to avoid nil pointer. `result.GetOutput().GetReuse()`",
+      "range": {
+        "startLine": 54,
+        "startChar": 26,
+        "endLine": 54,
+        "endChar": 45
+      },
+      "revId": "a17dd19e19092c0b10122ed6122693151376825c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91e0b95_e9cca9fa",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-22T22:49:38Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "775df43a_07a6ffe6",
       "range": {
         "startLine": 54,
         "startChar": 26,
@@ -167,6 +305,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd4a820_aee1d41f",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-22T22:49:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34a13c36_bfe48760",
+      "revId": "a17dd19e19092c0b10122ed6122693151376825c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5be6c0c5_7fdf0e13",
@@ -180,6 +336,24 @@
       "writtenOn": "2022-02-22T20:21:42Z",
       "side": 1,
       "message": "nit: consider use switch that is more idiomatic for go\n```\nswitch match,err :\u003d... ; {\ncase err !\u003d nil:\n  return false, err\ncase match:\n  return !rule.Deny\n}\n```",
+      "revId": "a17dd19e19092c0b10122ed6122693151376825c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e161fe_784aa9a5",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-22T22:49:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5be6c0c5_7fdf0e13",
       "revId": "a17dd19e19092c0b10122ed6122693151376825c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -233,6 +407,24 @@
       "side": 1,
       "message": "Very good point, Scott. I think there are two places that can be checked.\n\n  1) In recipe, at the time the regexp is added. https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/cq/api.py;l\u003d225-239;drc\u003dfad480e7fcd5488354eae43591b125d354454f0b\n  2) At the time tryjob/build is ingested into LUCI CV: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/buildbucket/recipe_output.go;l\u003d61-68;drc\u003d271ed9378cdb857cd12a457467378c0ca2cfe3d0\n  \nFor 1), somehow I thought I\u0027ve added the check but turns out I didn\u0027t. I will follow up on that. However, it has the limitation that it only applies to recipe and we do have some other non-recipe builder that make violating syntax possible.\n\nFor 2), I guess it\u0027s no different than validating it here. Maybe, it\u0027s even better we can validate it here because it\u0027s possible for us to add a log entry to explain why we don\u0027t reuse this builder.",
       "parentUuid": "9968ccad_d72f852b",
+      "revId": "a17dd19e19092c0b10122ed6122693151376825c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39be0e9_d60337c5",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-22T22:49:38Z",
+      "side": 1,
+      "message": "I\u0027ve now changed this to log an error here if the regex isn\u0027t valid, but validating earlier (at config ingestion time) should be done if it\u0027s not done now.",
+      "parentUuid": "b3eed0f8_9c9b4758",
       "revId": "a17dd19e19092c0b10122ed6122693151376825c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
