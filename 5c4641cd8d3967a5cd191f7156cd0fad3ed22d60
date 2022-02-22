@@ -16,6 +16,23 @@
       "message": "In https://crrev.com/c/3309780, wrapper is defined as a field in Executable rather than a top level field a builder. Why do we choose to make it a kwarg for go/lucicfg#luci.builder instead of go/lucicfg#luci.executable\n",
       "revId": "5c4641cd8d3967a5cd191f7156cd0fad3ed22d60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2450f95_ee4319f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-22T23:40:00Z",
+      "side": 1,
+      "message": "Need to update the (patch) version (version.go)",
+      "revId": "5c4641cd8d3967a5cd191f7156cd0fad3ed22d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
