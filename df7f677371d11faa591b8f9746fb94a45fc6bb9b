@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ff4ee3_86cb991e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-22T23:32:52Z",
+      "side": 1,
+      "message": "PTAL. Especially, Quinten.\n\nI propose we do this migration first so that your reusability check can avoid validating the regexp. fwiw, it is already a TODO idea before but never gets implemented: https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/cq/api.py;l\u003d235-236;drc\u003dfad480e7fcd5488354eae43591b125d354454f0b",
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
