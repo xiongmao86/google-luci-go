@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d64695e_40deed64",
+        "filename": "buildbucket/appengine/rpc/list_builders_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-22T19:33:40Z",
+      "side": 1,
+      "message": "Why not just increase the PageSize here to get everything in the same page?",
+      "range": {
+        "startLine": 300,
+        "startChar": 15,
+        "endLine": 300,
+        "endChar": 16
+      },
+      "revId": "b8113f34eb2f283805b8ddc130139e06753ee587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24213a1d_bc429bad",
+        "filename": "buildbucket/appengine/rpc/list_builders_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-22T19:33:40Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 48
+      },
+      "revId": "b8113f34eb2f283805b8ddc130139e06753ee587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
