@@ -33,6 +33,24 @@
       "message": "Need to update the (patch) version (version.go)",
       "revId": "5c4641cd8d3967a5cd191f7156cd0fad3ed22d60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f813923_52746ed3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-22T23:48:27Z",
+      "side": 1,
+      "message": "(this is a good question too; I think for now it makes the most sense to put it in luci.executable as well)",
+      "parentUuid": "0ccd2c02_d0840a5b",
+      "revId": "5c4641cd8d3967a5cd191f7156cd0fad3ed22d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
