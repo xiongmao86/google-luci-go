@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfaa6a8c_688aeb4b",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-23T19:36:14Z",
+      "side": 1,
+      "message": "nit-nit: consider `the age after which a Tryjob is too old to reuse`\n(`must reach` confused me a little, because all tryjobs will reach any age, also since this is about reusability and reaching this age makes a tryjob ineligible for reuse saying that it \"must reach\" this age for xyz is weird, IMO",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 30,
+        "endChar": 79
+      },
+      "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552645f7_c4bd6f3d",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-23T19:36:14Z",
+      "side": 1,
+      "message": "Should we panic if this is empty? (assuming this is validated outside)",
+      "range": {
+        "startLine": 71,
+        "startChar": 55,
+        "endLine": 71,
+        "endChar": 65
+      },
+      "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "745de5be_7b202583",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-23T19:36:14Z",
+      "side": 1,
+      "message": "Could be useful to put this in the function doc above.",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 64
+      },
+      "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
