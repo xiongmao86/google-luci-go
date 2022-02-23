@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "006b7456_9ea98701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-23T00:08:41Z",
+      "side": 1,
+      "message": "Good idea, I agree that this is simpler than mode_regexp and also satisfies our requirements.",
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "344d1863_0785cbf8",
@@ -60,6 +77,29 @@
         "startChar": 4,
         "endLine": 102,
         "endChar": 30
+      },
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8634756_befbcbcd",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-23T00:08:41Z",
+      "side": 1,
+      "message": "modes",
+      "range": {
+        "startLine": 128,
+        "startChar": 10,
+        "endLine": 128,
+        "endChar": 21
       },
       "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
