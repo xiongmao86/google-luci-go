@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94326d8d_2cf4dc83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-23T00:17:32Z",
+      "side": 1,
+      "message": "Note that this would make it so you couldn\u0027t exactly say \"deny for mode X but allow for all others\". We could make it so that no match means allow reuse, but then it would be harder to specify \"allow reuse for mode Y but deny for all others\". The config author may have to list out all modes. \n\nIMO this is probably acceptable, but definitely worth noting.",
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "344d1863_0785cbf8",
@@ -84,6 +101,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96752b5f_1fcf5afa",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-23T00:17:32Z",
+      "side": 1,
+      "message": "One thought: Reuse is already repeated, so mode could potentially also be just a single string. The difference would be that you\u0027d have to specify:\n\n    {mode: [\"DRY_RUN\"], deny: false}\n    {mode: [\"QUICK_DRY_RUN\"], deny: false}\n\ninstead of:\n\n    {modes: [\"DRY_RUN\", \"QUICK_DRY_RUN\"], deny: false}",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 12
+      },
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ef30a2_cadbf378",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-23T00:17:32Z",
+      "side": 1,
+      "message": "If there\u0027s a reuse block but no matches are found, then reuse is not allowed, i.e. deny; so in this case if we only listed FULL_RUN, all other modes would also be denied.\n\nIn order to deny with only one mode here, we\u0027d have to explicitly list out all modes for which reuse is allowed, i.e. like in the below block:\n\n    {modes: [\"FULL_RUN\"], deny: true}\n    {modes: [\"DRY_RUN\", \"QUICK_DRY_RUN\"], deny: false}",
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8634756_befbcbcd",
         "filename": "cv/api/recipe/v1/cq.proto",
         "patchSetId": 1
@@ -95,6 +152,30 @@
       "writtenOn": "2022-02-23T00:08:41Z",
       "side": 1,
       "message": "modes",
+      "range": {
+        "startLine": 128,
+        "startChar": 10,
+        "endLine": 128,
+        "endChar": 21
+      },
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d4865f1_af841595",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-23T00:17:32Z",
+      "side": 1,
+      "message": "Also, it would be more explicit to include \"deny\".\n\n    {modes: [\"DRY_RUN\", \"QUICK_DRY_RUN\"], deny: false}",
+      "parentUuid": "c8634756_befbcbcd",
       "range": {
         "startLine": 128,
         "startChar": 10,
