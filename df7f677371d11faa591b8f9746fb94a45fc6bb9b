@@ -124,6 +124,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a9040db_edada3c4",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-23T00:46:44Z",
+      "side": 1,
+      "message": "We intentionally choose to type `mode` as string instead of `enum` during design. The primary reason is that we don\u0027t want CV to have centralized knowledge about every single run mode. Despite regular dry and full run, chorimum has quick_run, maybe fuchsia will have a x_run and chromeos will have a y_run in the future.\n\nIt\u0027s probably not ideal for us to change the API everytime a new run mode is introduced because that is considered as user-supplied data. In fact, in [1], any additional run mode will be defined in Project Config, therefore, if we use enum , LUCI CV would need to keep track of all available modes and add/remove them to/from the enumset. It will be hard to maintain. Therefore, a plain string (in the future, it will be the identifier for struct-based mode) is better suited here.\n\n\n[1]: https://docs.google.com/document/d/1XD1RP58bB9wy7pfWCBBwbo06SWVPCJIhyYt2oVtU5bo/edit?usp\u003dsharing\u0026resourcekey\u003d0-QkQ4UKYH2C3KLjXQGWqIQQ",
+      "parentUuid": "3d476ec6_ced2c6aa",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 30
+      },
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b007c17e_650f783f",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-23T00:46:44Z",
+      "side": 1,
+      "message": "Good point, I thought of the same thing too. The reason I keep it the same is that, if we implement the TODO below, it\u0027s possible for us to specify reusability for different duration for different mode.\n\nFor example:\n\n    {modes: [\"DRY_RUN\"], deny: false, good_for: \u002724h\u0027}\n    {modes: [\"FULL_RUN\"], deny: false , good_for: \u00272h\u0027}",
+      "parentUuid": "96752b5f_1fcf5afa",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 12
+      },
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71ef30a2_cadbf378",
         "filename": "cv/api/recipe/v1/cq.proto",
         "patchSetId": 1
@@ -135,6 +183,24 @@
       "writtenOn": "2022-02-23T00:17:32Z",
       "side": 1,
       "message": "If there\u0027s a reuse block but no matches are found, then reuse is not allowed, i.e. deny; so in this case if we only listed FULL_RUN, all other modes would also be denied.\n\nIn order to deny with only one mode here, we\u0027d have to explicitly list out all modes for which reuse is allowed, i.e. like in the below block:\n\n    {modes: [\"FULL_RUN\"], deny: true}\n    {modes: [\"DRY_RUN\", \"QUICK_DRY_RUN\"], deny: false}",
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86adff1_5f00e495",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-23T00:46:44Z",
+      "side": 1,
+      "message": "good catch! In this example, why don\u0027t user just provide `{modes: [\"DRY_RUN\", \"QUICK_DRY_RUN\"], deny: false}`?\n\nWDYT of adding another `match_all` field in Reuse? So, in this case, the declaration would be\n\n```\n {modes: [\"FULL_RUN\"], deny: true}\n {match_all: true, deny: false}\n```",
+      "parentUuid": "71ef30a2_cadbf378",
       "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -176,6 +242,30 @@
       "side": 1,
       "message": "Also, it would be more explicit to include \"deny\".\n\n    {modes: [\"DRY_RUN\", \"QUICK_DRY_RUN\"], deny: false}",
       "parentUuid": "c8634756_befbcbcd",
+      "range": {
+        "startLine": 128,
+        "startChar": 10,
+        "endLine": 128,
+        "endChar": 21
+      },
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0080ded_d8ba050d",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-23T00:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d4865f1_af841595",
       "range": {
         "startLine": 128,
         "startChar": 10,
