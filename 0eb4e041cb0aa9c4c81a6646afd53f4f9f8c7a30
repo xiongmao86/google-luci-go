@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e463dfa6_36ba87a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-23T20:30:32Z",
+      "side": 1,
+      "message": "Thanks for review",
+      "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfaa6a8c_688aeb4b",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-02-23T19:36:14Z",
       "side": 1,
       "message": "nit-nit: consider `the age after which a Tryjob is too old to reuse`\n(`must reach` confused me a little, because all tryjobs will reach any age, also since this is about reusability and reaching this age makes a tryjob ineligible for reuse saying that it \"must reach\" this age for xyz is weird, IMO",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 30,
+        "endChar": 79
+      },
+      "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "156d2519_e8f7c5fe",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-23T20:30:32Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s better.",
+      "parentUuid": "bfaa6a8c_688aeb4b",
       "range": {
         "startLine": 30,
         "startChar": 29,
@@ -47,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df5d69c0_5dbb650f",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-23T20:30:32Z",
+      "side": 1,
+      "message": "If it\u0027s empty, then nothing will match and it will have no effect. I think it\u0027s OK to rely on validation at the config ingestion stage.\n\nAlso, Yiwei has proposed changing the way that these rules work (using regexp may be unnecessarily complicated, maybe we could use an mode allowlist and denylist or something, see https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3482241)",
+      "parentUuid": "552645f7_c4bd6f3d",
+      "range": {
+        "startLine": 71,
+        "startChar": 55,
+        "endLine": 71,
+        "endChar": 65
+      },
+      "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "745de5be_7b202583",
@@ -60,6 +125,30 @@
       "writtenOn": "2022-02-23T19:36:14Z",
       "side": 1,
       "message": "Could be useful to put this in the function doc above.",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 64
+      },
+      "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e9f216_0201c111",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-23T20:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "745de5be_7b202583",
       "range": {
         "startLine": 79,
         "startChar": 1,
