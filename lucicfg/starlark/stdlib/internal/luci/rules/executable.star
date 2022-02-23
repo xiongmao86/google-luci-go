@@ -25,7 +25,8 @@ def _executable_props(
         cipd_version = None,
         recipe = None,
         recipes_py3 = None,
-        cmd = None):
+        cmd = None,
+        wrapper = None):
     """Defines an executable's properties. See luci.executable(...).
 
     Args:
@@ -39,6 +40,9 @@ def _executable_props(
       cmd: a list of strings to use as the executable command. If None
         (or empty), Buildbucket will fill this in on the server side to either
         `['luciexe']` or `['recipes']`, depending on its global configuration.
+      wrapper: an optional list of strings used to "wrap" the executable.
+        If set, the `executable` is passed as an argument to the wrapper.
+        The build owner is responsible for ensuring the existence of this wrapper.
     """
     return {
         "cipd_package": validate.string(
@@ -68,6 +72,11 @@ def _executable_props(
             cmd,
             required = False,
         ),
+        "wrapper": validate.str_list(
+            "wrapper",
+            wrapper,
+            required = False,
+        ),
     }
 
 def _executable(
@@ -75,7 +84,8 @@ def _executable(
         name = None,
         cipd_package = None,
         cipd_version = None,
-        cmd = None):
+        cmd = None,
+        wrapper = None):
     """Defines an executable.
 
     Builders refer to such executables in their `executable` field, see
@@ -106,6 +116,9 @@ def _executable(
         value of `('recipes',)` indicates that this executable should be run
         under the legacy kitchen runtime. All other values will be executed
         under the go.chromium.org/luci/luciexe protocol.
+      wrapper: an optional list of strings used to "wrap" the executable.
+        If set, the `executable` is passed as an argument to the wrapper.
+        The build owner is responsible for ensuring the existence of this wrapper.
     """
     name = validate.string("name", name)
     key = keys.executable(name)
@@ -114,6 +127,7 @@ def _executable(
         cipd_package = cipd_package,
         cipd_version = cipd_version,
         cmd = cmd,
+        wrapper = wrapper,
     )
     graph.add_node(key, idempotent = True, props = props)
     return graph.keyset(key)
