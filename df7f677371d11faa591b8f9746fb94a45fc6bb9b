@@ -170,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b35c90fb_53d91c87",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-24T01:48:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b007c17e_650f783f",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 12
+      },
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71ef30a2_cadbf378",
@@ -201,6 +225,24 @@
       "side": 1,
       "message": "good catch! In this example, why don\u0027t user just provide `{modes: [\"DRY_RUN\", \"QUICK_DRY_RUN\"], deny: false}`?\n\nWDYT of adding another `match_all` field in Reuse? So, in this case, the declaration would be\n\n```\n {modes: [\"FULL_RUN\"], deny: true}\n {match_all: true, deny: false}\n```",
       "parentUuid": "71ef30a2_cadbf378",
+      "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b91d55_249ab8a6",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-24T01:48:48Z",
+      "side": 1,
+      "message": "As discussed offline, we\u0027d better off just use a combination mode_allowlist and mode_denylist(not added in this CL since no one is currently using that) instead. It is simple and match the semantic for some other properties used in Project Config (e.g. location_regexp and location_regexp_exclude). PTAL to the new PS.",
+      "parentUuid": "d86adff1_5f00e495",
       "revId": "df7f677371d11faa591b8f9746fb94a45fc6bb9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
