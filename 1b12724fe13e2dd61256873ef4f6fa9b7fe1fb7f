@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57af9364_a362ac93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-24T23:59:39Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1b12724fe13e2dd61256873ef4f6fa9b7fe1fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f1073f_10ffd35f",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-24T23:59:39Z",
+      "side": 1,
+      "message": "nit: GetFiles() for consistency",
+      "range": {
+        "startLine": 171,
+        "startChar": 42,
+        "endLine": 171,
+        "endChar": 47
+      },
+      "revId": "1b12724fe13e2dd61256873ef4f6fa9b7fe1fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e56b68_6756b52f",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-24T23:59:39Z",
+      "side": 1,
+      "message": "use function provided by stringset rather that assuming the underlying type is a map. It will prevent this code from breaking if the underlying type of stringset changes.\n\n```\nchangedLocations.Iter(func(loc string) bool {\n  if re.MatchString(loc) {\n    changedLocation.Del(loc)\n  }\n  return true\n})\n```\n\nSame for L 191",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 3
+      },
+      "revId": "1b12724fe13e2dd61256873ef4f6fa9b7fe1fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6c532f_c0345e3f",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-24T23:59:39Z",
+      "side": 1,
+      "message": "I\u0027d also add \n\n```\nif changedLocations.Len() \u003d\u003d 0{\n return false, nil\n}\n```\n\nso that we don\u0027t need to iterate through locationRegexp",
+      "revId": "1b12724fe13e2dd61256873ef4f6fa9b7fe1fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861eae46_a4e73eb8",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-24T23:59:39Z",
+      "side": 1,
+      "message": "I\u0027d add another test case that changed files contain excluded file and a file that doesn\u0027t match location_regexp.",
+      "range": {
+        "startLine": 469,
+        "startChar": 5,
+        "endLine": 472,
+        "endChar": 6
+      },
+      "revId": "1b12724fe13e2dd61256873ef4f6fa9b7fe1fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d506086_2f35bd4d",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-24T23:59:39Z",
+      "side": 1,
+      "message": "This doesn\u0027t match the host you provide on L558.",
+      "range": {
+        "startLine": 571,
+        "startChar": 7,
+        "endLine": 571,
+        "endChar": 28
+      },
+      "revId": "1b12724fe13e2dd61256873ef4f6fa9b7fe1fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
