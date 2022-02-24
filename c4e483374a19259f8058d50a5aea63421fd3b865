@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7286bf_f752b573",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-02-24T03:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10be7370_9fa41cc1",
+      "range": {
+        "startLine": 146,
+        "startChar": 58,
+        "endLine": 146,
+        "endChar": 65
+      },
+      "revId": "c4e483374a19259f8058d50a5aea63421fd3b865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26d1c913_84502678",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-19T08:49:34Z",
       "side": 1,
       "message": "Since we only call validateAgentOutput when \"build.infra.buildbucket.agent.output\" is in updateMask, should output be required? Or it\u0027s possible to make the build\u0027s Infra.Buildbucket.Agent.Output empty?",
+      "range": {
+        "startLine": 148,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 2
+      },
+      "revId": "c4e483374a19259f8058d50a5aea63421fd3b865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada4ecb3_37afa88f",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-02-24T03:30:42Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right. In that case, output should be required.",
+      "parentUuid": "26d1c913_84502678",
       "range": {
         "startLine": 148,
         "startChar": 1,
