@@ -162,8 +162,39 @@ func getIncludedTryjobs(directives []string) (stringset.Set, ComputationFailure)
 //
 // Panincs if any regex is invalid.
 func locationMatch(ctx context.Context, locationRegexp, locationRegexpExclude []string, cls []*run.RunCL) (bool, error) {
-	// TODO(crbug/1257922): implement
-	return true, nil
+	if len(locationRegexp) == 0 {
+		locationRegexp = append(locationRegexp, ".*")
+	}
+	changedLocations := make(stringset.Set)
+	for _, cl := range cls {
+		host, project := cl.Detail.GetGerrit().GetHost(), cl.Detail.GetGerrit().GetInfo().GetProject()
+		for _, f := range cl.Detail.GetGerrit().Files {
+			changedLocations.Add(fmt.Sprintf("https://%s/%s/+/%s", host, project, f))
+		}
+	}
+	if len(changedLocations) == 0 {
+		// Gerrit treats CLs representing merged commits (i.e. CL's git commit has
+		// >2 parents) as having 0 filediff. Therefore, assume that the CL matches
+		// all location(files)-conditioned builders. See also crbug/1006534.
+		return true, nil
+	}
+	for _, lre := range locationRegexpExclude {
+		re := regexp.MustCompile(fmt.Sprintf("^%s$", lre))
+		for f := range changedLocations {
+			if re.MatchString(f) {
+				changedLocations.Del(f)
+			}
+		}
+	}
+	for _, lri := range locationRegexp {
+		re := regexp.MustCompile(fmt.Sprintf("^%s$", lri))
+		for f := range changedLocations {
+			if re.MatchString(f) {
+				return true, nil
+			}
+		}
+	}
+	return false, nil
 }
 
 // makeBuildbucketDefinition converts a builder name to a minimal Definition.
