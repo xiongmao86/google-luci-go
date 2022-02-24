@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f7f3e23_d08c4b6b",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-02-24T18:54:47Z",
+      "side": 1,
+      "message": "Actually, we should prepend `RECIPES_USE_PY3\u003dtrue` to `./recipes.py bundle`. \n\nThe recipes.py already has the line of  \u0027\u0027\u0027\u0027exec python3 -u -- \"$0\" ${1+\"$@\"} # \u0027\u0027\u0027  which use py3 by default. But it will call main.py script with ${VPYTHON} cmd. And ${VPYTHON} is `vpython3` if RECIPES_USE_PY3 env var is set.",
+      "revId": "f9dada7c8e0c73fab5bc093e4bd93f754ada2851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
