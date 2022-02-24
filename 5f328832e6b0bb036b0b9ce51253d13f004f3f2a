@@ -33,6 +33,23 @@
       "message": "Let\u0027s please include the generation code in this same CL",
       "revId": "5f328832e6b0bb036b0b9ce51253d13f004f3f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50eb935a_8bc1c60c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/executable.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-24T07:35:44Z",
+      "side": 1,
+      "message": "I would phrase this as:\n\n```\nwrapper: an optional list of strings which are a command and its arguments to wrap around `cmd`. If set, the builder will run `\u003cwrapper\u003e -- \u003ccmd\u003e`. The 0th argument\nof the wrapper may be an absolute path. It is up to the owner of the builder to\nensure that the wrapper executable is distributed to whatever machines this executable may run on.\n```",
+      "revId": "5f328832e6b0bb036b0b9ce51253d13f004f3f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
