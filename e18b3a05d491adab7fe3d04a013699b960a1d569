@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d038388_16beca6c",
+        "filename": "milo/buildsource/buildbucket/pools.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-24T02:56:42Z",
+      "side": 1,
+      "message": "Comment needs updating.",
+      "range": {
+        "startLine": 85,
+        "startChar": 64,
+        "endLine": 85,
+        "endChar": 97
+      },
+      "revId": "e18b3a05d491adab7fe3d04a013699b960a1d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
