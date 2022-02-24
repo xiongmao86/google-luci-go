@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6a54de_24c421d0",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-24T03:28:59Z",
+      "side": 1,
+      "message": "Thanks for the link! I\u0027ve copied the comment over and added a specific test for this case.",
+      "parentUuid": "9de4e2d7_0c43c930",
+      "revId": "88abd263bfa32e5782ece7a5202bacd8494660a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c0e7fcf_7b2fbb90",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-16T02:15:11Z",
       "side": 1,
       "message": "nit: `for _, cl :\u003d range cls[1:]`",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 2
+      },
+      "revId": "88abd263bfa32e5782ece7a5202bacd8494660a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad29a2e_3fb51fa8",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-24T03:28:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c0e7fcf_7b2fbb90",
       "range": {
         "startLine": 188,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fc9733_4bd94cc0",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-24T03:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7902c65_2bf1b06a",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 23
+      },
+      "revId": "88abd263bfa32e5782ece7a5202bacd8494660a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf1b9a2f_82ce1704",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e4caa3_bd5743c3",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-24T03:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf1b9a2f_82ce1704",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 5
+      },
+      "revId": "88abd263bfa32e5782ece7a5202bacd8494660a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "764562be_393b3d1c",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-02-16T02:15:11Z",
       "side": 1,
       "message": "Del. File won\u0027t contain this.",
+      "range": {
+        "startLine": 261,
+        "startChar": 6,
+        "endLine": 261,
+        "endChar": 33
+      },
+      "revId": "88abd263bfa32e5782ece7a5202bacd8494660a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75d2c2b_8eb37ba6",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-24T03:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "764562be_393b3d1c",
       "range": {
         "startLine": 261,
         "startChar": 6,
