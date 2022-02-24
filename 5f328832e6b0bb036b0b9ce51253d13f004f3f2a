@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409aaa42_f4c8d77a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-24T01:41:24Z",
+      "side": 1,
+      "message": "lgtm.\n\nI think you will also need to change the config generation logic at [1] so that lucicfg will be able to write the wrapper property in executable node to actual buildbucket config. Please also add a test/example[2] after that. Ignore me if this is already your plan in a follow-up CL :P\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/starlark/stdlib/internal/luci/generators.star;l\u003d373-423\n[2]: https://chromium.googlesource.com/infra/luci/luci-go/+/4bd5135bea6d7dbf7d6687e5a5a7336aff087576/lucicfg/testdata/full_example.star",
+      "revId": "5f328832e6b0bb036b0b9ce51253d13f004f3f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
