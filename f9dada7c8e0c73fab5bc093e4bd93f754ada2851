@@ -16,6 +16,24 @@
       "message": "Actually, we should prepend `RECIPES_USE_PY3\u003dtrue` to `./recipes.py bundle`. \n\nThe recipes.py already has the line of  \u0027\u0027\u0027\u0027exec python3 -u -- \"$0\" ${1+\"$@\"} # \u0027\u0027\u0027  which use py3 by default. But it will call main.py script with ${VPYTHON} cmd. And ${VPYTHON} is `vpython3` if RECIPES_USE_PY3 env var is set.",
       "revId": "f9dada7c8e0c73fab5bc093e4bd93f754ada2851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46bf68f_7f18da5e",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-24T19:27:02Z",
+      "side": 1,
+      "message": "\u003e Actually, we should prepend `RECIPES_USE_PY3\u003dtrue` to `./recipes.py bundle`. \n\nYes! We should also do that... however, I\u0027m wondering if we should start picking python3 for some sub-commands by default (e.g. in recipes.py look for the first word in the command line without a \u0027--\u0027, and then map words -\u003e python version?\n\n\u003e The recipes.py already has the line of  \u0027\u0027\u0027\u0027exec python3 -u -- \"$0\" ${1+\"$@\"} # \u0027\u0027\u0027  which use py3 by default. But it will call main.py script with ${VPYTHON} cmd. And ${VPYTHON} is `vpython3` if RECIPES_USE_PY3 env var is set.\n\nWe\u0027re not using the shebang line here though, since we\u0027re directly invoking it with an interpreter. I think we need both.",
+      "parentUuid": "3f7f3e23_d08c4b6b",
+      "revId": "f9dada7c8e0c73fab5bc093e4bd93f754ada2851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
