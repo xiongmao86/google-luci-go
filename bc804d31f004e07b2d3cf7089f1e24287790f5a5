@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b134a32_05dceb25",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-25T02:08:00Z",
+      "side": 1,
+      "message": "You are right, \"by default\" isn\u0027t providing much additional value here. Removed.",
+      "parentUuid": "44d2713e_193964b8",
+      "range": {
+        "startLine": 134,
+        "startChar": 43,
+        "endLine": 134,
+        "endChar": 53
+      },
+      "revId": "bc804d31f004e07b2d3cf7089f1e24287790f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e9d14e2_8a75361e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "781f42ab_98805342",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-25T02:08:00Z",
+      "side": 1,
+      "message": "ah. Quinten\u0027s CL is still using the legacy field (the regexp). Here, user needs to explicitly specify the run modes so they must be exactly the same as the mode they allow to reuse. Once this change is landed, Quinten\u0027s CL will change to simple equality check.",
+      "parentUuid": "6e9d14e2_8a75361e",
+      "range": {
+        "startLine": 135,
+        "startChar": 20,
+        "endLine": 135,
+        "endChar": 34
+      },
+      "revId": "bc804d31f004e07b2d3cf7089f1e24287790f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52ae7990_d44e33d7",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-24T06:33:45Z",
       "side": 1,
       "message": "remove, if my comment on L134 also applies here",
+      "range": {
+        "startLine": 146,
+        "startChar": 32,
+        "endLine": 146,
+        "endChar": 42
+      },
+      "revId": "bc804d31f004e07b2d3cf7089f1e24287790f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "905e10e9_41b731e3",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-25T02:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52ae7990_d44e33d7",
       "range": {
         "startLine": 146,
         "startChar": 32,
