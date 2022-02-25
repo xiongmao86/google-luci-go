@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7e9c78_7cc62319",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-25T21:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1f1073f_10ffd35f",
+      "range": {
+        "startLine": 171,
+        "startChar": 42,
+        "endLine": 171,
+        "endChar": 47
+      },
+      "revId": "1b12724fe13e2dd61256873ef4f6fa9b7fe1fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47e56b68_6756b52f",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-24T23:59:39Z",
       "side": 1,
       "message": "use function provided by stringset rather that assuming the underlying type is a map. It will prevent this code from breaking if the underlying type of stringset changes.\n\n```\nchangedLocations.Iter(func(loc string) bool {\n  if re.MatchString(loc) {\n    changedLocation.Del(loc)\n  }\n  return true\n})\n```\n\nSame for L 191",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 3
+      },
+      "revId": "1b12724fe13e2dd61256873ef4f6fa9b7fe1fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b1633c_fdef3055",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-25T21:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e56b68_6756b52f",
       "range": {
         "startLine": 183,
         "startChar": 2,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c27bce_5a4756d7",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-25T21:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d6c532f_c0345e3f",
+      "revId": "1b12724fe13e2dd61256873ef4f6fa9b7fe1fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "861eae46_a4e73eb8",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8501dcfb_90ff7a08",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-25T21:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "861eae46_a4e73eb8",
+      "range": {
+        "startLine": 469,
+        "startChar": 5,
+        "endLine": 472,
+        "endChar": 6
+      },
+      "revId": "1b12724fe13e2dd61256873ef4f6fa9b7fe1fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d506086_2f35bd4d",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-02-24T23:59:39Z",
       "side": 1,
       "message": "This doesn\u0027t match the host you provide on L558.",
+      "range": {
+        "startLine": 571,
+        "startChar": 7,
+        "endLine": 571,
+        "endChar": 28
+      },
+      "revId": "1b12724fe13e2dd61256873ef4f6fa9b7fe1fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9e4b82_8e157c79",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-02-25T21:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d506086_2f35bd4d",
       "range": {
         "startLine": 571,
         "startChar": 7,
