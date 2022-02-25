@@ -33,6 +33,24 @@
       "message": "This is a bit weird, though I guess exec.LookPath documents this behavior so I guess this is ok. I also noticed that in recent versions of Go LookPath also correctly respects %PATHEXT% on windows, so that\u0027s nice too.",
       "revId": "2a79f4fddf4649f0d2d937a8f973f407469879c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "507d14cd_75beefc5",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1511222
+      },
+      "writtenOn": "2022-02-25T23:51:34Z",
+      "side": 1,
+      "message": "Yes, that is true. I probably did not understand it better earlier.",
+      "parentUuid": "880715da_e0dbe299",
+      "revId": "2a79f4fddf4649f0d2d937a8f973f407469879c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
