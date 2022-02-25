@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fab73e90_084ba9c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-25T23:42:38Z",
+      "side": 1,
+      "message": "I\u0027d prefer to adapt the code to that -- I\u0027ll upload another patchset here when it\u0027s ready.\n\nIn the next patchset, it should use Reusability if it\u0027s there, but otherwise fall back to Reuse and the original regex way of doing things?",
+      "parentUuid": "42129218_b785870a",
+      "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfaa6a8c_688aeb4b",
         "filename": "cv/internal/tryjob/execute/reuse.go",
         "patchSetId": 8
@@ -95,6 +113,24 @@
       "writtenOn": "2022-02-24T02:27:29Z",
       "side": 1,
       "message": "nit: use switch..case instead since they are more idiomatic in golang\n\n```\nswtich reuslt:\u003d tj.Result; {\ncase result \u003d\u003d nil:\n  return false, errors.Reason(...)\ncase clock.Now(ctx)...:\n// rest\n}\n```",
+      "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce35bdda_721f4e23",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-25T23:42:38Z",
+      "side": 1,
+      "message": "Using switch case SGTM.\n\nGeneral question: Do you think it\u0027s better to return (bool, error) than just bool in a function like this?\n\nIf the caller called this and got an error, do you think it should bubble it up and perhaps ultimately prevent launching tryjobs or something? If it would just log an error then we could also just log an error here; making it return an error makes it slightly more complex to use.",
+      "parentUuid": "14154e66_8a90e52c",
       "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -239,6 +275,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba71bc9_b7269a6c",
+        "filename": "cv/internal/tryjob/execute/reuse_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-25T23:42:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "718b7626_1e111869",
+      "range": {
+        "startLine": 67,
+        "startChar": 47,
+        "endLine": 67,
+        "endChar": 67
+      },
+      "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4d32d44_6d05f830",
@@ -252,6 +312,30 @@
       "writtenOn": "2022-02-24T02:27:29Z",
       "side": 1,
       "message": "staleTryjobAge",
+      "range": {
+        "startLine": 77,
+        "startChar": 52,
+        "endLine": 77,
+        "endChar": 66
+      },
+      "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826e826a_8de282b2",
+        "filename": "cv/internal/tryjob/execute/reuse_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-02-25T23:42:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4d32d44_6d05f830",
       "range": {
         "startLine": 77,
         "startChar": 52,
