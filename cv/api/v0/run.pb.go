@@ -190,8 +190,8 @@ type Run struct {
 	Cls []*GerritChange `protobuf:"bytes,10,rep,name=cls,proto3" json:"cls,omitempty"`
 	// The tryjobs of the Run.
 	//
-	// Note that this data is a snapshot at the time Run is ended. Therefore,
-	// some tryjobs may be in open status. If you need fresh data, query the
+	// Note that this data is a snapshot at the time Run has ended. Therefore,
+	// some tryjobs may not end yet. If you need fresh data, query the
 	// corresponding backend system using the returned id.
 	//
 	// It may also contain tryjobs that are no longer required.
