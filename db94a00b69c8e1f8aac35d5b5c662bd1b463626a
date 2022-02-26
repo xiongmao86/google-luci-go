@@ -16,6 +16,40 @@
       "message": "For now:\nhttps://luci-quota-library-sample.appspot.com/global-rate-limit-endpoint\nhttps://luci-quota-library-sample.appspot.com/global-rate-limit-reset\n\nWill probably revise into a pRPC service or something.",
       "revId": "db94a00b69c8e1f8aac35d5b5c662bd1b463626a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94061cfe_6e76ac1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-26T04:07:01Z",
+      "side": 1,
+      "message": "lgtm (fyi you can crib from https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3491549 to pRPC-ify it)",
+      "revId": "db94a00b69c8e1f8aac35d5b5c662bd1b463626a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f3ac72_89b098af",
+        "filename": "examples/appengine/quota/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-26T04:07:01Z",
+      "side": 1,
+      "message": "go116?",
+      "revId": "db94a00b69c8e1f8aac35d5b5c662bd1b463626a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
