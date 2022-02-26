@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a569102_c339b3ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-26T01:49:07Z",
+      "side": 1,
+      "message": "Looks like this https://luci-deploy-dev.appspot.com/ (I copied templates from CIPD)",
+      "revId": "e2387d2beea15b2260bda4098c74da445e5ba7f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
