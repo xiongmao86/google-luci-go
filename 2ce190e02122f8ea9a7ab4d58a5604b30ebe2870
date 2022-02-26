@@ -16,6 +16,24 @@
       "message": "Do I need to roll out this change or will it be done sometime soon? ",
       "revId": "2ce190e02122f8ea9a7ab4d58a5604b30ebe2870",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc497763_feb1a117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-26T03:59:45Z",
+      "side": 1,
+      "message": "We can roll it out monday (4pm on a friday is/was too late anyway :p)",
+      "parentUuid": "779295d2_80206f5a",
+      "revId": "2ce190e02122f8ea9a7ab4d58a5604b30ebe2870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
