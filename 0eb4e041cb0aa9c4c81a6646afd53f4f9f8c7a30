@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68a15a4d_c80be74a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-26T01:19:35Z",
+      "side": 1,
+      "message": "No, no fallback, we can just stick to Reusability. I\u0027ll make the recipe change to output both. Therefore, by the time we launch, everything will use the new field. Old builds anyway won\u0027t be reusable because it is not fresh enough.",
+      "parentUuid": "fab73e90_084ba9c4",
+      "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfaa6a8c_688aeb4b",
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "Using switch case SGTM.\n\nGeneral question: Do you think it\u0027s better to return (bool, error) than just bool in a function like this?\n\nIf the caller called this and got an error, do you think it should bubble it up and perhaps ultimately prevent launching tryjobs or something? If it would just log an error then we could also just log an error here; making it return an error makes it slightly more complex to use.",
       "parentUuid": "14154e66_8a90e52c",
+      "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ec1ddc_89fd725a",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-26T01:19:35Z",
+      "side": 1,
+      "message": "For a common utility function like this, I generally prefer to fail loudly (i.e. return the error as is) rather than log and swallow the error. Because it gives upper layer more flexibility on how to deal with the error. For example, upper layer could log the error. It could also compile it to a user-friendly message and post it to Gerrit or send it to RunLog. \n\nOn the other hand, swallowing the error may cause mysterious behavior and requires use to go dig the log to figure out what\u0027s going on and it\u0027s sometimes very time consuming.\n\ntl;dr if you can, please explicitly return error instead of swallowing the error. There\u0027s one exception though, if you know for sure something will never happen, you can use panic instead.",
+      "parentUuid": "ce35bdda_721f4e23",
       "revId": "0eb4e041cb0aa9c4c81a6646afd53f4f9f8c7a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
