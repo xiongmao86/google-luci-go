@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de00aa7f_00c5c3df",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-26T04:10:39Z",
+      "side": 1,
+      "message": "Oops. missed these comments. Sent https://crrev.com/c/3491558",
+      "parentUuid": "18841bc1_7fe657fe",
+      "range": {
+        "startLine": 134,
+        "startChar": 55,
+        "endLine": 134,
+        "endChar": 57
+      },
+      "revId": "c216272502f42c7ab8f1b2720b4d899b4c4c4a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9647fae4_648caa9f",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-25T22:53:21Z",
       "side": 1,
       "message": "nit: i don\u0027t think that\u0027s the word we used in tryjobs.proto; maybe call them \"unended\"?",
+      "range": {
+        "startLine": 135,
+        "startChar": 28,
+        "endLine": 135,
+        "endChar": 32
+      },
+      "revId": "c216272502f42c7ab8f1b2720b4d899b4c4c4a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9111c4b_fab3545a",
+        "filename": "cv/api/v0/run.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-26T04:10:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9647fae4_648caa9f",
       "range": {
         "startLine": 135,
         "startChar": 28,
