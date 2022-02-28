@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2a26c4_12e12bc6",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-28T01:51:33Z",
+      "side": 1,
+      "message": "Can we include some justification for this number? Even if it\u0027s fairly arbitrary we should note that down along with the factors that lead to it, so as not to leave readers wondering.",
+      "range": {
+        "startLine": 75,
+        "startChar": 21,
+        "endLine": 75,
+        "endChar": 37
+      },
+      "revId": "28c5e9f857210865b40e1d5c30b5ef09deb2870b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
