@@ -16,6 +16,115 @@
       "message": "I\u0027ve now updated the test, so this is ready for review again",
       "revId": "ffa1d38a9fcb6c4ae12a1c03581cc09e542a16cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f40485_95aa9520",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-01T23:45:41Z",
+      "side": 1,
+      "message": "nit: I\u0027d move this to the second case condition as there\u0027s no point checking time and recipe outable if disableReuse is enabled.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "ffa1d38a9fcb6c4ae12a1c03581cc09e542a16cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3bf098_eae26d00",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-01T23:45:41Z",
+      "side": 1,
+      "message": "update the comment as this is for old Reuse field",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "ffa1d38a9fcb6c4ae12a1c03581cc09e542a16cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d3417d_9a687bf1",
+        "filename": "cv/internal/tryjob/execute/reuse_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-01T23:45:41Z",
+      "side": 1,
+      "message": "Error if tryjob has nil result.",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 39
+      },
+      "revId": "ffa1d38a9fcb6c4ae12a1c03581cc09e542a16cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5434d3_b72996aa",
+        "filename": "cv/internal/tryjob/execute/reuse_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-01T23:45:41Z",
+      "side": 1,
+      "message": "nit: string(run.FullRun)",
+      "range": {
+        "startLine": 133,
+        "startChar": 30,
+        "endLine": 133,
+        "endChar": 40
+      },
+      "revId": "ffa1d38a9fcb6c4ae12a1c03581cc09e542a16cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638ee244_f17771a3",
+        "filename": "cv/internal/tryjob/execute/reuse_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-01T23:45:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "ffa1d38a9fcb6c4ae12a1c03581cc09e542a16cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
