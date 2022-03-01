@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "ab6084f519e0d731378b32efb5b267bfc10123fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f1947e_325aa1c4",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/executable.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-01T23:45:41Z",
+      "side": 1,
+      "message": "this should match above?",
+      "revId": "ab6084f519e0d731378b32efb5b267bfc10123fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
