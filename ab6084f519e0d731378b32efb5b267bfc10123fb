@@ -33,6 +33,24 @@
       "message": "this should match above?",
       "revId": "ab6084f519e0d731378b32efb5b267bfc10123fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40bb44d6_4e625290",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/executable.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-03-01T23:54:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21f1947e_325aa1c4",
+      "revId": "ab6084f519e0d731378b32efb5b267bfc10123fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
