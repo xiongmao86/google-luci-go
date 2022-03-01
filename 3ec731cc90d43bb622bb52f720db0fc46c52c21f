@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b308703e_5aae0e3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-03-01T04:39:44Z",
+      "side": 1,
+      "message": "https://luci-quota-library-sample.appspot.com/rpcexplorer/services/rpc.Demo/\n\nSign-in seems busted for now so per-user always affects the anonymous user\u0027s quota. But the tests suggest it\u0027s implemented correctly for multiple users. Trying to figure out if something on the GAE side needs to be configured to get sign-in to work.",
+      "revId": "3ec731cc90d43bb622bb52f720db0fc46c52c21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
