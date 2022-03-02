@@ -19,11 +19,14 @@ import (
 	"fmt"
 	"time"
 
+	"golang.org/x/sync/errgroup"
+	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/tq"
@@ -73,7 +76,54 @@ func StartCancel(ctx context.Context, bID int64, summary string) (*model.Build, 
 		return bld, errors.Annotate(err, "failed to set the build to CANCELING: %d", bID).Err()
 	}
 
+	if err := CancelChildren(ctx, bID); err != nil {
+		// Failures of canceling children should not block canceling parent.
+		logging.Debugf(ctx, "failed to cancel children of %d: %s", bID, err)
+	}
+
 	return bld, err
+}
+
+// CancelChildren cancels a build's children.
+func CancelChildren(ctx context.Context, bID int64) error {
+	// Look for the build's children to cancel.
+	children, err := childrenToCancel(ctx, bID)
+	if err != nil {
+		return err
+	}
+	if len(children) == 0 {
+		return nil
+	}
+
+	eg, ctx := errgroup.WithContext(ctx)
+	summary := fmt.Sprintf("cancel since the parent %d is canceled", bID)
+
+	for _, child := range children {
+		child := child
+		eg.Go(func() error {
+			_, err := StartCancel(ctx, child.ID, summary)
+			return err
+		})
+	}
+	return eg.Wait()
+}
+
+//childrenToCancel returns the child build ids that should be canceled with
+// the parent.
+func childrenToCancel(ctx context.Context, bID int64) (children []*model.Build, err error) {
+	q := datastore.NewQuery(model.BuildKind).Eq("parent_id", bID)
+	err = datastore.Run(ctx, q, func(bld *model.Build) error {
+		switch {
+		case protoutil.IsEnded(bld.Proto.Status):
+			return nil
+		case bld.Proto.CanOutliveParent:
+			return nil
+		default:
+			children = append(children, bld)
+			return nil
+		}
+	})
+	return
 }
 
 // Cancel actually cancels a build.
