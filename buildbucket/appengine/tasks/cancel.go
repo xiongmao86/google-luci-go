@@ -66,7 +66,7 @@ func StartCancel(ctx context.Context, bID int64, summary string) (*model.Build, 
 			return errors.Annotate(err, "failed to store build: %d", bld.ID).Err()
 		}
 		// Enqueue the task to finally cancel the build.
-		if err := ScheduleCancelBuildTask(ctx, bID, buildbucket.MinUpdateBuildInterval + bld.Proto.GracePeriod.AsDuration()); err != nil {
+		if err := ScheduleCancelBuildTask(ctx, bID, buildbucket.MinUpdateBuildInterval+bld.Proto.GracePeriod.AsDuration()); err != nil {
 			return errors.Annotate(err, "failed to enqueue cancel task for build: %d", bld.ID).Err()
 		}
 		return nil
