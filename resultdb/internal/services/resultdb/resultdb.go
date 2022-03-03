@@ -21,12 +21,15 @@ import (
 	"time"
 
 	"google.golang.org/genproto/googleapis/bytestream"
+	sppb "google.golang.org/genproto/googleapis/spanner/v1"
+	"google.golang.org/grpc"
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gerritauth"
+	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/resultdb/internal"
 	"go.chromium.org/luci/resultdb/internal/artifactcontent"
@@ -108,7 +111,17 @@ func InitServer(srv *server.Server, opts Options) error {
 
 	// TODO(crbug/1082369): Remove this workaround once field masks can be decoded.
 	srv.PRPC.HackFixFieldMasksForJSON = true
+
+	srv.RegisterUnaryServerInterceptor(SpannerDefaultsInterceptor())
 	return nil
+}
+
+func SpannerDefaultsInterceptor() grpc.UnaryServerInterceptor {
+	return func(ctx context.Context, req interface{}, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp interface{}, err error) {
+		ctx = span.SetReqPri(ctx, sppb.RequestOptions_PRIORITY_MEDIUM)
+		ctx = span.SetReqTag(ctx, info.FullMethod)
+		return handler(ctx, req)
+	}
 }
 
 func newArtifactContentServer(ctx context.Context, opts Options) (*artifactcontent.Server, error) {
