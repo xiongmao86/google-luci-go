@@ -27,6 +27,7 @@ import (
 
 	"go.chromium.org/luci/resultdb/internal"
 	"go.chromium.org/luci/resultdb/internal/artifactcontent"
+	"go.chromium.org/luci/resultdb/internal/spanutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
@@ -70,6 +71,7 @@ func InitServer(srv *server.Server, opt Options) error {
 		},
 		Postlude: internal.CommonPostlude,
 	})
+	srv.RegisterUnaryServerInterceptor(spanutil.SpannerDefaultsInterceptor("MEDIUM"))
 	return installArtifactCreationHandler(srv, &opt, conn)
 }
 
