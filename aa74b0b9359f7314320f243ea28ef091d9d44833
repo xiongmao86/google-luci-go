@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "875992d2_054b7d0b",
+        "filename": "buildbucket/appengine/tasks/cancel.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-03T08:09:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure.\n\nFirst I thought that\u0027s a good idea, and in that approach we only need to map out the entire tree if the build is the root. And for every other build they only need to cancel themselves.\n\nThen I thought nothing stops a user to cancel a child build directly. And if that happens, the new solution will only cancel that build itself. So we have 2 options:\n1. It\u0027s fine since CancelChildren is best-effort anyway. \n2. We also query that child build\u0027s decedents. If we do so, it\u0027ll be just like the current solution, with some duplicated work.",
+      "parentUuid": "8aba3108_b4ca9f76",
+      "revId": "aa74b0b9359f7314320f243ea28ef091d9d44833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39493d82_3a3209c4",
         "filename": "buildbucket/appengine/tasks/cancel.go",
         "patchSetId": 12
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-03T06:31:09Z",
       "side": 1,
       "message": "NOTE: This process is best-effort; Builds call UpdateBuild at a minimum frequency and Buildbucket will inform them if they should enter the canceled state (by checking the parent build, if any). So, even if this fails, the next UpdateBuild will catch it.\n\nsidenote: we probably also need to add something to cancel builds which haven\u0027t updated in too long?",
+      "revId": "aa74b0b9359f7314320f243ea28ef091d9d44833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd920ab2_d85db04d",
+        "filename": "buildbucket/appengine/tasks/cancel.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-03T08:09:21Z",
+      "side": 1,
+      "message": "\u003e NOTE: This process is best-effort; Builds call UpdateBuild at a minimum frequency and Buildbucket will inform them if they should enter the canceled state (by checking the parent build, if any). So, even if this fails, the next UpdateBuild will catch it.\n\nAdded to the function comment.\n\u003e \n\u003e sidenote: we probably also need to add something to cancel builds which haven\u0027t updated in too long?\n\nThis has been solved by the minQPS feature, right?",
+      "parentUuid": "39493d82_3a3209c4",
       "revId": "aa74b0b9359f7314320f243ea28ef091d9d44833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2022-03-03T06:31:09Z",
       "side": 1,
       "message": "nit:\n\n  return datastore.Run(......)",
+      "revId": "aa74b0b9359f7314320f243ea28ef091d9d44833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2996a9_fdd28064",
+        "filename": "buildbucket/appengine/tasks/cancel.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-03T08:09:21Z",
+      "side": 1,
+      "message": "Besides err, this function also returns children, so this won\u0027t work.",
+      "parentUuid": "899d95ba_329692da",
       "revId": "aa74b0b9359f7314320f243ea28ef091d9d44833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
