@@ -16,6 +16,24 @@
       "message": "Does it also mean any newly added builders will take 12 hours to appear on Milo?",
       "revId": "31032c74fb6b0ec1a8cf27e3f5f8f9bf093eaf81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ca1fca_7f72a693",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-03T23:32:27Z",
+      "side": 1,
+      "message": "It will take 12 hours to appear on the search page.\nOther pages are not affected.\nI think this is fine since they don\u0027t use this function.\nI\u0027ll restructure the files later to make this clearer.",
+      "parentUuid": "64272b31_18f17dcb",
+      "revId": "31032c74fb6b0ec1a8cf27e3f5f8f9bf093eaf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
