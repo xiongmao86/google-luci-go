@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64272b31_18f17dcb",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-03T03:22:03Z",
+      "side": 1,
+      "message": "Does it also mean any newly added builders will take 12 hours to appear on Milo?",
+      "revId": "31032c74fb6b0ec1a8cf27e3f5f8f9bf093eaf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
