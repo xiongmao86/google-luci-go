@@ -68,6 +68,24 @@
       "parentUuid": "1162fdfc_0ac088cd",
       "revId": "53782ecb03727e306518f724f06b41052afb855f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77cee4c3_59a45096",
+        "filename": "buildbucket/appengine/tasks/cancel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-03T22:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6af38cbd_6a915452",
+      "revId": "53782ecb03727e306518f724f06b41052afb855f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
