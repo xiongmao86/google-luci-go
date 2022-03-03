@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3603085c_910c5b4f",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-03T06:57:50Z",
+      "side": 1,
+      "message": "let\u0027s re-set this to false inside the transaction callback; the callback body can run multiple times, and right now buildCanceled can only accumulate (false-\u003etrue).\n\nIt could be the case (I think) that we \"Cancel\" the build, but fail to commit the transaction, then when we retry the build is complete (maybe?). But if this happened then buildCanceled would be true, even though we didn\u0027t actually do it.",
+      "revId": "f42055718abc632510e977ecd0e15a601324cef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc5b4d5_5477d2c8",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-03T06:57:50Z",
+      "side": 1,
+      "message": "this is because we set the summary markdown once the build starts cancelation? I\u0027m not sure that\u0027s expected... Couldn\u0027t we just have Milo indicate that this build has been canceled, but allow the summary markdown to update as usual?",
+      "revId": "f42055718abc632510e977ecd0e15a601324cef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b5ec28_ad5c96c5",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-03T06:57:50Z",
+      "side": 1,
+      "message": "missing \"C\"?",
+      "range": {
+        "startLine": 413,
+        "startChar": 65,
+        "endLine": 413,
+        "endChar": 79
+      },
+      "revId": "f42055718abc632510e977ecd0e15a601324cef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
