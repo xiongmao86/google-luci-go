@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c6cc4de_20098e01",
+        "filename": "buildbucket/appengine/tasks/cancel.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-03T08:20:06Z",
+      "side": 1,
+      "message": "I was meaning to refactor this so that StartCancel does tree-map + cancelation; I think it would then apply in both cases?",
+      "parentUuid": "875992d2_054b7d0b",
+      "revId": "aa74b0b9359f7314320f243ea28ef091d9d44833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39493d82_3a3209c4",
         "filename": "buildbucket/appengine/tasks/cancel.go",
         "patchSetId": 12
