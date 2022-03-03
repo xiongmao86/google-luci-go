@@ -104,6 +104,116 @@
       "parentUuid": "4145eff2_ecd577cf",
       "revId": "d68d02e59abec549c7d541d5118bccfe57698171",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9115615_bddfbe5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-03T21:00:38Z",
+      "side": 1,
+      "message": "server/tq will understand tasks posted by appengine/tq (or LUCI Notify\u0027s equivalent code), but by default appengine/tq will not understand tasks posted by server/tq (mostly because it doesn\u0027t listen to the URL prefix they are posted to). JSON-serialized bodies of tasks are slightly different, but should be compatible in both directions.\n\nserver/tq by defaults handles all POSTs to /internal/tasks/* and uses body of the request to route it to a handler. So it should understand /internal/tasks/email/internal.EmailTask tasks.\n\nappengine/tq handles POSTs to /internal/tasks/\u003cqueue-name\u003e/* (\"/internal/tasks/email/*\" in this case).\n\nserver/tq by default submits tasks that make POSTs to \"/internal/tasks/t/...\". This route is not being registered by appengine/tq in LUCI Notify so it will reply with 404 to all tasks. server/tq can be told to use another URL via RoutingPrefix. I think this should work:\n\n\td.RegisterTaskClass(tq.TaskClass{\n\t\tID:        \"send-email\",\n\t\tKind:      tq.NonTransactional,\n\t\tPrototype: \u0026internal.EmailTask{},\n\t\tHandler:   SendEmail,\n\t\tQueue:     \"email\",\n\t\tRoutingPrefix: \"/internal/tasks/email\",\n\t})\n\n\nNote this compatibility code path is not battle tested...",
+      "parentUuid": "433eb663_81dd9aad",
+      "revId": "d68d02e59abec549c7d541d5118bccfe57698171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f1c050_55e93a47",
+        "filename": "luci_notify/frontend/app.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-03T21:00:38Z",
+      "side": 1,
+      "message": "This can be removed, it matches \"/.*\" below anyway. Another cron route (for \"update-tree-status\") has already been forgotten.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "d68d02e59abec549c7d541d5118bccfe57698171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a863c00_e8df15ce",
+        "filename": "luci_notify/frontend/app.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-03T21:00:38Z",
+      "side": 1,
+      "message": "this no longer exists",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "d68d02e59abec549c7d541d5118bccfe57698171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c9160e_f54b3a95",
+        "filename": "luci_notify/frontend/app.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-03T21:00:38Z",
+      "side": 1,
+      "message": "Values of these variables have to be defined, e.g. https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/milo/frontend/appengine/app.yaml#13\n\n  luci_gae_vars:\n    luci-notify-dev:\n      AUTH_SERVICE_HOST: chrome-infra-auth-dev.appspot.com\n      CONFIG_SERVICE_HOST: luci-config.appspot.com\n      TS_MON_ACCOUNT: app-engine-metric-publishers@prodx-mon-chrome-infra.google.com.iam.gserviceaccount.com\n    luci-notify:\n      AUTH_SERVICE_HOST: chrome-infra-auth.appspot.com\n      CONFIG_SERVICE_HOST: luci-config.appspot.com\n      TS_MON_ACCOUNT: app-engine-metric-publishers@prodx-mon-chrome-infra.google.com.iam.gserviceaccount.com\n      \n      \nAlso need to pass `-config-service-host ${CONFIG_SERVICE_HOST}` so it knows where to fetch configs from (I should probably document this clearly in https://pkg.go.dev/go.chromium.org/luci/config/server/cfgmodule).",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "d68d02e59abec549c7d541d5118bccfe57698171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43dc08e6_e9c32277",
+        "filename": "luci_notify/frontend/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-03T21:00:38Z",
+      "side": 1,
+      "message": "This should be removed. Looks like it is only used for appengine.IsTimeoutError. I don\u0027t think anything is returning errors like this anymore.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "d68d02e59abec549c7d541d5118bccfe57698171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
