@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8aba3108_b4ca9f76",
+        "filename": "buildbucket/appengine/tasks/cancel.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-03T06:52:35Z",
+      "side": 1,
+      "message": "actually... I wonder if it would be more efficient to have a goroutine which maps out the entire cancelation tree, and then feeds those build IDs into a pool which does the cancelation? Right now it\u0027s kind of a weird mix of transaction + reads + parallel recursion. WDYT?",
+      "revId": "aa74b0b9359f7314320f243ea28ef091d9d44833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39493d82_3a3209c4",
         "filename": "buildbucket/appengine/tasks/cancel.go",
         "patchSetId": 12
