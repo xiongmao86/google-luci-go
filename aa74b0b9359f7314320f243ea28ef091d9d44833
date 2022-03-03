@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d85e686_0dff9c11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-03T06:31:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "aa74b0b9359f7314320f243ea28ef091d9d44833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39493d82_3a3209c4",
+        "filename": "buildbucket/appengine/tasks/cancel.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-03T06:31:09Z",
+      "side": 1,
+      "message": "NOTE: This process is best-effort; Builds call UpdateBuild at a minimum frequency and Buildbucket will inform them if they should enter the canceled state (by checking the parent build, if any). So, even if this fails, the next UpdateBuild will catch it.\n\nsidenote: we probably also need to add something to cancel builds which haven\u0027t updated in too long?",
+      "revId": "aa74b0b9359f7314320f243ea28ef091d9d44833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899d95ba_329692da",
+        "filename": "buildbucket/appengine/tasks/cancel.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-03T06:31:09Z",
+      "side": 1,
+      "message": "nit:\n\n  return datastore.Run(......)",
+      "revId": "aa74b0b9359f7314320f243ea28ef091d9d44833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
