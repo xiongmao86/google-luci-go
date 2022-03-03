@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
+	sppb "google.golang.org/genproto/googleapis/spanner/v1"
 	"google.golang.org/grpc/codes"
 
 	"go.chromium.org/luci/common/errors"
@@ -30,6 +31,9 @@ import (
 type Transaction interface {
 	// ReadRow reads a single row from the database.
 	ReadRow(ctx context.Context, table string, key spanner.Key, columns []string) (*spanner.Row, error)
+
+	// ReadRowWithOptions reads a single row from the database, and allows customizing options.
+	ReadRowWithOptions(ctx context.Context, table string, key spanner.Key, columns []string, opts *spanner.ReadOptions) (*spanner.Row, error)
 
 	// Read reads multiple rows from the database.
 	Read(ctx context.Context, table string, keys spanner.KeySet, columns []string) *spanner.RowIterator
@@ -60,6 +64,9 @@ func UseClient(ctx context.Context, client *spanner.Client) context.Context {
 // apply mutations there.
 func Apply(ctx context.Context, ms []*spanner.Mutation, opts ...spanner.ApplyOption) (commitTimestamp time.Time, err error) {
 	panicOnNestedRW(ctx)
+	if pri, ok := ctx.Value(&reqPriContextKey).(sppb.RequestOptions_Priority); ok {
+		opts = append([]spanner.ApplyOption{spanner.Priority(pri)}, opts...)
+	}
 	return client(ctx).Apply(ctx, ms, opts...)
 }
 
@@ -69,7 +76,7 @@ func Apply(ctx context.Context, ms []*spanner.Mutation, opts ...spanner.ApplyOpt
 // Panics if called from inside a read-write transaction.
 func PartitionedUpdate(ctx context.Context, st spanner.Statement) (count int64, err error) {
 	panicOnNestedRW(ctx)
-	return client(ctx).PartitionedUpdate(ctx, st)
+	return client(ctx).PartitionedUpdateWithOptions(ctx, st, *queryOptionsFromContext(ctx))
 }
 
 // Single returns a derived context with a single-use read-only transaction.
@@ -238,7 +245,19 @@ func Defer(ctx context.Context, cb func(context.Context)) {
 // It is a shortcut for MustTxn(ctx).ReadRow(ctx, ...). Panics if the context
 // is not transactional.
 func ReadRow(ctx context.Context, table string, key spanner.Key, columns []string) (*spanner.Row, error) {
-	return MustTxn(ctx).ReadRow(ctx, table, key, columns)
+	return MustTxn(ctx).ReadRowWithOptions(ctx, table, key, columns, readOptionsFromContext(ctx))
+}
+
+// ReadRowWithOptions reads a single row from the database, and allows customizing
+// options.
+//
+// It is a shortcut for MustTxn(ctx).ReadRow(ctx, ...). Panics if the context
+// is not transactional.
+//
+// It does not use the RequestPriority or RequestTag from the ctx.  Use opts
+// to pass these explicitly.
+func ReadRowWithOptions(ctx context.Context, table string, key spanner.Key, columns []string, opts *spanner.ReadOptions) (*spanner.Row, error) {
+	return MustTxn(ctx).ReadRowWithOptions(ctx, table, key, columns, opts)
 }
 
 // Read reads multiple rows from the database.
@@ -246,7 +265,7 @@ func ReadRow(ctx context.Context, table string, key spanner.Key, columns []strin
 // It is a shortcut for MustTxn(ctx).Read(ctx, ...). Panics if the context
 // is not transactional.
 func Read(ctx context.Context, table string, keys spanner.KeySet, columns []string) *spanner.RowIterator {
-	return MustTxn(ctx).Read(ctx, table, keys, columns)
+	return MustTxn(ctx).ReadWithOptions(ctx, table, keys, columns, readOptionsFromContext(ctx))
 }
 
 // ReadWithOptions reads multiple rows from the database, and allows customizing
@@ -254,6 +273,9 @@ func Read(ctx context.Context, table string, keys spanner.KeySet, columns []stri
 //
 // It is a shortcut for MustTxn(ctx).ReadWithOptions(ctx, ...). Panics if the
 // context is not transactional.
+//
+// It does not use the RequestPriority or RequestTag from the ctx.  Use opts
+// to pass these explicitly.
 func ReadWithOptions(ctx context.Context, table string, keys spanner.KeySet, columns []string, opts *spanner.ReadOptions) *spanner.RowIterator {
 	return MustTxn(ctx).ReadWithOptions(ctx, table, keys, columns, opts)
 }
@@ -263,7 +285,7 @@ func ReadWithOptions(ctx context.Context, table string, keys spanner.KeySet, col
 // It is a shortcut for MustTxn(ctx).Query(ctx, ...). Panics if the context is
 // not transactional.
 func Query(ctx context.Context, statement spanner.Statement) *spanner.RowIterator {
-	return MustTxn(ctx).Query(ctx, statement)
+	return MustTxn(ctx).QueryWithOptions(ctx, statement, *queryOptionsFromContext(ctx))
 }
 
 // BufferWrite adds a list of mutations to the set of updates that will be
@@ -293,7 +315,7 @@ func BufferWrite(ctx context.Context, ms ...*spanner.Mutation) {
 // It is a shortcut for MustRW(ctx).Update(...). Panics if the context is not
 // read-write transactional.
 func Update(ctx context.Context, stmt spanner.Statement) (rowCount int64, err error) {
-	return MustRW(ctx).Update(ctx, stmt)
+	return MustRW(ctx).UpdateWithOptions(ctx, stmt, *queryOptionsFromContext(ctx))
 }
 
 // UpdateWithOptions executes a DML statement against the database. It returns
@@ -311,6 +333,8 @@ func UpdateWithOptions(ctx context.Context, stmt spanner.Statement, opts spanner
 var (
 	clientContextKey = "go.chromium.org/luci/server/span:client"
 	txnContextKey    = "go.chromium.org/luci/server/span:txn"
+	reqPriContextKey = "go.chromium.org/luci/server/span:reqPri"
+	reqTagContextKey = "go.chromium.org/luci/server/span:reqTag"
 )
 
 // client returns a Spanner client installed in the context.
@@ -375,5 +399,50 @@ func panicOnNestedRW(ctx context.Context) {
 func panicOnNestedRO(ctx context.Context) {
 	if getTxnState(ctx) != nil {
 		panic("nested Spanner read transactions are not allowed")
+	}
+}
+
+// SetReqPri returns a new Context that carries a Spanner request priority.
+//
+// This priority will be used by all Spanner operations in this module if the
+// underlying operation supports it, except the *WithOptions functions (where
+// the caller should set it explicitly).
+func SetReqPri(ctx context.Context, pri sppb.RequestOptions_Priority) context.Context {
+	return context.WithValue(ctx, &reqPriContextKey, pri)
+}
+
+// SetReqTag returns a new Context that carries a Spanner request tag.
+//
+// This tag will be used by all Spanner operations in this module if the
+// underlying operation supports it, except the *WithOptions functions (where
+// the caller should set it explicitly).
+func SetReqTag(ctx context.Context, tag string) context.Context {
+	return context.WithValue(ctx, &reqPriContextKey, tag)
+}
+
+func getReqPri(ctx context.Context) sppb.RequestOptions_Priority {
+	p, ok := ctx.Value(&reqPriContextKey).(sppb.RequestOptions_Priority)
+	if !ok {
+		p = sppb.RequestOptions_PRIORITY_UNSPECIFIED
+	}
+	return p
+}
+
+func getReqTag(ctx context.Context) string {
+	tag, _ := ctx.Value(&reqTagContextKey).(string)
+	return tag
+}
+
+func queryOptionsFromContext(ctx context.Context) *spanner.QueryOptions {
+	return &spanner.QueryOptions{
+		Priority:   getReqPri(ctx),
+		RequestTag: getReqTag(ctx),
+	}
+}
+
+func readOptionsFromContext(ctx context.Context) *spanner.ReadOptions {
+	return &spanner.ReadOptions{
+		Priority:   getReqPri(ctx),
+		RequestTag: getReqTag(ctx),
 	}
 }
