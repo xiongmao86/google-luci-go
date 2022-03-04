@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f081fb8b_addeed54",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-04T00:51:46Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c68790b8_0d34cc88",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 19
+      },
+      "revId": "7b19e4919641cb6e7514fc7518a836217cf2af18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b12a7b12_8be02e07",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-08T04:16:10Z",
       "side": 1,
       "message": "any particular reason you added it here, but not in other entities like AuthGroup?",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 44
+      },
+      "revId": "7b19e4919641cb6e7514fc7518a836217cf2af18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "889af986_4bee2270",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-04T00:51:46Z",
+      "side": 1,
+      "message": "The reason I had included it was just cause the first revision that is seen in datastore id\u003d1829, includes auth_db_deflated_sha512 in the field. But I\u0027ve removed it.",
+      "parentUuid": "b12a7b12_8be02e07",
       "range": {
         "startLine": 176,
         "startChar": 1,
