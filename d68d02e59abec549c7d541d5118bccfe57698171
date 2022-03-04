@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50258664_a1efece5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-03-04T02:44:59Z",
+      "side": 1,
+      "message": "Thanks for all the info. I think I\u0027ll try to avoid mixing the two, and just roll out to 100% within `luci-notify-dev`, then `luci-notify`.",
+      "parentUuid": "d9115615_bddfbe5c",
+      "revId": "d68d02e59abec549c7d541d5118bccfe57698171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4f1c050_55e93a47",
@@ -137,6 +155,30 @@
       "writtenOn": "2022-03-03T21:00:38Z",
       "side": 1,
       "message": "This can be removed, it matches \"/.*\" below anyway. Another cron route (for \"update-tree-status\") has already been forgotten.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "d68d02e59abec549c7d541d5118bccfe57698171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0caba32f_d7e14bbb",
+        "filename": "luci_notify/frontend/app.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-03-04T02:44:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4f1c050_55e93a47",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -170,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a0b87e_59bb7ad8",
+        "filename": "luci_notify/frontend/app.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-03-04T02:44:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a863c00_e8df15ce",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "d68d02e59abec549c7d541d5118bccfe57698171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9c9160e_f54b3a95",
@@ -193,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be5cb38_9141b14a",
+        "filename": "luci_notify/frontend/app.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-03-04T02:44:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9c9160e_f54b3a95",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "d68d02e59abec549c7d541d5118bccfe57698171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43dc08e6_e9c32277",
@@ -206,6 +296,30 @@
       "writtenOn": "2022-03-03T21:00:38Z",
       "side": 1,
       "message": "This should be removed. Looks like it is only used for appengine.IsTimeoutError. I don\u0027t think anything is returning errors like this anymore.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "d68d02e59abec549c7d541d5118bccfe57698171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceba5842_6be608ae",
+        "filename": "luci_notify/frontend/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-03-04T02:44:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43dc08e6_e9c32277",
       "range": {
         "startLine": 21,
         "startChar": 1,
