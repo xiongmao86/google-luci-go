@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89579546_2c71a0cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-04T19:35:10Z",
+      "side": 1,
+      "message": "Gentle ping. Vadim could you take a look?",
+      "revId": "e7967afba0cf19e61c2df49fca4775cbf1aa150e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
