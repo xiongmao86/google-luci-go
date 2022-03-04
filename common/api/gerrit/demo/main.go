@@ -21,15 +21,19 @@ package main
 
 import (
 	"context"
+	"flag"
 	"fmt"
-	"net/http"
 	"os"
 	"os/signal"
 
+	"google.golang.org/protobuf/encoding/protojson"
+
+	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/errors"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
-	"google.golang.org/protobuf/encoding/protojson"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
 
 const gerritHost = "chromium-review.googlesource.com"
@@ -44,14 +48,24 @@ func main() {
 		cancel()
 	}()
 
-	runWithCtx(ctx)
+	if err := runWithCtx(ctx); err != nil {
+		fmt.Fprintf(os.Stderr, "%s\n", err)
+		os.Exit(1)
+	}
 }
 
-func runWithCtx(ctx context.Context) {
-	client, err := gerrit.NewRESTClient(&http.Client{}, gerritHost, false)
+func runWithCtx(ctx context.Context) error {
+	authenticator, err := makeAuthenticator(ctx)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error while creating gerrit REST client: %s\n", err)
-		os.Exit(1)
+		errors.Annotate(err, "error while creating authenticator").Err()
+	}
+	httpClient, err := authenticator.Client()
+	if err != nil {
+		return errors.Annotate(err, "error while creating authed http client").Err()
+	}
+	client, err := gerrit.NewRESTClient(httpClient, gerritHost, true)
+	if err != nil {
+		return errors.Annotate(err, "error while creating gerrit REST client:").Err()
 	}
 	errC := make(chan error)
 	go func() {
@@ -59,14 +73,27 @@ func runWithCtx(ctx context.Context) {
 	}()
 	select {
 	case <-ctx.Done():
-		fmt.Fprintln(os.Stderr, ctx.Err())
-		os.Exit(1)
+		return ctx.Err()
 	case err := <-errC:
-		if err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
-		}
+		return err
 	}
+}
+
+func makeAuthenticator(ctx context.Context) (*auth.Authenticator, error) {
+	authFlags := authcli.Flags{}
+	authOpts := chromeinfra.DefaultAuthOptions()
+	authOpts.Scopes = []string{
+		auth.OAuthScopeEmail,
+		gerrit.OAuthScope,
+	}
+	authFlags.Register(flag.CommandLine, authOpts)
+	flag.Parse()
+	authOpts, err := authFlags.Options()
+	if err != nil {
+		return nil, err
+	}
+
+	return auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts), nil
 }
 
 func callAndPrintResp(ctx context.Context, client gerritpb.GerritClient) error {
