@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83965b21_2c26e93a",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-04T03:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3603085c_910c5b4f",
+      "revId": "f42055718abc632510e977ecd0e15a601324cef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfc5b4d5_5477d2c8",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "331c692f_b32b7c96",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-04T03:53:57Z",
+      "side": 1,
+      "message": "Yeah I think we could do that. I guess I\u0027m caught up with the idea of cancel is worse than failure/infra_failure too much.",
+      "parentUuid": "bfc5b4d5_5477d2c8",
+      "revId": "f42055718abc632510e977ecd0e15a601324cef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81b5ec28_ad5c96c5",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-03-03T06:57:50Z",
       "side": 1,
       "message": "missing \"C\"?",
+      "range": {
+        "startLine": 413,
+        "startChar": 65,
+        "endLine": 413,
+        "endChar": 79
+      },
+      "revId": "f42055718abc632510e977ecd0e15a601324cef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c928fe0_1c4a1df0",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-04T03:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81b5ec28_ad5c96c5",
       "range": {
         "startLine": 413,
         "startChar": 65,
