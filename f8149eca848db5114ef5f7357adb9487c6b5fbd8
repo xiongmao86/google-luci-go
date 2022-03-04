@@ -16,6 +16,47 @@
       "message": "ptal",
       "revId": "f8149eca848db5114ef5f7357adb9487c6b5fbd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da8ad44f_9eff30bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-03-04T21:34:05Z",
+      "side": 1,
+      "message": "LGTM\n\nI\u0027m curious what the usage looks like after this, like do you pass some credentials via flags?",
+      "revId": "f8149eca848db5114ef5f7357adb9487c6b5fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d0c4b9_12803728",
+        "filename": "common/api/gerrit/demo/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-03-04T21:34:05Z",
+      "side": 1,
+      "message": "\u003e Error return value of `(*go.chromium.org/luci/common/errors.Annotator).Err` is not checked\n\nShould this be a return?",
+      "parentUuid": "6648fd9d_a45ae1c9",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "f8149eca848db5114ef5f7357adb9487c6b5fbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
