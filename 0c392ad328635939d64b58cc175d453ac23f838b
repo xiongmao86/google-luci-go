@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "0c392ad328635939d64b58cc175d453ac23f838b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "685b458d_2e1ebf74",
+        "filename": "cv/internal/gerrit/prod.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-05T00:06:00Z",
+      "side": 1,
+      "message": "Can you find me where the special error is handled?\n\nI expected that pssaMigrationFactory::MakeClient() would have run a look up for legacy tokens, if this function returns this special error. However, pssa_migration.go:L108 attempts to look up the legacy token for any errors.\n\nThe unconditionally fallback is ok, if it was intended, but this is what the existing logic was doing, and doesn\u0027t seem to match with the comment.",
+      "range": {
+        "startLine": 65,
+        "startChar": 43,
+        "endLine": 66,
+        "endChar": 54
+      },
+      "revId": "0c392ad328635939d64b58cc175d453ac23f838b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
