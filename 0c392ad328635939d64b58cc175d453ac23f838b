@@ -39,6 +39,76 @@
       },
       "revId": "0c392ad328635939d64b58cc175d453ac23f838b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c5bb690_bd7ab670",
+        "filename": "cv/internal/gerrit/prod.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-05T01:09:12Z",
+      "side": 1,
+      "message": "ah, I found it, and now I have better context. 😊",
+      "parentUuid": "685b458d_2e1ebf74",
+      "range": {
+        "startLine": 65,
+        "startChar": 43,
+        "endLine": 66,
+        "endChar": 54
+      },
+      "revId": "0c392ad328635939d64b58cc175d453ac23f838b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add30a21_27081383",
+        "filename": "cv/internal/gerrit/pssa_migration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-05T01:09:12Z",
+      "side": 1,
+      "message": "falls back or fallbacks",
+      "range": {
+        "startLine": 81,
+        "startChar": 21,
+        "endLine": 81,
+        "endChar": 31
+      },
+      "revId": "0c392ad328635939d64b58cc175d453ac23f838b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9456f787_5d638e52",
+        "filename": "cv/internal/gerrit/pssa_migration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-05T01:09:12Z",
+      "side": 1,
+      "message": "Could this be\n\n```\ntype pssaMigrationFactory struct {\n  passClientFactory factory\n  legacyFactory factory\n}\n\nfunc (p ...) MakeClient(ctx ....) (Client, error) {\n  var client Client\n  var err error\n  // first, try to create a pssa client\n  client, err \u003d p.passClientFactory.MakeClient(ctx, ...)\n  \n  // if failed, then try legacy factory.\n  if err !\u003d nil {\n      logging.Warningf(\"Fall back to legacy factory\")\n      client, err \u003d p.legacyFactory(ctx, ....)\n      if err !\u003d nil {\n          return nil, errors.Annotate(\"Neither PSSA nor Legacy token is available\")\n      }\n  }\n  \n  return client  \n}\n```\n\nThen, can pssaMigrationClient can be removed?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 1
+      },
+      "revId": "0c392ad328635939d64b58cc175d453ac23f838b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
