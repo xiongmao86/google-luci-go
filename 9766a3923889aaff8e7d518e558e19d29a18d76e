@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01865ad4_b3a1d8c5",
+        "filename": "common/proto/googleapis/google/api/field_behavior.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-05T00:45:18Z",
+      "side": 1,
+      "message": "I\u0027m curious how did happen. Did we have a too new version?\nI can see other protos downgraded. Wouldn\u0027t there be any issue for the proto version downgrades?",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "9766a3923889aaff8e7d518e558e19d29a18d76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

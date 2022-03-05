@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150933ae_0c34b981",
+        "filename": "common/proto/googleapis/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-05T00:45:18Z",
+      "side": 1,
+      "message": "possible noob question for go module.\n\nI can see that the script dumps to the revision of the copied protos in \ncommon/proto/googleapis/google/REVISION. How do we ensure that the generated Go code living in google.golang.org/genproto/googleapis were generated from the same revision?",
+      "range": {
+        "startLine": 3,
+        "startChar": 30,
+        "endLine": 3,
+        "endChar": 53
+      },
+      "revId": "921439cce6c899602318c339c548ef1ff2a22a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c632d5e5_f560fca1",
+        "filename": "common/proto/googleapis/import.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-05T00:45:18Z",
+      "side": 1,
+      "message": "I\u0027m surprised that this still hasn\u0027t migrated the branch name from master to main. 😞",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "921439cce6c899602318c339c548ef1ff2a22a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
