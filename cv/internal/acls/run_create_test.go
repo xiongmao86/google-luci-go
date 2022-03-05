@@ -19,6 +19,7 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 
@@ -78,7 +79,7 @@ func TestCheckRunCLs(t *testing.T) {
 		var trs []*run.Trigger
 		addCL := func(triggerer, owner string, m run.Mode) *changelist.CL {
 			id := len(cls) + 1
-			cls = append(cls, &changelist.CL{
+			cl := &changelist.CL{
 				ID:         common.CLID(id),
 				ExternalID: changelist.MustGobID(gerritHost, int64(id)),
 				Snapshot: &changelist.Snapshot{
@@ -93,7 +94,9 @@ func TestCheckRunCLs(t *testing.T) {
 						},
 					},
 				},
-			})
+			}
+			So(datastore.Put(ctx, cl), ShouldBeNil)
+			cls = append(cls, cl)
 			trs = append(trs, &run.Trigger{
 				Email: triggerer,
 				Mode:  string(m),
@@ -114,6 +117,7 @@ func TestCheckRunCLs(t *testing.T) {
 		}
 		approveCL := func(cl *changelist.CL) {
 			cl.Snapshot.GetGerrit().GetInfo().Submittable = true
+			So(datastore.Put(ctx, cl), ShouldBeNil)
 		}
 		setAllowOwner := func(action cfgpb.Verifiers_GerritCQAbility_CQAction) {
 			cg.Content.Verifiers.GerritCqAbility.AllowOwnerIfSubmittable = action
@@ -157,6 +161,29 @@ func TestCheckRunCLs(t *testing.T) {
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
 						mustFailWith(cl, noLGTM)
 					})
+				})
+				Convey("check w/ the latest approval", func() {
+					// This is the specific scenario, where a run was triggered,
+					// but soon after the reviewer revoked the approval.
+					addCommitter(tr)
+
+					// 1. The CL was approved. and CL updater took a snapshot of
+					// it.
+					approveCL(cl)
+					// 2. The run was triggered, but soon after,
+					// - the reviewer revoked the approval
+					// - CL updater updated the snapshot w/ the change
+					cl.Snapshot.GetGerrit().GetInfo().Submittable = false
+					So(datastore.Put(ctx, cl), ShouldBeNil)
+
+					// 3. However, the created Run still references the previous
+					// snapshot.
+					cl.Snapshot.GetGerrit().GetInfo().Submittable = true
+
+					// This should fail w/ noLGTM, although
+					// cl.Submittable == true. It's because CheckRunCreate()
+					// should use the latest snapshot to check the approval.
+					mustFailWith(cl, noLGTM)
 				})
 			})
 
@@ -230,6 +257,28 @@ func TestCheckRunCLs(t *testing.T) {
 						// Should fail always.
 						mustFailWith(cl, "%q is not a dry-runner", "user:"+owner)
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
+						mustFailWith(cl, noLGTM)
+					})
+					Convey("check w/ the latest approval", func() {
+						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_DRY_RUN)
+
+						// 1. The CL was approved. and CL updater took
+						// a snapshot of it.
+						approveCL(cl)
+						// 2. The run was triggered, but soon after,
+						// - the reviewer revoked the approval
+						// - CL updater updated the snapshot w/ the change
+						cl.Snapshot.GetGerrit().GetInfo().Submittable = false
+						So(datastore.Put(ctx, cl), ShouldBeNil)
+
+						// 3. However, the created Run still references
+						// the previous snapshot.
+						cl.Snapshot.GetGerrit().GetInfo().Submittable = true
+
+						// This should fail w/ noLGTM,
+						// although cl.Submittable == false. CheckRunCreate()
+						// should use the latest snapshot to check
+						// the approval.
 						mustFailWith(cl, noLGTM)
 					})
 				})
