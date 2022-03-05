@@ -19,6 +19,7 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 
@@ -78,7 +79,7 @@ func TestCheckRunCLs(t *testing.T) {
 		var trs []*run.Trigger
 		addCL := func(triggerer, owner string, m run.Mode) *changelist.CL {
 			id := len(cls) + 1
-			cls = append(cls, &changelist.CL{
+			cl := &changelist.CL{
 				ID:         common.CLID(id),
 				ExternalID: changelist.MustGobID(gerritHost, int64(id)),
 				Snapshot: &changelist.Snapshot{
@@ -93,7 +94,9 @@ func TestCheckRunCLs(t *testing.T) {
 						},
 					},
 				},
-			})
+			}
+			So(datastore.Put(ctx, cl), ShouldBeNil)
+			cls = append(cls, cl)
 			trs = append(trs, &run.Trigger{
 				Email: triggerer,
 				Mode:  string(m),
@@ -114,6 +117,7 @@ func TestCheckRunCLs(t *testing.T) {
 		}
 		approveCL := func(cl *changelist.CL) {
 			cl.Snapshot.GetGerrit().GetInfo().Submittable = true
+			So(datastore.Put(ctx, cl), ShouldBeNil)
 		}
 		setAllowOwner := func(action cfgpb.Verifiers_GerritCQAbility_CQAction) {
 			cg.Content.Verifiers.GerritCqAbility.AllowOwnerIfSubmittable = action
@@ -293,6 +297,31 @@ func TestCheckRunCLs(t *testing.T) {
 				mustFailWith(cl1, "CV cannot continue this run due to errors on the other CL(s)")
 				mustFailWith(cl2, noLGTM)
 			})
+		})
+
+		Convey("makes a decision based on the latest snapshot", func() {
+			// This is the specific scenario, where a run was triggered,
+			// but soon after the reviewer revoked the approval.
+			tr, owner := "t@example.org", "t@example.org"
+			cl := addCL(tr, owner, run.FullRun)
+			addCommitter(tr)
+
+			// 1. The CL was approved. and CL updater took a snapshot of it.
+			approveCL(cl)
+			// 2. The run was triggered, but soon after,
+			// - the reviewer revoked the approval
+			// - CL updater updated the snapshot w/ the change.
+			cl.Snapshot.GetGerrit().GetInfo().Submittable = false
+			So(datastore.Put(ctx, cl), ShouldBeNil)
+
+			// 3. However, the created Run still reference the previous
+			// snapshot.
+			cl.Snapshot.GetGerrit().GetInfo().Submittable = true
+
+			// This should fail noLGTM, although cl.Submittable == false, as
+			// CheckRunCreate() should fetch and use the latest snapshot to
+			// check the approval.
+			mustFailWith(cl, noLGTM)
 		})
 	})
 }
