@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2e4f80_dc6fa727",
+        "filename": "cv/internal/gerrit/prod.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-07T19:47:41Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "5c5bb690_bd7ab670",
+      "range": {
+        "startLine": 65,
+        "startChar": 43,
+        "endLine": 66,
+        "endChar": 54
+      },
+      "revId": "0c392ad328635939d64b58cc175d453ac23f838b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "add30a21_27081383",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec0fb00_0f752f7f",
+        "filename": "cv/internal/gerrit/pssa_migration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-07T19:47:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "add30a21_27081383",
+      "range": {
+        "startLine": 81,
+        "startChar": 21,
+        "endLine": 81,
+        "endChar": 31
+      },
+      "revId": "0c392ad328635939d64b58cc175d453ac23f838b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9456f787_5d638e52",
@@ -101,6 +149,30 @@
       "writtenOn": "2022-03-05T01:09:12Z",
       "side": 1,
       "message": "Could this be\n\n```\ntype pssaMigrationFactory struct {\n  passClientFactory factory\n  legacyFactory factory\n}\n\nfunc (p ...) MakeClient(ctx ....) (Client, error) {\n  var client Client\n  var err error\n  // first, try to create a pssa client\n  client, err \u003d p.passClientFactory.MakeClient(ctx, ...)\n  \n  // if failed, then try legacy factory.\n  if err !\u003d nil {\n      logging.Warningf(\"Fall back to legacy factory\")\n      client, err \u003d p.legacyFactory(ctx, ....)\n      if err !\u003d nil {\n          return nil, errors.Annotate(\"Neither PSSA nor Legacy token is available\")\n      }\n  }\n  \n  return client  \n}\n```\n\nThen, can pssaMigrationClient can be removed?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 1
+      },
+      "revId": "0c392ad328635939d64b58cc175d453ac23f838b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9e50ac_d096c748",
+        "filename": "cv/internal/gerrit/pssa_migration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-07T19:47:41Z",
+      "side": 1,
+      "message": "Good thinking, I had the same idea before. But unfortunately we can\u0027t do it that way. The problem is, minting project token isn\u0027t done during MakeClient, it\u0027s done during the actual rpc request (i.e. upper layer calling client.GetChange(...)). Note that, the transport func [1] is returning a function that modifies the authentication context on the flight. minting token is done inside the callback function rather than the `transport` function itself. Therefore, we don\u0027t really know whether this project is using PSSA or legacy token when LUCI CV is making client.\n\n\nOf course, we can make the code to do an initial project token minting while making client so that we can implement what you\u0027ve proposed. However, the problem with the approach you\u0027ve proposed is that if the PSSA isn\u0027t configured with the right access for Project X(potentially causing Gerrit to return permission denied). LUCI CV may stop working for Project X. But with the current approach, the decision is made at the rpc time. Meaning that we can easily look at the error returned by pssaclient and decide whether LUCI CV should fallback to use legacy token.\n\n\n[1]: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3504116/3/cv/internal/gerrit/prod.go#74",
+      "parentUuid": "9456f787_5d638e52",
       "range": {
         "startLine": 92,
         "startChar": 0,
