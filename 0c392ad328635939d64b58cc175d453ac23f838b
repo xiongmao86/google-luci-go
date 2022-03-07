@@ -181,6 +181,30 @@
       },
       "revId": "0c392ad328635939d64b58cc175d453ac23f838b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a287daeb_27f60b2a",
+        "filename": "cv/internal/gerrit/pssa_migration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-07T20:09:55Z",
+      "side": 1,
+      "message": "I see. the current approach makes sense.",
+      "parentUuid": "8e9e50ac_d096c748",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 1
+      },
+      "revId": "0c392ad328635939d64b58cc175d453ac23f838b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
