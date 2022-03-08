@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6398d2df_3f03f2ec",
+        "filename": "auth_service/impl/servers/authdbrevisions/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-03-08T20:56:33Z",
+      "side": 1,
+      "message": "It\u0027s definitely better to fail earlier to avoid unnecessary load, if possible.",
+      "parentUuid": "9d0881f3_a7513d15",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "58f8ed95e41cefee6fd823deff27195b796435f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "917830ed_836b531b",
@@ -135,6 +159,29 @@
         "startChar": 5,
         "endLine": 44,
         "endChar": 21
+      },
+      "revId": "58f8ed95e41cefee6fd823deff27195b796435f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f8ddd0_5608fe52",
+        "filename": "auth_service/impl/servers/authdbrevisions/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-03-08T20:56:33Z",
+      "side": 1,
+      "message": "\"while calling GetAuthDbSnapshot\"?",
+      "range": {
+        "startLine": 51,
+        "startChar": 43,
+        "endLine": 51,
+        "endChar": 48
       },
       "revId": "58f8ed95e41cefee6fd823deff27195b796435f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
