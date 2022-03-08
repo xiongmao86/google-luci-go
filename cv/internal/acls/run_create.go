@@ -40,6 +40,11 @@ const (
 	ownerNotDryRunner    = "CV cannot trigger the Run for %q because %q is not a dry-runner."
 	notOwnerNotCommitter = "CV cannot trigger the Run for %q because %q is neither the CL owner nor a committer."
 	noLGTM               = "This CL needs to be approved first to trigger a Run."
+	untrustedDeps        = "" +
+		"CV cannot trigger the Run because the following dependencies require approval.\n" +
+		"If the Run triggerer is the CL owner and a committer, the deps of the CL are trusted.\n" +
+		"Otherwise, all the deps of which owner is not a committer must be approved first before " +
+		"a DryRun."
 )
 
 type decision string
@@ -49,6 +54,7 @@ const (
 	yes               = "yes"
 	no                = "no"
 	needFreshApproval = "need fresh approval"
+	needCheckDeps     = "need to check deps"
 )
 
 var _ = unused
@@ -120,10 +126,12 @@ type runCreateChecker struct {
 		owner     identity.Identity
 		triggerer identity.Identity
 
-		isApproved      bool // if the CL has been approved (LGTMed) in Gerrit
-		isApprovalFresh bool
-		isCommitter     bool // if the triggerer is a committer
-		isDryRunner     bool // if the triggerer is a dry runner
+		isApproved           bool // if the CL has been approved (LGTMed) in Gerrit
+		isApprovalFresh      bool
+		isCommitter          bool // if the triggerer is a committer
+		isDryRunner          bool // if the triggerer is a dry runner
+		untrustedDeps        []*changelist.CL
+		isUntrustedDepsFresh bool
 	}
 }
 
@@ -140,6 +148,31 @@ func (ck runCreateChecker) checkApproval() (decision, string) {
 		return yes, ""
 	}
 	return needFreshApproval, ""
+}
+
+func (ck runCreateChecker) canTrustDeps() (decision, string) {
+	if len(ck.eval.untrustedDeps) == 0 {
+		return yes, ""
+	}
+	if !ck.eval.isUntrustedDepsFresh {
+		return needCheckDeps, ""
+	}
+
+	var sb strings.Builder
+	sb.WriteString(untrustedDeps)
+	for _, dep := range ck.eval.untrustedDeps {
+		sb.WriteString("\n  - ")
+
+		if dep.Snapshot == nil {
+			// There is no CL entity for the Dep.
+			// It's like that it existed but removed somehow.
+			sb.WriteString(fmt.Sprintf("clid://%d", dep.ID))
+		} else {
+			sb.WriteString(dep.ExternalID.MustURL())
+		}
+	}
+	return no, sb.String()
+
 }
 
 func (ck runCreateChecker) canCreateRun() (decision, string) {
@@ -186,10 +219,7 @@ func (ck runCreateChecker) canCreateDryRun() (decision, string) {
 		// In order for a committer to trigger a dry-run for
 		// someone else' CL, all the dependencies, of which owner
 		// is not a committer, must be approved in Gerrit.
-		//
-		// TODO(ddoman): return false if there is an unapproved dependeny
-		// of which owner is not a committer.
-		return yes, ""
+		return ck.canTrustDeps()
 	}
 
 	// A non-committer can trigger a dry-run,
@@ -221,9 +251,7 @@ func (ck runCreateChecker) canCreateDryRun() (decision, string) {
 			return dec, msg
 		}
 	}
-	// TODO(ddoman): return false if there is an unapproved dependeny
-	// of which owner is not a committer.
-	return yes, ""
+	return ck.canTrustDeps()
 }
 
 // CheckRunCreate verifies that the user(s) who triggered Run are authorized
@@ -237,6 +265,7 @@ func CheckRunCreate(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trig
 		return nil, err
 	}
 	needFresh := make([]*runCreateChecker, 0, len(cks))
+	needDeps := make([]*runCreateChecker, 0, len(cks))
 	for _, ck := range cks {
 		switch dec, msg := ck.canCreateRun(); dec {
 		case yes: // good
@@ -244,6 +273,8 @@ func CheckRunCreate(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trig
 			res[ck.cl] = msg
 		case needFreshApproval:
 			needFresh = append(needFresh, ck)
+		case needCheckDeps:
+			needDeps = append(needDeps, ck)
 		default:
 			panic(fmt.Errorf("unknown decision %q", dec))
 		}
@@ -260,8 +291,22 @@ func CheckRunCreate(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trig
 			res[ck.cl] = msg
 		case needFreshApproval:
 			panic(errors.New("cv.acls.CheckRunCreate: got needFresh again"))
+		case needCheckDeps:
+			needDeps = append(needDeps, ck)
 		default:
 			panic(fmt.Errorf("unknown decision %q", dec))
+		}
+	}
+
+	// final check for untrusted deps.
+	if err := evaluateDeps(ctx, cg, needDeps); err != nil {
+		return nil, err
+	}
+	for _, ck := range needDeps {
+		switch dec, msg := ck.canCreateRun(); dec {
+		case yes: // good
+		default:
+			res[ck.cl] = msg
 		}
 	}
 	return res, nil
@@ -274,6 +319,7 @@ func evaluateCLs(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger
 
 	var err error
 	cks := make([]*runCreateChecker, len(cls))
+	triggeredCLs := make(map[common.CLID]struct{}, len(cls))
 	for i, cl := range cls {
 		tr := trs[i]
 		ck := &runCreateChecker{
@@ -303,6 +349,19 @@ func evaluateCLs(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger
 			return nil, errors.Annotate(err, "CL(%d)", cl.ID).Err()
 		}
 		cks[i] = ck
+		triggeredCLs[cls[i].ID] = struct{}{}
+	}
+
+	// Save untrustable deps.
+	for _, ck := range cks {
+		for _, d := range ck.cl.Snapshot.Deps {
+			// Deps that are included in the Run are trusted.
+			did := common.CLID(d.Clid)
+			if _, ok := triggeredCLs[did]; ok {
+				continue
+			}
+			ck.eval.untrustedDeps = append(ck.eval.untrustedDeps, &changelist.CL{ID: did})
+		}
 	}
 	return cks, nil
 }
@@ -337,6 +396,67 @@ func refreshApprovals(ctx context.Context, cks []*runCreateChecker) error {
 		}
 		cks[i].eval.isApproved = isApproved
 		cks[i].eval.isApprovalFresh = true
+	}
+	return nil
+}
+
+func evaluateDeps(ctx context.Context, cg *prjcfg.ConfigGroup, cks []*runCreateChecker) error {
+	deps := make(map[common.CLID]*changelist.CL)
+	for _, ck := range cks {
+		for _, d := range ck.eval.untrustedDeps {
+			deps[d.ID] = d
+		}
+	}
+
+	if len(deps) > 0 {
+		_, err := changelist.LoadCLsMap(ctx, deps)
+		switch {
+		case err == nil:
+		case transient.Tag.In(err):
+			return err
+		default:
+			// This is where some or all of the CL entities no longer exists.
+			// It's safe to assume that the deps have not been approved.
+			logging.Warningf(ctx, "Failed to fetch the latest CL snapshots for dependencies; assuming unapproved: %s", err)
+		}
+	}
+
+	commGroups := cg.Content.Verifiers.GetGerritCqAbility().GetCommitterList()
+	for _, ck := range cks {
+		var untrustedDeps []*changelist.CL
+		for _, d := range ck.eval.untrustedDeps {
+			snap := deps[d.ID].Snapshot
+			if snap == nil {
+				// this happens if the CL entity didn't exists.
+				untrustedDeps = append(untrustedDeps, d)
+				continue
+			}
+
+			// Dep is trusted, if
+			// - it has been approved in Gerrit, OR
+			// - the owner is a committer
+			switch isApproved, err := snap.IsSubmittable(); {
+			case err != nil:
+				return err
+			case isApproved: // good
+			case len(commGroups) == 0:
+				untrustedDeps = append(untrustedDeps, d)
+			default:
+				depOwner, err := snap.OwnerIdentity()
+				if err != nil {
+					return err
+				}
+				switch isCommitter, err := auth.GetState(ctx).DB().IsMember(ctx, depOwner, commGroups); {
+				case err != nil:
+					return err
+				case isCommitter: // good
+				default:
+					untrustedDeps = append(untrustedDeps, d)
+				}
+			}
+		}
+		ck.eval.isUntrustedDepsFresh = true
+		ck.eval.untrustedDeps = untrustedDeps
 	}
 	return nil
 }
