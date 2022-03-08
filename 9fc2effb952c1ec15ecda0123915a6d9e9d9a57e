@@ -22,6 +22,30 @@
       },
       "revId": "9fc2effb952c1ec15ecda0123915a6d9e9d9a57e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1aa4a0_6c078759",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-08T23:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b3ca9c_ae2b770f",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 60
+      },
+      "revId": "9fc2effb952c1ec15ecda0123915a6d9e9d9a57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
