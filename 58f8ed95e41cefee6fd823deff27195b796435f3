@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b00937_fbdbcc7c",
+        "filename": "auth_service/impl/servers/authdbrevisions/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-08T18:47:47Z",
+      "side": 1,
+      "message": "Unsure if better to stop request here with InvalidArgument or let request hit datastore and then return an internal error. This is what I went with, open to changing it if desired.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "58f8ed95e41cefee6fd823deff27195b796435f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
