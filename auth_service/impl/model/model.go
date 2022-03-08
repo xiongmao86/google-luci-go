@@ -161,17 +161,17 @@ type AuthIPAllowlist struct {
 // AuthDBSnapshot Contains deflated serialized ReplicationPushRequest for some revision.
 // Root entity. ID is corresponding revision number (as integer). Immutable.
 type AuthDBSnapshot struct {
-	Kind string `gae:"$kind,AuthDBSnapshot"`
-	ID   int    `gae:"$id"`
+	Kind string `gae:"$kind,AuthDBSnapshot" json:"-"`
+	ID   int    `gae:"$id" json:"auth_db_rev"`
 
 	// AuthDBDeflated is the deflated serialized ReplicationPushRequest proto message.
-	AuthDBDeflated []byte `gae:"auth_db_deflated,noindex"`
+	AuthDBDeflated []byte `gae:"auth_db_deflated,noindex" json:"deflated_body,omitempty"`
 
 	// ShardIDs is a list of shard IDs if sharded or empty if auth_db_deflated should be used.
 	ShardIDs []string `gae:"shard_ids,noindex"`
 
 	// AuthDBSha256 is the SHA256 hex digest of auth_db (before compression).
-	AuthDBSha256 string `gae:"auth_db_sha256,noindex"`
+	AuthDBSha256 string `gae:"auth_db_sha256,noindex" json:"sha256"`
 
 	// CreatedTS is when this snapshot was created.
 	CreatedTS time.Time `gae:"created_ts"`

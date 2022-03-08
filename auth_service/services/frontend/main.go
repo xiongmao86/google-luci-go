@@ -92,6 +92,8 @@ func main() {
 		)
 
 		// Register all pRPC servers.
+		authDBServer := &authdbrevisions.Server{}
+
 		internalspb.RegisterInternalsServer(srv.PRPC, &internals.Server{})
 		rpcpb.RegisterAccountsServer(srv.PRPC, &accounts.Server{})
 		rpcpb.RegisterGroupsServer(srv.PRPC, &groups.Server{})
@@ -105,6 +107,9 @@ func main() {
 			requireLogin,
 			authorizeUIAccess,
 		}
+
+		// Install non-pRPC HTTP handlers for legacy clients.
+		authDBServer.InstallHandlers(srv.Routes, mw)
 
 		srv.Routes.GET("/", mw, func(ctx *router.Context) {
 			http.Redirect(ctx.Writer, ctx.Request, "/groups", http.StatusFound)
