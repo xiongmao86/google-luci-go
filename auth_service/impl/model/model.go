@@ -421,3 +421,14 @@ func (allowlist *AuthIPAllowlist) ToProto() *rpcpb.Allowlist {
 		CreatedBy:   allowlist.CreatedBy,
 	}
 }
+
+// ToProto converts the AuthDBSnapshot entity to the protobuffer
+// equivalent Snapshot.
+func (snapshot *AuthDBSnapshot) ToProto() *rpcpb.Snapshot {
+	return &rpcpb.Snapshot{
+		AuthDbRev:      int64(snapshot.ID),
+		AuthDbSha256:   snapshot.AuthDBSha256,
+		AuthDbDeflated: snapshot.AuthDBDeflated,
+		CreatedTs:      timestamppb.New(snapshot.CreatedTS),
+	}
+}
