@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bccd467_c79209a3",
+        "filename": "auth_service/impl/acl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-08T20:53:10Z",
+      "side": 1,
+      "message": "This is not why Python code does, but probably fine for now.",
+      "range": {
+        "startLine": 58,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 58
+      },
+      "revId": "58f8ed95e41cefee6fd823deff27195b796435f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb237084_2bf7ec78",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-08T20:53:10Z",
+      "side": 1,
+      "message": "I commented on another CL, there should be no type cast here. AuthDBRev should be int64 everywhere for consistency (since it is already int64 is all protos).",
+      "range": {
+        "startLine": 429,
+        "startChar": 18,
+        "endLine": 429,
+        "endChar": 36
+      },
+      "revId": "58f8ed95e41cefee6fd823deff27195b796435f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96b00937_fbdbcc7c",
@@ -19,6 +65,76 @@
         "startChar": 0,
         "endLine": 39,
         "endChar": 2
+      },
+      "revId": "58f8ed95e41cefee6fd823deff27195b796435f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0881f3_a7513d15",
+        "filename": "auth_service/impl/servers/authdbrevisions/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-08T20:53:10Z",
+      "side": 1,
+      "message": "codes.InvalidArgument is the correct response code for this",
+      "parentUuid": "96b00937_fbdbcc7c",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "58f8ed95e41cefee6fd823deff27195b796435f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917830ed_836b531b",
+        "filename": "auth_service/impl/servers/authdbrevisions/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-08T20:53:10Z",
+      "side": 1,
+      "message": "there should be no cast here",
+      "range": {
+        "startLine": 41,
+        "startChar": 54,
+        "endLine": 41,
+        "endChar": 58
+      },
+      "revId": "58f8ed95e41cefee6fd823deff27195b796435f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94463c94_d7546635",
+        "filename": "auth_service/impl/servers/authdbrevisions/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-08T20:53:10Z",
+      "side": 1,
+      "message": "this should be passed to GetAuthDBSnapshot, to make it know it should not fetch shards at all. Python code doesn\u0027t fetch shards if skip_body is True.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 21
       },
       "revId": "58f8ed95e41cefee6fd823deff27195b796435f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
