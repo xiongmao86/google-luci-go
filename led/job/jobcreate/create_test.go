@@ -45,7 +45,7 @@ func readTestFixture(fixtureBaseName string) *job.Definition {
 	jd, err := FromNewTaskRequest(
 		context.Background(), req,
 		"test_name", "swarming.example.com",
-		job.NoKitchenSupport(), 10)
+		job.NoKitchenSupport(), 10, nil)
 	So(err, ShouldBeNil)
 	So(jd, ShouldNotBeNil)
 
