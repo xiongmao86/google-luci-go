@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eace85e6_089ec091",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-08T07:22:29Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe change has been verified via: https://chromium-swarm.appspot.com/task?id\u003d5981312426daa010\n\n(Corresponding led job using the led in prod: https://chromium-swarm.appspot.com/task?id\u003d5980f1cfcdc5e410)",
+      "revId": "f794578441d0656efd7e911af24ed362e78389f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f3b45a_ada77486",
+        "filename": "led/ledcmd/get_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-08T07:22:29Z",
+      "side": 1,
+      "message": "Good enough for the short term.\n\nIn the long term, we should either get all fields, or make led to launch real Buildbucket builds.",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 114
+      },
+      "revId": "f794578441d0656efd7e911af24ed362e78389f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
