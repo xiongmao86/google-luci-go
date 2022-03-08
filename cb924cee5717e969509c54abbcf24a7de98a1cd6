@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c3148c4_375eedf7",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-08T22:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "342b6f35_a34eed15",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 9
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea35c1f6_9469ff1d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-08T20:45:50Z",
       "side": 1,
       "message": "int64",
+      "range": {
+        "startLine": 197,
+        "startChar": 11,
+        "endLine": 197,
+        "endChar": 14
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44263c6d_41ba2ab1",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-08T22:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea35c1f6_9469ff1d",
       "range": {
         "startLine": 197,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "838e6f8e_41d37bb6",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-08T22:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "443ba7c1_d1867833",
+      "range": {
+        "startLine": 324,
+        "startChar": 59,
+        "endLine": 324,
+        "endChar": 62
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "160af889_ac879421",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-08T20:32:24Z",
       "side": 1,
       "message": "len(authDBSnapshot.ShardIDs) !\u003d 0\n\nThere can be a non-nil empty slice in Go.",
+      "range": {
+        "startLine": 331,
+        "startChar": 5,
+        "endLine": 331,
+        "endChar": 35
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f17189b_b0800c85",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-08T22:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "160af889_ac879421",
       "range": {
         "startLine": 331,
         "startChar": 5,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f615cc_2aaac1ad",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-08T22:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00641c5d_5e655833",
+      "range": {
+        "startLine": 341,
+        "startChar": 14,
+        "endLine": 341,
+        "endChar": 104
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bbdde56_5d7a8570",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a387060_857461a5",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-08T22:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bbdde56_5d7a8570",
+      "range": {
+        "startLine": 385,
+        "startChar": 1,
+        "endLine": 386,
+        "endChar": 17
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6511346_bd07f29e",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-03-08T20:32:24Z",
       "side": 1,
       "message": "`var authDBBlob []byte`\n\nPre-allocating slice with 0 length never makes any sense. nil slice is already 0-length slice. If you want to preallocate, do a pass over `shards` first to calculate the size, then preallocate the blob to match it `make([]byte, 0, authDBBlobSize)`.",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 30
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1315508_174159bd",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-08T22:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6511346_bd07f29e",
       "range": {
         "startLine": 391,
         "startChar": 1,
