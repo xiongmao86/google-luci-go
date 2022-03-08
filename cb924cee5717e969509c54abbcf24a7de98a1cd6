@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160af889_ac879421",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-08T20:32:24Z",
+      "side": 1,
+      "message": "len(authDBSnapshot.ShardIDs) !\u003d 0\n\nThere can be a non-nil empty slice in Go.",
+      "range": {
+        "startLine": 331,
+        "startChar": 5,
+        "endLine": 331,
+        "endChar": 35
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00641c5d_5e655833",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-08T20:32:24Z",
+      "side": 1,
+      "message": "errors.Annotate(err, \"error getting AuthDBSnapshot %d\", revisionNumber).Err()",
+      "range": {
+        "startLine": 341,
+        "startChar": 14,
+        "endLine": 341,
+        "endChar": 104
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbdde56_5d7a8570",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-08T20:32:24Z",
+      "side": 1,
+      "message": "this will never happen, see doc for https://pkg.go.dev/go.chromium.org/luci/gae/service/datastore#Get:\n\n\"If a dst argument is a slice, its error type will be a MultiError\"\n\nMultiError is essentially []error{...}. So if the second slice is missing, the error be something like []error{nil, ErrNoSuchEntity, nil, ...}.\n\nAnyhow, it is fine to remove this check and treat ErrNoSuchEntity as internal error. Shards should exist normally.",
+      "range": {
+        "startLine": 385,
+        "startChar": 1,
+        "endLine": 386,
+        "endChar": 17
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6511346_bd07f29e",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-08T20:32:24Z",
+      "side": 1,
+      "message": "`var authDBBlob []byte`\n\nPre-allocating slice with 0 length never makes any sense. nil slice is already 0-length slice. If you want to preallocate, do a pass over `shards` first to calculate the size, then preallocate the blob to match it `make([]byte, 0, authDBBlobSize)`.",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 30
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
