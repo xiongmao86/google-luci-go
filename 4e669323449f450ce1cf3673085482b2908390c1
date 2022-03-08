@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b59729_d3619b75",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-08T22:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f75e3319_c9298791",
+      "revId": "4e669323449f450ce1cf3673085482b2908390c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c63551fe_98a018ec",
@@ -66,6 +84,30 @@
       "writtenOn": "2022-03-08T20:41:05Z",
       "side": 1,
       "message": "nit: AuthDB, it may have more stuff in the future, not just revisions",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "4e669323449f450ce1cf3673085482b2908390c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f94caa_41736253",
+        "filename": "auth_service/api/rpcpb/authdb.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-08T22:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c63551fe_98a018ec",
       "range": {
         "startLine": 22,
         "startChar": 3,
