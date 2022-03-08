@@ -20,6 +20,7 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/buildbucket/cmd/bbagent/bbinput"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/led/job"
@@ -50,7 +51,7 @@ func detectMode(r *swarming.SwarmingRpcsNewTaskRequest) string {
 // If the task's first slice looks like either a bbagent or kitchen-based
 // Buildbucket task, the returned Definition will have the `buildbucket`
 // field populated, otherwise the `swarming` field will be populated.
-func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequest, name, swarmingHost string, ks job.KitchenSupport, priorityDiff int) (ret *job.Definition, err error) {
+func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequest, name, swarmingHost string, ks job.KitchenSupport, priorityDiff int, bld *bbpb.Build) (ret *job.Definition, err error) {
 	if len(r.TaskSlices) == 0 {
 		return nil, errors.New("swarming tasks without task slices are not supported")
 	}
@@ -67,8 +68,17 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 		bb := &job.Buildbucket{}
 		ret.JobType = &job.Definition_Buildbucket{Buildbucket: bb}
 		bbCommonFromTaskRequest(bb, r)
-		cmd := r.TaskSlices[0].Properties.Command
-		bb.BbagentArgs, err = bbinput.Parse(cmd[len(cmd)-1])
+		if bld != nil {
+			bb.BbagentArgs = &bbpb.BBAgentArgs{
+				PayloadPath:            bld.Infra.Bbagent.PayloadPath,
+				CacheDir:               bld.Infra.Bbagent.CacheDir,
+				KnownPublicGerritHosts: bld.Infra.Bbagent.KnownPublicGerritHosts,
+				Build:                  bld,
+			}
+		} else {
+			cmd := r.TaskSlices[0].Properties.Command
+			bb.BbagentArgs, err = bbinput.Parse(cmd[len(cmd)-1])
+		}
 
 	case "kitchen":
 		bb := &job.Buildbucket{LegacyKitchen: true}
@@ -113,6 +123,7 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 		bb.BbagentArgs.Build.Infra.Buildbucket.RequestedProperties = nil
 		bb.BbagentArgs.Build.Infra.Logdog.Prefix = ""
 		bb.BbagentArgs.Build.Infra.Swarming.TaskId = ""
+		bb.BbagentArgs.Build.Infra.Swarming.BotDimensions = nil
 		bb.BbagentArgs.Build.Number = 0
 		bb.BbagentArgs.Build.Status = 0
 		bb.BbagentArgs.Build.UpdateTime = nil
