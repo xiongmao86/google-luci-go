@@ -16,6 +16,24 @@
       "message": "Sorry for the delay; I assume this is a copy of the existing Python API?",
       "revId": "4e669323449f450ce1cf3673085482b2908390c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b06e31b_388ffa63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-08T00:34:23Z",
+      "side": 1,
+      "message": "I based it off this: https://chromium.googlesource.com/infra/luci/luci-py/+/HEAD/appengine/auth_service/handlers_frontend.py#135 that one is in JSON and there will be a follow up CL to serve JSON response for legacy clients too. This one was to mimic the JSON response with a proto though.",
+      "parentUuid": "a803b36b_39a468f4",
+      "revId": "4e669323449f450ce1cf3673085482b2908390c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
