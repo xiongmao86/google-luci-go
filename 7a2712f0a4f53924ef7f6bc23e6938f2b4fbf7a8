@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe927bf_e50e6844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-08T01:17:01Z",
+      "side": 1,
+      "message": "PTAL the fix.",
+      "revId": "7a2712f0a4f53924ef7f6bc23e6938f2b4fbf7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a315ca4c_289a9188",
+        "filename": "cv/internal/gerrit/pssa_migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-08T01:17:01Z",
+      "side": 1,
+      "message": "This is the fix. Due to [1], error isn\u0027t really wrapped and returned. Instead it is simply appended to the message of a grpc error status. Therefore, `errors.Unwrap` won\u0027t work, we have to perform an error string comparison here.\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/api/gerrit/rest.go;l\u003d523-524;drc\u003d811727b2f2248669e6b433ac0708703ca1c6731b",
+      "revId": "7a2712f0a4f53924ef7f6bc23e6938f2b4fbf7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
