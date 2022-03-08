@@ -22,9 +22,12 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
 
@@ -38,6 +41,17 @@ const (
 	notOwnerNotCommitter = "CV cannot trigger the Run for %q because %q is neither the CL owner nor a committer."
 	noLGTM               = "This CL needs to be approved first to trigger a Run."
 )
+
+type decision string
+
+const (
+	unused            = "never use" // never use
+	yes               = "yes"
+	no                = "no"
+	needFreshApproval = "need fresh approval"
+)
+
+var _ = unused
 
 // CheckResult tells the result of an ACL check performed.
 type CheckResult map[*changelist.CL]string
@@ -106,14 +120,29 @@ type runCreateChecker struct {
 		owner     identity.Identity
 		triggerer identity.Identity
 
-		isApproved  bool // if the CL has been approved (LGTMed) in Gerrit
-		isCommitter bool // if the triggerer is a committer
-		isDryRunner bool // if the triggerer is a dry runner
-
+		isApproved      bool // if the CL has been approved (LGTMed) in Gerrit
+		isApprovalFresh bool
+		isCommitter     bool // if the triggerer is a committer
+		isDryRunner     bool // if the triggerer is a dry runner
 	}
 }
 
-func (ck runCreateChecker) canCreateRun() (bool, string) {
+func (ck runCreateChecker) checkApproval() (decision, string) {
+	if !ck.eval.isApproved {
+		// Returns no, even if the snapshot is not fresh.
+		// In the following scenario, it's still ok to reject
+		// the Run. The triggerer can trigger it again.
+		// 1) the run was triggered first w/o an approval,
+		// 2) the reviewer approved the CL soon after the trigger.
+		return no, noLGTM
+	}
+	if ck.eval.isApprovalFresh {
+		return yes, ""
+	}
+	return needFreshApproval, ""
+}
+
+func (ck runCreateChecker) canCreateRun() (decision, string) {
 	switch ck.runMode {
 	case run.FullRun:
 		return ck.canCreateFullRun()
@@ -124,13 +153,10 @@ func (ck runCreateChecker) canCreateRun() (bool, string) {
 	}
 }
 
-func (ck runCreateChecker) canCreateFullRun() (bool, string) {
+func (ck runCreateChecker) canCreateFullRun() (decision, string) {
 	// A committer can run a full run, as long as the CL has been approved.
 	if ck.eval.isCommitter {
-		if ck.eval.isApproved {
-			return true, ""
-		}
-		return false, noLGTM
+		return ck.checkApproval()
 	}
 
 	// A non-committer can trigger a full-run,
@@ -140,27 +166,22 @@ func (ck runCreateChecker) canCreateFullRun() (bool, string) {
 	// 2) triggerer is a dry-runner OR cg.AllowOwnerIfSubmittable == COMMIT
 	// 3) the CL has been approved in Gerrit.
 	//
-	// Note that a dry-runner can trigger a full-run for own CLs that
-	// have been approved in Gerrit.
-	//
+	// That is, a dry-runner can trigger a full-run for own CLs w/ an approval.
 	// For more context, crbug.com/692611 and go/cq-after-lgtm.
 	if ck.eval.triggerer != ck.eval.owner {
-		return false, fmt.Sprintf(notOwnerNotCommitter, ck.eval.triggerer, ck.eval.triggerer)
+		return no, fmt.Sprintf(notOwnerNotCommitter, ck.eval.triggerer, ck.eval.triggerer)
 	}
 	if !ck.eval.isDryRunner && ck.allowOwnerIfSubmittable != cfgpb.Verifiers_GerritCQAbility_COMMIT {
-		return false, fmt.Sprintf(ownerNotCommitter, ck.eval.triggerer, ck.eval.triggerer)
+		return no, fmt.Sprintf(ownerNotCommitter, ck.eval.triggerer, ck.eval.triggerer)
 	}
-	if !ck.eval.isApproved {
-		return false, noLGTM
-	}
-	return true, ""
+	return ck.checkApproval()
 }
 
-func (ck runCreateChecker) canCreateDryRun() (bool, string) {
+func (ck runCreateChecker) canCreateDryRun() (decision, string) {
 	// A committer can trigger a [Quick]DryRun w/o approval for own CLs.
 	if ck.eval.isCommitter {
 		if ck.eval.triggerer == ck.eval.owner {
-			return true, ""
+			return yes, ""
 		}
 		// In order for a committer to trigger a dry-run for
 		// someone else' CL, all the dependencies, of which owner
@@ -168,7 +189,7 @@ func (ck runCreateChecker) canCreateDryRun() (bool, string) {
 		//
 		// TODO(ddoman): return false if there is an unapproved dependeny
 		// of which owner is not a committer.
-		return true, ""
+		return yes, ""
 	}
 
 	// A non-committer can trigger a dry-run,
@@ -187,36 +208,60 @@ func (ck runCreateChecker) canCreateDryRun() (bool, string) {
 	//
 	// For more context, crbug.com/692611 and go/cq-after-lgtm.
 	if ck.eval.triggerer != ck.eval.owner {
-		return false, fmt.Sprintf(notOwnerNotCommitter, ck.eval.triggerer, ck.eval.triggerer)
+		return no, fmt.Sprintf(notOwnerNotCommitter, ck.eval.triggerer, ck.eval.triggerer)
 	}
 	if !ck.eval.isDryRunner {
 		switch ck.allowOwnerIfSubmittable {
 		case cfgpb.Verifiers_GerritCQAbility_DRY_RUN:
 		case cfgpb.Verifiers_GerritCQAbility_COMMIT:
 		default:
-			return false, fmt.Sprintf(ownerNotDryRunner, ck.eval.triggerer, ck.eval.triggerer)
+			return no, fmt.Sprintf(ownerNotDryRunner, ck.eval.triggerer, ck.eval.triggerer)
 		}
-		if !ck.eval.isApproved {
-			return false, noLGTM
+		if dec, msg := ck.checkApproval(); dec != yes {
+			return dec, msg
 		}
 	}
 	// TODO(ddoman): return false if there is an unapproved dependeny
 	// of which owner is not a committer.
-	return true, ""
+	return yes, ""
 }
 
 // CheckRunCreate verifies that the user(s) who triggered Run are authorized
 // to create the Run for the CLs.
 func CheckRunCreate(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger, cls []*changelist.CL) (CheckResult, error) {
 	res := make(CheckResult, len(cls))
+
+	// first check the CLs w/o fresh approvals.
 	cks, err := evaluateCLs(ctx, cg, trs, cls)
 	if err != nil {
 		return nil, err
 	}
+	needFresh := make([]*runCreateChecker, 0, len(cks))
 	for _, ck := range cks {
-		if ok, msg := ck.canCreateRun(); !ok {
+		switch dec, msg := ck.canCreateRun(); dec {
+		case yes: // good
+		case no:
 			res[ck.cl] = msg
-			continue
+		case needFreshApproval:
+			needFresh = append(needFresh, ck)
+		default:
+			panic(fmt.Errorf("unknown decision %q", dec))
+		}
+	}
+
+	// recheck w/ fresh approvals.
+	if err := refreshApprovals(ctx, needFresh); err != nil {
+		return nil, err
+	}
+	for _, ck := range needFresh {
+		switch dec, msg := ck.canCreateRun(); dec {
+		case yes: // good
+		case no:
+			res[ck.cl] = msg
+		case needFreshApproval:
+			panic(errors.New("cv.acls.CheckRunCreate: got needFresh again"))
+		default:
+			panic(fmt.Errorf("unknown decision %q", dec))
 		}
 	}
 	return res, nil
@@ -260,4 +305,38 @@ func evaluateCLs(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger
 		cks[i] = ck
 	}
 	return cks, nil
+}
+
+func refreshApprovals(ctx context.Context, cks []*runCreateChecker) error {
+	freshCLs := make(map[common.CLID]*changelist.CL, len(cks))
+	for _, ck := range cks {
+		freshCLs[ck.cl.ID] = &changelist.CL{ID: ck.cl.ID}
+	}
+	_, err := changelist.LoadCLsMap(ctx, freshCLs)
+	switch {
+	case err == nil:
+	case transient.Tag.In(err):
+		return err
+	default:
+		// This is the case where some or all of the CL entities
+		// no longer exists. It's safe to assume them as unapproved.
+		logging.Warningf(ctx, "Failed in fetching the latest CL snapshots; assuming unapproved: %s", err)
+	}
+
+	for i := 0; i < len(cks); i++ {
+		snap := freshCLs[cks[i].cl.ID].Snapshot
+		if snap == nil {
+			// This is the case where the CL entity was missing.
+			cks[i].eval.isApproved = false
+			cks[i].eval.isApprovalFresh = true
+			continue
+		}
+		isApproved, err := snap.IsSubmittable()
+		if err != nil {
+			return err
+		}
+		cks[i].eval.isApproved = isApproved
+		cks[i].eval.isApprovalFresh = true
+	}
+	return nil
 }
