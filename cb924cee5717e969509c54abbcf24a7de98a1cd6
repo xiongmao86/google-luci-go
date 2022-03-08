@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "342b6f35_a34eed15",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-08T20:45:50Z",
+      "side": 1,
+      "message": "int64",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 9
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea35c1f6_9469ff1d",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-08T20:45:50Z",
+      "side": 1,
+      "message": "int64",
+      "range": {
+        "startLine": 197,
+        "startChar": 11,
+        "endLine": 197,
+        "endChar": 14
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "443ba7c1_d1867833",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-08T20:45:50Z",
+      "side": 1,
+      "message": "int64 (also can just call it \u0027rev\u0027)",
+      "range": {
+        "startLine": 324,
+        "startChar": 59,
+        "endLine": 324,
+        "endChar": 62
+      },
+      "revId": "cb924cee5717e969509c54abbcf24a7de98a1cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "160af889_ac879421",
         "filename": "auth_service/impl/model/model.go",
         "patchSetId": 21
