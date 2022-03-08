@@ -113,37 +113,6 @@ type runCreateChecker struct {
 	}
 }
 
-func evaluateCL(ctx context.Context, cg *prjcfg.ConfigGroup, tr *run.Trigger, cl *changelist.CL) (runCreateChecker, error) {
-	gVerifier := cg.Content.Verifiers.GetGerritCqAbility()
-	ck := runCreateChecker{
-		cl:                      cl,
-		runMode:                 run.Mode(tr.Mode),
-		allowOwnerIfSubmittable: gVerifier.GetAllowOwnerIfSubmittable(),
-	}
-
-	var err error
-	if ck.eval.triggerer, err = identity.MakeIdentity("user:" + tr.Email); err != nil {
-		return ck, errors.Annotate(err, "triggerer %q", tr.Email).Err()
-	}
-	if ck.eval.owner, err = cl.Snapshot.OwnerIdentity(); err != nil {
-		return ck, errors.Annotate(err, "CL owner identity").Err()
-	}
-	if ck.eval.isApproved, err = cl.Snapshot.IsSubmittable(); err != nil {
-		return ck, errors.Annotate(err, "checking if CL is submittable").Err()
-	}
-	if grps := gVerifier.GetCommitterList(); len(grps) > 0 {
-		if ck.eval.isCommitter, err = auth.GetState(ctx).DB().IsMember(ctx, ck.eval.triggerer, grps); err != nil {
-			return ck, errors.Annotate(err, "checking if triggerer %q is committer", ck.eval.triggerer).Err()
-		}
-	}
-	if grps := gVerifier.GetDryRunAccessList(); len(grps) > 0 {
-		if ck.eval.isDryRunner, err = auth.GetState(ctx).DB().IsMember(ctx, ck.eval.triggerer, grps); err != nil {
-			return ck, errors.Annotate(err, "checking if triggerer %q is dry-runner", ck.eval.triggerer).Err()
-		}
-	}
-	return ck, nil
-}
-
 func (ck runCreateChecker) canCreateRun() (bool, string) {
 	switch ck.runMode {
 	case run.FullRun:
@@ -240,15 +209,55 @@ func (ck runCreateChecker) canCreateDryRun() (bool, string) {
 // to create the Run for the CLs.
 func CheckRunCreate(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger, cls []*changelist.CL) (CheckResult, error) {
 	res := make(CheckResult, len(cls))
-	for i, cl := range cls {
-		ck, err := evaluateCL(ctx, cg, trs[i], cl)
-		if err != nil {
-			return nil, errors.Annotate(err, "CL(%d)", cl.ID).Err()
-		}
+	cks, err := evaluateCLs(ctx, cg, trs, cls)
+	if err != nil {
+		return nil, err
+	}
+	for _, ck := range cks {
 		if ok, msg := ck.canCreateRun(); !ok {
-			res[cl] = msg
+			res[ck.cl] = msg
 			continue
 		}
 	}
 	return res, nil
+}
+
+func evaluateCLs(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger, cls []*changelist.CL) ([]*runCreateChecker, error) {
+	gVerifier := cg.Content.Verifiers.GetGerritCqAbility()
+	commGroups := gVerifier.GetCommitterList()
+	dryGroups := gVerifier.GetDryRunAccessList()
+
+	var err error
+	cks := make([]*runCreateChecker, len(cls))
+	for i, cl := range cls {
+		tr := trs[i]
+		ck := &runCreateChecker{
+			cl:                      cl,
+			runMode:                 run.Mode(tr.Mode),
+			allowOwnerIfSubmittable: gVerifier.GetAllowOwnerIfSubmittable(),
+		}
+
+		ck.eval.triggerer, err = identity.MakeIdentity("user:" + tr.Email)
+		if err != nil {
+			return nil, errors.Annotate(err, "CL(%d): triggerer %q", cl.ID, tr.Email).Err()
+		}
+		if len(commGroups) > 0 {
+			if ck.eval.isCommitter, err = auth.GetState(ctx).DB().IsMember(ctx, ck.eval.triggerer, commGroups); err != nil {
+				return nil, errors.Annotate(err, "CL(%d)", cl.ID).Err()
+			}
+		}
+		if len(dryGroups) > 0 {
+			if ck.eval.isDryRunner, err = auth.GetState(ctx).DB().IsMember(ctx, ck.eval.triggerer, dryGroups); err != nil {
+				return nil, errors.Annotate(err, "CL(%d)", cl.ID).Err()
+			}
+		}
+		if ck.eval.owner, err = cl.Snapshot.OwnerIdentity(); err != nil {
+			return nil, errors.Annotate(err, "CL(%d)", cl.ID).Err()
+		}
+		if ck.eval.isApproved, err = cl.Snapshot.IsSubmittable(); err != nil {
+			return nil, errors.Annotate(err, "CL(%d)", cl.ID).Err()
+		}
+		cks[i] = ck
+	}
+	return cks, nil
 }
