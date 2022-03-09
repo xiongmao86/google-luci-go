@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8dbdda_5196cb36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-09T22:53:41Z",
+      "side": 1,
+      "message": "Good thinking Scott, this is a very legit concern. However, I don\u0027t think the solution in this patchset will mitigate the issue described here. To be more precise, this CL only mitigates a very extreme case. Here\u0027s a reason why:\n\nIf you look at the start.go[1], CV loads the CL entity first and then immediately calls `acls.CheckRunCreate`. I think it\u0027s a safe assumption that CV has the fresh CL entity by the time `acls.CheckRunCreate` is invoked. However, with this CL, say the CL is approved, `acls.CheckRunCreate` will request for CL entity again because it think the CL maybe stale. In this case, I think the window for CL becoming stale is only O(ns) (if not, O(us)) because everything in `acls.CheckRunCreate` is local, so I would expect it\u0027s running blazingly fast and the window between two load of CL entity would be extremely short. Therefore, I don\u0027t think it\u0027s worth doing a refresh inside `acls.CheckRunCreate`.\n\nInstead, to mitigate the issue you described I think we should call `acls.CheckRunCreate`in Poke[2] handler and CLUpdated handler[3].\n\nIdeally, Poke handler is called every 5 minutes[4]. This prevents the scenario like users get kicked out off committer group or submit requirement has changed causing this CL can no longer be continued.\n\nCLUpdated handler is called whenever CL(s) involved in a Run are updated. It\u0027s possible that the submittable field changed in this update which is the exact case you describe here. Therefore, we can just load CL entity again and re-evaluate `CheckRunCreate`.\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start.go;l\u003d95-116;drc\u003d7d1e35da62309a7cbd402a96edb9cb064c7ec1fc\n[2]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/poke.go;l\u003d37-67;drc\u003d134e330b0d805755155ab321decd502df325200c\n[3]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/cl_update.go;l\u003d37;drc\u003dac55d8fba0b49203ee74476318b4aad3a5899876\n[4]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/manager.go;l\u003d137;drc\u003d6009cac15b10d1b36ba4fc5c8f29354084db1f80",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "384a5092c644c6eb5d92c5b209905222d8793cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
