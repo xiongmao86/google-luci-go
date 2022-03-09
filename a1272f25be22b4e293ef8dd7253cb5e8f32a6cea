@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99987735_4645b885",
+        "filename": "led/job/jobcreate/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T22:44:26Z",
+      "side": 1,
+      "message": "cipd packages should be obsolete now (should be covered by https://chromium.googlesource.com/infra/luci/luci-go/+/master/buildbucket/proto/build.proto#302)\n\nenvvar can be done at task creation time instead of here (or, really, bbagent could do this instead)\n\nenvprefixes should have a replacement now (https://chromium.googlesource.com/infra/luci/luci-go/+/master/buildbucket/proto/build.proto#342)\n\nscheduling timeout has an equivalent https://chromium.googlesource.com/infra/luci/luci-go/+/master/buildbucket/proto/build.proto#255\n\nbot ping tolerance should be added to https://chromium.googlesource.com/infra/luci/luci-go/+/master/buildbucket/proto/build.proto#559\n\ncontainment has an equivalent https://chromium.googlesource.com/infra/luci/luci-go/+/master/buildbucket/proto/build.proto#656",
+      "parentUuid": "45fbee6d_0b578bcc",
+      "revId": "a1272f25be22b4e293ef8dd7253cb5e8f32a6cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca732f44_fa02db19",
         "filename": "led/job/jobcreate/create.go",
         "patchSetId": 1
