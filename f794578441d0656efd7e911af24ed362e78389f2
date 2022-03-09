@@ -63,6 +63,30 @@
       },
       "revId": "f794578441d0656efd7e911af24ed362e78389f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68418cd6_73802438",
+        "filename": "led/ledcmd/get_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-09T02:28:50Z",
+      "side": 1,
+      "message": "Yeah I saw the tags but it seems that with or without tags doesn\u0027t affect the led build results.\n\nI\u0027ll just add tags.",
+      "parentUuid": "8dc15b1f_67d21ac9",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 114
+      },
+      "revId": "f794578441d0656efd7e911af24ed362e78389f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
