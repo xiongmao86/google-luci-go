@@ -43,7 +43,7 @@ func GetBuild(ctx context.Context, authClient *http.Client, opts GetBuildOpts) (
 	answer, err := bbucket.GetBuild(ctx, &bbpb.GetBuildRequest{
 		Id: opts.BuildID,
 		Fields: &field_mask.FieldMask{
-			Paths: []string{"infra"},
+			Paths: []string{"builder", "infra", "input", "scheduling_timeout", "execution_timeout", "grace_period", "exe", "tags"},
 		},
 	})
 	if err != nil {
@@ -62,7 +62,7 @@ func GetBuild(ctx context.Context, authClient *http.Client, opts GetBuildOpts) (
 		return nil, errors.New("unable to find swarming hostname on buildbucket task")
 	}
 
-	return GetFromSwarmingTask(ctx, authClient, GetFromSwarmingTaskOpts{
+	return GetFromSwarmingTask(ctx, authClient, answer, GetFromSwarmingTaskOpts{
 		SwarmingHost:   swarmingHostname,
 		TaskID:         swarmingTaskID,
 		PinBotID:       opts.PinBotID,
