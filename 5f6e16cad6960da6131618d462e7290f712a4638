@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4ab6c3_91ca1c62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T21:15:33Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "5f6e16cad6960da6131618d462e7290f712a4638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac7fc6b0_80059a4a",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T21:15:33Z",
+      "side": 1,
+      "message": "FYI, https://go.chromium.org/luci/common/retry can be helpful for managing retry state",
+      "revId": "5f6e16cad6960da6131618d462e7290f712a4638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5326d27_4867e29a",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T21:15:33Z",
+      "side": 1,
+      "message": "I wonder if we should add this functionality to the luci/gae library instead?",
+      "range": {
+        "startLine": 131,
+        "startChar": 38,
+        "endLine": 131,
+        "endChar": 45
+      },
+      "revId": "5f6e16cad6960da6131618d462e7290f712a4638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "328b879a_78f9d2fd",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T21:15:33Z",
+      "side": 1,
+      "message": "note: if you want this code to show up in testing paths, consider using https://pkg.go.dev/go.chromium.org/luci/common/clock#Sleep instead",
+      "revId": "5f6e16cad6960da6131618d462e7290f712a4638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
