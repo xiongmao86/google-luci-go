@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d4f5d7_ec6e6f7e",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-09T22:13:32Z",
+      "side": 1,
+      "message": "actually, why having this extra struct? why not promote everything to top level. Since it\u0027s internal, we can just use comment to indicate these fields will be computed. for example:\n```\ntype runCreateChecker struct {\n\tcl                      *changelist.CL\n\trunMode                 run.Mode\n\tallowOwnerIfSubmittable cfgpb.Verifiers_GerritCQAbility_CQAction\n\t\n\t// following fields will be populated by `evaluateCLs(...)`\n\t\n\towner     identity.Identity\n\ttriggerer identity.Identity\n\n\tisApproved  bool // if the CL has been approved (LGTMed) in Gerrit\n\tisCommitter bool // if the triggerer is a committer\n\tisDryRunner bool // if the triggerer is a dry runner\n}\n```\n\nTherefore, `ck.eval.owner` can be simplified to `ck.owner` because readability-wise, I don\u0027t think having a extra eval struct provides any extra benefit. But I could be missing something. WDYT?",
+      "revId": "aa5eb6b4db820e9686c046d9a93928528474eceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
