@@ -16,6 +16,24 @@
       "message": "whoa what happened here?",
       "revId": "d3cd9cce49bf0a59c564fe1ab52f26b8346089ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f672c4f_ddd777b6",
+        "filename": "led/job/jobcreate/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-09T21:38:22Z",
+      "side": 0,
+      "message": "Nothing really, just a small refactor - changed from if blocks to switch.",
+      "parentUuid": "bc68a152_179a243c",
+      "revId": "d3cd9cce49bf0a59c564fe1ab52f26b8346089ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

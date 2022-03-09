@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c199616_f19124d6",
+        "filename": "led/job/jobcreate/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-09T21:38:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e91a6fd_cfb8cb8d",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 48
+      },
+      "revId": "a1272f25be22b4e293ef8dd7253cb5e8f32a6cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0daf496b_2c8ba5a2",
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45fbee6d_0b578bcc",
+        "filename": "led/job/jobcreate/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-09T21:38:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure... Looks like more fields (besides bb.BbagentArgs) are updated by bbCommonFromTaskRequest.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/led/job/jobcreate/bbagent.go;l\u003d26;drc\u003daa50b8d9449c1effe1699d08bcb698288462f589",
+      "parentUuid": "0daf496b_2c8ba5a2",
+      "revId": "a1272f25be22b4e293ef8dd7253cb5e8f32a6cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca732f44_fa02db19",
         "filename": "led/job/jobcreate/create.go",
         "patchSetId": 1
@@ -71,6 +113,30 @@
       "writtenOn": "2022-03-09T20:55:13Z",
       "side": 1,
       "message": "I\u0027m curious why not using `errors.New()` where errors is from luci/common/errors ?",
+      "range": {
+        "startLine": 207,
+        "startChar": 14,
+        "endLine": 207,
+        "endChar": 51
+      },
+      "revId": "a1272f25be22b4e293ef8dd7253cb5e8f32a6cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f937c76_b5f7ec94",
+        "filename": "led/job/jobcreate/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-09T21:38:22Z",
+      "side": 1,
+      "message": "No particular reason really. I can switch to errors.New()",
+      "parentUuid": "ca732f44_fa02db19",
       "range": {
         "startLine": 207,
         "startChar": 14,
