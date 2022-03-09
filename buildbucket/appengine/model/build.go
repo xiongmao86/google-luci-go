@@ -356,6 +356,7 @@ func (b *Build) ClearLease() {
 // LoadBuildDetails loads the details of the given builds, trimming them
 // according to the mask.
 func LoadBuildDetails(ctx context.Context, m *BuildMask, builds ...*pb.Build) error {
+	fmt.Println("LoadBuildDetails starts")
 	l := len(builds)
 	inf := make([]*BuildInfra, 0, l)
 	inp := make([]*BuildInputProperties, 0, l)
