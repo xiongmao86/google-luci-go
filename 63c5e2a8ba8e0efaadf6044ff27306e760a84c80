@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef031663_c8c62960",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-09T00:33:32Z",
+      "side": 1,
+      "message": "btw, have you tested the `led` change locally?",
+      "revId": "63c5e2a8ba8e0efaadf6044ff27306e760a84c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "538ee102_82b39bec",
