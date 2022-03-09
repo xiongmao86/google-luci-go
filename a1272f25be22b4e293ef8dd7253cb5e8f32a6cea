@@ -118,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d1148c_532045fb",
+        "filename": "led/job/jobcreate/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-09T23:48:37Z",
+      "side": 1,
+      "message": "Thanks for the pointers. Looks like we\u0027ll need to update some other places (for envvar, bot ping tolerance) before using everything from the build. I\u0027ll add a TODO for now.",
+      "parentUuid": "99987735_4645b885",
+      "revId": "a1272f25be22b4e293ef8dd7253cb5e8f32a6cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca732f44_fa02db19",
