@@ -336,6 +336,14 @@ func TestBuildMask(t *testing.T) {
 		_, err := NewBuildMask("", &fieldmaskpb.FieldMask{}, &pb.BuildMask{})
 		So(err, ShouldErrLike, "can't be used together")
 	})
+
+	Convey("all_fields", t, func() {
+		m, err := NewBuildMask("", nil, &pb.BuildMask{AllFields: true})
+		So(err, ShouldBeNil)
+		b, err := apply(m)
+		So(err, ShouldBeNil)
+		So(b, ShouldResembleProto, &build)
+	})
 }
 
 func asStructPb(v interface{}) *structpb.Struct {
