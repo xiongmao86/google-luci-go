@@ -16,6 +16,87 @@
       "message": "Enabled bbagent debug logging and tested it with `led`.  It worked - https://screenshot.googleplex.com/9Asnd49t9c28PD7",
       "revId": "935de8324d504c8430c12445c204e75dd74ac104",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "755e4a3c_c09d6c95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-10T04:36:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure. The original build is a green build, but the led task failed. Also the build is not properly updated: https://screenshot.googleplex.com/9SbRh4WoWN7Wf5j\n\nMaybe it\u0027s because:\n[D2022-03-09T18:06:00.340860-08:00 14790 0 stream.go:68] Stream encountered EOF.                     {\"stream\":\"u/stdout\"}\n[D2022-03-09T18:06:00.340931-08:00 14790 0 stream.go:68] Stream encountered EOF.                     {\"stream\":\"u/stderr\"}",
+      "parentUuid": "9c7c59a2_048f634c",
+      "revId": "935de8324d504c8430c12445c204e75dd74ac104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8abcf9a5_94ce18d8",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-10T04:36:27Z",
+      "side": 1,
+      "message": "buildsCh.C \u003c- \u0026bbpb.Build{\n  Id:    input.Build.Id,\n  Infra: \u0026bbpb.BuildInfra{\n    Buildbucket: \u0026bbpb.BuildInfra_Buildbucket{\n      Agent: \u0026bbpb.BuildInfra_Buildbucket_Agent{\n        Output: \u0026bbpb.BuildInfra_Buildbucket_Agent_Output{\n          Status: bbpb.Status_STARTED,\n        },\n      },\n    },\n  },\n}\n\nWe don\u0027t need to update the full build.",
+      "range": {
+        "startLine": 324,
+        "startChar": 3,
+        "endLine": 324,
+        "endChar": 28
+      },
+      "revId": "935de8324d504c8430c12445c204e75dd74ac104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e953da21_72650195",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-10T04:36:27Z",
+      "side": 1,
+      "message": "Same here.\n\nbuildsCh.C \u003c- \u0026bbpb.Build{\n  Id:    input.Build.Id,\n  Infra: \u0026bbpb.BuildInfra{\n    Buildbucket: \u0026bbpb.BuildInfra_Buildbucket{\n      Agent: \u0026bbpb.BuildInfra_Buildbucket_Agent{\n        Output: \u0026bbpb.BuildInfra_Buildbucket_Agent_Output{\n          Status: bbpb.Status_SUCCESS,\n          ResolvedData: resolved,\n        },\n      },\n    },\n  },\n}",
+      "revId": "935de8324d504c8430c12445c204e75dd74ac104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e126018d_ab7fa373",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-10T04:36:27Z",
+      "side": 1,
+      "message": "We should close the buildCh and exit. Like L266.",
+      "range": {
+        "startLine": 334,
+        "startChar": 4,
+        "endLine": 337,
+        "endChar": 49
+      },
+      "revId": "935de8324d504c8430c12445c204e75dd74ac104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
