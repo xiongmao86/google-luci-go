@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6a5163_405d11d6",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-03-10T02:41:26Z",
+      "side": 1,
+      "message": "Thanks for the pointer. I think I\u0027ll keep it as is, as the code is already fairly simple.",
+      "parentUuid": "ac7fc6b0_80059a4a",
+      "revId": "5f6e16cad6960da6131618d462e7290f712a4638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5326d27_4867e29a",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "050def60_5ff10264",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-03-10T02:41:26Z",
+      "side": 1,
+      "message": "Quite possibly. Given the potentially very large delay introduced I think we don\u0027t want to do it by default, as this could be surprising. It would be useful as a common utility though.\n\nI\u0027ll keep it in LUCI-Notify for this CL however, as this is my last day on Chops so I won\u0027t have time to move it elsewhere :). If it works well for LUCI-Notify we can consider moving it.",
+      "parentUuid": "d5326d27_4867e29a",
+      "range": {
+        "startLine": 131,
+        "startChar": 38,
+        "endLine": 131,
+        "endChar": 45
+      },
+      "revId": "5f6e16cad6960da6131618d462e7290f712a4638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "328b879a_78f9d2fd",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-03-09T21:15:33Z",
       "side": 1,
       "message": "note: if you want this code to show up in testing paths, consider using https://pkg.go.dev/go.chromium.org/luci/common/clock#Sleep instead",
+      "revId": "5f6e16cad6960da6131618d462e7290f712a4638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f5e7ab_b16bbcf8",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-03-10T02:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "328b879a_78f9d2fd",
       "revId": "5f6e16cad6960da6131618d462e7290f712a4638",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
