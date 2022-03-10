@@ -46,6 +46,30 @@
       },
       "revId": "384a5092c644c6eb5d92c5b209905222d8793cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9847dcbe_78a6ae9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-10T00:24:17Z",
+      "side": 1,
+      "message": "\u003e Q1. Is my understanding correct?\nYes, you are right. Cache is the primary reason for CQ to get a fresh copy of CL from Gerrit. On the other hand, LUCI CV doesn\u0027t have this problem because it reads cl info directly from datastore and can assume datastore has the latest snapshot of CL.\n\n\n\u003e Q2. Does CQ run the GerritCQVerifier at multiple check points during the life of a Run, like Poke() and CLUpdater() equivalents.\nNot yet, but we should add it once we verify the decision on start time for LUCI CV is the same as CQ.",
+      "parentUuid": "77f60fac_774e531e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "384a5092c644c6eb5d92c5b209905222d8793cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
