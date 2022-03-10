@@ -49,6 +49,7 @@ import (
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/authctx"
+	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/buildbucket/cmd/bbagent/bbinput"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
@@ -306,6 +307,38 @@ func mainImpl() int {
 	}).MarshalToString(input)
 	check(errors.Annotate(err, "marshalling input args").Err())
 	logging.Infof(ctx, "Input args:\n%s", initialJSONPB)
+
+	// Downloading cipd packages if any.
+	if stringset.NewFromSlice(input.Build.Input.Experiments...).Has(buildbucket.ExperimentBBAgentDownloadCipd) {
+		agent := input.Build.Infra.Buildbucket.Agent
+		// Most likely happens in `led get-build` process where it creates from an old build
+		// before new Agent field was there. This new feature shouldn't work for those builds.
+		if agent == nil {
+			logging.Errorf(ctx, "Cannot enable downloading cipd pkgs feature; Build Agent field is not set")
+			input.Build.Status = bbpb.Status_FAILURE
+			input.Build.SummaryMarkdown = "Build Agent field is not set"
+		} else {
+			agent.Output = &bbpb.BuildInfra_Buildbucket_Agent_Output{
+				Status: bbpb.Status_STARTED,
+			}
+			buildsCh.C <- input.Build
+
+			// TODO(yuanjunh): record the total downloading duration after the
+			// duration field is added into agent.Output proto.
+			agent.Output.AgentPlatform = runtime.GOOS + "-" + runtime.GOARCH
+			resolved, err := installCipdPackages(ctx, input.Build, cwd)
+			if err == nil {
+				agent.Output.ResolvedData = resolved
+				agent.Output.Status = bbpb.Status_SUCCESS
+			} else {
+				logging.Errorf(ctx, "In installing cipd packages: %s", err)
+				agent.Output.Status = bbpb.Status_FAILURE
+				agent.Output.SummaryHtml = err.Error()
+				input.Build.Status = bbpb.Status_INFRA_FAILURE
+			}
+		}
+		buildsCh.C <- input.Build
+	}
 
 	shutdownCh := newCloseOnceCh()
 	var statusDetails *bbpb.StatusDetails

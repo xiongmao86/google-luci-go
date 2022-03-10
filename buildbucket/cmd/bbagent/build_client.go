@@ -204,6 +204,9 @@ func mkSendFn(ctx context.Context, client BuildsClient, bID int64, canceledBuild
 			if len(build.Tags) > 0 {
 				req.UpdateMask.Paths = append(req.UpdateMask.Paths, "build.tags")
 			}
+			if build.Infra.Buildbucket.Agent.GetOutput() != nil {
+				req.UpdateMask.Paths = append(req.UpdateMask.Paths, "build.infra.buildbucket.agent.output")
+			}
 			b.Meta = req
 			b.Data[0].Item = nil
 		}
