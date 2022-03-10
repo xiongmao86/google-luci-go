@@ -70,6 +70,30 @@
       },
       "revId": "384a5092c644c6eb5d92c5b209905222d8793cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640b8326_16eff7a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-10T00:30:04Z",
+      "side": 1,
+      "message": "Acked. Then, I will abandon this CL, and then make a change to call acls.RunCraete() in Poke() and CLUpdated(), once we replace CQ.GerritCQVerifier() with acls.CheckRunCreate()?",
+      "parentUuid": "9847dcbe_78a6ae9b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "384a5092c644c6eb5d92c5b209905222d8793cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
