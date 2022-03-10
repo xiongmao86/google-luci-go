@@ -71,12 +71,16 @@ func TestQueryTestResultStatistics(t *testing.T) {
 				"d", pb.Invocation_FINALIZED, map[string]interface{}{
 					"Realm": "otherproject:testrealm",
 				}),
+			insert.InvocationWithInclusions(
+				"includinga", pb.Invocation_ACTIVE, map[string]interface{}{
+					"Realm": "testproject:testrealm"}, "a")[0],
 			insert.Inclusion("a", "b"),
 			insert.Inclusion("a", "c"),
 			// To test no double count if an invocation is included by multiple
 			// invocations.
 			insert.Inclusion("b", "d"),
 			insert.Inclusion("c", "d"),
+			insert.Inclusion("includinga", "a"),
 		)
 
 		incCount(invocations.ID("b"), 5)
@@ -95,6 +99,14 @@ func TestQueryTestResultStatistics(t *testing.T) {
 		Convey(`Valid`, func() {
 			res, err := srv.QueryTestResultStatistics(ctx, &pb.QueryTestResultStatisticsRequest{
 				Invocations: []string{"invocations/a"},
+			})
+			So(err, ShouldBeNil)
+			So(res.TotalTestResults, ShouldEqual, 35)
+		})
+
+		Convey(`Valid with included invocation`, func() {
+			res, err := srv.QueryTestResultStatistics(ctx, &pb.QueryTestResultStatisticsRequest{
+				Invocations: []string{"invocations/includinga"},
 			})
 			So(err, ShouldBeNil)
 			So(res.TotalTestResults, ShouldEqual, 35)

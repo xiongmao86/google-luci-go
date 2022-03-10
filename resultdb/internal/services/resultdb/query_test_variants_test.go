@@ -42,8 +42,14 @@ func TestQueryTestVariants(t *testing.T) {
 			},
 		})
 
-		testutil.MustApply(ctx, insert.Invocation("inv0", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "testproject:testrealm"}))
-		testutil.MustApply(ctx, insert.Invocation("inv1", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "testproject:testrealm"}))
+		testutil.MustApply(
+			ctx,
+			insert.Invocation("inv0", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "testproject:testrealm"}),
+			insert.Invocation("inv1", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "testproject:testrealm"}),
+			insert.InvocationWithInclusions("includinginv0", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "testproject:testrealm"}, "inv0")[0],
+			insert.Inclusion("includinginv0", "inv0"),
+		)
+
 		testutil.MustApply(ctx, testutil.CombineMutations(
 			insert.TestResults("inv0", "T1", nil, pb.TestStatus_FAIL),
 			insert.TestResults("inv0", "T2", nil, pb.TestStatus_FAIL),
@@ -80,6 +86,27 @@ func TestQueryTestVariants(t *testing.T) {
 			So(getTVStrings(res.TestVariants), ShouldResemble, []string{
 				"10/T2/e3b0c44298fc1c14",
 				"30/T1/c467ccce5a16dc72",
+				"40/T1/e3b0c44298fc1c14",
+			})
+		})
+
+		Convey(`Valid with included invocation`, func() {
+			res, err := srv.QueryTestVariants(ctx, &pb.QueryTestVariantsRequest{
+				Invocations: []string{"invocations/includinginv0"},
+			})
+			So(err, ShouldBeNil)
+			So(res.NextPageToken, ShouldEqual, pagination.Token("EXPECTED", "", ""))
+
+			So(len(res.TestVariants), ShouldEqual, 2)
+			getTVStrings := func(tvs []*pb.TestVariant) []string {
+				tvStrings := make([]string, len(tvs))
+				for i, tv := range tvs {
+					tvStrings[i] = fmt.Sprintf("%d/%s/%s", int32(tv.Status), tv.TestId, tv.VariantHash)
+				}
+				return tvStrings
+			}
+			So(getTVStrings(res.TestVariants), ShouldResemble, []string{
+				"10/T2/e3b0c44298fc1c14",
 				"40/T1/e3b0c44298fc1c14",
 			})
 		})

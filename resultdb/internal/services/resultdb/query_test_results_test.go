@@ -91,6 +91,7 @@ func TestQueryTestResults(t *testing.T) {
 			insertInv("a", map[string]interface{}{"Realm": "testproject:testrealm"}, "b"),
 			insertInv("b", map[string]interface{}{"Realm": "otherproject:testrealm"}, "c"),
 			insertInv("c", map[string]interface{}{"Realm": "otherproject:testrealm"}),
+			insertInv("includinga", map[string]interface{}{"Realm": "testproject:testrealm"}, "a"),
 			insertTRs("a", "A", nil, pb.TestStatus_FAIL, pb.TestStatus_PASS),
 			insertTRs("b", "B", nil, pb.TestStatus_CRASH, pb.TestStatus_PASS),
 			insertTRs("c", "C", nil, pb.TestStatus_PASS),
@@ -117,6 +118,34 @@ func TestQueryTestResults(t *testing.T) {
 		Convey(`Valid`, func() {
 			res, err := srv.QueryTestResults(ctx, &pb.QueryTestResultsRequest{
 				Invocations: []string{"invocations/a"},
+			})
+			So(err, ShouldBeNil)
+			So(res.TestResults, ShouldHaveLength, 5)
+
+			sort.Slice(res.TestResults, func(i, j int) bool {
+				return res.TestResults[i].Name < res.TestResults[j].Name
+			})
+
+			So(res.TestResults[0].Name, ShouldEqual, "invocations/a/tests/A/results/0")
+			So(res.TestResults[0].Status, ShouldEqual, pb.TestStatus_FAIL)
+			So(res.TestResults[0].SummaryHtml, ShouldEqual, "")
+
+			So(res.TestResults[1].Name, ShouldEqual, "invocations/a/tests/A/results/1")
+			So(res.TestResults[1].Status, ShouldEqual, pb.TestStatus_PASS)
+
+			So(res.TestResults[2].Name, ShouldEqual, "invocations/b/tests/B/results/0")
+			So(res.TestResults[2].Status, ShouldEqual, pb.TestStatus_CRASH)
+
+			So(res.TestResults[3].Name, ShouldEqual, "invocations/b/tests/B/results/1")
+			So(res.TestResults[3].Status, ShouldEqual, pb.TestStatus_PASS)
+
+			So(res.TestResults[4].Name, ShouldEqual, "invocations/c/tests/C/results/0")
+			So(res.TestResults[4].Status, ShouldEqual, pb.TestStatus_PASS)
+		})
+
+		Convey(`Valid with included invocation`, func() {
+			res, err := srv.QueryTestResults(ctx, &pb.QueryTestResultsRequest{
+				Invocations: []string{"invocations/includinga"},
 			})
 			So(err, ShouldBeNil)
 			So(res.TestResults, ShouldHaveLength, 5)

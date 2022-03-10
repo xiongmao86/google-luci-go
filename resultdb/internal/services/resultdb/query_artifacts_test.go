@@ -73,6 +73,8 @@ func TestQueryArtifacts(t *testing.T) {
 			ctx,
 			insert.Invocation("inv1", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "testproject:testrealm"}),
 			insert.Invocation("invx", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "secretproject:testrealm"}),
+			insert.InvocationWithInclusions("includinginv1", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "testproject:testrealm"}, "inv1")[0],
+			insert.Inclusion("includinginv1", "inv1"),
 		)
 		req := &pb.QueryArtifactsRequest{
 			Invocations: []string{"invocations/inv1"},
@@ -114,6 +116,24 @@ func TestQueryArtifacts(t *testing.T) {
 			So(actual, ShouldResemble, []string{
 				"invocations/inv1/artifacts/a",
 				"invocations/inv1/tests/t%20t/results/r/artifacts/a",
+			})
+		})
+
+		Convey(`Reads both included invocation and test result artifacts`, func() {
+			req.Invocations = []string{"invocations/includinginv1"}
+			testutil.MustApply(ctx,
+				insert.Artifact("inv1", "", "a", nil),
+				insert.Artifact("inv1", "tr/t t/r", "a", nil),
+
+				insert.Artifact("includinginv1", "", "b", nil),
+				insert.Artifact("includinginv1", "tr/t t/r", "b", nil),
+			)
+			actual := mustFetchNames(req)
+			So(actual, ShouldResemble, []string{
+				"invocations/inv1/artifacts/a",
+				"invocations/inv1/tests/t%20t/results/r/artifacts/a",
+				"invocations/includinginv1/artifacts/b",
+				"invocations/includinginv1/tests/t%20t/results/r/artifacts/b",
 			})
 		})
 
