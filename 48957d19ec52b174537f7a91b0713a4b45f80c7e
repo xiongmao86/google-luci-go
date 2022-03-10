@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4e303ad_a37d38f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-10T06:47:47Z",
+      "side": 1,
+      "message": "Adding vadimsh@ to review the Spanner transaction code and go.mod/go.sum changes.",
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e3c1f2_6f35a4b8",
+        "filename": "go.mod",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-10T06:47:47Z",
+      "side": 1,
+      "message": "I know you needed a new version of cloud.google.com/go/spanner, but do we need all these other modules as well?",
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb48859_9a9198e8",
+        "filename": "resultdb/internal/spanutil/interceptor.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-10T06:47:47Z",
+      "side": 1,
+      "message": "Instead of a string, why not take a sppb.RequestOptions_Priority?\nYou can avoid this validation in that case. (Also avoids ability to mistype the string.)",
+      "range": {
+        "startLine": 36,
+        "startChar": 48,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ca22fd_2addf390",
+        "filename": "resultdb/internal/spanutil/interceptor.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-10T06:47:47Z",
+      "side": 1,
+      "message": "I think this check can be removed entirely using the suggestion above. However, if it is to remain, it seems like this should probably be more serious than just a log message. Maybe return an error instead or panic?\n\nFYI\n- Logging should go to go.chromium.org/luci/common/logging.",
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a157cfc_e04c15ac",
+        "filename": "server/span/client.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-10T06:47:47Z",
+      "side": 1,
+      "message": "This seems like a pretty non-obvious pitfall. Maybe we should merge the user-provided options with the defaults from the context?",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 28
+      },
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652e328e_c9d1dcdf",
+        "filename": "server/span/client.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-10T06:47:47Z",
+      "side": 1,
+      "message": "nit: names starting with \u0027get\u0027 are generally not considered idiomatic go. See:\ngo/go-style/decisions#getters",
+      "range": {
+        "startLine": 423,
+        "startChar": 5,
+        "endLine": 423,
+        "endChar": 14
+      },
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
