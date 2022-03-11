@@ -157,9 +157,14 @@ func mainImpl() int {
 		logging.Debugf(ctx, "fetching build %d", *buildID)
 		bbclient, secrets, err = newBuildsClient(ctx, *hostname, &bbclientRetriesEnabled)
 		check(errors.Annotate(err, "could not connect to Buildbucket").Err())
-		build, err := bbclient.GetBuild(ctx, &bbpb.GetBuildRequest{
-			Id:     *buildID,
-			Fields: &fieldmaskpb.FieldMask{Paths: []string{"*"}},
+		// Get everything from the build.
+		build, err := bbclient.UpdateBuild(ctx, &bbpb.UpdateBuildRequest{
+			Build: &bbpb.Build{
+				Id: *buildID,
+			},
+			Mask: &bbpb.BuildMask{
+				AllFields: true,
+			},
 		})
 		check(errors.Annotate(err, "failed to fetch build").Err())
 		input = &bbpb.BBAgentArgs{
