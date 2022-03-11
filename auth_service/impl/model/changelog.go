@@ -204,6 +204,8 @@ type AuthDBChange struct {
 	ConfigRevNew string `gae:"config_rev_new,noindex"`
 	PermsRevOld  string `gae:"perms_rev_old,noindex"`
 	PermsRevNew  string `gae:"perms_rev_new,noindex"`
+
+	_extra datastore.PropertyMap `gae:"-,extra"`
 }
 
 // ChangeLogRootKey returns the root key of an entity group with change log.

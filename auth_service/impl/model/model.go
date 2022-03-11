@@ -40,6 +40,8 @@ type AuthVersionedEntityMixin struct {
 
 	// AuthDBPrevRev is revision number of the previous version of this entity.
 	AuthDBPrevRev int64 `gae:"auth_db_prev_rev"`
+
+	_extra datastore.PropertyMap `gae:"-,extra"`
 }
 
 // AuthGlobalConfig is the root entity for auth models.
@@ -70,6 +72,8 @@ type AuthGlobalConfig struct {
 	//
 	// See https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/components/components/auth/proto/security_config.proto.
 	SecurityConfig []byte `gae:"security_config,noindex"`
+
+	_extra datastore.PropertyMap `gae:"-,extra"`
 }
 
 // AuthReplicationState contains revision number incremented each time a part
@@ -94,6 +98,8 @@ type AuthReplicationState struct {
 	PrimaryID  string   `gae:"primary_id,noindex"`
 	PrimaryURL string   `gae:"primary_url,noindex"`
 	ShardIDs   []string `gae:"shard_ids,noindex"`
+
+	_extra datastore.PropertyMap `gae:"-,extra"`
 }
 
 // AuthGroup is a group of identities, the entity id is the group name.
@@ -131,6 +137,8 @@ type AuthGroup struct {
 
 	// CreatedBy is the email of the user who created this group.
 	CreatedBy string `gae:"created_by"`
+
+	_extra datastore.PropertyMap `gae:"-,extra"`
 }
 
 type AuthIPAllowlist struct {
@@ -155,6 +163,8 @@ type AuthIPAllowlist struct {
 
 	// CreatedBy is the email of the user who created this allowlist.
 	CreatedBy string `gae:"created_by"`
+
+	_extra datastore.PropertyMap `gae:"-,extra"`
 }
 
 // AuthDBSnapshot Contains deflated serialized ReplicationPushRequest for some revision.
@@ -174,6 +184,8 @@ type AuthDBSnapshot struct {
 
 	// CreatedTS is when this snapshot was created.
 	CreatedTS time.Time `gae:"created_ts"`
+
+	_extra datastore.PropertyMap `gae:"-,extra"`
 }
 
 // AuthDBShard is a shard of deflated serialized ReplicationPushRequest.
@@ -184,6 +196,8 @@ type AuthDBShard struct {
 
 	// Blob represents a sharded part of the full AuthDB blob.
 	Blob []byte `gae:"blob,noindex"`
+
+	_extra datastore.PropertyMap `gae:"-,extra"`
 }
 
 // AuthDBSnapshotLatest is a Pointer to latest stored AuthDBSnapshot entity.
@@ -200,6 +214,8 @@ type AuthDBSnapshotLatest struct {
 
 	// CreatedTS is when this snapshot was created.
 	ModifiedTS time.Time `gae:"modified_ts,noindex"`
+
+	_extra datastore.PropertyMap `gae:"-,extra"`
 }
 
 // RootKey gets the root key of the entity group with all AuthDB entities.
