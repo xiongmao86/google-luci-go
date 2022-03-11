@@ -19,7 +19,6 @@ import (
 	"time"
 
 	"golang.org/x/time/rate"
-
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/metadata"
@@ -38,6 +37,7 @@ import (
 
 	"go.chromium.org/luci/buildbucket"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
 // BuildsClient is a trimmed version of `bbpb.BuildsClient` which only
@@ -191,15 +191,21 @@ func mkSendFn(ctx context.Context, client BuildsClient, bID int64, canceledBuild
 			build := b.Data[0].Item.(*bbpb.Build)
 			build.Tags = buildbucket.WithoutDisallowedTagKeys(build.Tags)
 			req = &bbpb.UpdateBuildRequest{
-				Build: build,
-				UpdateMask: &field_mask.FieldMask{
-					Paths: []string{
-						"build.steps",
-						"build.output",
-						"build.summary_markdown",
-					},
-				},
-				Mask: readMask,
+				UpdateMask: &field_mask.FieldMask{},
+				Build:      build,
+				Mask:       readMask,
+			}
+			if protoutil.IsEnded(build.Status) {
+				req.UpdateMask.Paths = append(req.UpdateMask.Paths, "build.status")
+			}
+			if len(build.Steps) > 0 {
+				req.UpdateMask.Paths = append(req.UpdateMask.Paths, "build.steps")
+			}
+			if build.Output != nil {
+				req.UpdateMask.Paths = append(req.UpdateMask.Paths, "build.output")
+			}
+			if build.SummaryMarkdown != "" {
+				req.UpdateMask.Paths = append(req.UpdateMask.Paths, "build.summary_markdown")
 			}
 			if len(build.Tags) > 0 {
 				req.UpdateMask.Paths = append(req.UpdateMask.Paths, "build.tags")
