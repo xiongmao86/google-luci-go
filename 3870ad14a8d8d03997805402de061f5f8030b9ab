@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fd20b3e_8452847f",
+        "filename": "resultdb/internal/services/resultdb/query_test_exonerations_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-03-11T04:20:34Z",
+      "side": 1,
+      "message": "Done.\n\nActually I think we should have two unit tests, one without included invocation and one with included invocation. Do you want me to change the existing one to remove the included invocation?",
+      "parentUuid": "bbfc9c56_a0edc005",
+      "revId": "3870ad14a8d8d03997805402de061f5f8030b9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7410f80d_1e029a48",
         "filename": "resultdb/internal/services/resultdb/query_test_result_statistics_test.go",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-11T04:00:49Z",
       "side": 1,
       "message": "I might be missing something but isn\u0027t it sort of covered by a above?",
+      "revId": "3870ad14a8d8d03997805402de061f5f8030b9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4dae29_c775407a",
+        "filename": "resultdb/internal/services/resultdb/query_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-03-11T04:20:34Z",
+      "side": 1,
+      "message": "Same here. I think we should have two unit tests, one without included invocation and one with included invocation. Do you want me to change the existing one to remove the included invocation?\n\nIn the following CL, I would also add unit tests for failure with included invocation.",
+      "parentUuid": "96895f11_dac5d7ce",
       "revId": "3870ad14a8d8d03997805402de061f5f8030b9ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
