@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c8eae76_316a5b25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-11T04:15:41Z",
+      "side": 1,
+      "message": "Did this happen because buildCh was not closed when setting the build status?",
+      "revId": "2f723d4dd6f04dc6493896e6f1b4a0788100092b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b3c3c900_9170bd2d",
