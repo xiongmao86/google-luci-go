@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4ac1ba6_21a1f2b4",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-13T23:01:18Z",
+      "side": 1,
+      "message": "If using InvocationWithInclusions, I don\u0027t think you need the Inclusion again.\nJust drop the [0]...\n\nMaybe split it into the testutil.MustApply calls, so you can do:\n```\ntestutil.MustApply(\n    ctx,\n    insert.InvocationWithInclusions(\"includinginv0\", pb.Invocation_ACTIVE, map[string]interface{}{\"Realm\": \"testproject:testrealm\"}, \"i0\")...\n)\n```",
+      "revId": "3870ad14a8d8d03997805402de061f5f8030b9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09c62c8_f96b25fa",
+        "filename": "resultdb/internal/services/resultdb/query_artifacts_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-13T23:01:18Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "3870ad14a8d8d03997805402de061f5f8030b9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbfc9c56_a0edc005",
         "filename": "resultdb/internal/services/resultdb/query_test_exonerations_test.go",
         "patchSetId": 1
@@ -38,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8785a219_41d470dd",
+        "filename": "resultdb/internal/services/resultdb/query_test_exonerations_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-13T23:01:18Z",
+      "side": 1,
+      "message": "I think the existing test is quite good as it has two levels of nested invocation (a -\u003e b -\u003e c). If you wanted to add an additional test to that, maybe you could query just invocation c?\n\nThat said, you probably don\u0027t need to add any additional test to this RPC to achieve this CL\u0027s stated aim.",
+      "parentUuid": "4fd20b3e_8452847f",
+      "revId": "3870ad14a8d8d03997805402de061f5f8030b9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7410f80d_1e029a48",
         "filename": "resultdb/internal/services/resultdb/query_test_result_statistics_test.go",
         "patchSetId": 1
@@ -49,6 +101,47 @@
       "writtenOn": "2022-03-11T04:00:49Z",
       "side": 1,
       "message": "is this needed? I think either use InvocationWithInclusions and leave this out or use Invocation and keep this?",
+      "revId": "3870ad14a8d8d03997805402de061f5f8030b9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e8a829_b9e6be3e",
+        "filename": "resultdb/internal/services/resultdb/query_test_result_statistics_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-13T23:01:18Z",
+      "side": 1,
+      "message": "+1.\n\nAlso, I think it is unnecessary to add additional tests here, as they are already testing invocation inclusions (a -\u003e b, a-\u003e c, b-\u003e d, c-\u003e d).",
+      "parentUuid": "7410f80d_1e029a48",
+      "revId": "3870ad14a8d8d03997805402de061f5f8030b9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec0d203_96374fe9",
+        "filename": "resultdb/internal/services/resultdb/query_test_result_statistics_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-13T23:01:18Z",
+      "side": 1,
+      "message": "As noted above, Valid is already testing invocation inclusions, so this does not seem to add anything.\n\nIf you wanted to add a test, you could add \"Valid without included invocations\"?",
+      "range": {
+        "startLine": 107,
+        "startChar": 10,
+        "endLine": 107,
+        "endChar": 40
+      },
       "revId": "3870ad14a8d8d03997805402de061f5f8030b9ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -90,6 +183,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e993037_8b58cad4",
+        "filename": "resultdb/internal/services/resultdb/query_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-13T23:01:18Z",
+      "side": 1,
+      "message": "I would sooner keep the \"with included invocations\" as the base case so that the variants, (i.e. with/without readMask) are tested based on that. You could add an additional test case that just queries invocation c, though.",
+      "parentUuid": "2a4dae29_c775407a",
+      "revId": "3870ad14a8d8d03997805402de061f5f8030b9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fadf40d_0adda07d",
         "filename": "resultdb/internal/services/resultdb/query_test_variants_test.go",
         "patchSetId": 1
@@ -101,6 +212,24 @@
       "writtenOn": "2022-03-11T04:00:49Z",
       "side": 1,
       "message": "ditto I think just need one or the other if using InvocationWithInclusions?",
+      "revId": "3870ad14a8d8d03997805402de061f5f8030b9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed34bd4d_d47024e2",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-13T23:01:18Z",
+      "side": 1,
+      "message": "+1, ... see comment above. (You\u0027ll need to drop the [0]).",
+      "parentUuid": "1fadf40d_0adda07d",
       "revId": "3870ad14a8d8d03997805402de061f5f8030b9ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
