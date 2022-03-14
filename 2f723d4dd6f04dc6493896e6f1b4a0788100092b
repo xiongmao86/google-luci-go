@@ -50,6 +50,24 @@
       "message": "I don\u0027t think this change is needed. Because the last build in buildCh is handled at https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/main.go;l\u003d409-436;drc\u003d17a1bd64797bcce38b0f910efa5834b4bd72e765\n\nAnd all other updates before that should not set the build\u0027s status to any ended status",
       "revId": "2f723d4dd6f04dc6493896e6f1b4a0788100092b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1f468d_8f182e1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-14T17:34:38Z",
+      "side": 1,
+      "message": "The check function (which set a build to end status) is called when error occurs before luciexe is even invoked: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/main.go;l\u003d266-277;drc\u003d17a1bd64797bcce38b0f910efa5834b4bd72e765\n\nIf we want the build channel to purely update the intermediate build status when luciexe is running. Maybe we can change the check function to call UpdateBuild directly just like what bbagent did for last build update.",
+      "parentUuid": "a2bb5df2_6882daea",
+      "revId": "2f723d4dd6f04dc6493896e6f1b4a0788100092b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
