@@ -77,3 +77,23 @@ func (res CheckResult) FailuresSummary() string {
 	}
 	return sb.String()
 }
+
+// evalResult represents the result of an evaluation function.
+//
+// reason is the reason explaining why ok == false.
+// if err != nil, ok == false and msg == "".
+type evalResult struct {
+	ok     bool
+	reason string
+	err    error
+}
+
+var yes = evalResult{ok: true}
+
+func no(r string) evalResult {
+	return evalResult{reason: r}
+}
+
+func fail(err error) evalResult {
+	return evalResult{err: err}
+}
