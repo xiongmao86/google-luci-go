@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "771c7952_3cb847a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-14T18:16:00Z",
+      "side": 1,
+      "message": "Like what Yiwei said in another comment. The check function handles any failure build status after a Build is started. - https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/main.go;l\u003d266-277;drc\u003d17a1bd64797bcce38b0f910efa5834b4bd72e765.\nIt would set output and steps which it shouldn\u0027t.",
+      "parentUuid": "9c8eae76_316a5b25",
+      "revId": "2f723d4dd6f04dc6493896e6f1b4a0788100092b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b3c3c900_9170bd2d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -66,6 +84,41 @@
       "side": 1,
       "message": "The check function (which set a build to end status) is called when error occurs before luciexe is even invoked: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/main.go;l\u003d266-277;drc\u003d17a1bd64797bcce38b0f910efa5834b4bd72e765\n\nIf we want the build channel to purely update the intermediate build status when luciexe is running. Maybe we can change the check function to call UpdateBuild directly just like what bbagent did for last build update.",
       "parentUuid": "a2bb5df2_6882daea",
+      "revId": "2f723d4dd6f04dc6493896e6f1b4a0788100092b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d6cc47_424bb29f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-14T18:16:00Z",
+      "side": 1,
+      "message": "Not seeing anything blocking us using buildCh to update build status during the Building is running. I think it should be fine.",
+      "parentUuid": "ab1f468d_8f182e1a",
+      "revId": "2f723d4dd6f04dc6493896e6f1b4a0788100092b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53357c2f_fcec3d07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-14T18:16:00Z",
+      "side": 1,
+      "message": "t",
       "revId": "2f723d4dd6f04dc6493896e6f1b4a0788100092b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
