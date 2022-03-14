@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7799681_e3547b50",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-14T23:01:06Z",
+      "side": 1,
+      "message": "it\u0027s safe to remove an entry while iteration in Go :P",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "d639b4259c44766f63df351d88e361eee12d7135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc0b17b_2e22ddd0",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-14T23:01:06Z",
+      "side": 1,
+      "message": "This does NOT check if dep.Snapshot \u003d\u003d nil, and IsSubmittable() will panic if so.\n\nevaluateCLs() doesn\u0027t check if the Snapshot is empty or not, when it iterates and checks all the runs. Hence, if evaluateCLs() didn\u0027t panic, this shouldn\u0027t panic either.\n\nI could update CheckRunCreate() to return an error if any of the CLs included in the Run has no Snapshot, meaning that it\u0027s not a gerrit change. That said, I think panic() is still ok. If we start supporting non-gerrit CLs, we may have to revise many places, and panic() would create the noisiest signal.",
+      "range": {
+        "startLine": 86,
+        "startChar": 28,
+        "endLine": 86,
+        "endChar": 54
+      },
+      "revId": "d639b4259c44766f63df351d88e361eee12d7135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
