@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5322cc17_fd7194dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-14T23:03:11Z",
+      "side": 1,
+      "message": "Thanks for reviews, Yiwei.\nI found that it\u0027s cleaner to write a new CL due to merge conflicts.\nHence, I uploaded https://crrev.com/c/3523707 w/ changes that you suggested.\n\nPTAL at https://crrev.com/c/3523707/6. I will abandon this CL.",
+      "revId": "9ad087f353fcf254d91889d8487067ae04149bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d82629d_b20d9af5",
@@ -24,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a45440c_172f71d5",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-14T23:03:11Z",
+      "side": 1,
+      "message": "Yeah, I see your point, but unfortunately, it is not be an ideal solution to fetch all the deps in evaluateCLs.\n\nI believe that it\u0027s relatively rare for CV to check untrustable deps. CV doesn\u0027t even check deps for full runs at all. Here are the only possible cases that CV would check the untrustable deps.\n- A committer runs a dry-run for someone else CL.\n- A neither-committer-nor-dry-runner triggers a Run for an own CL that has been approved.\n\nI anticipate that the percentage of the above 2 cases would be quite low, and, hence, it\u0027s better to load the CL entities of the deps in a lazy manner to avoid unnecessary ds.Get for deps CL entities.\n\n-------------------\nThat said, (3) sounds a good idea, and I changed the logic such that canTrustDeps() fetches and examines the deps as necessary. PTAL",
+      "parentUuid": "6d82629d_b20d9af5",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 35
+      },
+      "revId": "9ad087f353fcf254d91889d8487067ae04149bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4140b708_3762f3d7",
@@ -37,6 +78,30 @@
       "writtenOn": "2022-03-10T00:06:35Z",
       "side": 1,
       "message": "you can use `CLIDsSet` instead\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/common/cl.go;l\u003d114;drc\u003d670eefd28d376c6ea384cd00cc3ed0d21fc9545f",
+      "range": {
+        "startLine": 322,
+        "startChar": 17,
+        "endLine": 322,
+        "endChar": 57
+      },
+      "revId": "9ad087f353fcf254d91889d8487067ae04149bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a8a884_5acd023c",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-14T23:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4140b708_3762f3d7",
       "range": {
         "startLine": 322,
         "startChar": 17,
@@ -87,6 +152,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ca6049_52f47036",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-14T23:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "470d0e00_07e93c20",
+      "revId": "9ad087f353fcf254d91889d8487067ae04149bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3616a49_00337efd",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-14T23:03:11Z",
+      "side": 1,
+      "message": "no more applicable.",
+      "parentUuid": "97d8dd1e_84d9db79",
+      "range": {
+        "startLine": 360,
+        "startChar": 3,
+        "endLine": 363,
+        "endChar": 81
+      },
+      "revId": "9ad087f353fcf254d91889d8487067ae04149bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aea2118d_69ba1a4f",
@@ -100,6 +207,30 @@
       "writtenOn": "2022-03-10T00:06:35Z",
       "side": 1,
       "message": "why not early return here?\n\n```\nif len(deps) \u003d\u003d 0 {\n  return nil\n}\n```",
+      "range": {
+        "startLine": 411,
+        "startChar": 1,
+        "endLine": 411,
+        "endChar": 19
+      },
+      "revId": "9ad087f353fcf254d91889d8487067ae04149bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de2caaa5_50f94577",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-14T23:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aea2118d_69ba1a4f",
       "range": {
         "startLine": 411,
         "startChar": 1,
@@ -133,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de93c51c_0a3008c4",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-14T23:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af9be24e_1c31aec2",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 114
+      },
+      "revId": "9ad087f353fcf254d91889d8487067ae04149bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b6d595b_3aa5f59c",
@@ -156,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f83cda8c_d2837c05",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-14T23:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b6d595b_3aa5f59c",
+      "range": {
+        "startLine": 430,
+        "startChar": 4,
+        "endLine": 432,
+        "endChar": 12
+      },
+      "revId": "9ad087f353fcf254d91889d8487067ae04149bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb76d111_48de221d",
@@ -169,6 +348,30 @@
       "writtenOn": "2022-03-10T00:06:35Z",
       "side": 1,
       "message": "consider make a helper function help readability. e.g.\n\n\n```\n// in evaluateDeps\nswitch trusted, err :\u003d isDepCLTrusted(...); {\ncase err !\u003d nil:\n  return err\ncase !trusted:\n  untrustedDeps \u003d append(untrustedDeps, d)\n}\n\nfunc isDepCLTrusted()(bool, error) {\n  switch isApproved, err :\u003d snap.IsSubmittable(); {\n  case err !\u003d nil:\n    return false, err\n  case isApproved:\n    return true, nil\n  }\n  if len(commGroups) \u003e0 {\n    //...\n  }\n  return false, nil\n\n}\n\n```",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 457,
+        "endChar": 3
+      },
+      "revId": "9ad087f353fcf254d91889d8487067ae04149bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2f879e_90ac1b49",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-14T23:03:11Z",
+      "side": 1,
+      "message": "the equivalent logic has been moved to canTrustDeps().",
+      "parentUuid": "eb76d111_48de221d",
       "range": {
         "startLine": 435,
         "startChar": 0,
