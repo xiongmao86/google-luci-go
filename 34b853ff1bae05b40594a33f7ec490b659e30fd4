@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7299ae4_8d632e9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-14T22:53:03Z",
+      "side": 1,
+      "message": "just created one - https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1306305",
+      "parentUuid": "44bca1b9_f314fca9",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "34b853ff1bae05b40594a33f7ec490b659e30fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9d4cc7f3_023bed28",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f9a4f75_474141f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-14T22:53:03Z",
+      "side": 1,
+      "message": "yep. bbagent is becoming more complex and harder to read as we add more features into it.",
+      "parentUuid": "9d4cc7f3_023bed28",
+      "revId": "34b853ff1bae05b40594a33f7ec490b659e30fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5ea662d_068c7412",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-03-14T22:27:59Z",
       "side": 1,
       "message": "this isn\u0027t going to be captured by `check`, unless you\u0027re intending this to just be set until line 329?",
+      "revId": "34b853ff1bae05b40594a33f7ec490b659e30fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749114d1_471d4aab",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-14T22:53:03Z",
+      "side": 1,
+      "message": "It is captured. The `retryEnabled` switch of bbclient is set as a pointer to `bbclientRetriesEnabled` value [1]. And it\u0027s intended to let `check` t the latest bbclientRetriesEnabled value when it gets called.  When means, in future, if we set `bbclientRetriesEnabled` to false somewhere and then call check, then `check` won\u0027t retry.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/main.go;l\u003d154;drc\u003d17a1bd64797bcce38b0f910efa5834b4bd72e765",
+      "parentUuid": "e5ea662d_068c7412",
       "revId": "34b853ff1bae05b40594a33f7ec490b659e30fd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
