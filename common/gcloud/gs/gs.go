@@ -29,6 +29,7 @@ import (
 	gs "cloud.google.com/go/storage"
 
 	"google.golang.org/api/googleapi"
+	"google.golang.org/api/iterator"
 	"google.golang.org/api/option"
 )
 
@@ -51,6 +52,9 @@ type Client interface {
 
 	// Attrs retrieves Object attributes for a given path.
 	Attrs(p Path) (*gs.ObjectAttrs, error)
+
+	// ListAttrs retrieves all object attributes for a given bucket and path prefix.
+	ListAttrs(bucket, prefix string) ([]*gs.ObjectAttrs, error)
 
 	// NewReader instantiates a new Reader instance for the named bucket/path.
 	//
@@ -129,6 +133,25 @@ func (c *prodClient) Attrs(p Path) (*gs.ObjectAttrs, error) {
 		return nil, err
 	}
 	return obj.Attrs(c)
+}
+
+func (c *prodClient) ListAttrs(bucket, prefix string) ([]*gs.ObjectAttrs, error) {
+	bkt := c.baseClient.Bucket(bucket)
+	query := &gs.Query{Prefix: prefix}
+
+	var attrs []*gs.ObjectAttrs
+	it := bkt.Objects(c.Context, query)
+	for {
+		attr, err := it.Next()
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, err
+		}
+		attrs = append(attrs, attr)
+	}
+	return attrs, nil
 }
 
 func (c *prodClient) NewReader(p Path, offset, length int64) (io.ReadCloser, error) {
