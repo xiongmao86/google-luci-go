@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ae09de_4248a88c",
+        "filename": "go.mod",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-14T19:44:11Z",
+      "side": 1,
+      "message": "This will be problematic, this version doesn\u0027t compile on go111, and some services luci-go repo are still deployed to go111 GAE. Try adding an exclude line like https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/go.mod#103 and running \"go mod tidy\" again.",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 31
+      },
+      "revId": "979fc3200c9705a9871ec12daee72791567eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2cd19a_26ca419e",
+        "filename": "server/span/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-14T19:44:11Z",
+      "side": 1,
+      "message": "ReadRowWithOptions",
+      "range": {
+        "startLine": 254,
+        "startChar": 37,
+        "endLine": 254,
+        "endChar": 44
+      },
+      "revId": "979fc3200c9705a9871ec12daee72791567eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a84f910_70304f30",
+        "filename": "server/span/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-14T19:44:11Z",
+      "side": 1,
+      "message": "nit: this doesn\u0027t look go-like, go function names are rarely abbreviated. Maybe SetRequestPriority or just SetPriority?",
+      "range": {
+        "startLine": 405,
+        "startChar": 3,
+        "endLine": 405,
+        "endChar": 12
+      },
+      "revId": "979fc3200c9705a9871ec12daee72791567eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b71ab16_b2a54850",
+        "filename": "server/span/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-14T19:44:11Z",
+      "side": 1,
+      "message": "nit: return by value, the result is always dereferenced and copied anyway",
+      "range": {
+        "startLine": 436,
+        "startChar": 50,
+        "endLine": 436,
+        "endChar": 51
+      },
+      "revId": "979fc3200c9705a9871ec12daee72791567eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df531ba_1f835d6b",
+        "filename": "server/span/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-14T19:44:11Z",
+      "side": 1,
+      "message": "Each context lookup is actually O(N) recursive linked-list traversal. It would be better to store priority and tag in a single context entry (since they are always queried together). It would also imply less work adding more options in the future. \n\nSomething like:\n\n  type requestOpts {\n    priority ...\n    tag ...\n  }\n  \n  func requestOptsFromContext(...) requestOpts {\n     ...\n  }\n  \n  func SetPriority(ctx, priority) ... {\n    cur :\u003d requestOptsFromContext(ctx)\n    cur.priority \u003d priority\n    return context.WithValue(ctx, ...)\n  }\n  \n  \nJust saw SpannerDefaultsInterceptor code. It always sets both options at once. It may make sense to make RequestOptions a public struct and have a function\n\n  func ModifyRequestOptions(ctx context.Context, cb func(*RequestOptions)) context.Context {\n    cur :\u003d ...\n    cb(\u0026cur)\n    return context.WithValue(ctx, cur)\n  }\n  \ninstead of separate functions.\n\n\nAnother potentially cleaner alternative is to put this into the context:\n\n  type DefaultOptions {\n    Read spanner.ReadOptions\n    Query spanner.QueryOptions\n  }\n  \n  func ModifyDefaultOptions(ctx, cb) context.Context { ... }\n  \nAnd then document that ReadRowWithOptions etc always ignore corresponding options in the context. That way it is cleaner what is ignored, and there\u0027s no need to explain what Priority or Tags are (it is already explained in ReadOptions etc doc).",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 26
+      },
+      "revId": "979fc3200c9705a9871ec12daee72791567eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
