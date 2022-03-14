@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38ec920_47041a3a",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-14T22:44:44Z",
+      "side": 1,
+      "message": "This is actually a bug fix. This bug was hidden just because the following statement was returning true unconditionally.",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 17
+      },
+      "revId": "9c6e913e9550ba723148182febefa59cdc8f6564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
