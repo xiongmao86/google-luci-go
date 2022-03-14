@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28d91b7_f2a8bff4",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-14T18:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f151808_24d0010c",
+      "revId": "b804ecab558673a2e51e40677486967ed67b70e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd661eec_97229a66",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-11T01:19:39Z",
       "side": 1,
       "message": "it\u0027s uncommon that a function named getXXX will change the input. Consider making this function return the latest revision number only and set it at the callsite of this function. i.e. \n\n```\nfunc getLatestRevision(ctx, request) (string, error) {\n  // ...\n}\n\nat L41:\nvar err error\nif request.Revision, err \u003d getLatestRevision(ctx, requeste); err !\u003d nil {\n  return nil, err\n}\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "b804ecab558673a2e51e40677486967ed67b70e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f026857_69094524",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-14T18:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd661eec_97229a66",
       "range": {
         "startLine": 56,
         "startChar": 5,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bcdb585_e517801c",
+        "filename": "auth_service/impl/servers/authdb/server_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-14T18:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb15dce9_88d6cd3a",
+      "revId": "b804ecab558673a2e51e40677486967ed67b70e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ed2e7d2_20f147a1",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-03-11T01:19:39Z",
       "side": 1,
       "message": "always use ShouldResembleProto to compare proto message.",
+      "range": {
+        "startLine": 93,
+        "startChar": 16,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "b804ecab558673a2e51e40677486967ed67b70e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "631bac19_20e45888",
+        "filename": "auth_service/impl/servers/authdb/server_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-03-14T18:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ed2e7d2_20f147a1",
       "range": {
         "startLine": 93,
         "startChar": 16,
