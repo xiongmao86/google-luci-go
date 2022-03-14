@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "073c95c5_0233b7b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-14T23:25:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b7299ae4_8d632e9d",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "34b853ff1bae05b40594a33f7ec490b659e30fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9d4cc7f3_023bed28",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -114,6 +138,24 @@
       "side": 1,
       "message": "It is captured. The `retryEnabled` switch of bbclient is set as a pointer to `bbclientRetriesEnabled` value [1]. And it\u0027s intended to let `check` t the latest bbclientRetriesEnabled value when it gets called.  When means, in future, if we set `bbclientRetriesEnabled` to false somewhere and then call check, then `check` won\u0027t retry.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/main.go;l\u003d154;drc\u003d17a1bd64797bcce38b0f910efa5834b4bd72e765",
       "parentUuid": "e5ea662d_068c7412",
+      "revId": "34b853ff1bae05b40594a33f7ec490b659e30fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42056878_00d9b1cb",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-14T23:25:47Z",
+      "side": 1,
+      "message": "That\u0027s what I meant; it\u0027s _not_ captured (i.e. copied/fixed) within check. It sounds like this is the intended behavior though.",
+      "parentUuid": "749114d1_471d4aab",
       "revId": "34b853ff1bae05b40594a33f7ec490b659e30fd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
