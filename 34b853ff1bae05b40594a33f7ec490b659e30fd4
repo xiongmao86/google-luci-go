@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44bca1b9_f314fca9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-14T22:27:59Z",
+      "side": 1,
+      "message": "Is there an actual crbug for this? I\u0027m not sure I understand the bug from the commit message here",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "34b853ff1bae05b40594a33f7ec490b659e30fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4cc7f3_023bed28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-14T22:27:59Z",
+      "side": 1,
+      "message": "missing some context for this, however I think we\u0027re very rapidly approaching the point where we three need to sit down and rethink how bbagent is written, it\u0027s getting pretty messy :( \n",
+      "revId": "34b853ff1bae05b40594a33f7ec490b659e30fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ea662d_068c7412",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-14T22:27:59Z",
+      "side": 1,
+      "message": "this isn\u0027t going to be captured by `check`, unless you\u0027re intending this to just be set until line 329?",
+      "revId": "34b853ff1bae05b40594a33f7ec490b659e30fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
