@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a69ad69_f3915dc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2022-03-14T23:21:20Z",
+      "side": 1,
+      "message": "Could you please have another look. logdog took dependency on the interface which caused CQ build errors. Added the fake implementation of Objects in logdog.",
+      "revId": "55a338e4915ea27a0fc2162100bcd6575e6fe618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
