@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "638e0283_dfc7939d",
+        "filename": "go.mod",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-03-14T07:50:23Z",
+      "side": 1,
+      "message": "I honestly have no idea.  This is just what happened when I ran `go mod download` and `go mod tidy`, IIRC.  I\u0027d be very happy to make a more minimal update if that\u0027s feasible!",
+      "parentUuid": "02e3c1f2_6f35a4b8",
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bb48859_9a9198e8",
         "filename": "resultdb/internal/spanutil/interceptor.go",
         "patchSetId": 9
@@ -48,6 +66,30 @@
       "writtenOn": "2022-03-10T06:47:47Z",
       "side": 1,
       "message": "Instead of a string, why not take a sppb.RequestOptions_Priority?\nYou can avoid this validation in that case. (Also avoids ability to mistype the string.)",
+      "range": {
+        "startLine": 36,
+        "startChar": 48,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75669f2b_4cfc3f83",
+        "filename": "resultdb/internal/spanutil/interceptor.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-03-14T07:50:23Z",
+      "side": 1,
+      "message": "I was trying to avoid making clients of this module need a direct dependency on a relatively esoteric module.  It felt like a very mild layering violation.  But on second thoughts I agree the benefit of this indirection isn\u0027t worth the added complexity.",
+      "parentUuid": "3bb48859_9a9198e8",
       "range": {
         "startLine": 36,
         "startChar": 48,
@@ -71,6 +113,24 @@
       "writtenOn": "2022-03-10T06:47:47Z",
       "side": 1,
       "message": "I think this check can be removed entirely using the suggestion above. However, if it is to remain, it seems like this should probably be more serious than just a log message. Maybe return an error instead or panic?\n\nFYI\n- Logging should go to go.chromium.org/luci/common/logging.",
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea02c0ec_ef41e591",
+        "filename": "resultdb/internal/spanutil/interceptor.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-03-14T07:50:23Z",
+      "side": 1,
+      "message": "Yep, removed entirely.\n\nFWIW it wasn\u0027t obvious to me how to correctly use luci/common/logging here (during server initialization, with no context or logging configured yet).",
+      "parentUuid": "b0ca22fd_2addf390",
       "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e35f380_43c9fc25",
+        "filename": "server/span/client.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-03-14T07:50:23Z",
+      "side": 1,
+      "message": "Yeah, this worries me too.\n\nMy concern with merging is that logic may have surprising behaviour too.  The obvious edge-case is around zero values:\n\n    opts :\u003d spanner.ReadOptions{\n        RequestTag: \"\"  // explicitly set to empty\n    }\n    span.ReadWithOptions(ctx, table, keys, columns, opts)  // actually uses tag from ctx, because merging logic cannot distinguish explicitly empty from unset!\n\nI also worry that if in future other default options are set via context that have more complex types, then they may not have obvious merge logic either.\n\nSo I erred on the side of simplicity, which at least retains full control with the caller.  Perhaps I\u0027m being unnecessarily paranoid.  WDYT?",
+      "parentUuid": "4a157cfc_e04c15ac",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 28
+      },
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "652e328e_c9d1dcdf",
         "filename": "server/span/client.go",
         "patchSetId": 9
@@ -111,6 +195,30 @@
       "writtenOn": "2022-03-10T06:47:47Z",
       "side": 1,
       "message": "nit: names starting with \u0027get\u0027 are generally not considered idiomatic go. See:\ngo/go-style/decisions#getters",
+      "range": {
+        "startLine": 423,
+        "startChar": 5,
+        "endLine": 423,
+        "endChar": 14
+      },
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d62d6a_4f78baac",
+        "filename": "server/span/client.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-03-14T07:50:23Z",
+      "side": 1,
+      "message": "Thanks!  I copied this pattern from an example elsewhere, but clearly didn\u0027t find a great example 😊",
+      "parentUuid": "652e328e_c9d1dcdf",
       "range": {
         "startLine": 423,
         "startChar": 5,
