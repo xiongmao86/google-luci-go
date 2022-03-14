@@ -184,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e39c53ab_5c8a684a",
+        "filename": "server/span/client.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-14T10:01:49Z",
+      "side": 1,
+      "message": "My two cents:\n- I think the \"explicitly set to empty\" edge case is fairly unlikely to occur (to cause problems, the user must set a priority via the context and then try to clear it)\n- Because explicitly clearing the request tag does not make sense unless there is a context-set request tag, the user should be aware of the competing source of RequestTag. Moreover, it should be apparent RequestTag: \"\" is a no-op (from a golang perspective), so I expect someone writing this will at least try to consult the documentation for ReadWithOptions.\n\nIf we default from context and document this behaviour on ReadWithOptions and optionally mention a way of clearing the context-set RequestTag/Pri (e.g. SetRequestTag(ctx, \"\") or a ClearRequestTag) to service the use case you suggest, I think it will be okay.",
+      "parentUuid": "4e35f380_43c9fc25",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 28
+      },
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "652e328e_c9d1dcdf",
         "filename": "server/span/client.go",
         "patchSetId": 9
