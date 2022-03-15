@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "252f128a_e784fc9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-03-15T22:43:16Z",
+      "side": 1,
+      "message": "Feel free to ignore this until discussion in doc is resolved (https://docs.google.com/document/d/1wlMRS2mTw3m6T9eas5qhxvBtdFejqR3DFwtl4rpQPYc/edit#) -- but also feel free to make comments in this CL for discussion.",
+      "revId": "bd57f62b297ef10a74e12ce7ec8fc5e31779cc89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce1db900_7433f5eb",
