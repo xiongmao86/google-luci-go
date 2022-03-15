@@ -33,6 +33,24 @@
       "message": "todo; we should use this RPC to also set the initial status of the build to RUNNING (and also be prepared to quit in the case that this build got double-scheduled)",
       "revId": "92bf7c6723b7959a0bc09183fa6e048e9ec6a3b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16544fbe_d4d43542",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-15T18:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd7860a_3e2391e5",
+      "revId": "92bf7c6723b7959a0bc09183fa6e048e9ec6a3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
