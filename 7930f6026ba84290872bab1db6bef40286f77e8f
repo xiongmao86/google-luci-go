@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c57ceb0_994d4482",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T00:25:57Z",
+      "side": 1,
+      "message": "This is *get*Entry, but this *sets* the given quota entry in Redis. Reading L88-L100, is this to load a given policy and set set a local var, entry, with the loaded one?\n\nCould you create a module or function that encapsulates these things? local entry is defined as a magic string in L88, but this var getEntry relies on the magic string in L88. Also, I\u0027d remove the comments of getEntry about quota and updateEntry. It seems more reasonable to have such a description in the method executing getEntry to archive what the description describes.\n\nWDYT of creating a utility function that returns a given entry from Redis?\n\n```\n\n// getEntry is a template for a Lua script that returns {{.Var}}[\"resources\"]\nvar getEntry \u003d ...\n\nfunc (*quotaAdmin) getPolicy(...) (val int64, err error) {\n  // use updateEntry w/ 0 amount to load a given policy into a local var.\n  s :\u003d bytes.NewBufferString(\"local entry \u003d {}\\n\")\n  if err :\u003d updateEntry.Execute(...) {\n      .... \n  }\n  \n  if err :\u003d getEntry.Execute(s, map[string]interface{}{\n      ....\n  }\n  return ...\t\t   \n}\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 53,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36498917_7328fd1d",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T00:25:57Z",
+      "side": 1,
+      "message": "I\u0027d rename these as singular nouns.\n: readerGroup, writerGroup",
+      "range": {
+        "startLine": 120,
+        "startChar": 25,
+        "endLine": 120,
+        "endChar": 42
+      },
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d16275_7cc7b120",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T00:25:57Z",
+      "side": 1,
+      "message": "I\u0027d move out these out of Prelude.\n\n```\nreaderGroups :\u003d []string{writers, readers}\nreturn \u0026pb.DecoreatedQuotaAdmin{\n    Prelude: func(..) {\n       ....\n     }\n}\n```",
+      "range": {
+        "startLine": 124,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 4
+      },
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa6fba2_f981d7ee",
+        "filename": "server/quota/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T00:25:57Z",
+      "side": 1,
+      "message": "do you have plan to add support for finer grind ACL controls? I\u0027m not sure if it should be done in each application or in this server module.\n\nFor example, CV will use this to limit max # of active Runs that a user can have at a time. In the ideal world, Chrome infra folks will be able to query the quota status for the policies applied to their repos only.",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 135
+      },
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af56fe6_ef7337ca",
+        "filename": "server/quota/quotaconfig/configservice/configservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T00:25:57Z",
+      "side": 1,
+      "message": "What does `Errs` mean? If you meant it to be like \"This would return errors if the context doesn\u0027t contain ...\", then please elaborate more.\n\nI can see that this func can return an error for other reasons, such as proto unmarshal failure.",
+      "range": {
+        "startLine": 68,
+        "startChar": 42,
+        "endLine": 68,
+        "endChar": 46
+      },
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
