@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce5de19_988eb9c7",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-15T00:03:54Z",
+      "side": 1,
+      "message": "emmm, at first, I wanted to use a raw string literal. But since it\u0027s not a long block of string. The new format may look better.",
+      "parentUuid": "0ded5456_0e9edc48",
+      "range": {
+        "startLine": 34,
+        "startChar": 21,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "b86ccdcc5e74d7f3d3843fbb176985ebe10aa135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7d60d81_f0c5069a",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-10T01:42:19Z",
       "side": 1,
       "message": "Nit: make this a const?",
+      "range": {
+        "startLine": 62,
+        "startChar": 19,
+        "endLine": 62,
+        "endChar": 41
+      },
+      "revId": "b86ccdcc5e74d7f3d3843fbb176985ebe10aa135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87916885_cc6647f4",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-15T00:03:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7d60d81_f0c5069a",
       "range": {
         "startLine": 62,
         "startChar": 19,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b71fda65_8e6ee548",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-15T00:03:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4759571_2f17164a",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "b86ccdcc5e74d7f3d3843fbb176985ebe10aa135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9fc693b_541b919c",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99eb95ce_d48b352a",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-15T00:03:54Z",
+      "side": 1,
+      "message": "Done.\nYeah, it\u0027s a directory.",
+      "parentUuid": "a9fc693b_541b919c",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 6
+      },
+      "revId": "b86ccdcc5e74d7f3d3843fbb176985ebe10aa135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1f0ef58_66c3c50c",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-03-10T01:42:19Z",
       "side": 1,
       "message": "Same here, make it a const?",
+      "range": {
+        "startLine": 86,
+        "startChar": 20,
+        "endLine": 86,
+        "endChar": 46
+      },
+      "revId": "b86ccdcc5e74d7f3d3843fbb176985ebe10aa135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba703163_74c4cd5f",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-15T00:03:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1f0ef58_66c3c50c",
       "range": {
         "startLine": 86,
         "startChar": 20,
