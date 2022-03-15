@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23593a94_baa79e20",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-15T23:48:23Z",
+      "side": 1,
+      "message": "The official term is non-trivial",
+      "range": {
+        "startLine": 35,
+        "startChar": 40,
+        "endLine": 35,
+        "endChar": 54
+      },
+      "revId": "c4badb0f2d933f96f600977a521e64da60559853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59883520_74d8291b",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-15T23:48:23Z",
+      "side": 1,
+      "message": "add queue name",
+      "range": {
+        "startLine": 36,
+        "startChar": 11,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "c4badb0f2d933f96f600977a521e64da60559853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b039abeb_f12ee236",
+        "filename": "cv/internal/tryjob/task.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-15T23:48:23Z",
+      "side": 1,
+      "message": "missing the period at the end",
+      "range": {
+        "startLine": 38,
+        "startChar": 61,
+        "endLine": 38,
+        "endChar": 63
+      },
+      "revId": "c4badb0f2d933f96f600977a521e64da60559853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
