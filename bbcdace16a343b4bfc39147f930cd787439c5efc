@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "424ba5cf_9f6de1c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T05:14:38Z",
+      "side": 1,
+      "message": "IIUC gRPC clients will show this as \"code Internal\"?",
+      "revId": "bbcdace16a343b4bfc39147f930cd787439c5efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
