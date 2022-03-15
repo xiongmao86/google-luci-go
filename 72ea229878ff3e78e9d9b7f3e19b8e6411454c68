@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87372e7f_2d70a386",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T02:05:52Z",
+      "side": 1,
+      "message": "I think placing the links at the end of the message is slightly better, because it\u0027s more strings.Builder friendly. Also, I don\u0027t think the readability of the message differs.\n\n```\n    var sb strings.Builder\n    sb.WriteString(untrustedDeps)\n    for _, d :\u003d range uDeps {\n        sb.WriteString(\"\\n  - \")\n        sb.WriteString(d.ExternalID.MustURL())\n    }\n    return no(sb.String())\n```\n\nvs\n\n```\n    var sb strings.Builder\n    for _, d :\u003d range uDeps {\n        sb.WriteString(\"\\n  - \")\n        sb.WriteString(d.ExternalID.MustURL())\n    }\n    fmt.Sprintf(....)\n    return no(sb.String())\n```",
+      "parentUuid": "38582831_4dae3dd2",
+      "range": {
+        "startLine": 41,
+        "startChar": 83,
+        "endLine": 41,
+        "endChar": 84
+      },
+      "revId": "72ea229878ff3e78e9d9b7f3e19b8e6411454c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c469ab52_4d27d672",
         "filename": "cv/internal/acls/run_create.go",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-15T01:05:31Z",
       "side": 1,
       "message": "It took me 3 pass to understand what you are trying to convey here so I guess it\u0027ll be even harder for CL owner. How abou:\n\nThose dependencies CLs must be either approved or the owner of the dependency CL is a committer. Alternatively, try to ask the owner of this CL to trigger the DryRun.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "72ea229878ff3e78e9d9b7f3e19b8e6411454c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4606bf3b_a03659b0",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T02:05:52Z",
+      "side": 1,
+      "message": "Thanks for that suggestion. I updated it w/ slight modifications. PTAL",
+      "parentUuid": "c469ab52_4d27d672",
       "range": {
         "startLine": 42,
         "startChar": 2,
@@ -142,6 +190,24 @@
       "writtenOn": "2022-03-15T01:05:31Z",
       "side": 1,
       "message": "I think it\u0027s idiomatic in golang to put error in the method signature rather than in the return struct. This is also quite common in CV code (example [1]). I think we should just keep it consistent.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/requirement/requirement.go;l\u003d416;drc\u003debe0b78bcd636b1e24244edc4218cf46f16af14d",
+      "revId": "72ea229878ff3e78e9d9b7f3e19b8e6411454c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b82babf_df2b4da0",
+        "filename": "cv/internal/acls/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T02:05:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78525554_9220848a",
       "revId": "72ea229878ff3e78e9d9b7f3e19b8e6411454c68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
