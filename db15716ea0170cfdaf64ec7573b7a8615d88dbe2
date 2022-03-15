@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf2054f_c3412a96",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T05:03:30Z",
+      "side": 1,
+      "message": "cipd cache dir should already be set in the environment:\n\n* If `cipd` is provided by swarming bot (as it currently is), this is set by envvar\n* If `cipd` is provided by bbagent, bbagent should also be setting this dir up once and setting the envvar by the time this code runs.",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92e19c7_fb511766",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T05:03:30Z",
+      "side": 1,
+      "message": "I recommend passing the ensurefile via stdin",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d92424ef_27ef2a4b",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T05:03:30Z",
+      "side": 1,
+      "message": "I would (at least for now) print to stdout the ensure file contents as a log, e.g.\n\n```\nInstalling CIPD Packages in root \u003cpath\u003e:\n\u003d\u003d\u003d\n\u003censure file contents\u003e\n\u003d\u003d\u003d\n```",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "859c062e_89731b8a",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T05:03:30Z",
+      "side": 1,
+      "message": "I would also connect stdout/stderr directly to os.Stdout/Stderr; we don\u0027t need to intercept them",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa41ff9a_5b8a8a03",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T05:03:30Z",
+      "side": 1,
+      "message": "this should be logged before we run the command",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3bc951_d8714962",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T05:03:30Z",
+      "side": 1,
+      "message": "IMO we should defer to clean this file before running the command. It should be OK to do:\n\n```\nvar resultsFile *os.File\ndefer cleanUpFile(ctx, \u0026resultsFile, resultsFilePath)\n\n// run command here\n\nresultsFile, err \u003d os.Open(resultsFilePath)\n\n...\n\ndef cleanUpFile(ctx context.Context, fp **os.File, name string) {\n  if f :\u003d *fp; f !\u003d nil {\n    f.Close()\n  }\n  ... os.Remove(name) ...\n}\n\n```\n\nAlthough... I would actually just recommend:\n  * create the file under os.Tempdir (this envvar is manipulated by Swarming and cleaned between runs; It should continue to be similarly cleaned under e.g. RBE)\n  * don\u0027t bother explicitly deleting the file",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e00bd6_c8edcc1a",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T05:03:30Z",
+      "side": 1,
+      "message": "I would definitely test that this works with package names such as \"some/pkg/${platform\u003dother_platform}\"; This means, to CIPD \"install this package if platform\u003dother_platform, otherwise ignore this package entirely\"",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
