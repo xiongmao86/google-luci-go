@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38582831_4dae3dd2",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-15T01:05:31Z",
+      "side": 1,
+      "message": "I would add the untrusted dependency CL right after this line and then followed by \"If the Run...\"",
+      "range": {
+        "startLine": 41,
+        "startChar": 83,
+        "endLine": 41,
+        "endChar": 84
+      },
+      "revId": "72ea229878ff3e78e9d9b7f3e19b8e6411454c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c469ab52_4d27d672",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-15T01:05:31Z",
+      "side": 1,
+      "message": "It took me 3 pass to understand what you are trying to convey here so I guess it\u0027ll be even harder for CL owner. How abou:\n\nThose dependencies CLs must be either approved or the owner of the dependency CL is a committer. Alternatively, try to ask the owner of this CL to trigger the DryRun.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "72ea229878ff3e78e9d9b7f3e19b8e6411454c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd32cfb8_45b89828",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-15T01:05:31Z",
+      "side": 1,
+      "message": "1) Move this inside for loop, this is not a function wide variable, we need a new map for every iteration.\n2) What advantage does typing it as `map[CLID]*CL` provides? Can we just type it as commonCLIDs and use LoadCLs to load all deps?\nhttps://pkg.go.dev/go.chromium.org/luci/cv/internal/changelist#LoadCLs",
+      "revId": "72ea229878ff3e78e9d9b7f3e19b8e6411454c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3519e95_fe4101e9",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-15T01:05:31Z",
+      "side": 1,
+      "message": "I think untrustedDeps is a bad name because it kinda tell reader that these deps are not trusted while in reality, it is only true after `canTrustDeps` is called. But we never access this field after `canTrustDeps` is called. Instead, I\u0027d suggest rename it to something like `depsToExamine`. I wouldn\u0027t bother deleting trusted deps from `depsToExamine` like you currently do in `canTrustDeps` because we could track untrusted deps locally in `canTrustDeps`.",
+      "range": {
+        "startLine": 299,
+        "startChar": 3,
+        "endLine": 299,
+        "endChar": 16
+      },
+      "revId": "72ea229878ff3e78e9d9b7f3e19b8e6411454c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78525554_9220848a",
+        "filename": "cv/internal/acls/util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-15T01:05:31Z",
+      "side": 1,
+      "message": "I think it\u0027s idiomatic in golang to put error in the method signature rather than in the return struct. This is also quite common in CV code (example [1]). I think we should just keep it consistent.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/requirement/requirement.go;l\u003d416;drc\u003debe0b78bcd636b1e24244edc4218cf46f16af14d",
+      "revId": "72ea229878ff3e78e9d9b7f3e19b8e6411454c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
