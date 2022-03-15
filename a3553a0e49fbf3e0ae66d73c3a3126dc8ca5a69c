@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab61b26_3917fa7a",
+        "filename": "luci_notify/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T02:23:08Z",
+      "side": 1,
+      "message": "I think if you\u0027re intending to do {add, delete}, then you probably should commit the email templates FIRST, then the notifications, then a final transaction to commit the revision + deletions",
+      "parentUuid": "5f8ad803_3dd14bf0",
+      "revId": "a3553a0e49fbf3e0ae66d73c3a3126dc8ca5a69c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f6ce366_becafee9",
