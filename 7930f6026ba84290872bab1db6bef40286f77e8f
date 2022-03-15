@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "888a0a40_78d009f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T01:25:46Z",
+      "side": 1,
+      "message": "could you add a bit more description here? I\u0027m guessing at what this service is intended to be used for (my guess is \"service owners who need to reset quotas which are internal to their own service, not attached to any customer data\")",
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c57ceb0_994d4482",
         "filename": "server/quota/admin.go",
         "patchSetId": 1
@@ -49,6 +66,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bda823c6_f23991f9",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T01:25:46Z",
+      "side": 1,
+      "message": "why does Get require membership in the writers group?",
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1d16275_7cc7b120",
         "filename": "server/quota/admin.go",
         "patchSetId": 1
@@ -89,6 +123,47 @@
         "endLine": 115,
         "endChar": 135
       },
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed4069b5_d333def6",
+        "filename": "server/quota/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T01:25:46Z",
+      "side": 1,
+      "message": "IIUC these are really meant to be admin (read: service owner, big hammer) interfaces, so this is probably OK.\n\nI suspect we\u0027ll need finer grained ACLs at the LUCI project level though; e.g. some way for chrome troopers to be able to read/reset chrome\u0027s quota values without harassing the owner(s) of the service(s) (and without giving chrome troopers access to other not-chrome quota values)",
+      "parentUuid": "4fa6fba2_f981d7ee",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 135
+      },
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0e89e4_4cf598ec",
+        "filename": "server/quota/proto/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T01:25:46Z",
+      "side": 1,
+      "message": "I\u0027m getting a bit nervous about special-casing \u0027user\u0027 as the token... Why not have `policy` be the fully-expanded policy name?",
       "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
