@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce1db900_7433f5eb",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-03-15T20:48:00Z",
+      "side": 1,
+      "message": "Regarding the name:\n\nProtobuf style guide says to use pluralized names for repeated fields\n(https://developers.google.com/protocol-buffers/docs/style#repeated_fields)\n\nHOWEVER, it also says to be consistent and observe the existing style\nfor existing protos. In this file, some repeated fields are pluralized\n(repeated Builder builders) but some are singular (repeated string owner_whitelist_group), and some singular but explicitly a list\n(repeated string mode_allowlist).",
+      "range": {
+        "startLine": 598,
+        "startChar": 37,
+        "endLine": 598,
+        "endChar": 38
+      },
+      "revId": "bd57f62b297ef10a74e12ce7ec8fc5e31779cc89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
