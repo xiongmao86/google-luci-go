@@ -130,6 +130,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30bf4de_c4635ca0",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T05:06:51Z",
+      "side": 1,
+      "message": "(2): done w/ common.CLIDs.",
+      "parentUuid": "10519b31_ff132bc0",
+      "revId": "72ea229878ff3e78e9d9b7f3e19b8e6411454c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3519e95_fe4101e9",
@@ -167,6 +185,30 @@
       "side": 1,
       "message": "Yes, canTrustDeps track untrusted deps locally, but it requires additional slices to keep track, and makes codes unnecessarily more complicated, mainly due to ExternalIDs.\n\nYou will find out what I meant, if you try it out....Alternatively, it could be simpler if changelist/util.go:loadCLs() become public.",
       "parentUuid": "a3519e95_fe4101e9",
+      "range": {
+        "startLine": 299,
+        "startChar": 3,
+        "endLine": 299,
+        "endChar": 16
+      },
+      "revId": "72ea229878ff3e78e9d9b7f3e19b8e6411454c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b97737ec_26e89df7",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T05:06:51Z",
+      "side": 1,
+      "message": "Made a change in changelist.util.go the suggested change for canTrustDeps.",
+      "parentUuid": "204ea05b_3170f495",
       "range": {
         "startLine": 299,
         "startChar": 3,
