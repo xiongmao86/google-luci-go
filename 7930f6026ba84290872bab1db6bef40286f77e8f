@@ -99,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f4e4c8_ffa60bba",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T01:48:07Z",
+      "side": 1,
+      "message": "Erp, no, I just thought `auth.IsMember(ctx, all_of_these...)`",
+      "parentUuid": "af67719f_8d72542d",
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1d16275_7cc7b120",
