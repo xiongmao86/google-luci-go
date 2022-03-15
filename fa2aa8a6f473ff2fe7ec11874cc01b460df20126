@@ -52,6 +52,24 @@
       "parentUuid": "afba0a70_34113834",
       "revId": "fa2aa8a6f473ff2fe7ec11874cc01b460df20126",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f95db47_272e1d75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-15T21:22:36Z",
+      "side": 1,
+      "message": "uh, right. Another CL should be in infra/infra instead of luci-go",
+      "parentUuid": "f4c2761a_228ca483",
+      "revId": "fa2aa8a6f473ff2fe7ec11874cc01b460df20126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
