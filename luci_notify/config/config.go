@@ -47,81 +47,31 @@ type parsedProjectConfigSet struct {
 //
 // Returns the set of notifiers that were updated.
 func updateProject(c context.Context, cs *parsedProjectConfigSet) error {
-	return datastore.RunInTransaction(c, func(c context.Context) error {
-		project := &Project{
-			Name:               cs.ProjectID,
-			Revision:           cs.Revision,
-			URL:                cs.ViewURL,
-			TreeClosingEnabled: cs.ProjectConfig.TreeClosingEnabled,
-		}
-		parentKey := datastore.KeyForObj(c, project)
+	project := &Project{
+		Name:               cs.ProjectID,
+		Revision:           cs.Revision,
+		URL:                cs.ViewURL,
+		TreeClosingEnabled: cs.ProjectConfig.TreeClosingEnabled,
+	}
+	parentKey := datastore.KeyForObj(c, project)
 
+	// The set of builders and tree closers which should be kept.
+	liveBuilders := stringset.New(0)
+	liveTreeClosers := stringset.New(0)
+
+	partitions := partitionNotifiers(cs.ProjectConfig.Notifiers)
+	for i, partition := range partitions {
+		r, err := updateProjectNotifiers(c, parentKey, partition)
+		if err != nil {
+			return errors.Annotate(err, "applying partition %v", i).Err()
+		}
+		liveBuilders = r.LiveBuilders.Union(liveBuilders)
+		liveTreeClosers = r.LiveTreeClosers.Union(liveTreeClosers)
+	}
+
+	return datastore.RunInTransaction(c, func(c context.Context) error {
 		toSave := make([]interface{}, 0, 1+len(cs.ProjectConfig.Notifiers)+len(cs.EmailTemplates))
 		toSave = append(toSave, project)
-
-		// Collect the list of builders and tree closers we want to update or create.
-		liveBuilders := stringset.New(len(cs.ProjectConfig.Notifiers))
-		builders := make([]*Builder, 0, len(cs.ProjectConfig.Notifiers))
-
-		// 1/4 the number of notifiers is guess at how many tree closers we'll have.
-		// Completely made up, but ultimately this is just a hint for the initial
-		// size of the set, and hence doesn't need to be perfect (or even very good).
-		sizeHint := len(cs.ProjectConfig.Notifiers) / 4
-		liveTreeClosers := stringset.New(sizeHint)
-		treeClosers := make([]*TreeCloser, 0, sizeHint)
-
-		for _, cfgNotifier := range cs.ProjectConfig.Notifiers {
-			for _, cfgBuilder := range cfgNotifier.Builders {
-				builder := &Builder{
-					ProjectKey: parentKey,
-					ID:         fmt.Sprintf("%s/%s", cfgBuilder.Bucket, cfgBuilder.Name),
-				}
-				builders = append(builders, builder)
-				liveBuilders.Add(datastore.KeyForObj(c, builder).String())
-
-				builderKey := datastore.KeyForObj(c, builder)
-				for _, cfgTreeCloser := range cfgNotifier.TreeClosers {
-					tc := &TreeCloser{
-						BuilderKey:     builderKey,
-						TreeStatusHost: cfgTreeCloser.TreeStatusHost,
-					}
-					treeClosers = append(treeClosers, tc)
-					liveTreeClosers.Add(datastore.KeyForObj(c, tc).String())
-				}
-			}
-		}
-
-		// Lookup the builders and tree closers in the datastore, if they're not
-		// found that's OK since there could be new entities being initialized.
-		datastore.Get(c, builders, treeClosers)
-
-		builderIndex := 0
-		treeCloserIndex := 0
-		for _, cfgNotifier := range cs.ProjectConfig.Notifiers {
-			for _, cfgBuilder := range cfgNotifier.Builders {
-				builder := builders[builderIndex]
-				builder.Repository = cfgBuilder.Repository
-				builder.Notifications = notifypb.Notifications{
-					Notifications: cfgNotifier.Notifications,
-				}
-				toSave = append(toSave, builder)
-				builderIndex++
-
-				for _, cfgTreeCloser := range cfgNotifier.TreeClosers {
-					treeCloser := treeClosers[treeCloserIndex]
-					treeCloser.TreeCloser = *cfgTreeCloser
-
-					// Default the status to "Open" for new TreeClosers that we haven't
-					// yet seen any builds for.
-					if treeCloser.Status == "" {
-						treeCloser.Status = Open
-					}
-
-					toSave = append(toSave, treeCloser)
-					treeCloserIndex++
-				}
-			}
-		}
 
 		for _, et := range cs.EmailTemplates {
 			et.ProjectKey = parentKey
@@ -150,6 +100,131 @@ func updateProject(c context.Context, cs *parsedProjectConfigSet) error {
 			}
 		})
 	}, nil)
+}
+
+type updatedNotifiers struct {
+	// BuilderKeys contains the keys of the builders which were specified in
+	// the project configuration.
+	LiveBuilders stringset.Set
+	// TreeCloserKeys contains the keys of the tree closers which were
+	// specified in the project configuration.
+	LiveTreeClosers stringset.Set
+}
+
+// updateProjectNotifiers puts a partition of project notifiers in a single
+// datastore transaction.
+func updateProjectNotifiers(ctx context.Context, parentKey *datastore.Key, notifiers []*notifypb.Notifier) (updatedNotifiers, error) {
+	var result updatedNotifiers
+
+	f := func(ctx context.Context) error {
+		// Collect the list of builders and tree closers we want to update or create.
+		liveBuilders := stringset.New(len(notifiers))
+		builders := make([]*Builder, 0, len(notifiers))
+
+		// 1/4 the number of notifiers is guess at how many tree closers we'll have.
+		// Completely made up, but ultimately this is just a hint for the initial
+		// size of the set, and hence doesn't need to be perfect (or even very good).
+		sizeHint := len(notifiers) / 4
+		liveTreeClosers := stringset.New(sizeHint)
+		treeClosers := make([]*TreeCloser, 0, sizeHint)
+
+		for _, cfgNotifier := range notifiers {
+			for _, cfgBuilder := range cfgNotifier.Builders {
+				builder := &Builder{
+					ProjectKey: parentKey,
+					ID:         fmt.Sprintf("%s/%s", cfgBuilder.Bucket, cfgBuilder.Name),
+				}
+				builders = append(builders, builder)
+				liveBuilders.Add(datastore.KeyForObj(ctx, builder).String())
+
+				builderKey := datastore.KeyForObj(ctx, builder)
+				for _, cfgTreeCloser := range cfgNotifier.TreeClosers {
+					tc := &TreeCloser{
+						BuilderKey:     builderKey,
+						TreeStatusHost: cfgTreeCloser.TreeStatusHost,
+					}
+					treeClosers = append(treeClosers, tc)
+					liveTreeClosers.Add(datastore.KeyForObj(ctx, tc).String())
+				}
+			}
+		}
+
+		// Lookup the builders and tree closers in the datastore, if they're not
+		// found that's OK since there could be new entities being initialized.
+		datastore.Get(ctx, builders, treeClosers)
+
+		toSave := make([]interface{}, 0, 1+len(notifiers))
+		builderIndex := 0
+		treeCloserIndex := 0
+		for _, cfgNotifier := range notifiers {
+			for _, cfgBuilder := range cfgNotifier.Builders {
+				builder := builders[builderIndex]
+				builder.Repository = cfgBuilder.Repository
+				builder.Notifications = notifypb.Notifications{
+					Notifications: cfgNotifier.Notifications,
+				}
+				toSave = append(toSave, builder)
+				builderIndex++
+
+				for _, cfgTreeCloser := range cfgNotifier.TreeClosers {
+					treeCloser := treeClosers[treeCloserIndex]
+					treeCloser.TreeCloser = *cfgTreeCloser
+
+					// Default the status to "Open" for new TreeClosers that we haven't
+					// yet seen any builds for.
+					if treeCloser.Status == "" {
+						treeCloser.Status = Open
+					}
+
+					toSave = append(toSave, treeCloser)
+					treeCloserIndex++
+				}
+			}
+		}
+		err := datastore.Put(ctx, toSave)
+		if err != nil {
+			return err
+		}
+		result = updatedNotifiers{
+			LiveBuilders:    liveBuilders,
+			LiveTreeClosers: liveTreeClosers,
+		}
+		return nil
+	}
+
+	err := datastore.RunInTransaction(ctx, f, nil)
+	if err != nil {
+		return updatedNotifiers{}, err
+	}
+	return result, err
+}
+
+func partitionNotifiers(notifiers []*notifypb.Notifier) [][]*notifypb.Notifier {
+	// Datastore allows max. 500 entity updates per transaction.
+	// https://cloud.google.com/datastore/docs/concepts/limits#limits
+	const maxPartitionSize = 500
+
+	var result [][]*notifypb.Notifier
+	var partition []*notifypb.Notifier
+	partitionSize := 0
+	for _, cfgNotifier := range notifiers {
+		// Calculate the number of datastore entities that would be put
+		// for this notifier.
+		size := len(cfgNotifier.Builders) * (1 + len(cfgNotifier.TreeClosers))
+
+		// Try to stay within the max partition size.
+		if partitionSize+size > maxPartitionSize && len(partition) > 0 {
+			result = append(result, partition)
+			partition = nil
+			partitionSize = 0
+		}
+		partition = append(partition, cfgNotifier)
+		partitionSize += size
+	}
+	if len(partition) > 0 {
+		result = append(result, partition)
+	}
+	return result
 }
 
 // clearDeadProjects calls deleteProject for all projects in the datastore
