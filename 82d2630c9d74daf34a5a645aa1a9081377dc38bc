@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4d5845_70abe5f9",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-03-15T00:01:38Z",
+      "side": 1,
+      "message": "is it worth to drop the inv1 here to make it more evident that it\u0027s included?",
+      "revId": "82d2630c9d74daf34a5a645aa1a9081377dc38bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
