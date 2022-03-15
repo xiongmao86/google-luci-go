@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96af1647_97c1f709",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T18:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51874fae_ef8adee5",
+      "range": {
+        "startLine": 41,
+        "startChar": 29,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "4331f1a21fd583fb38be3a4a03cf9e58ddd50841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e09b83b4_663cd7ed",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-15T17:51:19Z",
       "side": 1,
       "message": "consider following trick:\n```\nuntrusted :\u003d deps[:0]\nfor i, d :\u003d range deps {\n  switch isApproved, err :\u003d d.Snapshot.IsSubmittable(); {\n  case err !\u003d nil:\n    return no, errors.Annotate(err, \"dep-CL(%d)\", d.ID).Err()\n  case isApproved:\n    trustedDeps.Add(d.ID)\n    continue\n  }\n  depOwner, err :\u003d d.Snapshot.OwnerIdentity()\n  if err !\u003d nil {\n    return no, errors.Annotate(err, \"dep-CL(%d)\", d.ID).Err()\n  }\n  switch isCommitter, err :\u003d ck.isCommitter(ctx, depOwner); {\n  case err !\u003d nil:\n    return no, errors.Annotate(err, \"dep-CL(%d): checking if owner %q is a committer\", d.ID, depOwner).Err()\n  case isCommitter:\n    trustedDeps.Add(d.ID)\n  default:\n    untrusted \u003d append(untrusted, deps[i])\n  }\n}\n\nif len(untrusted) \u003d\u003d 0 {\n  return yes, nil\n}\n\n// construct message based on `untrusted`\n}\n```",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "revId": "4331f1a21fd583fb38be3a4a03cf9e58ddd50841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf57037e_8e0a9160",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T18:28:00Z",
+      "side": 1,
+      "message": "That\u0027s a smart trick. done",
+      "parentUuid": "e09b83b4_663cd7ed",
       "range": {
         "startLine": 81,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5888589c_079314aa",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T18:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd75cc2_56942d94",
+      "range": {
+        "startLine": 252,
+        "startChar": 9,
+        "endLine": 252,
+        "endChar": 13
+      },
+      "revId": "4331f1a21fd583fb38be3a4a03cf9e58ddd50841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3be797a6_e642d9c2",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-15T17:51:19Z",
       "side": 1,
       "message": "nit-nit: Del. This is not necessary.",
+      "range": {
+        "startLine": 255,
+        "startChar": 2,
+        "endLine": 255,
+        "endChar": 15
+      },
+      "revId": "4331f1a21fd583fb38be3a4a03cf9e58ddd50841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa37ec01_01bd98e2",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T18:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3be797a6_e642d9c2",
       "range": {
         "startLine": 255,
         "startChar": 2,
@@ -110,6 +206,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0370901a_f17fc955",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T18:28:00Z",
+      "side": 1,
+      "message": "That\u0027s a good idea. Done",
+      "parentUuid": "8cc18cfe_2ccfb34c",
+      "revId": "4331f1a21fd583fb38be3a4a03cf9e58ddd50841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c12fb6a3_836520fc",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-03-15T17:51:19Z",
       "side": 1,
       "message": "`ByIDs` if you really want to change the function name.",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "4331f1a21fd583fb38be3a4a03cf9e58ddd50841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ab4379_fa3fb361",
+        "filename": "cv/internal/changelist/util.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T18:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c12fb6a3_836520fc",
       "range": {
         "startLine": 61,
         "startChar": 12,
