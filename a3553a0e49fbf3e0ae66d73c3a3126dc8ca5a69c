@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2b69977_22741359",
+        "filename": "luci_notify/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-15T01:34:40Z",
+      "side": 1,
+      "message": "update?",
+      "range": {
+        "startLine": 45,
+        "startChar": 85,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "a3553a0e49fbf3e0ae66d73c3a3126dc8ca5a69c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c275252f_2215a214",
         "filename": "luci_notify/config/config.go",
         "patchSetId": 1
@@ -14,6 +37,29 @@
       "writtenOn": "2022-03-15T01:09:50Z",
       "side": 1,
       "message": "iiuc this means that what was previously a single transaction now will do all the notifier updates in N separate transactions, followed by cleanup in a second transaction.\n\nHave you considered what all the various intermediate states will do? (e.g. where the program crashes in between each different transaction).\n\nYou should update the documentation for this function to describe why this works and why it\u0027s safe (or if it\u0027s unsafe, describe why that\u0027s acceptable, which it might be).",
+      "revId": "a3553a0e49fbf3e0ae66d73c3a3126dc8ca5a69c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6ce366_becafee9",
+        "filename": "luci_notify/config/config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-15T01:34:40Z",
+      "side": 1,
+      "message": "treeClosers?",
+      "range": {
+        "startLine": 328,
+        "startChar": 10,
+        "endLine": 328,
+        "endChar": 18
+      },
       "revId": "a3553a0e49fbf3e0ae66d73c3a3126dc8ca5a69c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
