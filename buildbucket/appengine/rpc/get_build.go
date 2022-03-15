@@ -20,6 +20,7 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/auth/perms"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
@@ -113,7 +114,7 @@ func (*Builds) GetBuild(ctx context.Context, req *pb.GetBuildRequest) (*pb.Build
 	if err != nil {
 		return nil, err
 	}
-	if err := perm.HasInBuilder(ctx, perm.BuildsGet, bld.Proto.Builder); err != nil {
+	if err := perm.HasInBuilder(ctx, perms.BuildbucketBuildsGet, bld.Proto.Builder); err != nil {
 		return nil, err
 	}
 

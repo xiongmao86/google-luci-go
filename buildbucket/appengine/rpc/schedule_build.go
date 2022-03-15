@@ -31,6 +31,7 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/auth/perms"
 	"go.chromium.org/luci/cipd/common"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
@@ -275,7 +276,7 @@ func scheduleRequestFromTemplate(ctx context.Context, req *pb.ScheduleBuildReque
 	if err != nil {
 		return nil, err
 	}
-	if err := perm.HasInBuilder(ctx, perm.BuildsGet, bld.Proto.Builder); err != nil {
+	if err := perm.HasInBuilder(ctx, perms.BuildbucketBuildsGet, bld.Proto.Builder); err != nil {
 		return nil, err
 	}
 
@@ -1369,7 +1370,7 @@ func validateScheduleBuild(ctx context.Context, wellKnownExperiments stringset.S
 	if req, err = scheduleRequestFromTemplate(ctx, req); err != nil {
 		return nil, nil, err
 	}
-	if err = perm.HasInBucket(ctx, perm.BuildsAdd, req.Builder.Project, req.Builder.Bucket); err != nil {
+	if err = perm.HasInBucket(ctx, perms.BuildbucketBuildsAdd, req.Builder.Project, req.Builder.Bucket); err != nil {
 		return nil, nil, err
 	}
 	return req, m, nil

@@ -17,6 +17,7 @@ package rpc
 import (
 	"context"
 
+	"go.chromium.org/luci/auth/perms"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/common/errors"
@@ -43,7 +44,7 @@ func (*Builders) GetBuilder(ctx context.Context, req *pb.GetBuilderRequest) (*pb
 		return nil, appstatus.BadRequest(err)
 	}
 
-	if err := perm.HasInBuilder(ctx, perm.BuildersGet, req.Id); err != nil {
+	if err := perm.HasInBuilder(ctx, perms.BuildbucketBuildersGet, req.Id); err != nil {
 		return nil, err
 	}
 

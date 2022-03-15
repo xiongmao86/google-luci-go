@@ -17,6 +17,7 @@ package rpc
 import (
 	"context"
 
+	"go.chromium.org/luci/auth/perms"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/common/data/stringset"
@@ -75,13 +76,13 @@ func (*Builders) ListBuilders(ctx context.Context, req *pb.ListBuildersRequest) 
 		}
 
 		var err error
-		if allowedBuckets, err = perm.BucketsByPerm(ctx, perm.BuildersList, req.Project); err != nil {
+		if allowedBuckets, err = perm.BucketsByPerm(ctx, perms.BuildbucketBuildersList, req.Project); err != nil {
 			return nil, err
 		}
 	} else {
 		key = model.BucketKey(ctx, req.Project, req.Bucket)
 
-		if err := perm.HasInBucket(ctx, perm.BuildersList, req.Project, req.Bucket); err != nil {
+		if err := perm.HasInBucket(ctx, perms.BuildbucketBuildersList, req.Project, req.Bucket); err != nil {
 			return nil, err
 		}
 		allowedBuckets = []string{protoutil.FormatBucketID(req.Project, req.Bucket)}

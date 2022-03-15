@@ -19,6 +19,7 @@ import (
 
 	"google.golang.org/grpc/codes"
 
+	"go.chromium.org/luci/auth/perms"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
 
@@ -57,7 +58,7 @@ func (*Builds) CancelBuild(ctx context.Context, req *pb.CancelBuildRequest) (*pb
 	if err != nil {
 		return nil, err
 	}
-	if err := perm.HasInBuilder(ctx, perm.BuildsCancel, bld.Proto.Builder); err != nil {
+	if err := perm.HasInBuilder(ctx, perms.BuildbucketBuildsCancel, bld.Proto.Builder); err != nil {
 		return nil, err
 	}
 
