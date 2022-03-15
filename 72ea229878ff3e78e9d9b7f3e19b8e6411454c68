@@ -66,6 +66,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10519b31_ff132bc0",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T01:39:11Z",
+      "side": 1,
+      "message": "(1):\nOops. I actually made a fix for (1), but didn\u0027t upload the patchset.\n\n(2):\nIt\u0027s because common.CLIDs cannot be transformed into ExternalIDs.\nThe message to be posted should contain ExternalIDs, not CLID.",
+      "parentUuid": "fd32cfb8_45b89828",
+      "revId": "72ea229878ff3e78e9d9b7f3e19b8e6411454c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3519e95_fe4101e9",
         "filename": "cv/internal/acls/run_create.go",
         "patchSetId": 7
@@ -77,6 +95,30 @@
       "writtenOn": "2022-03-15T01:05:31Z",
       "side": 1,
       "message": "I think untrustedDeps is a bad name because it kinda tell reader that these deps are not trusted while in reality, it is only true after `canTrustDeps` is called. But we never access this field after `canTrustDeps` is called. Instead, I\u0027d suggest rename it to something like `depsToExamine`. I wouldn\u0027t bother deleting trusted deps from `depsToExamine` like you currently do in `canTrustDeps` because we could track untrusted deps locally in `canTrustDeps`.",
+      "range": {
+        "startLine": 299,
+        "startChar": 3,
+        "endLine": 299,
+        "endChar": 16
+      },
+      "revId": "72ea229878ff3e78e9d9b7f3e19b8e6411454c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204ea05b_3170f495",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-15T01:39:11Z",
+      "side": 1,
+      "message": "Yes, canTrustDeps track untrusted deps locally, but it requires additional slices to keep track, and makes codes unnecessarily more complicated, mainly due to ExternalIDs.\n\nYou will find out what I meant, if you try it out....Alternatively, it could be simpler if changelist/util.go:loadCLs() become public.",
+      "parentUuid": "a3519e95_fe4101e9",
       "range": {
         "startLine": 299,
         "startChar": 3,
