@@ -63,6 +63,30 @@
       },
       "revId": "dc9444cdd9d20bf97714df464c8a8a9a2df34c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505f0620_450c9ce2",
+        "filename": "auth/perms/perms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T23:22:40Z",
+      "side": 1,
+      "message": "I think this probably should be //buildbucket/bbperms instead (and then imo rename the symbols here to be e.g. BuildsAdd instead of BuildbucketBuildsAdd, but you can leave that to me if you prefer)",
+      "parentUuid": "430c922c_f789e99d",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "dc9444cdd9d20bf97714df464c8a8a9a2df34c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
