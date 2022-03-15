@@ -16,6 +16,24 @@
       "message": "(so, when this is relanded, make sure to prepare a manual roll after this lands in luci-go)",
       "revId": "fa2aa8a6f473ff2fe7ec11874cc01b460df20126",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afba0a70_34113834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-15T21:12:16Z",
+      "side": 1,
+      "message": "If we don\u0027t reland but submit a new CL which includes both original code and a fix, then it doesn\u0027t need a manual roll, right?",
+      "parentUuid": "3afcca67_e7df668e",
+      "revId": "fa2aa8a6f473ff2fe7ec11874cc01b460df20126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
