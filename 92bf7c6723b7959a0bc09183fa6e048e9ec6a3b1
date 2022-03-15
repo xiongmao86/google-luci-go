@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68271c2b_26788d07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T05:12:03Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "92bf7c6723b7959a0bc09183fa6e048e9ec6a3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd7860a_3e2391e5",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T05:12:03Z",
+      "side": 1,
+      "message": "todo; we should use this RPC to also set the initial status of the build to RUNNING (and also be prepared to quit in the case that this build got double-scheduled)",
+      "revId": "92bf7c6723b7959a0bc09183fa6e048e9ec6a3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
