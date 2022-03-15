@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aca4a4c_a874db8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T23:24:09Z",
+      "side": 1,
+      "message": "+chanli too",
+      "revId": "dc9444cdd9d20bf97714df464c8a8a9a2df34c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "430c922c_f789e99d",
@@ -79,6 +96,30 @@
       "side": 1,
       "message": "I think this probably should be //buildbucket/bbperms instead (and then imo rename the symbols here to be e.g. BuildsAdd instead of BuildbucketBuildsAdd, but you can leave that to me if you prefer)",
       "parentUuid": "430c922c_f789e99d",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "dc9444cdd9d20bf97714df464c8a8a9a2df34c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4701bf57_b596ffdf",
+        "filename": "auth/perms/perms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T23:24:09Z",
+      "side": 1,
+      "message": "Haha oops, double reply :p\n\nThe reason for `bbperms` would be then it can be imported without having to have a local import name, e.g. bbperms.BuildsAdd rather than perms.BuildbucketBuildsAdd (and then conflicting with some other package named \u0027perms\u0027).",
+      "parentUuid": "505f0620_450c9ce2",
       "range": {
         "startLine": 16,
         "startChar": 0,
