@@ -39,6 +39,30 @@
       },
       "revId": "dc9444cdd9d20bf97714df464c8a8a9a2df34c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1051299_f3a4204f",
+        "filename": "auth/perms/perms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-15T23:21:54Z",
+      "side": 1,
+      "message": "I think it should still be part of Buildbucket, so go.chromium.org/luci/buildbucket/perms. \n\nService should import only permissions they actually will check (RegisterPermission registers in some registry, which is later used to optimize some data structures by kicking out unreferenced permissions). Putting all permissions into a single package defeats this optimization.",
+      "parentUuid": "430c922c_f789e99d",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "dc9444cdd9d20bf97714df464c8a8a9a2df34c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
