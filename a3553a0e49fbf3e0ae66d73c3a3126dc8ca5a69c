@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb35022_5d8b324f",
+        "filename": "luci_notify/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-15T02:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2b69977_22741359",
+      "range": {
+        "startLine": 45,
+        "startChar": 85,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "a3553a0e49fbf3e0ae66d73c3a3126dc8ca5a69c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c275252f_2215a214",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8ad803_3dd14bf0",
+        "filename": "luci_notify/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-15T02:03:53Z",
+      "side": 1,
+      "message": "Done.\n\nThe interim configuration should be benign (a blend of old and new configuration, with additions before subtraction).\n\nThe main thing is that we only store the new config Revision (which stops further config application attempts) once all transactions have completed successfully. In this way, if config fails to apply, it will retry every time the cron job runs.",
+      "parentUuid": "c275252f_2215a214",
+      "revId": "a3553a0e49fbf3e0ae66d73c3a3126dc8ca5a69c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f6ce366_becafee9",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-03-15T01:34:40Z",
       "side": 1,
       "message": "treeClosers?",
+      "range": {
+        "startLine": 328,
+        "startChar": 10,
+        "endLine": 328,
+        "endChar": 18
+      },
+      "revId": "a3553a0e49fbf3e0ae66d73c3a3126dc8ca5a69c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15805a53_91455cad",
+        "filename": "luci_notify/config/config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-15T02:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f6ce366_becafee9",
       "range": {
         "startLine": 328,
         "startChar": 10,
