@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a981f61b_ace625a4",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-16T22:58:45Z",
+      "side": 1,
+      "message": "Should we use \"AsSelf\" here? From the document https://pkg.go.dev/go.chromium.org/luci/server/auth\n\n\"In LUCI services AsSelf should be used very sparingly, only for internal \"maintenance\" RPCs that happen outside of the context of any LUCI project.\nUsing AsSelf to authorize RPCs that touch project data leads to \"confused\ndeputy\" problems. Prefer to use AsProject when possible.\"",
+      "range": {
+        "startLine": 60,
+        "startChar": 60,
+        "endLine": 60,
+        "endChar": 71
+      },
+      "revId": "3e639d3caef0fbaf3026f8fbc2b83c6890aa9be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d9ca19_c3ab928e",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-16T22:58:45Z",
+      "side": 1,
+      "message": "Is it an RPC call? Do you know how long it will take (i.e. does it make sense to do them in parallel) and do we bombard the auth service with too many requests?",
+      "range": {
+        "startLine": 102,
+        "startChar": 23,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "3e639d3caef0fbaf3026f8fbc2b83c6890aa9be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
