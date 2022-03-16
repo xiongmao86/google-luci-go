@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81924de9_e1016d48",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-16T00:56:58Z",
+      "side": 1,
+      "message": "I would reduce the log level so that it won\u0027t show up when we search for the diff in log (we can search for info level only)",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 117,
+        "endChar": 15
+      },
+      "revId": "2ed7a456f418e2ad9bb1fe9a001afe5850f16e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a076e079_cf5db6a2",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-16T00:56:58Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 117,
+        "startChar": 25,
+        "endLine": 117,
+        "endChar": 26
+      },
+      "revId": "2ed7a456f418e2ad9bb1fe9a001afe5850f16e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e730fb16_46805ce5",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-16T00:56:58Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think we need to explicitly mention this. We can just say if Run is allowed to create.",
+      "range": {
+        "startLine": 137,
+        "startChar": 29,
+        "endLine": 137,
+        "endChar": 48
+      },
+      "revId": "2ed7a456f418e2ad9bb1fe9a001afe5850f16e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
