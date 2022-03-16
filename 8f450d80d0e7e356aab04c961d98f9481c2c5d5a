@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "8f450d80d0e7e356aab04c961d98f9481c2c5d5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcaaaf7f_01b31dda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-16T20:18:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure it is a good idea. build.ToProto makes datastore calls. It is wasteful if the client ignores the result. We should first change bbagent to supply minimal mask with stuff it needs (or maybe it already does so?).",
+      "revId": "8f450d80d0e7e356aab04c961d98f9481c2c5d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
