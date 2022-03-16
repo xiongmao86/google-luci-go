@@ -14,9 +14,29 @@
 
 package run
 
+import (
+	"context"
+
+	"go.chromium.org/luci/gae/service/datastore"
+
+	"go.chromium.org/luci/cv/internal/common"
+)
+
 // IsEnded returns true if the given status is final.
 func IsEnded(status Status) bool {
 	return status&Status_ENDED_MASK == Status_ENDED_MASK
 }
 
 var finalStatuses = []Status{Status_SUCCEEDED, Status_CANCELLED, Status_FAILED}
+
+// Checker exports methods to check the status of a run.
+type Checker struct{}
+
+// IsRunEnded checks whether the given run is in a final status.
+func (c *Checker) IsRunEnded(ctx context.Context, id common.RunID) (bool, error) {
+	r := &Run{ID: id}
+	if err := datastore.Get(ctx, r); err != nil {
+		return false, err
+	}
+	return IsEnded(r.Status), nil
+}
