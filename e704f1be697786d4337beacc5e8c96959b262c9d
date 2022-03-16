@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "e704f1be697786d4337beacc5e8c96959b262c9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613b40b0_e8ab48c7",
+        "filename": "buildbucket/cli/batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T23:41:52Z",
+      "side": 1,
+      "message": "nit: add the function comment",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 164,
+        "endChar": 18
+      },
+      "revId": "e704f1be697786d4337beacc5e8c96959b262c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
