@@ -31,16 +31,25 @@ const CancelStaleTaskClass = "cancel-stale-tryjobs"
 
 // Cancellator is patterned after Updater to support multiple tryjob backends.
 type Cancellator struct {
-	tqd *tq.Dispatcher
+	tqd        *tq.Dispatcher
+	runChecker runChecker
 
 	// guards backends map.
 	rwmutex  sync.RWMutex
 	backends map[string]cancellatorBackend
 }
 
-func NewCancellator(tqd *tq.Dispatcher) *Cancellator {
+// runChecker knows how to check the status of a run.
+//
+// Having this as an interface helps avoid a circular dependency.
+type runChecker interface {
+	IsRunEnded(context.Context, common.RunID) (bool, error)
+}
+
+func NewCancellator(tqd *tq.Dispatcher, rc runChecker) *Cancellator {
 	c := &Cancellator{
-		tqd: tqd,
+		tqd:        tqd,
+		runChecker: rc,
 	}
 	c.tqd.RegisterTaskClass(tq.TaskClass{
 		ID:        CancelStaleTaskClass,
@@ -89,4 +98,20 @@ type cancellatorBackend interface {
 	// MUST not modify the given Tryjob object.
 	// If the tryjob was already cancelled, it should not return an error.
 	CancelTryjob(ctx context.Context, saved *Tryjob) error
+}
+
+// AllWatchingRunsEnded checks if all of the runs that are watching the given
+// tryjob have ended.
+func (c *Cancellator) AllWatchingRunsEnded(ctx context.Context, tryjob *Tryjob) (bool, error) {
+	for _, runID := range tryjob.AllWatchingRuns() {
+		switch ended, err := c.runChecker.IsRunEnded(ctx, runID); {
+		case err != nil:
+			return false, err
+		case ended:
+			continue
+		default:
+			return false, nil
+		}
+	}
+	return true, nil
 }

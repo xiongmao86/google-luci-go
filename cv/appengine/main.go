@@ -113,7 +113,7 @@ func main() {
 		buildbucketBackend := &buildbucket.Backend{}
 		tryjobUpdater := tryjob.NewUpdater(&tq.Default, runNotifier)
 		tryjobUpdater.RegisterBackend(buildbucketBackend)
-		tryjobCancellator := tryjob.NewCancellator(&tq.Default)
+		tryjobCancellator := tryjob.NewCancellator(&tq.Default, &run.Checker{})
 		tryjobCancellator.RegisterBackend(buildbucketBackend)
 
 		_ = pmimpl.New(pmNotifier, runNotifier, clMutator, gFactory, clUpdater)
