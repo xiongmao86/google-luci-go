@@ -33,6 +33,24 @@
       "message": "I\u0027m not sure it is a good idea. build.ToProto makes datastore calls. It is wasteful if the client ignores the result. We should first change bbagent to supply minimal mask with stuff it needs (or maybe it already does so?).",
       "revId": "8f450d80d0e7e356aab04c961d98f9481c2c5d5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1080829_9c9e7cda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-16T20:18:56Z",
+      "side": 1,
+      "message": "\u003e We should first ...\n\nI guess we can do it in any order as long as in the end the backend only fetches stuff that bbagent really reads.",
+      "parentUuid": "bcaaaf7f_01b31dda",
+      "revId": "8f450d80d0e7e356aab04c961d98f9481c2c5d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
