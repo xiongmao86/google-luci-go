@@ -15,6 +15,7 @@
 package tryjob
 
 import (
+	"fmt"
 	"time"
 
 	"go.chromium.org/luci/gae/service/datastore"
@@ -98,6 +99,13 @@ type Tryjob struct {
 
 	// ReusedBy are the Runs that are interested in the result of this Tryjob.
 	ReusedBy common.RunIDs
+
+	// CLPatchsets is an array of strings that each identify a specific
+	// patchset in a specific CL.
+	//
+	// The values are to be computed by CLPatchCombo(). See its documentation
+	// for details about the encoding of this string.
+	CLPatchsets []string
 }
 
 // tryjobMap is intended to quickly determine if a given ExternalID is
@@ -150,4 +158,16 @@ func (t *Tryjob) AllWatchingRuns() common.RunIDs {
 		ret = append(ret, t.TriggeredBy)
 	}
 	return append(ret, t.ReusedBy...)
+}
+
+const CLPatchComboEncodingVersion = 1
+
+// CLPatchCombo computes a string combining a CL's ID and a patchset number.
+//
+// This is intended to efficiently query Tryjob entities associated with a
+// patchset.
+// The values are hex string encoded and padded so that lexicographical
+// sorting will put the patchsets for a given CL together.
+func CLPatchCombo(cl common.CLID, patchsetNumber int32) string {
+	return fmt.Sprintf("%02x/%016x/%08x", CLPatchComboEncodingVersion, cl, patchsetNumber)
 }
