@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de0280f_ecf8ec2a",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T01:26:50Z",
+      "side": 1,
+      "message": "removed this const.",
+      "parentUuid": "bbf2054f_c3412a96",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b92e19c7_fb511766",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41daa082_3d24f162",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T01:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b92e19c7_fb511766",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d92424ef_27ef2a4b",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-15T05:03:30Z",
       "side": 1,
       "message": "I would (at least for now) print to stdout the ensure file contents as a log, e.g.\n\n```\nInstalling CIPD Packages in root \u003cpath\u003e:\n\u003d\u003d\u003d\n\u003censure file contents\u003e\n\u003d\u003d\u003d\n```",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de253b37_3bb88549",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T01:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d92424ef_27ef2a4b",
       "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "239ac600_7b3982dd",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T01:26:50Z",
+      "side": 1,
+      "message": "My intention here is to avoid printing the lengthy log of `cipd`, if everything goes well. We\u0027ve already printed the ensure file content. If cipd cmd failed, the output will be printed out at L90. That should suffice.\n\nBTW, printing cipd output is also enabled during debugging at L92",
+      "parentUuid": "859c062e_89731b8a",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa41ff9a_5b8a8a03",
         "filename": "buildbucket/cmd/bbagent/cipd.go",
         "patchSetId": 5
@@ -82,6 +154,24 @@
       "writtenOn": "2022-03-15T05:03:30Z",
       "side": 1,
       "message": "this should be logged before we run the command",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ca5b90_b3577d32",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T01:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa41ff9a_5b8a8a03",
       "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca42c841_461adddc",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T01:26:50Z",
+      "side": 1,
+      "message": "Done.  Use os.Tempdir for this path.",
+      "parentUuid": "0f3bc951_d8714962",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9e00bd6_c8edcc1a",
@@ -116,6 +224,24 @@
       "writtenOn": "2022-03-15T05:03:30Z",
       "side": 1,
       "message": "I would definitely test that this works with package names such as \"some/pkg/${platform\u003dother_platform}\"; This means, to CIPD \"install this package if platform\u003dother_platform, otherwise ignore this package entirely\"",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6cde50_c01946bd",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T01:26:50Z",
+      "side": 1,
+      "message": "Tested it locally with ${platform\u003dother_platform}. It works. This is about cipd binary behavior. Not in the scope of unit tests. Also we aren\u0027t able to test it in unit tests since the cmd is a fakecmd.\n\nWe may need to consider adding some integration tests later.",
+      "parentUuid": "d9e00bd6_c8edcc1a",
       "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
