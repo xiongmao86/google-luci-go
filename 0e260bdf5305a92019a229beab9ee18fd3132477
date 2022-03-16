@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e11647f_fb66877f",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-16T21:35:02Z",
+      "side": 1,
+      "message": "make it private for now unless it is needed outside of this package.",
+      "range": {
+        "startLine": 163,
+        "startChar": 6,
+        "endLine": 163,
+        "endChar": 33
+      },
+      "revId": "0e260bdf5305a92019a229beab9ee18fd3132477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b226d6a6_ec0c49e6",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-16T21:35:02Z",
+      "side": 1,
+      "message": "Consider make it a dedicated type so that we can prevent misuse and add helper function to it.\n\n```\ntype CLPatchset string\n\nfunc MakeCLPatchset(clid common.CLID, patchset int32) CLPatchset {\n  return CLPatchset(fmt.Sprintf(\"%02x/%016x/%08x\", CLPatchComboEncodingVersion, cl, patchsetNumber))\n}\n\nfunc (CLPatchset) Parse() (common.CLID, int32, err) {\n  // ....\n}\n```",
+      "range": {
+        "startLine": 171,
+        "startChar": 5,
+        "endLine": 171,
+        "endChar": 17
+      },
+      "revId": "0e260bdf5305a92019a229beab9ee18fd3132477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
