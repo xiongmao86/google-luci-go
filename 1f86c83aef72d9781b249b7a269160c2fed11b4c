@@ -16,6 +16,29 @@
       "message": "I think it\u0027s worth writing a roundtrip test.",
       "revId": "1f86c83aef72d9781b249b7a269160c2fed11b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d22a5e91_00576a2c",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-16T22:41:42Z",
+      "side": 1,
+      "message": "clPatchset",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 18
+      },
+      "revId": "1f86c83aef72d9781b249b7a269160c2fed11b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
