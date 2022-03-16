@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db500a85_6025a46f",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T18:53:17Z",
+      "side": 1,
+      "message": "cannot directly use pkgs.Cipd as it\u0027s a variant type in `oneof` field.",
+      "parentUuid": "47625e58_de4d2cd6",
+      "range": {
+        "startLine": 72,
+        "startChar": 23,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "ca2dead36b53ac55b9218bd4cf9b21fa82907506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5659bffa_968ae87c",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-16T04:13:01Z",
       "side": 1,
       "message": "nit: fix import grouping",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "ca2dead36b53ac55b9218bd4cf9b21fa82907506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046adc34_0bed283b",
+        "filename": "buildbucket/cmd/bbagent/cipd_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T18:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5659bffa_968ae87c",
       "range": {
         "startLine": 27,
         "startChar": 0,
