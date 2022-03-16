@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ccfddb4_b899c4d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T21:01:10Z",
+      "side": 1,
+      "message": "yep, it had issues previously. It works now in the new version.",
+      "parentUuid": "755e4a3c_c09d6c95",
+      "revId": "935de8324d504c8430c12445c204e75dd74ac104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8abcf9a5_94ce18d8",
@@ -49,6 +67,30 @@
       "writtenOn": "2022-03-10T04:36:27Z",
       "side": 1,
       "message": "buildsCh.C \u003c- \u0026bbpb.Build{\n  Id:    input.Build.Id,\n  Infra: \u0026bbpb.BuildInfra{\n    Buildbucket: \u0026bbpb.BuildInfra_Buildbucket{\n      Agent: \u0026bbpb.BuildInfra_Buildbucket_Agent{\n        Output: \u0026bbpb.BuildInfra_Buildbucket_Agent_Output{\n          Status: bbpb.Status_STARTED,\n        },\n      },\n    },\n  },\n}\n\nWe don\u0027t need to update the full build.",
+      "range": {
+        "startLine": 324,
+        "startChar": 3,
+        "endLine": 324,
+        "endChar": 28
+      },
+      "revId": "935de8324d504c8430c12445c204e75dd74ac104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee767858_3b32d0aa",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T21:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8abcf9a5_94ce18d8",
       "range": {
         "startLine": 324,
         "startChar": 3,
@@ -76,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7474656c_f482928f",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T21:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e953da21_72650195",
+      "revId": "935de8324d504c8430c12445c204e75dd74ac104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e126018d_ab7fa373",
@@ -89,6 +149,30 @@
       "writtenOn": "2022-03-10T04:36:27Z",
       "side": 1,
       "message": "We should close the buildCh and exit. Like L266.",
+      "range": {
+        "startLine": 334,
+        "startChar": 4,
+        "endLine": 337,
+        "endChar": 49
+      },
+      "revId": "935de8324d504c8430c12445c204e75dd74ac104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6038ee2f_5fd6fa0d",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-16T21:01:10Z",
+      "side": 1,
+      "message": "Done. no longer using buildCh now.",
+      "parentUuid": "e126018d_ab7fa373",
       "range": {
         "startLine": 334,
         "startChar": 4,
