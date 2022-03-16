@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf2a111_bfeda2f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-16T18:55:52Z",
+      "side": 1,
+      "message": "lgtm for now (and yes we definitely need integration tests for this)",
+      "revId": "d2fd6c43d3dd4ab995714e72b71811315a476f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
