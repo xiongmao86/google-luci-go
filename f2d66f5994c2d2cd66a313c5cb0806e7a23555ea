@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d237684_1321c945",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-16T22:40:57Z",
+      "side": 1,
+      "message": "This approach doesn\u0027t sounds very efficient because it loads allWatchingRuns one by one. Why not performing a batch load of all runs and apply run.IsEnded (purely in memory) one by one?\n\nI guess you may hit a cyclical import problem so I\u0027d recommend put all cancel related logic into a new `cancel` subpackage under `tryjob` package.",
+      "revId": "f2d66f5994c2d2cd66a313c5cb0806e7a23555ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
