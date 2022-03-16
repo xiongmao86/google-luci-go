@@ -88,9 +88,15 @@ func (r *batchRun) Run(a subcommands.Application, args []string, env subcommands
 		return r.done(ctx, errors.Annotate(err, "failed to parse BatchRequest from stdin").Err())
 	}
 
-	if r.scheduleBuildToken != "" {
+	// Do not attach the buildbucket token if it's empty or the build is a led build.
+	// Because led build is not a real Buildbucket build so they should not be
+	// any builds's parent, even for the builds that are scheduled in it.
+	if r.scheduleBuildToken != "" && r.scheduleBuildToken != buildbucket.DummyBuildbucketToken {
 		ctx = metadata.NewOutgoingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, r.scheduleBuildToken))
 	}
+
+	// For led build, also clear out the canOutliveParent fields.
+	updateRequest(req, r.scheduleBuildToken)
 
 	res, err := sendBatchReq(ctx, req, r.buildsClient)
 	if err != nil {
@@ -152,4 +158,17 @@ func sendBatchReq(ctx context.Context, req *pb.BatchRequest, buildsClient pb.Bui
 	})
 
 	return res, globalErr
+}
+
+func updateRequest(req *pb.BatchRequest, tok string) {
+	if tok == buildbucket.DummyBuildbucketToken {
+		for _, r := range req.Requests {
+			switch r.Request.(type) {
+			case *pb.BatchRequest_Request_ScheduleBuild:
+				r.GetScheduleBuild().CanOutliveParent = pb.Trinary_UNSET
+			default:
+				continue
+			}
+		}
+	}
 }
