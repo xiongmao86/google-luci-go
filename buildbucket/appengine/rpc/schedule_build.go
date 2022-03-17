@@ -973,10 +973,9 @@ func setTimeouts(req *pb.ScheduleBuildRequest, cfg *pb.Builder, build *pb.Build)
 // determined at creation time.
 func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest, ancestors []int64, cfg *pb.Builder, globalCfg *pb.SettingsCfg) (b *pb.Build) {
 	b = &pb.Build{
-		Builder:          req.Builder,
-		Critical:         cfg.GetCritical(),
-		WaitForCapacity:  cfg.GetWaitForCapacity() == pb.Trinary_YES,
-		CanOutliveParent: req.GetCanOutliveParent() == pb.Trinary_YES,
+		Builder:         req.Builder,
+		Critical:        cfg.GetCritical(),
+		WaitForCapacity: cfg.GetWaitForCapacity() == pb.Trinary_YES,
 	}
 
 	if req.Critical != pb.Trinary_UNSET {
@@ -985,6 +984,7 @@ func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest,
 
 	if len(ancestors) > 0 {
 		b.AncestorIds = ancestors
+		b.CanOutliveParent = req.GetCanOutliveParent() != pb.Trinary_NO
 	}
 
 	setExecutable(req, cfg, b)
