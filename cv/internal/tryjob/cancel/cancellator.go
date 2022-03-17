@@ -75,10 +75,41 @@ func (c *Cancellator) RegisterBackend(b cancellatorBackend) {
 }
 
 func (c *Cancellator) handleTask(ctx context.Context, task *tryjob.CancelStaleTryjobsTask) error {
-	// TODO(crbug/1301244): Implement.
-	// Should get the tryjobs to cancel, and if unwatched cancel them using the
-	// appropriate backend, also save the new status to datastore.
-	return nil
+	switch {
+	case task.PreviousMinEquivPatchset == task.CurrentMinEquivPatchset:
+		// Expect reuse.
+		return nil
+	case task.PreviousMinEquivPatchset > task.CurrentMinEquivPatchset:
+		panic(fmt.Errorf("patchset numbers expected to increase monotonically"))
+	}
+	atOrAfter := tryjob.MakeCLPatchset(common.CLID(task.GetClid()), int32(task.GetPreviousMinEquivPatchset()))
+	before := tryjob.MakeCLPatchset(common.CLID(task.GetClid()), int32(task.GetCurrentMinEquivPatchset()))
+	q := datastore.NewQuery(tryjob.TryjobKind).Gte("CLPatchsets", atOrAfter).Lt("CLPatchsets", before)
+	// The task should be safe to re-run even if it makes partial progress.
+	// If the cancellation succeeded but the entity was not successfully
+	// updated, on the next run the cancellation should be a no-op and the
+	// entity update will be tried again.
+	// Any tryjobs that are successfully cancelled and their entities updated
+	// will not appear en subsequent runs of the query, ensuring progress.
+	return datastore.Run(ctx, q, func(tj *tryjob.Tryjob) error {
+		switch ended, err := c.AllWatchingRunsEnded(ctx, tj); {
+		case err != nil:
+			return err
+		case !ended:
+		case ended:
+			be, err := c.backendFor(tj)
+			if err != nil {
+				return err
+			}
+			err = be.CancelTryjob(ctx, tj)
+			if err != nil {
+				return err
+			}
+			tj.Status = tryjob.Status_CANCELLED
+			return datastore.Put(ctx, tj)
+		}
+		return nil
+	})
 }
 
 // cancellatorBackend is implemented by tryjobs backends, e.g. buildbucket.
@@ -110,4 +141,17 @@ func (c *Cancellator) AllWatchingRunsEnded(ctx context.Context, tryjob *tryjob.T
 		}
 	}
 	return true, nil
+}
+
+func (c *Cancellator) backendFor(t *tryjob.Tryjob) (cancellatorBackend, error) {
+	kind, err := t.ExternalID.Kind()
+	if err != nil {
+		return nil, err
+	}
+	c.rwmutex.RLock()
+	defer c.rwmutex.RUnlock()
+	if b, exists := c.backends[kind]; exists {
+		return b, nil
+	}
+	return nil, errors.Reason("%q backend is not supported", kind).Err()
 }
