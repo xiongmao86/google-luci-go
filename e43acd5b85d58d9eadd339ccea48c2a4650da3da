@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf57570_b3cbe3c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-17T21:58:48Z",
+      "side": 1,
+      "message": "LGTM, but left a question.",
+      "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d84558e_db088516",
+        "filename": "deploy/api/rpcpb/actuations.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-17T21:58:48Z",
+      "side": 1,
+      "message": "I can\u0027t think of a security point to ensure that an actuation attempt can only be ended by the creator, who called BeginActuation. i.e., BeginActuation doesn\u0027t need to return a token to be attached to EndActuation request.\n\nI would imagine no, but am just double checking.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
