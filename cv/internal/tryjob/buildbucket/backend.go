@@ -93,7 +93,28 @@ func (b *Backend) Update(ctx context.Context, saved *tryjob.Tryjob) (tryjob.Stat
 //
 // It does not error out if the tryjob is already cancelled.
 func (b *Backend) CancelTryjob(ctx context.Context, tj *tryjob.Tryjob) error {
-	return errors.Reason("Not implemented").Err()
+	host, buildID, err := tj.ExternalID.ParseBuildbucketID()
+	if err != nil {
+		return err
+	}
+
+	bbClient, err := newClient(ctx, host, tj.LUCIProject())
+	if err != nil {
+		return err
+	}
+
+	build, err := bbClient.CancelBuild(ctx, &bbpb.CancelBuildRequest{
+		Id: buildID,
+	})
+	if err != nil {
+		return err
+	}
+	switch build.Status {
+	case bbpb.Status_STARTED, bbpb.Status_SCHEDULED:
+		return errors.Reason("expected build to be in a final status after cancellation call, instead it was %s", build.Status.String()).Err()
+	default:
+		return nil
+	}
 }
 
 func toTryjobStatusAndResult(ctx context.Context, b *bbpb.Build) (tryjob.Status, *tryjob.Result, error) {
