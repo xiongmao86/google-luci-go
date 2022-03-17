@@ -63,6 +63,30 @@
       },
       "revId": "9166614026eeb3d2800d25a137b02f05de0e16ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec13e33_36449129",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-17T05:37:24Z",
+      "side": 1,
+      "message": "Well... keep in mind that this state is also temporary; We could also just wait for the recipes to roll all the way and then re-release the server, right?",
+      "parentUuid": "0bfc6f36_089845a9",
+      "range": {
+        "startLine": 987,
+        "startChar": 2,
+        "endLine": 987,
+        "endChar": 65
+      },
+      "revId": "9166614026eeb3d2800d25a137b02f05de0e16ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
