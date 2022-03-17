@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57cbd111_5955b328",
+        "filename": "milo/buildsource/buildbucket/pubsub_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-17T22:50:07Z",
+      "side": 1,
+      "message": "Would `now + entityUpdateIntervalInS` guarantee that it is in the next bucket? Why do we need the \"-now%entityUpdateIntervalInS\" part?\n\nIs that because of the part \"start of the next time bucket\"? If so, I would suggest changing the name to `sleepUntilStartOfNextTimeBucket`to make it clearer",
+      "range": {
+        "startLine": 307,
+        "startChar": 33,
+        "endLine": 307,
+        "endChar": 60
+      },
+      "revId": "427b90fa45303eb46bee033d3728cbbe7397985a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
