@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de8bb383_fd411da8",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-17T19:52:27Z",
+      "side": 1,
+      "message": "I think we should move the check for \"CQD \u003d\u003d ok \u0026\u0026 CV !\u003d ok.\" here.\nWe also need to ensure that the signal is from GerritCQVerifier, though.\n\nWDYT of adding a new field, \"attmpted_verifier\" into the payload? It will ensure that this comparison logic compares the evaluation results of GerritCQVerifier only. If it sg, I can write that CL.",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 50
+      },
+      "revId": "277c2935b0179f1e4a9a395f44b13820ba0ed63b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5d21167_cf91dd38",
         "filename": "cv/internal/run/impl/handler/verification_completed.go",
         "patchSetId": 3
