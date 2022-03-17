@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33cc7770_f946ff25",
+        "filename": "cv/internal/tryjob/cancel/cancellator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-17T23:17:22Z",
+      "side": 1,
+      "message": "Please add a doc string",
+      "revId": "c303eab01ff66aa5edae7681076bcd061b0cd507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e120c112_500700f3",
+        "filename": "cv/internal/tryjob/cancel/cancellator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-17T23:17:22Z",
+      "side": 1,
+      "message": "I think most likely it doesn\u0027t need to be exported.",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 23
+      },
+      "revId": "c303eab01ff66aa5edae7681076bcd061b0cd507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7e6df0_651eb99b",
+        "filename": "cv/internal/tryjob/cancel/cancellator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-17T23:17:22Z",
+      "side": 1,
+      "message": "errors.Annotate(errs[i], \"failed to load run %s\", tryjob.AllWatchingRuns()[i])\n\nYou might want to save the result of tryjob.AllWatchingRuns()",
+      "range": {
+        "startLine": 107,
+        "startChar": 17,
+        "endLine": 107,
+        "endChar": 24
+      },
+      "revId": "c303eab01ff66aa5edae7681076bcd061b0cd507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
