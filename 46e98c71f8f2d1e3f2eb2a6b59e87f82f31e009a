@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2afdc5a_5c45876e",
+        "filename": "deploy/api/rpcpb/actuations.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-17T20:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e430d76d_ca38d093",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "46e98c71f8f2d1e3f2eb2a6b59e87f82f31e009a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b34d5c5d_ee4f2629",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-17T20:00:53Z",
       "side": 1,
       "message": "Wouldnt it make it more sense to rename it to {End,Finish,Complete}ActuationAttempt, if the life of an attempt starts from the above call and ends at this call from luci-deploy service\u0027s point of view?",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "46e98c71f8f2d1e3f2eb2a6b59e87f82f31e009a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef9d517_4fd24234",
+        "filename": "deploy/api/rpcpb/actuations.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-17T20:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b34d5c5d_ee4f2629",
       "range": {
         "startLine": 47,
         "startChar": 6,
