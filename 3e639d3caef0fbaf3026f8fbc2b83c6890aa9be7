@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "568cd4e1_ce6db0f7",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-17T01:12:37Z",
+      "side": 1,
+      "message": "We can\u0027t use AsProject because this is indeed happening outside of the context of any LUCI project.\n\nAdded vadim as a reviewer for his opinion on this.",
+      "parentUuid": "a981f61b_ace625a4",
+      "range": {
+        "startLine": 60,
+        "startChar": 60,
+        "endLine": 60,
+        "endChar": 71
+      },
+      "revId": "3e639d3caef0fbaf3026f8fbc2b83c6890aa9be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92d9ca19_c3ab928e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-16T22:58:45Z",
       "side": 1,
       "message": "Is it an RPC call? Do you know how long it will take (i.e. does it make sense to do them in parallel) and do we bombard the auth service with too many requests?",
+      "range": {
+        "startLine": 102,
+        "startChar": 23,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "3e639d3caef0fbaf3026f8fbc2b83c6890aa9be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf7177ac_47eb4373",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-17T01:12:37Z",
+      "side": 1,
+      "message": "No, this is a check against local auth DB.",
+      "parentUuid": "92d9ca19_c3ab928e",
       "range": {
         "startLine": 102,
         "startChar": 23,
