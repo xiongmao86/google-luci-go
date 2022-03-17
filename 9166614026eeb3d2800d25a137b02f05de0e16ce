@@ -87,6 +87,30 @@
       },
       "revId": "9166614026eeb3d2800d25a137b02f05de0e16ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7bd8cb_73855a0f",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-17T19:27:00Z",
+      "side": 1,
+      "message": "I think the change of bb CLI and recipes are blocking each other:\n1. if roll bb then reland recipes, release builds can break, because children was wrongly marked as cannot outlive parent.\n2. if reland recipes then roll bb, recipes roll cannot pass, because server forbid ScheduleBuildRequests with CanOutliveParent set but w/ buildbucket token\n\nThis change is to unblock 1.\n\nBonus point, If server accepts unset/nil CanOutliveParent and treat them the same as YES, I could potentially make the recipe change less intrusive (like https://chromium-review.googlesource.com/c/infra/luci/recipes-py/+/3533107/2) so the downstream rolls can be trivial.",
+      "parentUuid": "bec13e33_36449129",
+      "range": {
+        "startLine": 987,
+        "startChar": 2,
+        "endLine": 987,
+        "endChar": 65
+      },
+      "revId": "9166614026eeb3d2800d25a137b02f05de0e16ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
