@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "878decd6_22e0aa58",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-17T01:34:28Z",
+      "side": 1,
+      "message": "Yes, we discussed this use case. In this case the RPC is \"internal\" indeed and has special configuration to make it work: https://chromium.googlesource.com/infra/luci/luci-py/+/9e6aa0a3e8c04d50c957e732b87625acc169eef1",
+      "parentUuid": "568cd4e1_ce6db0f7",
+      "range": {
+        "startLine": 60,
+        "startChar": 60,
+        "endLine": 60,
+        "endChar": 71
+      },
+      "revId": "3e639d3caef0fbaf3026f8fbc2b83c6890aa9be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92d9ca19_c3ab928e",
