@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package tryjob
+package cancel
 
 import (
 	"context"
@@ -22,9 +22,13 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/run"
+	"go.chromium.org/luci/cv/internal/tryjob"
 )
 
 const CancelStaleTaskClass = "cancel-stale-tryjobs"
@@ -44,11 +48,11 @@ func NewCancellator(tqd *tq.Dispatcher) *Cancellator {
 	}
 	c.tqd.RegisterTaskClass(tq.TaskClass{
 		ID:        CancelStaleTaskClass,
-		Prototype: &CancelStaleTryjobsTask{},
+		Prototype: &tryjob.CancelStaleTryjobsTask{},
 		Queue:     "cancel-stale-tryjobs",
 		Kind:      tq.Transactional,
 		Handler: func(ctx context.Context, payload proto.Message) error {
-			return common.TQifyError(ctx, c.handleTask(ctx, payload.(*CancelStaleTryjobsTask)))
+			return common.TQifyError(ctx, c.handleTask(ctx, payload.(*tryjob.CancelStaleTryjobsTask)))
 		},
 	})
 	return c
@@ -70,7 +74,7 @@ func (c *Cancellator) RegisterBackend(b cancellatorBackend) {
 	c.backends[kind] = b
 }
 
-func (c *Cancellator) handleTask(ctx context.Context, task *CancelStaleTryjobsTask) error {
+func (c *Cancellator) handleTask(ctx context.Context, task *tryjob.CancelStaleTryjobsTask) error {
 	// TODO(crbug/1301244): Implement.
 	// Should get the tryjobs to cancel, and if unwatched cancel them using the
 	// appropriate backend, also save the new status to datastore.
@@ -88,5 +92,22 @@ type cancellatorBackend interface {
 	//
 	// MUST not modify the given Tryjob object.
 	// If the tryjob was already cancelled, it should not return an error.
-	CancelTryjob(ctx context.Context, tj *Tryjob) error
+	CancelTryjob(ctx context.Context, tj *tryjob.Tryjob) error
+}
+
+// AllWatchingRunsEnded checks if all of the runs that are watching the given
+// tryjob have ended.
+func (c *Cancellator) AllWatchingRunsEnded(ctx context.Context, tryjob *tryjob.Tryjob) (bool, error) {
+	runs, errs := run.LoadRunsFromIDs(tryjob.AllWatchingRuns()...).Do(ctx)
+	for i, r := range runs {
+		switch {
+		case errs[i] == datastore.ErrNoSuchEntity:
+			return false, errors.Annotate(errs[i], "Tryjob is associated with a non-existent Run").Err()
+		case errs[i] != nil:
+			return false, errs[i]
+		case !run.IsEnded(r.Status):
+			return false, nil
+		}
+	}
+	return true, nil
 }
