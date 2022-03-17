@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960cb7b2_4b7e65af",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-17T20:56:40Z",
+      "side": 1,
+      "message": "Please add\n\n```\n// ... for details.\n//\n// Sorted and Indexed.\n```",
+      "range": {
+        "startLine": 110,
+        "startChar": 37,
+        "endLine": 110,
+        "endChar": 38
+      },
+      "revId": "4d35683b24371b75c5f3fda0d48796638dc0d695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df92b6b4_231348fd",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-17T20:56:40Z",
+      "side": 1,
+      "message": "Thanks for the explanation. But I still think we should do the length check right away. Because if user provide a malformed clpatchset (e.g. \u0027abc/def\u0027, your code will reutrn unsupported version while instead we should return malformed clpatchset because we are expecting 3 segments instead of 2.",
+      "range": {
+        "startLine": 187,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 70
+      },
+      "revId": "4d35683b24371b75c5f3fda0d48796638dc0d695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
