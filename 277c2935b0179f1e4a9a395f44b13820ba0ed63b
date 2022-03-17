@@ -22,6 +22,30 @@
       },
       "revId": "277c2935b0179f1e4a9a395f44b13820ba0ed63b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ee84c6_01b72ba7",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-17T19:51:00Z",
+      "side": 1,
+      "message": "This technically shouldn\u0027t happen because GerritCQAbilityVerifier is the first one to run[1]. Although CQlinter runs before GerritCQAbilityVerifier, but CQLinter will never fail because this functionality has been moved to LUCI CV already. CL will be rejected before run creation for any error cqliner may catch.\n\n\n[1]: https://chrome-internal.googlesource.com/infra/infra_internal/+/407be1b984e991fe49f6ac858a23cb7e07adcc04/infra_internal/services/cq/verification/factory.py#38",
+      "parentUuid": "d5d21167_cf91dd38",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 72
+      },
+      "revId": "277c2935b0179f1e4a9a395f44b13820ba0ed63b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
