@@ -72,7 +72,7 @@ func (e ExternalID) ParseBuildbucketID() (host string, build int64, err error) {
 
 // URL returns the Buildbucket URL of the Tryjob.
 func (e ExternalID) URL() (string, error) {
-	switch kind, err := e.kind(); {
+	switch kind, err := e.Kind(); {
 	case err != nil:
 		return "", err
 	case kind == "buildbucket":
@@ -95,7 +95,9 @@ func (e ExternalID) MustURL() string {
 	return ret
 }
 
-func (e ExternalID) kind() (string, error) {
+// Kind identifies the backend that corresponds to the tryjob this ExternalID
+// applies to.
+func (e ExternalID) Kind() (string, error) {
 	s := string(e)
 	idx := strings.IndexRune(s, '/')
 	if idx <= 0 {
