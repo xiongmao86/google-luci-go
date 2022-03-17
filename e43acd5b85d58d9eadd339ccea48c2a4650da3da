@@ -39,6 +39,30 @@
       },
       "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61bfd695_4f86cfd4",
+        "filename": "deploy/api/rpcpb/actuations.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-17T22:11:53Z",
+      "side": 1,
+      "message": "I don\u0027t think it is necessary. Actuators are highly trusted currently (they deploy production stuff, including LUCI Deploy backend itself).",
+      "parentUuid": "8d84558e_db088516",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
