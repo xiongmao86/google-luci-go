@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6953ba_8949dc86",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-17T20:32:22Z",
+      "side": 1,
+      "message": "ah, ok. If GerritCQAbilityVerifier is the first verifier always after the linter, then you are right. We can assume that `verifier !\u003d \"gerrit_cq_...\"` is an indication of GerritCQVerifier success.",
+      "parentUuid": "f069bea9_2551f0e9",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 50
+      },
+      "revId": "277c2935b0179f1e4a9a395f44b13820ba0ed63b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5d21167_cf91dd38",
