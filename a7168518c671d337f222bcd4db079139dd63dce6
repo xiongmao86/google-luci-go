@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "268d7592_b98a23f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-17T19:00:51Z",
+      "side": 1,
+      "message": "yep. that\u0027s the most important change of this CL.",
+      "parentUuid": "df8d2db6_d20a60ab",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dad01122_a198be40",
@@ -96,6 +120,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edf69129_4c7a55a6",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-17T19:00:51Z",
+      "side": 1,
+      "message": "I want handle every combination of cq decision and cv decision. I agree that the code is not that readable but I\u0027m less concerned because they will be deleted soon. But I can\u0027t think of anyway to accomplish what I\u0027m doing now with more readable code format. Do you have better idea?",
+      "parentUuid": "85a80ce9_742e5796",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 8
+      },
+      "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d293deaf_c9506a65",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-17T19:00:51Z",
+      "side": 1,
+      "message": "Soon (don\u0027t know when) I think we can no longer access field by directly accessing the property: go/go-opaque-proto-faq . That\u0027s why I use Getter if possible in my code to reduce the work in the future.",
+      "parentUuid": "dad01122_a198be40",
+      "range": {
+        "startLine": 96,
+        "startChar": 41,
+        "endLine": 96,
+        "endChar": 58
+      },
+      "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b93f53a8_43d302b6",
         "filename": "cv/internal/run/impl/handler/verification_completed.go",
         "patchSetId": 2
@@ -135,6 +207,54 @@
         "startChar": 18,
         "endLine": 102,
         "endChar": 85
+      },
+      "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c41e77_c7157f85",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-17T19:00:51Z",
+      "side": 1,
+      "message": "I just want to make sure this comparison code is working. Currently, I\u0027m not sure if the comparison code is working fine and it\u0027s really no diff or the comparison code isn\u0027t working (example: we have failed verifier name wrong. although I know it should be correct).",
+      "parentUuid": "130699c5_a44c7c1b",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 85
+      },
+      "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c8af6b_4e8ba1f0",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-17T19:00:51Z",
+      "side": 1,
+      "message": "oops.",
+      "parentUuid": "b93f53a8_43d302b6",
+      "range": {
+        "startLine": 102,
+        "startChar": 40,
+        "endLine": 102,
+        "endChar": 42
       },
       "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
