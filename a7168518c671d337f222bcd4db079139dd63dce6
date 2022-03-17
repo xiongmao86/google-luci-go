@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b354e4_5c928d6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-17T18:45:15Z",
+      "side": 1,
+      "message": "I think this is the only change necessary. Adding RunCLs in case there is a disagrement can be convenient, though.",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad01122_a198be40",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-17T18:45:15Z",
+      "side": 1,
+      "message": "L64 and L87 already assumes that Payload is not nil. Why not vr.Payload.FailedVerifier?",
+      "range": {
+        "startLine": 96,
+        "startChar": 41,
+        "endLine": 96,
+        "endChar": 58
+      },
+      "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a80ce9_742e5796",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-17T18:45:15Z",
+      "side": 1,
+      "message": "This switch statement makes this code less readable, but longer. What\u0027s the benefit?",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 8
+      },
+      "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b93f53a8_43d302b6",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-17T18:45:15Z",
+      "side": 1,
+      "message": "missing the parameter",
+      "range": {
+        "startLine": 102,
+        "startChar": 40,
+        "endLine": 102,
+        "endChar": 42
+      },
+      "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130699c5_a44c7c1b",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-17T18:45:15Z",
+      "side": 1,
+      "message": "This is unecessary. Is this to ensure that both acls.RunCreateChecker() and cqd.GerritVerifier are running? the check for run.CreateAllowedUnset is already ensuring the execution of acls.RunCreateChecker() and this function itself ensures that GerritVerifier was ran.",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 85
+      },
+      "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
