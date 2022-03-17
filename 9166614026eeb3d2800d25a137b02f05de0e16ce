@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "9166614026eeb3d2800d25a137b02f05de0e16ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6fcb892_88cb721d",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-17T04:22:15Z",
+      "side": 1,
+      "message": "I\u0027m wondering under which situation a build\u0027s CanOutliveParent should be true even if it\u0027s scheduleReq doesn\u0027t say so? I thought the req for creating this child build will always explicitly set CanOutliveParent field.",
+      "range": {
+        "startLine": 987,
+        "startChar": 2,
+        "endLine": 987,
+        "endChar": 65
+      },
+      "revId": "9166614026eeb3d2800d25a137b02f05de0e16ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
