@@ -33,12 +33,17 @@ import (
 	"go.chromium.org/luci/milo/frontend/ui"
 )
 
-// Keep the builders in cache for 10 mins to speed up repeated page loads and
-// reduce stress on buildbucket side.
-// But this also means newly added/removed builders would take 10 mins to
-// propagate.
-// Cache duration can be adjusted if needed.
-const CACHE_DURATION = 10 * time.Minute
+const (
+	// Keep the builders in cache for 10 mins to speed up repeated page loads and
+	// reduce stress on buildbucket side.
+	// But this also means newly added/removed builders would take 10 mins to
+	// propagate.
+	// Cache duration can be adjusted if needed.
+	CacheDuration = 10 * time.Minute
+
+	// Refresh the builders cache if the cache TTL falls below this threshold.
+	CacheRefreshThreshold = CacheDuration - time.Minute
+)
 
 var buildbucketBuildersCache = layered.Cache{
 	ProcessLRUCache: caching.RegisterLRUCache(64),
@@ -53,7 +58,7 @@ var buildbucketBuildersCache = layered.Cache{
 
 // getBuilders returns all cached buildbucket builders. If the cache expired,
 // refresh it with Milo's credential.
-func getBuilders(c context.Context, host string) ([]*buildbucketpb.BuilderID, error) {
+func getBuilders(c context.Context, host string, opt ...layered.Option) ([]*buildbucketpb.BuilderID, error) {
 	builders, err := buildbucketBuildersCache.GetOrCreate(c, host, func() (v interface{}, exp time.Duration, err error) {
 		start := time.Now()
 
@@ -83,8 +88,8 @@ func getBuilders(c context.Context, host string) ([]*buildbucketpb.BuilderID, er
 
 		logging.Infof(c, "listing all builders from buildbucket took %v", time.Since(start))
 
-		return bids, CACHE_DURATION, nil
-	})
+		return bids, CacheDuration, nil
+	}, opt...)
 	if err != nil {
 		return nil, err
 	}
@@ -112,6 +117,18 @@ func filterVisibleBuilders(c context.Context, builders []*buildbucketpb.BuilderI
 	}
 
 	return filteredBuilders, nil
+}
+
+// UpdateBuilders updates the builders cache if the cache TTL falls below
+// CACHE_REFRESH_THRESHOLD.
+func UpdateBuilders(c context.Context) error {
+	bucketSettings := common.GetSettings(c).GetBuildbucket()
+	host := bucketSettings.GetHost()
+	if host == "" {
+		return errors.New("buildbucket host is missing in config")
+	}
+	_, err := getBuilders(c, host, layered.WithMinTTL(CacheRefreshThreshold))
+	return err
 }
 
 // CIService returns a *ui.CIService containing all known buckets and builders.
