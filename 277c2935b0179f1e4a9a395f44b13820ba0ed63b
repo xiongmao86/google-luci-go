@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f069bea9_2551f0e9",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-17T20:07:34Z",
+      "side": 1,
+      "message": "\u003e I think we should move the check for \"CQD \u003d\u003d ok \u0026\u0026 CV !\u003d ok.\" here.\n\ngood catch!!! you are absolutely right. This patchset is also buggy. PTAL the latest one.\n\n\u003e WDYT of adding a new field, \"attmpted_verifier\" into the payload? It will ensure that this comparison logic compares the evaluation results of GerritCQVerifier only. If it sg, I can write that CL.\n\nI\u0027m not sure if I follow this suggestion. Even if CQDaemon fails due to other verifiers (e.g. tryjob), it\u0027s an indication that the Run pass GerritCQAbilityVerifier because GerritCQAbilityVerifier technically the first to run (though in verifier definition, cqlinter runs before GerritCQAbilityVerifier but it is basically a no-op, so we don\u0027t need to worry about that).",
+      "parentUuid": "de8bb383_fd411da8",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 50
+      },
+      "revId": "277c2935b0179f1e4a9a395f44b13820ba0ed63b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5d21167_cf91dd38",
         "filename": "cv/internal/run/impl/handler/verification_completed.go",
         "patchSetId": 3
