@@ -93,13 +93,17 @@ func (impl *Impl) OnCQDVerificationCompleted(ctx context.Context, rs *state.RunS
 			return nil, err
 		}
 		rs.LogInfo(ctx, logEntryCQDVerificationFailed, meta.message)
-		if vr.Payload.FailedVerifier == "gerrit_cq_ability" {
-			switch rs.CreationAllowed {
-			case run.CreationAllowedYes:
-				logging.Infof(ctx, "crbug/1268574 - %d: CV allowed creation but CQ didn't", rs.ID)
-			case run.CreationAllowedUnset:
-				logging.Infof(ctx, "crbug/1268574 - %d: CreationAllowed was unset.", rs.ID)
-			}
+		switch cqCreationAllowed := vr.Payload.GetFailedVerifier() != "gerrit_cq_ability"; {
+		case rs.CreationAllowed == run.CreationAllowedYes && cqCreationAllowed:
+			logging.Debugf(ctx, "crbug/1268574 - %s: Both CV and CQDaemon allowed run creation", rs.ID)
+		case rs.CreationAllowed == run.CreationAllowedYes && !cqCreationAllowed:
+			logging.Warningf(ctx, "crbug/1268574 - %s: CV allowed creation but CQ didn't. Triggering time: %s all CLs: %v", rs.ID, rs.CreateTime, rs.CLs)
+		case rs.CreationAllowed == run.CreationAllowedNo && !cqCreationAllowed:
+			logging.Debugf(ctx, "crbug/1268574 - %s: Both CV and CQDaemon denied run creation", rs.ID)
+		case rs.CreationAllowed == run.CreationAllowedNo && cqCreationAllowed:
+			logging.Warningf(ctx, "crbug/1268574 - %s: CV denied creation but CQ allowed. Triggering time: %s. All CLs: %v", rs.ID, rs.CreateTime, rs.CLs)
+		case rs.CreationAllowed == run.CreationAllowedUnset:
+			logging.Warningf(ctx, "crbug/1268574 - %s: CreationAllowed was unset.", rs.ID)
 		}
 		se := impl.endRun(ctx, rs, run.Status_FAILED)
 		return &Result{State: rs, SideEffectFn: se}, nil
