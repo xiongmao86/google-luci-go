@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7afa7a_7a7ef6ce",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-17T01:32:17Z",
+      "side": 0,
+      "message": "oh wow, I didn\u0027t know or forgot that it was used here. It caches stuff in local memory (followed by Redis). The list of builders is potentially hugh. There was a danger to OOM (O(builder) x O(users) of memory). It should be better now...",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "b54179d12be26a3ff1887a4391a9d2fd966cdd77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

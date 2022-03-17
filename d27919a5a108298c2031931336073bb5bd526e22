@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9bf3a8_b9a43022",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-17T01:32:17Z",
+      "side": 1,
+      "message": "Please rename to getAllBuilders or something to make sure it is not called by anything else.",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "d27919a5a108298c2031931336073bb5bd526e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759e3f30_eda6226f",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-17T01:32:17Z",
+      "side": 1,
+      "message": "This can potentially blow up if Redis is down (each new Milo instance would make a request to Buildbucket, potentially causing a lot of requests in a short time). Redis is allowed to be down. \n\nIf this happens, it may make sense to cache list of builders in datastore and update it via a cron job.\n\nBut IIUC, this is not a new situation, and buildbucket is OK with current load, so I guess it is ok to keep it as is... Just FYI.",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "revId": "d27919a5a108298c2031931336073bb5bd526e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdca192a_e6c2b0a0",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-17T01:32:17Z",
+      "side": 1,
+      "message": "nit: there is a LOT of internal builders, most builders will not be visible to most users (in particular to various crawling robots). It might be better for RAM usage to not preallocate len(builders) here.",
+      "range": {
+        "startLine": 98,
+        "startChar": 57,
+        "endLine": 98,
+        "endChar": 70
+      },
+      "revId": "d27919a5a108298c2031931336073bb5bd526e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e19a70_607a15e1",
+        "filename": "milo/buildsource/buildbucket/buckets.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-17T01:32:17Z",
+      "side": 1,
+      "message": "while HasPermission is fast, it is still would be better to memoize the result of the computation (to reduce the check to one map lookup vs several lookups, as performed by HasPermission). This is important because some buckets have A LOT of builders in them.",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 73
+      },
+      "revId": "d27919a5a108298c2031931336073bb5bd526e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
