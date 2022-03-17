@@ -39,6 +39,30 @@
       },
       "revId": "9166614026eeb3d2800d25a137b02f05de0e16ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bfc6f36_089845a9",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-17T04:33:50Z",
+      "side": 1,
+      "message": "That\u0027s my expectation as well. But it\u0027s possible that a req for creating child doesn\u0027t set the value [example] and we should handle it.\n\nI think practically unsetting CanOutliveParent should be treated as CanOutliveParent\u003dpb.Trinary_YES. I feel rejecting it seems to strict.\n\n[example] for the bug  https://crbug.com/1307063, the release recipes haven\u0027t got updated so they don\u0027t set CanOutliveParent in their requests, but bb starts to send the request with buildbucket token. This should only happen during the deployment phase (we have several parts to deploy and their timelines don\u0027t match). \n\nWe could add a validation on CanOutliveParent must by present after the feature is stable.",
+      "parentUuid": "f6fcb892_88cb721d",
+      "range": {
+        "startLine": 987,
+        "startChar": 2,
+        "endLine": 987,
+        "endChar": 65
+      },
+      "revId": "9166614026eeb3d2800d25a137b02f05de0e16ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
