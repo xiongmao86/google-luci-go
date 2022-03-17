@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "005bc806_72462854",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-17T19:21:54Z",
+      "side": 1,
+      "message": "you are right. I was missing one case.\nThis is nit, but if I was making this change, I\u0027d do as follow.\n\n```\nif rs.CreationAllowed \u003d\u003d run.CreationAllowedUnset {\n    logging.Warningf(ctx, \"...\")\n} else {\n   cqAllowed :\u003d vr.Payload.GetFailedVerifier() !\u003d \u0027gerrit_cq_ability\u0027\n   cvAllowed :\u003d rs.CreationAllowed \u003d\u003d run.CreationAllowedYes\n   \n   switch {\n   case cvAllowed \u0026\u0026 cqAllowed:\n       ....\n   case cvAllowed \u0026\u0026 !cqAllowed:\n       ....\n   ...\n   }\n}\n```",
+      "parentUuid": "85a80ce9_742e5796",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 8
+      },
+      "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b93f53a8_43d302b6",
@@ -255,6 +279,30 @@
         "startChar": 40,
         "endLine": 102,
         "endChar": 42
+      },
+      "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d356a4d_9ae82fae",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-17T19:21:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "52c41e77_c7157f85",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 85
       },
       "revId": "a7168518c671d337f222bcd4db079139dd63dce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
