@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90672a4_6c9e2c9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-18T07:01:05Z",
+      "side": 1,
+      "message": "lgtm w/ extra comments",
+      "revId": "d1da0204088ac0d76cfd0ad10a0fed10e959a527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87974d6e_16cc5e7b",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-18T07:01:05Z",
+      "side": 1,
+      "message": "nit: agentOutput",
+      "range": {
+        "startLine": 364,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 12
+      },
+      "revId": "d1da0204088ac0d76cfd0ad10a0fed10e959a527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a221dee8_1e66cd35",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-18T07:01:05Z",
+      "side": 1,
+      "message": "This isn\u0027t quite right; Use https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20220318042135-e0e35a4e2227/cipd/client/cipd/platform#CurrentPlatform instead",
+      "range": {
+        "startLine": 367,
+        "startChar": 29,
+        "endLine": 367,
+        "endChar": 64
+      },
+      "revId": "d1da0204088ac0d76cfd0ad10a0fed10e959a527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c0ad24_5c3dadd8",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-18T07:01:05Z",
+      "side": 1,
+      "message": "nit: extra space before?",
+      "range": {
+        "startLine": 370,
+        "startChar": 25,
+        "endLine": 370,
+        "endChar": 32
+      },
+      "revId": "d1da0204088ac0d76cfd0ad10a0fed10e959a527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
