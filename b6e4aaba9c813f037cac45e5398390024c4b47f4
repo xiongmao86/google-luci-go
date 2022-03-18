@@ -39,6 +39,30 @@
       },
       "revId": "b6e4aaba9c813f037cac45e5398390024c4b47f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e3a201_411fda8c",
+        "filename": "deploy/api/modelpb/asset.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-18T00:48:23Z",
+      "side": 1,
+      "message": "None if this stuff is actually necessary, I picked some random selection or properties to maybe display them in the UI. Considering we do Python2 \u003d\u003e Python3|Go migrations, I figured showing `runtime` is useful. \n\nI don\u0027t think showing scaling type in UI is useful (?). We can add it later if it is.",
+      "parentUuid": "72c9e4ad_66c133f0",
+      "range": {
+        "startLine": 140,
+        "startChar": 14,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "b6e4aaba9c813f037cac45e5398390024c4b47f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
