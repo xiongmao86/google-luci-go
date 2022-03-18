@@ -300,9 +300,16 @@ func TestPubSub(t *testing.T) {
 	})
 }
 
+// sleepUntilStartOfNextTimeBucket puts the current goroutine to sleep until the
+// start of the next time bucket.
+func sleepUntilStartOfNextTimeBucket() {
+	now := time.Now().Unix()
+	nextTimeBucket := time.Unix(now-now%entityUpdateIntervalInS+entityUpdateIntervalInS, 0)
+	time.Sleep(time.Until(nextTimeBucket))
+}
+
 func TestShouldUpdateBuilderSummary(t *testing.T) {
-	// Skip due to https://crbug.com/1304383
-	SkipConvey("TestShouldUpdateBuilderSummary", t, func() {
+	Convey("TestShouldUpdateBuilderSummary", t, func() {
 		ctx := context.Background()
 
 		// Set up a test redis server.
@@ -326,6 +333,8 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 		}
 
 		Convey("Single call", func() {
+			sleepUntilStartOfNextTimeBucket()
+
 			start := time.Now()
 			shouldUpdate, err := shouldUpdateBuilderSummary(ctx, createBuildSummary("test-builder-id-1", buildbucketpb.Status_SUCCESS, start))
 			So(err, ShouldBeNil)
@@ -333,10 +342,13 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 
 			// If there's no recent updates, the call should return immediately.
 			// So builds from low traffic builders can be processed immediately.
-			So(time.Since(start), ShouldBeLessThan, 20*time.Millisecond)
+			So(time.Since(start), ShouldBeLessThan, time.Duration(entityUpdateIntervalInS/2)*time.Second)
 		})
 
 		Convey("Single call followed by multiple parallel calls", func() {
+			// Ensures all `shouldUpdateBuilderSummary` calls are in the same time bucket.
+			sleepUntilStartOfNextTimeBucket()
+
 			pivot := time.Now()
 
 			shouldUpdates := make([]bool, 4)
@@ -390,6 +402,9 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 
 		Convey("Single call followed by multiple parallel calls that are nanoseconds apart", func() {
 			// This test ensures that the timestamp percision is not lost.
+
+			// Ensures all `shouldUpdateBuilderSummary` calls are in the same time bucket.
+			sleepUntilStartOfNextTimeBucket()
 
 			pivot := time.Now()
 
@@ -451,7 +466,10 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 			So(err, ShouldBeNil)
 			shouldUpdates[0] = shouldUpdate
 
-			time.Sleep(time.Duration(entityUpdateIntervalInS * int64(time.Second)))
+			// Ensures the following `shouldUpdateBuilderSummary` calls are in a
+			// different time bucket.
+			sleepUntilStartOfNextTimeBucket()
+
 			err = parallel.FanOutIn(func(tasks chan<- func() error) {
 				tasks <- func() error {
 					createdAt := pivot.Add(5 * time.Millisecond)
