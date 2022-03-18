@@ -20,6 +20,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34f6ea79_d5d06841",
+        "filename": "deploy/api/modelpb/actuation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-18T00:26:21Z",
+      "side": 1,
+      "message": "no pending?",
+      "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4743514d_4e1fe692",
+        "filename": "deploy/api/modelpb/actuation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-18T00:26:21Z",
+      "side": 1,
+      "message": "does this need antistomp metadata (hash)?",
+      "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc2d120_eea5a349",
+        "filename": "deploy/api/modelpb/artifact.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-18T00:26:21Z",
+      "side": 1,
+      "message": "enum?",
+      "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5476d3_9d3b9ca1",
+        "filename": "deploy/api/modelpb/deployment.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-18T00:26:21Z",
+      "side": 1,
+      "message": "ref? or document that we always assume \"HEAD\" or \"main\" or something (but I\u0027d prefer to just put \"refs/heads/main\" in the deployment id)",
+      "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d84558e_db088516",
         "filename": "deploy/api/rpcpb/actuations.proto",
         "patchSetId": 6
