@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88a3747_27735ff8",
+        "filename": "deploy/api/modelpb/actuation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-18T00:41:53Z",
+      "side": 1,
+      "message": "No, there\u0027s no queue. As soon as BeginActuation is called, the actuation is executing.",
+      "parentUuid": "34f6ea79_d5d06841",
+      "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4743514d_4e1fe692",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-18T00:26:21Z",
       "side": 1,
       "message": "does this need antistomp metadata (hash)?",
+      "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63776150_0c3e9a9a",
+        "filename": "deploy/api/modelpb/actuation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-18T00:41:53Z",
+      "side": 1,
+      "message": "Probably. I decided to add it later when implementing anti-stomp protection.",
+      "parentUuid": "4743514d_4e1fe692",
       "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b869b54f_d3d3c06b",
+        "filename": "deploy/api/modelpb/artifact.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-18T00:41:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cc2d120_eea5a349",
+      "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f5476d3_9d3b9ca1",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-03-18T00:26:21Z",
       "side": 1,
       "message": "ref? or document that we always assume \"HEAD\" or \"main\" or something (but I\u0027d prefer to just put \"refs/heads/main\" in the deployment id)",
+      "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad0f40ec_864bf4dd",
+        "filename": "deploy/api/modelpb/deployment.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-18T00:41:53Z",
+      "side": 1,
+      "message": "I don\u0027t like adding complexity of supporting multiple branches, I don\u0027t think it will be needed. If it will, we\u0027ll add it then. Documented that the repo is at `HEAD`.",
+      "parentUuid": "5f5476d3_9d3b9ca1",
       "revId": "e43acd5b85d58d9eadd339ccea48c2a4650da3da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
