@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7efcf61_70275357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-18T00:28:06Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b6e4aaba9c813f037cac45e5398390024c4b47f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c9e4ad_66c133f0",
+        "filename": "deploy/api/modelpb/asset.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-18T00:28:06Z",
+      "side": 1,
+      "message": "need something about scaling types/values?",
+      "range": {
+        "startLine": 140,
+        "startChar": 14,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "b6e4aaba9c813f037cac45e5398390024c4b47f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
