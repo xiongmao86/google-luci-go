@@ -16,6 +16,29 @@
       "message": "Comparing to\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3532759\nThis CL also attempts to fix the single call test case.",
       "revId": "0183a6721b212bb3275ea268fa75d3d5084f2dfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ea382a_35ed57fa",
+        "filename": "milo/buildsource/buildbucket/pubsub_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-18T03:41:02Z",
+      "side": 1,
+      "message": "Does it mean we allow the call to return in more than a few seconds (not immediately)?",
+      "range": {
+        "startLine": 347,
+        "startChar": 43,
+        "endLine": 347,
+        "endChar": 113
+      },
+      "revId": "0183a6721b212bb3275ea268fa75d3d5084f2dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
