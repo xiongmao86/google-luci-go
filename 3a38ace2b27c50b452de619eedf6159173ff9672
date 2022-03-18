@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2a59cf_baf316e5",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-18T01:10:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "047d8ff2_d02ae4a8",
+      "revId": "3a38ace2b27c50b452de619eedf6159173ff9672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8f43747_b10bd233",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-03-17T04:49:01Z",
       "side": 1,
       "message": "nit: Failure in ... ?",
+      "range": {
+        "startLine": 373,
+        "startChar": 24,
+        "endLine": 373,
+        "endChar": 26
+      },
+      "revId": "3a38ace2b27c50b452de619eedf6159173ff9672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52074e1c_d7d160b9",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-18T01:10:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8f43747_b10bd233",
       "range": {
         "startLine": 373,
         "startChar": 24,
