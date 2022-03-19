@@ -16,6 +16,24 @@
       "message": "I just noticed that this test writes this file into the repo; this should be in a temp directory somewhere instead.",
       "revId": "7d4681fce9ef873efd099c3f69f233d71207614b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f93a7c_ae9e4c1a",
+        "filename": "buildbucket/cmd/bbagent/cipd_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-19T01:07:51Z",
+      "side": 1,
+      "message": "Yep, just noticed it as well while I was debugging. Will put it into a temp directory and clean it up after all unit tests done. Otherwise, it will remain on our local computers.",
+      "parentUuid": "91d57286_5d3d63e4",
+      "revId": "7d4681fce9ef873efd099c3f69f233d71207614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d933c9c_bbfd9889",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-19T01:07:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "239ac600_7b3982dd",
+      "revId": "db15716ea0170cfdaf64ec7573b7a8615d88dbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa41ff9a_5b8a8a03",
