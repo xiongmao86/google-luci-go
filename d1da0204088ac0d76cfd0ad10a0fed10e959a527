@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c9cf1cc_e04191ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-19T01:57:01Z",
+      "side": 1,
+      "message": "solve them in another cl - https://crrev.com/c/3538031\n",
+      "revId": "d1da0204088ac0d76cfd0ad10a0fed10e959a527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87974d6e_16cc5e7b",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-03-18T07:01:05Z",
       "side": 1,
       "message": "nit: agentOutput",
+      "range": {
+        "startLine": 364,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 12
+      },
+      "revId": "d1da0204088ac0d76cfd0ad10a0fed10e959a527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35bc9bd9_25b50e04",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-19T01:57:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87974d6e_16cc5e7b",
       "range": {
         "startLine": 364,
         "startChar": 2,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98823c0a_50f5fe44",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-19T01:57:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a221dee8_1e66cd35",
+      "range": {
+        "startLine": 367,
+        "startChar": 29,
+        "endLine": 367,
+        "endChar": 64
+      },
+      "revId": "d1da0204088ac0d76cfd0ad10a0fed10e959a527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39c0ad24_5c3dadd8",
@@ -77,6 +142,30 @@
       "writtenOn": "2022-03-18T07:01:05Z",
       "side": 1,
       "message": "nit: extra space before?",
+      "range": {
+        "startLine": 370,
+        "startChar": 25,
+        "endLine": 370,
+        "endChar": 32
+      },
+      "revId": "d1da0204088ac0d76cfd0ad10a0fed10e959a527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b2e4af_37c7e386",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-19T01:57:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39c0ad24_5c3dadd8",
       "range": {
         "startLine": 370,
         "startChar": 25,
