@@ -32,8 +32,6 @@ import (
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/logging/memlogger"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
@@ -3969,7 +3967,7 @@ func TestScheduleBuild(t *testing.T) {
 	})
 
 	Convey("setInput", t, func() {
-		ctx := memlogger.Use(context.Background())
+		ctx := context.Background()
 
 		Convey("nil", func() {
 			b := &pb.Build{}
@@ -4321,31 +4319,69 @@ func TestScheduleBuild(t *testing.T) {
 				},
 			}
 
-			setInput(ctx, req, cfg, b)
-			So(b.Input, ShouldResembleProto, &pb.Build_Input{
-				Properties: &structpb.Struct{
-					Fields: map[string]*structpb.Value{
-						"cfg key": {
-							Kind: &structpb.Value_StringValue{
-								StringValue: "cfg value",
+			Convey("override disallowed by default", func() {
+				err := setInput(ctx, req, cfg, b)
+				So(err, ShouldErrLike,
+					"Overriding property \"override\" in builder \"project/bucket/builder\" is not permitted")
+			})
+
+			Convey("explicitly permitted", func() {
+				cfg.AllowedPropertyOverrides = append(cfg.AllowedPropertyOverrides, "override")
+
+				err := setInput(ctx, req, cfg, b)
+				So(err, ShouldBeNil)
+
+				So(b.Input, ShouldResembleProto, &pb.Build_Input{
+					Properties: &structpb.Struct{
+						Fields: map[string]*structpb.Value{
+							"cfg key": {
+								Kind: &structpb.Value_StringValue{
+									StringValue: "cfg value",
+								},
 							},
-						},
-						"override": {
-							Kind: &structpb.Value_StringValue{
-								StringValue: "req value",
+							"override": {
+								Kind: &structpb.Value_StringValue{
+									StringValue: "req value",
+								},
 							},
-						},
-						"req key": {
-							Kind: &structpb.Value_StringValue{
-								StringValue: "req value",
+							"req key": {
+								Kind: &structpb.Value_StringValue{
+									StringValue: "req value",
+								},
 							},
 						},
 					},
-				},
+				})
 			})
-			So(ctx, memlogger.ShouldHaveLog, logging.Warning, "ScheduleBuild: Overriding property \"override\"")
-			So(ctx, memlogger.ShouldNotHaveLog, logging.Warning, "ScheduleBuild: Overriding property \"cfg key\"")
-			So(ctx, memlogger.ShouldNotHaveLog, logging.Warning, "ScheduleBuild: Overriding property \"req key\"")
+
+			Convey("permitted by wildcard", func() {
+				cfg.AllowedPropertyOverrides = append(cfg.AllowedPropertyOverrides, "*")
+
+				err := setInput(ctx, req, cfg, b)
+				So(err, ShouldBeNil)
+
+				So(b.Input, ShouldResembleProto, &pb.Build_Input{
+					Properties: &structpb.Struct{
+						Fields: map[string]*structpb.Value{
+							"cfg key": {
+								Kind: &structpb.Value_StringValue{
+									StringValue: "cfg value",
+								},
+							},
+							"override": {
+								Kind: &structpb.Value_StringValue{
+									StringValue: "req value",
+								},
+							},
+							"req key": {
+								Kind: &structpb.Value_StringValue{
+									StringValue: "req value",
+								},
+							},
+						},
+					},
+				})
+			})
 		})
 	})
 

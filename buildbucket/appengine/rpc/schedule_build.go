@@ -841,7 +841,7 @@ func setInfra(req *pb.ScheduleBuildRequest, cfg *pb.Builder, build *pb.Build, gl
 // setInput computes the input values from the given request and builder config,
 // setting them in the proto. Mutates the given *pb.Build. May panic if the
 // builder config is invalid.
-func setInput(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder, build *pb.Build) {
+func setInput(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder, build *pb.Build) error {
 	build.Input = &pb.Build_Input{
 		Properties: &structpb.Struct{},
 	}
@@ -887,15 +887,22 @@ func setInput(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder
 	if build.Input.Properties.Fields == nil {
 		build.Input.Properties.Fields = make(map[string]*structpb.Value, len(req.GetProperties().GetFields()))
 	}
+
+	allowedOverrides := stringset.NewFromSlice(cfg.GetAllowedPropertyOverrides()...)
+	anyOverride := allowedOverrides.Has("*")
 	for k, v := range req.GetProperties().GetFields() {
-		if _, ok := build.Input.Properties.Fields[k]; ok {
-			logging.Warningf(ctx, "ScheduleBuild: Overriding property %q for builder %q", k, protoutil.FormatBuilderID(build.Builder))
+		if anyOverride || build.Input.Properties.Fields[k] == nil || allowedOverrides.Has(k) {
+			build.Input.Properties.Fields[k] = v
+		} else {
+			return errors.Reason(
+				"Overriding property %q in builder %q is not permitted", k, protoutil.FormatBuilderID(build.Builder)).Err()
 		}
-		build.Input.Properties.Fields[k] = v
 	}
 
 	build.Input.GitilesCommit = req.GetGitilesCommit()
 	build.Input.GerritChanges = req.GetGerritChanges()
+
+	return nil
 }
 
 // setTags computes the tags from the given request, setting them in the proto.
@@ -971,7 +978,7 @@ func setTimeouts(req *pb.ScheduleBuildRequest, cfg *pb.Builder, build *pb.Build)
 // buildFromScheduleRequest returns a build proto created from the given
 // request and builder config. Sets fields except those which can only be
 // determined at creation time.
-func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest, ancestors []int64, cfg *pb.Builder, globalCfg *pb.SettingsCfg) (b *pb.Build) {
+func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest, ancestors []int64, cfg *pb.Builder, globalCfg *pb.SettingsCfg) (b *pb.Build, err error) {
 	b = &pb.Build{
 		Builder:         req.Builder,
 		Critical:        cfg.GetCritical(),
@@ -995,7 +1002,9 @@ func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest,
 
 	setExecutable(req, cfg, b)
 	setInfra(req, cfg, b, globalCfg)
-	setInput(ctx, req, cfg, b)
+	if err = setInput(ctx, req, cfg, b); err != nil {
+		return nil, err
+	}
 	setTags(req, b)
 	setTimeouts(req, cfg, b)
 	setExperiments(ctx, req, cfg, globalCfg, b)         // Requires setExecutable, setInfra, setInput.
@@ -1166,7 +1175,11 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 		cfg := cfgs[bucket][validReq[i].Builder.Builder]
 
 		// TODO(crbug.com/1042991): Parallelize build creation from requests if necessary.
-		build := buildFromScheduleRequest(ctx, reqs[i], ancestors, cfg, globalCfg)
+		build, err := buildFromScheduleRequest(ctx, reqs[i], ancestors, cfg, globalCfg)
+		if err != nil {
+			merr[origI] = appstatus.BadRequest(err)
+			continue
+		}
 
 		blds[i] = &model.Build{
 			ID:         ids[i],
