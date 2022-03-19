@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26afab64_565dcd6b",
+        "filename": "provenance/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-03-19T01:15:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fe3265d_61db7687",
+      "revId": "9db9716ce6aaf97feee721a393c8a10df10d5b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd2b9134_7ab6d0ac",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-19T00:58:25Z",
       "side": 1,
       "message": "This bug is R-V-G; If you want to have a bug link here it should be open (e.g. \"Implement provenance reporting libraries and protos\")",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "9db9716ce6aaf97feee721a393c8a10df10d5b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1d51fb_8ea974bd",
+        "filename": "provenance/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-03-19T01:15:56Z",
+      "side": 1,
+      "message": "Probably not worth it, I\u0027m going to fill this up soon, used username instead.",
+      "parentUuid": "bd2b9134_7ab6d0ac",
       "range": {
         "startLine": 7,
         "startChar": 5,
