@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe3265d_61db7687",
+        "filename": "provenance/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-19T00:58:25Z",
+      "side": 1,
+      "message": "... defines APIs for reporting `provenance` metadata, in order to establish a traceable lineage for artifacts produced within the LUCI ecosystem. Artifact\nprovenance is otherwise defined as \"metadata which records a snapshot of the\nbuild-time states that correspond to an artifact.\"",
+      "revId": "9db9716ce6aaf97feee721a393c8a10df10d5b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2b9134_7ab6d0ac",
+        "filename": "provenance/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-19T00:58:25Z",
+      "side": 1,
+      "message": "This bug is R-V-G; If you want to have a bug link here it should be open (e.g. \"Implement provenance reporting libraries and protos\")",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "9db9716ce6aaf97feee721a393c8a10df10d5b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
