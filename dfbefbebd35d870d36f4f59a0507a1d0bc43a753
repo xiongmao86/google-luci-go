@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d4da4c_f4e5f352",
+        "filename": "provenance/reporter/reporter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-03-19T16:27:05Z",
+      "side": 1,
+      "message": "\"a recipe must be provided when task starts\" is probably better.",
+      "range": {
+        "startLine": 78,
+        "startChar": 21,
+        "endLine": 78,
+        "endChar": 59
+      },
+      "revId": "dfbefbebd35d870d36f4f59a0507a1d0bc43a753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
