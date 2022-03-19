@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d57286_5d3d63e4",
+        "filename": "buildbucket/cmd/bbagent/cipd_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-19T00:53:37Z",
+      "side": 1,
+      "message": "I just noticed that this test writes this file into the repo; this should be in a temp directory somewhere instead.",
+      "revId": "7d4681fce9ef873efd099c3f69f233d71207614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
