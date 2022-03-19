@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "639458e5_bdff60ef",
+        "filename": "provenance/client/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-03-19T04:53:25Z",
+      "side": 1,
+      "message": "confusing error message",
+      "range": {
+        "startLine": 44,
+        "startChar": 69,
+        "endLine": 44,
+        "endChar": 70
+      },
+      "revId": "802f1799f834f7e6bfbfdac4ec4eb755fb39f8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
