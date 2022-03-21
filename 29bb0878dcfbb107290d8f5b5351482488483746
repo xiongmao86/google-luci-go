@@ -16,6 +16,98 @@
       "message": "haven\u0027t complete the review for test. will do very soon.",
       "revId": "29bb0878dcfbb107290d8f5b5351482488483746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7345558d_477264a9",
+        "filename": "cv/internal/tryjob/cancel/cancellator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-21T22:17:18Z",
+      "side": 1,
+      "message": "tj2",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 10
+      },
+      "revId": "29bb0878dcfbb107290d8f5b5351482488483746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b60f29e_a9acda9f",
+        "filename": "cv/internal/tryjob/cancel/cancellator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-21T22:17:18Z",
+      "side": 1,
+      "message": "Should",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 14
+      },
+      "revId": "29bb0878dcfbb107290d8f5b5351482488483746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77dded1a_edc8a292",
+        "filename": "cv/internal/tryjob/cancel/cancellator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-21T22:17:18Z",
+      "side": 1,
+      "message": "what does cNumber stand for?",
+      "range": {
+        "startLine": 128,
+        "startChar": 92,
+        "endLine": 128,
+        "endChar": 99
+      },
+      "revId": "29bb0878dcfbb107290d8f5b5351482488483746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be277ccf_34eee28e",
+        "filename": "cv/internal/tryjob/cancel/cancellator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-21T22:17:18Z",
+      "side": 1,
+      "message": "This mapping looks weird, I think it may be better to directly pass the run status. You probably won\u0027t even need addWatcher function since you can control the status of triggeredBy run.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "29bb0878dcfbb107290d8f5b5351482488483746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
