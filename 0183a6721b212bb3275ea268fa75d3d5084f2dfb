@@ -63,6 +63,30 @@
       },
       "revId": "0183a6721b212bb3275ea268fa75d3d5084f2dfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a244e77a_7b6de209",
+        "filename": "milo/buildsource/buildbucket/pubsub_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-21T23:15:03Z",
+      "side": 1,
+      "message": "Yup, that part I understand, but I am not clear why you need the condition\n```\nSo(time.Since(start), ShouldBeLessThan, time.Duration(entityUpdateIntervalInS)*time.Second-50*time.Millisecond)\n```\n\nShould this be only\n\n```\nSo(time.Since(start), ShouldBeLessThan, 50*time.Millisecond)\n```\n\nIf you only want to relax the limit from 20ms -\u003e 50ms?\n?",
+      "parentUuid": "c988b20d_db15e1a9",
+      "range": {
+        "startLine": 347,
+        "startChar": 43,
+        "endLine": 347,
+        "endChar": 113
+      },
+      "revId": "0183a6721b212bb3275ea268fa75d3d5084f2dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
