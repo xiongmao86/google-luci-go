@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a761ad8_b13974d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-21T21:56:01Z",
+      "side": 1,
+      "message": "Bonus points for writing tests 👍",
+      "revId": "38c0d079b9695f8123870c9e813e773bdf7e85ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a27b79_f88da4ee",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-21T21:56:01Z",
+      "side": 1,
+      "message": "Is there a path forward if we decided (or asked to) tighten this more? E.g. allow only some nested property to be overridden?\n\nLooks like possible application for https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/structmask/structmask.proto?q\u003dStructMask\u0026ss\u003dchromium\n\nI\u0027m not asking to document all that. Just make sure decisions made now are compatible with possible future directions (looks like they are?)",
+      "range": {
+        "startLine": 273,
+        "startChar": 15,
+        "endLine": 273,
+        "endChar": 24
+      },
+      "revId": "38c0d079b9695f8123870c9e813e773bdf7e85ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e44f813f_0c6cc8ef",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-21T21:56:01Z",
+      "side": 1,
+      "message": "nit: wrap in ticks to make it render nicer in markdown",
+      "range": {
+        "startLine": 128,
+        "startChar": 31,
+        "endLine": 128,
+        "endChar": 36
+      },
+      "revId": "38c0d079b9695f8123870c9e813e773bdf7e85ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
