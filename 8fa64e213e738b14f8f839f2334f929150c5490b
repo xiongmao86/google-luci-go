@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "8fa64e213e738b14f8f839f2334f929150c5490b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5087cea3_8d673da0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-21T22:09:25Z",
+      "side": 1,
+      "message": "LGTM % Questions.",
+      "revId": "8fa64e213e738b14f8f839f2334f929150c5490b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7c0aff_a9a906c2",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-21T22:09:25Z",
+      "side": 1,
+      "message": "So, if persisting changes to the state fails either because the version changed while tryjobs were being triggered, or simply because of datastore contention, then it is okay to retry the task because plan.execute will find tryjobs that were triggered in the previous unsuccessful run, and use those instead of triggering new ones?",
+      "range": {
+        "startLine": 101,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "8fa64e213e738b14f8f839f2334f929150c5490b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f82a454_d1d00b58",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-21T22:09:25Z",
+      "side": 1,
+      "message": "Is this any idempotency expected from this method? see question above.\nIf so, maybe mention it here.\n\nAlso, missing period at the end.",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 49
+      },
+      "revId": "8fa64e213e738b14f8f839f2334f929150c5490b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cec61f3_f113e4ac",
+        "filename": "cv/internal/tryjob/execute/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-21T22:09:25Z",
+      "side": 1,
+      "message": "Any reason against calling this intSet?\n\nAlso, this is a very useful datatype. I wish we had a luci-wide library for this and similar ones.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "8fa64e213e738b14f8f839f2334f929150c5490b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
