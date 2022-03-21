@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b86c7a16_1ccd25af",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-21T22:03:32Z",
+      "side": 1,
+      "message": "I think the potential incompatibility would be that we used `repeated string` there to indicate a path, whereas this isn\u0027t indicating a single path, but multiple branches.\n\nI just looked it up; I assumed that ScheduleBuildRequest still only allowed overriding top-level properties, but that\u0027s not _technically_ true (it accepts a Struct). Implementation-wise, it only merges at the top level (currently) though.",
+      "parentUuid": "75a27b79_f88da4ee",
+      "range": {
+        "startLine": 273,
+        "startChar": 15,
+        "endLine": 273,
+        "endChar": 24
+      },
+      "revId": "38c0d079b9695f8123870c9e813e773bdf7e85ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e44f813f_0c6cc8ef",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-21T21:56:01Z",
       "side": 1,
       "message": "nit: wrap in ticks to make it render nicer in markdown",
+      "range": {
+        "startLine": 128,
+        "startChar": 31,
+        "endLine": 128,
+        "endChar": 36
+      },
+      "revId": "38c0d079b9695f8123870c9e813e773bdf7e85ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88816d5_a3a82c01",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-21T22:03:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e44f813f_0c6cc8ef",
       "range": {
         "startLine": 128,
         "startChar": 31,
