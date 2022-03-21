@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6edafa_7534aabb",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-21T23:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd9e64e7_14168aad",
+      "range": {
+        "startLine": 369,
+        "startChar": 11,
+        "endLine": 369,
+        "endChar": 21
+      },
+      "revId": "766b08fef87d5a73a550b8362128804b7aef5e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "464b6bba_770b03df",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-21T22:25:29Z",
       "side": 1,
       "message": "time.Since(start).Round(time.Second).Seconds()?",
+      "range": {
+        "startLine": 383,
+        "startChar": 18,
+        "endLine": 383,
+        "endChar": 57
+      },
+      "revId": "766b08fef87d5a73a550b8362128804b7aef5e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "147763df_50740419",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-21T23:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "464b6bba_770b03df",
       "range": {
         "startLine": 383,
         "startChar": 18,
