@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939af418_82121e87",
+        "filename": "cv/internal/tryjob/cancel/cancellator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-21T19:33:33Z",
+      "side": 1,
+      "message": "\u003e S1019: should use make(map[string]cancellatorBackend) instead\n\nPlease fix.",
+      "parentUuid": "78300f01_b094d695",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "3af69cd489be768df0c809a2a4216cad07a5bbdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c495f3b_532318f0",
+        "filename": "cv/internal/tryjob/cancel/cancellator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-21T19:33:33Z",
+      "side": 1,
+      "message": "optimization idea: iiuc, cb is executed sequentially for datastore.Run. Since tryjobs are independent to each other, I think we can try to make those request parallel. for example:\n\n```\ntoCancel :\u003d make([]*tryjob.Tryjob)\ndatastore.Run(ctx, q, func(tj *tryjob.Tryjob) error {\n// return if tj is ended and all watching runs are ended and tj.ExternalId is not empty\ntoCacnel \u003d append(toCancel,tj)\n})\n\nerrs :\u003d parallel.WorkPool(min(8, len(toCancel)), func(work chan\u003c- func() error) {\n  for _, tj :\u003d range toCancel {\n    //cancel tj and update datastore in a transaction\n  }\n))\nreturn common.MostSevereError(errs)\n```\n\nTo optimize it even further, we could use the batch api on buildbucket to cancel all tryjobs within the same project together.\n\nThis patch looks okay so follow-up cl is fine. But make sure you add these idea in todo.",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 21
+      },
+      "revId": "3af69cd489be768df0c809a2a4216cad07a5bbdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ff22f2_9938a68e",
+        "filename": "cv/internal/tryjob/cancel/cancellator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-21T19:33:33Z",
+      "side": 1,
+      "message": "I think we can add a utility function to tryjob like `tryjob.IsEnded(status)` in case we add/change status in the future.\n\nWe could also use the function at L120",
+      "revId": "3af69cd489be768df0c809a2a4216cad07a5bbdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56ec568_b240e934",
+        "filename": "cv/internal/tryjob/cancel/cancellator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-21T19:33:33Z",
+      "side": 1,
+      "message": "nit: del, not necessary",
+      "revId": "3af69cd489be768df0c809a2a4216cad07a5bbdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61a463d_76d77497",
+        "filename": "cv/internal/tryjob/cancel/cancellator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-21T19:33:33Z",
+      "side": 1,
+      "message": "The condition should be `ended \u0026\u0026 t.ExternalID !\u003d \"\"`.\n\nReason: It maybe possible that a new patchset is uploaded at the time when Run is triggereing tryjobs. Therefore, some tryjobs may be in PENDING state without ExternalID populated. Even though technically, RM should bring those Tryjob to Untriggered state. I don\u0027t think there\u0027s any harm to do an additional check here in case RM has a bug somehow.",
+      "range": {
+        "startLine": 106,
+        "startChar": 7,
+        "endLine": 106,
+        "endChar": 12
+      },
+      "revId": "3af69cd489be768df0c809a2a4216cad07a5bbdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
