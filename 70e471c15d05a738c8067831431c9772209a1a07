@@ -22,6 +22,30 @@
       },
       "revId": "70e471c15d05a738c8067831431c9772209a1a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e8b19d_47e2dea9",
+        "filename": "milo/buildsource/buildbucket/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-22T20:03:46Z",
+      "side": 1,
+      "message": "What else it might need? Does it need unrestricted ResultDB or Logdog acccess? Adding this stuff one by one is tedious.",
+      "parentUuid": "9bf060be_10ca0c32",
+      "range": {
+        "startLine": 111,
+        "startChar": 49,
+        "endLine": 111,
+        "endChar": 60
+      },
+      "revId": "70e471c15d05a738c8067831431c9772209a1a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
