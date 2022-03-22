@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02311bb4_d2dfde9e",
+        "filename": "cv/internal/tryjob/cancel/cancellator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-22T00:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7345558d_477264a9",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 10
+      },
+      "revId": "29bb0878dcfbb107290d8f5b5351482488483746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b60f29e_a9acda9f",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-21T22:17:18Z",
       "side": 1,
       "message": "Should",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 14
+      },
+      "revId": "29bb0878dcfbb107290d8f5b5351482488483746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd21768_a922e5f2",
+        "filename": "cv/internal/tryjob/cancel/cancellator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-22T00:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b60f29e_a9acda9f",
       "range": {
         "startLine": 93,
         "startChar": 7,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b205d0_9f55730f",
+        "filename": "cv/internal/tryjob/cancel/cancellator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-22T00:30:38Z",
+      "side": 1,
+      "message": "I think I originally intended it to mean change number, but I have renamed it to `buildNumber` as I use it to create the tryjob\u0027s `ExternalID`",
+      "parentUuid": "77dded1a_edc8a292",
+      "range": {
+        "startLine": 128,
+        "startChar": 92,
+        "endLine": 128,
+        "endChar": 99
+      },
+      "revId": "29bb0878dcfbb107290d8f5b5351482488483746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be277ccf_34eee28e",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-21T22:17:18Z",
       "side": 1,
       "message": "This mapping looks weird, I think it may be better to directly pass the run status. You probably won\u0027t even need addWatcher function since you can control the status of triggeredBy run.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "29bb0878dcfbb107290d8f5b5351482488483746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3e2906_977a6251",
+        "filename": "cv/internal/tryjob/cancel/cancellator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-22T00:30:38Z",
+      "side": 1,
+      "message": "Great idea! Done.",
+      "parentUuid": "be277ccf_34eee28e",
       "range": {
         "startLine": 132,
         "startChar": 0,
