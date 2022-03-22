@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c2d135_62da465a",
+        "filename": "go.mod",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-03-22T08:43:52Z",
+      "side": 1,
+      "message": "Ok, with the help of the grpc version exclude Vadim suggested this list now has somewhat less churn.",
+      "parentUuid": "638e0283_dfc7939d",
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bb48859_9a9198e8",
@@ -196,6 +214,30 @@
       "side": 1,
       "message": "My two cents:\n- I think the \"explicitly set to empty\" edge case is fairly unlikely to occur (to cause problems, the user must set a priority via the context and then try to clear it)\n- Because explicitly clearing the request tag does not make sense unless there is a context-set request tag, the user should be aware of the competing source of RequestTag. Moreover, it should be apparent RequestTag: \"\" is a no-op (from a golang perspective), so I expect someone writing this will at least try to consult the documentation for ReadWithOptions.\n\nIf we default from context and document this behaviour on ReadWithOptions and optionally mention a way of clearing the context-set RequestTag/Pri (e.g. SetRequestTag(ctx, \"\") or a ClearRequestTag) to service the use case you suggest, I think it will be okay.",
       "parentUuid": "4e35f380_43c9fc25",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 28
+      },
+      "revId": "48957d19ec52b174537f7a91b0713a4b45f80c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5259df32_0df1d02c",
+        "filename": "server/span/client.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-03-22T08:43:52Z",
+      "side": 1,
+      "message": "Having slept on it, I think I will leave the *WithOptions variants as only using the explicitly provided options as that\u0027s the simplest option, with the most predictable behaviour.\n\nI think there\u0027s a good case for exporting readOptionsFromContext/queryOptionsFromContext, to support *WithOptions callers manually merging the context defaults with their own choices.  For ResultDB we don\u0027t use those, though, so I think that\u0027s best left to a future CL that has a concrete motivation for combining context and explicit options.",
+      "parentUuid": "e39c53ab_5c8a684a",
       "range": {
         "startLine": 277,
         "startChar": 0,
