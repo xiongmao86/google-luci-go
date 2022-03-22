@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a7e129_4063aa46",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-22T23:08:50Z",
+      "side": 1,
+      "message": "If there\u0027s an error absolution exe path, I assume exePath could be empty here?",
+      "range": {
+        "startLine": 641,
+        "startChar": 7,
+        "endLine": 641,
+        "endChar": 61
+      },
+      "revId": "f97090b251cf1ea1fe5b5e40fd42ea91bcdda0e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
