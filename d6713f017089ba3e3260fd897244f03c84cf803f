@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5530e4_4f7d0c05",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-22T22:50:35Z",
+      "side": 0,
+      "message": "input.ExecutablePath is depreciated and empty. should use exePath",
+      "range": {
+        "startLine": 645,
+        "startChar": 51,
+        "endLine": 645,
+        "endChar": 65
+      },
+      "revId": "d6713f017089ba3e3260fd897244f03c84cf803f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
