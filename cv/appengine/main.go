@@ -107,15 +107,16 @@ func main() {
 		// Register TQ handlers.
 		pmNotifier := prjmanager.NewNotifier(&tq.Default)
 		runNotifier := run.NewNotifier(&tq.Default)
-		clMutator := changelist.NewMutator(&tq.Default, pmNotifier, runNotifier)
-		clUpdater := changelist.NewUpdater(&tq.Default, clMutator)
-		gerritupdater.RegisterUpdater(clUpdater, gFactory)
 
 		buildbucketBackend := &buildbucket.Backend{}
 		tryjobUpdater := tryjob.NewUpdater(&tq.Default, runNotifier)
 		tryjobUpdater.RegisterBackend(buildbucketBackend)
 		tryjobCancellator := cancel.NewCancellator(&tq.Default)
 		tryjobCancellator.RegisterBackend(buildbucketBackend)
+
+		clMutator := changelist.NewMutator(&tq.Default, pmNotifier, runNotifier, tryjobCancellator)
+		clUpdater := changelist.NewUpdater(&tq.Default, clMutator)
+		gerritupdater.RegisterUpdater(clUpdater, gFactory)
 
 		_ = pmimpl.New(pmNotifier, runNotifier, clMutator, gFactory, clUpdater)
 		tc, err := tree.NewClient(srv.Context)

@@ -38,6 +38,7 @@ import (
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/runtest"
 	"go.chromium.org/luci/cv/internal/tryjob"
+	tjcancel "go.chromium.org/luci/cv/internal/tryjob/cancel"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -66,7 +67,8 @@ func TestRunManager(t *testing.T) {
 
 		notifier := run.NewNotifier(ct.TQDispatcher)
 		pm := prjmanager.NewNotifier(ct.TQDispatcher)
-		clMutator := changelist.NewMutator(ct.TQDispatcher, pm, notifier)
+		cancellator := tjcancel.NewCancellator(ct.TQDispatcher)
+		clMutator := changelist.NewMutator(ct.TQDispatcher, pm, notifier, cancellator)
 		clUpdater := changelist.NewUpdater(ct.TQDispatcher, clMutator)
 		_ = New(notifier, pm, clMutator, clUpdater, ct.GFactory(), ct.TreeFake.Client(), ct.BQFake, ct.Env)
 
@@ -398,7 +400,8 @@ func TestRunManager(t *testing.T) {
 
 		notifier := run.NewNotifier(ct.TQDispatcher)
 		pm := prjmanager.NewNotifier(ct.TQDispatcher)
-		clMutator := changelist.NewMutator(ct.TQDispatcher, pm, notifier)
+		cancellator := tjcancel.NewCancellator(ct.TQDispatcher)
+		clMutator := changelist.NewMutator(ct.TQDispatcher, pm, notifier, cancellator)
 		clUpdater := changelist.NewUpdater(ct.TQDispatcher, clMutator)
 		_ = New(notifier, pm, clMutator, clUpdater, ct.GFactory(), ct.TreeFake.Client(), ct.BQFake, ct.Env)
 

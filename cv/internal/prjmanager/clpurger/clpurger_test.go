@@ -35,6 +35,7 @@ import (
 	"go.chromium.org/luci/cv/internal/prjmanager"
 	"go.chromium.org/luci/cv/internal/prjmanager/pmtest"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	tjcancel "go.chromium.org/luci/cv/internal/tryjob/cancel"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -50,7 +51,7 @@ func TestPurgeCL(t *testing.T) {
 		ctx, pmDispatcher := pmtest.MockDispatch(ctx)
 
 		pmNotifier := prjmanager.NewNotifier(ct.TQDispatcher)
-		clMutator := changelist.NewMutator(ct.TQDispatcher, pmNotifier, nil)
+		clMutator := changelist.NewMutator(ct.TQDispatcher, pmNotifier, nil, tjcancel.NewCancellator(ct.TQDispatcher))
 		fakeCLUpdater := clUpdaterMock{}
 		purger := New(pmNotifier, ct.GFactory(), &fakeCLUpdater)
 
