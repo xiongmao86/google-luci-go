@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f5f815_f38b16d6",
+        "filename": "cv/internal/changelist/mutator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-22T23:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be5dacfd_a1bab68d",
+      "revId": "49dab6638072b97a885c0774de48ab9f86722fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de6e85de_feee5e86",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-22T19:46:42Z",
       "side": 1,
       "message": "I\u0027d encapsulate this in tryjob/cancel package. I\u0027d imagine tryjob/cancel package gain a method like\n```\n  func NotifyCancelStaleTryjobs(ctx context.Context, clid common.clid, prevMinPS, curMinPs int32) error {\n  // tq.AddTask(...)\n  \n}\n```\n\n\nI\u0027d also create a tryjobCancellatorNotifier interface like rm and pm for dependency injection so that it is easier to test.",
+      "range": {
+        "startLine": 408,
+        "startChar": 10,
+        "endLine": 414,
+        "endChar": 5
+      },
+      "revId": "49dab6638072b97a885c0774de48ab9f86722fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d28feb89_bb1475b1",
+        "filename": "cv/internal/changelist/mutator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-22T23:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de6e85de_feee5e86",
       "range": {
         "startLine": 408,
         "startChar": 10,
