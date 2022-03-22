@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7f9e38_bee8aaaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-22T15:55:06Z",
+      "side": 1,
+      "message": "e",
+      "revId": "54d31d49d1ee78b1784e5c0abfd2277ad53b9113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be574384_6791eb88",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-22T15:55:06Z",
+      "side": 1,
+      "message": "this is jfyi. I think rpcacl will be a good replacement for this.\nhttps://crrev.com/c/3541044",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 130,
+        "endChar": 53
+      },
+      "revId": "54d31d49d1ee78b1784e5c0abfd2277ad53b9113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
