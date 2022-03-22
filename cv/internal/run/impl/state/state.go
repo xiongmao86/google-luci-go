@@ -200,7 +200,7 @@ func validateLongOp(op *run.OngoingLongOps_Op) error {
 	case op.GetWork() == nil:
 		return errors.New("work is required")
 	case op.GetCancelTriggers() != nil && run.IsEnded(op.GetCancelTriggers().GetRunStatusIfSucceeded()):
-		if targetStatus := op.GetCancelTriggers().GetRunStatusIfSucceeded(); run.IsEnded(targetStatus) {
+		if targetStatus := op.GetCancelTriggers().GetRunStatusIfSucceeded(); !run.IsEnded(targetStatus) {
 			return errors.Reason("expect terminal run status; got %s", targetStatus).Err()
 		}
 	}

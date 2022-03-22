@@ -65,8 +65,11 @@ func TestSubmissionObeySubmitOptions(t *testing.T) {
 				gChange, gf.Project(gRepo), gf.Ref(gRef),
 				gf.Owner("user-1"),
 				gf.CQ(+2, ct.Clock.Now(), gf.U("user-2")), gf.Updated(ct.Clock.Now()),
+				gf.CR(+1, ct.Clock.Now(), gf.U("user-2")), gf.Updated(ct.Clock.Now()),
+				gf.Submittable(true),
 			)))
 		}
+		ct.AddCommitter(ctx, "user-2")
 
 		// Start CQDaemon and make it succeed the Run immediately.
 		ct.MustCQD(ctx, lProject).SetVerifyClbk(
