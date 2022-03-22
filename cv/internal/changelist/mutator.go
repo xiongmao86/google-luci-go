@@ -29,6 +29,7 @@ import (
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/tryjob"
 )
 
 // BatchOnCLUpdatedTaskClass is the Task Class ID of the BatchOnCLUpdatedTask,
@@ -395,11 +396,26 @@ func (m *Mutator) BeginBatch(ctx context.Context, project string, ids common.CLI
 // The given mutations can originate from either Begin or BeginBatch calls.
 // The only requirement is that they must all originate within the current
 // Datastore transaction.
+//
+// It also transactionally schedules tasks to cancel stale tryjobs for any
+// CLs in the batch whose minEquivPatchset has changed.
 func (m *Mutator) FinalizeBatch(ctx context.Context, muts []*CLMutation) ([]*CL, error) {
 	cls := make([]*CL, len(muts))
 	for i, mut := range muts {
 		mut.finalize(ctx)
 		cls[i] = mut.CL
+		if mut.CL.Snapshot != nil && mut.priorMinEquivalentPatchset < mut.CL.Snapshot.MinEquivalentPatchset {
+			err := tq.AddTask(ctx, &tq.Task{
+				Payload: &tryjob.CancelStaleTryjobsTask{
+					Clid:                     mut.CL.ToUpdatedEvent().GetClid(),
+					PreviousMinEquivPatchset: mut.priorMinEquivalentPatchset,
+					CurrentMinEquivPatchset:  mut.CL.Snapshot.GetMinEquivalentPatchset(),
+				},
+			})
+			if err != nil {
+				return nil, errors.Annotate(err, "failed to schedule task to cancel stale tryjobs for %s", mut.CL.ExternalID).Tag(transient.Tag).Err()
+			}
+		}
 	}
 	if err := datastore.Put(ctx, cls); err != nil {
 		return nil, errors.Annotate(err, "failed to put %d CLs", len(cls)).Tag(transient.Tag).Err()
