@@ -28,6 +28,7 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
 
@@ -87,13 +88,15 @@ func (c *Cancellator) handleTask(ctx context.Context, task *tryjob.CancelStaleTr
 	atOrAfter := tryjob.MakeCLPatchset(common.CLID(task.GetClid()), task.GetPreviousMinEquivPatchset())
 	before := tryjob.MakeCLPatchset(common.CLID(task.GetClid()), task.GetCurrentMinEquivPatchset())
 	q := datastore.NewQuery(tryjob.TryjobKind).Gte("CLPatchsets", atOrAfter).Lt("CLPatchsets", before)
+
+	toCancel := make([]*tryjob.Tryjob, 0)
 	// The task should be safe to re-run even if it makes partial progress.
 	// If the cancellation succeeded but the entity was not successfully
 	// updated, on the next run the cancellation should be a no-op and the
 	// entity update will be tried again.
 	// Any tryjobs that are successfully cancelled and their entities updated
 	// will not appear in subsequent runs of the query, ensuring progress.
-	return datastore.Run(ctx, q, func(tj *tryjob.Tryjob) error {
+	dsErr := datastore.Run(ctx, q, func(tj *tryjob.Tryjob) error {
 		if tj.IsEnded() {
 			return nil
 		}
@@ -107,28 +110,46 @@ func (c *Cancellator) handleTask(ctx context.Context, task *tryjob.CancelStaleTr
 		//     waiting to retry.
 		//   - RM has a bug.
 		case ended && tj.ExternalID != "":
-			be, err := c.backendFor(tj)
-			if err != nil {
-				return err
-			}
-			err = be.CancelTryjob(ctx, tj)
-			if err != nil {
-				return err
-			}
-			return datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-				if err := datastore.Get(ctx, tj); err != nil {
-					return err
-				}
-				if tj.IsEnded() {
-					return nil
-				}
-				tj.Status = tryjob.Status_CANCELLED
-				tj.EVersion++
-				tj.EntityUpdateTime = datastore.RoundTime(clock.Now(ctx).UTC())
-				return datastore.Put(ctx, tj)
-			}, nil)
+			toCancel = append(toCancel, tj)
 		}
 		return nil
+	})
+	cancelErr := c.cancelAll(ctx, toCancel)
+	return common.MostSevereError(errors.NewMultiError(dsErr, cancelErr))
+}
+
+func (c *Cancellator) cancelAll(ctx context.Context, tjs []*tryjob.Tryjob) error {
+	if len(tjs) == 0 {
+		return nil
+	}
+	return parallel.WorkPool(8, func(work chan<- func() error) {
+		for _, tj := range tjs {
+			work <- func() error {
+				tj := tj
+				be, err := c.backendFor(tj)
+				if err != nil {
+					return err
+				}
+				// TODO(crbug/1308930): use Buildbucket's batch API to reduce
+				// number of RPCs.
+				err = be.CancelTryjob(ctx, tj)
+				if err != nil {
+					return err
+				}
+				return datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+					if err := datastore.Get(ctx, tj); err != nil {
+						return err
+					}
+					if tj.IsEnded() {
+						return nil
+					}
+					tj.Status = tryjob.Status_CANCELLED
+					tj.EVersion++
+					tj.EntityUpdateTime = datastore.RoundTime(clock.Now(ctx).UTC())
+					return datastore.Put(ctx, tj)
+				}, nil)
+			}
+		}
 	})
 }
 
