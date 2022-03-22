@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5bc1ec6_949d4de7",
+        "filename": "cv/internal/tryjob/cancel/cancellator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-22T18:25:56Z",
+      "side": 1,
+      "message": "Cool. This so much better. Done.",
+      "parentUuid": "7919f9c9_9b4b69ed",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 70
+      },
+      "revId": "bbbd7a36aa2e4e5f8c9a2b68f0133f8859f643d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6be357db_90f45c1c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee357862_083ad01e",
+        "filename": "cv/internal/tryjob/cancel/cancellator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-22T18:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6be357db_90f45c1c",
+      "range": {
+        "startLine": 125,
+        "startChar": 26,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "bbbd7a36aa2e4e5f8c9a2b68f0133f8859f643d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56ae7a08_3d7b5bea",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-22T01:04:44Z",
       "side": 1,
       "message": "move outside of anonymous function. Otherwise, by the time this statement is evaluated, `tj` might have been changed already.",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 12
+      },
+      "revId": "bbbd7a36aa2e4e5f8c9a2b68f0133f8859f643d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca75296_4a1eecac",
+        "filename": "cv/internal/tryjob/cancel/cancellator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-22T18:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56ae7a08_3d7b5bea",
       "range": {
         "startLine": 128,
         "startChar": 4,
