@@ -67,8 +67,13 @@ func TestCreatesSingularRun(t *testing.T) {
 		ct.GFake.AddFrom(gf.WithCIs(gHost, gf.ACLRestricted(lProject), gf.CI(
 			gChange, gf.Project(gRepo), gf.Ref(gRef),
 			gf.Owner("user-1"),
-			gf.Updated(tStart), gf.CQ(+2, tStart, gf.U("user-2")),
+			gf.Updated(tStart),
+			gf.CQ(+2, tStart, gf.U("user-2")),
+			gf.CR(+1, ct.Clock.Now(), gf.U("user-2")),
+			gf.Submittable(true),
 		)))
+		// A FullRun triggered by a reviewer who is also a committer.
+		ct.AddCommitter(ctx, "user-2")
 
 		/////////////////////////    Run CV   ////////////////////////////////
 		ct.LogPhase(ctx, "CV notices CL and starts the Run")
@@ -249,6 +254,8 @@ func TestCreatesSingularQuickDryRunThenUpgradeToFullRunFailed(t *testing.T) {
 			gf.CQ(+1, tStart, gf.U("user-2")),
 			gf.Vote(quickLabel, +1, tStart, gf.U("user-2")),
 		)))
+		// Only a committer can trigger a DryRun for someone else' CL.
+		ct.AddCommitter(ctx, "user-2")
 
 		/////////////////////////    Run CV   ////////////////////////////////
 		ct.LogPhase(ctx, "CV notices CL and starts the Run")
@@ -363,7 +370,11 @@ func TestCreatesSingularFullRunSuccess(t *testing.T) {
 			gf.Owner("user-1"),
 			gf.Updated(tStart),
 			gf.CQ(+2, tStart, gf.U("user-2")),
+			gf.CR(+1, tStart, gf.U("user-2")),
+			gf.Submittable(true),
 		)))
+		// A FullRun triggered by a reviewer who is also a committer.
+		ct.AddCommitter(ctx, "user-2")
 
 		/////////////////////////    Run CV   ////////////////////////////////
 		ct.LogPhase(ctx, "CV notices CL and starts the Run")
@@ -449,6 +460,8 @@ func TestCreatesSingularDryRunAborted(t *testing.T) {
 			gf.Updated(tStart),
 			gf.CQ(+1, tStart, gf.U("user-2")),
 		)))
+		// A DryRun triggered by a reviewer who is also a committer.
+		ct.AddCommitter(ctx, "user-2")
 
 		/////////////////////////    Run CV   ////////////////////////////////
 		ct.LogPhase(ctx, "CV notices CL and starts the Run")
@@ -852,6 +865,8 @@ func TestCreatesMultiCLsFailPostStartMessage(t *testing.T) {
 			gf.Owner("user-1"),
 			gf.Updated(tStart),
 			gf.CQ(+2, tStart, gf.U("user-1")),
+			gf.CR(+1, ct.Clock.Now(), gf.U("user-2")),
+			gf.Submittable(true),
 			gf.Desc(fmt.Sprintf("This is the first CL\n\nCq-Depend: %d", gChange2)),
 		)
 		ci2 := gf.CI(
@@ -859,8 +874,13 @@ func TestCreatesMultiCLsFailPostStartMessage(t *testing.T) {
 			gf.Owner("user-1"),
 			gf.Updated(tStart),
 			gf.CQ(+2, tStart, gf.U("user-1")),
+			gf.CR(+1, ct.Clock.Now(), gf.U("user-2")),
+			gf.Submittable(true),
 			gf.Desc(fmt.Sprintf("This is the second CL\n\nCq-Depend: %d", gChange1)),
 		)
+		// A FullRun triggered by a dry-runner and approved by a committer.
+		ct.AddDryRunner(ctx, "user-1")
+		ct.AddCommitter(ctx, "user-2")
 		ct.GFake.AddFrom(gf.WithCIs(gHost, gf.ACLRestricted(lProject), ci1, ci2))
 		ct.LogPhase(ctx, "Set up gChange2 with no permission to post messages")
 		ct.GFake.MutateChange(gHost, gChange2, func(c *gf.Change) {

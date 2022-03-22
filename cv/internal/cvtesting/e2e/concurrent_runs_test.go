@@ -73,9 +73,12 @@ func TestConcurentRunsSingular(t *testing.T) {
 				a.gChange, gf.Project(gRepo), gf.Ref(gRef), gf.PS(1), gf.Owner(a.user),
 				gf.Updated(ct.Clock.Now()),
 			)))
-			a.mode = run.DryRun
 			if i%3 == 0 {
+				ct.AddCommitter(ctx, a.user)
 				a.mode = run.FullRun
+			} else {
+				ct.AddDryRunner(ctx, a.user)
+				a.mode = run.DryRun
 			}
 			a.triggerTime = ct.Clock.Now().Add(time.Duration(i*3) * time.Second)
 			a.finishTime = a.triggerTime.Add(time.Duration(i*13%5) * time.Minute)
@@ -131,6 +134,9 @@ func TestConcurentRunsSingular(t *testing.T) {
 				}
 				gf.CQ(val, a.triggerTime, gf.U(a.user))(c.Info)
 				gf.Updated(a.triggerTime)(c.Info)
+				// self-approve the CL
+				gf.CR(+1, a.triggerTime, gf.U(a.user))(c.Info)
+				gf.Submittable(true)(c.Info)
 			})
 		}
 

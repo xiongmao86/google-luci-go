@@ -468,6 +468,8 @@ func TestPurgesOnTriggerReuse(t *testing.T) {
 			gf.Owner("user-1"),
 			gf.CQ(+1, tStart, gf.U("user-1")),
 		)))
+		// A DryRun triggered by the owner who is also a dry-runner.
+		ct.AddDryRunner(ctx, "user-1")
 
 		var first *run.Run
 		ct.RunUntil(ctx, func() bool {

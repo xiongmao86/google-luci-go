@@ -59,9 +59,16 @@ func TestHandleLargeCLStack(t *testing.T) {
 		for i := range cis {
 			cis[i] = gf.CI(
 				gChangeFirst+i,
-				gf.Project(gRepo), gf.Ref(gRef), gf.Owner("user-1"), gf.PS(1),
-				gf.CQ(+2, ct.Clock.Now(), gf.U("user-1")), gf.Updated(ct.Clock.Now()))
+				gf.Project(gRepo), gf.Ref(gRef),
+				gf.Owner("user-1"), gf.PS(1),
+				gf.CQ(+2, ct.Clock.Now(), gf.U("user-1")),
+				gf.CR(+1, ct.Clock.Now(), gf.U("user-2")),
+				gf.Submittable(true),
+				gf.Updated(ct.Clock.Now()))
 		}
+		// A FullRun triggered by a dry-runner owner and approved by a committer.
+		ct.AddDryRunner(ctx, "user-1")
+		ct.AddCommitter(ctx, "user-2")
 		ct.GFake.AddFrom(gf.WithCIs(gHost, gf.ACLRestricted(lProject), cis...))
 		for i, child := range cis {
 			for _, parent := range cis[:i] {
