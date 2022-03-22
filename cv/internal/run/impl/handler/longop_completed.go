@@ -37,8 +37,6 @@ func (impl *Impl) OnLongOpCompleted(ctx context.Context, rs *state.RunState, res
 	case run.IsEnded(runStatus):
 		logging.Debugf(ctx, "Ignoring %s long operation %q because Run is %s", result.GetStatus(), result.GetOperationId(), runStatus)
 		return &Result{State: rs}, nil
-	case runStatus == run.Status_PENDING:
-		return nil, errors.Reason("expected at least RUNNING status, got %s", runStatus).Err()
 	}
 
 	op := rs.OngoingLongOps.GetOps()[result.GetOperationId()]
