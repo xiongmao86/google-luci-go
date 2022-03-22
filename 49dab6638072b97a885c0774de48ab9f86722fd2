@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be5dacfd_a1bab68d",
+        "filename": "cv/internal/changelist/mutator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-22T19:46:42Z",
+      "side": 1,
+      "message": "nit: I feel somewhat awkward to call it here before datastore.Put. Maybe we can move this logic after m.dispatchBatchNotify as a separate function or maybe even in dispatchBatchNotify.",
+      "revId": "49dab6638072b97a885c0774de48ab9f86722fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6e85de_feee5e86",
+        "filename": "cv/internal/changelist/mutator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-22T19:46:42Z",
+      "side": 1,
+      "message": "I\u0027d encapsulate this in tryjob/cancel package. I\u0027d imagine tryjob/cancel package gain a method like\n```\n  func NotifyCancelStaleTryjobs(ctx context.Context, clid common.clid, prevMinPS, curMinPs int32) error {\n  // tq.AddTask(...)\n  \n}\n```\n\n\nI\u0027d also create a tryjobCancellatorNotifier interface like rm and pm for dependency injection so that it is easier to test.",
+      "range": {
+        "startLine": 408,
+        "startChar": 10,
+        "endLine": 414,
+        "endChar": 5
+      },
+      "revId": "49dab6638072b97a885c0774de48ab9f86722fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
