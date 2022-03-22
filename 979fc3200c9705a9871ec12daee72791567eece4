@@ -251,6 +251,30 @@
       },
       "revId": "979fc3200c9705a9871ec12daee72791567eece4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1c31c1_e3c2a92e",
+        "filename": "server/span/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-22T19:59:15Z",
+      "side": 1,
+      "message": "\u003e Done.  I went with the single common request options approach, rather than asking callers to set default spanner.ReadOptions and spanner.QueryOptions separately.  Partly due to YAGNI, but also because I think there\u0027s a distinction between fairly general request options (priority, tag), and options that are much more likely to be adjusted per callsite (like ReadOptions.Limit or QueryOptions.Mode).\n\u003e \n\u003e Although I\u0027m not entirely convinced that the extra API complexity of exporting another type and a setter that takes a callback function is justified just to reduce the context chain by 1 element.  Is this code really so performance sensitive that it\u0027s worth sacrificing simplicity here?\n\nIt the case of death by thousand cuts. Adding a value to the context slows down *all* context lookups. There are a lot of them all over the stack (e.g. logging does a bunch of lookups, making RPCs does a whole lot of lookups, etc). Adding one extra value won\u0027t suddenly make everything slow, but when multiple layers of the stack all put extra crap in there, it may start to be noticeable. For that reason I ask to avoid using unnecessary context values in *shared libraries* (like span), if it is easy to avoid them. I\u0027d care less if it was ResultDB own code. I don\u0027t have any hard data to support my claim, it is just my gut feeling. Why make something slower if it is not hard to make it not be slower?\n\n(Also IMO this CL doesn\u0027t look more complex now compared to how it looked before, it looks cleaner).\n\n\u003e \n\u003e I appreciate that there\u0027s potentially quadratic growth here: each extra type of value in the context implies 1 more lookup, and probably 1 (but maybe 0, or maybe multiple) extra elements in the context chain.  But it seems unlikely to make a significant difference to me in practice (where I expect N is typically \u003c10), so if you have data or anecdotes to the contrary I\u0027d be curious to learn more.",
+      "parentUuid": "5c2d1e24_510ff3c9",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 26
+      },
+      "revId": "979fc3200c9705a9871ec12daee72791567eece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
