@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55f9320_c1525940",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-03-22T01:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "888a0a40_78d009f4",
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c57ceb0_994d4482",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf4c7984_61b628cd",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-03-22T01:51:54Z",
+      "side": 1,
+      "message": "Fixed doc. It just gets the value provided it\u0027s already been loaded using the other template. Same as with updateEntry + setEntry, these templates have to be concatenated correctly to make sense.\n\nI\u0027m not sure there\u0027s any point in having a utility function, since that function won\u0027t be reusable. It\u0027ll only be used by the admin service\u0027s Get method. The library\u0027s regular Update method cannot reuse it because the templates need to be concatenated differently to update multiple entries. Your proposed utility function is already inlined below in the one place it\u0027ll be used.",
+      "parentUuid": "5c57ceb0_994d4482",
+      "range": {
+        "startLine": 40,
+        "startChar": 53,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36498917_7328fd1d",
         "filename": "server/quota/admin.go",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2022-03-15T00:25:57Z",
       "side": 1,
       "message": "I\u0027d rename these as singular nouns.\n: readerGroup, writerGroup",
+      "range": {
+        "startLine": 120,
+        "startChar": 25,
+        "endLine": 120,
+        "endChar": 42
+      },
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91876e23_e001b56b",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-03-22T01:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36498917_7328fd1d",
       "range": {
         "startLine": 120,
         "startChar": 25,
@@ -140,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20c6e1a_208260e4",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-03-22T01:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1d16275_7cc7b120",
+      "range": {
+        "startLine": 124,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 4
+      },
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fa6fba2_f981d7ee",
@@ -187,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9dbb619_232ddbe8",
+        "filename": "server/quota/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-03-22T01:51:54Z",
+      "side": 1,
+      "message": "That\u0027s right, the admin service isn\u0027t really supposed to be used in ordinary circumstances. If there\u0027s a bug in the quota library, a redis outage, or something a service owner or oncall needs to take a look at, the admin service will provide a way for that person to debug issues and reset things.\n\nHypothetically if there are specific quotas that certain users are allowed to reset while the quota library is operating normally, services can expose ACLed endpoints to credit quota (the sample app has an example).",
+      "parentUuid": "ed4069b5_d333def6",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 135
+      },
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd0e89e4_4cf598ec",
@@ -204,6 +318,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b148c78a_08527b81",
+        "filename": "server/quota/proto/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-03-22T01:51:54Z",
+      "side": 1,
+      "message": "The policy name with \"${user}\" in it is needed to fetch the default value (used to compute replenishment, and lazy initialization when fetching the quota for a user for the first time).",
+      "parentUuid": "bd0e89e4_4cf598ec",
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5af56fe6_ef7337ca",
@@ -217,6 +349,30 @@
       "writtenOn": "2022-03-15T00:25:57Z",
       "side": 1,
       "message": "What does `Errs` mean? If you meant it to be like \"This would return errors if the context doesn\u0027t contain ...\", then please elaborate more.\n\nI can see that this func can return an error for other reasons, such as proto unmarshal failure.",
+      "range": {
+        "startLine": 68,
+        "startChar": 42,
+        "endLine": 68,
+        "endChar": 46
+      },
+      "revId": "7930f6026ba84290872bab1db6bef40286f77e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce9aac51_e73a0913",
+        "filename": "server/quota/quotaconfig/configservice/configservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-03-22T01:51:54Z",
+      "side": 1,
+      "message": "\"Err\" is a verb meaning \"to commit an error\": https://en.wiktionary.org/wiki/err#Verb.\n\"This function errs if the context doesn\u0027t contain...\"\nThis sentence is intended to indicate that callers have to set up the context correctly before using this method.\n\nproto.Unmarshal error is very unexpected, it means this package is incorrectly implemented because something other than a proto got written to the cache. I don\u0027t think it\u0027s necessary to document that details of internal errors for users of these methods, since there\u0027s probably nothing they can do to fix the error.",
+      "parentUuid": "5af56fe6_ef7337ca",
       "range": {
         "startLine": 68,
         "startChar": 42,
