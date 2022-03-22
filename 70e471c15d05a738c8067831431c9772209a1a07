@@ -46,6 +46,30 @@
       },
       "revId": "70e471c15d05a738c8067831431c9772209a1a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b778c39_54434556",
+        "filename": "milo/buildsource/buildbucket/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-22T22:50:37Z",
+      "side": 1,
+      "message": "Can\u0027t think of anything for now. This one is a bit special because some build events don\u0027t have the project in the message. Otherwise, I could\u0027ve just keep using AsProject. (in the past, they are simply ignored).\n\nI can setup the CLs and let you review it.\nI think I need to\n1. setup a group in permissions.py if there\u0027s no existing group for this.\n2. add milo service account to the group in chrome-infra-auth(-dev) (probably don\u0027t have permission to do this for prod).\n3. deploy auth service.\nIs this correct?",
+      "parentUuid": "37e8b19d_47e2dea9",
+      "range": {
+        "startLine": 111,
+        "startChar": 49,
+        "endLine": 111,
+        "endChar": 60
+      },
+      "revId": "70e471c15d05a738c8067831431c9772209a1a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
