@@ -87,6 +87,30 @@
       },
       "revId": "0183a6721b212bb3275ea268fa75d3d5084f2dfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f250a3b_2ce475cc",
+        "filename": "milo/buildsource/buildbucket/pubsub_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-22T02:22:29Z",
+      "side": 1,
+      "message": "I\u0027m relaxing it to be less than (timeBucketDuration - 50ms).\n50ms is just an arbitrary buffer.\nThe main point being the function call should not block until the start of the next bucket.",
+      "parentUuid": "a244e77a_7b6de209",
+      "range": {
+        "startLine": 347,
+        "startChar": 43,
+        "endLine": 347,
+        "endChar": 113
+      },
+      "revId": "0183a6721b212bb3275ea268fa75d3d5084f2dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
