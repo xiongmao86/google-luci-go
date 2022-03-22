@@ -62,6 +62,7 @@ import (
 	runbq "go.chromium.org/luci/cv/internal/run/bq"
 	runimpl "go.chromium.org/luci/cv/internal/run/impl"
 	"go.chromium.org/luci/cv/internal/run/pubsub"
+	tjcancel "go.chromium.org/luci/cv/internal/tryjob/cancel"
 )
 
 const (
@@ -157,7 +158,8 @@ func (t *Test) SetUp() (ctx context.Context, deferme func()) {
 	gFactory := t.GFactory()
 	t.PMNotifier = prjmanager.NewNotifier(t.TQDispatcher)
 	t.RunNotifier = run.NewNotifier(t.TQDispatcher)
-	clMutator := changelist.NewMutator(t.TQDispatcher, t.PMNotifier, t.RunNotifier)
+	cancellator := tjcancel.NewCancellator(t.TQDispatcher)
+	clMutator := changelist.NewMutator(t.TQDispatcher, t.PMNotifier, t.RunNotifier, cancellator)
 	clUpdater := changelist.NewUpdater(t.TQDispatcher, clMutator)
 	gerritupdater.RegisterUpdater(clUpdater, gFactory)
 	_ = pmimpl.New(t.PMNotifier, t.RunNotifier, clMutator, gFactory, clUpdater)

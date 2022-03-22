@@ -57,7 +57,8 @@ func TestMutatorSingleCL(t *testing.T) {
 
 		pm := pmMock{}
 		rm := rmMock{}
-		m := NewMutator(ct.TQDispatcher, &pm, &rm)
+		tj := tjMock{}
+		m := NewMutator(ct.TQDispatcher, &pm, &rm, &tj)
 
 		execBatchOnCLUpdatedTask := func() {
 			So(ct.TQ.Tasks(), ShouldHaveLength, 1)
@@ -284,7 +285,8 @@ func TestMutatorBatch(t *testing.T) {
 
 		pm := pmMock{}
 		rm := rmMock{}
-		m := NewMutator(ct.TQDispatcher, &pm, &rm)
+		tj := tjMock{}
+		m := NewMutator(ct.TQDispatcher, &pm, &rm, &tj)
 
 		Convey(fmt.Sprintf("with %d CLs already in Datastore", N), func() {
 			var clids common.CLIDs
@@ -461,7 +463,8 @@ func TestMutatorConcurrent(t *testing.T) {
 
 		pm := pmMock{}
 		rm := rmMock{}
-		m := NewMutator(ct.TQDispatcher, &pm, &rm)
+		tj := tjMock{}
+		m := NewMutator(ct.TQDispatcher, &pm, &rm, &tj)
 
 		ctx, fb := featureBreaker.FilterRDS(ctx, nil)
 		// Use a single random source for all flaky.Errors(...) instances. Otherwise
@@ -597,6 +600,12 @@ func (r *rmMock) NotifyCLsUpdated(ctx context.Context, rid common.RunID, events 
 		clid := common.CLID(e.GetClid())
 		m[clid] = max(m[clid], e.GetEversion())
 	}
+	return nil
+}
+
+type tjMock struct{}
+
+func (t *tjMock) NotifyCancelStale(ctx context.Context, clid common.CLID, prevMinEquivalentPatchset, currentMinEquivalentPatchset int32) error {
 	return nil
 }
 

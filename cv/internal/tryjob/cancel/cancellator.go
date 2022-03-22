@@ -80,6 +80,22 @@ func (c *Cancellator) RegisterBackend(b cancellatorBackend) {
 	c.backends[kind] = b
 }
 
+func (c *Cancellator) NotifyCancelStale(ctx context.Context, clid common.CLID, prevMinEquivalentPatchset, currentMinEquivalentPatchset int32) error {
+	if prevMinEquivalentPatchset < currentMinEquivalentPatchset {
+		err := c.tqd.AddTask(ctx, &tq.Task{
+			Payload: &tryjob.CancelStaleTryjobsTask{
+				Clid:                     int64(clid),
+				PreviousMinEquivPatchset: prevMinEquivalentPatchset,
+				CurrentMinEquivPatchset:  currentMinEquivalentPatchset,
+			},
+		})
+		if err != nil {
+			return errors.Annotate(err, "failed to schedule task to cancel stale tryjobs for CLID %d", clid).Err()
+		}
+	}
+	return nil
+}
+
 func (c *Cancellator) handleTask(ctx context.Context, task *tryjob.CancelStaleTryjobsTask) error {
 	if task.PreviousMinEquivPatchset >= task.CurrentMinEquivPatchset {
 		panic(fmt.Errorf("patchset numbers expected to increase monotonically"))
