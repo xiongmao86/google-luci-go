@@ -64,10 +64,15 @@ func TestSubmissionDuringClosedTree(t *testing.T) {
 			ct.GFake.AddFrom(gf.WithCIs(gHost, gf.ACLRestricted(lProject), gf.CI(
 				gChange, gf.Project(gRepo), gf.Ref(gRef),
 				gf.Owner("user-1"),
-				gf.CQ(+2, ct.Clock.Now(), gf.U("user-2")), gf.Updated(ct.Clock.Now()),
+				gf.CQ(+2, ct.Clock.Now(), gf.U("user-2")),
+				gf.CR(+1, ct.Clock.Now(), gf.U("user-2")),
+				gf.Submittable(true),
+				gf.Updated(ct.Clock.Now()),
 				gf.Desc(descriptions[gChange]),
 			)))
 		}
+		// A FullRun triggered by a reviewer who is also a committer.
+		ct.AddCommitter(ctx, "user-2")
 
 		// Start CQDaemon and make it succeed the Run immediately.
 		ct.MustCQD(ctx, lProject).SetVerifyClbk(
