@@ -22,6 +22,30 @@
       },
       "revId": "f97090b251cf1ea1fe5b5e40fd42ea91bcdda0e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6758c0f_def9162a",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-22T23:30:12Z",
+      "side": 1,
+      "message": "ah, yeah, fixed.",
+      "parentUuid": "b1a7e129_4063aa46",
+      "range": {
+        "startLine": 641,
+        "startChar": 7,
+        "endLine": 641,
+        "endChar": 61
+      },
+      "revId": "f97090b251cf1ea1fe5b5e40fd42ea91bcdda0e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
