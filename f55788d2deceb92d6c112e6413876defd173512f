@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70a83b7_94eccb98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T18:23:23Z",
+      "side": 1,
+      "message": "I guess it\u0027s the time now to stop the comparison?",
+      "revId": "f55788d2deceb92d6c112e6413876defd173512f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f11ce39f_358848fd",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T18:23:23Z",
+      "side": 1,
+      "message": "I\u0027m not sure if `run start` is the best event name here. Maybe \"Run failed\" or \"Run creation eligibility check\"?",
+      "range": {
+        "startLine": 103,
+        "startChar": 20,
+        "endLine": 103,
+        "endChar": 29
+      },
+      "revId": "f55788d2deceb92d6c112e6413876defd173512f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8ada1a_2801340f",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T18:23:23Z",
+      "side": 1,
+      "message": "I would just say\n\n```\nfailed to start the Run due to eligibility check. See reason at:\n  * CL1.MustURL()\n  * CL2.MustURL()\n```\n\n\nThe more I think of it, the more hesitant I am when using word \"ACL\" now. CheckRunCreate does perform ACL check, but it does more than that, like checking whether CL is submittable. That doesn\u0027t fall into the category of ACL check, imo. Therefore, WDYT we start using term Run Create Eligibility or Run Start Eligibility from now on?",
+      "range": {
+        "startLine": 103,
+        "startChar": 33,
+        "endLine": 103,
+        "endChar": 85
+      },
+      "revId": "f55788d2deceb92d6c112e6413876defd173512f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f438a7a1_17c2735f",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T18:23:23Z",
+      "side": 1,
+      "message": "This will be problematic. This will essentially create one cancellation task for each CL. Instead, we should create one task for all CLs. Because if we create N tasks for N CLs, when any of those tasks complete, the run will be ended. However, we should wait for all tasks to complete before end the Run. This is an oversight on me when coding this. Maybe in the long op validation function, we should check we have at most 1 triggers cancellation task.\n\nThe existing task input supports that[1]. We just need to change the signature of this method because before we don\u0027t have such requirement to post different message on different CLs.\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/storage.proto;l\u003d357-368;drc\u003de095d4b2058caec2cf25633d4979fd34cd9ee0e1",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 32
+      },
+      "revId": "f55788d2deceb92d6c112e6413876defd173512f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
