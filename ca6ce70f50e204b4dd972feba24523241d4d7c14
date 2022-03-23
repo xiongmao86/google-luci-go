@@ -22,6 +22,30 @@
       },
       "revId": "ca6ce70f50e204b4dd972feba24523241d4d7c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b34c31_ee551fa5",
+        "filename": "common/api/buildbucket/buildbucket/v1/address.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-23T22:53:46Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "a5463a11_212989ce",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 23
+      },
+      "revId": "ca6ce70f50e204b4dd972feba24523241d4d7c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
