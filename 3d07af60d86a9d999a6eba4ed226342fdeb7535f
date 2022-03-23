@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5b689b_e7ea8a92",
+        "filename": "cv/internal/cvtesting/e2e/e2e.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-23T19:43:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a126d96_32b63f93",
+      "revId": "3d07af60d86a9d999a6eba4ed226342fdeb7535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14dba7e8_ae3b23f3",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd691f5e_a63b4a2f",
+        "filename": "cv/internal/gerrit/gerritfake/fake.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-23T19:43:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14dba7e8_ae3b23f3",
+      "revId": "3d07af60d86a9d999a6eba4ed226342fdeb7535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f63596d_276255a1",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-03-23T18:25:51Z",
       "side": 1,
       "message": "nit: What about just `func Approve() CIModifier`? LUCI CV never inspect and care about `Code-Review` label so we don\u0027t really need to go out of our way to set it?",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 1
+      },
+      "revId": "3d07af60d86a9d999a6eba4ed226342fdeb7535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efa88301_aa93bbfe",
+        "filename": "cv/internal/gerrit/gerritfake/fake.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-23T19:43:51Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "9f63596d_276255a1",
       "range": {
         "startLine": 553,
         "startChar": 0,
