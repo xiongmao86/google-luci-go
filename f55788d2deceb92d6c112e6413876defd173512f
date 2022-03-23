@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "907203be_cadf105e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-23T23:01:42Z",
+      "side": 1,
+      "message": "I will take off the comparison when or after CQD stops checking ACLs for Runs. I think we will need cleanup CLs to stop CQD to run GerritVerifier?",
+      "parentUuid": "c70a83b7_94eccb98",
+      "revId": "f55788d2deceb92d6c112e6413876defd173512f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f11ce39f_358848fd",
         "filename": "cv/internal/run/impl/handler/start.go",
         "patchSetId": 4
@@ -64,6 +82,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19878eb0_27df5e05",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-23T23:01:42Z",
+      "side": 1,
+      "message": "Existing labels omits \"Run\" in the label.\nhttps://screenshot.googleplex.com/9LatYcsPAErNFja\n\nUpdated with `Start failed`.",
+      "parentUuid": "f11ce39f_358848fd",
+      "range": {
+        "startLine": 103,
+        "startChar": 20,
+        "endLine": 103,
+        "endChar": 29
+      },
+      "revId": "f55788d2deceb92d6c112e6413876defd173512f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18132938_2bf42ffb",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-23T23:01:42Z",
+      "side": 1,
+      "message": "I actually don\u0027t like the term \"Create\". It\u0027s because run.CreateTime !\u003d run.StartTime. We even have a metric to track the period between run.StartTime and run.CreateTime.\n\nI understand that RunCreation is not visible but only RunStart is visible to CV users. So..RunCreation may be more intuitive to users, but I still prefer to use the same terms to avoid unnecessary confusions to someone who reads our codes for investigation.\n\nThe existing LogEntry message is also called \"Run start\". Hence, let\u0027s call it \"Run start eligibility\".",
+      "parentUuid": "eb8ada1a_2801340f",
+      "range": {
+        "startLine": 103,
+        "startChar": 33,
+        "endLine": 103,
+        "endChar": 85
+      },
+      "revId": "f55788d2deceb92d6c112e6413876defd173512f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f438a7a1_17c2735f",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-03-23T18:23:23Z",
       "side": 1,
       "message": "This will be problematic. This will essentially create one cancellation task for each CL. Instead, we should create one task for all CLs. Because if we create N tasks for N CLs, when any of those tasks complete, the run will be ended. However, we should wait for all tasks to complete before end the Run. This is an oversight on me when coding this. Maybe in the long op validation function, we should check we have at most 1 triggers cancellation task.\n\nThe existing task input supports that[1]. We just need to change the signature of this method because before we don\u0027t have such requirement to post different message on different CLs.\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/storage.proto;l\u003d357-368;drc\u003de095d4b2058caec2cf25633d4979fd34cd9ee0e1",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 32
+      },
+      "revId": "f55788d2deceb92d6c112e6413876defd173512f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed020bc_7fa85cd3",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-23T23:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f438a7a1_17c2735f",
       "range": {
         "startLine": 104,
         "startChar": 2,
