@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20497da1_6d6095d0",
+        "filename": "cv/internal/gerrit/gerritfake/fake.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T20:23:37Z",
+      "side": 1,
+      "message": "I think it\u0027s Disapprove 😄",
+      "range": {
+        "startLine": 561,
+        "startChar": 5,
+        "endLine": 561,
+        "endChar": 14
+      },
+      "revId": "b16c45223486d5f5514a125665a3e56bfb3f5f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
