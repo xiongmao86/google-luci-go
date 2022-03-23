@@ -94,19 +94,23 @@ func (impl *Impl) Start(ctx context.Context, rs *state.RunState) (*Result, error
 		return nil, err
 	}
 
-	switch result, err := acls.CheckRunCreate(ctx, cg, trs, cls); {
+	switch aclResult, err := acls.CheckRunCreate(ctx, cg, trs, cls); {
 	case err != nil:
 		return nil, errors.Annotate(err, "CheckRunCreate").Err()
-	case result.OK():
+	case aclResult.OK():
 		rs.CreationAllowed = run.CreationAllowedYes
-	case !result.OK():
-		// Let the Run move forwards.
-		// CQD should reject the Run via the migration steps.
-		//
-		// TODO(crbug/1268574): cancel the Run, once it's verified that
-		// both (CQ and CV) implementations agree with each other.
-		logging.Debugf(ctx, "crbug/1268574 - %s\n%s", rs.ID, result.FailuresSummary())
+	case !aclResult.OK():
+		rs.LogInfof(ctx, "run start", "failed to pass the ACL requirements for Run Creation")
+		for _, cl := range cls {
+			scheduleTriggersCancellation(ctx, rs, common.CLIDs{cl.ID}, reviewInputMeta{
+				message:        aclResult.Failure(cl),
+				notify:         gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
+				addToAttention: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
+				reason:         "Couldn't start the CQ/CV Run.",
+			}, run.Status_FAILED)
+		}
 		rs.CreationAllowed = run.CreationAllowedNo
+		return &Result{State: rs}, nil
 	}
 
 	switch _, err := requirement.Compute(ctx, requirement.Input{
