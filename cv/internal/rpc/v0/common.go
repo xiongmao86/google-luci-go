@@ -83,7 +83,15 @@ func populateRunResponse(ctx context.Context, r *run.Run) (resp *apiv0pb.Run, er
 	tryjobs := make([]*apiv0pb.Tryjob, len(r.Tryjobs.GetTryjobs()))
 	for i, tj := range r.Tryjobs.GetTryjobs() {
 		tryjobs[i] = &apiv0pb.Tryjob{
-			Status: versioning.TryjobStatusV0(tj.Status),
+			Status:   versioning.TryjobStatusV0(tj.Status),
+			Critical: apiv0pb.Trinary_NO,
+			Reuse:    apiv0pb.Trinary_NO,
+		}
+		if tj.Critical {
+			tryjobs[i].Critical = apiv0pb.Trinary_YES
+		}
+		if tj.Reused {
+			tryjobs[i].Reuse = apiv0pb.Trinary_YES
 		}
 		if result := tj.GetResult(); result != nil {
 			tryjobs[i].Result = &apiv0pb.Tryjob_Result{
