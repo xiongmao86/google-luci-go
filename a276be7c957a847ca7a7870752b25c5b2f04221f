@@ -22,6 +22,30 @@
       },
       "revId": "a276be7c957a847ca7a7870752b25c5b2f04221f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cece18ef_9bbaae11",
+        "filename": "cv/internal/run/impl/handler/longop_completed.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-23T20:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "025aaa31_0262aa82",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "a276be7c957a847ca7a7870752b25c5b2f04221f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
