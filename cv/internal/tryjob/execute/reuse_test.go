@@ -22,6 +22,7 @@ import (
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 
 	recipe "go.chromium.org/luci/cv/api/recipe/v1"
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
@@ -175,5 +176,27 @@ func TestReuse(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(reuse, ShouldBeFalse)
 		})
+	})
+}
+
+func TestComputeReuseKey(t *testing.T) {
+	t.Parallel()
+
+	Convey("computeReuseKey works", t, func() {
+		cls := []*run.RunCL{
+			{
+				ID: 22222,
+				Detail: &changelist.Snapshot{
+					MinEquivalentPatchset: 22,
+				},
+			},
+			{
+				ID: 11111,
+				Detail: &changelist.Snapshot{
+					MinEquivalentPatchset: 11,
+				},
+			},
+		}
+		So(computeReuseKey(cls), ShouldEqual, "2Yh+hI8zJZFe8ac1TrrFjATWGjhiV9aXsKjNJIhzATk=")
 	})
 }
