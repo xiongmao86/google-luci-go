@@ -16,6 +16,52 @@
       "message": "This is a version of the previous proto change CL (https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3527176) but using the LocationFilter message approach.",
       "revId": "bc1656a994e74047399e00e7d4d7fc504a706d67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c79d394_9860c50e",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-03-23T22:02:34Z",
+      "side": 1,
+      "message": "This needs to be updated since it\u0027s fields in a message now rather than -.",
+      "range": {
+        "startLine": 556,
+        "startChar": 0,
+        "endLine": 560,
+        "endChar": 74
+      },
+      "revId": "bc1656a994e74047399e00e7d4d7fc504a706d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5179896f_81b52673",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-03-23T22:02:34Z",
+      "side": 1,
+      "message": "Also needs updating.",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 66
+      },
+      "revId": "bc1656a994e74047399e00e7d4d7fc504a706d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
