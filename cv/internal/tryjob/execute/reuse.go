@@ -16,6 +16,10 @@ package execute
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/base64"
+	"fmt"
+	"sort"
 	"time"
 
 	"go.chromium.org/luci/common/clock"
@@ -73,4 +77,21 @@ func canReuseForMode(output *recipe.Output, mode run.Mode) bool {
 	}
 	// No modes matched, so reuse is disallowed for the target mode.
 	return false
+}
+
+// computeReuseKey computes the reuse key for a tryjob based on the CLs it
+// involves.
+func computeReuseKey(cls []*run.RunCL) string {
+	clPatchsets := make(sort.StringSlice, len(cls))
+	for i, cl := range cls {
+		clPatchsets[i] = fmt.Sprintf("%d/%d", cl.ID, cl.Detail.GetMinEquivalentPatchset())
+	}
+	clPatchsets.Sort()
+	h := sha256.New()
+	for _, clPatchset := range clPatchsets {
+		h.Write([]byte(clPatchset))
+		h.Write([]byte{0})
+
+	}
+	return base64.StdEncoding.EncodeToString(h.Sum(nil))
 }
