@@ -185,20 +185,24 @@ func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCa
 	return nil
 }
 
-func scheduleTriggersCancellation(ctx context.Context, rs *state.RunState, cls common.CLIDs, meta reviewInputMeta, statusIfSucceeded run.Status) {
+// scheduleTriggersCancellation enqueues a CancelTrigger long op for a given Run.
+//
+// Panics if len(metas) != len(rs.CLs)
+func scheduleTriggersCancellation(ctx context.Context, rs *state.RunState, metas []reviewInputMeta, statusIfSucceeded run.Status) {
 	if !run.IsEnded(statusIfSucceeded) {
 		panic(fmt.Errorf("expected a terminal status; got %s", statusIfSucceeded))
 	}
-	reqs := make([]*run.OngoingLongOps_Op_TriggersCancellation_Request, len(cls))
-	notify := fromGerritWhoms(meta.notify)
-	addToAttention := fromGerritWhoms(meta.addToAttention)
-	for i, cl := range cls {
+	if len(rs.CLs) != len(metas) {
+		panic(fmt.Errorf("len(rs.CLs) is %d, but len(metas) is %d", len(rs.CLs), len(metas)))
+	}
+	reqs := make([]*run.OngoingLongOps_Op_TriggersCancellation_Request, len(rs.CLs))
+	for i, cl := range rs.CLs {
 		reqs[i] = &run.OngoingLongOps_Op_TriggersCancellation_Request{
 			Clid:                 int64(cl),
-			Notify:               notify,
-			Message:              meta.message,
-			AddToAttention:       addToAttention,
-			AddToAttentionReason: meta.reason,
+			Notify:               fromGerritWhoms(metas[i].notify),
+			Message:              metas[i].message,
+			AddToAttention:       fromGerritWhoms(metas[i].addToAttention),
+			AddToAttentionReason: metas[i].reason,
 		}
 	}
 	rs.EnqueueLongOp(&run.OngoingLongOps_Op{
