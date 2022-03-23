@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "1fb393504430f1d9cc67a5f9e9873c9fc93c1650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5918359_00ba113d",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-23T22:15:59Z",
+      "side": 1,
+      "message": "I was a bit confused that I had to look ahead to the model.go file to find an explanation of why the computation is implemented like this.",
+      "revId": "1fb393504430f1d9cc67a5f9e9873c9fc93c1650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26808dd1_f19c82ef",
+        "filename": "cv/internal/tryjob/execute/reuse_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-23T22:15:59Z",
+      "side": 1,
+      "message": "I guess the test here is to ensure that the computation yields the same as the legacy version for migration reasons.\n\nI don\u0027t know whether it would be worth it to add in a comment a python snippet that would yield the exact string we are comparing, that could be copied and pasted into any terminal.\n\ne.g.\n\n`python3 -c \u0027import base64;from hashlib import sha256;print(base64.b64encode(sha256(\"\\0\".join(sorted(\"%d/%d\"%(x[0], x[1]) for x in [[11111,11],[22222,22]])).encode(\"utf-8\")).digest()))\u0027`\n\nprints\n`b\u00272Yh+hI8zJZFe8ac1TrrFjATWGjhiV9aXsKjNJIhzATk\u003d\u0027` in my machine",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 24
+      },
+      "revId": "1fb393504430f1d9cc67a5f9e9873c9fc93c1650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
