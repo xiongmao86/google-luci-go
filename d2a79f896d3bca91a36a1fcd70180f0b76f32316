@@ -16,6 +16,115 @@
       "message": "PTAL, I had to touch a lot of stuff.",
       "revId": "d2a79f896d3bca91a36a1fcd70180f0b76f32316",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40559932_f9749743",
+        "filename": "cv/internal/changelist/mutator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T00:05:09Z",
+      "side": 1,
+      "message": "Should we also check whether priorMinEquivalentPatchset \u003e 0 (i.e.) first import of this change. There\u0027s no point to call cancel stale tryjobs if CV has never seen this tryjob before.",
+      "range": {
+        "startLine": 446,
+        "startChar": 5,
+        "endLine": 446,
+        "endChar": 28
+      },
+      "revId": "d2a79f896d3bca91a36a1fcd70180f0b76f32316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ab6a61_d2102dfc",
+        "filename": "cv/internal/changelist/mutator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T00:05:09Z",
+      "side": 1,
+      "message": "don\u0027t tag it here. tag it inside `NotifyCancelStale` instead. The caller has no knowledge on whether an error is transient or not.",
+      "range": {
+        "startLine": 448,
+        "startChar": 11,
+        "endLine": 448,
+        "endChar": 35
+      },
+      "revId": "d2a79f896d3bca91a36a1fcd70180f0b76f32316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c719b8d_dc1955fb",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T00:05:09Z",
+      "side": 1,
+      "message": "So(tj.clNofitied, ShouldBeEmpty)",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "d2a79f896d3bca91a36a1fcd70180f0b76f32316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e3d72f_575440fa",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T00:05:09Z",
+      "side": 1,
+      "message": "I would at least record the clid notified and assert them in test.",
+      "revId": "d2a79f896d3bca91a36a1fcd70180f0b76f32316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8274c71a_a509d49d",
+        "filename": "cv/internal/tryjob/cancel/cancellator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T00:05:09Z",
+      "side": 1,
+      "message": "As discussed, it\u0027s a bit awkward to give this function to cancellator. Maybe we can have a similar structure as run.Notifier[1] in tryjob package. This way, we could decouple the notification/submission of task with the actual implementation of task.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/notify.go;l\u003d46-51;drc\u003d556d47c5f0f4909d716edb134bc14bc522977bff",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 22
+      },
+      "revId": "d2a79f896d3bca91a36a1fcd70180f0b76f32316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
