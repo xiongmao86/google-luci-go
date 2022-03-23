@@ -18,6 +18,8 @@ package cv.v0;
 
 option go_package = "go.chromium.org/luci/cv/api/v0;cvpb";
 
+import "go.chromium.org/luci/cv/api/v0/common.proto";
+
 // Tryjob represents a Run's view of a tryjob.
 message Tryjob {
   // Status is a high level status of a Tryjob.
@@ -88,4 +90,17 @@ message Tryjob {
 
   // Result of the tryjob.
   Result result = 3;
+
+  // Indicates whether this tryjob is considered critical to the Run final
+  // status. If true, failure of this tryjob will fail the Run immediately.
+  // Run is considered SUCCEEDED iff all critical tryjobs have passed.
+  //
+  // As of Mar. 2022, a Tryjob is considered critical if it is not experimental
+  // or it is triggered directly by `Cq-Include-Trybots` footer.
+  Trinary critical = 4;
+
+  // Indicates whether a run is reusing this tryjob rather than trigger
+  // its own tryjob. A run may reuse tryjobs triggered by some Previous runs or
+  // maually by developer or etc. as long as CV sees fit.
+  Trinary reuse = 5;
 }
