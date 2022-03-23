@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18b3d12_717ff078",
+        "filename": "cv/internal/migration/run.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T17:48:43Z",
+      "side": 1,
+      "message": "Run trigger.",
+      "range": {
+        "startLine": 206,
+        "startChar": 50,
+        "endLine": 206,
+        "endChar": 54
+      },
+      "revId": "4b7172d175fcbeb8e98341188fe42a1737429efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "415d7585_ae218aa8",
+        "filename": "cv/internal/migration/run.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T17:48:43Z",
+      "side": 1,
+      "message": "nit: move after L236",
+      "range": {
+        "startLine": 228,
+        "startChar": 1,
+        "endLine": 228,
+        "endChar": 22
+      },
+      "revId": "4b7172d175fcbeb8e98341188fe42a1737429efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
