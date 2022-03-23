@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d030a3d6_a1d59ed7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-23T20:54:23Z",
+      "side": 1,
+      "message": "The dev build failed - https://chromium-swarm-dev.appspot.com/task?d\u003dtrue\u0026id\u003d59d0e3a0f9a50910\u0026w\u003dtrue. The log `Returning exit code from user subprocess: -1` doesn\u0027t give enough information.  If I download the same bbagent binary and upload via led,  it is able to run steps - https://chromium-swarm-dev.appspot.com/task?id\u003d59d0f0ccf43ee210 for mac-rel-swarming dev builder. I ran out of theories and have to print more logs in dev. \n\nWill revert this cl after debugging.",
+      "revId": "7a9fff696c92e4a5fed02ffc967729d4616c2a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
