@@ -58,6 +58,7 @@ func ParseBuildAddress(address string) (id int64, project, bucket, builder strin
 }
 
 // BucketNameToV2 converts a v1 Bucket name to the v2 constituent parts.
+// An error is returned if the bucketname does not match the expected format.
 // The difference between the bucket name is that v2 uses short names, for example:
 // v1: luci.chromium.try
 // v2: try
