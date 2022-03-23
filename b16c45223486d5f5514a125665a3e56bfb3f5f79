@@ -46,6 +46,30 @@
       },
       "revId": "b16c45223486d5f5514a125665a3e56bfb3f5f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "301083bb_b60faae9",
+        "filename": "cv/internal/gerrit/gerritfake/fake.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T20:48:10Z",
+      "side": 1,
+      "message": "I have the same feeling about `untrusted`. I think it should be `notTrusted`. but since cq is using it anyway. I guess that\u0027s fine :P",
+      "parentUuid": "0448a93d_10728ec3",
+      "range": {
+        "startLine": 561,
+        "startChar": 5,
+        "endLine": 561,
+        "endChar": 14
+      },
+      "revId": "b16c45223486d5f5514a125665a3e56bfb3f5f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
