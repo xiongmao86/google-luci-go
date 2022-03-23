@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b85e71b_509391f6",
+        "filename": "cv/internal/changelist/mutator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-23T22:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40559932_f9749743",
+      "range": {
+        "startLine": 446,
+        "startChar": 5,
+        "endLine": 446,
+        "endChar": 28
+      },
+      "revId": "d2a79f896d3bca91a36a1fcd70180f0b76f32316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6ab6a61_d2102dfc",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-23T00:05:09Z",
       "side": 1,
       "message": "don\u0027t tag it here. tag it inside `NotifyCancelStale` instead. The caller has no knowledge on whether an error is transient or not.",
+      "range": {
+        "startLine": 448,
+        "startChar": 11,
+        "endLine": 448,
+        "endChar": 35
+      },
+      "revId": "d2a79f896d3bca91a36a1fcd70180f0b76f32316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40547680_3b6df731",
+        "filename": "cv/internal/changelist/mutator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-23T22:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6ab6a61_d2102dfc",
       "range": {
         "startLine": 448,
         "startChar": 11,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57826fac_e9035d14",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-23T22:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c719b8d_dc1955fb",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "d2a79f896d3bca91a36a1fcd70180f0b76f32316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47e3d72f_575440fa",
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e8b5f6_577e845b",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-23T22:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e3d72f_575440fa",
+      "revId": "d2a79f896d3bca91a36a1fcd70180f0b76f32316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8274c71a_a509d49d",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-03-23T00:05:09Z",
       "side": 1,
       "message": "As discussed, it\u0027s a bit awkward to give this function to cancellator. Maybe we can have a similar structure as run.Notifier[1] in tryjob package. This way, we could decouple the notification/submission of task with the actual implementation of task.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/notify.go;l\u003d46-51;drc\u003d556d47c5f0f4909d716edb134bc14bc522977bff",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 22
+      },
+      "revId": "d2a79f896d3bca91a36a1fcd70180f0b76f32316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "705682c3_a94849c8",
+        "filename": "cv/internal/tryjob/cancel/cancellator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-23T22:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8274c71a_a509d49d",
       "range": {
         "startLine": 82,
         "startChar": 0,
