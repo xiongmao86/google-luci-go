@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ca427e_9d212b26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-24T02:50:32Z",
+      "side": 1,
+      "message": "Tested it and the cipd log is able to print out for any builder - https://chromium-swarm-dev.appspot.com/task?id\u003d59d2a199e1a32910",
+      "revId": "59fc6dc2b48dcae91d12f346471bdb6e0154ccaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
