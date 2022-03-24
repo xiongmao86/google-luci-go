@@ -39,6 +39,30 @@
       },
       "revId": "3552046397630a780a65fe17651e2e4240d86e6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa0eea74_8c278b32",
+        "filename": "cv/internal/tryjob/tjcancel/cancellator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-24T18:43:29Z",
+      "side": 1,
+      "message": "I think it is not really necessary. I made this only so that in tests I didn\u0027t have to create both a tryjob.Notifier and a tjcancel.Cancellator, otherwise calls to tryjob.Notifier error out because there is no tq registration of the task.\n\nWith this change, tests can only create a notifier and calls to schedule cancel tasks will not fail.\n\nI am not sure if this extra complexity is worth cleaner test code. I defer to you there.",
+      "parentUuid": "aeedb720_b9e9af36",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "3552046397630a780a65fe17651e2e4240d86e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
