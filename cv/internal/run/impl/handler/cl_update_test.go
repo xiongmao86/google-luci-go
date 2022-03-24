@@ -19,12 +19,11 @@ import (
 	"testing"
 	"time"
 
-	"google.golang.org/protobuf/proto"
-	"google.golang.org/protobuf/types/known/timestamppb"
-
 	"go.chromium.org/luci/common/clock"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
@@ -46,12 +45,24 @@ func TestOnCLsUpdated(t *testing.T) {
 		ctx, cancel := ct.SetUp()
 		defer cancel()
 
-		const lProject = "chromium"
-		const gHost = "x-review.example.com"
+		const (
+			lProject   = "chromium"
+			gHost      = "x-review.example.com"
+			committers = "committer-group"
+			dryRunners = "dry-runner-group"
+		)
 
 		cfg := &cfgpb.Config{
 			ConfigGroups: []*cfgpb.ConfigGroup{
-				{Name: "main"},
+				{
+					Name: "main",
+					Verifiers: &cfgpb.Verifiers{
+						GerritCqAbility: &cfgpb.Verifiers_GerritCQAbility{
+							CommitterList:    []string{committers},
+							DryRunAccessList: []string{dryRunners},
+						},
+					},
+				},
 			},
 		}
 		prjcfgtest.Create(ctx, lProject, cfg)
@@ -97,7 +108,13 @@ func TestOnCLsUpdated(t *testing.T) {
 		const gChange = 1
 		const gPatchSet = 5
 
-		ci := gf.CI(gChange, gf.PS(gPatchSet), gf.CQ(+2, triggerTime, gf.U("foo")))
+		ci := gf.CI(
+			gChange, gf.PS(gPatchSet),
+			gf.Owner("foo"),
+			gf.CQ(+2, triggerTime, gf.U("foo")),
+			gf.Approve(),
+		)
+		ct.AddMember("foo", committers)
 		cl := updateCL(ci, aplConfigOK, accessOK)
 		rcl := run.RunCL{
 			ID:      1,
@@ -111,7 +128,7 @@ func TestOnCLsUpdated(t *testing.T) {
 		ensureNoop := func() {
 			res, err := h.OnCLsUpdated(ctx, rs, common.CLIDs{1})
 			So(err, ShouldBeNil)
-			So(res.State, ShouldEqual, rs)
+			So(res.State, ShouldResemble, rs)
 			So(res.SideEffectFn, ShouldBeNil)
 			So(res.PreserveEvents, ShouldBeFalse)
 		}
@@ -139,7 +156,11 @@ func TestOnCLsUpdated(t *testing.T) {
 				})
 
 				Convey("is triggered by different user at the exact same time", func() {
-					updateCL(gf.CI(gChange, gf.PS(gPatchSet), gf.CQ(+2, triggerTime, gf.U("bar"))), aplConfigOK, accessOK)
+					updateCL(gf.CI(
+						gChange, gf.PS(gPatchSet),
+						gf.CQ(+2, triggerTime, gf.U("bar")),
+						gf.Approve(),
+					), aplConfigOK, accessOK)
 					ensureNoop()
 				})
 			})
@@ -189,6 +210,10 @@ func TestOnCLsUpdated(t *testing.T) {
 		Convey("Cancels Run on new Patchset", func() {
 			updateCL(gf.CI(gChange, gf.PS(gPatchSet+1), gf.CQ(+2, triggerTime, gf.U("foo"))), aplConfigOK, accessOK)
 			runAndVerifyCancelled("the patchset of https://x-review.example.com/c/1 has changed from 5 to 6")
+		})
+		Convey("Cancels Run if the approval was revoked", func() {
+			updateCL(gf.CI(gChange, gf.PS(gPatchSet), gf.Disapprove()), aplConfigOK, accessOK)
+			runAndVerifyCancelled("the trigger on https://x-review.example.com/c/1 has been removed")
 		})
 		Convey("Cancels Run on moved Ref", func() {
 			updateCL(gf.CI(gChange, gf.PS(gPatchSet), gf.CQ(+2, triggerTime, gf.U("foo")), gf.Ref("refs/heads/new")), aplConfigOK, accessOK)

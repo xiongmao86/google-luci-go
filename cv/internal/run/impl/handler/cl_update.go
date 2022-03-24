@@ -17,6 +17,7 @@ package handler
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 
 	"golang.org/x/sync/errgroup"
@@ -25,9 +26,11 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
+	"go.chromium.org/luci/cv/internal/acls"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
+	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
@@ -72,12 +75,20 @@ func (impl *Impl) OnCLsUpdated(ctx context.Context, rs *state.RunState, clids co
 		return nil, err
 	}
 
-	preserveEvents := false
+	shouldReconsider := false
+	hasNilSnapshot := false
 	var earliestReconsiderAt time.Time
 	for i := range clids {
+		if cls[i].Snapshot == nil {
+			// This doesn't necessarily assume that shouldCancel() would not
+			// return a cancelReason; hence, let it decide. The purpose of
+			// hasNilSnapshot is to decide whether runs.CheckRunCreate()
+			// should be checked or not.
+			hasNilSnapshot = true
+		}
 		switch reconsiderAt, cancellationReason := shouldCancel(ctx, cls[i], runCLs[i], cg); {
 		case !reconsiderAt.IsZero():
-			preserveEvents = true
+			shouldReconsider = true
 			if earliestReconsiderAt.IsZero() || earliestReconsiderAt.After(reconsiderAt) {
 				earliestReconsiderAt = reconsiderAt
 			}
@@ -85,13 +96,54 @@ func (impl *Impl) OnCLsUpdated(ctx context.Context, rs *state.RunState, clids co
 			return impl.Cancel(ctx, rs, []string{cancellationReason})
 		}
 	}
-	if preserveEvents {
+	if shouldReconsider {
 		logging.Debugf(ctx, "Will reconsider OnCLUpdated event(s) after %s", earliestReconsiderAt.Sub(clock.Now(ctx)))
 		if err := impl.RM.Invoke(ctx, rs.ID, earliestReconsiderAt); err != nil {
 			return nil, err
 		}
+		return &Result{State: rs, PreserveEvents: true}, nil
 	}
-	return &Result{State: rs, PreserveEvents: preserveEvents}, nil
+
+	// If any of the CLs has a nil snapshot, skip acls.CheckRunCreate().
+	// It needs snapshots for the entire CL set.
+	if hasNilSnapshot {
+		return &Result{State: rs}, nil
+	}
+
+	// Check the Run creation again, in case the Run is no longer valid
+	// with the newly updated CL info.
+	//
+	// TODO(ddoman): remove the following shallow copy.
+	// This shallow copy is because of rs.CreationAllowed. Once the migration
+	// is done, remove the below shallow copy along with the field.
+	rs = rs.ShallowCopy()
+	trs := make([]*run.Trigger, len(runCLs))
+	for i, r := range runCLs {
+		trs[i] = r.Trigger
+	}
+	switch aclResult, err := acls.CheckRunCreate(ctx, cg, trs, cls); {
+	case err != nil:
+		return nil, errors.Annotate(err, "CheckRunCreate").Err()
+	case !aclResult.OK():
+		var b strings.Builder
+		fmt.Fprintf(&b, "cancelling the Run because it no longer passes eligibility checks. See reasons at:")
+		for cl := range aclResult {
+			fmt.Fprintf(&b, "\n  * %s", cl.ExternalID.MustURL())
+		}
+		rs.LogInfof(ctx, "Run cancelled", b.String())
+		metas := make(map[common.CLID]reviewInputMeta, len(cls))
+		for _, cl := range cls {
+			metas[cl.ID] = reviewInputMeta{
+				message:        aclResult.Failure(cl),
+				notify:         gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
+				addToAttention: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
+				reason:         "The CQ/CV Run was cancelled.",
+			}
+		}
+		scheduleTriggersCancellation(ctx, rs, metas, run.Status_CANCELLED)
+		rs.CreationAllowed = run.CreationAllowedNo
+	}
+	return &Result{State: rs}, nil
 }
 
 func shouldCancel(ctx context.Context, cl *changelist.CL, rcl *run.RunCL, cg *prjcfg.ConfigGroup) (time.Time, string) {
