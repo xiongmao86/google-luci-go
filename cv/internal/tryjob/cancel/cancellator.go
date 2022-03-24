@@ -94,7 +94,7 @@ func (c *Cancellator) handleTask(ctx context.Context, task *tryjob.CancelStaleTr
 	// Any tryjobs that are successfully cancelled and their entities updated
 	// will not appear in subsequent runs of the query, ensuring progress.
 	return datastore.Run(ctx, q, func(tj *tryjob.Tryjob) error {
-		if tj.IsEnded() {
+		if tj.IsEnded() || !tj.TriggeredByCV || tj.SkipStaleCheck {
 			return nil
 		}
 		switch ended, err := c.allWatchingRunsEnded(ctx, tj); {

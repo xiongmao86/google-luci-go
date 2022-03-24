@@ -120,6 +120,17 @@ type Tryjob struct {
 	//
 	// Sorted and Indexed.
 	CLPatchsets []CLPatchset
+
+	// SkipStaleCheck indicates whether CV should let this tryjob run even if
+	// it becomes stale, e.g. by a new non-trivial patchset on one of this
+	// tryjob's CLs.
+	//
+	// If the Tryjob is not triggered by CV, then this is value is ignored and
+	// in effect it's assumed true. I.e. we don't cancel tryjobs not triggered
+	// by CV.
+	//
+	// This is populated by the executor based on the builder configuration.
+	SkipStaleCheck bool `gae:",noindex"`
 }
 
 // tryjobMap is intended to quickly determine if a given ExternalID is
