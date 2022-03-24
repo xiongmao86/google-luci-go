@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab050173_1c8e57a6",
+        "filename": "cv/internal/run/impl/handler/start_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-24T17:33:18Z",
+      "side": 1,
+      "message": "from my Pov, (2) is actually better but marginally. I\u0027m okay if you go with 3.\nThen I would at least change message to `\"failed to start the Run due to eligibility checks. See reasons at:\\n  * \" + cl1.ExternalID.MustURL()`",
+      "parentUuid": "cc12096d_030c0348",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "2333c3f347aa1179c8ba2c44ccff26885147e865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fea2c5c8_1a13689a",
         "filename": "cv/internal/run/impl/handler/start_test.go",
         "patchSetId": 5
