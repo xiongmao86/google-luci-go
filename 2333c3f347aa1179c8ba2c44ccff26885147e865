@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f472ca2_d010c1a4",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-24T17:24:10Z",
+      "side": 1,
+      "message": "Updated with a map. Adding a filed for clid in reviewInputMeta sounds good, but I will do it in a separate CL. It requires modifying other helps for submit.go and verification_completed.go",
+      "parentUuid": "e954b03b_6887cd86",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 38
+      },
+      "revId": "2333c3f347aa1179c8ba2c44ccff26885147e865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f19f6d80_321d22aa",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc12096d_030c0348",
+        "filename": "cv/internal/run/impl/handler/start_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-24T17:24:10Z",
+      "side": 1,
+      "message": "Is (1) or (2) better than (3) in readability? I found that (3) is more readable when there are many and long Conveys. \n\n(1)\n```\naddCL(1, triggerer, owner)\naddCL(2, triggerer, owner)\n...\nSo(cancelOp.Requests[0], ShouldResembleProto, {...., Clid: 1})\nSo(cancelOp.Requests[1], ShouldResembleProto, {...., Clid: 2})\n```\n\n(2)\n```\ncid1, cid2 :\u003d 1, 2\naddCL(cid1, triggerer, owner)\naddCL(cid2, triggerer, owner)\n...\nSo(cancelOp.Requests[0], ShouldResembleProto, {...., Clid: cid1})\nSo(cancelOp.Requests[1], ShouldResembleProto, {...., Clid: cid2})\n```\n\n(3)\n```\ncl1 :\u003d addCL(triggerer, owner)\ncl2 :\u003d addCL(triggerer, owner)\n...\nSo(cancelOp.Requests[0], ShouldResembleProto, {...., Clid: int64(cl1.ID)})\nSo(cancelOp.Requests[1], ShouldResembleProto, {...., Clid: int64(cl2.ID)})\n```",
+      "parentUuid": "f19f6d80_321d22aa",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "2333c3f347aa1179c8ba2c44ccff26885147e865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fea2c5c8_1a13689a",
         "filename": "cv/internal/run/impl/handler/start_test.go",
         "patchSetId": 5
@@ -60,6 +108,24 @@
       "writtenOn": "2022-03-23T23:57:36Z",
       "side": 1,
       "message": "nit: I would skip this check because it is the implementation details of longop that has nothing to do with Start()",
+      "revId": "2333c3f347aa1179c8ba2c44ccff26885147e865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5316912_0e0bdfb3",
+        "filename": "cv/internal/run/impl/handler/start_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-24T17:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fea2c5c8_1a13689a",
       "revId": "2333c3f347aa1179c8ba2c44ccff26885147e865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
