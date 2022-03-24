@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12aa36d4_757bddd1",
+        "filename": "cv/internal/tryjob/execute/reuse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-24T18:46:04Z",
+      "side": 1,
+      "message": "Thinking about it a bit more, I think users are more likely to see the field\u0027s docco first, since it\u0027s public, so they will most likely have enough context when looking at this code.",
+      "parentUuid": "061de4ee_23d10d18",
+      "revId": "1fb393504430f1d9cc67a5f9e9873c9fc93c1650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26808dd1_f19c82ef",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "\u003e I guess the test here is to ensure that the computation yields the same as the legacy version for migration reasons.\n\nNot true, this has nothing to do with migration afaik. This test isn\u0027t super important but I just add it for the sake of completeness. \n\nA python command for illustration sounds like a good idea.I modified it slight to use byte string.",
       "parentUuid": "26808dd1_f19c82ef",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 24
+      },
+      "revId": "1fb393504430f1d9cc67a5f9e9873c9fc93c1650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9f8f2b_f25b6c1e",
+        "filename": "cv/internal/tryjob/execute/reuse_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-24T18:46:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "445ad612_2a7b1b91",
       "range": {
         "startLine": 182,
         "startChar": 5,
