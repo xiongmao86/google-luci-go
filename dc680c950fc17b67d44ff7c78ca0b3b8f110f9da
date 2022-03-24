@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf27defb_ba109b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-03-24T00:36:47Z",
+      "side": 1,
+      "message": "LGTM with a couple nits and a question.",
+      "revId": "dc680c950fc17b67d44ff7c78ca0b3b8f110f9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0146aff_8f76a685",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-03-24T00:36:47Z",
+      "side": 1,
+      "message": "Optionally, capitalize Run and Tryjob consistently (they both refer to CV concepts, structs or messages).",
+      "revId": "dc680c950fc17b67d44ff7c78ca0b3b8f110f9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3bfdf4_7e0d4144",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-03-24T00:36:47Z",
+      "side": 1,
+      "message": "Do they need to be trinary rather than bool? (Will it ever be unspecified?)",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 9
+      },
+      "revId": "dc680c950fc17b67d44ff7c78ca0b3b8f110f9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6543b7e8_59f5a0e1",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-03-24T00:36:47Z",
+      "side": 1,
+      "message": "triggering",
+      "range": {
+        "startLine": 102,
+        "startChar": 64,
+        "endLine": 102,
+        "endChar": 71
+      },
+      "revId": "dc680c950fc17b67d44ff7c78ca0b3b8f110f9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8941da9_264f94eb",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-03-24T00:36:47Z",
+      "side": 1,
+      "message": "maybe just remove \"or etc.\", optionally say user instead of developer. If you want to keep etc., remove \"or\".",
+      "range": {
+        "startLine": 104,
+        "startChar": 16,
+        "endLine": 104,
+        "endChar": 33
+      },
+      "revId": "dc680c950fc17b67d44ff7c78ca0b3b8f110f9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
