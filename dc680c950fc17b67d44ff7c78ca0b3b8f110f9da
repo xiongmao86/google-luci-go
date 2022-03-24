@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb32d340_ae1cc29c",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-24T17:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0146aff_8f76a685",
+      "revId": "dc680c950fc17b67d44ff7c78ca0b3b8f110f9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f3bfdf4_7e0d4144",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-03-24T00:36:47Z",
       "side": 1,
       "message": "Do they need to be trinary rather than bool? (Will it ever be unspecified?)",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 9
+      },
+      "revId": "dc680c950fc17b67d44ff7c78ca0b3b8f110f9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff12aa7b_1a3d035d",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-24T17:11:34Z",
+      "side": 1,
+      "message": "Actually, I think you are right. I don\u0027t really need it. Since we already have this data, it should be always popualted.",
+      "parentUuid": "7f3bfdf4_7e0d4144",
       "range": {
         "startLine": 100,
         "startChar": 2,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0580e21_58cb7e05",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-24T17:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6543b7e8_59f5a0e1",
+      "range": {
+        "startLine": 102,
+        "startChar": 64,
+        "endLine": 102,
+        "endChar": 71
+      },
+      "revId": "dc680c950fc17b67d44ff7c78ca0b3b8f110f9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8941da9_264f94eb",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-03-24T00:36:47Z",
       "side": 1,
       "message": "maybe just remove \"or etc.\", optionally say user instead of developer. If you want to keep etc., remove \"or\".",
+      "range": {
+        "startLine": 104,
+        "startChar": 16,
+        "endLine": 104,
+        "endChar": 33
+      },
+      "revId": "dc680c950fc17b67d44ff7c78ca0b3b8f110f9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48cc97f4_0fc195c7",
+        "filename": "cv/api/v0/tryjob.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-24T17:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8941da9_264f94eb",
       "range": {
         "startLine": 104,
         "startChar": 16,
