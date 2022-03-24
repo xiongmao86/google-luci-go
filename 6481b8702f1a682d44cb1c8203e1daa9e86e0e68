@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa81e79c_cc9074a4",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-03-24T02:54:45Z",
+      "side": 1,
+      "message": "Thanks for updating this comment to match reality!",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 65
+      },
+      "revId": "6481b8702f1a682d44cb1c8203e1daa9e86e0e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
