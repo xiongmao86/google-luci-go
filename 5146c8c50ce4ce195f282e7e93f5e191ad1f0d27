@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b737077c_980a86c8",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-24T23:39:47Z",
+      "side": 1,
+      "message": "It\u0027s actually not cancelled yet, and `onCompeltedCancelTriggers()` will post a message when it\u0027s cancelled successfully.\n\n\"successfully cancelled the trigger of change abc\"\n\nThe message at L128 actually starts with \"Cancelling the Run ....\", though. Let me know if you have better alternatives for this label.",
+      "range": {
+        "startLine": 132,
+        "startChar": 20,
+        "endLine": 132,
+        "endChar": 33
+      },
+      "revId": "5146c8c50ce4ce195f282e7e93f5e191ad1f0d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
