@@ -69,6 +69,24 @@
       "parentUuid": "1e434d1d_59422885",
       "revId": "d42635aee3c1bfd7711dee925ef41587c705466f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9c4d38_1717b500",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T05:51:48Z",
+      "side": 1,
+      "message": "Well, for 2, this function isn\u0027t exported, and this package isn\u0027t importable, so I don\u0027t think we have to worry about that.\n\nFor 1; are you meaning when we use CAS for bbagent? Wouldn\u0027t that hit the `err` case? If we\u0027re using CIPD for bbagent with led, then this should still be correct?",
+      "parentUuid": "8a590fab_ef7c1ae6",
+      "revId": "d42635aee3c1bfd7711dee925ef41587c705466f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
