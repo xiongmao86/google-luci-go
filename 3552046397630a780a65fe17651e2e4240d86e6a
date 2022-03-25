@@ -63,6 +63,30 @@
       },
       "revId": "3552046397630a780a65fe17651e2e4240d86e6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d5ecd6_9bf2834c",
+        "filename": "cv/internal/tryjob/tjcancel/cancellator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T22:29:28Z",
+      "side": 1,
+      "message": "\u003e tryjob.Notifier error out because there is no tq registration of the task.\n\nThis is a valid concern. I would probably use a structure similar to run manager and project manager so that we don\u0027t need to interface the cancel handler.\n\n\n```\n// in in notifiers.go\ntype TaskBindings struct{\n  UpdateTryjob   tq.TaskClassRef // maybe in the future\n  CancelStale   tq.TaskClassRef\n  tqd                *tq.Dispatcher\n}\n\nfunc registerTasks(tqd *tq.Dispatcher) TasksBinding {\n  return TasksBinding{\n    CancelStale: tqd.RegisterTaskClass(tq.TaskClass{\n      ID:        CancelStaleTaskClass,\n      Prototype: \u0026CancelStaleTryjobsTask{},\n      Queue:     \"cancel-stale-tryjobs\",\n      Kind:      tq.Transactional,\n    })\n    tqd:              tqd\n  }\n}\n\n\ntype Notifier struct {\n  tb                TaskBindings\n} \n\nfunc NewNotifier(tqd *tq.Dispatcher) *Notifier {\n  return \u0026Notifier{tb: registerTasks(tqd)}\n}\n\n// in cancellator.go\n\n\nfunc NewCancellator(tb tryjob.TaskBinding) *Cancellator {\n  tb.CancelStale.AttachHandler(func(ctx context.Context, payload proto.Message) error{\n    // ....\n  }\n  \n}\n\n```\n\nWDYT?",
+      "parentUuid": "aa0eea74_8c278b32",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "3552046397630a780a65fe17651e2e4240d86e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
