@@ -16,6 +16,23 @@
       "message": "I would recommend adding more description here (e.g. why you\u0027re making this change; can be a summary of the discussion we had in chat)",
       "revId": "d42635aee3c1bfd7711dee925ef41587c705466f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e434d1d_59422885",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T00:51:15Z",
+      "side": 1,
+      "message": "why not just default?",
+      "revId": "d42635aee3c1bfd7711dee925ef41587c705466f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
