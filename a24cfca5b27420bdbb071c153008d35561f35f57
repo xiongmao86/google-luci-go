@@ -320,6 +320,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05b00ecd_0d7dbdc4",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T23:03:02Z",
+      "side": 1,
+      "message": "\u003e I thought from the discussion on the doc you were more in favor of not having an implicit include wildcard match if the first entry is an exclude rule, and instead rely on lucicfg generating this wildcard?\n\nright, but I think we will need to explicitly call it out and state that if you use lucicfg to generate, you may omit the first entry. Otherwise, the following statement may result in questions from user that what if none of the location filter matches?\n\n\u003e If the last LocationFilter that matches all patterns (host, project, and path) is an include rule, then the file is considered included;",
+      "parentUuid": "a428e94c_fe1cc23c",
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b489aa2_2a0e4ec9",
         "filename": "cv/api/config/v2/cq.proto",
         "patchSetId": 3
@@ -414,6 +432,30 @@
       "side": 1,
       "message": "I think you\u0027re right that \"match the filter\" doesn\u0027t seem precise, I\u0027d prefer to say \"match the patterns in the rule (or filter)\".\n\nI think I still prefer LocationFilter over LocationPattern. Each filter contains multiple patterns. (Also, LocationFilter sounds clearer than LocationRule or Location).",
       "parentUuid": "f8b4f85b_15cc2766",
+      "range": {
+        "startLine": 600,
+        "startChar": 14,
+        "endLine": 600,
+        "endChar": 28
+      },
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c132f7b4_a9f068f8",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T23:03:02Z",
+      "side": 1,
+      "message": "\u003e Each filter contains multiple patterns\n\nthat doesn\u0027t sounds right to me. I think right now 1 filter is one rule?? What about about following strucutre\n\n\n```\nmessage LocationFilter {\n  message Pattern { // Or message Rule\n    string gerrit_host_regexp \u003d 1;\n    // rest of the fields.\n  }\n  repeated Pattern patterns \u003d 1;\n}\n\nLocationFilter location_filter \u003d 15\n```\n\nIt\u0027s a bit more verbose, but I think it\u0027s more readable.",
+      "parentUuid": "37c9e2ec_52f96fb3",
       "range": {
         "startLine": 600,
         "startChar": 14,
