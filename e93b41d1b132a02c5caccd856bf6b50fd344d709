@@ -22,6 +22,30 @@
       },
       "revId": "e93b41d1b132a02c5caccd856bf6b50fd344d709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038f853a_2d453a36",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4358,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T20:18:55Z",
+      "side": 1,
+      "message": "I mean... yes? but the test is for the actual log lines, which will go away when this feature is fully rolled out.",
+      "parentUuid": "ab2cc40d_e01613c9",
+      "range": {
+        "startLine": 4358,
+        "startChar": 21,
+        "endLine": 4358,
+        "endChar": 37
+      },
+      "revId": "e93b41d1b132a02c5caccd856bf6b50fd344d709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
