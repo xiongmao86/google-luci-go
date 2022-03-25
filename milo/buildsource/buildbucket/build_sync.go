@@ -30,6 +30,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/milo/common"
@@ -82,32 +83,72 @@ func PubSubHandler(ctx *router.Context) {
 // DeleteOldBuilds is a cron job that deletes BuildSummaries that are older than
 // BuildSummaryStorageDuration.
 func DeleteOldBuilds(c context.Context) error {
+	const (
+		batchSize = 1024
+		nWorkers  = 8
+	)
+	start := clock.Now(c)
+
 	buildPurgeCutoffTime := clock.Now(c).Add(-BuildSummaryStorageDuration)
 	q := datastore.NewQuery("BuildSummary").
 		Lt("Created", buildPurgeCutoffTime).
 		Order("Created").
-		KeysOnly(true).
-		// Delete at most 10000 builds at a time, so we won't run into performance
-		// issues. On average, less than 1000 builds are created per minute.
-		// https://viceroy.corp.google.com/chrome_infra/Appengine/cr-buildbucket
-		Limit(10000)
+		KeysOnly(true)
+	deletedBuildsCount := 0
 
-	buildsToDelete := make([]*datastore.Key, 0)
-	err := datastore.GetAll(c, q, &buildsToDelete)
-	if err != nil {
-		return err
-	}
+	return parallel.WorkPool(nWorkers, func(workC chan<- func() error) {
+		ch := make(chan []*datastore.Key, nWorkers)
 
-	logging.Infof(c, "%d build summaries to be deleted", len(buildsToDelete))
+		// Find builds to delete.
+		workC <- func() error {
+			defer close(ch)
 
-	err = datastore.Delete(c, buildsToDelete)
-	if err != nil {
-		return err
-	}
+			bsKeys := make([]*datastore.Key, 0, batchSize)
+			err := datastore.RunBatch(c, batchSize, q, func(key *datastore.Key) error {
+				bsKeys = append(bsKeys, key)
+				if len(bsKeys) == batchSize {
+					ch <- bsKeys
+					bsKeys = make([]*datastore.Key, 0, batchSize)
+				}
+				return nil
+			})
+			if err != nil {
+				return err
+			}
 
-	deletedBuildsCounter.Add(c, int64(len(buildsToDelete)))
+			if len(bsKeys) > 0 {
+				ch <- bsKeys
+			}
+			return nil
+		}
 
-	return nil
+		// Delete builds.
+		for bks := range ch {
+			bks := bks
+			workC <- func() error {
+				// flatten first w/o filtering to calculate how many builds were actually
+				// removed.
+				err := errors.Flatten(datastore.Delete(c, bks))
+
+				allErrs := 0
+				badErrs := 0
+				if err != nil {
+					allErrs = len(err.(errors.MultiError))
+					err = errors.Flatten(errors.Filter(err, datastore.ErrNoSuchEntity))
+					badErrs = len(err.(errors.MultiError))
+				}
+
+				logging.Infof(c, "Removed %d out of %d build summaries (%d errors, %d already gone)",
+					len(bks)-allErrs, len(bks), badErrs, allErrs-badErrs)
+				deletedBuildsCount += len(bks) - allErrs
+				deletedBuildsCounter.Add(c, int64(len(bks)-allErrs))
+
+				return err
+			}
+		}
+
+		logging.Infof(c, "took %v to delete %d build summaries", clock.Since(c, start), deletedBuildsCount)
+	})
 }
 
 var summaryBuildMask = &field_mask.FieldMask{
