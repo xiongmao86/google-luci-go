@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e94eda_fc6c456e",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T21:53:17Z",
+      "side": 1,
+      "message": "I think this should be part of the definition instead[1]. Reason: tryjob executor looks at the requirement only to launch tryjobs. It won\u0027t know what value to set if this is a property of Tryjob.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/storage.proto;l\u003d52;drc\u003d2eb1f14bc3b51e486b6f096955f2bcde68ab924d",
+      "revId": "edbd5cd56ba67802b093cc24ae60715aa1719544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
