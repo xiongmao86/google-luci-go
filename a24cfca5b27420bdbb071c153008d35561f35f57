@@ -3,6 +3,178 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca995700_97fbff3b",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T01:36:27Z",
+      "side": 1,
+      "message": "I\u0027d put this in the doc of location_regexp instead, like:\n\n\u003e Replaced by `location_filters`. See crbug.com/....",
+      "range": {
+        "startLine": 554,
+        "startChar": 18,
+        "endLine": 554,
+        "endChar": 76
+      },
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ae80ab_7febfa56",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T01:36:27Z",
+      "side": 1,
+      "message": "mean",
+      "range": {
+        "startLine": 561,
+        "startChar": 26,
+        "endLine": 561,
+        "endChar": 27
+      },
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13beb3e7_cf716cb4",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T01:36:27Z",
+      "side": 1,
+      "message": "triggered",
+      "range": {
+        "startLine": 564,
+        "startChar": 29,
+        "endLine": 564,
+        "endChar": 33
+      },
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bcc16eb_010c608e",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T01:36:27Z",
+      "side": 1,
+      "message": "triggered but subject to other conditions (e.g. mode_allowlist).",
+      "range": {
+        "startLine": 565,
+        "startChar": 40,
+        "endLine": 565,
+        "endChar": 55
+      },
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ad9241_413df0cf",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T01:36:27Z",
+      "side": 1,
+      "message": "I think these 2 paragraphs should be moved before the above paragraph because these 2 paragraphs are talking about how the match works and the above paragraph is talking about what happens after the match.",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 573,
+        "endChar": 68
+      },
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ebc703a_bec1116e",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T01:36:27Z",
+      "side": 1,
+      "message": "LUCI CV\n\nmaybe we can also add link: https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/cv/OWNERS",
+      "range": {
+        "startLine": 579,
+        "startChar": 53,
+        "endLine": 579,
+        "endChar": 55
+      },
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00462456_df5205a7",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T01:36:27Z",
+      "side": 1,
+      "message": "Good doc but I think it\u0027s missing following 2 key things:\n\n  1. how list of location_filters is evaluated.\n  2. the implicit first entry (i.e. if first entry is exclude specific thing, implicitly add a wildcard match and vice versa)",
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b489aa2_2a0e4ec9",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T01:36:27Z",
+      "side": 1,
+      "message": "I\u0027d add an empty line above. Maybe also in the format of \n\n//   Result: files outside of the .....",
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1337872_d054fd09",
         "filename": "cv/api/config/v2/cq.proto",
         "patchSetId": 3
@@ -14,6 +186,30 @@
       "writtenOn": "2022-03-24T20:59:23Z",
       "side": 1,
       "message": "Any alternative names?",
+      "range": {
+        "startLine": 600,
+        "startChar": 14,
+        "endLine": 600,
+        "endChar": 28
+      },
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b4f85b_15cc2766",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T01:36:27Z",
+      "side": 1,
+      "message": "What about LocationPattern? It sounds a bit awkward to me when you say \"match the filter\" but \"match the location patterns\" sounds much better.",
+      "parentUuid": "c1337872_d054fd09",
       "range": {
         "startLine": 600,
         "startChar": 14,
@@ -49,6 +245,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71bd9a61_643b9014",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T01:36:27Z",
+      "side": 1,
+      "message": "up to you, I\u0027d say keep it consistent",
+      "parentUuid": "59c7e370_14a3b4fe",
+      "range": {
+        "startLine": 603,
+        "startChar": 28,
+        "endLine": 603,
+        "endChar": 33
+      },
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "766e18c1_80b7df83",
         "filename": "cv/api/config/v2/cq.proto",
         "patchSetId": 3
@@ -72,6 +292,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "651102db_42b9094d",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T01:36:27Z",
+      "side": 1,
+      "message": "I\u0027d say exclude bool because it will default to False.",
+      "parentUuid": "766e18c1_80b7df83",
+      "range": {
+        "startLine": 608,
+        "startChar": 13,
+        "endLine": 608,
+        "endChar": 20
+      },
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bfb864f_08df20f4",
         "filename": "cv/api/config/v2/cq.proto",
         "patchSetId": 3
@@ -83,6 +327,30 @@
       "writtenOn": "2022-03-24T20:59:23Z",
       "side": 1,
       "message": "open question: plural or singular?",
+      "range": {
+        "startLine": 610,
+        "startChar": 39,
+        "endLine": 610,
+        "endChar": 46
+      },
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d23aa6_70f013b8",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T01:36:27Z",
+      "side": 1,
+      "message": "plural because it\u0027s repeated",
+      "parentUuid": "1bfb864f_08df20f4",
       "range": {
         "startLine": 610,
         "startChar": 39,
