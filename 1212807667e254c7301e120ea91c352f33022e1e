@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c44c3b_66e63199",
+        "filename": "milo/buildsource/buildbucket/build_sync.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-25T23:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84905548_0fd295b2",
+      "revId": "1212807667e254c7301e120ea91c352f33022e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bb09331_d9022da9",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-25T11:48:25Z",
       "side": 1,
       "message": "Do you need this?",
+      "revId": "1212807667e254c7301e120ea91c352f33022e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8723f558_0daaceba",
+        "filename": "milo/buildsource/buildbucket/build_sync.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-25T23:05:08Z",
+      "side": 1,
+      "message": "This is needed. Added a comment for explanation.",
+      "parentUuid": "9bb09331_d9022da9",
       "revId": "1212807667e254c7301e120ea91c352f33022e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df48308_b77f9fab",
+        "filename": "milo/buildsource/buildbucket/build_sync.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-25T23:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ea706d_c7ed23e8",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 22
+      },
+      "revId": "1212807667e254c7301e120ea91c352f33022e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e10712a_c888551a",
@@ -88,6 +148,30 @@
       "writtenOn": "2022-03-25T11:48:25Z",
       "side": 1,
       "message": "Is this \"thread-safe\" to update the counter?",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 24
+      },
+      "revId": "1212807667e254c7301e120ea91c352f33022e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b078cb_3b1f3028",
+        "filename": "milo/buildsource/buildbucket/build_sync.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-25T23:05:08Z",
+      "side": 1,
+      "message": "I\u0027m not sure. Refactored to use a channel to synchronize stats collection.",
+      "parentUuid": "5e10712a_c888551a",
       "range": {
         "startLine": 144,
         "startChar": 4,
