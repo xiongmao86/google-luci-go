@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d66331_65b86862",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T00:50:41Z",
+      "side": 1,
+      "message": "I would recommend adding more description here (e.g. why you\u0027re making this change; can be a summary of the discussion we had in chat)",
+      "revId": "d42635aee3c1bfd7711dee925ef41587c705466f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
