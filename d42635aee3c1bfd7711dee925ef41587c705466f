@@ -87,6 +87,24 @@
       "parentUuid": "8a590fab_ef7c1ae6",
       "revId": "d42635aee3c1bfd7711dee925ef41587c705466f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc112ef_ee8d2572",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-25T18:41:08Z",
+      "side": 1,
+      "message": "yeah, it\u0027s more exported. Shouldn\u0027t worry about it. \n\n\u003e For 1; are you meaning when we use CAS for bbagent?\nI mean directly uploading local bbagent in `led edit-isolated`. But it should be fine. It\u0027ll add an empty line as the ver.PackageName and instanceID is empty. It can still work. So I\u0027ve changed it to default.",
+      "parentUuid": "ee9c4d38_1717b500",
+      "revId": "d42635aee3c1bfd7711dee925ef41587c705466f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
