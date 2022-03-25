@@ -22,6 +22,30 @@
       },
       "revId": "5146c8c50ce4ce195f282e7e93f5e191ad1f0d27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a0d540_e8578ab0",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T21:38:15Z",
+      "side": 1,
+      "message": "I was thinking maybe we could try to enhance [1] to make it take end reason as well. so it tells user what status it ends with and why. This would require us to pass the reason through the task just like the status. WDYT?\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/common.go;l\u003d54-58;drc\u003df9c48397ee21492750d9dad08ecadbc3d6a5d92e",
+      "parentUuid": "b737077c_980a86c8",
+      "range": {
+        "startLine": 132,
+        "startChar": 20,
+        "endLine": 132,
+        "endChar": 33
+      },
+      "revId": "5146c8c50ce4ce195f282e7e93f5e191ad1f0d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

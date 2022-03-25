@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9566a7f_aad9bfe9",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T21:38:15Z",
+      "side": 1,
+      "message": "nit: can we just use `!earliestReconsiderAt.IsZero()`? that would save us one variable.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "b731833963301081395903124f47fb1e81b982d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14979e60_b245a41a",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T21:38:15Z",
+      "side": 1,
+      "message": "I think adding long op to cancel the trigger also need it? but that can be moved to the place where long op is scheduled.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 64
+      },
+      "revId": "b731833963301081395903124f47fb1e81b982d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3b02a1_26761757",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T21:38:15Z",
+      "side": 1,
+      "message": "I have some concern about the terminal status. I\u0027m debating between if we should use FAILED status or CANCELLED status. I can see reason behind both options but also, I don\u0027t think any of them correctly reflect the status. For example, in the case that user revoke the votes after the full run starts for a while, it could be interpreted as CANCELLED because from user\u0027s PoV, they do want to stop/cancel the Run. But from LUCI CV\u0027s PoV, a Full Run should fail that with submittable \u003d false.\n\nI would actually keep this behavior consistent with CQDaemon (which is FAILED) to avoid any surprise. We can revisit if we do want to change the status to CANCELLED or may be a brand new status or a substatus with main status \u003d FAILED.",
+      "range": {
+        "startLine": 129,
+        "startChar": 19,
+        "endLine": 129,
+        "endChar": 37
+      },
+      "revId": "b731833963301081395903124f47fb1e81b982d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6360d30f_ab2351c6",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-25T21:38:15Z",
+      "side": 1,
+      "message": "I wouldn\u0027t populate this now because this is no longer useful.",
+      "revId": "b731833963301081395903124f47fb1e81b982d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
