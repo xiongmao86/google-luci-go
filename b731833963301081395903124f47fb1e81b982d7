@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88aa70f6_a30190c7",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-26T00:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9566a7f_aad9bfe9",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "b731833963301081395903124f47fb1e81b982d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14979e60_b245a41a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-25T21:38:15Z",
       "side": 1,
       "message": "I think adding long op to cancel the trigger also need it? but that can be moved to the place where long op is scheduled.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 64
+      },
+      "revId": "b731833963301081395903124f47fb1e81b982d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5a5ce8_2276c5fa",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-26T00:12:45Z",
+      "side": 1,
+      "message": "You are right. It needs it, and now OnCLsUpdated() makes a shallow copy blindly.\n\nIn the new code, it uses a helper, checkRunCreate(). checkRunCreate() could make a shallow copy internally and return a `Result{}` with it, just like impl.Cancel() does above at L96. However, it cannot because checkRunCreate() may not always be the last statement in the callsite. For example, Poke() ends with processExpiredLongOps().\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/poke.go;l\u003d66\n\nIf the following TODO is done, the results can be merged nicely, but it\u0027s not.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/longop_completed.go;l\u003d77-79",
+      "parentUuid": "14979e60_b245a41a",
       "range": {
         "startLine": 116,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f07ed2a_5ad1d64a",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-26T00:12:45Z",
+      "side": 1,
+      "message": "Done.\n+1 for Failed. Even in BB, I think a build is marked with CANCELLED, only if it the user requested, iirc?",
+      "parentUuid": "cc3b02a1_26761757",
+      "range": {
+        "startLine": 129,
+        "startChar": 19,
+        "endLine": 129,
+        "endChar": 37
+      },
+      "revId": "b731833963301081395903124f47fb1e81b982d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6360d30f_ab2351c6",
@@ -83,6 +155,24 @@
       "writtenOn": "2022-03-25T21:38:15Z",
       "side": 1,
       "message": "I wouldn\u0027t populate this now because this is no longer useful.",
+      "revId": "b731833963301081395903124f47fb1e81b982d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a410783_76827c84",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-26T00:12:45Z",
+      "side": 1,
+      "message": "I will remove all the places together with the field in Run.",
+      "parentUuid": "6360d30f_ab2351c6",
       "revId": "b731833963301081395903124f47fb1e81b982d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

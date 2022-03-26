@@ -46,6 +46,30 @@
       },
       "revId": "5146c8c50ce4ce195f282e7e93f5e191ad1f0d27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53b401a_e228b95e",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-26T00:12:45Z",
+      "side": 1,
+      "message": "onCompletedCancelTriggers() is already calling `endRun()`. Hence, a log entry will be entered with the intended status at success of CancelTrigger long op completion.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/triggers.go;l\u003d70\n\nI think this is still worth adding this beginning log entry to indicate the user that CV decided to cancel the Run. WDYT?",
+      "parentUuid": "e5a0d540_e8578ab0",
+      "range": {
+        "startLine": 132,
+        "startChar": 20,
+        "endLine": 132,
+        "endChar": 33
+      },
+      "revId": "5146c8c50ce4ce195f282e7e93f5e191ad1f0d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
