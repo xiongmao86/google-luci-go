@@ -34,6 +34,144 @@
       "parentUuid": "0f4446be_9469a050",
       "revId": "380f5363caba2b54df6a500a167cc35397bed46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d0d0f65_05b8c544",
+        "filename": "deploy/service/model/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-28T23:14:34Z",
+      "side": 1,
+      "message": "It\u0027s sorted because Decision(s) are always put in order?",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "380f5363caba2b54df6a500a167cc35397bed46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22be335d_53b2dadf",
+        "filename": "deploy/service/model/op_begin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-28T23:14:34Z",
+      "side": 1,
+      "message": "Remove the trailing \u0027s\u0027 for consistency.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 12
+      },
+      "revId": "380f5363caba2b54df6a500a167cc35397bed46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e1f202_30369a44",
+        "filename": "deploy/service/model/op_begin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-28T23:14:34Z",
+      "side": 1,
+      "message": "Remove the trailing \u0027s\u0027 for consistency.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 9
+      },
+      "revId": "380f5363caba2b54df6a500a167cc35397bed46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1a55d9_e1c1fe83",
+        "filename": "deploy/service/model/op_begin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-28T23:14:34Z",
+      "side": 1,
+      "message": "At a glance, populateAssetState() looks like it would return a shallow copy of the input param with the asset state, but it actually modifies the input param. If the intent is to modify the input param with the asset state, then could the func just modify the input w/o returning it back to the callsite?",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 56
+      },
+      "revId": "380f5363caba2b54df6a500a167cc35397bed46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca9e325d_b91da721",
+        "filename": "deploy/service/model/op_begin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-28T23:14:34Z",
+      "side": 1,
+      "message": "I feel it\u0027d be safer to make a shallow copy. Maybe, reportErr() could be removed, and populateAssetState() can be like below.\n\n```\npopulateIfOK  :\u003d func(dest, intended *model.pb.AssetState) {\n  if intended.Status.GetCode() \u003d\u003d int32(codes.OK) {\n    *dest \u003d *intended\n    if dest.Timestamp \u003d\u003d nil {\n      ....\n    }\n    dest.Deployment \u003d ...\n    dest.Actuator \u003d ...\n  } else {\n    // reportErr....\n  }\n}\n\npopulateIfOK(stored.IntendedState, asset.IntendedState)\npopulateIfOK(stored.ReportedState, asset.ReportedState)\n```",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 2
+      },
+      "revId": "380f5363caba2b54df6a500a167cc35397bed46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d857eeba_b402eb7c",
+        "filename": "deploy/service/model/op_end.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-28T23:14:34Z",
+      "side": 1,
+      "message": "maybe, it\u0027s worth adding a warning log, if it\u0027s not expected during normal operations?",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 2
+      },
+      "revId": "380f5363caba2b54df6a500a167cc35397bed46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
