@@ -22,14 +22,11 @@ import (
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	migrationpb "go.chromium.org/luci/cv/api/migration"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
-	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/migration"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
-	"go.chromium.org/luci/cv/internal/usertext"
 )
 
 const (
@@ -63,45 +60,7 @@ func (impl *Impl) OnCQDVerificationCompleted(ctx context.Context, rs *state.RunS
 	// TODO(crbug/1268574): Delete after we are confident that CV and CQ make
 	// the same decision.
 	compareRunCreationResult(ctx, rs, vr.Payload.GetFailedVerifier())
-
-	rs = rs.ShallowCopy()
-	switch vr.Payload.Action {
-	case migrationpb.ReportVerifiedRunRequest_ACTION_SUBMIT:
-		rs.Status = run.Status_WAITING_FOR_SUBMISSION
-		rs.LogInfo(ctx, logEntryCQDVerifiedLabel, usertext.OnFullRunSucceeded(rs.Mode))
-		return impl.OnReadyForSubmission(ctx, rs)
-	case migrationpb.ReportVerifiedRunRequest_ACTION_DRY_RUN_OK:
-		msg, reason := usertext.OnRunSucceeded(rs.Mode)
-		meta := reviewInputMeta{
-			notify:         gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
-			message:        msg,
-			addToAttention: gerrit.Whoms{gerrit.CQVoters},
-			reason:         reason,
-		}
-		if err := impl.cancelTriggers(ctx, rs, meta); err != nil {
-			return nil, err
-		}
-		rs.LogInfo(ctx, logEntryCQDVerifiedLabel, meta.message)
-		se := impl.endRun(ctx, rs, run.Status_SUCCEEDED)
-		return &Result{State: rs, SideEffectFn: se}, nil
-	case migrationpb.ReportVerifiedRunRequest_ACTION_FAIL:
-		_, reason := usertext.OnRunFailed(rs.Mode)
-		meta := reviewInputMeta{
-			notify:  gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
-			message: vr.Payload.FinalMessage,
-			// Add the same set of group/people to the attention set.
-			addToAttention: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
-			reason:         reason,
-		}
-		if err := impl.cancelTriggers(ctx, rs, meta); err != nil {
-			return nil, err
-		}
-		rs.LogInfo(ctx, logEntryCQDVerificationFailed, meta.message)
-		se := impl.endRun(ctx, rs, run.Status_FAILED)
-		return &Result{State: rs, SideEffectFn: se}, nil
-	default:
-		return nil, errors.Reason("unknown action %s", vr.Payload.Action).Err()
-	}
+	return &Result{State: rs}, nil
 }
 
 func (impl *Impl) cancelTriggers(ctx context.Context, rs *state.RunState, meta reviewInputMeta) error {
