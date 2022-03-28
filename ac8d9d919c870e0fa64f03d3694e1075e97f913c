@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee8d1d3_5955cd44",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-28T17:30:38Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "ac8d9d919c870e0fa64f03d3694e1075e97f913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "676c69fc_aaf73f54",
+        "filename": "cv/internal/run/impl/handler/poke_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-28T17:30:38Z",
+      "side": 1,
+      "message": "why is this noop? I think it should be `Run Fails if no longer eligible`?",
+      "range": {
+        "startLine": 232,
+        "startChar": 11,
+        "endLine": 232,
+        "endChar": 16
+      },
+      "revId": "ac8d9d919c870e0fa64f03d3694e1075e97f913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
