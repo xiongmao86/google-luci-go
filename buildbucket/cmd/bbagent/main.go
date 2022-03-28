@@ -171,14 +171,18 @@ func mainImpl() int {
 		// TODO(crbug.com/1019272):  we should also use this RPC to set the initial
 		// status of the build to STARTED (and also be prepared to quit in the case
 		// that this build got double-scheduled).
-		build, err := bbclient.UpdateBuild(ctx, &bbpb.UpdateBuildRequest{
-			Build: &bbpb.Build{
-				Id: *buildID,
+		build, err := retryUpdateBuild(
+			ctx, bbclient,
+			&bbpb.UpdateBuildRequest{
+				Build: &bbpb.Build{
+					Id: *buildID,
+				},
+				Mask: &bbpb.BuildMask{
+					AllFields: true,
+				},
 			},
-			Mask: &bbpb.BuildMask{
-				AllFields: true,
-			},
-		})
+			"Transient error to fetch build.")
+
 		check(errors.Annotate(err, "failed to fetch build").Err())
 		input = &bbpb.BBAgentArgs{
 			Build:                  build,
@@ -239,33 +243,20 @@ func mainImpl() int {
 	}
 	defer cancel()
 
-	var updatedBuild *bbpb.Build
 	// We send a single status=STARTED here, and will send the final build status
 	// after the user executable completes.
-	err = retry.Retry(cctx, transient.Only(retry.Default), func() (err error) {
-		updatedBuild, err = bbclient.UpdateBuild(
-			cctx,
-			&bbpb.UpdateBuildRequest{
-				Build: &bbpb.Build{
-					Id:     input.Build.Id,
-					Status: bbpb.Status_STARTED,
-				},
-				UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status"}},
-				Mask:       readMask,
-			})
+	updatedBuild, err := retryUpdateBuild(
+		cctx, bbclient,
+		&bbpb.UpdateBuildRequest{
+			Build: &bbpb.Build{
+				Id:     input.Build.Id,
+				Status: bbpb.Status_STARTED,
+			},
+			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status"}},
+			Mask:       readMask,
+		},
+		"Transient error to report status STARTED to Buildbucket.")
 
-		// Attach transient tag to internal transient error and NotFound.
-		code := status.Code(err)
-		if grpcutil.IsTransientCode(code) || code == codes.NotFound || code == codes.DeadlineExceeded {
-			err = transient.Tag.Apply(err)
-		}
-		return err
-	}, func(err error, sleepTime time.Duration) {
-		logging.Fields{
-			logging.ErrorKey: err,
-			"sleepTime":      sleepTime,
-		}.Warningf(ctx, "Transient error to report status STARTED to Buildbucket. Will retry in %s", sleepTime)
-	})
 	if err != nil {
 		logging.Errorf(cctx, "Failed to report status STARTED to Buildbucket due to %s", err)
 		return 1
@@ -657,4 +648,23 @@ func processExeArgs(input *bbpb.BBAgentArgs, check func(err error)) []string {
 	exeArgs = append(exeArgs, input.Build.Exe.Cmd[1:]...)
 
 	return exeArgs
+}
+
+func retryUpdateBuild(ctx context.Context, bbclient BuildsClient, req *bbpb.UpdateBuildRequest, logMsg string) (build *bbpb.Build, err error) {
+	err = retry.Retry(ctx, transient.Only(retry.Default), func() (err error) {
+		build, err = bbclient.UpdateBuild(ctx, req)
+
+		// Attach transient tag to internal transient error and NotFound.
+		code := status.Code(err)
+		if grpcutil.IsTransientCode(code) || code == codes.NotFound || code == codes.DeadlineExceeded {
+			err = transient.Tag.Apply(err)
+		}
+		return err
+	}, func(err error, sleepTime time.Duration) {
+		logging.Fields{
+			logging.ErrorKey: err,
+			"sleepTime":      sleepTime,
+		}.Warningf(ctx, "%s Will retry in %s", logMsg, sleepTime)
+	})
+	return
 }
