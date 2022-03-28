@@ -338,6 +338,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c9a93d3_3609b822",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-03-28T22:24:00Z",
+      "side": 1,
+      "message": "I\u0027ve now added a paragraph about the case where no LocationFilter rules match.",
+      "parentUuid": "05b00ecd_0d7dbdc4",
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b489aa2_2a0e4ec9",
         "filename": "cv/api/config/v2/cq.proto",
         "patchSetId": 3
@@ -456,6 +474,30 @@
       "side": 1,
       "message": "\u003e Each filter contains multiple patterns\n\nthat doesn\u0027t sounds right to me. I think right now 1 filter is one rule?? What about about following strucutre\n\n\n```\nmessage LocationFilter {\n  message Pattern { // Or message Rule\n    string gerrit_host_regexp \u003d 1;\n    // rest of the fields.\n  }\n  repeated Pattern patterns \u003d 1;\n}\n\nLocationFilter location_filter \u003d 15\n```\n\nIt\u0027s a bit more verbose, but I think it\u0027s more readable.",
       "parentUuid": "37c9e2ec_52f96fb3",
+      "range": {
+        "startLine": 600,
+        "startChar": 14,
+        "endLine": 600,
+        "endChar": 28
+      },
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33699d6f_6e53ac0c",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-03-28T22:24:00Z",
+      "side": 1,
+      "message": "What I meant by \"each filter contains multiple patterns\" is that it would contain 1 pattern for host, 1 for project and 1 for path.\n\nIf as in the above case we had `repeated Pattern patterns` and `exclude` would also be inside of message `Pattern`, then this would only add unnecessarily nesting without helping clarity, I think.",
+      "parentUuid": "c132f7b4_a9f068f8",
       "range": {
         "startLine": 600,
         "startChar": 14,
