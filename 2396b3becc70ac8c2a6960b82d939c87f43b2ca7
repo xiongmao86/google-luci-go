@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "2396b3becc70ac8c2a6960b82d939c87f43b2ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad8ba8b_961dc2c2",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-28T23:52:44Z",
+      "side": 1,
+      "message": "can we instead change this to a function which filters the error?",
+      "revId": "2396b3becc70ac8c2a6960b82d939c87f43b2ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
