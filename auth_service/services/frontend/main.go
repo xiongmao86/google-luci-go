@@ -34,12 +34,15 @@ import (
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 
 	"go.chromium.org/luci/auth_service/api/internalspb"
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl"
 	"go.chromium.org/luci/auth_service/impl/servers/accounts"
 	"go.chromium.org/luci/auth_service/impl/servers/allowlists"
+	"go.chromium.org/luci/auth_service/impl/servers/authdb"
 	"go.chromium.org/luci/auth_service/impl/servers/groups"
 	"go.chromium.org/luci/auth_service/impl/servers/internals"
 
@@ -90,11 +93,14 @@ func main() {
 			impl.AuthorizeRPCAccess,
 		)
 
+		revisions := &authdb.Server{}
+
 		// Register all pRPC servers.
 		internalspb.RegisterInternalsServer(srv.PRPC, &internals.Server{})
 		rpcpb.RegisterAccountsServer(srv.PRPC, &accounts.Server{})
 		rpcpb.RegisterGroupsServer(srv.PRPC, &groups.Server{})
 		rpcpb.RegisterAllowlistsServer(srv.PRPC, &allowlists.Server{})
+		rpcpb.RegisterAuthDBServer(srv.PRPC, &authdb.Server{})
 
 		// The middleware chain applied to all plain HTTP routes.
 		mw := router.MiddlewareChain{
@@ -116,6 +122,10 @@ func main() {
 		srv.Routes.GET("/lookup", mw, func(ctx *router.Context) {
 			templates.MustRender(ctx.Context, ctx.Writer, "pages/lookup.html", nil)
 		})
+
+		// Legacy authdbrevision serving.
+		srv.Routes.GET("/auth_service/api/v1/authdb/revisions/:REVID", mw, adaptGrpcErr(revisions.HandleLegacyAuthDBServing))
+
 		return nil
 	})
 }
@@ -211,4 +221,18 @@ func replyError(ctx *router.Context, err error, message string, code int) {
 		"SimpleHeader": true,
 		"Message":      message,
 	})
+}
+
+// adaptGrpcErr knows how to convert gRPC-style errors to ugly looking HTTP
+// error pages with appropriate HTTP status codes.
+//
+// Recognizes either real gRPC errors (produced with status.Errorf) or
+// grpc-tagged errors produced via grpcutil.
+func adaptGrpcErr(h func(*router.Context) error) router.Handler {
+	return func(ctx *router.Context) {
+		err := grpcutil.GRPCifyAndLogErr(ctx.Context, h(ctx))
+		if code := grpc.Code(err); code != codes.OK {
+			http.Error(ctx.Writer, grpc.ErrorDesc(err), grpcutil.CodeStatus(code))
+		}
+	}
 }

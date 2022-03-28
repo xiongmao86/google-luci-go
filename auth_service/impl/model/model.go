@@ -17,6 +17,7 @@ package model
 
 import (
 	"context"
+	"encoding/json"
 	"time"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -164,13 +165,13 @@ type AuthDBSnapshot struct {
 	ID   int64  `gae:"$id"`
 
 	// AuthDBDeflated is the deflated serialized ReplicationPushRequest proto message.
-	AuthDBDeflated []byte `gae:"auth_db_deflated,noindex"`
+	AuthDBDeflated []byte `gae:"auth_db_deflated,noindex" json:"deflated_body,omitempty"`
 
 	// ShardIDs is a list of shard IDs if sharded or empty if auth_db_deflated should be used.
 	ShardIDs []string `gae:"shard_ids,noindex"`
 
 	// AuthDBSha256 is the SHA256 hex digest of auth_db (before compression).
-	AuthDBSha256 string `gae:"auth_db_sha256,noindex"`
+	AuthDBSha256 string `gae:"auth_db_sha256,noindex" json:"sha256"`
 
 	// CreatedTS is when this snapshot was created.
 	CreatedTS time.Time `gae:"created_ts"`
@@ -320,19 +321,22 @@ func GetAuthGlobalConfig(ctx context.Context) (*AuthGlobalConfig, error) {
 //
 // Returns datastore.ErrNoSuchEntity if the AuthDBSnapshot is not present.
 // Returns an annotated error for other errors.
-func GetAuthDBSnapshot(ctx context.Context, rev int64) (*AuthDBSnapshot, error) {
+func GetAuthDBSnapshot(ctx context.Context, rev int64, skipBody bool) (*AuthDBSnapshot, error) {
 	authDBSnapshot := &AuthDBSnapshot{
 		Kind: "AuthDBSnapshot",
 		ID:   rev,
 	}
 	switch err := datastore.Get(ctx, authDBSnapshot); {
 	case err == nil:
-		if len(authDBSnapshot.ShardIDs) != 0 {
+		if skipBody {
+			authDBSnapshot.AuthDBDeflated = nil
+		} else if len(authDBSnapshot.ShardIDs) != 0 {
 			authDBSnapshot.AuthDBDeflated, err = unshardAuthDB(ctx, authDBSnapshot.ShardIDs)
 			if err != nil {
 				return nil, err
 			}
 		}
+
 		return authDBSnapshot, nil
 	case err == datastore.ErrNoSuchEntity:
 		return nil, err
@@ -420,4 +424,30 @@ func (allowlist *AuthIPAllowlist) ToProto() *rpcpb.Allowlist {
 		CreatedTs:   timestamppb.New(allowlist.CreatedTS),
 		CreatedBy:   allowlist.CreatedBy,
 	}
+}
+
+// ToProto converts the AuthDBSnapshot entity to the protobuffer
+// equivalent Snapshot.
+func (snapshot *AuthDBSnapshot) ToProto() *rpcpb.Snapshot {
+	return &rpcpb.Snapshot{
+		AuthDbRev:      snapshot.ID,
+		AuthDbSha256:   snapshot.AuthDBSha256,
+		AuthDbDeflated: snapshot.AuthDBDeflated,
+		CreatedTs:      timestamppb.New(snapshot.CreatedTS),
+	}
+}
+
+func (snapshot *AuthDBSnapshot) MarshalJSON() ([]byte, error) {
+	type Alias AuthDBSnapshot
+	return json.Marshal(&struct {
+		CreatedTS int64 `json:"created_ts"`
+		*Alias
+	}{
+		CreatedTS: snapshot.CreatedTS.UTC().UnixMicro(),
+		Alias:     (*Alias)(snapshot),
+	})
+}
+
+func (snapshot *AuthDBSnapshot) UnMarshalJSON() []byte {
+	return nil
 }
