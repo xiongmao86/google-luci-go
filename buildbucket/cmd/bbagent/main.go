@@ -434,7 +434,7 @@ func mainImpl() int {
 		}()
 		subp, err := invoke.Start(dctx, exeArgs, input.Build, invokeOpts)
 		if err != nil {
-			return err
+			check(errors.Annotate(err, "could not start luciexe host environment").Err())
 		}
 
 		var build *bbpb.Build
