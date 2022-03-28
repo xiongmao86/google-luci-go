@@ -45,6 +45,30 @@
       },
       "revId": "ac8d9d919c870e0fa64f03d3694e1075e97f913c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b9f5798_2e4e0209",
+        "filename": "cv/internal/run/impl/handler/poke_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-28T17:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "676c69fc_aaf73f54",
+      "range": {
+        "startLine": 232,
+        "startChar": 11,
+        "endLine": 232,
+        "endChar": 16
+      },
+      "revId": "ac8d9d919c870e0fa64f03d3694e1075e97f913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
