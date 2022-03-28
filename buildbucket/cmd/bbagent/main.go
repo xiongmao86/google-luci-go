@@ -139,15 +139,16 @@ func mainImpl() int {
 	// bbclientRetriesEnabled is a passed-py-pointer value which we use to turn
 	// retries on and off during the build.
 	//
-	// We start with retries enabled to send the initial status==STARTED update,
-	// but then disable retries for the main build updates because the
-	// dispatcher.Channel will handle them during the execution of the user
-	// process; In particular we want dispatcher.Channel to be able to move on to
-	// a newer version of the Build if it encounters transient errors, rather than
-	// retrying a potentially stale Build state.
-	//
-	// We enable them again after the user process has finished.
-	bbclientRetriesEnabled := true
+	// * We start with retries disabled to fetch the build from Buildbucekt and
+	//   send the initial status==STARTED update.
+	// * Then enable it to update the build if there's any fatal error in startup.
+	// * We then disable it again for the main build updates because the
+	//   dispatcher.Channel will handle them during the execution of the user
+	//   process; In particular we want dispatcher.Channel to be able to move on
+	//   to a newer version of the Build if it encounters transient errors, rather
+	//   than retrying a potentially stale Build state.
+	// * We then enable it again after the user process has finished.
+	bbclientRetriesEnabled := false
 
 	switch {
 	case len(args) == 1:
@@ -171,14 +172,18 @@ func mainImpl() int {
 		// TODO(crbug.com/1019272):  we should also use this RPC to set the initial
 		// status of the build to STARTED (and also be prepared to quit in the case
 		// that this build got double-scheduled).
-		build, err := bbclient.UpdateBuild(ctx, &bbpb.UpdateBuildRequest{
-			Build: &bbpb.Build{
-				Id: *buildID,
+		build, err := retryUpdateBuild(
+			ctx, bbclient,
+			&bbpb.UpdateBuildRequest{
+				Build: &bbpb.Build{
+					Id: *buildID,
+				},
+				Mask: &bbpb.BuildMask{
+					AllFields: true,
+				},
 			},
-			Mask: &bbpb.BuildMask{
-				AllFields: true,
-			},
-		})
+			"Transient error to fetch build.")
+
 		check(errors.Annotate(err, "failed to fetch build").Err())
 		input = &bbpb.BBAgentArgs{
 			Build:                  build,
@@ -222,10 +227,6 @@ func mainImpl() int {
 	logdogOutput, err := mkLogdogOutput(ctx, input.Build.Infra.Logdog)
 	check(errors.Annotate(err, "could not create logdog output").Err())
 
-	// Disable it temporarily as we retry on more return codes for the single
-	// status=STARTED update.
-	bbclientRetriesEnabled = false
-
 	var (
 		cctx   context.Context
 		cancel func()
@@ -239,37 +240,20 @@ func mainImpl() int {
 	}
 	defer cancel()
 
-	var updatedBuild *bbpb.Build
 	// We send a single status=STARTED here, and will send the final build status
 	// after the user executable completes.
-	err = retry.Retry(cctx, transient.Only(retry.Default), func() (err error) {
-		updatedBuild, err = bbclient.UpdateBuild(
-			cctx,
-			&bbpb.UpdateBuildRequest{
-				Build: &bbpb.Build{
-					Id:     input.Build.Id,
-					Status: bbpb.Status_STARTED,
-				},
-				UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status"}},
-				Mask:       readMask,
-			})
-
-		// Attach transient tag to internal transient error and NotFound.
-		code := status.Code(err)
-		if grpcutil.IsTransientCode(code) || code == codes.NotFound || code == codes.DeadlineExceeded {
-			err = transient.Tag.Apply(err)
-		}
-		return err
-	}, func(err error, sleepTime time.Duration) {
-		logging.Fields{
-			logging.ErrorKey: err,
-			"sleepTime":      sleepTime,
-		}.Warningf(ctx, "Transient error to report status STARTED to Buildbucket. Will retry in %s", sleepTime)
-	})
-	if err != nil {
-		logging.Errorf(cctx, "Failed to report status STARTED to Buildbucket due to %s", err)
-		return 1
-	}
+	updatedBuild, err := retryUpdateBuild(
+		cctx, bbclient,
+		&bbpb.UpdateBuildRequest{
+			Build: &bbpb.Build{
+				Id:     input.Build.Id,
+				Status: bbpb.Status_STARTED,
+			},
+			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status"}},
+			Mask:       readMask,
+		},
+		"Transient error to report status STARTED to Buildbucket.")
+	check(errors.Annotate(err, "failed to report status STARTED to Buildbucket").Err())
 	// The build has been canceled, bail out early.
 	if updatedBuild.CancelTime != nil {
 		logging.Infof(ctx, "The build is in the cancel process, cancel time is %s.", updatedBuild.CancelTime.AsTime().String())
@@ -657,4 +641,23 @@ func processExeArgs(input *bbpb.BBAgentArgs, check func(err error)) []string {
 	exeArgs = append(exeArgs, input.Build.Exe.Cmd[1:]...)
 
 	return exeArgs
+}
+
+func retryUpdateBuild(ctx context.Context, bbclient BuildsClient, req *bbpb.UpdateBuildRequest, logMsg string) (build *bbpb.Build, err error) {
+	err = retry.Retry(ctx, transient.Only(retry.Default), func() (err error) {
+		build, err = bbclient.UpdateBuild(ctx, req)
+
+		// Attach transient tag to internal transient error and NotFound.
+		code := status.Code(err)
+		if grpcutil.IsTransientCode(code) || code == codes.NotFound || code == codes.DeadlineExceeded {
+			err = transient.Tag.Apply(err)
+		}
+		return err
+	}, func(err error, sleepTime time.Duration) {
+		logging.Fields{
+			logging.ErrorKey: err,
+			"sleepTime":      sleepTime,
+		}.Warningf(ctx, "%s Will retry in %s", logMsg, sleepTime)
+	})
+	return
 }
