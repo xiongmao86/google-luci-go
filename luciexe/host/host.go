@@ -140,13 +140,13 @@ func Run(ctx context.Context, options *Options, cb func(context.Context, Options
 		defer userCleanup.run(ctx)
 		logging.Infof(ctx, "invoking host environment callback")
 
-		if err := cb(ctx, opts); err != nil {
+		if err = cb(ctx, opts); err != nil {
 			logging.Errorf(ctx, "host environment callback failed:")
 			errors.Log(ctx, err)
 		}
 	}()
 
-	return buildCh, nil
+	return buildCh, err
 }
 
 // If ctx has the deadline set, waitTime is min(half of the remaining time
