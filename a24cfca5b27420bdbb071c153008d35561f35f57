@@ -356,6 +356,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "752284ef_cf5444ab",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-28T23:40:52Z",
+      "side": 1,
+      "message": "I\u0027d like to clarify the behavior a little bit. There are 2 ways doing this.\n\n1. User may omit the first wildcard filter in the starlark definition. lucicfg will look at the starlark declaration and generate the first wildcard match entry if missing. The config validation logic will also enforce the first entry to be a wildcard match. For example\n* in startlark: `location_filters \u003d [luci.location_filter(path_regexp\u003d\u0027a/b\u0027),]`\n* in generated config: \n        location_filters: {path_regexp: \".*\", exclude: true}\n        location_filters: {path_regexp: \"a/b\", exclude: false}\n\nIn this case, I think the proto doc should explicitly call out that the first wildcard entry should be a wildcard match because it is what the consumer of this config expect. We could state in the lucicfg doc that user can omit the first wildcard entry and lucicfg will generate the wildcard entry for you.\n\n2. The first wildcard entry can also be omitted in the generated project config as well. When LUCI CV is evaluating this filter, it will dynamically add the wildcard match depending on the first entry of existing filters. Using the same example as in 1)\n* in startlark: `location_filters \u003d [luci.location_filter(path_regexp\u003d\u0027a/b\u0027),]`\n* in config: `location_filters: {path_regexp: \"a/b\", exclude: false}`\n\n\nI think my suggestion was 1 because the backend logic can be simplified. However, the new paragraph you\u0027ve written seems to suggest 2. I don\u0027t have problem if we go with 2 because the behavior of lucicfg and generated config will then be aligned. But I want to make sure we are on the same page here in case of misunderstanding.",
+      "parentUuid": "1c9a93d3_3609b822",
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b489aa2_2a0e4ec9",
         "filename": "cv/api/config/v2/cq.proto",
         "patchSetId": 3
@@ -498,6 +516,30 @@
       "side": 1,
       "message": "What I meant by \"each filter contains multiple patterns\" is that it would contain 1 pattern for host, 1 for project and 1 for path.\n\nIf as in the above case we had `repeated Pattern patterns` and `exclude` would also be inside of message `Pattern`, then this would only add unnecessarily nesting without helping clarity, I think.",
       "parentUuid": "c132f7b4_a9f068f8",
+      "range": {
+        "startLine": 600,
+        "startChar": 14,
+        "endLine": 600,
+        "endChar": 28
+      },
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a16f12_0ad3d545",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-28T23:40:52Z",
+      "side": 1,
+      "message": "oh, I interpret the combination of (host_regexp, repo_regexp, path_regexp) as 1 pattern and \"exclude\" is in the pattern message to indicate negate. I think the existing way looks fine. Let\u0027s not bikeshedding too much.",
+      "parentUuid": "33699d6f_6e53ac0c",
       "range": {
         "startLine": 600,
         "startChar": 14,
