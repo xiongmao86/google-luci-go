@@ -246,15 +246,15 @@ func pubSubHandlerImpl(c context.Context, r *http.Request) error {
 }
 
 func updateBuild(c context.Context, bs *model.BuildSummary) error {
-	now := time.Now()
+	now := clock.Now(c)
 	updateBuilderSummary, err := shouldUpdateBuilderSummary(c, bs)
 	if err != nil {
 		updateBuilderSummary = true
 		logging.WithError(err).Warningf(c, "failed to determine whether the builder summary from %s should be updated. Fallback to always update.", bs.BuilderID)
 	}
-	logging.Infof(c, "took %v to determine whether the builder summary from %s should be updated", time.Since(now), bs.BuilderID)
+	logging.Infof(c, "took %v to determine whether the builder summary from %s should be updated", clock.Since(c, now), bs.BuilderID)
 
-	now = time.Now()
+	now = clock.Now(c)
 	err = transient.Tag.Apply(datastore.RunInTransaction(c, func(c context.Context) error {
 		curBS := &model.BuildSummary{BuildKey: bs.BuildKey}
 		switch err := datastore.Get(c, curBS); err {
@@ -282,7 +282,7 @@ func updateBuild(c context.Context, bs *model.BuildSummary) error {
 		return model.UpdateBuilderForBuild(c, bs)
 	}, nil))
 
-	logging.Infof(c, "took %v to update builder summary from %s", time.Since(now), bs.BuilderID)
+	logging.Infof(c, "took %v to update builder summary from %s", clock.Since(c, now), bs.BuilderID)
 	return err
 }
 
@@ -339,9 +339,9 @@ func shouldUpdateBuilderSummary(c context.Context, buildSummary *model.BuildSumm
 
 	createdAt := buildSummary.Created.UnixNano()
 
-	now := time.Now().Unix()
+	now := clock.Now(c).Unix()
 	thisTimeBucket := time.Unix(now-now%entityUpdateIntervalInS, 0)
-	thisTimeBucketKey := fmt.Sprintf("%s:%v", buildSummary.BuilderID, thisTimeBucket)
+	thisTimeBucketKey := fmt.Sprintf("%s:%v", buildSummary.BuilderID, thisTimeBucket.Unix())
 
 	// Check if there's a builder summary update occurred in this time bucket.
 	_, err = redis.String(conn.Do("SET", thisTimeBucketKey, createdAt, "NX", "EX", entityUpdateIntervalInS+1))
@@ -359,7 +359,7 @@ func shouldUpdateBuilderSummary(c context.Context, buildSummary *model.BuildSumm
 	// There's already a builder summary update occurred in this time bucket. Try
 	// scheduling the update for the next time bucket instead.
 	nextTimeBucket := thisTimeBucket.Add(time.Duration(entityUpdateIntervalInS * int64(time.Second)))
-	nextTimeBucketKey := fmt.Sprintf("%s:%v", buildSummary.BuilderID, nextTimeBucket)
+	nextTimeBucketKey := fmt.Sprintf("%s:%v", buildSummary.BuilderID, nextTimeBucket.Unix())
 	replaced, err := redis.Int(updateIfLargerScript.Do(conn, nextTimeBucketKey, createdAt, entityUpdateIntervalInS+1))
 	if err != nil {
 		return true, err
@@ -372,7 +372,7 @@ func shouldUpdateBuilderSummary(c context.Context, buildSummary *model.BuildSumm
 	}
 
 	// Wait until the start of the next time bucket.
-	time.Sleep(time.Until(nextTimeBucket))
+	clock.Sleep(c, clock.Until(c, nextTimeBucket))
 	newCreatedAt, err := redis.Int64(conn.Do("GET", nextTimeBucketKey))
 	if err != nil {
 		return true, err
