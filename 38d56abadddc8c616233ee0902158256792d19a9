@@ -22,6 +22,30 @@
       },
       "revId": "38d56abadddc8c616233ee0902158256792d19a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0207964_f525a415",
+        "filename": "cv/internal/run/impl/handler/cl_update_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-28T17:27:11Z",
+      "side": 1,
+      "message": "acked. In my initial change, common.checkRunCreate() took a param for the message header. Hence, the call site of the function passes the header, and in this particular case, the message would be as following.\n\n```\nCancelling the Run, because it no longer passes the following eligibility. See reasons at:\n* https://crrev.com/c/123\nThis CL needs to be approved first to trigger a Run.\n```\n\nIf it sounds good, I can make a separate CL to add the header param back.",
+      "parentUuid": "639bcf92_9601669c",
+      "range": {
+        "startLine": 312,
+        "startChar": 31,
+        "endLine": 312,
+        "endChar": 84
+      },
+      "revId": "38d56abadddc8c616233ee0902158256792d19a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
