@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b8ea52_0bda5d3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-29T22:19:35Z",
+      "side": 1,
+      "message": "lgtm % Plz regenerate proto before you submit",
+      "revId": "45607c1c8a333df5a4249eed38e6b30b6d0564f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
