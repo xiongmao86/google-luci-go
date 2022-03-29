@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86d7351_3b3a8d45",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-29T23:29:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure what this stylecheck message is saying...",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 25
+      },
+      "revId": "4501168c17b86d67a54fe31f27c301ee70a9b347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700e4e2d_4d41c5de",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-29T23:29:27Z",
+      "side": 1,
+      "message": "please update docstring about how to use the returned channels",
+      "revId": "4501168c17b86d67a54fe31f27c301ee70a9b347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
