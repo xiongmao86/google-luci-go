@@ -122,6 +122,24 @@
       "parentUuid": "c08f1209_c61dd050",
       "revId": "2396b3becc70ac8c2a6960b82d939c87f43b2ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "747083c2_adcf6d02",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-29T19:01:15Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll go with always retrying on not found then.",
+      "parentUuid": "2b8e7626_d20b79f8",
+      "revId": "2396b3becc70ac8c2a6960b82d939c87f43b2ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
