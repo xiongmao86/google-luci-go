@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05079e5b_6bc7f54c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-29T04:54:39Z",
+      "side": 1,
+      "message": "Should we also add two test cases for those 2 scenarios?",
+      "revId": "33567747f5dbc5ad5ac322ed22f0b7f8a6914199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12edf2a3_f310cdf0",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-29T04:54:39Z",
+      "side": 1,
+      "message": "If true\n\nonce could set to false explicitly.",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "33567747f5dbc5ad5ac322ed22f0b7f8a6914199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9509b5f_bc96abc4",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-29T04:54:39Z",
+      "side": 1,
+      "message": "nit: Del. I don\u0027t think this matters for doc purpose.",
+      "revId": "33567747f5dbc5ad5ac322ed22f0b7f8a6914199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
