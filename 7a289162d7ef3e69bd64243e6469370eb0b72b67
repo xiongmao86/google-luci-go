@@ -43,6 +43,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65cd1552_ba9f5be4",
+        "filename": "deploy/service/model/op_end.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-29T03:15:53Z",
+      "side": 1,
+      "message": "skipping",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 30
+      },
+      "revId": "7a289162d7ef3e69bd64243e6469370eb0b72b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38df8d5f_b651970d",
+        "filename": "deploy/service/model/op_end.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-29T03:15:53Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/deploy/api/modelpb/asset.proto;l\u003d121-122\n\nAccording to the proto field description, this should be the time when the reported state was captured. Shouldn\u0027t the field be a required field? (and validation should catch it?)",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 22
+      },
+      "revId": "7a289162d7ef3e69bd64243e6469370eb0b72b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a407e01d_33a64aff",
         "filename": "deploy/service/model/op_end.go",
         "patchSetId": 3
