@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "083e0188_dc0fb83f",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-29T20:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68fe7719_b4427089",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 52
+      },
+      "revId": "8b2d6709da50bc266971f58ce1d95a814c266974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3bff82e_6d0f57d3",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-03-29T05:03:54Z",
       "side": 1,
       "message": "```\nQuiet:        true,\nQuietOnError: true,\n```\n\nwe should just log the error in handler which is already done in TQifyError",
+      "revId": "8b2d6709da50bc266971f58ce1d95a814c266974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed22c62_788e7fe0",
+        "filename": "cv/internal/tryjob/notifier.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-29T20:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3bff82e_6d0f57d3",
       "revId": "8b2d6709da50bc266971f58ce1d95a814c266974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
