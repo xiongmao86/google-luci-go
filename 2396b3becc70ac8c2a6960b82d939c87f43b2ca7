@@ -50,6 +50,24 @@
       "message": "can we instead change this to a function which filters the error?",
       "revId": "2396b3becc70ac8c2a6960b82d939c87f43b2ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d5c15b_05bc3d4d",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-29T01:56:36Z",
+      "side": 1,
+      "message": "Could you elaborate? \n\nI think it\u0027s easy to add such a function to always retry on NotFound in bbagent. OTH if we only retry on NotFound for the first UpdateBuild, like what we\u0027re doing now, we\u0027ll still need a switch to control.\n\nBut even if we add that function, it cannot replace bbclientRetriesEnabled, since it\u0027s also used to disable retry for dispatcher.",
+      "parentUuid": "2ad8ba8b_961dc2c2",
+      "revId": "2396b3becc70ac8c2a6960b82d939c87f43b2ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
