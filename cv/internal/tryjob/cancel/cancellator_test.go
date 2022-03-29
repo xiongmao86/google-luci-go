@@ -139,6 +139,8 @@ func putTryjob(ctx context.Context, clid common.CLID, patchset int32, tjStatus t
 		EntityCreateTime: now,
 		EntityUpdateTime: now,
 		TriggeredBy:      r.ID,
+		TriggeredByCV:    true,
+		Definition:       &tryjob.Definition{},
 	}
 	So(datastore.Put(ctx, tj), ShouldBeNil)
 	return tj
