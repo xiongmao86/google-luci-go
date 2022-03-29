@@ -86,6 +86,24 @@
       "parentUuid": "d2d5c15b_05bc3d4d",
       "revId": "2396b3becc70ac8c2a6960b82d939c87f43b2ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08f1209_c61dd050",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-29T01:57:44Z",
+      "side": 1,
+      "message": "Well, right now it\u0027s a boolean, but instead it could be a function returning bool; then you could set it to one which allows certain errors, no errors, etc.",
+      "parentUuid": "d2d5c15b_05bc3d4d",
+      "revId": "2396b3becc70ac8c2a6960b82d939c87f43b2ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
