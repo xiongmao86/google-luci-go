@@ -21,9 +21,16 @@
 package main
 
 import (
+	"context"
+
+	"google.golang.org/grpc/codes"
+
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/config/server/cfgmodule"
+	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/quota"
 	quotapb "go.chromium.org/luci/server/quota/proto"
@@ -37,13 +44,15 @@ import (
 func main() {
 	modules := []module.Module{
 		cfgmodule.NewModuleFromFlags(),
+		cron.NewModuleFromFlags(),
 		quota.NewModuleFromFlags(),
 		redisconn.NewModuleFromFlags(),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {
 		// Initialize a static, in-memory implementation of quotaconfig.Interface.
-		// See the quota/rpc package for how these quotas are used.
+		// See the cron handler below as well as the quota/rpc package for how these
+		// quotas are used.
 		// TODO(crbug/1280055): Fetch from the config service.
 		m, err := quotaconfig.NewMemory(srv.Context, []*quotapb.Policy{
 			{
@@ -53,6 +62,11 @@ func main() {
 			},
 			{
 				Name:          "per-user-rate-limit/${user}",
+				Resources:     60,
+				Replenishment: 1,
+			},
+			{
+				Name:          "global-cron",
 				Resources:     60,
 				Replenishment: 1,
 			},
@@ -75,6 +89,26 @@ func main() {
 
 		// Register the demo pRPC service.
 		pb.RegisterDemoServer(srv.PRPC, rpc.New())
+
+		// Register a cron that periodically adjusts quota.
+		cron.RegisterHandler("update-quota", func(ctx context.Context) error {
+			// global-cron has a maximum of 60 resources. When below 60,
+			// automatically replenishes one resource per second. By debiting
+			// 60 resources every minute via cron (see cron.yaml), ensure the
+			// quota library is in continuous use to demonstrate monitoring.
+			// May occasionally exhaust quota depending on GAE cron scheduling.
+			updates := map[string]int64{
+				"global-cron": -60,
+			}
+			switch err := quota.UpdateQuota(ctx, updates, nil); err {
+			case nil:
+				return nil
+			case quota.ErrInsufficientQuota:
+				return appstatus.Errorf(codes.ResourceExhausted, "global rate limit exceeded")
+			default:
+				return errors.Annotate(err, "quota.UpdateQuota").Err()
+			}
+		})
 		return nil
 	})
 }

@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/redisconn"
 
+	"go.chromium.org/luci/server/quota/internal/metrics"
 	pb "go.chromium.org/luci/server/quota/proto"
 	"go.chromium.org/luci/server/quota/quotaconfig"
 )
@@ -133,6 +134,7 @@ var setEntry = template.Must(template.New("setEntry").Parse(`
 // Panics if quotaconfig.Interface is not available in the given context.Context
 // (see WithConfig).
 func UpdateQuota(ctx context.Context, updates map[string]int64, opts *Options) error {
+	metrics.UpdateQuota(ctx, len(updates))
 	now := clock.Now(ctx).Unix()
 	cfg := getInterface(ctx)
 
@@ -189,6 +191,7 @@ func UpdateQuota(ctx context.Context, updates map[string]int64, opts *Options) e
 
 	if _, err := redis.NewScript(0, s.String()).Do(conn); err != nil {
 		if strings.HasSuffix(err.Error(), "insufficient resources") {
+			metrics.InsufficientQuota(ctx)
 			return ErrInsufficientQuota
 		}
 		return err

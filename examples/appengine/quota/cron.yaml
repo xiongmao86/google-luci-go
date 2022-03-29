@@ -1,0 +1,3 @@
+cron:
+- url: /internal/cron/update-quota
+  schedule: every 1 minutes

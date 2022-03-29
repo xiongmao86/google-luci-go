@@ -11,6 +11,7 @@ luci_gae_vars:
     CONFIG_SERVICE_HOST: luci-config.appspot.com
     FRONTEND_CLIENT_ID: 842253956169-64fagojnc1s14anho5f05c3nufer46nl.apps.googleusercontent.com
     REDIS_DATABASE_HOST: 10.249.61.228:6379
+    TS_MON_ACCOUNT: app-engine-metric-publishers@prodx-mon-chrome-infra.google.com.iam.gserviceaccount.com
     VPC_CONNECTOR: projects/luci-quota-library-sample/locations/us-central1/connectors/connector
 
 entrypoint: >
@@ -18,9 +19,10 @@ entrypoint: >
   -auth-service-host ${AUTH_SERVICE_HOST}
   -config-service-host ${CONFIG_SERVICE_HOST}
   -frontend-client-id ${FRONTEND_CLIENT_ID}
-  -redis-addr ${REDIS_DATABASE_HOST}
   -quota-admin-service-readers "all"
   -quota-admin-service-writers "administrators"
+  -redis-addr ${REDIS_DATABASE_HOST}
+  -ts-mon-account ${TS_MON_ACCOUNT}
 
 handlers:
 - url: /.*
