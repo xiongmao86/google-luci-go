@@ -374,6 +374,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "faa2c27a_ca2ee909",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-03-29T20:19:24Z",
+      "side": 1,
+      "message": "Sort of re-iterating what I said before in the doc -- I believe that (1) doesn\u0027t actually simplify the backend logic very much. I think that letting CV just handle the behavior and not require that lucicfg add a an implicit wildcard seems simpler to me overall.\n\nSo I\u0027m in favor of (2).",
+      "parentUuid": "752284ef_cf5444ab",
+      "revId": "a24cfca5b27420bdbb071c153008d35561f35f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b489aa2_2a0e4ec9",
         "filename": "cv/api/config/v2/cq.proto",
         "patchSetId": 3
