@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "951a1aae_561f0c48",
+        "filename": "deploy/service/model/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-29T00:24:13Z",
+      "side": 1,
+      "message": "no, I forgot sort.Strings(...) 🙈",
+      "parentUuid": "9d0d0f65_05b8c544",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "380f5363caba2b54df6a500a167cc35397bed46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22be335d_53b2dadf",
@@ -72,6 +96,30 @@
       "writtenOn": "2022-03-28T23:14:34Z",
       "side": 1,
       "message": "Remove the trailing \u0027s\u0027 for consistency.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 12
+      },
+      "revId": "380f5363caba2b54df6a500a167cc35397bed46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f32399_72a7a858",
+        "filename": "deploy/service/model/op_begin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-29T00:24:13Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "22be335d_53b2dadf",
       "range": {
         "startLine": 78,
         "startChar": 4,
@@ -105,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13c4559_c731e2f6",
+        "filename": "deploy/service/model/op_begin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-29T00:24:13Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b0e1f202_30369a44",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 9
+      },
+      "revId": "380f5363caba2b54df6a500a167cc35397bed46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed1a55d9_e1c1fe83",
@@ -118,6 +190,30 @@
       "writtenOn": "2022-03-28T23:14:34Z",
       "side": 1,
       "message": "At a glance, populateAssetState() looks like it would return a shallow copy of the input param with the asset state, but it actually modifies the input param. If the intent is to modify the input param with the asset state, then could the func just modify the input w/o returning it back to the callsite?",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 56
+      },
+      "revId": "380f5363caba2b54df6a500a167cc35397bed46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78b27724_80925665",
+        "filename": "deploy/service/model/op_begin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-29T00:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed1a55d9_e1c1fe83",
       "range": {
         "startLine": 103,
         "startChar": 1,
@@ -151,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44428b9c_343b9669",
+        "filename": "deploy/service/model/op_begin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-29T00:24:13Z",
+      "side": 1,
+      "message": "Refactored a bit. \n\nI plan to copy populated asset.IntendedState and asset.ReportedState into an asset history log (even if they have error statuses, keeping history of errors is important). Coupling populateAssetState with setting the field in `stored` makes this harder, so setting `stored` fields is still separate action.\n\nI\u0027m also not a fan of `**modelpb.AssetState` which is actually needed to point to what field of `stored` to update (we need to point to a field, not to what it contains: the field value may be `nil` and dereferencing it panics).\n\nNote that the function is documented as `Takes ownership of asset mutating it`. I don\u0027t want to make a full clone of `asset` just to populate a couple fields in it. And making shallow clone using `cpy :\u003d *state` actually triggers golint warning, which doesn\u0027t like proto copies.",
+      "parentUuid": "ca9e325d_b91da721",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 2
+      },
+      "revId": "380f5363caba2b54df6a500a167cc35397bed46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d857eeba_b402eb7c",
@@ -164,6 +284,30 @@
       "writtenOn": "2022-03-28T23:14:34Z",
       "side": 1,
       "message": "maybe, it\u0027s worth adding a warning log, if it\u0027s not expected during normal operations?",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 2
+      },
+      "revId": "380f5363caba2b54df6a500a167cc35397bed46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf5f1e5_c4b5e1fd",
+        "filename": "deploy/service/model/op_end.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-29T00:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d857eeba_b402eb7c",
       "range": {
         "startLine": 79,
         "startChar": 1,
