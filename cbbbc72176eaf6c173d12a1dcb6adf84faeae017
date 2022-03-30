@@ -36,6 +36,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a3cb4f_04a9f2c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-30T19:09:06Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "cbbbc72176eaf6c173d12a1dcb6adf84faeae017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6270ea3c_07061055",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-30T19:09:06Z",
+      "side": 1,
+      "message": "OK, can you capture all this inside the buildbucket build proto near the InputData fields? Your reasoning here sounds good to me 😊",
+      "parentUuid": "b08112e0_d9139a23",
+      "revId": "cbbbc72176eaf6c173d12a1dcb6adf84faeae017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5892465e_f6f2bef8",
