@@ -1,5 +1,46 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7752d4f_9a4a17f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-30T17:34:30Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "aa7e690e150149035d50b38da5368f48a9307a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47cabd2e_ad1054f0",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-30T17:34:30Z",
+      "side": 1,
+      "message": "probably remove \u0027Except\u0027:\n\n   But this will push the error returned by `cb` via the returned \"\u003c-chan error\".",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "aa7e690e150149035d50b38da5368f48a9307a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
