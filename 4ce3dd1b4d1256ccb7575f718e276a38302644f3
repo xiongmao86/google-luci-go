@@ -16,6 +16,46 @@
       "message": "PTAL.\n\nThis change will explicitly set the builds like https://luci-milo-dev.appspot.com/ui/p/infra/builders/ci/linux-rel-buildbucket-child/4/overview to \"CANCELLED\" instead of \"SUCCESS\".\n",
       "revId": "4ce3dd1b4d1256ccb7575f718e276a38302644f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f46664_3fefb46b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-30T21:17:38Z",
+      "side": 1,
+      "message": "lgtm w/ additional doc that in this scenario the grace period doesn\u0027t apply",
+      "revId": "4ce3dd1b4d1256ccb7575f718e276a38302644f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46c6815_8936efe5",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-30T21:17:38Z",
+      "side": 1,
+      "message": "nit: don\u0027t need \".String()\" (%s implies this)",
+      "range": {
+        "startLine": 637,
+        "startChar": 125,
+        "endLine": 637,
+        "endChar": 134
+      },
+      "revId": "4ce3dd1b4d1256ccb7575f718e276a38302644f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
