@@ -35,11 +35,11 @@ var maxLogFlushWaitTime = 30 * time.Second
 // Run executes `cb` in a "luciexe" host environment.
 //
 // The merged Build objects collected from the host environment (i.e. generated
-// within `cb`) will be pushed to the returned build channel as `cb` executes.
+// within `cb`) will be pushed to the returned "<-chan *bbpb.Build" as `cb`
+// executes.
 //
-// Error during starting up the host environment will be directly returned. But
-// Except the error returned by `cb`, which will be pushed to the returned error
-// channel.
+// Error during starting up the host environment will be directly returned.
+// But the error returned by `cb` will be pushed to the returned "<-chan error".
 //
 // The context should be used for cancellation of the callback function; It's up
 // to the `cb` implementation to respect the cancelled context.
