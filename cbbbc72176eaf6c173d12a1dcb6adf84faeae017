@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08112e0_d9139a23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-30T18:41:41Z",
+      "side": 1,
+      "message": "Yeah, this is not future-compatibility and only works for the current stage as I mentioned in the above comment. We won\u0027t allow builder-level pkgs or add more pkgs in setting in near term(a few quarters at least?). So It seems not need to enhance it right now considering the cost. The current PyBB backend also sorts those PATH env before sending to swarming. We mimic the same behavior to have this migration roll out first with a minimal risk.\n\nFor a long-term solution, we can have a top-level `on_path` array field in setting file to define the order. But it will decouple the relations between the path env var and userpackage.subdir. Moreover, it will deprecated the \u0027OnPath\u0027 field in our newly-added inputData and resolvedData protos (sounds frustrated and should we really over-engineering and do it now?)\n\nAnother short-term solution is to preserve the order in \u0027OnPath\u0027 field  of inputData where `cipd_bin_packages` is before `cipd_bin_packages/bin`. This will work for that `real git` and `git wrapper` issue. But since the inputData is a Map, the order still shuffle. I mean `cipd_bin_packages/cpython` may come before `cipd_bin_packages`.  \n\nAll in all, considering the efforts and gains, I choose to sort them for now and have the improvement once we introduce builder-level pkgs.",
+      "parentUuid": "3c11e3d9_11b8d419",
+      "revId": "cbbbc72176eaf6c173d12a1dcb6adf84faeae017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5892465e_f6f2bef8",
