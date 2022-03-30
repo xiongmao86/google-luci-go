@@ -39,6 +39,30 @@
       },
       "revId": "aa7e690e150149035d50b38da5368f48a9307a46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ede2f85_a842a720",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-30T17:36:21Z",
+      "side": 1,
+      "message": "I\u0027ll upload a follow up CL for this/",
+      "parentUuid": "47cabd2e_ad1054f0",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "aa7e690e150149035d50b38da5368f48a9307a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
