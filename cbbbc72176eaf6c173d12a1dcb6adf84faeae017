@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c11e3d9_11b8d419",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-30T03:12:51Z",
+      "side": 1,
+      "message": "Hm... this seems somewhat fragile (as opposed to specifying the order directly in settings.cfg/inputdataref)... what if someone needed an ordering which wasn\u0027t alphabetical?",
+      "revId": "cbbbc72176eaf6c173d12a1dcb6adf84faeae017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5892465e_f6f2bef8",
