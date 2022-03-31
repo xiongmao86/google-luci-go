@@ -27,7 +27,6 @@ import (
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 )
 
@@ -49,7 +48,7 @@ var maxLogFlushWaitTime = 30 * time.Second
 // running. Be careful when using Run concurrently with other code. You MUST
 // completely drain the returned channel in order to be guaranteed that all
 // side-effects of Run have been unwound.
-func Run(ctx context.Context, options *Options, cb func(context.Context, Options) error) (<-chan *bbpb.Build, error) {
+func Run(ctx context.Context, options *Options, cb func(context.Context, Options)) (<-chan *bbpb.Build, error) {
 	var opts Options
 	if options != nil {
 		opts = *options
@@ -140,10 +139,7 @@ func Run(ctx context.Context, options *Options, cb func(context.Context, Options
 		defer userCleanup.run(ctx)
 		logging.Infof(ctx, "invoking host environment callback")
 
-		if err := cb(ctx, opts); err != nil {
-			logging.Errorf(ctx, "host environment callback failed:")
-			errors.Log(ctx, err)
-		}
+		cb(ctx, opts)
 	}()
 
 	return buildCh, nil
