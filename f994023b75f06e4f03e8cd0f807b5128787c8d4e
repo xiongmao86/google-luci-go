@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a180d9_fb5c4824",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-31T19:19:40Z",
+      "side": 1,
+      "message": "Yes, I\u0027m strongly against violating gRPC service implementation semantics to save few lines of code.",
+      "parentUuid": "526d7739_d6f40714",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 61
+      },
+      "revId": "f994023b75f06e4f03e8cd0f807b5128787c8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bdf5360_3cba2f81",
@@ -105,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "239556a0_1eaba31e",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-31T19:19:40Z",
+      "side": 1,
+      "message": "It is (c) symbol.... Removed.",
+      "parentUuid": "6bdf5360_3cba2f81",
+      "range": {
+        "startLine": 74,
+        "startChar": 16,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "f994023b75f06e4f03e8cd0f807b5128787c8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3110b5d_1e12c76e",
@@ -118,6 +166,30 @@
       "writtenOn": "2022-03-31T17:14:03Z",
       "side": 1,
       "message": "IIUC, this will be turned into codes.Unknown by https://github.com/grpc/grpc-go/blob/v1.45.0/status/status.go#L118.\n\nIt\u0027d look more reasonable to tag it with `grpcutil.InternalTag`?",
+      "range": {
+        "startLine": 76,
+        "startChar": 14,
+        "endLine": 76,
+        "endChar": 92
+      },
+      "revId": "f994023b75f06e4f03e8cd0f807b5128787c8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e10b84_6adf5369",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-31T19:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3110b5d_1e12c76e",
       "range": {
         "startLine": 76,
         "startChar": 14,
