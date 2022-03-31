@@ -20,6 +20,92 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b2effc7a_2e22df7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-31T17:14:03Z",
+      "side": 1,
+      "message": "some nits (and an idea)",
+      "revId": "f994023b75f06e4f03e8cd0f807b5128787c8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e52a38_0708a1b5",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-31T17:14:03Z",
+      "side": 1,
+      "message": "I wonder if we could do this for all prpc methods by default (or if opted in)\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/grpc/prpc/server.go;l\u003d328-331",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 61
+      },
+      "revId": "f994023b75f06e4f03e8cd0f807b5128787c8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bdf5360_3cba2f81",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-31T17:14:03Z",
+      "side": 1,
+      "message": "I don\u0027t understand \"never happen e\". Can you complete this sentence?",
+      "range": {
+        "startLine": 74,
+        "startChar": 16,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "f994023b75f06e4f03e8cd0f807b5128787c8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3110b5d_1e12c76e",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-31T17:14:03Z",
+      "side": 1,
+      "message": "IIUC, this will be turned into codes.Unknown by https://github.com/grpc/grpc-go/blob/v1.45.0/status/status.go#L118.\n\nIt\u0027d look more reasonable to tag it with `grpcutil.InternalTag`?",
+      "range": {
+        "startLine": 76,
+        "startChar": 14,
+        "endLine": 76,
+        "endChar": 92
+      },
+      "revId": "f994023b75f06e4f03e8cd0f807b5128787c8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8284112_6a05bce8",
         "filename": "deploy/service/templates/pages/asset.html",
         "patchSetId": 1
