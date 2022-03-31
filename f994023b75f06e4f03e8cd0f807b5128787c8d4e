@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "526d7739_d6f40714",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-31T18:17:38Z",
+      "side": 1,
+      "message": "I\u0027ve suggested this in the past; IIRC think the biggest argument against this is that it would make \u0027prpc\u0027 and \u0027grpc\u0027 diverge in behavior, which we\u0027d like to avoid doing, because we\u0027d like to be able to swap prpc/grpc servers (or maybe even host both in the same binary) without having to change a bunch of the service code.",
+      "parentUuid": "50e52a38_0708a1b5",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 61
+      },
+      "revId": "f994023b75f06e4f03e8cd0f807b5128787c8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bdf5360_3cba2f81",
         "filename": "deploy/service/rpcs/assets.go",
         "patchSetId": 1
