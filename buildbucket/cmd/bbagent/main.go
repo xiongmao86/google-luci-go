@@ -135,31 +135,17 @@ func mainImpl() int {
 	var secrets *bbpb.BuildSecrets
 	var err error
 
-	// bbclientRetriesEnabled is a passed-py-pointer value which we use to turn
-	// retries on and off during the build.
-	//
-	// * We start with retries disabled to fetch the build from Buildbucekt and
-	//   send the initial status==STARTED update.
-	// * Then enable it to update the build if there's any fatal error in startup.
-	// * We then disable it again for the main build updates because the
-	//   dispatcher.Channel will handle them during the execution of the user
-	//   process; In particular we want dispatcher.Channel to be able to move on
-	//   to a newer version of the Build if it encounters transient errors, rather
-	//   than retrying a potentially stale Build state.
-	// * We then enable it again after the user process has finished.
-	bbclientRetriesEnabled := false
-
 	switch {
 	case len(args) == 1:
 		// TODO(crbug/1219018): Remove CLI BBAgentArgs mode in favor of -host + -build-id.
 		logging.Debugf(ctx, "parsing BBAgentArgs")
 		input, err = bbinput.Parse(args[0])
 		check(errors.Annotate(err, "could not unmarshal BBAgentArgs").Err())
-		bbclient, secrets, err = newBuildsClient(ctx, input.Build.Infra.Buildbucket.GetHostname(), &bbclientRetriesEnabled)
+		bbclient, secrets, err = newBuildsClient(ctx, input.Build.Infra.Buildbucket.GetHostname(), retry.Default)
 		check(errors.Annotate(err, "could not connect to Buildbucket").Err())
 	case *hostname != "" && *buildID > 0:
 		logging.Debugf(ctx, "fetching build %d", *buildID)
-		bbclient, secrets, err = newBuildsClient(ctx, *hostname, &bbclientRetriesEnabled)
+		bbclient, secrets, err = newBuildsClient(ctx, *hostname, retry.Default)
 		check(errors.Annotate(err, "could not connect to Buildbucket").Err())
 		// Get everything from the build.
 		// Here we use UpdateBuild instead of GetBuild, so that
@@ -378,7 +364,7 @@ func mainImpl() int {
 	check(errors.Annotate(err, "could not create builds dispatcher channel").Err())
 	defer buildsCh.CloseAndDrain(cctx)
 
-	bbclientRetriesEnabled = false // dispatcher.Channel will handle retries.
+	bbclient.setRetry(func() retry.Iterator { return nil }) // dispatcher.Channel will handle retries.
 	shutdownCh := newCloseOnceCh()
 	var statusDetails *bbpb.StatusDetails
 	var subprocErr error
@@ -483,7 +469,7 @@ func mainImpl() int {
 	}
 	// No need to check the returned build here because it's already finalizing
 	// the build.
-	bbclientRetriesEnabled = true
+	bbclient.setRetry(retry.Default)
 	_, bbErr := bbclient.UpdateBuild(
 		cctx,
 		&bbpb.UpdateBuildRequest{
