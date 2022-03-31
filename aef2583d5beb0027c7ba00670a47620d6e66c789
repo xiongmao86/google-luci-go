@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa519af1_57ddd1be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-31T22:32:34Z",
+      "side": 1,
+      "message": "Cool stuff, just had a couple of nits.",
+      "revId": "aef2583d5beb0027c7ba00670a47620d6e66c789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a341b9cf_7b72a30a",
+        "filename": "cv/internal/run/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-31T22:32:34Z",
+      "side": 1,
+      "message": "I am probably wrong but I would have expanded `s.t.` to `so that` and added a comma after necessary",
+      "range": {
+        "startLine": 663,
+        "startChar": 19,
+        "endLine": 663,
+        "endChar": 65
+      },
+      "revId": "aef2583d5beb0027c7ba00670a47620d6e66c789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c06331_b5a06238",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-31T22:32:34Z",
+      "side": 1,
+      "message": "I would have put this sentence in a separate paragraph if the newline made it wonky. I put this on a separate line because it is somewhat separate from the previous sentence.",
+      "range": {
+        "startLine": 190,
+        "startChar": 12,
+        "endLine": 192,
+        "endChar": 0
+      },
+      "revId": "aef2583d5beb0027c7ba00670a47620d6e66c789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80bb7649_7a84e496",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-03-31T22:32:34Z",
+      "side": 1,
+      "message": "👍🏻",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 109
+      },
+      "revId": "aef2583d5beb0027c7ba00670a47620d6e66c789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
