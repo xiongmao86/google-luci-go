@@ -22,6 +22,30 @@
       },
       "revId": "8fb10cf4f7854925612a02971fedbfe12e705c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9f5a205_d0f29015",
+        "filename": "cv/internal/gerrit/poller/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-01T18:48:09Z",
+      "side": 1,
+      "message": "ah, the existing one was already using it. What\u0027s the reason of this change?",
+      "parentUuid": "0d4910ce_fb4e0bed",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 40
+      },
+      "revId": "8fb10cf4f7854925612a02971fedbfe12e705c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
