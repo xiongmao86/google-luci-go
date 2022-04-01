@@ -16,6 +16,24 @@
       "message": "I was more thinking \n\n   // Provides single-shot RPCs to buildbucket\n   var bbClientOneShot BuildsClient\n   // Provides RPCs with retries to buildbucket\n   var bbClient BuildsClient\n   \nAnd then populating and using both in the correct places.",
       "revId": "5df32cc6fd9b43472178392bae54903176656dfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60721632_31711974",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-01T05:10:42Z",
+      "side": 1,
+      "message": "Ah, I see, there\u0027s one \"for dispatcher\" below, nvm.",
+      "parentUuid": "21cd9617_65099382",
+      "revId": "5df32cc6fd9b43472178392bae54903176656dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
