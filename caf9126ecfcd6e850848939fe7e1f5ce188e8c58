@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c2d9ee_9b499e0b",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-01T22:54:15Z",
+      "side": 1,
+      "message": "rephrased it",
+      "parentUuid": "068c44e2_a3e0e99c",
+      "range": {
+        "startLine": 493,
+        "startChar": 44,
+        "endLine": 493,
+        "endChar": 51
+      },
+      "revId": "caf9126ecfcd6e850848939fe7e1f5ce188e8c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39b8c98f_d6a15d9d",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-04-01T20:48:16Z",
       "side": 1,
       "message": "Let\u0027s just call this `purpose`",
+      "revId": "caf9126ecfcd6e850848939fe7e1f5ce188e8c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa7a18e_0f392784",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-01T22:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39b8c98f_d6a15d9d",
       "revId": "caf9126ecfcd6e850848939fe7e1f5ce188e8c58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
