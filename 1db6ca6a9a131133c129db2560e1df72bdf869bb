@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a3e548_0fb56082",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-04-01T05:03:22Z",
+      "side": 1,
+      "message": "Because in this patch I needed to switch retry factory for BuildsClient (instead of liveBBClient).\n\nUsing 2 separated bbclient will make this unnecessary. Remoevd.",
+      "parentUuid": "b773d2ed_885805a0",
+      "revId": "1db6ca6a9a131133c129db2560e1df72bdf869bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6a05aba_7aa32176",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "834928ca_55668266",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-04-01T05:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6a05aba_7aa32176",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "1db6ca6a9a131133c129db2560e1df72bdf869bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27e6cd5c_c9c5a2e6",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-04-01T03:20:23Z",
       "side": 1,
       "message": "so... another way to do this would be to just have two clients; one that does retries and another that doesn\u0027t; dispatcher.channel will use the no-retries version, everything else uses the retries version.",
+      "revId": "1db6ca6a9a131133c129db2560e1df72bdf869bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b307da8_716a455b",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-04-01T05:03:22Z",
+      "side": 1,
+      "message": "Oh yeah. That\u0027s cleaner. Done",
+      "parentUuid": "27e6cd5c_c9c5a2e6",
       "revId": "1db6ca6a9a131133c129db2560e1df72bdf869bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
