@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbce1c3f_521061d1",
+        "filename": "deploy/api/modelpb/asset.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-01T23:12:21Z",
+      "side": 1,
+      "message": "there\u0027s no real data yet, I\u0027ll wipe data on luci-deploy-dev before landing",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "57c0b5b8473c8df886224370ff2a7c539dd0f47a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
