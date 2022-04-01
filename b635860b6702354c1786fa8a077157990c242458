@@ -56,6 +56,30 @@
       },
       "revId": "b635860b6702354c1786fa8a077157990c242458",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c62a6b_c2269d4d",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-01T20:15:25Z",
+      "side": 1,
+      "message": "technically yes. but practically no one is setting this field (i.e. we never submit the execute_tryjobs long op after computing the tryjob requirements). Then changing it in place won\u0027t be a problem.",
+      "parentUuid": "3f41f1f1_033f7f21",
+      "range": {
+        "startLine": 382,
+        "startChar": 65,
+        "endLine": 382,
+        "endChar": 66
+      },
+      "revId": "b635860b6702354c1786fa8a077157990c242458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
