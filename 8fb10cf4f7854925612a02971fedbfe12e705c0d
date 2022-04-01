@@ -46,6 +46,30 @@
       },
       "revId": "8fb10cf4f7854925612a02971fedbfe12e705c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd47e366_5e419d9c",
+        "filename": "cv/internal/gerrit/poller/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-01T18:48:52Z",
+      "side": 1,
+      "message": "nvm; it\u0027s to get grpcStatus.Message().",
+      "parentUuid": "c9f5a205_d0f29015",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 40
+      },
+      "revId": "8fb10cf4f7854925612a02971fedbfe12e705c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
