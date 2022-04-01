@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "b635860b6702354c1786fa8a077157990c242458",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d85275f_46582306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-01T19:54:51Z",
+      "side": 1,
+      "message": "LGTM % Question about replacing a proto field.",
+      "revId": "b635860b6702354c1786fa8a077157990c242458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f41f1f1_033f7f21",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-01T19:54:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be 6, since we are changing the type of the field?\nI don\u0027t understand this too well, but that was my impression of the common practice.",
+      "range": {
+        "startLine": 382,
+        "startChar": 65,
+        "endLine": 382,
+        "endChar": 66
+      },
+      "revId": "b635860b6702354c1786fa8a077157990c242458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
