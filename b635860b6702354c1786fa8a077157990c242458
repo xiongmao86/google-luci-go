@@ -80,6 +80,29 @@
       },
       "revId": "b635860b6702354c1786fa8a077157990c242458",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023bbf8d_9ccdee58",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-01T23:49:40Z",
+      "side": 1,
+      "message": "I just noticed that you are running get on slice of blank tryjob pointers (missed creating the structs and setting the ids), I can fix it on my first patch. SG?",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 53
+      },
+      "revId": "b635860b6702354c1786fa8a077157990c242458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
