@@ -17,14 +17,17 @@ package authdb
 
 import (
 	"context"
+	"strconv"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl/model"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/router"
 )
 
 // Server implements AuthDB server.
@@ -67,5 +70,60 @@ func getLatestRevision(ctx context.Context, request *rpcpb.GetSnapshotRequest) (
 		errStr := "unknown error while calling GetAuthDBSnapshotLatest"
 		logging.Errorf(ctx, errStr)
 		return 0, status.Errorf(codes.Internal, errStr)
+	}
+}
+
+func (s *Server) HandleLegacyAuthDBServing(ctx *router.Context) error {
+	c, r, w := ctx.Context, ctx.Request, ctx.Writer
+	logging.Infof(c, "%v", r)
+
+	_, skipBody := r.URL.Query()["skip_body=1"]
+
+	latest := ctx.Params.ByName("REVID") == "latest"
+	var jsonSnapshot []byte
+	var err error
+	if !latest {
+		revID, err := strconv.ParseInt(ctx.Params.ByName("REVID"), 10, 32)
+		if err != nil {
+			return status.Errorf(codes.InvalidArgument, "not a number")
+		}
+		jsonSnapshot, _ = s.getAuthDBSnapshotLegacy(c, revID, skipBody)
+	} else {
+		jsonSnapshot, err = s.getAuthDBSnapshotLatestLegacy(c, skipBody)
+	}
+	if err != nil {
+		return err
+	}
+	w.Write(jsonSnapshot)
+
+	return nil
+}
+
+func (s *Server) getAuthDBSnapshotLegacy(ctx context.Context, rid int64, skipBody bool) ([]byte, error) {
+	var jsonSnapshot []byte
+	snapshot, err := model.GetAuthDBSnapshot(ctx, rid, skipBody)
+
+	switch err {
+	case nil:
+		if skipBody {
+			snapshot.AuthDBDeflated = []byte("")
+		}
+		jsonSnapshot, err = snapshot.MarshalJSON()
+		if err != nil {
+			return nil, errors.Annotate(err, "issue converting snapshot to json").Err()
+		}
+		return jsonSnapshot, nil
+	case datastore.ErrNoSuchEntity:
+		return nil, status.Errorf(codes.NotFound, "authdb rev %v not found", rid)
+	default:
+		return nil, status.Errorf(codes.Unknown, "error unknown")
+	}
+}
+
+func (s *Server) getAuthDBSnapshotLatestLegacy(ctx context.Context, skipBody bool) ([]byte, error) {
+	if latest, err := model.GetAuthDBSnapshotLatest(ctx); err != nil {
+		return nil, errors.Annotate(err, "issue getting AuthDBSnapshotLatest entity").Err()
+	} else {
+		return s.getAuthDBSnapshotLegacy(ctx, latest.AuthDBRev, skipBody)
 	}
 }

@@ -17,6 +17,7 @@ package model
 
 import (
 	"context"
+	"encoding/json"
 	"time"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -434,4 +435,22 @@ func (snapshot *AuthDBSnapshot) ToProto() *rpcpb.Snapshot {
 		AuthDbDeflated: snapshot.AuthDBDeflated,
 		CreatedTs:      timestamppb.New(snapshot.CreatedTS),
 	}
+}
+
+func (snapshot *AuthDBSnapshot) MarshalJSON() ([]byte, error) {
+	timeMicro := snapshot.CreatedTS.UTC().UnixNano() / 1000
+	return json.Marshal(
+		&struct {
+			CreatedTS      int64    `json:"created_ts"`
+			AuthDBDeflated []byte   `json:"deflated_body,omitempty"`
+			ShardIDs       []string `json:"shard_ids,omitempty"`
+			AuthDBSha256   string   `json:"sha256"`
+			AuthDBRev      int64    `json:"auth_db_rev"`
+		}{
+			CreatedTS:      timeMicro,
+			AuthDBDeflated: snapshot.AuthDBDeflated,
+			ShardIDs:       snapshot.ShardIDs,
+			AuthDBSha256:   snapshot.AuthDBSha256,
+			AuthDBRev:      snapshot.ID,
+		})
 }
