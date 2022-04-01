@@ -176,6 +176,29 @@ type AuthDBSnapshot struct {
 	CreatedTS time.Time `gae:"created_ts"`
 }
 
+// AuthDBSnapshotJSONWrapper is a wrapper struct for AuthDBSnapshot to Marshall the AuthDBSnapshot
+// into a JSON object.
+type AuthDBSnapshotJSONWrapper struct {
+	Snapshot SnapshotWrapper `json:"snapshot"`
+}
+
+type SnapshotWrapper struct {
+	// AuthDBRev is the revision of this snapshot
+	AuthDBRev int64 `json:"auth_db_rev"`
+
+	// AuthDBDeflated is the deflated serialized ReplicationPushRequest proto message.
+	AuthDBDeflated []byte `json:"deflated_body,omitempty"`
+
+	// ShardIDs is a list of shard IDs if sharded or empty if auth_db_deflated should be used.
+	ShardIDs []string `json:"shard_ids,omitempty"`
+
+	// AuthDBSha256 is the SHA256 hex digest of auth_db (before compression).
+	AuthDBSha256 string `json:"sha256"`
+
+	// CreatedTS is when this snapshot was created.
+	CreatedTS int64 `json:"created_ts"`
+}
+
 // AuthDBShard is a shard of deflated serialized ReplicationPushRequest.
 // Root entity. ID is "<auth_db_revision:<blob hash>
 type AuthDBShard struct {
@@ -433,5 +456,19 @@ func (snapshot *AuthDBSnapshot) ToProto() *rpcpb.Snapshot {
 		AuthDbSha256:   snapshot.AuthDBSha256,
 		AuthDbDeflated: snapshot.AuthDBDeflated,
 		CreatedTs:      timestamppb.New(snapshot.CreatedTS),
+	}
+}
+
+// ToWrapper converts the AuthDBSnapshot to a JSON equivalent.
+func (snapshot *AuthDBSnapshot) ToWrapper() *AuthDBSnapshotJSONWrapper {
+	unixMicro := snapshot.CreatedTS.UnixNano() / 1000
+	return &AuthDBSnapshotJSONWrapper{
+		Snapshot: SnapshotWrapper{
+			AuthDBRev:      snapshot.ID,
+			AuthDBDeflated: snapshot.AuthDBDeflated,
+			ShardIDs:       snapshot.ShardIDs,
+			AuthDBSha256:   snapshot.AuthDBSha256,
+			CreatedTS:      unixMicro,
+		},
 	}
 }
