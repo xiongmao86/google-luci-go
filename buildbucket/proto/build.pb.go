@@ -237,8 +237,14 @@ type Build struct {
 	// tracked by end_time.
 	//
 	// During the cancel process, the build still accepts updates.
-	// A delayed task will be executed after the build's grace period to finally
-	// terminate the build.
+	//
+	// bbagent checks this field at the frequency of
+	// buildbucket.MinUpdateBuildInterval. When it sees the build is in cancel
+	// process, it'll try to tear down the build and bail out.
+	//
+	// After the build's grace period + buildbucket.MinUpdateBuildInterval,
+	// if bbagent still cannot end the build, a delayed task will be executed to
+	// finally terminate the build.
 	CancelTime *timestamppb.Timestamp `protobuf:"bytes,32,opt,name=cancel_time,json=cancelTime,proto3" json:"cancel_time,omitempty"`
 	// Status of the build.
 	// Must be specified, i.e. not STATUS_UNSPECIFIED.
