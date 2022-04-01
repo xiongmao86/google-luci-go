@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b773d2ed_885805a0",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-01T03:20:23Z",
+      "side": 1,
+      "message": "why does dummy need this?",
+      "revId": "1db6ca6a9a131133c129db2560e1df72bdf869bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6a05aba_7aa32176",
         "filename": "buildbucket/cmd/bbagent/build_client.go",
         "patchSetId": 2
@@ -37,6 +54,23 @@
         "endLine": 125,
         "endChar": 0
       },
+      "revId": "1db6ca6a9a131133c129db2560e1df72bdf869bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e6cd5c_c9c5a2e6",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-01T03:20:23Z",
+      "side": 1,
+      "message": "so... another way to do this would be to just have two clients; one that does retries and another that doesn\u0027t; dispatcher.channel will use the no-retries version, everything else uses the retries version.",
       "revId": "1db6ca6a9a131133c129db2560e1df72bdf869bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
