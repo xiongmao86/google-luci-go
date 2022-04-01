@@ -16,6 +16,14 @@ package execute
 
 type intSet map[int]struct{}
 
+func (is intSet) add(value int) bool {
+	if is.has(value) {
+		return false
+	}
+	is[value] = struct{}{}
+	return true
+}
+
 func (is intSet) has(value int) bool {
 	_, ret := is[value]
 	return ret
