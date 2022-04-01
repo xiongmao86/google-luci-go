@@ -250,10 +250,10 @@ func mainImpl() int {
 		},
 		"Transient error to report status STARTED to Buildbucket.")
 	check(errors.Annotate(err, "failed to report status STARTED to Buildbucket").Err())
-	// The build has been canceled, bail out early.
 	if updatedBuild.CancelTime != nil {
-		logging.Infof(ctx, "The build is in the cancel process, cancel time is %s.", updatedBuild.CancelTime.AsTime().String())
-		return 0
+		// Only log the cancel process, but don't cancel the build.
+		// Wait for buildbucket to actually cancel it after grace period.
+		logging.Infof(ctx, "The build is in the cancel process, cancel time is %s.", updatedBuild.CancelTime.AsTime())
 	}
 
 	// from this point forward we want to try to report errors to buildbucket,
@@ -338,10 +338,19 @@ func mainImpl() int {
 				},
 			},
 			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.infra.buildbucket.agent.output"}},
+			Mask:       readMask,
 		}
-		if _, err := bbclient.UpdateBuild(cctx, bldForCipd); err != nil {
+		bldAfterCipd, err := bbclient.UpdateBuild(cctx, bldForCipd)
+		if err != nil {
 			// Carry on and bear the non-fatal update failure.
 			logging.Warningf(ctx, "Failed to report build agent STARTED status: %s", err)
+		}
+
+		if bldAfterCipd.CancelTime != nil {
+			// Only log the cancel process, but don't cancel the build.
+			// Wait for buildbucket to actually cancel it after grace period.
+			logging.Infof(ctx, "The build is in the cancel process, cancel time is %s.", bldAfterCipd.CancelTime.AsTime())
+
 		}
 
 		agentOutput := bldForCipd.Build.Infra.Buildbucket.Agent.Output
