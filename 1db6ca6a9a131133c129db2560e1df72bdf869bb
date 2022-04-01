@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "1db6ca6a9a131133c129db2560e1df72bdf869bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a05aba_7aa32176",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-01T00:54:19Z",
+      "side": 1,
+      "message": "If so, we don\u0027t need to call `opts :\u003d prpc.DefaultOptions()` as this function only sets retry field. We can directly construct Options struct at L130 e.g:\n```\nprpcClient :\u003d \u0026prpc.Client{\n\tHost: hostname,\n\t// Disable prpc retries since bbagent retries on more codes (NotFound).\n\tOptions: \u0026prpc.Options{\n\t\tInsecure: lhttp.IsLocalHost(hostname),\n\t\t// As of 2021-06-28, the P99 of UpdateBuild latency is ~2.1s.\n\t\t// So 5s should be long enough for the most of requests.\n\t\tPerRPCTimeout: 5 * time.Second,\n\t},\n}\n```",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "1db6ca6a9a131133c129db2560e1df72bdf869bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
