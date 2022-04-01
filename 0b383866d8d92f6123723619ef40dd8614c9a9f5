@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1701014d_adad190b",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-01T06:23:08Z",
+      "side": 1,
+      "message": "when it exit with non-zero status, it just shows exit status only.\nbetter to show more context on panic message?",
+      "revId": "0b383866d8d92f6123723619ef40dd8614c9a9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b432d660_5c9f8a52",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-01T06:23:08Z",
+      "side": 1,
+      "message": "better to show more context on panic message?",
+      "revId": "0b383866d8d92f6123723619ef40dd8614c9a9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57638bc5_aec92f4e",
+        "filename": "common/data/caching/cache/hardlink_darwin_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-01T06:23:08Z",
+      "side": 1,
+      "message": "check file b exists?",
+      "revId": "0b383866d8d92f6123723619ef40dd8614c9a9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
