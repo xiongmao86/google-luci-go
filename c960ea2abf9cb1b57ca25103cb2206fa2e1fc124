@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1f7286c_d4434c45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-01T01:15:42Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c960ea2abf9cb1b57ca25103cb2206fa2e1fc124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3953ff6c_630afad4",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-01T01:15:42Z",
+      "side": 1,
+      "message": "I think \"try to tear down\" needs to be elaborated as:\n\n```\nWhen bbagent sees that the build has been marked for cancelation, there are two states:\n  * bbagent has NOT yet started the exe payload\n  * bbagent HAS started the exe payload.\n  \nIn the first state, bbagent will immediately terminate the build without invoking the exe payload at all.\n\nIn the second state, bbagent will send SIGTERM/CTRL-BREAK to the exe (according to the deadline protocol described in https://chromium.googlesource.com/infra/luci/luci-py/+/HEAD/client/LUCI_CONTEXT.md). After grace_period it will then try to kill the exe.\n\nNOTE: There is a race condition here; If bbagent starts the luciexe and then immediately notices that the build is canceled, it\u0027s possible that bbagent can send SIGTERM/CTRL-BREAK to the exe before that exe sets up interrupt handlers. There is a bug on file (crbug.com/1311821) which we plan to implement at some point as a mitigation for this.\n\nAdditionally, the Buildbucket service itself will launch an asynchronous task to terminate the build via the backend API (e.g. Swarming cancelation) if bbagent cannot successfully terminate the exe in time.\n```\n\nor something like that",
+      "revId": "c960ea2abf9cb1b57ca25103cb2206fa2e1fc124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
