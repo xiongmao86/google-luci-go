@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d4910ce_fb4e0bed",
+        "filename": "cv/internal/gerrit/poller/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-01T18:46:57Z",
+      "side": 1,
+      "message": "grpcutil.Code?\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/a8b0809ce66f/grpc/grpcutil/errors.go#183",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 40
+      },
+      "revId": "8fb10cf4f7854925612a02971fedbfe12e705c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
