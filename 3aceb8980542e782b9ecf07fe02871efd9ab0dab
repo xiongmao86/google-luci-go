@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d37071b_4d299e7b",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-04T01:41:20Z",
+      "side": 1,
+      "message": "Yes, this is go convention for the function that does panic instead of returning error.\ne.g.\n* https://pkg.go.dev/regexp#MustCompile\n* https://pkg.go.dev/text/template#Must",
+      "parentUuid": "c74fd0b1_bc2bac1c",
+      "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16658cef_0cdfc2e2",
         "filename": "common/data/caching/cache/hardlink_darwin.go",
         "patchSetId": 8
@@ -31,6 +49,30 @@
       "writtenOn": "2022-04-01T14:00:49Z",
       "side": 1,
       "message": "I’d prefer that you not exec a subprocess just to get the OS version.\n\nThere’s a `sysctl` that you can use to get this version number (`\"kern.osproductversion\"`), but it’s only supported on macOS ≥ 11. Since you only need to know whether you’re running on macOS ≥ 12, you could still use that and just treat it being missing as older than macOS 11.\n\nAnother way to do this, supported all the way back to the beginning of macOS, is to use `uname` and interpret `utsname::release`. (This is the same as running `uname -r`.) This will give you a Darwin version number instead of a macOS version number, but that’s fine. macOS 12 \u003d Darwin 21. You can also convert a Darwin version number to a macOS version number. Chrome example: https://chromium.googlesource.com/chromium/src/+/4455c984fdb3762a7ea157db7cef90ee6a702bea/base/mac/mac_util.mm#311 (`DarwinMajorVersionInternal` called by `MacOSVersionInternal`).\n\nYou still need to do the string processing to find the first dot and turn it into an integer, but it’s extremely preferable to not exec a subprocess.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab9a4d4_7bec53eb",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-04T01:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16658cef_0cdfc2e2",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -54,6 +96,24 @@
       "writtenOn": "2022-04-01T14:00:49Z",
       "side": 1,
       "message": "This doesn’t just make a hard link, it might clone. Its name should reflect that.\n\nI’d also find calling code easier to read if this were named for the action it performs (a verb) rather than an entity (a noun)—when it’s named as a noun like this, calling code may be ambiguous as to whether it’s creating something, testing something, or doing something else.\n\n`makeHardLinkOrClone`?",
+      "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3a7c5c_a86aa602",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-04T01:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81cb0b75_bd301389",
       "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f01ba36_9a4d2597",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-04T01:41:20Z",
+      "side": 1,
+      "message": "I see, updated.",
+      "parentUuid": "0aa9e2cb_c8306aeb",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbe3757f_760ccbc1",
         "filename": "common/data/caching/cache/hardlink_darwin_test.go",
         "patchSetId": 8
@@ -94,6 +178,24 @@
       "writtenOn": "2022-04-01T14:00:49Z",
       "side": 1,
       "message": "Do you want to write some actual content to the file and ensure that you read it back out of the hard link or clone exactly as intended?",
+      "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "239b82ae_0429a20a",
+        "filename": "common/data/caching/cache/hardlink_darwin_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-04T01:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe3757f_760ccbc1",
       "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +219,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "154448e1_4457aab2",
+        "filename": "common/data/caching/cache/hardlink_darwin_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-04T01:41:20Z",
+      "side": 1,
+      "message": "No, permission is set in\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/data/caching/cache/cache.go;l\u003d440;drc\u003dd7ae01ebbbcab84da53f0a460709e942db1dc521",
+      "parentUuid": "521e9937_47c2dfa2",
+      "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87466c71_351c7185",
         "filename": "common/data/caching/cache/hardlink_default.go",
         "patchSetId": 8
@@ -128,6 +248,24 @@
       "writtenOn": "2022-04-01T14:00:49Z",
       "side": 1,
       "message": "As in the other file, preferable to name so that it’s clear in calling code that this performs a specific action (“make”) and that it may result in either a hard link or a clone (“HardLinkOrClone”).",
+      "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79518fc8_0cc5cc66",
+        "filename": "common/data/caching/cache/hardlink_default.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-04T01:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87466c71_351c7185",
       "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
