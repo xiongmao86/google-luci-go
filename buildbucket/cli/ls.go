@@ -100,7 +100,6 @@ func cmdLS(p Params) *subcommands.Command {
 				  * `+bb.ExperimentBBCanarySoftware+`
 				  * `+bb.ExperimentBBAgent+`
 					* `+bb.ExperimentBBAgentDownloadCipd+`
-				  * `+bb.ExperimentBBAgentGetBuild+`
 				  * `+bb.ExperimentRecipePY3+`
 			`))
 			r.Flags.Var(StatusFlag(&r.status), "status",
