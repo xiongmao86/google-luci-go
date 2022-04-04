@@ -16,6 +16,29 @@
       "message": "Looks like this: https://screenshot.googleplex.com/8Z7e9z5SxqJviaN\n\n(and should light up like a Christmas tree when there are failing, locked, disabled or updating assets)",
       "revId": "a567cb67075a40fe109b167b68e689e6f55c269a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0887635d_20762121",
+        "filename": "deploy/service/ui/asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-04T23:07:19Z",
+      "side": 1,
+      "message": "has",
+      "range": {
+        "startLine": 39,
+        "startChar": 44,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "a567cb67075a40fe109b167b68e689e6f55c269a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

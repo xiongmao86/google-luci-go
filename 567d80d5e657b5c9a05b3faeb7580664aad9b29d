@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9025aa4a_77ef2185",
+        "filename": "deploy/service/ui/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-04T23:07:19Z",
+      "side": 1,
+      "message": "I find an absolute time is often more useful than the duration to the current time.\n\nAdding a hover with the absolute time would be useful.\nhttps://screenshot.googleplex.com/9hJt3G6KqfsSsiR",
+      "range": {
+        "startLine": 204,
+        "startChar": 3,
+        "endLine": 204,
+        "endChar": 51
+      },
+      "revId": "567d80d5e657b5c9a05b3faeb7580664aad9b29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
