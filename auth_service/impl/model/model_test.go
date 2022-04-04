@@ -382,4 +382,5 @@ func TestGetAuthDBSnapshot(t *testing.T) {
 		So(err, ShouldBeNil)
 		So(actualSnapshot.AuthDBDeflated, ShouldBeNil)
 	})
+
 }
