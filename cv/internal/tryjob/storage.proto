@@ -213,6 +213,10 @@ message ExecutionState {
   repeated Execution executions = 1;
   // Requirement is the requirement that is currently being worked on.
   Requirement requirement = 2;
+  // UnretriableFailure is true when any of the executions has failed all
+  // attempts and can no longer be retried.
+  bool unretriable_failure = 3;
+
 }
 
 // TryjobUpdatedEvent describes which Tryjob entity is updated.
