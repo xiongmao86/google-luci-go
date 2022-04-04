@@ -46,6 +46,30 @@
       },
       "revId": "567d80d5e657b5c9a05b3faeb7580664aad9b29d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab8fe9d_3f860a5c",
+        "filename": "deploy/service/ui/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-04T23:42:21Z",
+      "side": 1,
+      "message": "yeah, that works, too.\nIdeally, the server should just give the unixtime, and let the browser calculate the time elapsed and localize the time.\n\nThis is how CV does.\n- https://screenshot.googleplex.com/5F4E5KXQRvxmEbp\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/appengine/templates/includes/base.html;l\u003d68-80\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/appengine/templates/pages/recent_runs.html;l\u003d63-65\n\nCV also calculates the reltime in the server-side, though.",
+      "parentUuid": "694d4dfe_bda4bc45",
+      "range": {
+        "startLine": 204,
+        "startChar": 3,
+        "endLine": 204,
+        "endChar": 51
+      },
+      "revId": "567d80d5e657b5c9a05b3faeb7580664aad9b29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
