@@ -63,6 +63,15 @@ that can be found in the LICENSE file. -->
 {{end}}
 
 
+{{define "linkHref"}}
+{{if .Href}}
+<a href="{{.Href}}" target="_blank">{{if .Text}}{{.Text}}{{else}}-{{end}}</a>
+{{else}}
+<span>{{if .Text}}{{.Text}}{{else}}-{{end}}</span>
+{{end}}
+{{end}}
+
+
 {{define "breadcrumbs"}}
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb bg-light p-2">
