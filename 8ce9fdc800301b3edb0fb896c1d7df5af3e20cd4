@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2cb5792_bf48b835",
+        "filename": "deploy/service/model/logic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-04T21:23:11Z",
+      "side": 1,
+      "message": "AssetState are already states (as name implies), plus some metadata. It checks if two given states \u0027a\u0027 and \u0027b\u0027 are the same (ignoring metadata), therefor \"is a equal b\".",
+      "parentUuid": "b5d7444d_e0e3337b",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 6
+      },
+      "revId": "8ce9fdc800301b3edb0fb896c1d7df5af3e20cd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a534eed7_80e08f58",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac669f2_54555d5b",
+        "filename": "deploy/service/model/logic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-04T21:23:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a534eed7_80e08f58",
+      "range": {
+        "startLine": 106,
+        "startChar": 16,
+        "endLine": 106,
+        "endChar": 21
+      },
+      "revId": "8ce9fdc800301b3edb0fb896c1d7df5af3e20cd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f520701c_60c3468b",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-04-04T21:04:51Z",
       "side": 1,
       "message": "Will these be used out of this function, so that they are exported out of this package? In what cases, these will be used directly, instead of IsUpToDate()?",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "8ce9fdc800301b3edb0fb896c1d7df5af3e20cd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "490c654b_e77432c9",
+        "filename": "deploy/service/model/logic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-04T21:23:11Z",
+      "side": 1,
+      "message": "I\u0027m considering calling them from the UI code to provide explanation why actuation was started.",
+      "parentUuid": "f520701c_60c3468b",
       "range": {
         "startLine": 126,
         "startChar": 2,
