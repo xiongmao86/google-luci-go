@@ -17,14 +17,18 @@ package authdb
 
 import (
 	"context"
+	"encoding/json"
+	"strconv"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl/model"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/router"
 )
 
 // Server implements AuthDB server.
@@ -67,5 +71,81 @@ func getLatestRevision(ctx context.Context, request *rpcpb.GetSnapshotRequest) (
 		errStr := "unknown error while calling GetAuthDBSnapshotLatest"
 		logging.Errorf(ctx, errStr)
 		return 0, status.Errorf(codes.Internal, errStr)
+	}
+}
+
+// HandleLegacyAuthDBServing handles the AuthDBSnapshot serving for legacy
+// services. Writes the AuthDBSnapshot JSON to the router.Writer. gRPC Error is returned
+// and adapted to HTTP format if operation is unsuccesful.
+func (s *Server) HandleLegacyAuthDBServing(ctx *router.Context) error {
+	c, r, w := ctx.Context, ctx.Request, ctx.Writer
+	var jsonSnapshot []byte
+	var err error
+
+	// Get parameters for the AuthDBSnapshot request.
+	skipBody := false
+	value, _ := r.URL.Query()["skip_body"]
+	if value[0] == "1" {
+		skipBody = true
+	}
+	latest := ctx.Params.ByName("REVID") == "latest"
+
+	if !latest {
+		revID, err := strconv.ParseInt(ctx.Params.ByName("REVID"), 10, 32)
+		if err != nil {
+			return status.Errorf(codes.InvalidArgument, "not a number")
+		}
+		snapshotWrapper, err := s.getAuthDBSnapshotLegacy(c, revID, skipBody)
+		if err != nil {
+			return errors.Annotate(err, "Error while getting snapshot %d", revID).Err()
+		}
+		jsonSnapshot, err = json.Marshal(snapshotWrapper)
+	} else {
+		snapshotWrapper, err := s.getAuthDBSnapshotLatestLegacy(c, skipBody)
+		if err != nil {
+			return errors.Annotate(err, "Error while getting latest snapshot").Err()
+		}
+		jsonSnapshot, err = json.Marshal(snapshotWrapper)
+	}
+
+	if err != nil {
+		return errors.Annotate(err, "Error while marshaling JSON").Err()
+	}
+
+	_, err = w.Write(jsonSnapshot)
+	if err != nil {
+		return status.Errorf(codes.Unknown, "issue writing json")
+	}
+
+	return nil
+}
+
+func (s *Server) getAuthDBSnapshotLegacy(ctx context.Context, rid int64, skipBody bool) (*model.AuthDBSnapshotJSONWrapper, error) {
+	snapshot, err := model.GetAuthDBSnapshot(ctx, rid, skipBody)
+	if rid < 0 {
+		return nil, status.Errorf(codes.InvalidArgument, "Negative revision numbers are not valid")
+	}
+	switch err {
+	case nil:
+		if skipBody {
+			snapshot.AuthDBDeflated = []byte("")
+		}
+		wrapper := snapshot.ToWrapper()
+		if err != nil {
+			return nil, errors.Annotate(err, "issue converting snapshot to json").Err()
+		}
+		return wrapper, nil
+	case datastore.ErrNoSuchEntity:
+		return nil, status.Errorf(codes.NotFound, "authdb rev %v not found", rid)
+	default:
+		return nil, status.Errorf(codes.Unknown, "error unknown")
+	}
+}
+
+func (s *Server) getAuthDBSnapshotLatestLegacy(ctx context.Context, skipBody bool) (*model.AuthDBSnapshotJSONWrapper, error) {
+	if latest, err := model.GetAuthDBSnapshotLatest(ctx); err != nil {
+		return nil, errors.Annotate(err, "issue getting AuthDBSnapshotLatest entity").Err()
+	} else {
+		return s.getAuthDBSnapshotLegacy(ctx, latest.AuthDBRev, skipBody)
 	}
 }
