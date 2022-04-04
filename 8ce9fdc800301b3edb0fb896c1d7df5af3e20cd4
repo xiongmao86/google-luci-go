@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068f14bb_63f73ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-04T21:04:51Z",
+      "side": 1,
+      "message": "LGTM % nit and questions",
+      "revId": "8ce9fdc800301b3edb0fb896c1d7df5af3e20cd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d7444d_e0e3337b",
+        "filename": "deploy/service/model/logic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-04T21:04:51Z",
+      "side": 1,
+      "message": "nit-nit; hasSameState, as it compares the given AssetState(s) have the same states?",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 6
+      },
+      "revId": "8ce9fdc800301b3edb0fb896c1d7df5af3e20cd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a534eed7_80e08f58",
+        "filename": "deploy/service/model/logic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-04T21:04:51Z",
+      "side": 1,
+      "message": "GetState() in case s \u003d\u003d nil?",
+      "range": {
+        "startLine": 106,
+        "startChar": 16,
+        "endLine": 106,
+        "endChar": 21
+      },
+      "revId": "8ce9fdc800301b3edb0fb896c1d7df5af3e20cd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f520701c_60c3468b",
+        "filename": "deploy/service/model/logic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-04T21:04:51Z",
+      "side": 1,
+      "message": "Will these be used out of this function, so that they are exported out of this package? In what cases, these will be used directly, instead of IsUpToDate()?",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "8ce9fdc800301b3edb0fb896c1d7df5af3e20cd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
