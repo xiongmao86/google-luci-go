@@ -103,6 +103,30 @@
       },
       "revId": "b635860b6702354c1786fa8a077157990c242458",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e78485_a34b8cba",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-04T16:38:25Z",
+      "side": 1,
+      "message": "oops.. you are right. I definitely missed that. feel free to fix it in your patch.",
+      "parentUuid": "023bbf8d_9ccdee58",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 53
+      },
+      "revId": "b635860b6702354c1786fa8a077157990c242458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
