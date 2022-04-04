@@ -22,6 +22,30 @@
       },
       "revId": "567d80d5e657b5c9a05b3faeb7580664aad9b29d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694d4dfe_bda4bc45",
+        "filename": "deploy/service/ui/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-04T23:28:33Z",
+      "side": 1,
+      "message": "Displaying absolute times is hard because of timezones. I hardcoded UTC-07.",
+      "parentUuid": "9025aa4a_77ef2185",
+      "range": {
+        "startLine": 204,
+        "startChar": 3,
+        "endLine": 204,
+        "endChar": 51
+      },
+      "revId": "567d80d5e657b5c9a05b3faeb7580664aad9b29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
