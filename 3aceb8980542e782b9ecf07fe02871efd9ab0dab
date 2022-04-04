@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c79f114_3b13d585",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-04-04T16:54:01Z",
+      "side": 1,
+      "message": "\u003e Yes, this is go convention for the function that does panic instead of returning error.\n\u003e e.g.\n\u003e * https://pkg.go.dev/regexp#MustCompile\n\u003e * https://pkg.go.dev/text/template#Must\n\nI see.\n\nThe context example of “must compile” is somewhat different from the usage here. “Must” accepts another verb, an action, which “compile” fulfills. “Major version” is a noun, and “must major version” is incomprehensible. That’s why I called this out.\n\nI have a hard time making sense of what it means for code to “must major version” without an additional verb in there (like “get”, even), but if it’s idiomatic golang to do this with just a noun, then it’s fine as-is.",
+      "parentUuid": "7d37071b_4d299e7b",
+      "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16658cef_0cdfc2e2",
         "filename": "common/data/caching/cache/hardlink_darwin.go",
         "patchSetId": 8
@@ -165,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47efc71_97cbaa5a",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-04-04T16:54:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f01ba36_9a4d2597",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbe3757f_760ccbc1",
@@ -231,6 +273,24 @@
       "side": 1,
       "message": "No, permission is set in\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/data/caching/cache/cache.go;l\u003d440;drc\u003dd7ae01ebbbcab84da53f0a460709e942db1dc521",
       "parentUuid": "521e9937_47c2dfa2",
+      "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a1f867d_ccbc751b",
+        "filename": "common/data/caching/cache/hardlink_darwin_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-04-04T16:54:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "154448e1_4457aab2",
       "revId": "3aceb8980542e782b9ecf07fe02871efd9ab0dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
