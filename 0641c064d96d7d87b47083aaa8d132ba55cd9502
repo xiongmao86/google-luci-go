@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9756cfbf_39a82c8b",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T00:21:06Z",
+      "side": 1,
+      "message": "readability-nit: consider creating a private type \n\n```\ntype criticality bool\n\nconst (\n  critical criticality \u003d true\n  nonCritical criticality \u003d false\n)\n```\n\nI think `makeDefinition(...., critical)` reads nicer than `makeDefinition(...,true)`",
+      "range": {
+        "startLine": 252,
+        "startChar": 91,
+        "endLine": 252,
+        "endChar": 95
+      },
+      "revId": "0641c064d96d7d87b47083aaa8d132ba55cd9502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d1896a9_83842b6b",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T00:21:06Z",
+      "side": 1,
+      "message": "5\n\nI think 4 is already used in https://crrev.com/c/3550138",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "0641c064d96d7d87b47083aaa8d132ba55cd9502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
