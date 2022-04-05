@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8168db1f_b76eccf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-05T18:36:02Z",
+      "side": 1,
+      "message": "Ah... actually this may not be quite right (or, we should rename the enum value). Some teams use the exe entry as a \u0027bootstrap\u0027 program (e.g. go binary) which later pulls down the recipe bundle (if it pulls one at all).",
+      "revId": "2621be7b35b66627e8c554044c5429e3a6d10f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
