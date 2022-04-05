@@ -29,7 +29,7 @@ import (
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/server/auth"
 
-	"go.chromium.org/luci/cv/api/config/v2"
+	config "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
@@ -224,6 +224,58 @@ func locationMatch(ctx context.Context, locationRegexp, locationRegexpExclude []
 			return true, nil
 		}
 	}
+	return false, nil
+}
+
+// locationFilterMatch returns true if a builder is included, given
+// the location filters and CLs (and their file paths).
+//
+// Returns true if a builder is included (i.e. should be triggered) and false
+// otherwise. Panics if a regex is invalid.
+func locationFilterMatch(ctx context.Context, locationFilters []*config.Verifiers_Tryjob_Builder_LocationFilter, cls []*run.RunCL) (bool, error) {
+	if len(locationFilters) == 0 {
+		// If there are no location filters, the builder is included.
+		return true, nil
+	}
+	// TODO(qyearsley): For efficiency, pre-compile all REs here.
+	for _, cl := range cls {
+		gerrit := cl.Detail.GetGerrit()
+		//host := gerrit.GetHost()
+		//project := gerrit.GetInfo().GetProject()
+
+		// If the first filter is an exclude filter, then include by default, and
+		// vice versa.
+		included := locationFilters[0].Exclude
+
+		// Gerrit treats CLs representing merged commits (i.e. CLs with with a
+		// git commit with multiple parents) as having no file diff. In this
+		// case, the builder is included. See crbug/1006534.
+		if len(gerrit.GetFiles()) == 0 {
+			return true, nil
+		}
+
+		for _, path := range gerrit.GetFiles() {
+
+			// Whether the file is included is determined by the last filter to match.
+			// So we can iterate through the filters backwards and break when we have
+			// a match.
+			for i := len(locationFilters) - 1; i >= 0; i-- {
+				//lf := locationFilters[i]
+				//hostRE := regexp.MustCompile(fmt.Sprintf("^%s$", lf.GerritHostRegexp || ".*"))
+				//pathRE := regexp.MustCompile(fmt.Sprintf("^%s$", lf.PathRegexp))
+				//projectRE := regexp.MustCompile(fmt.Sprintf("^%s$", lf.GerritProjectRegexp))
+				// Check for inclusion.
+			}
+
+		}
+
+		// If at least one file in one CL is included, then the builder is included.
+		if included {
+			return true, nil
+		}
+	}
+
+	// After looping through all files in all CLs, all were considered excluded.
 	return false, nil
 }
 
