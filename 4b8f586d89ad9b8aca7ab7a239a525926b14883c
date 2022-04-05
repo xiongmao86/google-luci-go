@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a411b5_df1cf9cb",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T19:50:41Z",
+      "side": 1,
+      "message": "Question:\n  1. How does Run Manager plan to consume these severity enum? For example, will Run Manager do anything different for \"EXHASTED_QUOTA\" or \"CATEGORICAL\" failure?\n  2. Say Tryjob Executor notice that all tryjobs have passed successfully, how would Run Manager know about that since NO_FAILURES could mean either tryjob is still in progress or tryjob has been completed? Does the Run Manager need to go through the state again?",
+      "revId": "4b8f586d89ad9b8aca7ab7a239a525926b14883c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c130f0df_d32747e8",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T19:50:41Z",
+      "side": 1,
+      "message": "Why the most severe failure? Say Tryjob Executor observes 2 tryjob failures and none of them can be retried, I think we could report both failures instead of picking the most severe one",
+      "range": {
+        "startLine": 241,
+        "startChar": 59,
+        "endLine": 241,
+        "endChar": 77
+      },
+      "revId": "4b8f586d89ad9b8aca7ab7a239a525926b14883c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
