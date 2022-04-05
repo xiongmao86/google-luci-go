@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a30252_a15b82ae",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-04-05T01:15:11Z",
+      "side": 1,
+      "message": "Will this index OOB if the URL doesn\u0027t have this parameter?",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 12
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b69902_2dc4f7cc",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-04-05T01:15:11Z",
+      "side": 1,
+      "message": "Can this fail?",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 28
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce13fb5_94c35fc6",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-04-05T01:15:11Z",
+      "side": 1,
+      "message": "\"REVID not\"...",
+      "range": {
+        "startLine": 96,
+        "startChar": 48,
+        "endLine": 96,
+        "endChar": 51
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd901c16_9b0b7a73",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-04-05T01:15:11Z",
+      "side": 1,
+      "message": "include this in the error somehow so it gets logged",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 7
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376ad134_d68db99a",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-04-05T01:15:11Z",
+      "side": 1,
+      "message": "need to include err here somehow in this error message",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 8
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
