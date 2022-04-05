@@ -21,8 +21,8 @@ import (
 	"testing"
 )
 
-func TestMustGetMajorVersion(t *testing.T) {
-	ver := mustGetMajorVersion()
+func TestMustGetDarwinMajorVersion(t *testing.T) {
+	ver := mustGetDarwinMajorVersion()
 	if ver < 10 {
 		t.Errorf("major version is too small compared to version supported by infra go toolchain: %d", ver)
 	}
