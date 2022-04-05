@@ -221,6 +221,22 @@ message ExecutionState {
   repeated Execution executions = 1;
   // Requirement is the requirement that is currently being worked on.
   Requirement requirement = 2;
+  // FailureSeverity describes the degree of severity of the worst tryjob
+  // failure encountered by TryjobExecutor so far.
+  FailureSeverity failure_severity = 3;
+  enum FailureSeverity {
+    NO_FAILURES = 0;
+    // Any failures found so far have been retriable.
+    RETRIABLE = 1;
+    // Any failures found so far could be retried, but there is insufficient
+    // quota.
+    EXHAUSTED_QUOTA = 2;
+    // The failure cannot be retried by definition. I.e. it is non-transient.
+    CATEGORICAL = 4;
+  }
+  // FailureMessage provides a user-readable explanation of the (most severe)
+  // failure.
+  string failure_reason = 4;
 }
 
 // TryjobUpdatedEvent describes which Tryjob entity is updated.
