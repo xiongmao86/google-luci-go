@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ee77e0_245fe3e9",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-05T07:26:48Z",
+      "side": 1,
+      "message": "for weetbix, we only need the invocation names.\nbut would it be better if we return the invocation objects here to make it more generic? (and support field marks to reduce the size of the response and query time)\nWDYT?",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 34
+      },
+      "revId": "37b40c7208afd886aeb8082ec0ac1140cf6ff854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
