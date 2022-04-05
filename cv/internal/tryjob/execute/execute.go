@@ -133,3 +133,29 @@ func prepExecutionPlan(ctx context.Context, execState *tryjob.ExecutionState, r 
 func (p plan) execute(ctx context.Context, r *run.Run, execState *tryjob.ExecutionState) error {
 	panic("implement")
 }
+
+// canRetry decides whether the given tryjobs can be retried based on global
+// and single quotas.
+//
+// It assumes that the given tryjob ids correspond to critical tryjobs that
+// have failed transiently.
+func canRetry(execState *tryjob.ExecutionState, failedTryjobIDs common.TryjobIDs) bool {
+	if len(failedTryjobIDs) == 0 {
+		panic(fmt.Errorf("canRetry called with zero failed tryjobs"))
+	}
+	var totalUsedQuota, requiredRetries int32
+	for _, exec := range execState.Executions {
+		totalUsedQuota += exec.GetUsedQuota()
+		for _, att := range exec.Attempts {
+			if failedTryjobIDs.Contains(common.TryjobID(att.TryjobId)) {
+				if exec.GetUsedQuota() >= execState.Requirement.RetryConfig.SingleQuota {
+					// we can't retry this tryjob anymore.
+					return false
+				}
+				requiredRetries++
+				break
+			}
+		}
+	}
+	return totalUsedQuota+requiredRetries <= execState.Requirement.RetryConfig.GlobalQuota
+}
