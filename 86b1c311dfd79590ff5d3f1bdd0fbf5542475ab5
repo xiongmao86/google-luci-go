@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e359d0cb_9dbc6eda",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T22:39:56Z",
+      "side": 1,
+      "message": "Del. You no longer need this in the if block so this could be declared at L109",
+      "revId": "86b1c311dfd79590ff5d3f1bdd0fbf5542475ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa4eea7_0e40bd75",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T22:39:56Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "86b1c311dfd79590ff5d3f1bdd0fbf5542475ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab1dc20_85d30bb9",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T22:39:56Z",
+      "side": 1,
+      "message": "nit: \n\n```\nif _, err :\u003d w.Write(jsonSnapshot); err !\u003d nil {\n  return ...\n}\n\n```\n\nI think it\u0027s generally encouraged to reduce the scope of a variable to its minimal. So that it won\u0027t be unintentionally accessed/modified in other places.",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 14
+      },
+      "revId": "86b1c311dfd79590ff5d3f1bdd0fbf5542475ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
