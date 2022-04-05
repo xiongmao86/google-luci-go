@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a01612c_1f905e80",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-05T03:49:06Z",
+      "side": 1,
+      "message": "made https://crrev.com/c/3571145",
+      "parentUuid": "368a47c7_d3a9728b",
+      "revId": "c959283408d630d70338fc076a0e7a0d6abbe0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c9961e3_d34aea1e",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-05T03:33:20Z",
       "side": 1,
       "message": "and this should be `21`.\n\nAs-is, Darwin 12 \u003d OS X 10.8, so this will always be true anywhere we run it, but clonefile doesn’t exist until macOS 10.12 and won’t work without being on an APFS filesystem (not used by default until 10.13 for SSDs and 10.14 for other disk types).",
+      "revId": "c959283408d630d70338fc076a0e7a0d6abbe0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdafb298_563cd540",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-05T03:49:06Z",
+      "side": 1,
+      "message": "made https://crrev.com/c/3571145",
+      "parentUuid": "6c9961e3_d34aea1e",
       "revId": "c959283408d630d70338fc076a0e7a0d6abbe0f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
