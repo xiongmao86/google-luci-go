@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2734900_03418bb0",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-05T20:26:26Z",
+      "side": 1,
+      "message": "\u003e\u003e 1. How does Run Manager plan to consume these severity enum? For example, will Run Manager do anything different for \"EXHASTED_QUOTA\" or \"CATEGORICAL\" failure?\n\nWe probably don\u0027t need to distinguish between these currently. One way this information _could_ be useful is for a user to realize that their patch failed due to repeated infra failures, so trying again at a later time may be useful. Whereas if the failure was categorical it makes more sense to examine the build.\n\nThis is probably unnecessary right now so I am fine doing away with it for now. \n\n\u003e\u003e 2. Say Tryjob Executor notice that all tryjobs have passed successfully, how would Run Manager know about that since NO_FAILURES could mean either tryjob is still in progress or tryjob has been completed? Does the Run Manager need to go through the state again?\n\nThis is a good point. I was thinking of this too narrowly as a replacement for the boolean field.\n\nHow about the following?\nCall the enum SummaryStatus with values PENDING, FAILED, PASSED\nand the string FailureReason that is only populated when the SummaryStatus is set to FAILED.",
+      "parentUuid": "24a411b5_df1cf9cb",
+      "revId": "4b8f586d89ad9b8aca7ab7a239a525926b14883c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c130f0df_d32747e8",
         "filename": "cv/internal/tryjob/storage.proto",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2022-04-05T19:50:41Z",
       "side": 1,
       "message": "Why the most severe failure? Say Tryjob Executor observes 2 tryjob failures and none of them can be retried, I think we could report both failures instead of picking the most severe one",
+      "range": {
+        "startLine": 241,
+        "startChar": 59,
+        "endLine": 241,
+        "endChar": 77
+      },
+      "revId": "4b8f586d89ad9b8aca7ab7a239a525926b14883c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8390fa5a_049adea0",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-05T20:26:26Z",
+      "side": 1,
+      "message": "Right, what I mean is that if there is a final tryjob failure we don\u0027t have to provide details for any failure being retried.\n\nBut thinking about your previous point, I think doesn\u0027t make sense anymore.",
+      "parentUuid": "c130f0df_d32747e8",
       "range": {
         "startLine": 241,
         "startChar": 59,
