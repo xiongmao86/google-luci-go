@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a5916a_43265f68",
+        "filename": "milo/buildsource/buildbucket/build_sync.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-05T23:56:23Z",
+      "side": 1,
+      "message": "Yes. But this is very unlikely.\nIn fact, if we had any out-of-sync builds, that means there\u0027s an issue somewhere that may need investigation.\nIn that case, exceeding the limit is least of our concerns comparatively",
+      "parentUuid": "d66c1fe3_69f2482d",
+      "revId": "f394e53bd7314071e7f65ae1af095a8fd4351340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "224fa0f5_14fca8e8",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-05T23:07:43Z",
       "side": 1,
       "message": "Perhaps you also want to include the BuildKey in the error message to help debugging.",
+      "revId": "f394e53bd7314071e7f65ae1af095a8fd4351340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85911d2d_63e48ee9",
+        "filename": "milo/common/model/build_summary.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-05T23:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "224fa0f5_14fca8e8",
       "revId": "f394e53bd7314071e7f65ae1af095a8fd4351340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
