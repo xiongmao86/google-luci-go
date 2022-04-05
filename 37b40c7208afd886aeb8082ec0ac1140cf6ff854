@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4552e4_cbe65c4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-05T23:16:05Z",
+      "side": 1,
+      "message": "It\u0027s covered in the Weetbix use of BatchGetTestVariants doc.\nhttps://docs.google.com/document/d/1_yYRAqcAqExhrLc_mA72WeShYcOChzE8RTSehDeopgM/edit?resourcekey\u003d0-Im0jh2nGNsElFoEenRXHvw#heading\u003dh.8tpa9tq3pxjj\n\nWe can convert that to a formal proposal if needed.",
+      "parentUuid": "9499c7ab_08bc9cc4",
+      "revId": "37b40c7208afd886aeb8082ec0ac1140cf6ff854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6ee77e0_245fe3e9",
