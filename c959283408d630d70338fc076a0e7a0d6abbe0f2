@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368a47c7_d3a9728b",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-04-05T03:33:20Z",
+      "side": 1,
+      "message": "Oh, whoops, I missed this in my review earlier.\n\nsw_vers gave you macOS version numbers. uname gives you Darwin version numbers. macOS 12 \u003d Darwin 21. So I suggest: `mustGetDarwinMajorVersion`",
+      "revId": "c959283408d630d70338fc076a0e7a0d6abbe0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9961e3_d34aea1e",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-04-05T03:33:20Z",
+      "side": 1,
+      "message": "and this should be `21`.\n\nAs-is, Darwin 12 \u003d OS X 10.8, so this will always be true anywhere we run it, but clonefile doesn’t exist until macOS 10.12 and won’t work without being on an APFS filesystem (not used by default until 10.13 for SSDs and 10.14 for other disk types).",
+      "revId": "c959283408d630d70338fc076a0e7a0d6abbe0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
