@@ -3,6 +3,92 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94f6bdbf_99d4d357",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T17:09:58Z",
+      "side": 1,
+      "message": "nit: move it to next line since it is exceeding 80 characters. ditto for rest of the added comments in this CL.",
+      "range": {
+        "startLine": 179,
+        "startChar": 79,
+        "endLine": 179,
+        "endChar": 97
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52e10fc_1904ea94",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T17:09:58Z",
+      "side": 1,
+      "message": "m",
+      "range": {
+        "startLine": 179,
+        "startChar": 71,
+        "endLine": 179,
+        "endChar": 72
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664de7c3_8ce82570",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T17:09:58Z",
+      "side": 1,
+      "message": "I\u0027d just name it `snapshot` as it doesn\u0027t really wrap anything.",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 20
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47ded6a_6760baa8",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T17:09:58Z",
+      "side": 1,
+      "message": "nit: This might not be necessary because it didn\u0027t need to be set explicitly in order to load/save from/to datastore. Moreover, I don\u0027t think we even need to export `Kind`.",
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41a30252_a15b82ae",
         "filename": "auth_service/impl/servers/authdb/server.go",
         "patchSetId": 9
@@ -14,6 +100,30 @@
       "writtenOn": "2022-04-05T01:15:11Z",
       "side": 1,
       "message": "Will this index OOB if the URL doesn\u0027t have this parameter?",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 12
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55b6e61_9db57000",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T17:09:58Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "41a30252_a15b82ae",
       "range": {
         "startLine": 88,
         "startChar": 9,
@@ -49,6 +159,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58514247_32076f4a",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T17:09:58Z",
+      "side": 1,
+      "message": "Consider use the following structure\n\n```\nif revIDStr :\u003d  ctx.Params.ByName(\"REVID\"); revIDStr !\u003d \"latest\" {\n  revID, err :\u003d strconv.ParseInt(revIDStr, 10, 32)\n  // ....\n}\n```\nAdvantage: \n  1. read from context only once. Even though it maybe trivial to read here, some operation could be expensive to do twice.\n  2. reduce the scope of the variable. The variable only lives in the `if` block. However, in the existing, the `latest` variable lives until the `HandleLegacyAuthDBServing` returns.",
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ce13fb5_94c35fc6",
         "filename": "auth_service/impl/servers/authdb/server.go",
         "patchSetId": 9
@@ -65,6 +192,29 @@
         "startChar": 48,
         "endLine": 96,
         "endChar": 51
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9074f59_6183b317",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T17:09:58Z",
+      "side": 1,
+      "message": "I think this is same as L102-L105 so it should be fine to move out of the if block.",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 3
       },
       "revId": "5e85f799e99358b106f94148886007a481c37845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -95,6 +245,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d5c8f12_e7039aae",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T17:09:58Z",
+      "side": 1,
+      "message": "Should this be checked before we load from datastore? In fact I\u0027d just move this check after L97. e.g.\n\n```\nswitch {\ncase err !\u003d nil:\n  // not a number\ncase revID \u003c 0:\n  // negative number\n}\n```",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 2
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba60d8f_d7ed022b",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T17:09:58Z",
+      "side": 1,
+      "message": "Why not nil?",
+      "range": {
+        "startLine": 133,
+        "startChar": 29,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48e8457_5374b4c5",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T17:09:58Z",
+      "side": 1,
+      "message": "Del?\n\nI think err is always nil here.",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 3
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "376ad134_d68db99a",
         "filename": "auth_service/impl/servers/authdb/server.go",
         "patchSetId": 9
@@ -111,6 +330,52 @@
         "startChar": 1,
         "endLine": 142,
         "endChar": 8
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6821e34e_17bc5a82",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T17:09:58Z",
+      "side": 1,
+      "message": "This variable naming sounds weird. maybe `authdbServer`?",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 11
+      },
+      "revId": "5e85f799e99358b106f94148886007a481c37845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e481395_0a86c7d7",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-05T17:09:58Z",
+      "side": 1,
+      "message": "ha, TIL that the server framework does not do that for you automatically.",
+      "range": {
+        "startLine": 226,
+        "startChar": 37,
+        "endLine": 227,
+        "endChar": 50
       },
       "revId": "5e85f799e99358b106f94148886007a481c37845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
