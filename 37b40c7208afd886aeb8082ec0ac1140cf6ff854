@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9499c7ab_08bc9cc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-04-05T08:52:57Z",
+      "side": 1,
+      "message": "Is this covered in the design proposal?  Can you give more details on the \"M way merge of test results\"?",
+      "revId": "37b40c7208afd886aeb8082ec0ac1140cf6ff854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6ee77e0_245fe3e9",
