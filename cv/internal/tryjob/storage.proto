@@ -50,6 +50,10 @@ message Definition {
   // If set, trigger a new tryjob using this definition regardless of whether
   // reusable tryjobs exist.
   bool disable_reuse = 3;
+
+  // If true, this tryjob is deemed critical for the Run to succeed, i.e.
+  // the Run will fail unless one of the attempts of this tryjob is successful.
+  bool critical = 5;
 }
 
 // Requirement is what has to happen to verify a specific Run.
