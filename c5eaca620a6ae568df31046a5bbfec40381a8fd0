@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eddbb6a5_fb71575f",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-04-05T21:25:43Z",
+      "side": 0,
+      "message": "Is this the same as the PURPOSE_EXE_PAYLOAD after refactoring? It doesn\u0027t look like it based on the comments though...",
+      "range": {
+        "startLine": 507,
+        "startChar": 8,
+        "endLine": 507,
+        "endChar": 31
+      },
+      "revId": "c5eaca620a6ae568df31046a5bbfec40381a8fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
