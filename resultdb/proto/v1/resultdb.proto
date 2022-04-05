@@ -34,6 +34,11 @@ service ResultDB {
   // Retrieves an invocation.
   rpc GetInvocation(GetInvocationRequest) returns (Invocation) {};
 
+  // Retrieves all the invocations that are reachable (via
+  // Invocation.included_invocations) from the specified invocations (including
+  // themselves).
+  rpc QueryReachableInvocations(QueryReachableInvocationsRequest) returns (QueryReachableInvocationsResponse) {};
+
   // == Test results ===========================================================
 
   // Retrieves a test result.
@@ -119,6 +124,42 @@ service ResultDB {
 message GetInvocationRequest {
   // The name of the invocation to request, see Invocation.name.
   string name = 1 [ (google.api.field_behavior) = REQUIRED ];
+}
+
+// A request message for QueryReachableInvocations RPC.
+message QueryReachableInvocationsRequest {
+  // Retrieves all the invocations that are reachable (via
+  // Invocation.included_invocations) from the specified invocations (including
+  // themselves).
+  repeated string invocations = 1;
+
+  // The maximum number of invocations to return.
+  //
+  // The service may return fewer than this value.
+  // If unspecified, at most 100 invocations will be returned.
+  // The maximum value is 1000; values above 1000 will be coerced to 1000.
+  int32 page_size = 2;
+
+  // A page token, received from a previous `QueryReachableInvocations` call.
+  // Provide this to retrieve the subsequent page.
+  //
+  // When paginating, all other parameters provided to
+  // `QueryReachableInvocations` MUST match the call that provided the page
+  // token.
+  string page_token = 3;
+}
+
+// A response message for QueryReachableInvocations RPC.
+message QueryReachableInvocationsResponse {
+  // Names of the invocations that are reachable from the specified invocations
+  // (including themselves), sorted alphabetically.
+  repeated string invocations = 1;
+
+  // A token, which can be sent as `page_token` to retrieve the next page.
+  // If this field is omitted, there were no subsequent pages at the time of
+  // request.
+  // If the invocation is not finalized, more results may appear later.
+  string next_page_token = 2;
 }
 
 // A request message for GetTestResult RPC.

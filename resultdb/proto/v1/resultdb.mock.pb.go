@@ -269,6 +269,26 @@ func (mr *MockResultDBClientMockRecorder) QueryArtifacts(ctx, in interface{}, op
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryArtifacts", reflect.TypeOf((*MockResultDBClient)(nil).QueryArtifacts), varargs...)
 }
 
+// QueryReachableInvocations mocks base method.
+func (m *MockResultDBClient) QueryReachableInvocations(ctx context.Context, in *QueryReachableInvocationsRequest, opts ...grpc.CallOption) (*QueryReachableInvocationsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "QueryReachableInvocations", varargs...)
+	ret0, _ := ret[0].(*QueryReachableInvocationsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QueryReachableInvocations indicates an expected call of QueryReachableInvocations.
+func (mr *MockResultDBClientMockRecorder) QueryReachableInvocations(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryReachableInvocations", reflect.TypeOf((*MockResultDBClient)(nil).QueryReachableInvocations), varargs...)
+}
+
 // QueryTestExonerations mocks base method.
 func (m *MockResultDBClient) QueryTestExonerations(ctx context.Context, in *QueryTestExonerationsRequest, opts ...grpc.CallOption) (*QueryTestExonerationsResponse, error) {
 	m.ctrl.T.Helper()
@@ -540,6 +560,21 @@ func (m *MockResultDBServer) QueryArtifacts(arg0 context.Context, arg1 *QueryArt
 func (mr *MockResultDBServerMockRecorder) QueryArtifacts(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryArtifacts", reflect.TypeOf((*MockResultDBServer)(nil).QueryArtifacts), arg0, arg1)
+}
+
+// QueryReachableInvocations mocks base method.
+func (m *MockResultDBServer) QueryReachableInvocations(arg0 context.Context, arg1 *QueryReachableInvocationsRequest) (*QueryReachableInvocationsResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "QueryReachableInvocations", arg0, arg1)
+	ret0, _ := ret[0].(*QueryReachableInvocationsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QueryReachableInvocations indicates an expected call of QueryReachableInvocations.
+func (mr *MockResultDBServerMockRecorder) QueryReachableInvocations(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryReachableInvocations", reflect.TypeOf((*MockResultDBServer)(nil).QueryReachableInvocations), arg0, arg1)
 }
 
 // QueryTestExonerations mocks base method.
