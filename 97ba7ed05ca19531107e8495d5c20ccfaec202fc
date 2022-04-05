@@ -33,6 +33,24 @@
       "message": "OS X 10.10 \u003d Darwin 14, you can write `14` here.",
       "revId": "97ba7ed05ca19531107e8495d5c20ccfaec202fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b5dae8_d8049e46",
+        "filename": "common/data/caching/cache/hardlink_darwin_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-05T05:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f729bbc_093578cb",
+      "revId": "97ba7ed05ca19531107e8495d5c20ccfaec202fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
