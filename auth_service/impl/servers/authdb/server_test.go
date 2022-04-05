@@ -32,6 +32,7 @@ import (
 
 func TestAuthDBServing(t *testing.T) {
 	testTS := time.Date(2021, time.August, 16, 15, 20, 0, 0, time.UTC)
+	testTSMicro := testTS.UnixNano() / 1000
 	testHash := "SHA256-hash"
 	testDeflated := []byte("deflated-groups")
 
@@ -173,6 +174,95 @@ func TestAuthDBServing(t *testing.T) {
 				AuthDbDeflated: []byte("shard-1-groupsshard-2-groups"),
 				CreatedTs:      timestamppb.New(testTS),
 			})
+		})
+	})
+
+	Convey("Testing legacy API Server with JSON response", t, func() {
+		server := Server{}
+		So(datastore.Put(ctx,
+			testAuthDBSnapshot(1),
+			testAuthDBSnapshot(2),
+			testAuthDBSnapshot(3),
+			testAuthDBSnapshot(4)), ShouldBeNil)
+
+		Convey("Testing error codes", func() {
+			rev := int64(-1)
+			skipBody := true
+
+			_, err := server.getAuthDBSnapshotLegacy(ctx, rev, skipBody)
+			So(err, ShouldHaveGRPCStatus, codes.NotFound)
+
+			rev = int64(999)
+			_, err = server.getAuthDBSnapshotLegacy(ctx, rev, skipBody)
+			So(err, ShouldHaveGRPCStatus, codes.NotFound)
+		})
+
+		Convey("Testing GetSnapshotLegacy skipBody=true", func() {
+			rev := int64(3)
+			skipBody := true
+
+			snapshotLegacy, err := server.getAuthDBSnapshotLegacy(ctx, rev, skipBody)
+			So(err, ShouldBeNil)
+
+			expectedSnapshot := &model.AuthDBSnapshotJSONWrapper{
+				Snapshot: model.SnapshotJSON{
+					AuthDBRev:    rev,
+					AuthDBSha256: testHash,
+					CreatedTS:    testTSMicro,
+				},
+			}
+
+			So(snapshotLegacy, ShouldResemble, expectedSnapshot)
+		})
+
+		Convey("Testing GetSnapshotLegacy skipBody=false", func() {
+			rev := int64(3)
+			skipBody := false
+
+			snapshotLegacy, err := server.getAuthDBSnapshotLegacy(ctx, rev, skipBody)
+			So(err, ShouldBeNil)
+
+			expectedSnapshot := &model.AuthDBSnapshotJSONWrapper{
+				Snapshot: model.SnapshotJSON{
+					AuthDBRev:      rev,
+					AuthDBDeflated: testDeflated,
+					AuthDBSha256:   testHash,
+					CreatedTS:      testTSMicro,
+				},
+			}
+
+			So(snapshotLegacy.Snapshot, ShouldResemble, expectedSnapshot.Snapshot)
+		})
+
+		Convey("Testing GetSnapshotLatestLegacy skipBody=true", func() {
+			snapshotLatestLegacy, err := server.getAuthDBSnapshotLatestLegacy(ctx, true)
+			So(err, ShouldBeNil)
+
+			expectedSnapshot := &model.AuthDBSnapshotJSONWrapper{
+				Snapshot: model.SnapshotJSON{
+					AuthDBRev:    4,
+					AuthDBSha256: testHash,
+					CreatedTS:    testTSMicro,
+				},
+			}
+
+			So(snapshotLatestLegacy, ShouldResemble, expectedSnapshot)
+		})
+
+		Convey("Testing GetSnapshotLatestLegacy skipBody=false", func() {
+			snapshotLatestLegacy, err := server.getAuthDBSnapshotLatestLegacy(ctx, false)
+			So(err, ShouldBeNil)
+
+			expectedSnapshot := &model.AuthDBSnapshotJSONWrapper{
+				Snapshot: model.SnapshotJSON{
+					AuthDBRev:      4,
+					AuthDBDeflated: testDeflated,
+					AuthDBSha256:   testHash,
+					CreatedTS:      testTSMicro,
+				},
+			}
+
+			So(snapshotLatestLegacy, ShouldResemble, expectedSnapshot)
 		})
 	})
 }
