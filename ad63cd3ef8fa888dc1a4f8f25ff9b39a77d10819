@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58839a4f_f7a919bf",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-06T19:01:04Z",
+      "side": 1,
+      "message": "we should skip counting the used quota towards total if tryjob is non-critical.",
+      "revId": "ad63cd3ef8fa888dc1a4f8f25ff9b39a77d10819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c5016a_26a70aaa",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-06T19:01:04Z",
+      "side": 1,
+      "message": "`GetRetryConfig().GetSingleQuota()`.\n\nRetryConfig may not be defined at all. I think we can early return if retryConfig is nil.",
+      "range": {
+        "startLine": 151,
+        "startChar": 52,
+        "endLine": 151,
+        "endChar": 75
+      },
+      "revId": "ad63cd3ef8fa888dc1a4f8f25ff9b39a77d10819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce250127_0556693e",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-06T19:01:04Z",
+      "side": 1,
+      "message": "1. the weight is not always 1. It depends on the tryjob status[1]\n2. The code looks inconsistent, when you compare usedQuota and singleQuota, it looks like the quota has been debited but at the end when you compare totalUsedQuota and globalQuota, the quota isn\u0027t debited at all.\n\nSo I would imagine the same function will also update tryjob status, debit the usedQuota for each execution and compute the reliability on the flight. Otherwise, we need to visit the samething twice and it seems to be a waste of work.\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/cq.proto;l\u003d696-708;drc\u003dd368067680884e5fdec43b1be717ab8a58ba79c2",
+      "revId": "ad63cd3ef8fa888dc1a4f8f25ff9b39a77d10819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
