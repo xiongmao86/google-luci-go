@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b1c210_23fc628e",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-06T00:53:02Z",
+      "side": 1,
+      "message": "Do we want to send the entire build while only updating a few fields? Previously, it\u0027s written to only send the desired fields considering about the performance.",
+      "range": {
+        "startLine": 314,
+        "startChar": 3,
+        "endLine": 314,
+        "endChar": 27
+      },
+      "revId": "80c1dd13e5b97afb7de48f730f105c7267ab4533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
