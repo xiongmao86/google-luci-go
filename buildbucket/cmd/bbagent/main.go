@@ -360,6 +360,7 @@ func mainImpl() int {
 		} else {
 			agent.Output.Status = bbpb.Status_SUCCESS
 			if input.Build.Exe != nil {
+				updateReq.Build.Infra.Buildbucket.Agent.Purposes = agent.Purposes
 				updateReq.UpdateMask.Paths = append(updateReq.UpdateMask.Paths, "build.infra.buildbucket.agent.purposes")
 			}
 		}
