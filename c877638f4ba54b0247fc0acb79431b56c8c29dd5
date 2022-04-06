@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6dce711_2e12cb77",
+        "filename": "common/data/caching/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-06T05:19:31Z",
+      "side": 1,
+      "message": "still need this mitigation?\n\nif so, need this below markHardLinkOrClone call too\n(or do it in makeHardlinkOrClone?)",
+      "revId": "c877638f4ba54b0247fc0acb79431b56c8c29dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
