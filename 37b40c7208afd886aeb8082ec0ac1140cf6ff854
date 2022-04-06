@@ -38,6 +38,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a3bcf02_4f01f44a",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-06T02:00:21Z",
+      "side": 1,
+      "message": "Weetbix will only query for one invocation (the top-level invocation to be ingested) at a time. Unless it makes no difference to the complexity of the implementation, you might consider supporting a query for only one invocation at a time.",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 34
+      },
+      "revId": "37b40c7208afd886aeb8082ec0ac1140cf6ff854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6ee77e0_245fe3e9",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 1
@@ -49,6 +72,30 @@
       "writtenOn": "2022-04-05T07:26:48Z",
       "side": 1,
       "message": "for weetbix, we only need the invocation names.\nbut would it be better if we return the invocation objects here to make it more generic? (and support field marks to reduce the size of the response and query time)\nWDYT?",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 34
+      },
+      "revId": "37b40c7208afd886aeb8082ec0ac1140cf6ff854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca52508_c843c85f",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-06T02:00:21Z",
+      "side": 1,
+      "message": "For now, if the caller needs the invocations, I think they can call GetInvocation (we can define a BatchGetInvocations in future if needed).",
+      "parentUuid": "c6ee77e0_245fe3e9",
       "range": {
         "startLine": 156,
         "startChar": 2,
