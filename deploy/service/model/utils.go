@@ -140,3 +140,36 @@ func isActuateDecision(d modelpb.ActuationDecision_Decision) bool {
 	return d == modelpb.ActuationDecision_ACTUATE_STALE ||
 		d == modelpb.ActuationDecision_ACTUATE_FORCE
 }
+
+func shouldRecordHistory(next, prev *modelpb.AssetHistory) bool {
+	nextDecision := next.Decision.Decision
+	prevDecision := prev.Decision.Decision
+	switch {
+	case nextDecision != prevDecision:
+		return true // changes are always interesting
+	case isActuateDecision(nextDecision):
+		return true // active actuations are also always interesting
+	case nextDecision == modelpb.ActuationDecision_SKIP_UPTODATE:
+		return false // repeating UPTODATE decisions are boring, it is steady state
+	case nextDecision == modelpb.ActuationDecision_SKIP_DISABLED:
+		return false // repeating DISABLED decisions are also boring
+	case nextDecision == modelpb.ActuationDecision_SKIP_LOCKED:
+		return !sameLocks(next.Decision.Locks, prev.Decision.Locks)
+	case nextDecision == modelpb.ActuationDecision_SKIP_BROKEN:
+		return true // errors are always interesting (for retries and alerts)
+	default:
+		panic("unreachable")
+	}
+}
+
+func sameLocks(a, b []*modelpb.ActuationLock) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i].Id != b[i].Id {
+			return false
+		}
+	}
+	return true
+}
