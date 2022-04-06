@@ -22,6 +22,30 @@
       },
       "revId": "9bf402f8c3e1917dfc6f875a28401e535e67b67f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4733e9a3_ee539c6e",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-06T00:00:47Z",
+      "side": 1,
+      "message": "PTAL @ new patch",
+      "parentUuid": "341804f4_8c32116a",
+      "range": {
+        "startLine": 527,
+        "startChar": 8,
+        "endLine": 527,
+        "endChar": 24
+      },
+      "revId": "9bf402f8c3e1917dfc6f875a28401e535e67b67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
