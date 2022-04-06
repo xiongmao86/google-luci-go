@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5427caa9_8ebb6bbd",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-06T17:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39a3a4a7_0f6a5cc0",
+      "revId": "4b8f586d89ad9b8aca7ab7a239a525926b14883c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c130f0df_d32747e8",
