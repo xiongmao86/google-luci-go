@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86ae2e0_51b8a07e",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-06T18:41:11Z",
+      "side": 1,
+      "message": "argh, good catch :(",
+      "parentUuid": "39777c1f_b7bf5052",
+      "range": {
+        "startLine": 315,
+        "startChar": 10,
+        "endLine": 315,
+        "endChar": 22
+      },
+      "revId": "65612106a8ddd0605141d9b2f827e84bff668400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f8a9489_577c93bb",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "696a3de8_8f064ccf",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-06T18:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f8a9489_577c93bb",
+      "range": {
+        "startLine": 356,
+        "startChar": 3,
+        "endLine": 356,
+        "endChar": 8
+      },
+      "revId": "65612106a8ddd0605141d9b2f827e84bff668400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b0e77e8_91f7c9ea",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-04-06T18:28:57Z",
       "side": 1,
       "message": "^",
+      "range": {
+        "startLine": 357,
+        "startChar": 3,
+        "endLine": 357,
+        "endChar": 8
+      },
+      "revId": "65612106a8ddd0605141d9b2f827e84bff668400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5d1f81_1fee557d",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-06T18:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b0e77e8_91f7c9ea",
       "range": {
         "startLine": 357,
         "startChar": 3,
