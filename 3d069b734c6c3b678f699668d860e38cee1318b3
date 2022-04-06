@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e146b4_36633e1f",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-06T17:54:52Z",
+      "side": 1,
+      "message": "Please update the comment.",
+      "revId": "3d069b734c6c3b678f699668d860e38cee1318b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "101267d5_458814be",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-06T17:54:52Z",
+      "side": 1,
+      "message": "nit-nit: \n1. I\u0027d just call it status. I don\u0027t think `Summary` here provide any additional information here.\n2. I will also move this enum declaration right after the declaration of `Execution`",
+      "range": {
+        "startLine": 231,
+        "startChar": 7,
+        "endLine": 231,
+        "endChar": 20
+      },
+      "revId": "3d069b734c6c3b678f699668d860e38cee1318b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
