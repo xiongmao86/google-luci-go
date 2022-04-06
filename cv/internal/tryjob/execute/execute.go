@@ -17,6 +17,7 @@ package execute
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry/transient"
@@ -132,4 +133,78 @@ func prepExecutionPlan(ctx context.Context, execState *tryjob.ExecutionState, r 
 // execute executes the plan and mutate the state.
 func (p plan) execute(ctx context.Context, r *run.Run, execState *tryjob.ExecutionState) error {
 	panic("implement")
+}
+
+func composeReason(builds []string) string {
+	return fmt.Sprintf("the following tyjobs failed:\n - %s\nand cannot be retried", strings.Join(builds, "\n - "))
+}
+
+// getRetries gets the tryjobs to retry if quotas allow.
+//
+// It updates the execState status if the tryjobs cannot be retried.
+func getRetries(execState *tryjob.ExecutionState, failedTryjobs []*tryjob.Tryjob) map[*tryjob.Definition]*tryjob.ExecutionState_Execution {
+	if len(failedTryjobs) == 0 {
+		panic(fmt.Errorf("getRetries called with zero failed tryjobs"))
+	}
+	failedBuilds := make([]string, 0, len(failedTryjobs))
+	buildsOverQuota := make([]string, 0, len(failedTryjobs))
+	defer func() {
+		switch {
+		case execState.SummaryStatus != tryjob.ExecutionState_FAILED:
+		case execState.FailureReason == "":
+		case len(buildsOverQuota) > 0:
+			execState.FailureReason = fmt.Sprintf("%s due to per tryjob retry quota", composeReason(buildsOverQuota))
+		default:
+			execState.FailureReason = fmt.Sprintf("%s due to global (per-run) retry quota", composeReason(failedBuilds))
+		}
+	}()
+	if execState.GetRequirement().RetryConfig == nil {
+		execState.SummaryStatus = tryjob.ExecutionState_FAILED
+		execState.FailureReason = "tryjobs failed and no retries are allowed"
+		return nil
+	}
+
+	failedTryjobIDs := make(map[common.TryjobID]*tryjob.Tryjob)
+	for _, tj := range failedTryjobs {
+		failedTryjobIDs[tj.ID] = tj
+	}
+
+	var totalUsedQuota int32
+	requiredRetries := make(map[*tryjob.Definition]*tryjob.ExecutionState_Execution)
+	for i, exec := range execState.Executions {
+		if !execState.Requirement.Definitions[i].Critical {
+			continue
+		}
+		for _, att := range exec.Attempts {
+			tj, present := failedTryjobIDs[common.TryjobID(att.TryjobId)]
+			if !present {
+				continue
+			}
+			switch {
+			case tj.Status == tryjob.Status_CANCELLED:
+				exec.UsedQuota += execState.GetRequirement().GetRetryConfig().GetTimeoutWeight()
+			case tj.Status == tryjob.Status_ENDED && tj.Result.Status == tryjob.Result_FAILED_PERMANENTLY:
+				exec.UsedQuota += execState.GetRequirement().GetRetryConfig().GetFailureWeight()
+			case tj.Status == tryjob.Status_ENDED && tj.Result.Status == tryjob.Result_FAILED_TRANSIENTLY:
+				exec.UsedQuota += execState.GetRequirement().GetRetryConfig().GetTransientFailureWeight()
+			default:
+				panic(fmt.Errorf("getRetries called with non-failing tryjobs"))
+			}
+			failedBuilds = append(failedBuilds, tj.ExternalID.MustURL())
+			if exec.GetUsedQuota() >= execState.GetRequirement().GetRetryConfig().GetSingleQuota() {
+				execState.SummaryStatus = tryjob.ExecutionState_FAILED
+				buildsOverQuota = append(buildsOverQuota, tj.ExternalID.MustURL())
+			}
+			requiredRetries[execState.Requirement.Definitions[i]] = exec
+			break
+		}
+		totalUsedQuota += exec.GetUsedQuota()
+	}
+	if totalUsedQuota > execState.GetRequirement().GetRetryConfig().GetGlobalQuota() {
+		execState.SummaryStatus = tryjob.ExecutionState_FAILED
+	}
+	if execState.SummaryStatus == tryjob.ExecutionState_FAILED {
+		return nil
+	}
+	return requiredRetries
 }
