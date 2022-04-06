@@ -22,6 +22,30 @@
       },
       "revId": "80c1dd13e5b97afb7de48f730f105c7267ab4533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4817cb5_f6a05989",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-06T03:50:29Z",
+      "side": 1,
+      "message": "ah, right, I was going to comment on this.\n\npractically speaking the \"whole build\" at this point in the program is very very small; I thought this was an expedient way to do it. However we could achieve the same effect of the refactor with a more skeletal copy, too. I\u0027ll do that.",
+      "parentUuid": "57b1c210_23fc628e",
+      "range": {
+        "startLine": 314,
+        "startChar": 3,
+        "endLine": 314,
+        "endChar": 27
+      },
+      "revId": "80c1dd13e5b97afb7de48f730f105c7267ab4533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
