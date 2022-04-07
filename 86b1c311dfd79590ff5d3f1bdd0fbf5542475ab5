@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21400262_73bcab88",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-07T17:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e359d0cb_9dbc6eda",
+      "revId": "86b1c311dfd79590ff5d3f1bdd0fbf5542475ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fa4eea7_0e40bd75",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3da7b98f_323291b6",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-07T17:44:16Z",
+      "side": 1,
+      "message": "This one I can\u0027t because then I have to declare it at L102 and then snapshotWrapper gets redeclared and then I can\u0027t marshal snapshotWrapper at L108",
+      "parentUuid": "8fa4eea7_0e40bd75",
+      "revId": "86b1c311dfd79590ff5d3f1bdd0fbf5542475ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab1dc20_85d30bb9",
         "filename": "auth_service/impl/servers/authdb/server.go",
         "patchSetId": 13
@@ -48,6 +84,30 @@
       "writtenOn": "2022-04-05T22:39:56Z",
       "side": 1,
       "message": "nit: \n\n```\nif _, err :\u003d w.Write(jsonSnapshot); err !\u003d nil {\n  return ...\n}\n\n```\n\nI think it\u0027s generally encouraged to reduce the scope of a variable to its minimal. So that it won\u0027t be unintentionally accessed/modified in other places.",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 14
+      },
+      "revId": "86b1c311dfd79590ff5d3f1bdd0fbf5542475ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894bc639_4f043e63",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-07T17:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bab1dc20_85d30bb9",
       "range": {
         "startLine": 114,
         "startChar": 1,
