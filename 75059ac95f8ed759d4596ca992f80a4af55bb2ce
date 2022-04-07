@@ -16,6 +16,24 @@
       "message": "Not sure if changelog_tasks.go is a good name or if I should include it in https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/auth_service/impl/model/changelog.go but since changelog.go is under model that seemed more related to the datastore models.",
       "revId": "75059ac95f8ed759d4596ca992f80a4af55bb2ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4b0133_75612458",
+        "filename": "auth_service/internal/changelog_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-07T17:59:39Z",
+      "side": 1,
+      "message": "Just moved it to changelog.go seemed more fitting.",
+      "parentUuid": "77740b9c_a2274011",
+      "revId": "75059ac95f8ed759d4596ca992f80a4af55bb2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
