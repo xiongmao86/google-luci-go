@@ -176,6 +176,32 @@ type AuthDBSnapshot struct {
 	CreatedTS time.Time `gae:"created_ts"`
 }
 
+// AuthDBSnapshotJSONWrapper is a wrapper struct for AuthDBSnapshot to marshal
+// the AuthDBSnapshot into a JSON object.
+type AuthDBSnapshotJSONWrapper struct {
+	Snapshot SnapshotJSON `json:"snapshot"`
+}
+
+// SnapshotJSON is AuthDBSnapshot or legacy endpoints, helps handle the marshaling of
+// AuthDBSnapshot into a JSON object.
+type SnapshotJSON struct {
+	// AuthDBRev is the revision of this snapshot
+	AuthDBRev int64 `json:"auth_db_rev"`
+
+	// AuthDBDeflated is the deflated serialized ReplicationPushRequest proto message.
+	AuthDBDeflated []byte `json:"deflated_body,omitempty"`
+
+	// ShardIDs is a list of shard IDs if sharded or empty if auth_db_deflated should be used.
+	ShardIDs []string `json:"shard_ids,omitempty"`
+
+	// AuthDBSha256 is the SHA256 hex digest of auth_db (before compression).
+	AuthDBSha256 string `json:"sha256"`
+
+	// CreatedTS is when this snapshot was created. In this representation we use
+	// int64 since the time is represented as UTC microseconds.
+	CreatedTS int64 `json:"created_ts"`
+}
+
 // AuthDBShard is a shard of deflated serialized ReplicationPushRequest.
 // Root entity. ID is "<auth_db_revision:<blob hash>
 type AuthDBShard struct {
@@ -433,5 +459,33 @@ func (snapshot *AuthDBSnapshot) ToProto() *rpcpb.Snapshot {
 		AuthDbSha256:   snapshot.AuthDBSha256,
 		AuthDbDeflated: snapshot.AuthDBDeflated,
 		CreatedTs:      timestamppb.New(snapshot.CreatedTS),
+	}
+}
+
+// ToWrapper converts the AuthDBSnapshot to a JSON equivalent.
+func (dbsnapshot *AuthDBSnapshot) ToWrapper() *AuthDBSnapshotJSONWrapper {
+	unixMicro := dbsnapshot.CreatedTS.UnixNano() / 1000
+	return &AuthDBSnapshotJSONWrapper{
+		Snapshot: SnapshotJSON{
+			AuthDBRev:      dbsnapshot.ID,
+			AuthDBDeflated: dbsnapshot.AuthDBDeflated,
+			ShardIDs:       dbsnapshot.ShardIDs,
+			AuthDBSha256:   dbsnapshot.AuthDBSha256,
+			CreatedTS:      unixMicro,
+		},
+	}
+}
+
+// ToAuthDBSnapshot converts the AuthDBSnapshotJSONWrapper to the AuthDBSnapshot
+// representation.
+func (wrapper *AuthDBSnapshotJSONWrapper) ToAuthDBSnapshot() *AuthDBSnapshot {
+	snapshot := wrapper.Snapshot
+	timeUnix := time.Unix(snapshot.CreatedTS, 0)
+	return &AuthDBSnapshot{
+		ID:             snapshot.AuthDBRev,
+		AuthDBDeflated: snapshot.AuthDBDeflated,
+		ShardIDs:       snapshot.ShardIDs,
+		AuthDBSha256:   snapshot.AuthDBSha256,
+		CreatedTS:      timeUnix,
 	}
 }
