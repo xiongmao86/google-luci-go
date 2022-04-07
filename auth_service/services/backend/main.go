@@ -18,14 +18,34 @@
 package main
 
 import (
+	"strconv"
+
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/module"
+	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/auth_service/impl"
 )
 
 func main() {
-	impl.Main(nil, func(srv *server.Server) error {
-		// Nothing here for now.
+	modules := []module.Module{
+		tq.NewModuleFromFlags(),
+	}
+	impl.Main(modules, func(srv *server.Server) error {
+
+		datastore.EnableSafeGet()
+
+		srv.Routes.GET("/internal/auth/taskqueue/process-change/:authdbrev", nil, processChangeHandler)
 		return nil
 	})
+}
+
+func processChangeHandler(ctx *router.Context) {
+	c := ctx.Context
+	if rev, err := strconv.ParseInt(ctx.Params.ByName("authdbrev"), 10, 64); err != nil {
+		logging.Infof(c, "triggered process change for authdbrev: %d", rev)
+	}
 }
