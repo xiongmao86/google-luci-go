@@ -18,14 +18,23 @@
 package main
 
 import (
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/module"
+	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/auth_service/impl"
+	"go.chromium.org/luci/auth_service/internal"
 )
 
 func main() {
-	impl.Main(nil, func(srv *server.Server) error {
-		// Nothing here for now.
+	modules := []module.Module{
+		tq.NewModuleFromFlags(),
+	}
+	impl.Main(modules, func(srv *server.Server) error {
+		datastore.EnableSafeGet()
+		internal.InitializeTasksServer(srv.Context)
+		internal.EnqueueProcessChangeTask(srv.Context, 1234)
 		return nil
 	})
 }
