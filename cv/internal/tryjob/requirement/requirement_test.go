@@ -57,7 +57,7 @@ func TestMakeDefinition(t *testing.T) {
 
 		empty := ""
 
-		def := makeDefinition(valid, empty, false, nonCritical)
+		def := makeDefinition(valid, empty, false, nonCritical, config.CommentLevel_COMMENT_LEVEL_UNSET)
 		So(def, ShouldResembleProto, &tryjob.Definition{
 			Backend: &tryjob.Definition_Buildbucket_{
 				Buildbucket: &tryjob.Definition_Buildbucket{
@@ -71,10 +71,11 @@ func TestMakeDefinition(t *testing.T) {
 			},
 		})
 
-		def = makeDefinition(valid, empty, true, critical)
+		def = makeDefinition(valid, empty, true, critical, config.CommentLevel_COMMENT_LEVEL_RESTRICTED)
 		So(def, ShouldResembleProto, &tryjob.Definition{
-			DisableReuse: true,
-			Critical:     true,
+			DisableReuse:     true,
+			Critical:         true,
+			RestrictComments: true,
 			Backend: &tryjob.Definition_Buildbucket_{
 				Buildbucket: &tryjob.Definition_Buildbucket{
 					Host: "cr-buildbucket.appspot.com",
@@ -87,7 +88,7 @@ func TestMakeDefinition(t *testing.T) {
 			},
 		})
 
-		def = makeDefinition(valid, alternateValid, false, nonCritical)
+		def = makeDefinition(valid, alternateValid, false, nonCritical, config.CommentLevel_COMMENT_LEVEL_UNSET)
 		So(def, ShouldResembleProto, &tryjob.Definition{
 			Backend: &tryjob.Definition_Buildbucket_{
 				Buildbucket: &tryjob.Definition_Buildbucket{
@@ -112,8 +113,8 @@ func TestMakeDefinition(t *testing.T) {
 				},
 			},
 		})
-		So(func() { makeDefinition(empty, empty, false, nonCritical) }, ShouldPanicLike, "unexpectedly empty")
-		So(func() { makeDefinition(empty, valid, false, nonCritical) }, ShouldPanicLike, "unexpectedly empty")
+		So(func() { makeDefinition(empty, empty, false, nonCritical, config.CommentLevel_COMMENT_LEVEL_UNSET) }, ShouldPanicLike, "unexpectedly empty")
+		So(func() { makeDefinition(empty, valid, false, nonCritical, config.CommentLevel_COMMENT_LEVEL_UNSET) }, ShouldPanicLike, "unexpectedly empty")
 		So(func() { makeBuildbucketDefinition(invalidShort) }, ShouldPanicLike, "unexpected format")
 		So(func() { makeBuildbucketDefinition(invalidLong) }, ShouldPanicLike, "unexpected format")
 	})
