@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8969f78_7db5a1f1",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-07T20:04:53Z",
+      "side": 1,
+      "message": "I think we should just passing the builder information and then read disableReuse and resultVisibility from there instead of making this function longer and longer. Also, I\u0027m wondering did we ever update the SkipStaleCheck?",
+      "range": {
+        "startLine": 259,
+        "startChar": 106,
+        "endLine": 259,
+        "endChar": 142
+      },
+      "revId": "9b196f2cca84025a82aafc7c71a6f2ab16dca84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a012da_cac411fa",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-07T20:04:53Z",
+      "side": 1,
+      "message": "Can we reuse the proto message in config proto[1]? A single boolean maybe enough for now but may gets tricky if we add new comment level in the future.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/cq.proto;l\u003d730-743;drc\u003dd368067680884e5fdec43b1be717ab8a58ba79c2",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 1
+      },
+      "revId": "9b196f2cca84025a82aafc7c71a6f2ab16dca84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
