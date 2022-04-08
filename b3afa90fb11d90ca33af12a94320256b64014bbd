@@ -34,6 +34,24 @@
       "parentUuid": "80698795_f8d6e305",
       "revId": "b3afa90fb11d90ca33af12a94320256b64014bbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f88e417_1f8688da",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-04-08T13:54:04Z",
+      "side": 1,
+      "message": "\u003e This check is correct, but macOS 10.11 cannot run binary trying to use _clonefile.\n\u003e \n\u003e Also I\u0027d like to avoid subprocess invocation as this function will be called more than 100k times for blink web tests.\n\nI agree with this.\n\nWe can discuss more on the bug. I left some thoughts at https://crbug.com/1296318#c70.",
+      "parentUuid": "c1a758c7_87d70e02",
+      "revId": "b3afa90fb11d90ca33af12a94320256b64014bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
