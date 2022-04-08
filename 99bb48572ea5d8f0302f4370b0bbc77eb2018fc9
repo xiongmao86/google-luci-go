@@ -16,6 +16,138 @@
       "message": "PTAL",
       "revId": "99bb48572ea5d8f0302f4370b0bbc77eb2018fc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b2e562_15b9e09b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-08T04:10:00Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "99bb48572ea5d8f0302f4370b0bbc77eb2018fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb3209e_c0e8e5e8",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-08T04:10:00Z",
+      "side": 1,
+      "message": "nit-nit: as a key.",
+      "range": {
+        "startLine": 32,
+        "startChar": 68,
+        "endLine": 32,
+        "endChar": 69
+      },
+      "revId": "99bb48572ea5d8f0302f4370b0bbc77eb2018fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455092fd_b05e30d1",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-08T04:10:00Z",
+      "side": 1,
+      "message": "I had to read this a couple times. I thought that `NewDefs` itself would be nil\nHow about changing it to the following?\n```\nOnly the keys will be populated, the values will be nil.\n```\n\nWould also apply to `RemovedDefs`.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "99bb48572ea5d8f0302f4370b0bbc77eb2018fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94bbad26_9afb19c0",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-08T04:10:00Z",
+      "side": 1,
+      "message": "nit: AddedDefs for consistency with Removed/Changed",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "99bb48572ea5d8f0302f4370b0bbc77eb2018fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68a274c_0f110031",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-08T04:10:00Z",
+      "side": 1,
+      "message": "nit-nit:\n```\ncase -1:\n  // The head of the sortedBaseDefs is lower than the head of sortedTargetDefs,\n  // this implies that the definition at the head of sortedBaseDefs has been \n  // removed.\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "99bb48572ea5d8f0302f4370b0bbc77eb2018fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb181b9_c49ab697",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-08T04:10:00Z",
+      "side": 1,
+      "message": "nit-nit:\n```\ncase 1:\n  // Converse case of the above.\n```",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 9
+      },
+      "revId": "99bb48572ea5d8f0302f4370b0bbc77eb2018fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
