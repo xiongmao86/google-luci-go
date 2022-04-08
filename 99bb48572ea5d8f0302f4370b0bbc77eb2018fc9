@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f4e38e_ef9808b6",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-08T20:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb3209e_c0e8e5e8",
+      "range": {
+        "startLine": 32,
+        "startChar": 68,
+        "endLine": 32,
+        "endChar": 69
+      },
+      "revId": "99bb48572ea5d8f0302f4370b0bbc77eb2018fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "455092fd_b05e30d1",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-04-08T04:10:00Z",
       "side": 1,
       "message": "I had to read this a couple times. I thought that `NewDefs` itself would be nil\nHow about changing it to the following?\n```\nOnly the keys will be populated, the values will be nil.\n```\n\nWould also apply to `RemovedDefs`.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "99bb48572ea5d8f0302f4370b0bbc77eb2018fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf839ddf_6e52bc99",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-08T20:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "455092fd_b05e30d1",
       "range": {
         "startLine": 56,
         "startChar": 4,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "263fe74c_26bf2c90",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-08T20:59:33Z",
+      "side": 1,
+      "message": "Good point. Done!",
+      "parentUuid": "94bbad26_9afb19c0",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "99bb48572ea5d8f0302f4370b0bbc77eb2018fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d68a274c_0f110031",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c4dbf8_e9dab228",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-08T20:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d68a274c_0f110031",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "99bb48572ea5d8f0302f4370b0bbc77eb2018fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fb181b9_c49ab697",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-04-08T04:10:00Z",
       "side": 1,
       "message": "nit-nit:\n```\ncase 1:\n  // Converse case of the above.\n```",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 9
+      },
+      "revId": "99bb48572ea5d8f0302f4370b0bbc77eb2018fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f73e52c_c9084c32",
+        "filename": "cv/internal/tryjob/requirement/diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-08T20:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fb181b9_c49ab697",
       "range": {
         "startLine": 83,
         "startChar": 2,
