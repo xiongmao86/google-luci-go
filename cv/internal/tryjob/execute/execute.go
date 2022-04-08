@@ -17,14 +17,17 @@ package execute
 import (
 	"context"
 	"fmt"
+	"sort"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
+	"go.chromium.org/luci/cv/internal/tryjob/requirement"
 )
 
 type state struct {
@@ -97,17 +100,28 @@ func Do(ctx context.Context, r *run.Run, t *tryjob.ExecuteTryjobsPayload, should
 	}
 }
 
-type plan struct {
-	// new tryjob to trigger due to new builder in requirement.
-	trigger []*tryjob.Definition
-
-	// retry the existing tryjob due to transient failure.
-	retry map[*tryjob.Definition]*tryjob.ExecutionState_Execution
-
-	// discard the tryjob due to the builder is removed in the Project Config.
-	discarded map[*tryjob.Definition]*tryjob.ExecutionState_Execution
+type tryjobExecutionBundle struct {
+	defintion *tryjob.Definition
+	execution *tryjob.ExecutionState_Execution
 }
 
+type plan struct {
+	// Trigger a new attempt for provided execution.
+	//
+	// typically due to new tryjob definition or retrying failed tryjobs.
+	triggerNewAttempt []tryjobExecutionBundle
+
+	// Discard the tryjob execution is no longer needed.
+	//
+	// Typically due to tryjob definition is removed in Project Config.
+	discard []struct {
+		tryjobExecutionBundle
+		reason string
+	}
+}
+
+// prepExecutionPlan updates the states and computes a plan in order to
+// fulfill the requirement.
 func prepExecutionPlan(ctx context.Context, execState *tryjob.ExecutionState, r *run.Run, tryjobsUpdated []int64, reqmtChanged bool) (*plan, error) {
 	switch {
 	case len(tryjobsUpdated) > 0 && reqmtChanged:
@@ -123,11 +137,85 @@ func prepExecutionPlan(ctx context.Context, execState *tryjob.ExecutionState, r 
 		// TODO(robertocn): update the state and compute the plan
 		return &plan{}, nil
 	case reqmtChanged:
-		// TODO(yiwzhang): compute the plan
-		return &plan{}, nil
+		curReqmt, targetReqmt := execState.GetRequirement(), r.Tryjobs.GetRequirement()
+		if targetReqmt.GetVersion() <= curReqmt.GetVersion() {
+			logging.Errorf(ctx, "Tryjob executor is executing requirement that is either later or equal to the requested requirement version. current: %d, got: %d ", targetReqmt.GetVersion(), curReqmt.GetVersion())
+			return nil, nil
+		}
+		reqmtDiff := requirement.Diff(curReqmt, targetReqmt)
+		ret := &plan{}
+		newTryjobExecutionBundles := make([]tryjobExecutionBundle, 0, len(targetReqmt.GetDefinitions()))
+
+		for i, def := range curReqmt.GetDefinitions() {
+			curExecution := execState.GetExecutions()[i]
+			switch {
+			case reqmtDiff.RemovedDefs.Has(def):
+				ret.discard = append(ret.discard, struct {
+					tryjobExecutionBundle
+					reason string
+				}{
+					tryjobExecutionBundle{
+						defintion: def,
+						execution: curExecution,
+					},
+					"tryjob is no longer required in Project Config",
+				})
+			case reqmtDiff.ChangedDefs.Has(def):
+				newTryjobExecutionBundles = append(newTryjobExecutionBundles, tryjobExecutionBundle{
+					defintion: reqmtDiff.ChangedDefs[def],
+					execution: curExecution,
+				})
+			default:
+				newTryjobExecutionBundles = append(newTryjobExecutionBundles, tryjobExecutionBundle{
+					defintion: def,
+					execution: curExecution,
+				})
+			}
+		}
+
+		for def := range reqmtDiff.NewDefs {
+			bundle := tryjobExecutionBundle{
+				defintion: def,
+				execution: &tryjob.ExecutionState_Execution{},
+			}
+			newTryjobExecutionBundles = append(newTryjobExecutionBundles, bundle)
+			ret.triggerNewAttempt = append(ret.triggerNewAttempt, bundle)
+		}
+		if len(newTryjobExecutionBundles) != len(targetReqmt.GetDefinitions()) {
+			return nil, errors.Reason("impossible. The new executions after applying"+
+				" the latest requirement has nonequivalent number of defintions/"+
+				"executions to the number definitions in target requirement. got: %d, "+
+				"target: %d", len(newTryjobExecutionBundles),
+				len(targetReqmt.GetDefinitions())).Err()
+		}
+		reconcileTryjobExecutionBundles(newTryjobExecutionBundles, targetReqmt.GetDefinitions())
+
+		execState.Requirement = targetReqmt
+		execState.Executions = execState.Executions[:0]
+		for _, bundle := range newTryjobExecutionBundles {
+			execState.Executions = append(execState.Executions, bundle.execution)
+		}
+		return ret, nil
 	default:
 		panic(fmt.Errorf("the executor is called without any update on either tryjobs or requirement"))
 	}
+}
+
+// reconcileTryjobExecutionBundles sorts bundles by target definitions.
+func reconcileTryjobExecutionBundles(bundles []tryjobExecutionBundle, targetDefs []*tryjob.Definition) error {
+	targetDefsToIndices := make(map[*tryjob.Definition]int, len(targetDefs))
+	for i, def := range targetDefs {
+		targetDefsToIndices[def] = i
+	}
+	for _, bundle := range bundles {
+		if _, ok := targetDefsToIndices[bundle.defintion]; !ok {
+			return errors.Reason("definition %s is't present in the target definition", bundle.defintion).Err()
+		}
+	}
+	sort.Slice(bundles, func(i, j int) bool {
+		return targetDefsToIndices[bundles[i].defintion] < targetDefsToIndices[bundles[j].defintion]
+	})
+	return nil
 }
 
 // execute executes the plan and mutate the state.
