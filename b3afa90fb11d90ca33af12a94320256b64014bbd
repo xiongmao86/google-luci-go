@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80698795_f8d6e305",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-08T08:04:11Z",
+      "side": 1,
+      "message": "hmm, this condition is insufficient\nor fail on old mac to start this binary requires _clonefile?\n\nrun `cp -c` ?",
+      "revId": "b3afa90fb11d90ca33af12a94320256b64014bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
