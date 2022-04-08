@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "67ae1874_1a71eda0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-08T19:33:06Z",
+      "side": 1,
+      "message": "ping",
+      "revId": "4cf6008a86474f8641140c1e9be82b8b956d45ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "77baa575_ee2ee235",
         "filename": "deploy/service/model/history.go",
         "patchSetId": 2
