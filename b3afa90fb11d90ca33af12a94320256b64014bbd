@@ -16,6 +16,24 @@
       "message": "hmm, this condition is insufficient\nor fail on old mac to start this binary requires _clonefile?\n\nrun `cp -c` ?",
       "revId": "b3afa90fb11d90ca33af12a94320256b64014bbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a758c7_87d70e02",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-08T09:21:20Z",
+      "side": 1,
+      "message": "This check is correct, but macOS 10.11 cannot run binary trying to use _clonefile.\n\nAlso I\u0027d like to avoid subprocess invocation as this function will be called more than 100k times for blink web tests.",
+      "parentUuid": "80698795_f8d6e305",
+      "revId": "b3afa90fb11d90ca33af12a94320256b64014bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
