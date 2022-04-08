@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37cbbc0e_e6d39011",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-08T07:46:34Z",
+      "side": 1,
+      "message": "don\u0027t we want to know about iowait or so?",
+      "revId": "4644c7ccc57a2d11553721894d4144c29be07c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9949bbb7_10cc51bf",
+        "filename": "tools/cmd/build_profiler/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-08T07:46:34Z",
+      "side": 1,
+      "message": "use fmt.Printf ?\n\ndo we need to have log prefix?",
+      "revId": "4644c7ccc57a2d11553721894d4144c29be07c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9a55db_bdbfd867",
+        "filename": "tools/cmd/build_profiler/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-08T07:46:34Z",
+      "side": 1,
+      "message": "use fmt.Printf ?",
+      "revId": "4644c7ccc57a2d11553721894d4144c29be07c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
