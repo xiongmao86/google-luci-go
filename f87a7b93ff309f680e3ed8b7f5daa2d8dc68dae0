@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74db220_de59d05a",
+        "filename": "common/data/caching/cache/clibrary.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-11T04:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d875bd8c_c970f075",
+      "revId": "f87a7b93ff309f680e3ed8b7f5daa2d8dc68dae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a9a92d6_a3705d23",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-11T04:41:48Z",
       "side": 1,
       "message": "bug for TODO?",
+      "revId": "f87a7b93ff309f680e3ed8b7f5daa2d8dc68dae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd076ce_7f2bc143",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-11T04:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a9a92d6_a3705d23",
       "revId": "f87a7b93ff309f680e3ed8b7f5daa2d8dc68dae0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
