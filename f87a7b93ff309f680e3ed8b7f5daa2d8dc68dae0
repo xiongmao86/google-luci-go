@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d875bd8c_c970f075",
+        "filename": "common/data/caching/cache/clibrary.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-11T04:41:48Z",
+      "side": 1,
+      "message": "clibrary_darwin.{h, c} \nor build tag only for darwin?\n\nhttps://ci.chromium.org/p/infra/builders/try/luci-go-try-bionic-64/b8817208758215912513?",
+      "revId": "f87a7b93ff309f680e3ed8b7f5daa2d8dc68dae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9a92d6_a3705d23",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-11T04:41:48Z",
+      "side": 1,
+      "message": "bug for TODO?",
+      "revId": "f87a7b93ff309f680e3ed8b7f5daa2d8dc68dae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
