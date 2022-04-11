@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "671d15f3_8a8a2cf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-11T18:13:49Z",
+      "side": 1,
+      "message": "This will likely not compile when building the mac-arm64 variant, since we are cross-compiling it on amd64 and we don\u0027t have C cross-compilation configured anywhere (all cross-compilation happen with CGO_ENABLED\u003d0). \n\nIt is possible to avoid the C shim and use only Go code?",
+      "revId": "93ca6ceb665867f476ca32d7f51c1646866450c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
