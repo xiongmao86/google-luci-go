@@ -70,6 +70,24 @@
       "parentUuid": "036b410a_4d5222b1",
       "revId": "93ca6ceb665867f476ca32d7f51c1646866450c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd1d8d85_69ee6c41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-04-11T19:25:34Z",
+      "side": 1,
+      "message": "Sorta-tested. You’d probably want to use your own error utilities, but you should get the gist from this.\n\n```\n        src_byte, err :\u003d unix.BytePtrFromString(src)\n        if err !\u003d nil {\n                log.Fatal(\"unix.BytePtrFromString(src): %d\", err)\n        }\n\n        dst_byte, err :\u003d unix.BytePtrFromString(dst)\n        if err !\u003d nil {\n                log.Fatal(\"unix.BytePtrFromString(dst): %d\", err)\n        }\n\n        at_fdcwd :\u003d unix.AT_FDCWD\n\n        rv, _, err :\u003d unix.Syscall6(uintptr(unix.SYS_CLONEFILEAT), uintptr(at_fdcwd), uintptr(unsafe.Pointer(src_byte)), uintptr(at_fdcwd), uintptr(unsafe.Pointer(dst_byte)), uintptr(unix.CLONE_NOFOLLOW|unix.CLONE_NOOWNERCOPY), uintptr(0))\n\n        if rv !\u003d 0 {\n                log.Fatal(\"clonefile: %d %d\", rv, err)\n        }\n```",
+      "parentUuid": "26704230_4ca3e6e6",
+      "revId": "93ca6ceb665867f476ca32d7f51c1646866450c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
