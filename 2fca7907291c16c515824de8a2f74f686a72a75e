@@ -34,6 +34,24 @@
       "parentUuid": "fc8450b1_a07386f7",
       "revId": "2fca7907291c16c515824de8a2f74f686a72a75e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "241b99e3_2c846d49",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-11T05:25:05Z",
+      "side": 1,
+      "message": "then, explicitly log.Fatalf when panic?",
+      "parentUuid": "b8b3bf71_6622e29d",
+      "revId": "2fca7907291c16c515824de8a2f74f686a72a75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
