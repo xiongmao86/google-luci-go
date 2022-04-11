@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e5b752_5ee1d5e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-11T04:39:03Z",
+      "side": 1,
+      "message": "I think slowness shown by CPU profile is sufficient to find bottleneck for now.",
+      "parentUuid": "37cbbc0e_e6d39011",
+      "revId": "4644c7ccc57a2d11553721894d4144c29be07c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9949bbb7_10cc51bf",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5477c5_9c9b49fa",
+        "filename": "tools/cmd/build_profiler/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-11T04:39:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9949bbb7_10cc51bf",
+      "revId": "4644c7ccc57a2d11553721894d4144c29be07c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f9a55db_bdbfd867",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-04-08T07:46:34Z",
       "side": 1,
       "message": "use fmt.Printf ?",
+      "revId": "4644c7ccc57a2d11553721894d4144c29be07c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6e1ba3_33572b4c",
+        "filename": "tools/cmd/build_profiler/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-11T04:39:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f9a55db_bdbfd867",
       "revId": "4644c7ccc57a2d11553721894d4144c29be07c6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
