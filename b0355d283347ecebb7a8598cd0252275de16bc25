@@ -16,6 +16,23 @@
       "message": "Hm, this doesn\u0027t look generally applicable to LUCI; Can we please move this to the infra repo instead?",
       "revId": "b0355d283347ecebb7a8598cd0252275de16bc25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e961907_4687f4dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-11T19:24:54Z",
+      "side": 1,
+      "message": "We should also reserve the infra/tools/luci/ CIPD prefix for LUCI tools, not chrome tools (so when you move this to the infra repo, please change the uploaded CIPD package prefix too)",
+      "revId": "b0355d283347ecebb7a8598cd0252275de16bc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
