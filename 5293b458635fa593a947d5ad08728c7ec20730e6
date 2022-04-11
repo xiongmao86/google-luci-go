@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f0cb6d_1d85ca5d",
+        "filename": "cv/internal/tryjob/storage.pb.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-11T22:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c209aef_bef9f272",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "5293b458635fa593a947d5ad08728c7ec20730e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab068b29_5fee8bcb",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-11T20:31:29Z",
       "side": 1,
       "message": "nit: I\u0027d just say \"overall tryjobs execution\"",
+      "range": {
+        "startLine": 222,
+        "startChar": 52,
+        "endLine": 222,
+        "endChar": 68
+      },
+      "revId": "5293b458635fa593a947d5ad08728c7ec20730e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94c71cc_655ec96c",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-11T22:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab068b29_5fee8bcb",
       "range": {
         "startLine": 222,
         "startChar": 52,
