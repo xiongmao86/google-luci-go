@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8550f34f_bfc9cfaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-11T23:52:21Z",
+      "side": 1,
+      "message": "PTAL\n\nIn practice all actuations have only 1 asset right now (this is how infradata/gae recipes work), so this bug wasn\u0027t observable. But I decided to fix it while I still remember how all this crap works.\n\n(Long term I want to merge infradata/gae and infradata/k8s and add support for updating BQ schemas. Then there\u0027ll be actuations with multiple assets, like a GAE app+BQ schema).",
+      "revId": "0f0e7072b52df4e768b051d6f22881f82aca2bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
