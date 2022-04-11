@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package buildbucket
+package bbBackend
 
 import (
 	"context"
@@ -30,18 +30,15 @@ import (
 	"go.chromium.org/luci/grpc/grpcutil"
 
 	"go.chromium.org/luci/cv/api/recipe/v1"
+	"go.chromium.org/luci/cv/internal/buildbucket"
 	"go.chromium.org/luci/cv/internal/tryjob"
 )
-
-// SubscriptionID is the default subscription ID for listening to Buildbucket
-// build updates.
-const SubscriptionID = "buildbucket-builds"
 
 // Backend implements updaterBackend and cancellatorBackend interfaces.
 //
 // It can talk to Buildbucket to get Tryjobs' details and to cancel them.
 type Backend struct {
-	ClientFactory ClientFactory
+	ClientFactory buildbucket.ClientFactory
 }
 
 func (b *Backend) Kind() string {
