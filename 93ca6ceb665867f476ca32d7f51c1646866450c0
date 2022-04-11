@@ -52,6 +52,24 @@
       "parentUuid": "3d142109_6dc7d6a7",
       "revId": "93ca6ceb665867f476ca32d7f51c1646866450c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26704230_4ca3e6e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-04-11T19:03:50Z",
+      "side": 1,
+      "message": "\u003e \u003e \u003e This will likely not compile when building the mac-arm64 variant, since we are cross-compiling it on amd64 and we don\u0027t have C cross-compilation configured anywhere (all cross-compilation happen with CGO_ENABLED\u003d0). \n\u003e \u003e \u003e \n\u003e \u003e \u003e It is possible to avoid the C shim and use only Go code?\n\u003e \u003e \n\u003e \u003e Only if you can make a weak import work in Go code.\n\u003e \n\u003e Looks like that won’t work without changes to golang.org/x/sys/unix. That’s where clonefile would need to be marked for weak import.\n\u003e \n\u003e How about this:\n\u003e \n\u003e Can you try an indirect syscall via `unix.Syscall6` or `unix.Syscall`? The syscall number would be `462` for `clonefileat` if there’s no symbolic constant available—there probably won’t be, because the C SDK doesn’t have one either. And you would pass `unix.AT_FDCWD` for both `srcfd` and `dirfd`.\n\nActually, it looks like `unix.SYS_CLONEFILEAT` is available, you can use that instead of `462`.",
+      "parentUuid": "036b410a_4d5222b1",
+      "revId": "93ca6ceb665867f476ca32d7f51c1646866450c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
