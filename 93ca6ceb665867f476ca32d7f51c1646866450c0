@@ -16,6 +16,24 @@
       "message": "This will likely not compile when building the mac-arm64 variant, since we are cross-compiling it on amd64 and we don\u0027t have C cross-compilation configured anywhere (all cross-compilation happen with CGO_ENABLED\u003d0). \n\nIt is possible to avoid the C shim and use only Go code?",
       "revId": "93ca6ceb665867f476ca32d7f51c1646866450c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d142109_6dc7d6a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-04-11T18:15:28Z",
+      "side": 1,
+      "message": "\u003e This will likely not compile when building the mac-arm64 variant, since we are cross-compiling it on amd64 and we don\u0027t have C cross-compilation configured anywhere (all cross-compilation happen with CGO_ENABLED\u003d0). \n\u003e \n\u003e It is possible to avoid the C shim and use only Go code?\n\nOnly if you can make a weak import work in Go code.",
+      "parentUuid": "671d15f3_8a8a2cf2",
+      "revId": "93ca6ceb665867f476ca32d7f51c1646866450c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
