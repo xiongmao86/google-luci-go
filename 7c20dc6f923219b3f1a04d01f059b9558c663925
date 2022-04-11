@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43857b52_d77e298e",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-11T20:40:57Z",
+      "side": 1,
+      "message": "\u003e ST1022: comment on exported const TaskClass should be of the form \"TaskClass ...\"\n\nPlease fix.",
+      "parentUuid": "323ed08e_1ab069f8",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ea64d3_f643b076",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-11T20:40:57Z",
+      "side": 1,
+      "message": "Since this is a transactional task. Can you please follow the steps here[1] in order for your transactional task to submit successfully.\n\n[1]: https://pkg.go.dev/go.chromium.org/luci/server/tq?utm_source\u003dgodoc#hdr-Transactional_tasks",
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23792dff_3f4dbbe5",
         "filename": "auth_service/impl/model/changelog.go",
         "patchSetId": 6
@@ -20,6 +61,23 @@
         "endLine": 360,
         "endChar": 29
       },
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593e8392_0b19d9bb",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-11T20:40:57Z",
+      "side": 1,
+      "message": "You don\u0027t actually need this unless you are have code reading the data from entity when datastore.Get(ctx, entity) fails.",
       "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
