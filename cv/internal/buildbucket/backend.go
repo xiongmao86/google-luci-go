@@ -120,6 +120,7 @@ func toTryjobStatusAndResult(ctx context.Context, b *bbpb.Build) (tryjob.Status,
 				Status: b.Status,
 			},
 		},
+		SummaryMarkdown: b.SummaryMarkdown,
 	}
 
 	buildResult := parseBuildResult(ctx, b)
