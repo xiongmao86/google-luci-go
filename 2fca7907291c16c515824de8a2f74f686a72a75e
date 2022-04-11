@@ -16,6 +16,24 @@
       "message": "use recover to convert panic to error?",
       "revId": "2fca7907291c16c515824de8a2f74f686a72a75e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b3bf71_6622e29d",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-11T05:17:28Z",
+      "side": 1,
+      "message": "I feel it is better to crash if there is some failures around clonefile function setup than letting callers to do some fallback in this case.",
+      "parentUuid": "fc8450b1_a07386f7",
+      "revId": "2fca7907291c16c515824de8a2f74f686a72a75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
