@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c209aef_bef9f272",
+        "filename": "cv/internal/tryjob/storage.pb.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-11T20:31:29Z",
+      "side": 1,
+      "message": "This protoc version is 3 minor version after what we are currently using in infra: https://source.chromium.org/chromium/infra/infra/+/main:bootstrap/cipd/cipd_linux_amd64.txt;l\u003d9;drc\u003db4370a69ce7f7b817de3eeb2585ea9673895dfb2\n\nConsider use the same version infra supplied in case there\u0027s unexpected compatibility issue.",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "5293b458635fa593a947d5ad08728c7ec20730e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab068b29_5fee8bcb",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-11T20:31:29Z",
+      "side": 1,
+      "message": "nit: I\u0027d just say \"overall tryjobs execution\"",
+      "range": {
+        "startLine": 222,
+        "startChar": 52,
+        "endLine": 222,
+        "endChar": 68
+      },
+      "revId": "5293b458635fa593a947d5ad08728c7ec20730e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
