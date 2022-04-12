@@ -88,6 +88,24 @@
       "parentUuid": "26704230_4ca3e6e6",
       "revId": "93ca6ceb665867f476ca32d7f51c1646866450c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c47983d_b052258e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-12T01:04:27Z",
+      "side": 1,
+      "message": "Thanks, I updated with your code.\nPTAL again.",
+      "parentUuid": "bd1d8d85_69ee6c41",
+      "revId": "93ca6ceb665867f476ca32d7f51c1646866450c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
