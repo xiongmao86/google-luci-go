@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f56bdd_db63f303",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-12T01:16:04Z",
+      "side": 1,
+      "message": "atFDCwd ?\nor need this variable?\n\nbetter to use unix.AT_FDCWD as arg for unix.Syscall6 as untyped const?",
+      "revId": "0e4f1a505693d9dede6762378a1921793fd96528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35c19e4_c9fd7cc2",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-12T01:16:04Z",
+      "side": 1,
+      "message": "no need to convert uintptr for unix.SYS_CLONE_FILEAT, unix.CLONE_NOFOLLOW|unix.CLONE_NOOWNERCOPY and 0\nas they are untyped const?",
+      "revId": "0e4f1a505693d9dede6762378a1921793fd96528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0969f425_ba5f85cc",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-12T01:16:04Z",
+      "side": 1,
+      "message": "no need to check err ?",
+      "revId": "0e4f1a505693d9dede6762378a1921793fd96528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fedb517_99ecf359",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-12T01:16:04Z",
+      "side": 1,
+      "message": "no need to include rv ?",
+      "revId": "0e4f1a505693d9dede6762378a1921793fd96528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
