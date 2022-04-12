@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33672610_65ceed47",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-12T19:29:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9b03779_9aa70236",
+      "range": {
+        "startLine": 281,
+        "startChar": 1,
+        "endLine": 281,
+        "endChar": 2
+      },
+      "revId": "04d49838fdbb3b1140e311c897b2400f508e40cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7755f4d_8533d5b4",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b281bb8a_6c030dcd",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-12T19:29:02Z",
+      "side": 1,
+      "message": "yep. Done.",
+      "parentUuid": "e7755f4d_8533d5b4",
+      "range": {
+        "startLine": 285,
+        "startChar": 59,
+        "endLine": 285,
+        "endChar": 69
+      },
+      "revId": "04d49838fdbb3b1140e311c897b2400f508e40cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1cae8b4_46c047ac",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-04-12T18:31:17Z",
       "side": 1,
       "message": ",",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "04d49838fdbb3b1140e311c897b2400f508e40cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada52a34_4111834a",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-12T19:29:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1cae8b4_46c047ac",
       "range": {
         "startLine": 66,
         "startChar": 25,
