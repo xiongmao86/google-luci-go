@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cfa304_45d22e67",
+        "filename": "auth_service/services/frontend/templates/pages/change_log.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-12T17:03:53Z",
+      "side": 1,
+      "message": "How does this change when the window is resized? I noticed in the screenshot shared it was at the breakpoint where the navbar collapses so I\u0027m just curious if the sizing is consistent?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "17de0b763e3c8de4b4318483428d258801cfddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
