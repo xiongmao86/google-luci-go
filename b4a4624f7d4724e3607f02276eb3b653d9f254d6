@@ -33,6 +33,24 @@
       "message": "Not sure if you want to let this return errors.Annotate here, since the caller is expecting to receive and wrap-return an error. Same on line 64.",
       "revId": "b4a4624f7d4724e3607f02276eb3b653d9f254d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f836782_7f278029",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-12T01:44:25Z",
+      "side": 1,
+      "message": "I think it is fine to crash here as caller doesn\u0027t want to fallback in this case.\n\nWe call clonefile for existing file, and want to know error in such case below.",
+      "parentUuid": "824d2c93_f8ac0d0a",
+      "revId": "b4a4624f7d4724e3607f02276eb3b653d9f254d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
