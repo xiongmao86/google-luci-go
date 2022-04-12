@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9fcdd6_aa9adc7e",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-12T01:57:15Z",
+      "side": 1,
+      "message": "I think you don\u0027t need to convert from untyped const\n\ne.g.\nhttps://go.dev/play/p/0LG8isZdmS0",
+      "parentUuid": "36ace7c1_57e9e478",
+      "revId": "0e4f1a505693d9dede6762378a1921793fd96528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d35c19e4_c9fd7cc2",
