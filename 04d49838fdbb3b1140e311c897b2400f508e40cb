@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "04d49838fdbb3b1140e311c897b2400f508e40cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d751306_4ad88073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-12T18:31:17Z",
+      "side": 1,
+      "message": "nice refactoring.",
+      "revId": "04d49838fdbb3b1140e311c897b2400f508e40cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b03779_9aa70236",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-12T18:31:17Z",
+      "side": 1,
+      "message": "nit: for defensive programing, add\n```\ndefault:\n  panic(fmt.Errorf(\"unknown useEquivalent(%d)\", useEquivalent))\n```",
+      "range": {
+        "startLine": 281,
+        "startChar": 1,
+        "endLine": 281,
+        "endChar": 2
+      },
+      "revId": "04d49838fdbb3b1140e311c897b2400f508e40cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7755f4d_8533d5b4",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-12T18:31:17Z",
+      "side": 1,
+      "message": "I think this should be Toggle_NO?",
+      "range": {
+        "startLine": 285,
+        "startChar": 59,
+        "endLine": 285,
+        "endChar": 69
+      },
+      "revId": "04d49838fdbb3b1140e311c897b2400f508e40cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1cae8b4_46c047ac",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-12T18:31:17Z",
+      "side": 1,
+      "message": ",",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "04d49838fdbb3b1140e311c897b2400f508e40cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
