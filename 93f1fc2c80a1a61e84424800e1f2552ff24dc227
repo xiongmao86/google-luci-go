@@ -51,6 +51,24 @@
       "message": "is it worth having something like \"-1 means the policy maximum\" (to effectively implement Reset(policy))?",
       "revId": "93f1fc2c80a1a61e84424800e1f2552ff24dc227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185cf051_aefba8be",
+        "filename": "server/quota/proto/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-04-12T22:33:08Z",
+      "side": 1,
+      "message": "Potentially. We could also have an explicit Reset, or have neither and require that service owners look up the max in the config as a kind of double-check to ensure they know what they\u0027re doing. I think ResultDB and CV integration will let us know what the best route is, so I\u0027ll leave it off for now.",
+      "parentUuid": "629d05fe_480d9438",
+      "revId": "93f1fc2c80a1a61e84424800e1f2552ff24dc227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
