@@ -22,6 +22,30 @@
       },
       "revId": "17de0b763e3c8de4b4318483428d258801cfddfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61aad85d_17d15e60",
+        "filename": "auth_service/services/frontend/templates/pages/change_log.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2022-04-12T17:24:47Z",
+      "side": 1,
+      "message": "[1] is when the window is wide and the navbar doesn\u0027t collapse. The first 4 columns would be of fixed width, so while the window becomes wider, the 5th column would become wider.\n\nHowever, when the window is narrower [2], there might be a problem since the table exceeds the boundary. I\u0027ll try come up with a way to fix this.\n\n[1] https://screenshot.googleplex.com/AbYERKp5wY2SS4n\n[2] https://screenshot.googleplex.com/BbVFrbsVgUHNrjn",
+      "parentUuid": "d0cfa304_45d22e67",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "17de0b763e3c8de4b4318483428d258801cfddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
