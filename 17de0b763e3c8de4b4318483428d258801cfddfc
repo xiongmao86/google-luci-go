@@ -46,6 +46,30 @@
       },
       "revId": "17de0b763e3c8de4b4318483428d258801cfddfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a7aee1_210a68c8",
+        "filename": "auth_service/services/frontend/templates/pages/change_log.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-12T17:27:48Z",
+      "side": 1,
+      "message": "Okay, that\u0027s fine for now. We can fix that later.",
+      "parentUuid": "61aad85d_17d15e60",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "17de0b763e3c8de4b4318483428d258801cfddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
