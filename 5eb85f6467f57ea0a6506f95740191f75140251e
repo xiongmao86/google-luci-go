@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6186359f_fe3a8bff",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-12T18:22:51Z",
+      "side": 1,
+      "message": "I\u0027d put this into Buildbucket instead because it is actually tied to Buildbucket. Other backend may have different way to present the build result (e.g. a dedicated proto message).",
+      "revId": "5eb85f6467f57ea0a6506f95740191f75140251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
