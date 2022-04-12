@@ -16,6 +16,41 @@
       "message": "Much of this is copy/pasted from above. I\u0027ll look into refactoring this in a follow-up. Might have an internal/redis package or something which includes script-related logic.",
       "revId": "93f1fc2c80a1a61e84424800e1f2552ff24dc227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2946ae24_4fea9a5c",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-12T22:29:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68cb370f_e703e8e9",
+      "revId": "93f1fc2c80a1a61e84424800e1f2552ff24dc227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629d05fe_480d9438",
+        "filename": "server/quota/proto/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-12T22:29:20Z",
+      "side": 1,
+      "message": "is it worth having something like \"-1 means the policy maximum\" (to effectively implement Reset(policy))?",
+      "revId": "93f1fc2c80a1a61e84424800e1f2552ff24dc227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
