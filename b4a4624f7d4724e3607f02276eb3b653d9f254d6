@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88cbe90a_c38d9ee2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-04-12T01:40:17Z",
+      "side": 1,
+      "message": "LGTM either way.",
+      "revId": "b4a4624f7d4724e3607f02276eb3b653d9f254d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824d2c93_f8ac0d0a",
+        "filename": "common/data/caching/cache/hardlink_darwin.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2022-04-12T01:40:17Z",
+      "side": 1,
+      "message": "Not sure if you want to let this return errors.Annotate here, since the caller is expecting to receive and wrap-return an error. Same on line 64.",
+      "revId": "b4a4624f7d4724e3607f02276eb3b653d9f254d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
