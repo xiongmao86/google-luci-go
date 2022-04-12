@@ -16,10 +16,12 @@ package cache
 
 import (
 	"fmt"
+	"log"
 	"os"
 	"strconv"
 	"strings"
 	"sync"
+	"unsafe"
 
 	"golang.org/x/sys/unix"
 
@@ -51,17 +53,38 @@ func mustGetDarwinMajorVersion() int {
 	return cachedMajorVersion
 }
 
+func clonefile(src, dst string) error {
+	srcByte, err := unix.BytePtrFromString(src)
+	if err != nil {
+		log.Fatalf("unix.BytePtrFromString(%s): %v", src, err)
+	}
+
+	dstByte, err := unix.BytePtrFromString(dst)
+	if err != nil {
+		log.Fatalf("unix.BytePtrFromString(%s): %v", dst, err)
+	}
+
+	at_fdcwd := unix.AT_FDCWD
+
+	rv, _, err := unix.Syscall6(uintptr(unix.SYS_CLONEFILEAT), uintptr(at_fdcwd), uintptr(unsafe.Pointer(srcByte)), uintptr(at_fdcwd), uintptr(unsafe.Pointer(dstByte)), uintptr(unix.CLONE_NOFOLLOW|unix.CLONE_NOOWNERCOPY), uintptr(0))
+
+	if rv != 0 {
+		return errors.Annotate(err, "failed to call clonefile").Err()
+	}
+	return nil
+}
+
 func makeHardLinkOrClone(src, dst string) error {
 	// Hardlinked executables don't work well with dyld.
 	// Use clonefile instead on macOS 12 (Darwin 21) or newer to workaround that.
 	// ref: https://crbug.com/1296318#c54
-	// TODO(https://crbug.com/1296318#c68): uncomment here.
-	// if mustGetDarwinMajorVersion() >= 21 {
-	// 	if err := unix.Clonefile(src, dst, unix.CLONE_NOFOLLOW|unix.CLONE_NOOWNERCOPY); err != nil {
-	// 		return errors.Annotate(err, "failed to call clonefile(%s, %s, CLONE_NOFOLLOW|CLONE_NOOWNERCOPY)", src, dst).Err()
-	// 	}
-	// 	return nil
-	// }
+	if mustGetDarwinMajorVersion() >= 21 {
+		// TODO(crbug.com/1315077): we can use unix.Clonefile when we stop supporting macOS 10.11.
+		if err := clonefile(src, dst); err != nil {
+			return errors.Annotate(err, "failed to call clonefile(%s, %s, CLONE_NOFOLLOW|CLONE_NOOWNERCOPY)", src, dst).Err()
+		}
+		return nil
+	}
 
 	if err := os.Link(src, dst); err != nil {
 		return errors.Annotate(err, "failed to call os.Link(%s, %s)", src, dst).Err()
