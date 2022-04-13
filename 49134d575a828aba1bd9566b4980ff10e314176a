@@ -1,0 +1,314 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b493b1f7_5dadf0dc",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "This will make Gerrit render it in a block rather than a list. Consider following strategy:\n\n\n```\nfunc composeFailureReason(tryjobs []*tryjob.Tryjob) string {\n  if len(tryjobs) \u003d\u003d 0 {\n    panic(...)\n  } \n  var sb strings.Builder\n  sb.WriteString(\"Failed Tryjobs:\")\n  for _, tj :\u003d range tryjobs {\n    sb.WriteString(\"\\n* \")\n    sb.WriteString(tj.ExternalID.MustURL())  \n    if sm :\u003d tj.Result.GetBuildbucket().GetSummaryMarkdown(); sm !\u003d \"\" \u0026\u0026 tj.Definition.ResultVisibility !\u003d RESTRICTED {\n      for _, line :\u003d range strings.Split(sm, \u0027\\n\u0027) {\n        sb.WriteString(\"\\n \") // indent will make sure Gerrit render all summary in a block\n        sb.WriteString(line)\n      }\n    }\n  }\n  return sb.String()\n}\n```",
+      "range": {
+        "startLine": 153,
+        "startChar": 55,
+        "endLine": 153,
+        "endChar": 56
+      },
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e63e3d_09a0be88",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "It\u0027s a bit unexpected that a get call actually modifies the state. Consider name it `computeReties`",
+      "range": {
+        "startLine": 156,
+        "startChar": 3,
+        "endLine": 156,
+        "endChar": 6
+      },
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a0248e_9e869c6e",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "while this works, I thinks it\u0027s better to have the code the sets failure reason sits next to where you change the status to failure because they are coherent.\n\nConsider using a helper function e.g.\n\n```\nfunc failExecution(execState, failedTryjobs) {\n  state.Status \u003d FAILED\n  state.FailureReason \u003d compose() // maybe just inline compose?\n}\n```",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 13
+      },
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b526d3eb_357a0875",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "nit: GetRetryConfig.",
+      "range": {
+        "startLine": 172,
+        "startChar": 31,
+        "endLine": 172,
+        "endChar": 42
+      },
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e77d07_77322f10",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "I think we first need to make sure the tryjob is still tracked by TryjobExecutor (i.e. find the corresponding Execution) and we should discard those tryjobs that are no longer tracked by the executor. Then we should use the definition in the requirement rather than the definition in the Tryjob itself. Because a Tryjob could be launched as critical tryjob for Run A, then when Run B reuse this Tryjob, it may mark this Tryjob as non-critical.",
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d33a418c_4ee06984",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "nit-nit: len(failedTryjobs)",
+      "range": {
+        "startLine": 185,
+        "startChar": 59,
+        "endLine": 185,
+        "endChar": 60
+      },
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d05ffd61_b7e1d90c",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "I\u0027d be defensive to check if exec.Attempts is empty before trying to access the last element.",
+      "range": {
+        "startLine": 193,
+        "startChar": 31,
+        "endLine": 193,
+        "endChar": 51
+      },
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b46bed_0ba70c79",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c57a57e8_ece9eedd",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "default",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 14
+      },
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99ebb0e_24769c61",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "I think it\u0027s clearer if we move this outof the switch switch satement.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 4
+      },
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839578ad_d214dc2b",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "cancelled doesn\u0027t equal to build timeout. Also, this cancelled status specifically means LUCI CV due to CL being stale. I think we should expand the result.status to include a new timeout status and populate that. Can you check with someone from buildbucket that if [1] is a reliable signal for detecting timeout.\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/common.proto;l\u003d149-157",
+      "range": {
+        "startLine": 217,
+        "startChar": 7,
+        "endLine": 217,
+        "endChar": 43
+      },
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e433ea0_fa3b20b4",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "Debugf",
+      "range": {
+        "startLine": 228,
+        "startChar": 11,
+        "endLine": 228,
+        "endChar": 16
+      },
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99c4190_fa2ead06",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "Debugf",
+      "range": {
+        "startLine": 232,
+        "startChar": 11,
+        "endLine": 232,
+        "endChar": 16
+      },
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d0e9bd_7c90bc65",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "Debugf",
+      "range": {
+        "startLine": 238,
+        "startChar": 10,
+        "endLine": 238,
+        "endChar": 15
+      },
+      "revId": "49134d575a828aba1bd9566b4980ff10e314176a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

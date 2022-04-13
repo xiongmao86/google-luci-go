@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b69c494_5d266c88",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-13T21:53:01Z",
+      "side": 1,
+      "message": "0, len(failedTryjobs)",
+      "range": {
+        "startLine": 165,
+        "startChar": 45,
+        "endLine": 165,
+        "endChar": 46
+      },
+      "revId": "08f5492d9c43c03d00e5900d3bc909d10ac889ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
