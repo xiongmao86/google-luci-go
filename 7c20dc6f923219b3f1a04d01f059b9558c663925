@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3155d60f_6575b11b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-13T02:25:53Z",
+      "side": 1,
+      "message": "This will not interoperate with Python code. Tasks submitted from Go will not be handled by Python and vice versa. It means you will need to deploy the entire write workflow all at once. The end result would be:\n\n1. We have Python code still running. When there\u0027s a group change via Python, it submits a Python TQ task, handled by Python.\n2. We also have Go code running. When there\u0027s a group change via Go, it submits a Go TQ task, handled by Go.\n\nThere would be no way to \"a group change via Python submits a Go TQ tasks, handled by Go\".\n\nThis is probably fine, but means you\u0027ll need to implement the whole thing first before switching any traffic to it. Because making changes to groups (via Go code), without triggering any tasks would lead to \"corruption\" of the state in the datastore.\n\nThere is a way to make server/tq trigger tasks in a form that Python can understand. See \"Custom\" in https://pkg.go.dev/go.chromium.org/luci/server/tq#TaskClass. It can be implemented to generate tasks that look as if they were submitted by Python code (i.e. have /internal/auth/taskqueue/process-change/... URL).",
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43857b52_d77e298e",
@@ -20,6 +37,52 @@
         "startChar": 0,
         "endLine": 35,
         "endChar": 0
+      },
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb67f31a_455f385b",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-13T02:25:53Z",
+      "side": 1,
+      "message": "I don\u0027t think these need to be public constants. In fact, they will be referenced exactly once in RegisterTaskClass below. It would be more readable to inline values there:\n\n  func init() {\n    tq.RegisterTaskClass(tq.TaskClass{\n      ID: \"process-change\",\n      Queue: \"process-auth-db-change\",\n      ...\n    })\n  }",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cab5f8c_71acc0fd",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-13T02:25:53Z",
+      "side": 1,
+      "message": "what will be calling it? It is OK to registers tasks in init() (i.e. when the process starts). Registering them via explicit calls is necessary only in advanced scenarios involving multiple modules.\n\n  func init() {\n    t.RegisterTaskClass(...)\n  }\n  \nSee https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/examples/appengine/tq/main.go",
+      "range": {
+        "startLine": 340,
+        "startChar": 5,
+        "endLine": 340,
+        "endChar": 29
       },
       "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -60,6 +123,52 @@
         "startChar": 21,
         "endLine": 360,
         "endChar": 29
+      },
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "095cad8c_530655f6",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-13T02:25:53Z",
+      "side": 1,
+      "message": "this will become part of the URL the Cloud Tasks would call, spaces are weird there. Also better to be concise. \n\n  fmt.Sprintf(\"authdb-rev-%d\", authdbrev)",
+      "range": {
+        "startLine": 363,
+        "startChar": 11,
+        "endLine": 363,
+        "endChar": 60
+      },
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c5bd7f_c6e94d40",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-13T02:25:53Z",
+      "side": 1,
+      "message": "This needs to be added to modules that send and receive tasks, which in this case means all of them. It should be added to https://chromium.googlesource.com/infra/luci/luci-go/+/595f37cbedee/auth_service/impl/service.go#43",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 26
       },
       "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
