@@ -17,11 +17,13 @@ package execute
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
@@ -133,4 +135,24 @@ func prepExecutionPlan(ctx context.Context, execState *tryjob.ExecutionState, r 
 // execute executes the plan and mutate the state.
 func (p plan) execute(ctx context.Context, r *run.Run, execState *tryjob.ExecutionState) (*tryjob.ExecuteTryjobsResult, error) {
 	panic("implement")
+}
+
+// composeReason puts together information about failing tryjobs.
+func composeReason(tryjobs []*tryjob.Tryjob) string {
+	if len(tryjobs) == 0 {
+		panic(fmt.Errorf("composeReason called without tryjobs"))
+	}
+	var sb strings.Builder
+	sb.WriteString("Failed Tryjobs:")
+	for _, tj := range tryjobs {
+		sb.WriteString("\n*")
+		sb.WriteString(tj.ExternalID.MustURL())
+		if sm := tj.Result.GetBuildbucket().GetSummaryMarkdown(); sm != "" && tj.Definition.ResultVisibility != config.CommentLevel_COMMENT_LEVEL_RESTRICTED {
+			for _, line := range strings.Split(sm, "\n") {
+				sb.WriteString("\n ") // indent.
+				sb.WriteString(line)
+			}
+		}
+	}
+	return sb.String()
 }
