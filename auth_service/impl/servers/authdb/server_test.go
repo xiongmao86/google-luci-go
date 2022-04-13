@@ -15,6 +15,12 @@ package authdb
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"strconv"
 	"testing"
 	"time"
 
@@ -25,13 +31,16 @@ import (
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/router"
 
+	"github.com/julienschmidt/httprouter"
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestAuthDBServing(t *testing.T) {
 	testTS := time.Date(2021, time.August, 16, 15, 20, 0, 0, time.UTC)
+	testTSMicro := testTS.UnixNano() / 1000
 	testHash := "SHA256-hash"
 	testDeflated := []byte("deflated-groups")
 
@@ -53,6 +62,36 @@ func TestAuthDBServing(t *testing.T) {
 			AuthDBSha256:   testHash,
 			CreatedTS:      testTS,
 		}
+	}
+
+	legacyCall := func(server Server, ctx context.Context, rw *httptest.ResponseRecorder, rid int64, skipBody bool) {
+		var revIdStr string
+		var sb string
+		if rid == 0 {
+			revIdStr = "latest"
+		} else {
+			revIdStr = strconv.FormatInt(rid, 10)
+		}
+
+		if skipBody {
+			sb = "1"
+		} else {
+			sb = "0"
+		}
+		rctx := &router.Context{
+			Context: ctx,
+			Request: &http.Request{
+				URL: &url.URL{
+					Path:     fmt.Sprintf("/auth_service/api/v1/authdb/revisions/%s", revIdStr),
+					RawQuery: fmt.Sprintf("skip_body=%s", sb),
+				},
+			},
+			Params: []httprouter.Param{
+				{Key: "revID", Value: revIdStr},
+			},
+			Writer: rw,
+		}
+		server.HandleLegacyAuthDBServing(rctx)
 	}
 
 	t.Parallel()
@@ -173,6 +212,73 @@ func TestAuthDBServing(t *testing.T) {
 				AuthDbDeflated: []byte("shard-1-groupsshard-2-groups"),
 				CreatedTs:      timestamppb.New(testTS),
 			})
+		})
+	})
+
+	Convey("Testing legacy API Server with JSON response", t, func() {
+		rw := httptest.NewRecorder()
+		server := Server{}
+		type TestSnapshotJSON struct {
+			AuthDBRev      int64  `json:"auth_db_rev"`
+			AuthDBDeflated []byte `json:"deflated_body,omitempty"`
+			AuthDBSha256   string `json:"sha256"`
+			CreatedTS      int64  `json:"created_ts"`
+		}
+		expectedJSON := func(rid int64, sb bool) ([]byte, error) {
+			if sb {
+				testDeflated = []byte{}
+			}
+			return json.Marshal(map[string]interface{}{
+				"snapshot": TestSnapshotJSON{
+					AuthDBRev:      rid,
+					AuthDBDeflated: testDeflated,
+					AuthDBSha256:   testHash,
+					CreatedTS:      testTSMicro,
+				},
+			})
+		}
+
+		So(datastore.Put(ctx,
+			testAuthDBSnapshot(1),
+			testAuthDBSnapshot(2),
+			testAuthDBSnapshot(3),
+			testAuthDBSnapshot(4)), ShouldBeNil)
+
+		Convey("Testing GetSnapshotLegacy skipBody=true", func() {
+			rid := int64(3)
+			skipBody := true
+			legacyCall(server, ctx, rw, rid, skipBody)
+			expectedBlob, err := expectedJSON(rid, skipBody)
+			So(err, ShouldBeNil)
+			So(rw.Body.Bytes(), ShouldResemble, expectedBlob)
+		})
+
+		Convey("Testing GetSnapshotLegacy skipBody=false", func() {
+			rid := int64(3)
+			skipBody := false
+			legacyCall(server, ctx, rw, rid, skipBody)
+			expectedBlob, err := expectedJSON(rid, skipBody)
+			So(err, ShouldBeNil)
+			So(rw.Body.Bytes(), ShouldResemble, expectedBlob)
+		})
+
+		Convey("Testing GetSnapshotLatestLegacy skipBody=true", func() {
+			rid := int64(4)
+			skipBody := true
+			legacyCall(server, ctx, rw, rid, skipBody)
+			expectedBlob, err := expectedJSON(rid, skipBody)
+			So(err, ShouldBeNil)
+			So(rw.Body.Bytes(), ShouldResemble, expectedBlob)
+
+		})
+
+		Convey("Testing GetSnapshotLatestLegacy skipBody=false", func() {
+			rid := int64(4)
+			skipBody := false
+			legacyCall(server, ctx, rw, rid, skipBody)
+			expectedBlob, err := expectedJSON(rid, skipBody)
+			So(err, ShouldBeNil)
+			So(rw.Body.Bytes(), ShouldResemble, expectedBlob)
 		})
 	})
 }
