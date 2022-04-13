@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "867e1c6e_90aa96c0",
+        "filename": "examples/reactjs/no_state_management/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-13T00:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c1f41e_7274461e",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 6
+      },
+      "revId": "a050bbec3178233e67168f8c612beec6f268a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1616057c_597ce893",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed12baf2_341ed394",
+        "filename": "examples/reactjs/no_state_management/cypress/plugins/index.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-13T00:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1616057c_597ce893",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "a050bbec3178233e67168f8c612beec6f268a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20122f59_96ba1136",
@@ -60,6 +108,24 @@
       "writtenOn": "2022-04-12T01:30:48Z",
       "side": 1,
       "message": "was there a problem with enabling strict mode?",
+      "revId": "a050bbec3178233e67168f8c612beec6f268a140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb44ee6d_77ff174d",
+        "filename": "examples/reactjs/no_state_management/cypress/tsconfig.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-13T00:34:57Z",
+      "side": 1,
+      "message": "I am not sure really, I copied this from our stuff, will check that.",
+      "parentUuid": "20122f59_96ba1136",
       "revId": "a050bbec3178233e67168f8c612beec6f268a140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
