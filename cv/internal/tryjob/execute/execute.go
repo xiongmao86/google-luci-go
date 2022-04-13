@@ -124,8 +124,7 @@ func prepExecutionPlan(ctx context.Context, execState *tryjob.ExecutionState, r 
 		if err := datastore.Get(ctx, tryjobs); err != nil {
 			return nil, errors.Annotate(err, "failed to load tryjobs").Tag(transient.Tag).Err()
 		}
-		// TODO(robertocn): update the state and compute the plan
-		return &plan{}, nil
+		return &plan{retry: getRetries(ctx, execState, tryjobs)}, nil
 	case reqmtChanged:
 		// TODO(yiwzhang): compute the plan
 		return &plan{}, nil
