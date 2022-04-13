@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee7ff8bc_06907f6e",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-13T02:02:06Z",
+      "side": 1,
+      "message": "this should parse revID and skip_body, use them to construct rpcpb.GetSnapshotRequest, and then just call the existing implementation\n\n  snap, err :\u003d s.GetSnapshot(ctx.Context, \u0026rpcpb.GetSnapshotRequest{...})\n  \nAnd finally convert `snap` to the JSON form.\n\nit should not reimplement existing code for reading entities from datastore\n\nConversion to JSON form can also be done right here, no need to add legacy code to model.go:\n\n  type SnapshotJSON struct {\n    AuthDBRev int64 `json:\"auth_db_rev\"`\n    ...\n  }\n  blob, err :\u003d json.Marshal(map[string]interface{}{\n    \"snapshot\": SnapshotJSON{\n      AuthDBRev: snap.AuthDbRev,\n      ...\n    },\n  })\n  \nThough if you want to use SnapshotJSON in tests, it should be lifted to the package level. But there\u0027s absolutely no need to add it to `model` package. It is a legacy struct which exists exclusively to implement this legacy endpoint.",
+      "range": {
+        "startLine": 80,
+        "startChar": 17,
+        "endLine": 80,
+        "endChar": 42
+      },
+      "revId": "60848f6becd655c64d1751e995fa69d5d4e9cb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b50dce_aaf66daa",
+        "filename": "auth_service/impl/servers/authdb/server_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-13T02:02:06Z",
+      "side": 1,
+      "message": "You can use ResponseRecorder from net/http/httptest package to test HTTP handlers to avoid exposing getAuthDBSnapshotLegacy and types it returns as a separate method.\n\nSomething like this https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/encryptedcookies/method_test.go;l\u003d102?q\u003dhttptest.NewRecorder\u0026ss\u003dchromium\n\nTo pass ctx.Params.ByName(\"revID\"), use something like:\n\n```\n  import \"github.com/julienschmidt/httprouter\"\n  \n  \u0026router.Context{\n    ...\n    Params: httprouter.Params{\n      {Key: \"revID\", Values: \"latest\"},\n    }\n  })\n```\n\n\nIf HandleLegacyAuthDBServing just wraps already tested GetSnapshot, then tests for HandleLegacyAuthDBServing don\u0027t need to be super extensive. Just verify revID is parsed correctly and response contains expected fields (in particular ?skip_body\u003d1 results in deflated_body absence).",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 48
+      },
+      "revId": "60848f6becd655c64d1751e995fa69d5d4e9cb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "639ef57d_6e3ab341",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-13T02:02:06Z",
+      "side": 1,
+      "message": "nit: please move it into a separate import group, third party imports should be in their own group after stdlib imports before first party imports.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "60848f6becd655c64d1751e995fa69d5d4e9cb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cac86ef_da79ae57",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-13T02:02:06Z",
+      "side": 1,
+      "message": "authdbServer",
+      "range": {
+        "startLine": 103,
+        "startChar": 39,
+        "endLine": 103,
+        "endChar": 55
+      },
+      "revId": "60848f6becd655c64d1751e995fa69d5d4e9cb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
