@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc53f5c_2a451d65",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-14T00:03:58Z",
+      "side": 1,
+      "message": "consider put this function to a new file like `execute/util.go`. I expect execute.go get super dense so better offload those utility functions to a new file.",
+      "revId": "cf8e5571bc63d132ea8c1939b1056fe99ab84510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bddcde05_c7732f90",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-14T00:03:58Z",
+      "side": 1,
+      "message": "oops. add a space after `*`",
+      "range": {
+        "startLine": 148,
+        "startChar": 21,
+        "endLine": 148,
+        "endChar": 22
+      },
+      "revId": "cf8e5571bc63d132ea8c1939b1056fe99ab84510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
