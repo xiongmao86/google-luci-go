@@ -29,7 +29,7 @@ import (
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/server/auth"
 
-	"go.chromium.org/luci/cv/api/config/v2"
+	config "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/buildbucket"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
@@ -225,6 +225,109 @@ func locationMatch(ctx context.Context, locationRegexp, locationRegexpExclude []
 		}
 	}
 	return false, nil
+}
+
+// locationFilterMatch returns true if a builder is included, given
+// the location filters and CLs (and their file paths).
+//
+// Returns true if a builder is included (i.e. should be triggered) and false
+// otherwise. Panics if a regex is invalid.
+func locationFilterMatch(ctx context.Context, locationFilters []*config.Verifiers_Tryjob_Builder_LocationFilter, cls []*run.RunCL) (bool, error) {
+	if len(locationFilters) == 0 {
+		// If there are no location filters, the builder is included.
+		return true, nil
+	}
+
+	// For efficiency, pre-compile all regexes here. This also checks whether
+	// the regexes are valid.
+	compiled, err := compileLocationFilters(ctx, locationFilters)
+	if err != nil {
+		return true, err
+	}
+
+	for _, cl := range cls {
+		gerrit := cl.Detail.GetGerrit()
+		host := gerrit.GetHost()
+		project := gerrit.GetInfo().GetProject()
+
+		// If the first filter is an exclude filter, then include by default, and
+		// vice versa.
+		included := locationFilters[0].Exclude
+
+		// Gerrit treats CLs representing merged commits (i.e. CLs with with a
+		// git commit with multiple parents) as having no file diff. In this
+		// case, the builder is included. See crbug/1006534.
+		if len(gerrit.GetFiles()) == 0 {
+			return true, nil
+		}
+
+		for _, path := range gerrit.GetFiles() {
+
+			// Whether the file is included is determined by the last filter to match.
+			// So we can iterate through the filters backwards and break when we have
+			// a match.
+			for i := len(compiled) - 1; i >= 0; i-- {
+				f := compiled[i]
+				hostMatch := f.hostRE == nil || f.hostRE.MatchString(host)
+				projectMatch := f.projectRE == nil || f.projectRE.MatchString(project)
+				pathMatch := f.pathRE == nil || f.pathRE.MatchString(path)
+				// Check for inclusion.
+				if hostMatch && projectMatch && pathMatch {
+					// If it's a match, then this is the filter that applies. Break.
+					included = !f.exclude
+					break
+				}
+			}
+		}
+		// If at least one file in one CL is included, then the builder is included.
+		if included {
+			return true, nil
+		}
+	}
+
+	// After looping through all files in all CLs, all were considered excluded.
+	return false, nil
+}
+
+// compileLocationFilters precompiles regexes in a LocationFilter.
+//
+// Returns an error if a regex is invalid.
+func compileLocationFilters(ctx context.Context, locationFilters []*config.Verifiers_Tryjob_Builder_LocationFilter) ([]compiledLocationFilter, error) {
+	ret := make([]compiledLocationFilter, len(locationFilters))
+	for i, lf := range locationFilters {
+		var err error
+		if lf.GerritHostRegexp != "" {
+			ret[i].hostRE, err = regexp.Compile(fmt.Sprintf("^%s$", lf.GerritHostRegexp))
+			if err != nil {
+				return nil, err
+			}
+		}
+		if lf.GerritProjectRegexp != "" {
+			ret[i].projectRE, err = regexp.Compile(fmt.Sprintf("^%s$", lf.GerritProjectRegexp))
+			if err != nil {
+				return nil, err
+			}
+		}
+		if lf.PathRegexp != "" {
+			ret[i].pathRE, err = regexp.Compile(fmt.Sprintf("^%s$", lf.PathRegexp))
+			if err != nil {
+				return nil, err
+			}
+		}
+		ret[i].exclude = lf.Exclude
+	}
+	return ret, nil
+}
+
+// compiledLocationFilter stores the same information as the LocationFilter
+// message in the config proto, but with compiled regexes.
+type compiledLocationFilter struct {
+	// Compiled regexes; nil if the regex is nil in the LocationFilter.
+	hostRE    *regexp.Regexp
+	projectRE *regexp.Regexp
+	pathRE    *regexp.Regexp
+	// Whether this filter is an exclude filter.
+	exclude bool
 }
 
 // makeBuildbucketDefinition converts a builder name to a minimal Definition.
@@ -502,7 +605,7 @@ func Compute(ctx context.Context, in Input) (*ComputationResult, error) {
 					return nil, err
 				case len(disallowedOwners) == 0:
 					if equivalentBuilderRand.Float32()*100 <= builder.EquivalentTo.Percentage {
-						// invert equivalence: trigger equivalent, but accept reusing original too.
+						// Invert equivalence: trigger equivalent, but accept reusing original too.
 						equivalence = flipMainAndEquivalent
 					}
 				default:

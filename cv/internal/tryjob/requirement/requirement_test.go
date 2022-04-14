@@ -208,7 +208,7 @@ func makeFakeAuthState(ctx context.Context) context.Context {
 
 func TestGetDisallowedOwners(t *testing.T) {
 	ctx := makeFakeAuthState(context.Background())
-	Convey("GetDisallowedOwners", t, func() {
+	Convey("getDisallowedOwners", t, func() {
 		Convey("works", func() {
 			Convey("with no allowlists", func() {
 				disallowed, err := getDisallowedOwners(ctx, []string{userA.Email()})
@@ -493,6 +493,14 @@ func TestCompute(t *testing.T) {
 				in := makeInput(ctx, []*config.Verifiers_Tryjob_Builder{builderConfigGenerator{
 					Name:                  "luci/test/builder1",
 					LocationRegexpExclude: []string{"https://example.com/repo/[+]/some/.+"},
+					LocationFilters: []*config.Verifiers_Tryjob_Builder_LocationFilter{
+						&config.Verifiers_Tryjob_Builder_LocationFilter{
+							GerritHostRegexp:    "https://example.com",
+							GerritProjectRegexp: "repo",
+							PathRegexp:          "some/.+",
+							Exclude:             true,
+						},
+					},
 				}.generate()})
 
 				in.CLs[0].Detail.GetGerrit().Files = []string{
@@ -512,6 +520,13 @@ func TestCompute(t *testing.T) {
 				in := makeInput(ctx, []*config.Verifiers_Tryjob_Builder{builderConfigGenerator{
 					Name:           "luci/test/builder1",
 					LocationRegexp: []string{"https://example.com/repo/[+]/some/.+"},
+					LocationFilters: []*config.Verifiers_Tryjob_Builder_LocationFilter{
+						&config.Verifiers_Tryjob_Builder_LocationFilter{
+							GerritHostRegexp:    "https://example.com",
+							GerritProjectRegexp: "repo",
+							PathRegexp:          "some/.+",
+						},
+					},
 				}.generate()})
 
 				Convey("matching CL", func() {
@@ -591,6 +606,20 @@ func TestCompute(t *testing.T) {
 						Name:                  "luci/test/builder1",
 						LocationRegexp:        []string{"https://example.com/repo/[+]/some/.+"},
 						LocationRegexpExclude: []string{"https://example.com/repo/[+]/some/excluded/.*"},
+						LocationFilters: []*config.Verifiers_Tryjob_Builder_LocationFilter{
+							&config.Verifiers_Tryjob_Builder_LocationFilter{
+								GerritHostRegexp:    "https://example.com",
+								GerritProjectRegexp: "repo",
+								PathRegexp:          "some/.+",
+								Exclude:             false,
+							},
+							&config.Verifiers_Tryjob_Builder_LocationFilter{
+								GerritHostRegexp:    "https://example.com",
+								GerritProjectRegexp: "repo",
+								PathRegexp:          "some/excluded/.*",
+								Exclude:             true,
+							},
+						},
 					}.generate()},
 				)
 				Convey("matching CL skipping builder", func() {
@@ -655,6 +684,242 @@ func TestCompute(t *testing.T) {
 					})
 				})
 			})
+			// XXX
+			Convey("with location filters", func() {
+				in := makeInput(ctx, []*config.Verifiers_Tryjob_Builder{
+					builderConfigGenerator{
+						LocationRegexp:        []string{"https://example.com/repo/[+]/some/.+"},
+						LocationRegexpExclude: []string{"https://example.com/repo/[+]/some/excluded/.*"},
+						Name:                  "luci/test/builder1",
+						LocationFilters: []*config.Verifiers_Tryjob_Builder_LocationFilter{
+							&config.Verifiers_Tryjob_Builder_LocationFilter{
+								GerritHostRegexp:    "https://example.com",
+								GerritProjectRegexp: "repo",
+								PathRegexp:          "excluded/.*",
+								Exclude:             true,
+							},
+						},
+					}.generate()},
+				)
+				Convey("matching CL skipping builder", func() {
+					in.CLs[0].Detail.GetGerrit().Files = []string{
+						"some/excluded/file",
+					}
+					res, err := Compute(ctx, *in)
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+					So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
+						RetryConfig: &config.Verifiers_Tryjob_RetryConfig{
+							SingleQuota: 2,
+							GlobalQuota: 8,
+						},
+					})
+				})
+				Convey("partially matching CL skipping builder", func() {
+					in.CLs[0].Detail.GetGerrit().Files = []string{
+						"some/excluded/file",
+						"unknown/path",
+					}
+					res, err := Compute(ctx, *in)
+
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+					So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
+						RetryConfig: &config.Verifiers_Tryjob_RetryConfig{
+							SingleQuota: 2,
+							GlobalQuota: 8,
+						},
+					})
+				})
+				Convey("matching CL not skipping builder", func() {
+					in.CLs[0].Detail.GetGerrit().Files = []string{
+						"some/excluded/file",
+						"some/readme.md",
+					}
+					res, err := Compute(ctx, *in)
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+					So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
+						RetryConfig: &config.Verifiers_Tryjob_RetryConfig{
+							SingleQuota: 2,
+							GlobalQuota: 8,
+						},
+						Definitions: []*tryjob.Definition{{
+							Backend: &tryjob.Definition_Buildbucket_{
+								Buildbucket: &tryjob.Definition_Buildbucket{
+									Host: "cr-buildbucket.appspot.com",
+									Builder: &buildbucketpb.BuilderID{
+										Project: "luci",
+										Bucket:  "test",
+										Builder: "builder1",
+									},
+								},
+							},
+							Critical: true,
+						}},
+					})
+				})
+			})
+		})
+	})
+}
+
+func TestLocationFiltermatch(t *testing.T) {
+	Convey("locationFilterMatch works", t, func() {
+		ct := cvtesting.Test{}
+		ctx, cancel := ct.SetUp()
+		defer cancel()
+
+		// For the purpose of locationFilterMatch, only the Gerrit
+		// host, project and paths matter.
+		makeCL := func(host, project string, paths []string) *run.RunCL {
+			return &run.RunCL{
+				ID: common.CLID(1234),
+				Detail: &changelist.Snapshot{
+					Kind: &changelist.Snapshot_Gerrit{
+						Gerrit: &changelist.Gerrit{Info: &gerrit.ChangeInfo{Project: project}, Host: host, Files: paths},
+					},
+				},
+			}
+		}
+
+		Convey("with includes and excludes", func() {
+			lfs := []*config.Verifiers_Tryjob_Builder_LocationFilter{
+				&config.Verifiers_Tryjob_Builder_LocationFilter{
+					GerritHostRegexp:    "x-review.googlesource.com",
+					GerritProjectRegexp: "gp",
+					PathRegexp:          "included/.*",
+					Exclude:             false,
+				},
+				&config.Verifiers_Tryjob_Builder_LocationFilter{
+					GerritHostRegexp:    "x-review.googlesource.com",
+					GerritProjectRegexp: "gp",
+					PathRegexp:          "included/excluded/.*",
+					Exclude:             true,
+				},
+			}
+
+			included, err := locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("x-review.googlesource.com", "gp", []string{"included/readme.md"})})
+			So(err, ShouldBeNil)
+			So(included, ShouldBeTrue)
+
+			// In excluded dir.
+			included, err = locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("x-review.googlesource.com", "gp", []string{"included/excluded/foo"})})
+			So(err, ShouldBeNil)
+			So(included, ShouldBeFalse)
+
+			// Host doesn't match
+			included, err = locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("other-review.googlesource.com", "gp", []string{"included/foo"})})
+			So(err, ShouldBeNil)
+			So(included, ShouldBeFalse)
+
+			// Project doesn't match
+			included, err = locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("x-review.googlesource.com", "xyz", []string{"included/foo"})})
+			So(err, ShouldBeNil)
+			So(included, ShouldBeFalse)
+
+			// Empty paths, assumed merge commit
+			included, err = locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("x-review.googlesource.com", "gp", []string{})})
+			So(err, ShouldBeNil)
+			So(included, ShouldBeTrue)
+		})
+
+		Convey("with initial exclude", func() {
+			lfs := []*config.Verifiers_Tryjob_Builder_LocationFilter{
+				&config.Verifiers_Tryjob_Builder_LocationFilter{
+					GerritHostRegexp:    "x-review.googlesource.com",
+					GerritProjectRegexp: "gp",
+					PathRegexp:          "excluded/.*",
+					Exclude:             true,
+				},
+			}
+
+			included, err := locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("x-review.googlesource.com", "gp", []string{"excluded/readme.md"})})
+			So(err, ShouldBeNil)
+			So(included, ShouldBeFalse)
+
+			included, err = locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("x-review.googlesource.com", "gp", []string{"somewhere/else"})})
+			So(err, ShouldBeNil)
+			So(included, ShouldBeTrue)
+		})
+
+		Convey("with some patterns empty", func() {
+			lfs := []*config.Verifiers_Tryjob_Builder_LocationFilter{
+				&config.Verifiers_Tryjob_Builder_LocationFilter{
+					PathRegexp: "included/.*",
+					Exclude:    false,
+				},
+			}
+
+			included, err := locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("x-review.googlesource.com", "gp", []string{"included/readme.md"})})
+			So(err, ShouldBeNil)
+			So(included, ShouldBeTrue)
+
+			included, err = locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("example.com", "blah", []string{"included/readme.md"})})
+			So(err, ShouldBeNil)
+			So(included, ShouldBeTrue)
+
+			included, err = locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("example.com", "blah", []string{"somewhere/else"})})
+			So(err, ShouldBeNil)
+			So(included, ShouldBeFalse)
+		})
+
+		Convey("returns error given invalid regex", func() {
+			lfs := []*config.Verifiers_Tryjob_Builder_LocationFilter{
+				&config.Verifiers_Tryjob_Builder_LocationFilter{
+					PathRegexp: "([i*",
+				},
+			}
+			included, err := locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("x-review.googlesource.com", "gp", []string{"included/readme.md"})})
+			So(err, ShouldNotBeNil)
+			So(included, ShouldBeTrue)
+		})
+
+		Convey("with nested include exclude include", func() {
+			lfs := []*config.Verifiers_Tryjob_Builder_LocationFilter{
+				&config.Verifiers_Tryjob_Builder_LocationFilter{
+					PathRegexp: "included/.*",
+					Exclude:    false,
+				},
+				&config.Verifiers_Tryjob_Builder_LocationFilter{
+					PathRegexp: "included/excluded/.*",
+					Exclude:    true,
+				},
+				&config.Verifiers_Tryjob_Builder_LocationFilter{
+					PathRegexp: "included/excluded/included.txt",
+					Exclude:    false,
+				},
+			}
+
+			included, err := locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("x-review.googlesource.com", "gp", []string{"included/readme.md"})})
+			So(err, ShouldBeNil)
+			So(included, ShouldBeTrue)
+
+			// In excluded dir.
+			included, err = locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("x-review.googlesource.com", "gp", []string{"included/excluded/foo"})})
+			So(err, ShouldBeNil)
+			So(included, ShouldBeFalse)
+
+			// In excluded dir, but an exception.
+			included, err = locationFilterMatch(ctx, lfs,
+				[]*run.RunCL{makeCL("x-review.googlesource.com", "gp", []string{"included/excluded/included.txt"})})
+			So(err, ShouldBeNil)
+			So(included, ShouldBeTrue)
 		})
 	})
 }
@@ -668,6 +933,7 @@ type builderConfigGenerator struct {
 	ExperimentPercentage  float32
 	LocationRegexp        []string
 	LocationRegexpExclude []string
+	LocationFilters       []*config.Verifiers_Tryjob_Builder_LocationFilter
 	TriggeredBy           string
 }
 
@@ -677,6 +943,7 @@ func (bcg builderConfigGenerator) generate() *config.Verifiers_Tryjob_Builder {
 		IncludableOnly:        bcg.IncludableOnly,
 		LocationRegexp:        bcg.LocationRegexp,
 		LocationRegexpExclude: bcg.LocationRegexpExclude,
+		LocationFilters:       bcg.LocationFilters,
 		TriggeredBy:           bcg.TriggeredBy,
 	}
 	if bcg.Allowlist != "" {
