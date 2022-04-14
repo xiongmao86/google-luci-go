@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14261c76_ddce5371",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-14T18:58:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc53f5c_2a451d65",
+      "revId": "cf8e5571bc63d132ea8c1939b1056fe99ab84510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bddcde05_c7732f90",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-04-14T00:03:58Z",
       "side": 1,
       "message": "oops. add a space after `*`",
+      "range": {
+        "startLine": 148,
+        "startChar": 21,
+        "endLine": 148,
+        "endChar": 22
+      },
+      "revId": "cf8e5571bc63d132ea8c1939b1056fe99ab84510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "764b1966_9628354e",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-14T18:58:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bddcde05_c7732f90",
       "range": {
         "startLine": 148,
         "startChar": 21,
