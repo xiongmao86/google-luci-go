@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69414b3_c13ea70b",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-14T18:58:40Z",
+      "side": 1,
+      "message": "Removed these.",
+      "parentUuid": "43857b52_d77e298e",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb67f31a_455f385b",
@@ -55,6 +79,30 @@
       "writtenOn": "2022-04-13T02:25:53Z",
       "side": 1,
       "message": "I don\u0027t think these need to be public constants. In fact, they will be referenced exactly once in RegisterTaskClass below. It would be more readable to inline values there:\n\n  func init() {\n    tq.RegisterTaskClass(tq.TaskClass{\n      ID: \"process-change\",\n      Queue: \"process-auth-db-change\",\n      ...\n    })\n  }",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7620080e_0925335a",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-14T18:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb67f31a_455f385b",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -88,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fd5ff7_7a048572",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-14T18:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cab5f8c_71acc0fd",
+      "range": {
+        "startLine": 340,
+        "startChar": 5,
+        "endLine": 340,
+        "endChar": 29
+      },
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1ea64d3_f643b076",
@@ -105,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea0b82c_54aa5aa1",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-14T18:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1ea64d3_f643b076",
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23792dff_3f4dbbe5",
@@ -118,6 +208,30 @@
       "writtenOn": "2022-04-08T01:41:43Z",
       "side": 1,
       "message": "nit: hasn\u0027t happened on this line yet so \"enqueuing\". Also move it before the negative check so that the error message will have had the rev number printed to INFO if it fails.",
+      "range": {
+        "startLine": 360,
+        "startChar": 21,
+        "endLine": 360,
+        "endChar": 29
+      },
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2005bf5b_6429979e",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-14T18:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23792dff_3f4dbbe5",
       "range": {
         "startLine": 360,
         "startChar": 21,
@@ -151,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4186d65f_f9ee71de",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-14T18:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "095cad8c_530655f6",
+      "range": {
+        "startLine": 363,
+        "startChar": 11,
+        "endLine": 363,
+        "endChar": 60
+      },
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6c5bd7f_c6e94d40",
@@ -174,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b14ea09_9aa6fc00",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-14T18:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c5bd7f_c6e94d40",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "593e8392_0b19d9bb",
@@ -187,6 +349,24 @@
       "writtenOn": "2022-04-11T20:40:57Z",
       "side": 1,
       "message": "You don\u0027t actually need this unless you are have code reading the data from entity when datastore.Get(ctx, entity) fails.",
+      "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec768303_186317f9",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-14T18:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "593e8392_0b19d9bb",
       "revId": "7c20dc6f923219b3f1a04d01f059b9558c663925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5645f509_cf40093a",
+        "filename": "auth_service/impl/model/init.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-14T18:58:40Z",
+      "side": 1,
+      "message": "Not 100% sure if I did this part right. Based off wanting to hit the \"backend\" service (python auth service). Also from here: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/auth_service/appengine_config.py#14",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 63
+      },
+      "revId": "b0448f7b8fdd99b52bbd7dacbf128f4defb2a9ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
