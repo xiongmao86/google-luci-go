@@ -16,6 +16,150 @@
       "message": "Note: change to cq.pb.go is included I believe because I forgot to generate it in a previous CL.\n\nThis CL doesn\u0027t yet use the function; the way that it would be used first would be to check both location_regexp and location_filters and emit a metric if they don\u0027t match.",
       "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b7e549_05eaf95d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-14T23:48:11Z",
+      "side": 1,
+      "message": "Robbie happens to regenerates all the cv proto: https://crrev.com/c/3587370",
+      "parentUuid": "344fe69c_148a1a63",
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b86016_0796ca96",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-14T23:48:11Z",
+      "side": 1,
+      "message": "nit: This is already a pretty dense file. consider moving all changes to a new file named `location.go`",
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570e983f_3b8fefae",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-14T23:48:11Z",
+      "side": 1,
+      "message": "nit: cfgpb",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 7
+      },
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd2c518_d72e6fb7",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-14T23:48:11Z",
+      "side": 1,
+      "message": "nit: I think we should do this even before pre-compiling as an optimization.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 3
+      },
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51eb9ef6_20e61c1d",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-14T23:48:11Z",
+      "side": 1,
+      "message": "Del",
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96298d98_aeb0fb00",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-14T23:48:11Z",
+      "side": 1,
+      "message": "if a host doesn\u0027t match, why bother evaluate project and path match. Consider populate hostRe, projectRe and pathRE with a wild card match like regexp.Compile(`^.+$`) so the logic here becomes simple\n\n```\nif f.hostRE.MatchString(host) \u0026\u0026  f.projectRE.MatchString(project) \u0026\u0026  f.pathRE.MatchString(path) \n```",
+      "range": {
+        "startLine": 275,
+        "startChar": 7,
+        "endLine": 275,
+        "endChar": 16
+      },
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4fd27a_d863c003",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-14T23:48:11Z",
+      "side": 1,
+      "message": "I think we should mention this behavior that implicitly wrap the regexp with `^..$` in the proto doc.",
+      "range": {
+        "startLine": 300,
+        "startChar": 52,
+        "endLine": 300,
+        "endChar": 56
+      },
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
