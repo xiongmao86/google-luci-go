@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "320c7fb3_58c5c564",
+        "filename": "auth_service/impl/model/init.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-04-14T18:59:43Z",
+      "side": 1,
+      "message": "Taken from: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/components/components/auth/change_log.py#814",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 91
+      },
+      "revId": "55c32bb94830ba66e8eb19f66d33d2ec687d669b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
