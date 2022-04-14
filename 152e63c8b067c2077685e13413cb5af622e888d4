@@ -16,6 +16,24 @@
       "message": "I\u0027m fine with renaming Builder to BuilderConfig. But I\u0027m not sure if renaming builder.proto to builder_common.proto is safe or not. For example, you\u0027ll need to update all recipes having \"import PB.go.chromium.org.luci.buildbucket.proto import builder\", right?",
       "revId": "152e63c8b067c2077685e13413cb5af622e888d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80968232_7873473f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-14T21:24:48Z",
+      "side": 1,
+      "message": "I think renaming message also requires clients to update to the latest contract, e.g recipe, led, bbagent. Seems like risky?",
+      "parentUuid": "86f529e9_6daf4a02",
+      "revId": "152e63c8b067c2077685e13413cb5af622e888d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
