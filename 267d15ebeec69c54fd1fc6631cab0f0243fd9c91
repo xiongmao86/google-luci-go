@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e128570a_17de498b",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-14T23:44:25Z",
+      "side": 1,
+      "message": "maybe:\n\n`cb` does not return anything to avoid messy semantics because it\u0027s run in a goroutine; If `cb` could error out, it\u0027s recommended to make your own `chan error` and have `cb` push to that.",
+      "revId": "267d15ebeec69c54fd1fc6631cab0f0243fd9c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
