@@ -284,6 +284,15 @@ export class OverviewTabElement extends MobxLitElement {
                 <tr>
                   <td>Service Account:</td>
                   <td>${build.infra.swarming.taskServiceAccount}</td>
+                </tr>                
+                <tr>
+                  <td>Ancestor Builds:</td>
+                  <td>
+                      <ol>
+                        ${build.ancestorIds.map(id => 
+                          html`<a href="/b/${id}>${id}</a>`)}
+                      </ol>
+                  </td>
                 </tr>
               `
             : ''
