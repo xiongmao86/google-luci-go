@@ -52,6 +52,24 @@
       "parentUuid": "80968232_7873473f",
       "revId": "152e63c8b067c2077685e13413cb5af622e888d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d5f4e2_4e80fe32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-04-14T22:34:49Z",
+      "side": 1,
+      "message": "Yeah from my code search recipes only use BuilderID, not Builder, so that rename seems safe to me.\n\nTo double check, landing this change along should not break anything? For example will it break bqexport?",
+      "parentUuid": "a1879778_d15f7b96",
+      "revId": "152e63c8b067c2077685e13413cb5af622e888d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
