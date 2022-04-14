@@ -34,6 +34,24 @@
       "parentUuid": "86f529e9_6daf4a02",
       "revId": "152e63c8b067c2077685e13413cb5af622e888d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1879778_d15f7b96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-14T21:43:42Z",
+      "side": 1,
+      "message": "So I do unfortunately need to update the builder.proto file name; This file name shows up in the generated java code and breaks stuff.\n\nThe actual messages themselves are still compatible with the old proto definitions in e.g. recipes, led, etc. etc. though, because all field tags (numbers) and field names are identical.\n\nThe Builder message also was primarily used for configuration too, so tools like led usually don\u0027t deal with it. It\u0027s possible that recipes use it (but unlikely); I\u0027ll find out when I roll the protos in recipes, and can provide appropriate CLs to update if there are issues.",
+      "parentUuid": "80968232_7873473f",
+      "revId": "152e63c8b067c2077685e13413cb5af622e888d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
