@@ -25,7 +25,6 @@ import (
 
 func main() {
 	impl.Main(nil, func(srv *server.Server) error {
-		// Nothing here for now.
 		return nil
 	})
 }
