@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3825438_142c9c5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-15T18:40:50Z",
+      "side": 1,
+      "message": "lgtm w/ suggestion",
+      "revId": "f49c6298bb99330c0e5d9cf9bed5bda09b69ddf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534544e2_67178be2",
+        "filename": "deploy/service/model/cleanup.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-15T18:40:50Z",
+      "side": 1,
+      "message": "why not `365 * 24 * Hour`?\n\nNot that it matters... but that\u0027s a bit closer to an actual year 😊",
+      "revId": "f49c6298bb99330c0e5d9cf9bed5bda09b69ddf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69306f41_45781c22",
+        "filename": "deploy/service/model/cleanup.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-15T18:40:50Z",
+      "side": 1,
+      "message": "nit; I would probably end at \u003c10 minutes to avoid racing appengine\u0027s 10m timeout.",
+      "revId": "f49c6298bb99330c0e5d9cf9bed5bda09b69ddf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02425f5e_21cc2bf0",
+        "filename": "deploy/service/model/cleanup.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-15T18:40:50Z",
+      "side": 1,
+      "message": "Hm... this seems like it could fail in a catastrophic way if it ever starts failing due to GetAll being too big.\n\nI would probably use https://pkg.go.dev/go.chromium.org/luci/gae/service/datastore#RunBatch instead to pick up batches of e.g. 200 or something.",
+      "revId": "f49c6298bb99330c0e5d9cf9bed5bda09b69ddf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
