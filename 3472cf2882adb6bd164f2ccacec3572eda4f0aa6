@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3baec27f_18ac4de1",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-15T22:42:33Z",
+      "side": 1,
+      "message": "false. normally we use default value in error case.",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "3472cf2882adb6bd164f2ccacec3572eda4f0aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03155936_7de21fa0",
         "filename": "cv/internal/tryjob/requirement/location.go",
         "patchSetId": 6
@@ -36,6 +59,29 @@
         "startChar": 0,
         "endLine": 51,
         "endChar": 40
+      },
+      "revId": "3472cf2882adb6bd164f2ccacec3572eda4f0aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "630d1dea_930805fe",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-15T22:42:33Z",
+      "side": 1,
+      "message": "nit: ` hostRE, projectRE, pathRE  *regexp.Regexp`",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 25
       },
       "revId": "3472cf2882adb6bd164f2ccacec3572eda4f0aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
