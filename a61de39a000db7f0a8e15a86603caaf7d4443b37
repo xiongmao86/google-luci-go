@@ -16,6 +16,57 @@
       "message": "I\u0027d love to see a few more capabilities added to this. Namely, state management, RPCs, and maybe even a starter layout. My hope for this project is that someone can take this project, clone it, and jump immediately into implementing their use case. For people who are sophisticated enough to change what state management solution they use, they probably know enough to rip out whatever is in here and substitute their own.",
       "revId": "a61de39a000db7f0a8e15a86603caaf7d4443b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "384a5d51_8284e2fb",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-04-15T19:06:18Z",
+      "side": 1,
+      "message": "Some more about how to use the project and run it would be good.",
+      "revId": "a61de39a000db7f0a8e15a86603caaf7d4443b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7100bce2_a77012c1",
+        "filename": "examples/reactjs/no_state_management/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-04-15T19:06:18Z",
+      "side": 1,
+      "message": "Is there a way to automatically format the code?",
+      "revId": "a61de39a000db7f0a8e15a86603caaf7d4443b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675e2538_a01d04ec",
+        "filename": "examples/reactjs/no_state_management/src/components/example/example.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-04-15T19:06:18Z",
+      "side": 1,
+      "message": "Would be nice to add a component-level .css file and show how to use it here.",
+      "revId": "a61de39a000db7f0a8e15a86603caaf7d4443b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
