@@ -434,9 +434,6 @@ func mainImpl() int {
 	if err != nil {
 		check(errors.Annotate(err, "could not start luciexe host environment").Err())
 	}
-	for err := range invokeErr {
-		check(errors.Annotate(err, "could not invoke luciexe").Err())
-	}
 
 	var (
 		finalBuild                *bbpb.Build = proto.Clone(input.Build).(*bbpb.Build)
@@ -463,6 +460,8 @@ func mainImpl() int {
 			case <-canceledBuildCh.ch:
 				// The build has been canceled, bail out early.
 				shutdownCh.close()
+			case <-invokeErr:
+				check(errors.Annotate(err, "could not invoke luciexe").Err())
 			case <-cctx.Done():
 				return
 			}
