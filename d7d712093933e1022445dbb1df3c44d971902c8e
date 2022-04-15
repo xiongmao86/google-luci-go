@@ -267,6 +267,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b40e9bdb_93f93683",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-15T22:33:46Z",
+      "side": 1,
+      "message": "It looks very verbose. consider using a helper func than\n\n\n```\nif matchString(f.hostRe, host) \u0026\u0026 matchString(f.projectRe, project) \u0026\u0026 matchString(f.pathRE, path) {\n  // ..\n}\n\nfunc matchString(re *regexp.Regexp, str string) bool {\n if re \u003d\u003d nil || re.MatchString(str) {\n   return true\n }\n}\n```",
+      "parentUuid": "8f73b95f_e8e49737",
+      "range": {
+        "startLine": 275,
+        "startChar": 7,
+        "endLine": 275,
+        "endChar": 16
+      },
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c4fd27a_d863c003",
         "filename": "cv/internal/tryjob/requirement/requirement.go",
         "patchSetId": 5
@@ -302,6 +326,30 @@
       "side": 1,
       "message": "Already mentioned in the proto doc.",
       "parentUuid": "3c4fd27a_d863c003",
+      "range": {
+        "startLine": 300,
+        "startChar": 52,
+        "endLine": 300,
+        "endChar": 56
+      },
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "676f069b_005e3226",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-15T22:33:46Z",
+      "side": 1,
+      "message": "Hmm.. I don\u0027t see it in the doc. Can you point me to that?",
+      "parentUuid": "6fe1a5cb_fda2897e",
       "range": {
         "startLine": 300,
         "startChar": 52,
