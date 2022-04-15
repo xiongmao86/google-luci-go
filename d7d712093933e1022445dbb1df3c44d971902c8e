@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35713542_c9fd8946",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-15T21:48:25Z",
+      "side": 1,
+      "message": "Ah, got it. After rebasing, no diff.",
+      "parentUuid": "69b7e549_05eaf95d",
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8b86016_0796ca96",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be60ece9_79a0a79d",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-15T21:48:25Z",
+      "side": 1,
+      "message": "Agreed, Done",
+      "parentUuid": "f8b86016_0796ca96",
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "570e983f_3b8fefae",
@@ -66,6 +102,30 @@
       "writtenOn": "2022-04-14T23:48:11Z",
       "side": 1,
       "message": "nit: cfgpb",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 7
+      },
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c527d581_532bb9cf",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-15T21:48:25Z",
+      "side": 1,
+      "message": "Done. Note that previously it was imported implicitly as `config`.",
+      "parentUuid": "570e983f_3b8fefae",
       "range": {
         "startLine": 32,
         "startChar": 1,
@@ -99,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1000fe09_df378678",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-15T21:48:25Z",
+      "side": 1,
+      "message": "AFAIK, this is a very rare case.\n\nDoing this check before pre-compiling would mean looping through CLs and files at the top, so it would be slightly more verbose and slightly more complex in the normal case.",
+      "parentUuid": "9dd2c518_d72e6fb7",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 3
+      },
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51eb9ef6_20e61c1d",
@@ -112,6 +196,24 @@
       "writtenOn": "2022-04-14T23:48:11Z",
       "side": 1,
       "message": "Del",
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7680bb07_a0ab8afd",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-15T21:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51eb9ef6_20e61c1d",
       "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -141,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f73b95f_e8e49737",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-15T21:48:25Z",
+      "side": 1,
+      "message": "My reasoning was: matching against ^.+$ is slightly more complex than checking for nil value. It\u0027s fairly common in configs for host and project to be empty (match anything).\n\nAlthough I agree that there some cases where host is specified, and might not match, and in this case we wouldn\u0027t want to check path.\n\nAnother possible change would be to add\n\n  if !hostMatch { continue }",
+      "parentUuid": "96298d98_aeb0fb00",
+      "range": {
+        "startLine": 275,
+        "startChar": 7,
+        "endLine": 275,
+        "endChar": 16
+      },
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c4fd27a_d863c003",
         "filename": "cv/internal/tryjob/requirement/requirement.go",
         "patchSetId": 5
@@ -152,6 +278,30 @@
       "writtenOn": "2022-04-14T23:48:11Z",
       "side": 1,
       "message": "I think we should mention this behavior that implicitly wrap the regexp with `^..$` in the proto doc.",
+      "range": {
+        "startLine": 300,
+        "startChar": 52,
+        "endLine": 300,
+        "endChar": 56
+      },
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe1a5cb_fda2897e",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-15T21:48:25Z",
+      "side": 1,
+      "message": "Already mentioned in the proto doc.",
+      "parentUuid": "3c4fd27a_d863c003",
       "range": {
         "startLine": 300,
         "startChar": 52,
