@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "832e2aac_ca966c25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-04-15T18:59:08Z",
+      "side": 1,
+      "message": "I\u0027d love to see a few more capabilities added to this. Namely, state management, RPCs, and maybe even a starter layout. My hope for this project is that someone can take this project, clone it, and jump immediately into implementing their use case. For people who are sophisticated enough to change what state management solution they use, they probably know enough to rip out whatever is in here and substitute their own.",
+      "revId": "a61de39a000db7f0a8e15a86603caaf7d4443b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
