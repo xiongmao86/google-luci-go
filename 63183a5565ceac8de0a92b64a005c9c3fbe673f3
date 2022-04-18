@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f014690_9b5d8ac6",
+        "filename": "deploy/service/model/expiry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-18T18:15:59Z",
+      "side": 1,
+      "message": "I\u0027d set job_retry_limit with 0 in cron.yaml instead, if the intent was to ignore retries. \n\nIf this doesn\u0027t return an error, the cron job failures would not be visible in http metrics, and the cloud console for \"Cloud Tasks\" would update last_success, even if it failed. I believe that Cloud Error reporting would email you for new errors, but increasing the visibility would benefit the overall troopers.",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 63
+      },
+      "revId": "63183a5565ceac8de0a92b64a005c9c3fbe673f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
