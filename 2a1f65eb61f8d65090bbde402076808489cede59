@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a09a6c3_2cbf5f66",
+        "filename": "deploy/service/model/cleanup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-18T18:18:03Z",
+      "side": 1,
+      "message": "Same as described in https://crrev.com/c/3587374. job_retry_limit with 0 would be a better choice?",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "2a1f65eb61f8d65090bbde402076808489cede59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
