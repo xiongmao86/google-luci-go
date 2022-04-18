@@ -289,6 +289,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fbc8d13_3913832b",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-18T22:24:37Z",
+      "side": 1,
+      "message": "Done, thanks.",
+      "parentUuid": "b40e9bdb_93f93683",
+      "range": {
+        "startLine": 275,
+        "startChar": 7,
+        "endLine": 275,
+        "endChar": 16
+      },
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c4fd27a_d863c003",
@@ -350,6 +374,30 @@
       "side": 1,
       "message": "Hmm.. I don\u0027t see it in the doc. Can you point me to that?",
       "parentUuid": "6fe1a5cb_fda2897e",
+      "range": {
+        "startLine": 300,
+        "startChar": 52,
+        "endLine": 300,
+        "endChar": 56
+      },
+      "revId": "d7d712093933e1022445dbb1df3c44d971902c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b883dc_18e38515",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-18T22:24:37Z",
+      "side": 1,
+      "message": "Hm, I guess it wasn\u0027t in the doc; I thought it was there but apparently not. Now added.",
+      "parentUuid": "676f069b_005e3226",
       "range": {
         "startLine": 300,
         "startChar": 52,

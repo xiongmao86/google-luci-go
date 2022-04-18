@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b4b06df_efab28f9",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-18T22:24:37Z",
+      "side": 1,
+      "message": "Done.\n\nFor the existing code for location_regexp, it panics in the case of invalid regex, in which case I think it might not trigger any builders. This is a case that shouldn\u0027t generally happy if the config is validated.",
+      "parentUuid": "3baec27f_18ac4de1",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "3472cf2882adb6bd164f2ccacec3572eda4f0aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03155936_7de21fa0",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "533f7b9e_1e117413",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-18T22:24:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03155936_7de21fa0",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 40
+      },
+      "revId": "3472cf2882adb6bd164f2ccacec3572eda4f0aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "630d1dea_930805fe",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-04-15T22:42:33Z",
       "side": 1,
       "message": "nit: ` hostRE, projectRE, pathRE  *regexp.Regexp`",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 25
+      },
+      "revId": "3472cf2882adb6bd164f2ccacec3572eda4f0aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23109c7f_a332907d",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-18T22:24:37Z",
+      "side": 1,
+      "message": "Done. Is this preferred even in the case of a struct?",
+      "parentUuid": "630d1dea_930805fe",
       "range": {
         "startLine": 127,
         "startChar": 0,
