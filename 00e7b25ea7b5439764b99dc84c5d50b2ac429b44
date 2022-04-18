@@ -16,6 +16,75 @@
       "message": "I\u0027m getting errors trying to run Milo on my workstation and when trying to upload to staging, I\u0027ll get your help next week to test it out.\n\nAn example build that has ancestors: https://cr-buildbucket.appspot.com/rpcexplorer/services/buildbucket.v2.Builds/GetBuild?request\u003d{%20%20%20%20%22id%22:%20%228816953244661927553%22,%20%20%20%20%22fields%22:%20%22ancestorIds%22} ",
       "revId": "00e7b25ea7b5439764b99dc84c5d50b2ac429b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "babf3f87_dc6df71e",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-18T23:30:44Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 287,
+        "startChar": 21,
+        "endLine": 287,
+        "endChar": 37
+      },
+      "revId": "00e7b25ea7b5439764b99dc84c5d50b2ac429b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a696b431_9980b0f1",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-18T23:30:44Z",
+      "side": 1,
+      "message": "I wonder if it\u0027s better to have this in the related builds tab some how.",
+      "range": {
+        "startLine": 292,
+        "startChar": 32,
+        "endLine": 292,
+        "endChar": 43
+      },
+      "revId": "00e7b25ea7b5439764b99dc84c5d50b2ac429b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46795002_b5246641",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-18T23:30:44Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 292,
+        "startChar": 53,
+        "endLine": 292,
+        "endChar": 54
+      },
+      "revId": "00e7b25ea7b5439764b99dc84c5d50b2ac429b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
