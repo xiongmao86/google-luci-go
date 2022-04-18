@@ -575,9 +575,10 @@ message Verifiers {
       // excluded.
       //
       // If host, project or path are empty, then they will match anything
-      // (".*") by default. The syntax for regular expressions is Google's re2
-      // syntax for regexp, documented here:
-      // https://github.com/google/re2/wiki/Syntax.
+      // (".*") by default. The comparison is a full match; the pattern is
+      // implicitly anchored with "^" and "$", so there is no need add them.
+      // The syntax for regular expressions is Google's re2 syntax for regexp,
+      // documented here: https://github.com/google/re2/wiki/Syntax.
       //
       // If location_filters is non-empty, and no file in a CL is included by
       // location_filters, then this builder will not be triggered. If
