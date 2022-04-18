@@ -22,6 +22,30 @@
       },
       "revId": "2a1f65eb61f8d65090bbde402076808489cede59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c421479c_869370f3",
+        "filename": "deploy/service/model/cleanup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-18T20:25:22Z",
+      "side": 1,
+      "message": "https://crrev.com/c/3591174",
+      "parentUuid": "3a09a6c3_2cbf5f66",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "2a1f65eb61f8d65090bbde402076808489cede59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
