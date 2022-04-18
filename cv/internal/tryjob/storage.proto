@@ -190,6 +190,15 @@ message Result {
     // build's result.
     string summary_markdown = 3;
   }
+
+  // IsTimeout is set to indicate that the tryjob ran over some deadline.
+  //
+  // Since there are different kinds of timeout (e.g. swarming/buildbucket)
+  // and different ways the task can react to it (gracefully/ungracefully
+  // terminate), there is not a single status/result combination that
+  // indicates that a tryjob has timed out. This field provides a
+  // single value to convey such information.
+  bool is_timeout = 6;
 }
 
 // ExecutionState is the state of executing Tryjobs requirement.
