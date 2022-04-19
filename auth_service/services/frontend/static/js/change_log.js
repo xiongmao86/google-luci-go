@@ -54,6 +54,21 @@ const parseTarget = (t) => {
   };
 }
 
+// Returns HTML with a list of items or a single item if len(items) == 1.
+const listToHTML = (items) => {
+  if (items.length == 1) {
+    return items[0];
+  }
+
+  var html = '';
+  items.forEach((item) => {
+    var li = document.createElement('li');
+    li.textContent = item;
+    html += li.outerHTML;
+  })
+  return html;
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 class ChangeLogTable {
   constructor(headerElement, contentElement, modalElement, target, revision) {
@@ -68,7 +83,7 @@ class ChangeLogTable {
     // If set, limits change log queries to specific revision only.
     this.revision = revision;
     // Page size.
-    this.pageSize = 15;
+    this.pageSize = 200;
     // Page token for the current page.
     this.pageToken = null;
     // Page token for the next page.
@@ -205,6 +220,29 @@ class ChangeLogTable {
 
   // Update change log table content.
   setChangeLogList(logs) {
+    // Convert change to format tooltip body.
+    const changeToTooltip = (change) => {
+      switch (change.changeType) {
+        case 'GROUP_MEMBERS_ADDED':
+        case 'GROUP_MEMBERS_REMOVED':
+          return listToHTML(change.members.map((item) => { return common.stripPrefix('user', item); }));
+        case 'GROUP_GLOBS_ADDED':
+        case 'GROUP_GLOBS_REMOVED':
+          return listToHTML(change.globs.map((item) => { return common.stripPrefix('user', item); }));
+        case 'GROUP_NESTED_ADDED':
+        case 'GROUP_NESTED_REMOVED':
+          return listToHTML(change.nested);
+        case 'GROUP_DESCRIPTION_CHANGED':
+          return change.description? change.description : '';
+        case 'GROUP_OWNERS_CHANGED':
+          return change.old_owners + ' &rarr; ' + change.owners;
+        case 'GROUP_CREATED':
+          return change.description? change.description : '';;
+        default:
+          return null;
+      }
+    }
+
     const addElement = (log) => {
       if ('content' in document.createElement('template')) {
         var template = document.querySelector('#change-log-row-template')
@@ -227,9 +265,14 @@ class ChangeLogTable {
         target.href = t.changeLogTargetURL;
         target.textContent = t.title;
 
-        type.addEventListener('click', ()=>{
+        type.addEventListener('click', () => {
           this.presentChange(log);
-        })
+        });
+        type.title = changeToTooltip(log);
+        if (type.title) {
+          // Enable tooltip.
+          new bootstrap.Tooltip(type);
+        }
 
         this.contentElement.appendChild(clone);
       } else {
