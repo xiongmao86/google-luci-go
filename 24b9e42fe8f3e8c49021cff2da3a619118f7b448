@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c83b91_72e1f2c9",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-19T18:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb267ab9_812f431a",
+      "range": {
+        "startLine": 619,
+        "startChar": 54,
+        "endLine": 619,
+        "endChar": 55
+      },
+      "revId": "24b9e42fe8f3e8c49021cff2da3a619118f7b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bca9ec0d_fe6b4811",
@@ -70,6 +94,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7abd7fe_522c564f",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-19T18:30:58Z",
+      "side": 1,
+      "message": "Agreed; removed.",
+      "parentUuid": "9526254f_dc3de947",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "24b9e42fe8f3e8c49021cff2da3a619118f7b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8c8bc0_1274e089",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-19T18:30:58Z",
+      "side": 1,
+      "message": "Correct, thanks, this was accidentally copied from the other related function (locationMatch).",
+      "parentUuid": "bca9ec0d_fe6b4811",
+      "range": {
+        "startLine": 30,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "24b9e42fe8f3e8c49021cff2da3a619118f7b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6da2cb53_340b0636",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-04-19T04:30:20Z",
       "side": 1,
       "message": "I\u0027d also check whether gerrit is nil and returns error if so because it\u0027s likely cl from some other backend. Consider using swtich\n\nswitch {\ncase gerrit \u003d\u003d nil:\n  return false, errors.New(\"empty Gerrit detail\").\ncase len(gerrit.GetFiles) \u003d\u003d 0:\n  return true, nil\n}",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "24b9e42fe8f3e8c49021cff2da3a619118f7b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5845800_2c8d2af0",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-19T18:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da2cb53_340b0636",
       "range": {
         "startLine": 49,
         "startChar": 0,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f093b86f_129e4b5c",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-19T18:30:58Z",
+      "side": 1,
+      "message": "The matches can be different for different filters, and iteration through each filter is done below (around line 66).\n\nIn order to precompute the matches, that could be something that we could put in compiledLocationFilter in two additional fields. For example, before iterating through files, we could iterate through filters once and mutate the compiledLocationFilter:\n\n    for _, c :\u003d range compiled {\n      c.hostMatch \u003d match(f.hostRE, gerrit.GetHost())\n      c.projectMatch \u003d  match(f.projectRE, gerrit.GetProject())\n    }\n\nNote that host and project can differ by CL, which means that compiledLocationFilter could potentially be mutated multiple times.\n\nI\u0027m leaning towards not doing this, since I think the added complexity is probably not worth it. What do you think?",
+      "parentUuid": "834e43be_c2a80488",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "24b9e42fe8f3e8c49021cff2da3a619118f7b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ffb242b_a1aaafbd",
         "filename": "cv/internal/tryjob/requirement/location.go",
         "patchSetId": 7
@@ -130,6 +250,30 @@
       "side": 1,
       "message": "\u003e f.pathRE undefined (type compiledLocationFilter has no field or method pathRE)\n\nPlease fix.",
       "parentUuid": "68341d03_72640309",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "24b9e42fe8f3e8c49021cff2da3a619118f7b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "421c6ee4_a899806e",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-04-19T18:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ffb242b_a1aaafbd",
       "range": {
         "startLine": 68,
         "startChar": 0,
