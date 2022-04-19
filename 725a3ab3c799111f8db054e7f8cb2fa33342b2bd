@@ -70,6 +70,30 @@
       },
       "revId": "725a3ab3c799111f8db054e7f8cb2fa33342b2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc41684_fa4e11fc",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-19T20:55:11Z",
+      "side": 1,
+      "message": "I see. Thanks for the explanation. I think even if UNSPECIFIED will conflict, we could still remove the prefix of the rest of the enums (like `NOTIFY_NONE`, `NOTIFY_CC`) while keeping the UNSPECIFIED prefixed. Anyway, this could be something to follow up later.\n\nNow regarding the status, I think it boils down to how readable the generated enum name is (i.e. SubmitRequirementResultInfo_UNSATISFIED vs SubmitRequirementResultInfo_STATUS_UNSATISFIED). Both of them sounds okay to me. Another alternative would be moving out the enum and make it package level enum like `enum SubmitRequirementStatus`, therefore, the generated code will be SubmitRequirementStatus_UNSATISFIED. To me, that sounds like the best option. But up to you. I\u0027m fine with all three.",
+      "parentUuid": "615794db_3913d398",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1426,
+        "endChar": 15
+      },
+      "revId": "725a3ab3c799111f8db054e7f8cb2fa33342b2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
