@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e442461e_4e76b36f",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-19T22:43:16Z",
+      "side": 1,
+      "message": "is this necessary? the package is already called `bbfacade`, same below.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 9
+      },
+      "revId": "24ba23f11fb870791621b661299ce6646d1fbcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa351893_fadaade9",
+        "filename": "cv/internal/buildbucket/facade/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-19T22:43:16Z",
+      "side": 1,
+      "message": "nit: maybe:\n```\n// Package bbfacade provides a façade for CV Tryjob support, hiding\n// Buildbucket-specifc implementation details.\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "24ba23f11fb870791621b661299ce6646d1fbcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ea023e_d4ec2959",
+        "filename": "cv/internal/buildbucket/facade/facade.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-19T22:43:16Z",
+      "side": 1,
+      "message": "nit: `Facade provides APIs to be consumed by tryjob functionalities in LUCI CV.`\n\nEven better if we drop `functionalities`, \"functionality\" refers to the set of capabilities that a system has.\n\nPerhaps `tryjob-related features` or \n`Facade provides APIs that LUCI CV can use to interact with tryjobs.` (or `buildbucket tryjobs`)",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 72
+      },
+      "revId": "24ba23f11fb870791621b661299ce6646d1fbcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28642c83_9e9b13d9",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-19T22:43:16Z",
+      "side": 1,
+      "message": "👍🏻",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "24ba23f11fb870791621b661299ce6646d1fbcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
