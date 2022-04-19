@@ -22,6 +22,30 @@
       },
       "revId": "725a3ab3c799111f8db054e7f8cb2fa33342b2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040505cd_951e1f01",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-19T04:46:30Z",
+      "side": 1,
+      "message": "Good findings. I think it\u0027s probably an oversight. I noticed that enum name is added as prefix only for top-level enum (counter-example:[1]). So I think we should just remove the prefix for top level enum. WDYT?\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/gerrit/gerrit.pb.go;l\u003d383-391;drc\u003d917f1318b23b1172ad8ac9b28e7a29e7829db7b9",
+      "parentUuid": "f2f62b54_640ec8b1",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1426,
+        "endChar": 15
+      },
+      "revId": "725a3ab3c799111f8db054e7f8cb2fa33342b2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

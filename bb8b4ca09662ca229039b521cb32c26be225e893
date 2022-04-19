@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "be3b97b3_bbd91e6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-19T04:46:30Z",
+      "side": 1,
+      "message": "nominating myself as reviewer 😄\n",
+      "revId": "bb8b4ca09662ca229039b521cb32c26be225e893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2cc73424_2dbe167d",
         "filename": "common/proto/gerrit/gerrit.proto",
         "patchSetId": 2
