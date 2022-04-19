@@ -94,6 +94,30 @@
       },
       "revId": "725a3ab3c799111f8db054e7f8cb2fa33342b2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406301c4_f360c043",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-19T23:42:17Z",
+      "side": 1,
+      "message": "PTAL; done with SUBMIT_REQUIREMENT_STATUS.\nOther enums name prefixes with capital letters.",
+      "parentUuid": "ffc41684_fa4e11fc",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1426,
+        "endChar": 15
+      },
+      "revId": "725a3ab3c799111f8db054e7f8cb2fa33342b2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
