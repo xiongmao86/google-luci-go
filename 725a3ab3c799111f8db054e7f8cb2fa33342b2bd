@@ -46,6 +46,30 @@
       },
       "revId": "725a3ab3c799111f8db054e7f8cb2fa33342b2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "615794db_3913d398",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-19T20:34:53Z",
+      "side": 1,
+      "message": "I found why.\n\n```\n\"UNSPECIFIED\" is already defined in \"gerrit.NotifyDetails\".\nNote that enum values use C++ scoping rules, meaning that enum values are siblings of their type, not children of it.  Therefore, \"UNSPECIFIED\" must be unique within \"gerrit.NotifyDetails\", not just within \"AType\".\n```\n\nIn the same level of scopes, there can be only one enum for each name.\nFor example, protoc would fail with the above error message for the following proto.\n\n```\nenum Foo {\n  UNSPECIFIED \u003d 0;\n}\n\nenum Bar {\n  UNSPECIFIED \u003d 0;\n}\n```\n\nwhereas this is ok.\n```\nenum Foo {\n  UNSPECIFIED \u003d 0;\n}\n\nmessage Zoo {\n  enum Bar {\n    UNSPECIFIED \u003d 0;\n  }\n}\n```\n\nHowever, this is not OK.\n```\nmessage Zoo {\n  enum Foo {\n    UNSPECIFIED \u003d 0;\n  }\n  enum Bar {\n    UNSPECIFIED \u003d 0;\n  }\n}\n```\n\nhm....I don\u0027t feel that applying a different naming rule for top-level and nested enums would fundamentally solve this problem. In my preference, I\u0027d name enums w/o a prefix first. In the future, if it introduces naming conflicts, I\u0027d consider adding another message just to namespace the new enum set.\n\nIn this particular CL, I\u0027d like to keep SubmitRequirementResultInfo.Status named w/o the prefixes. I don\u0027t believe that there will be another enum sets added under SubmitRequirementResultInfo. Even so, they could be named differently. That said, I will add the prefix to UNSPECIFIED, as done in other enums.",
+      "parentUuid": "040505cd_951e1f01",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1426,
+        "endChar": 15
+      },
+      "revId": "725a3ab3c799111f8db054e7f8cb2fa33342b2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
