@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb310595_8ef1fd6f",
+        "filename": "cv/internal/buildbucket/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-19T22:17:52Z",
+      "side": 1,
+      "message": "nit: is there a reason for the blank line here?",
+      "revId": "a308d83d28fa85d075456124e2cfe3d2ba345127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a6b70d9_f5e4bb09",
+        "filename": "cv/internal/buildbucket/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-19T22:17:52Z",
+      "side": 1,
+      "message": "nit: perhaps prpcClientFactory ?\n\nprod refers to a particular deployment of CV, but the clients returned by this factory can be to any instance of a buildbucket service (prod/dev/staging/whatever)",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "a308d83d28fa85d075456124e2cfe3d2ba345127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
