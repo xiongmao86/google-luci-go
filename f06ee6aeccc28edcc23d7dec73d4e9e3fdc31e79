@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "f06ee6aeccc28edcc23d7dec73d4e9e3fdc31e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b9a93e_8ef5f8b0",
+        "filename": "cv/internal/buildbucket/fake/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-19T23:11:35Z",
+      "side": 1,
+      "message": "nit: Supports paging and the following predicates:",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "f06ee6aeccc28edcc23d7dec73d4e9e3fdc31e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4873da82_b1487d2a",
+        "filename": "cv/internal/buildbucket/fake/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-19T23:11:35Z",
+      "side": 1,
+      "message": "Is it possible to move this before the if, and do away with line 92? Or is there a reason that I am not seeing for having both declarations?",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 15
+      },
+      "revId": "f06ee6aeccc28edcc23d7dec73d4e9e3fdc31e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97879a3a_b2c7d10d",
+        "filename": "cv/internal/buildbucket/fake/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-19T23:11:35Z",
+      "side": 1,
+      "message": "TIL: you can declare constants inside functions.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "f06ee6aeccc28edcc23d7dec73d4e9e3fdc31e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
