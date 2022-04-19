@@ -19,9 +19,11 @@ import (
 	"fmt"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/cv/api/recipe/v1"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
@@ -133,4 +135,131 @@ func prepExecutionPlan(ctx context.Context, execState *tryjob.ExecutionState, r 
 // execute executes the plan and mutate the state.
 func (p plan) execute(ctx context.Context, r *run.Run, execState *tryjob.ExecutionState) (*tryjob.ExecuteTryjobsResult, error) {
 	panic("implement")
+}
+
+// updateAttempts updates the attempts of associated with the given failed
+// tryjobs.
+//
+// Returns a map from definition to the updated excutions.
+func updateAttempts(execState *tryjob.ExecutionState, failedTryjobsByID map[common.TryjobID]*tryjob.Tryjob) map[*tryjob.Definition]*tryjob.ExecutionState_Execution {
+	updatedExecs := make(map[*tryjob.Definition]*tryjob.ExecutionState_Execution)
+	for i, exec := range execState.Executions {
+		if len(exec.Attempts) == 0 {
+			continue
+		}
+		// Only look at the most recent attempt in the execution.
+		lastAttempt := exec.Attempts[len(exec.Attempts)-1]
+		switch tj, present := failedTryjobsByID[common.TryjobID(lastAttempt.TryjobId)]; {
+		case !present:
+			// The attempt is not being updated.
+		case lastAttempt.Status == tj.Status:
+			// The attempt has already been updated.
+		default:
+			// Update the attempt.
+			updatedExecs[execState.Requirement.Definitions[i]] = exec
+			lastAttempt.Result = tj.Result
+			lastAttempt.Status = tj.Status
+		}
+	}
+	return updatedExecs
+}
+
+// computeRetries gets the tryjobs to retry if quotas allow.
+//
+// It updates the execState status if the tryjobs cannot be retried.
+func computeRetries(ctx context.Context, execState *tryjob.ExecutionState, failedTryjobs []*tryjob.Tryjob) map[*tryjob.Definition]*tryjob.ExecutionState_Execution {
+	if len(failedTryjobs) == 0 {
+		panic(fmt.Errorf("getRetries called with zero failed tryjobs"))
+	}
+
+	failedTryjobsByID := make(map[common.TryjobID]*tryjob.Tryjob, len(failedTryjobs))
+	for _, tj := range failedTryjobs {
+		failedTryjobsByID[tj.ID] = tj
+	}
+
+	updatedExecs := updateAttempts(execState, failedTryjobsByID)
+	if len(updatedExecs) == 0 {
+		return nil
+	}
+
+	if execState.GetRequirement().GetRetryConfig() == nil {
+		updatedFailedTryjobs := make([]*tryjob.Tryjob, 0, len(updatedExecs))
+		for definition, execution := range updatedExecs {
+			if definition.Critical {
+				execState.Status = tryjob.ExecutionState_FAILED
+			}
+			currTryjob := failedTryjobsByID[common.TryjobID(execution.Attempts[len(execution.Attempts)-1].TryjobId)]
+			updatedFailedTryjobs = append(updatedFailedTryjobs, currTryjob)
+		}
+		if execState.Status == tryjob.ExecutionState_FAILED {
+			execState.FailureReason = composeReason(updatedFailedTryjobs)
+		}
+		return nil
+	}
+
+	var totalUsedQuota int32
+	for _, exec := range execState.Executions {
+		totalUsedQuota += exec.GetUsedQuota()
+	}
+
+	requiredRetries := make(map[*tryjob.Definition]*tryjob.ExecutionState_Execution)
+	for definition, execution := range updatedExecs {
+		if !definition.Critical {
+			continue
+		}
+		// The tryjob is critical and failed, it would need to be retried for
+		// the Run to succeed.
+		requiredRetries[definition] = execution
+
+		// There is at least one attempt in the execution, or it would not
+		// have been included in updatedExecs.
+		lastAttempt := execution.Attempts[len(execution.Attempts)-1]
+		tj := failedTryjobsByID[common.TryjobID(lastAttempt.TryjobId)]
+
+		var usedQuota int32
+		switch {
+		case lastAttempt.Reused:
+			// If this run did not trigger the tryjob, do not count its failure
+			// toward retry quota.
+		case tj.Result.IsTimeout:
+			usedQuota = execState.GetRequirement().GetRetryConfig().GetTimeoutWeight()
+		case tj.Status == tryjob.Status_CANCELLED:
+			// For consistency with existing CQD behavior, non-timeout
+			// cancellations are treated as transient failures.
+			//
+			// This behavior is probably a bug in CQD, but it's become the
+			// expectation.
+			//
+			// TODO(crbug.com/1317392): Revisit the handling of explicitly cancelled
+			// tryjobs.
+			usedQuota = execState.GetRequirement().GetRetryConfig().GetTransientFailureWeight()
+		case tj.Status == tryjob.Status_ENDED && tj.Result.Status == tryjob.Result_FAILED_PERMANENTLY:
+			usedQuota = execState.GetRequirement().GetRetryConfig().GetFailureWeight()
+		case tj.Status == tryjob.Status_ENDED && tj.Result.Status == tryjob.Result_FAILED_TRANSIENTLY:
+			usedQuota = execState.GetRequirement().GetRetryConfig().GetTransientFailureWeight()
+		default:
+			panic(fmt.Errorf("getRetries called with non-failing tryjobs"))
+		}
+		execution.UsedQuota += usedQuota
+		totalUsedQuota += usedQuota
+
+		if tj.Result.GetOutput().GetRetry() == recipe.Output_OUTPUT_RETRY_DENIED {
+			logging.Debugf(ctx, "tryjob %d cannot be retried as per recipe output", tj.ID)
+			execState.Status = tryjob.ExecutionState_FAILED
+		}
+		if execution.GetUsedQuota() >= execState.GetRequirement().GetRetryConfig().GetSingleQuota() {
+			logging.Debugf(ctx, "tryjob %d cannot be retried due to insufficient quota", tj.ID)
+			execState.Status = tryjob.ExecutionState_FAILED
+		}
+	}
+	if totalUsedQuota > execState.GetRequirement().GetRetryConfig().GetGlobalQuota() {
+		logging.Debugf(ctx, "tryjobs cannot be retried due to insufficient global quota")
+		execState.Status = tryjob.ExecutionState_FAILED
+	}
+	if execState.Status == tryjob.ExecutionState_FAILED {
+		// List all the known failed tryjobs in the failure reason.
+		execState.FailureReason = composeReason(failedTryjobs)
+		return nil
+	}
+	return requiredRetries
 }
