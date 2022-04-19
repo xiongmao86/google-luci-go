@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9db99b8_34aee3cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-19T04:37:49Z",
+      "side": 1,
+      "message": "good patch! \n\nDo you happen to know the reason of using number like `1\u003c\u003cx`. I don\u0027t see much benefit of using this format for QueryOption. Should we just change to ordinary number that increments by 1?",
+      "revId": "1bf8ee56d06e05a7b329cad19d404ea9c5b1fb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
