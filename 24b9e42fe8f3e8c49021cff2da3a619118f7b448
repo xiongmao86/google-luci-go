@@ -1,0 +1,143 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb267ab9_812f431a",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-19T04:30:20Z",
+      "side": 1,
+      "message": "nit: I\u0027d also add the comment here as well.",
+      "range": {
+        "startLine": 619,
+        "startChar": 54,
+        "endLine": 619,
+        "endChar": 55
+      },
+      "revId": "24b9e42fe8f3e8c49021cff2da3a619118f7b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca9ec0d_fe6b4811",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-19T04:30:20Z",
+      "side": 1,
+      "message": "I don\u0027t think the code does that?",
+      "range": {
+        "startLine": 30,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "24b9e42fe8f3e8c49021cff2da3a619118f7b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9526254f_dc3de947",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-19T04:30:20Z",
+      "side": 1,
+      "message": "This sounds repeating.",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "24b9e42fe8f3e8c49021cff2da3a619118f7b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da2cb53_340b0636",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-19T04:30:20Z",
+      "side": 1,
+      "message": "I\u0027d also check whether gerrit is nil and returns error if so because it\u0027s likely cl from some other backend. Consider using swtich\n\nswitch {\ncase gerrit \u003d\u003d nil:\n  return false, errors.New(\"empty Gerrit detail\").\ncase len(gerrit.GetFiles) \u003d\u003d 0:\n  return true, nil\n}",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "24b9e42fe8f3e8c49021cff2da3a619118f7b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "834e43be_c2a80488",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-19T04:30:20Z",
+      "side": 1,
+      "message": "ah I think we could just compute hostMatch and projectMatch right here?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "24b9e42fe8f3e8c49021cff2da3a619118f7b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ffb242b_a1aaafbd",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-19T04:30:20Z",
+      "side": 1,
+      "message": "\u003e f.pathRE undefined (type compiledLocationFilter has no field or method pathRE)\n\nPlease fix.",
+      "parentUuid": "68341d03_72640309",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "24b9e42fe8f3e8c49021cff2da3a619118f7b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
