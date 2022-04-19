@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "55a90779306f53646797c81f2d2bdb2be7368eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89da069_8d70504b",
+        "filename": "cv/internal/buildbucket/fake/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-19T22:57:29Z",
+      "side": 1,
+      "message": "nit:\nif this is the counterpart of bbfacade, it might be worth mentioning in the comment. \n\nOtherwise it\u0027s not very obvious.",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "55a90779306f53646797c81f2d2bdb2be7368eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
