@@ -236,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b8fb86_36227fb0",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-19T20:59:14Z",
+      "side": 1,
+      "message": "oh crap. sorry for stupid idea. nvm me.",
+      "parentUuid": "f093b86f_129e4b5c",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "24b9e42fe8f3e8c49021cff2da3a619118f7b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ffb242b_a1aaafbd",
