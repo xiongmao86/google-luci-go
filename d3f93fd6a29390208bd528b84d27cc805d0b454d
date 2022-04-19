@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db499616_f23f7812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-19T03:25:24Z",
+      "side": 1,
+      "message": "PTAL. I know reviewing HTML is the most fun activity (even more fun than writing it).\n\nLooks like this by default: https://screenshot.googleplex.com/4hjJwX84EW2gNZb.png\nAfter expanding \"Inactive versions\" and scrolling a bit: https://screenshot.googleplex.com/AQfNM6ay9yUfNcD.png (this list is huge for cr-buildbucket-dev)\n\nOther services have less stuff and it fits on a single screen: https://screenshot.googleplex.com/3nuPXvGusHHSdKm.png\n\nI considered trimming inactive versions to keep only N of them, but then one might be confused why some versions are displayed and some are not. I also think it is important to show 0% versions, since they actually can still receive traffic if targeted directly via \"\u003cversion\u003e-dot-...\" URL syntax. It is a reminder that crap needs cleaning.",
+      "revId": "d3f93fd6a29390208bd528b84d27cc805d0b454d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
