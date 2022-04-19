@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f62b54_640ec8b1",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-19T00:34:10Z",
+      "side": 1,
+      "message": "This proto has a number of enums named with and without prefixes.\n\nExamples with the enum set name in each enum.\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/gerrit/gerrit.proto;l\u003d232-247\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/gerrit/gerrit.proto;l\u003d255-263\n\nExamples w/o\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/gerrit/gerrit.proto;l\u003d466-471\n\nProto compiler adds the enum set name, as a prefix, to each of the enum constant. Hence, adding the enum set name is an unnecessary repeat in names. For example, Notify_NONE is unique enough. There is no reason to name it as Notify_NOTIFY_NONE.\n\nI assume the same for all other languages. Am I missing anything?",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1426,
+        "endChar": 15
+      },
+      "revId": "725a3ab3c799111f8db054e7f8cb2fa33342b2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
