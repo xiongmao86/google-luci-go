@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "404628b0_604c438d",
+        "filename": "milo/frontend/resultui/src/libs/build_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-20T20:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5184c3c0_e2b76a1c",
+      "revId": "821e87385120eca8d96bb7f614358388f5e5f846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de94db8c_2b499403",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-04-20T03:33:54Z",
       "side": 1,
       "message": "!experiments?.includes(\u0027luci.buildbucket.agent.cipd_installation\u0027)",
+      "range": {
+        "startLine": 259,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 77
+      },
+      "revId": "821e87385120eca8d96bb7f614358388f5e5f846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80fe2148_2a859ed2",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-20T20:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de94db8c_2b499403",
       "range": {
         "startLine": 259,
         "startChar": 8,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "784c39ac_aecc3d88",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-20T20:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "679dcf86_1fb16318",
+      "range": {
+        "startLine": 268,
+        "startChar": 10,
+        "endLine": 268,
+        "endChar": 37
+      },
+      "revId": "821e87385120eca8d96bb7f614358388f5e5f846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ea05de1_bce75316",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-04-20T03:33:54Z",
       "side": 1,
       "message": "if (dir) {\nor\nif (dir !\u003d\u003d \u0027\u0027)",
+      "range": {
+        "startLine": 271,
+        "startChar": 6,
+        "endLine": 271,
+        "endChar": 22
+      },
+      "revId": "821e87385120eca8d96bb7f614358388f5e5f846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c002aa81_9472a110",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-20T20:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ea05de1_bce75316",
       "range": {
         "startLine": 271,
         "startChar": 6,
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b30dcb4_714a4bfb",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-20T20:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12b1c655_cd5d1225",
+      "range": {
+        "startLine": 282,
+        "startChar": 10,
+        "endLine": 282,
+        "endChar": 37
+      },
+      "revId": "821e87385120eca8d96bb7f614358388f5e5f846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d92b7f64_6555aac6",
@@ -157,6 +271,30 @@
       "writtenOn": "2022-04-20T03:33:54Z",
       "side": 1,
       "message": "if (dir) {\nor\nif (dir !\u003d\u003d \u0027\u0027)",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 22
+      },
+      "revId": "821e87385120eca8d96bb7f614358388f5e5f846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1518fe_8fa1454f",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-20T20:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d92b7f64_6555aac6",
       "range": {
         "startLine": 285,
         "startChar": 6,
@@ -190,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faaca9c7_1c74a87f",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-20T20:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be54b487_7e560898",
+      "range": {
+        "startLine": 305,
+        "startChar": 16,
+        "endLine": 305,
+        "endChar": 80
+      },
+      "revId": "821e87385120eca8d96bb7f614358388f5e5f846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79b542a0_e5cfa262",
@@ -213,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e35c27_a2132768",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-20T20:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79b542a0_e5cfa262",
+      "range": {
+        "startLine": 310,
+        "startChar": 16,
+        "endLine": 310,
+        "endChar": 79
+      },
+      "revId": "821e87385120eca8d96bb7f614358388f5e5f846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "564476f9_e71b4224",
@@ -226,6 +412,24 @@
       "writtenOn": "2022-04-20T03:33:54Z",
       "side": 1,
       "message": "nit: remove the extra line",
+      "revId": "821e87385120eca8d96bb7f614358388f5e5f846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c2131d_7113243c",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-20T20:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "564476f9_e71b4224",
       "revId": "821e87385120eca8d96bb7f614358388f5e5f846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
