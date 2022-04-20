@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d14246cc_09789ee8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2022-04-20T22:04:19Z",
+      "side": 1,
+      "message": "Groups support doesn\u0027t exist in OWNERS files. It turns out to be quite complicated and there aren\u0027t plans for it anytime soon.",
+      "revId": "99755b15dec5c4b274cbb989a97deab1971759e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
