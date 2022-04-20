@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6815270_e9465317",
+        "filename": "cv/internal/buildbucket/fake/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-20T18:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9b9a93e_8ef5f8b0",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "f06ee6aeccc28edcc23d7dec73d4e9e3fdc31e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4873da82_b1487d2a",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-19T23:11:35Z",
       "side": 1,
       "message": "Is it possible to move this before the if, and do away with line 92? Or is there a reason that I am not seeing for having both declarations?",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 15
+      },
+      "revId": "f06ee6aeccc28edcc23d7dec73d4e9e3fdc31e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ee9149_977c0150",
+        "filename": "cv/internal/buildbucket/fake/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-20T18:12:39Z",
+      "side": 1,
+      "message": "I did this because I think it is considered as best practice to minimize the scope of a variable. The code will work fine if I move the variable declaration before if. However, it also implies this `err` variable will live throughout the entire `SearchBuilds` function. See https://refactoring.com/catalog/reduceScopeOfVariable.html for rationale.\n\nIn fact, error doesn\u0027t seem to be very readable here. I\u0027ve refactored a bit. PTAL",
+      "parentUuid": "4873da82_b1487d2a",
       "range": {
         "startLine": 78,
         "startChar": 2,
