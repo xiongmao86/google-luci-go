@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f78043_0366c17d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-20T13:40:25Z",
+      "side": 1,
+      "message": "this is ready now.",
+      "parentUuid": "e1de658c_87b2b62b",
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a16a853a_3b0c3dd0",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-04-20T09:09:28Z",
       "side": 1,
       "message": "nit: this ARRAY(SELECT ... ) should be able to go? (just the struct is needed?)",
+      "range": {
+        "startLine": 556,
+        "startChar": 2,
+        "endLine": 556,
+        "endChar": 15
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb9b7d3_2c3dfb3c",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-20T13:40:25Z",
+      "side": 1,
+      "message": "spanner doesn\u0027t support returning a struct as a column. Returning an array of structs is acceptable however.\nHence the hack is needed here.",
+      "parentUuid": "a16a853a_3b0c3dd0",
       "range": {
         "startLine": 556,
         "startChar": 2,
