@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e88534_adb07021",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-20T03:07:54Z",
+      "side": 1,
+      "message": "Hey Matthew \u0026 Patrick,\nI haven\u0027t cleaned up the CL or added any unit tests yet, but I would appreciate your suggestions on the overall approach before I move forward.",
+      "revId": "9d4e0a446881896000e751d8c8471b73ea751ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
