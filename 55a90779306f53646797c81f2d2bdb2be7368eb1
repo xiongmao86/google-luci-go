@@ -39,6 +39,30 @@
       },
       "revId": "55a90779306f53646797c81f2d2bdb2be7368eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3119df3_2f4bcf6d",
+        "filename": "cv/internal/buildbucket/fake/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-20T17:27:41Z",
+      "side": 1,
+      "message": "Not really. the fake doesn\u0027t work at the facade level but rather a fake bb server and its client. I\u0027ve updated the comment to make it clear.",
+      "parentUuid": "b89da069_8d70504b",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "55a90779306f53646797c81f2d2bdb2be7368eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
