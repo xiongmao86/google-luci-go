@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ccc7fa6_83f97ff1",
+        "filename": "OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-20T17:47:41Z",
+      "side": 1,
+      "message": "estaab and maruel probably should also be dropped, too; practically speaking they\u0027re likely going to end up forwarding reviews to one of the others anyway 😋",
+      "revId": "44ad1d857975119daef4840235cab37c1a418c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
