@@ -118,6 +118,30 @@
       },
       "revId": "725a3ab3c799111f8db054e7f8cb2fa33342b2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9646a2b0_3d77c922",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-20T00:20:55Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "406301c4_f360c043",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1426,
+        "endChar": 15
+      },
+      "revId": "725a3ab3c799111f8db054e7f8cb2fa33342b2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
