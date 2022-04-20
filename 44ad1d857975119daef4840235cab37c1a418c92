@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4125fa25_7bc7b439",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-20T18:04:32Z",
+      "side": 1,
+      "message": "Inferring from https://docs.google.com/document/d/1a60sW5fy8r14KOkuTIh89yOXWVGQFIiHUncSW14_Dco/preview\n\nI guess the answer is NO for the current OWNERS file.",
+      "parentUuid": "cb533c4f_065c52f8",
+      "revId": "44ad1d857975119daef4840235cab37c1a418c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ccc7fa6_83f97ff1",
