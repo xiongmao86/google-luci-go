@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13457054_aed123c1",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-20T01:06:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "384a5d51_8284e2fb",
+      "revId": "a61de39a000db7f0a8e15a86603caaf7d4443b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7100bce2_a77012c1",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bddd2bec_755d7fb0",
+        "filename": "examples/reactjs/no_state_management/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-20T01:06:21Z",
+      "side": 1,
+      "message": "Yes there is, we can run `eslint --fix`, it would fix everything but would at least format the documents correctly.",
+      "parentUuid": "7100bce2_a77012c1",
+      "revId": "a61de39a000db7f0a8e15a86603caaf7d4443b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "675e2538_a01d04ec",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-04-15T19:06:18Z",
       "side": 1,
       "message": "Would be nice to add a component-level .css file and show how to use it here.",
+      "revId": "a61de39a000db7f0a8e15a86603caaf7d4443b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71450b18_6b4dedb4",
+        "filename": "examples/reactjs/no_state_management/src/components/example/example.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-20T01:06:21Z",
+      "side": 1,
+      "message": "Good idea will add that.",
+      "parentUuid": "675e2538_a01d04ec",
       "revId": "a61de39a000db7f0a8e15a86603caaf7d4443b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
