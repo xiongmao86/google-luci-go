@@ -26,6 +26,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/proto/mask"
 	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/resultdb/internal/invocations"
@@ -174,7 +175,7 @@ func TestQueryTestVariants(t *testing.T) {
 			})
 
 			So(tvs[0].Results, ShouldResembleProto, []*pb.TestResultBundle{
-				&pb.TestResultBundle{
+				{
 					Result: &pb.TestResult{
 						Name:        "invocations/inv1/tests/T4/results/0",
 						ResultId:    "0",
@@ -207,6 +208,74 @@ func TestQueryTestVariants(t *testing.T) {
 				"50/T9/e3b0c44298fc1c14",
 			})
 			So(len(tvs[0].Results), ShouldEqual, 2)
+		})
+
+		Convey(`Field mask works`, func() {
+			Convey(`with non-expected test variants`, func() {
+				q.Mask = mask.MustFromReadMask(
+					&pb.TestVariant{},
+					"results.*.result.name",
+
+					// Result fields that are included in the parent test variant will not
+					// be populated even when specified.
+					"results.*.result.test_id",
+					"results.*.result.variant_hash",
+					"results.*.result.variant",
+					"results.*.result.test_metadata",
+				)
+				tvs, _ := mustFetch(q)
+				So(tvs[0], ShouldResembleProto, &pb.TestVariant{
+					// Fields that are used to construct the page token are included even
+					// when not specified.
+					TestId:      "T4",
+					VariantHash: "c467ccce5a16dc72",
+					Status:      pb.TestVariantStatus_UNEXPECTED,
+
+					Results: []*pb.TestResultBundle{
+						{
+							Result: &pb.TestResult{
+								Name: "invocations/inv1/tests/T4/results/0",
+							},
+						},
+					},
+				})
+			})
+
+			Convey(`with expected test variants`, func() {
+				q.PageToken = pagination.Token("EXPECTED", "", "")
+				q.Mask = mask.MustFromReadMask(
+					&pb.TestVariant{},
+					"results.*.result.name",
+
+					// Result fields that are included in the parent test variant will not
+					// be populated even when specified.
+					"results.*.result.test_id",
+					"results.*.result.variant_hash",
+					"results.*.result.variant",
+					"results.*.result.test_metadata",
+				)
+				tvs, _ := mustFetch(q)
+				So(tvs[0], ShouldResembleProto, &pb.TestVariant{
+					// Fields that are used to construct the page token are included even
+					// when not specified.
+					TestId:      "T3",
+					VariantHash: "e3b0c44298fc1c14",
+					Status:      pb.TestVariantStatus_EXPECTED,
+
+					Results: []*pb.TestResultBundle{
+						{
+							Result: &pb.TestResult{
+								Name: "invocations/inv1/tests/T3/results/0",
+							},
+						},
+						{
+							Result: &pb.TestResult{
+								Name: "invocations/inv1/tests/T3/results/1",
+							},
+						},
+					},
+				})
+			})
 		})
 
 		Convey(`paging works`, func() {
