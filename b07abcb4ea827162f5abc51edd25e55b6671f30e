@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fe0888c_5099296e",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-20T00:20:41Z",
+      "side": 1,
+      "message": "nit: \n  1. add an empty line above\n  2. `Deprecated: use ....` . See: https://stackoverflow.com/a/36360323",
+      "revId": "b07abcb4ea827162f5abc51edd25e55b6671f30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
