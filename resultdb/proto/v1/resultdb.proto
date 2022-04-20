@@ -452,7 +452,7 @@ message GetTestResultHistoryResponse {
 }
 
 // A request message for QueryTestVariants RPC.
-// Next id: 7.
+// Next id: 8.
 message QueryTestVariantsRequest {
   // Retrieve test variants included in these invocations, directly or indirectly
   // (via Invocation.included_invocations).
@@ -477,6 +477,12 @@ message QueryTestVariantsRequest {
   // When paginating, all other parameters provided to `QueryTestVariants` MUST
   // match the call that provided the page token.
   string page_token = 5;
+
+  // Fields to include in the response.
+  // If not set, the default mask is used where all field are included.
+  // Test result fields that are included in the parent test variants (e.g.
+  // test_id, variant_hash, variant, test_metadata) will never be included.
+  google.protobuf.FieldMask read_mask = 7;
 }
 
 // A response message for QueryTestVariants RPC.

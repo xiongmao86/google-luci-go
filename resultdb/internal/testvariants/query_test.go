@@ -174,7 +174,7 @@ func TestQueryTestVariants(t *testing.T) {
 			})
 
 			So(tvs[0].Results, ShouldResembleProto, []*pb.TestResultBundle{
-				&pb.TestResultBundle{
+				{
 					Result: &pb.TestResult{
 						Name:        "invocations/inv1/tests/T4/results/0",
 						ResultId:    "0",
