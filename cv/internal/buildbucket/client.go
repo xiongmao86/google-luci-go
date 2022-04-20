@@ -20,7 +20,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	bbpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 )
@@ -31,13 +31,14 @@ import (
 // https://pkg.go.dev/go.chromium.org/luci/buildbucket/proto#BuildsClient
 type Client interface {
 	// GetBuild gets a build.
-	GetBuild(ctx context.Context, in *bbpb.GetBuildRequest, opts ...grpc.CallOption) (*bbpb.Build, error)
+	GetBuild(ctx context.Context, in *buildbucketpb.GetBuildRequest, opts ...grpc.CallOption) (*buildbucketpb.Build, error)
 	// SearchBuilds searches for builds.
-	SearchBuilds(ctx context.Context, in *bbpb.SearchBuildsRequest, opts ...grpc.CallOption) (*bbpb.SearchBuildsResponse, error)
+	SearchBuilds(ctx context.Context, in *buildbucketpb.SearchBuildsRequest, opts ...grpc.CallOption) (*buildbucketpb.SearchBuildsResponse, error)
+
 	// ScheduleBuild schedules a new build.
-	ScheduleBuild(ctx context.Context, in *bbpb.ScheduleBuildRequest, opts ...grpc.CallOption) (*bbpb.Build, error)
+	ScheduleBuild(ctx context.Context, in *buildbucketpb.ScheduleBuildRequest, opts ...grpc.CallOption) (*buildbucketpb.Build, error)
 	// CancelBuild cancels a build.
-	CancelBuild(ctx context.Context, in *bbpb.CancelBuildRequest, opts ...grpc.CallOption) (*bbpb.Build, error)
+	CancelBuild(ctx context.Context, in *buildbucketpb.CancelBuildRequest, opts ...grpc.CallOption) (*buildbucketpb.Build, error)
 }
 
 // ClientFactory creates Client tied to Buildbucket host and LUCI project.
@@ -47,17 +48,17 @@ type ClientFactory interface {
 
 // NewClientFactory returns Factory for use in production.
 func NewClientFactory() ClientFactory {
-	return prpcClientFactory{}
+	return prodFactory{}
 }
 
-type prpcClientFactory struct{}
+type prodFactory struct{}
 
-func (prpcClientFactory) MakeClient(ctx context.Context, host, luciProject string) (Client, error) {
+func (prodFactory) MakeClient(ctx context.Context, host, luciProject string) (Client, error) {
 	rt, err := auth.GetRPCTransport(ctx, auth.AsProject, auth.WithProject(luciProject))
 	if err != nil {
 		return nil, err
 	}
-	return bbpb.NewBuildsPRPCClient(&prpc.Client{
+	return buildbucketpb.NewBuildsPRPCClient(&prpc.Client{
 		C:    &http.Client{Transport: rt},
 		Host: host,
 	}), nil

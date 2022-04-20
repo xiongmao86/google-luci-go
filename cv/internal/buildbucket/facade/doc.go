@@ -12,6 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package bbfacade provides a facade for CV Tryjob support, hiding
-// Buildbucket-specifc implementation details.
+// Package bbfacade contains Buildbucket-specific implementation details of
+// CV Tryjob support.
 package bbfacade

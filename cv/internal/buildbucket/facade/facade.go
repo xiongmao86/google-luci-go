@@ -34,8 +34,7 @@ import (
 	"go.chromium.org/luci/cv/internal/tryjob"
 )
 
-// Facade provides APIs that LUCI CV can use to interact with buildbucket
-// tryjobs.
+// Facade provides APIs for tryjob functionalities in LUCI CV to consume.
 type Facade struct {
 	ClientFactory buildbucket.ClientFactory
 }
