@@ -318,6 +318,49 @@ func TestCheckRunCLs(t *testing.T) {
 					res := mustFailWith(cl, untrustedDeps)
 					So(res.Failure(cl), ShouldContainSubstring, dep1.ExternalID.MustURL())
 					So(res.Failure(cl), ShouldContainSubstring, dep2.ExternalID.MustURL())
+					// if the deps have no submit requirements, the rejection message
+					// shouldn't contain a warning for suspicious CLs.
+					So(res.Failure(cl), ShouldNotContainSubstring, untrustedDepsSomeSuspicious)
+					So(res.Failure(cl), ShouldNotContainSubstring, untrustedDepsAllSuspicious)
+
+					Convey("but dep1 satisfies all the SubmissionRequirements", func() {
+						ci := dep1.Snapshot.Kind.(*changelist.Snapshot_Gerrit).Gerrit.Info
+						ci.SubmitRequirements = []*gerritpb.SubmitRequirementResultInfo{
+							{Status: gerritpb.SubmitRequirementResultInfo_NOT_APPLICABLE},
+							{Status: gerritpb.SubmitRequirementResultInfo_SATISFIED},
+						}
+						So(datastore.Put(ctx, dep1), ShouldBeNil)
+						mustFailWith(cl, untrustedDeps)
+						mustFailWith(cl, untrustedDepsSomeSuspicious)
+					})
+
+					Convey("but both dep1 and dep2 satisfy all the SubmissionRequirements", func() {
+						for _, d := range []*changelist.CL{dep1, dep2} {
+							ci := d.Snapshot.Kind.(*changelist.Snapshot_Gerrit).Gerrit.Info
+							ci.SubmitRequirements = []*gerritpb.SubmitRequirementResultInfo{
+								{Status: gerritpb.SubmitRequirementResultInfo_NOT_APPLICABLE},
+								{Status: gerritpb.SubmitRequirementResultInfo_SATISFIED},
+							}
+						}
+						So(datastore.Put(ctx, dep1), ShouldBeNil)
+						So(datastore.Put(ctx, dep2), ShouldBeNil)
+						mustFailWith(cl, untrustedDeps)
+						mustFailWith(cl, untrustedDepsAllSuspicious)
+					})
+
+					Convey("dep1 and dep2 have unsatisfied requirements", func() {
+						ci := dep1.Snapshot.Kind.(*changelist.Snapshot_Gerrit).Gerrit.Info
+						ci.SubmitRequirements = []*gerritpb.SubmitRequirementResultInfo{
+							{Status: gerritpb.SubmitRequirementResultInfo_UNSATISFIED},
+							{Status: gerritpb.SubmitRequirementResultInfo_SATISFIED},
+						}
+						So(datastore.Put(ctx, dep1), ShouldBeNil)
+						res := mustFailWith(cl, untrustedDeps)
+
+						// The rejection message shouldn't contain warnings for suspicious CLs.
+						So(res.Failure(cl), ShouldNotContainSubstring, untrustedDepsSomeSuspicious)
+						So(res.Failure(cl), ShouldNotContainSubstring, untrustedDepsAllSuspicious)
+					})
 				})
 				Convey("trusted because it's apart of the Run", func() {
 					cls = append(cls, dep1, dep2)
