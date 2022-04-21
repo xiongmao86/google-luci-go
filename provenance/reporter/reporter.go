@@ -105,6 +105,7 @@ func (r *Report) ReportGitCheckout(ctx context.Context, repo, commit, ref string
 	}
 }
 
+// TODO: Use go struct when a new parameter is added.
 // ReportStage reports task stage via provenance local server.
 //
 // It returns a success status and annotated error. Status is to indicate user
