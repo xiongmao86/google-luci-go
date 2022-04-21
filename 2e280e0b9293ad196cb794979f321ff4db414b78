@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30896d3b_f1dd0e76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-04-21T23:14:17Z",
+      "side": 1,
+      "message": "This is an attempt to integrate https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3539406 into mainline vpython so that we can always bootstrap the interpreter.",
+      "revId": "2e280e0b9293ad196cb794979f321ff4db414b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
