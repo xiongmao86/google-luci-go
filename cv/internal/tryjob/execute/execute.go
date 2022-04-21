@@ -247,7 +247,7 @@ func computeRetries(ctx context.Context, execState *tryjob.ExecutionState, faile
 			logging.Debugf(ctx, "tryjob %d cannot be retried as per recipe output", tj.ID)
 			execState.Status = tryjob.ExecutionState_FAILED
 		}
-		if execution.GetUsedQuota() >= execState.GetRequirement().GetRetryConfig().GetSingleQuota() {
+		if execution.GetUsedQuota() > execState.GetRequirement().GetRetryConfig().GetSingleQuota() {
 			logging.Debugf(ctx, "tryjob %d cannot be retried due to insufficient quota", tj.ID)
 			execState.Status = tryjob.ExecutionState_FAILED
 		}
