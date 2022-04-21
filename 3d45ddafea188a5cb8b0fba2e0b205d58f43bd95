@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dce1efe_b8876a11",
+        "filename": "examples/reactjs/no_state_management/App.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-21T01:46:56Z",
+      "side": 1,
+      "message": "I agree, I also don\u0027t use this one but there was a validation on cl creation that required this to be the exact license header (was also required for CSS files), is that ignorable?",
+      "parentUuid": "c72bc5e0_6a93d551",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74da2faf_d5727714",
         "filename": "examples/reactjs/no_state_management/App.tsx",
         "patchSetId": 4
@@ -71,6 +95,30 @@
       "writtenOn": "2022-04-21T00:52:02Z",
       "side": 1,
       "message": "Most Google JS/TS apps I\u0027ve seen use two spaces per indent rather than 4. \n\nIs ESLint enforcing the Google TS style guide here? I\u0027d be curious why it prefers 4 spaces per indent here when our (mostly similar) ESLint config for Monorail preferred 2 spaces per indent. \n\nExample: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/react/issue-wizard/CustomQuestions/CustomQuestionInput.tsx;l\u003d24",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 4
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf8c333_12bb6c3c",
+        "filename": "examples/reactjs/no_state_management/App.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-21T01:46:56Z",
+      "side": 1,
+      "message": "That\u0027s good to know, I will modify my eslint to do that, I am actually using `@typescript-eslint/indent` not sure why google\u0027s rules are not being applied for this, will look into it.",
+      "parentUuid": "74da2faf_d5727714",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -127,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b65f8d_aeb33321",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-21T01:46:56Z",
+      "side": 1,
+      "message": "Sure, I will explain exactly what is meant by that note.",
+      "parentUuid": "6ac7da47_bcd2424c",
+      "range": {
+        "startLine": 4,
+        "startChar": 72,
+        "endLine": 4,
+        "endChar": 145
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fa2eebbd_e7a2e827",
@@ -169,6 +241,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60256701_1b4d2967",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-21T01:46:56Z",
+      "side": 1,
+      "message": "Yeah makes sense, I will add more detail here.",
+      "parentUuid": "3d0ed668_f64a146e",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03843366_654554fc",
         "filename": "examples/reactjs/no_state_management/cypress.json",
         "patchSetId": 4
@@ -180,6 +270,24 @@
       "writtenOn": "2022-04-21T00:52:02Z",
       "side": 1,
       "message": "Where does port 8800 come from?",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf43abe_75eecdfc",
+        "filename": "examples/reactjs/no_state_management/cypress.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-21T01:46:56Z",
+      "side": 1,
+      "message": "That probably should have been customizable, copy paste error 😞, will remove it 😊",
+      "parentUuid": "03843366_654554fc",
       "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -220,6 +328,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f54454a_c166822e",
+        "filename": "examples/reactjs/no_state_management/src/components/example/example.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-21T01:46:56Z",
+      "side": 1,
+      "message": "yup I agree, will remove that as well, was added with copy pasting as well.",
+      "parentUuid": "ac977a1d_b981a6e4",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "895cdb8f_d8f511d0",
         "filename": "examples/reactjs/no_state_management/src/components/example/example.tsx",
         "patchSetId": 4
@@ -231,6 +357,30 @@
       "writtenOn": "2022-04-21T00:52:02Z",
       "side": 1,
       "message": "Nit: Why is this single quotes but the className is double quotes?",
+      "range": {
+        "startLine": 27,
+        "startChar": 42,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1be1b3_43ceea1f",
+        "filename": "examples/reactjs/no_state_management/src/components/example/example.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-21T01:46:56Z",
+      "side": 1,
+      "message": "That should have been caught by the linter, as it expects double quotes always for React JSX elements.",
+      "parentUuid": "895cdb8f_d8f511d0",
       "range": {
         "startLine": 27,
         "startChar": 42,
