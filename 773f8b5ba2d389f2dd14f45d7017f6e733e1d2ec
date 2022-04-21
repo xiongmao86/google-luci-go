@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1b1035_e6a702f3",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-21T19:23:57Z",
+      "side": 1,
+      "message": "Done。\n\nUsing `\u003ctr\u003e\u003ctd\u003e\u003cbr/\u003e\u003c/td\u003e\u003c/tr\u003e`. if using `\u003ctr\u003e\u003ctd\u003e\u003c/td\u003e\u003c/tr\u003e`, the empty row height is too narrow.",
+      "parentUuid": "3ab51239_b633d99b",
+      "range": {
+        "startLine": 271,
+        "startChar": 40,
+        "endLine": 271,
+        "endChar": 45
+      },
+      "revId": "773f8b5ba2d389f2dd14f45d7017f6e733e1d2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9247ea7_18000f4e",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20d804e_76d4afb0",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-21T19:23:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9247ea7_18000f4e",
+      "range": {
+        "startLine": 294,
+        "startChar": 6,
+        "endLine": 294,
+        "endChar": 35
+      },
+      "revId": "773f8b5ba2d389f2dd14f45d7017f6e733e1d2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6053be10_19d2bdea",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-04-21T06:39:42Z",
       "side": 1,
       "message": "nit: can we remove `thead/tbody tr` and combine the two rows into one?\nwhy do we need to specify them?",
+      "range": {
+        "startLine": 781,
+        "startChar": 24,
+        "endLine": 781,
+        "endChar": 32
+      },
+      "revId": "773f8b5ba2d389f2dd14f45d7017f6e733e1d2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "437fb74f_db9ebc4d",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-21T19:23:57Z",
+      "side": 1,
+      "message": "combined.",
+      "parentUuid": "6053be10_19d2bdea",
       "range": {
         "startLine": 781,
         "startChar": 24,
