@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d808146_8904d4be",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-21T00:21:43Z",
+      "side": 1,
+      "message": "(Not sure we need to action this right now, just to be aware of. Since I have seen us hit 10, maybe a limit of 20 would be better?)",
+      "parentUuid": "3cc9c8c6_686eb761",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d70b8af_43798758",
