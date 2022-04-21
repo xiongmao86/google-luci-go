@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d6bae5_f4e11a79",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-21T02:34:12Z",
+      "side": 1,
+      "message": "I plan to make this a param from the request (in a following CL). \nThen the caller can pick a suitable combination of the result limit, page size, and field mask to avoid OOM issues.\nI\u0027ve discussed this with chan and she think this approach is OK.",
+      "parentUuid": "7d808146_8904d4be",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d70b8af_43798758",
@@ -123,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eba8bcd_2d1efeab",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-21T02:34:12Z",
+      "side": 1,
+      "message": "changed to return tvResult here so it\u0027s clearer.",
+      "parentUuid": "0d70b8af_43798758",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 185
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78ac12de_6bacbd22",
@@ -136,6 +184,30 @@
       "writtenOn": "2022-04-21T00:14:22Z",
       "side": 1,
       "message": "Shouldn\u0027t trimming of current happen here too?",
+      "range": {
+        "startLine": 367,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 28
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97bd55c_1491ee2f",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-21T02:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78ac12de_6bacbd22",
       "range": {
         "startLine": 367,
         "startChar": 2,
@@ -217,6 +289,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "458ae029_8c766b9a",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-21T02:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f486fe53_ca38a9b0",
+      "range": {
+        "startLine": 556,
+        "startChar": 2,
+        "endLine": 556,
+        "endChar": 15
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93f60da2_6d95c9e9",
@@ -240,6 +336,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d64572_60652584",
+        "filename": "resultdb/internal/testvariants/query_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-21T02:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93f60da2_6d95c9e9",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 52
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85a1ea92_4be2899c",
@@ -253,6 +373,30 @@
       "writtenOn": "2022-04-21T00:20:18Z",
       "side": 1,
       "message": "Maybe you can re-write the test to assert all of the test variants are returned and the masking happens correctly, given the bug with masking the last test variant.\n\n(E.g. in a loop, copy the fields you expect over to a new proto and assert the new proto is equal to the returned proto.)",
+      "range": {
+        "startLine": 258,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 52
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b4f704_194db214",
+        "filename": "resultdb/internal/testvariants/query_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-21T02:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85a1ea92_4be2899c",
       "range": {
         "startLine": 258,
         "startChar": 4,
