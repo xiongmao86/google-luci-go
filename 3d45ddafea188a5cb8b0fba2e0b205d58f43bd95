@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fb1130f_944fa0d2",
+        "filename": "examples/reactjs/no_state_management/App.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-21T18:11:31Z",
+      "side": 1,
+      "message": "Oh, that\u0027s strange - I\u0027ve not encountered issues with our existing LICENSE header for Monorail JS/TS files - maybe try pasting the LICENSE headers from Monorail and see if they pass presubmit?",
+      "parentUuid": "0dce1efe_b8876a11",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74da2faf_d5727714",
         "filename": "examples/reactjs/no_state_management/App.tsx",
         "patchSetId": 4
