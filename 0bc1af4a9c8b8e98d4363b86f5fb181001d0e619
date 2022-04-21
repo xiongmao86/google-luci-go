@@ -16,6 +16,24 @@
       "message": "Return early here or update line 382 to \"return tvs, nextPageToken, err\" as I believe it currently returns no error even if an error occurs.",
       "revId": "0bc1af4a9c8b8e98d4363b86f5fb181001d0e619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd24a2e_edb44656",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-21T05:16:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f7ee300_f0955be9",
+      "revId": "0bc1af4a9c8b8e98d4363b86f5fb181001d0e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
