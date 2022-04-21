@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9275b215_07dc3e6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-21T00:52:02Z",
+      "side": 1,
+      "message": "Nice! Generally excited to see this - thanks for doing this - this will be very useful to people in Chops creating new frontends. This doesn\u0027t block this CL, but I have some suggestions for things I\u0027d like to see: \n\n- Once this lands, it would be great to link to this in http://go/chops-frontend somehow - feel free to use your judgement on how to grow these docs\n- Eventually, it\u0027d be great to see this included alongside existing samples of new Go apps you can create in Chops. ie: I\u0027d love for it to be possible for someone who needs to make a new frontend to just check out a scaffold including the entire recommended Chops tech stack. \n- Overall, I\u0027d love to see these sample apps become a community project where people from different teams use them and contribute changes as appropriate. ",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bcd2794_d91396e1",
+        "filename": "examples/reactjs/no_state_management/.eslintrc.cjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-21T00:52:02Z",
+      "side": 1,
+      "message": "Optional suggestion: We added jsx-a11y to our eslint for Monorail, might be nice to do that here as well so everyone has it installed by default: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/.eslintrc.json;l\u003d10",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72bc5e0_6a93d551",
+        "filename": "examples/reactjs/no_state_management/App.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-21T00:52:02Z",
+      "side": 1,
+      "message": "Probably not a super big deal, but one thing to consider - in Monorail\u0027s codebase and other frontends I\u0027ve worked on in Chops, we use a different license header format: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/prpc.js;l\u003d1 \n\nNot sure if one is preferred over the others. \"LUCI Authors\" might be awkward for some use cases given that eg. Monorail is not part of LUCI.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74da2faf_d5727714",
+        "filename": "examples/reactjs/no_state_management/App.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-21T00:52:02Z",
+      "side": 1,
+      "message": "Most Google JS/TS apps I\u0027ve seen use two spaces per indent rather than 4. \n\nIs ESLint enforcing the Google TS style guide here? I\u0027d be curious why it prefers 4 spaces per indent here when our (mostly similar) ESLint config for Monorail preferred 2 spaces per indent. \n\nExample: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/react/issue-wizard/CustomQuestions/CustomQuestionInput.tsx;l\u003d24",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 4
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac7da47_bcd2424c",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-21T00:52:02Z",
+      "side": 1,
+      "message": "I feel like it might make sense to elaborate just a tiny bit more here. \n\nSome things to consider: People in Chops might not always be familiar with state management options like Redux or MobX, and, even if you don\u0027t use either of those, React Hooks (or plain events/props passing) can be a form of state management.",
+      "range": {
+        "startLine": 4,
+        "startChar": 72,
+        "endLine": 4,
+        "endChar": 145
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3613912f_670002d3",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-21T00:52:02Z",
+      "side": 1,
+      "message": "Nit: Remove trailing space",
+      "range": {
+        "startLine": 4,
+        "startChar": 144,
+        "endLine": 4,
+        "endChar": 145
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2eebbd_e7a2e827",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-21T00:52:02Z",
+      "side": 1,
+      "message": "No need to do anything yet - but a lot of projects besides LUCI ones seem to be spinning up new frontends recently - long-term, it would be great to upstream at least some subset of frontend recommendations for all of Chops GoB rather than just LUCI.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 106
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0ed668_f64a146e",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-21T00:52:02Z",
+      "side": 1,
+      "message": "Even though someone can click into the Luci test recommendations link, I think it would still be helpful to have a very brief overview in this README of what the choices included in this specific sample are. \n\nFor example, this sample seems to use Jest and Cypress for testing and makes several somewhat opinionated choices on how to configure the linter.",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03843366_654554fc",
+        "filename": "examples/reactjs/no_state_management/cypress.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-21T00:52:02Z",
+      "side": 1,
+      "message": "Where does port 8800 come from?",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd690ecf_27b03ff4",
+        "filename": "examples/reactjs/no_state_management/package.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-21T00:52:02Z",
+      "side": 1,
+      "message": "Nit: trailing whitespace",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac977a1d_b981a6e4",
+        "filename": "examples/reactjs/no_state_management/src/components/example/example.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-21T00:52:02Z",
+      "side": 1,
+      "message": "Is this lint disable necessary? I\u0027m pretty hesitant about including lint overrides in sample code - it\u0027s not a practice we want to broadly encourage and any sample code created will probably be broadly copied and pasted. \n\nI want to avoid establishing patterns like every tsx test in Chops having lint overrides in it if we can help it.",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895cdb8f_d8f511d0",
+        "filename": "examples/reactjs/no_state_management/src/components/example/example.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-21T00:52:02Z",
+      "side": 1,
+      "message": "Nit: Why is this single quotes but the className is double quotes?",
+      "range": {
+        "startLine": 27,
+        "startChar": 42,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
