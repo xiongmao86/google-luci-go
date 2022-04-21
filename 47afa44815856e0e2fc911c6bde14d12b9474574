@@ -191,6 +191,52 @@
       },
       "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f60da2_6d95c9e9",
+        "filename": "resultdb/internal/testvariants/query_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-21T00:20:18Z",
+      "side": 1,
+      "message": "As below.",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 52
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a1ea92_4be2899c",
+        "filename": "resultdb/internal/testvariants/query_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-21T00:20:18Z",
+      "side": 1,
+      "message": "Maybe you can re-write the test to assert all of the test variants are returned and the masking happens correctly, given the bug with masking the last test variant.\n\n(E.g. in a loop, copy the fields you expect over to a new proto and assert the new proto is equal to the returned proto.)",
+      "range": {
+        "startLine": 258,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 52
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
