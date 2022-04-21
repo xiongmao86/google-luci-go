@@ -41,7 +41,12 @@ const (
 	ownerNotDryRunner    = "CV cannot trigger the Run for %q because %q is not a dry-runner."
 	notOwnerNotCommitter = "CV cannot trigger the Run for %q because %q is neither the CL owner nor a committer."
 	noLGTM               = "This CL needs to be approved first to trigger a Run."
-	untrustedDeps        = "" +
+	suspiciousNoLGTM     = noLGTM +
+		"That said, the CL appears to satisfy all the submit requirements, " +
+		"even though Gerrit reports that the CL is not submittable. " +
+		"It's possible that your project and/or CV could be misconfigured. " +
+		"Please contact your project's infra team."
+	untrustedDeps = "" +
 		"CV cannot trigger the Run because of the following dependencies. " +
 		"They must be approved because their owners are not committers. " +
 		"Alternatively, you can ask the owner of this CL to trigger a dry-run."
@@ -64,11 +69,12 @@ type runCreateChecker struct {
 	commGroups              []string // committer groups
 	dryGroups               []string // dry-runner groups
 
-	owner         identity.Identity // the CL owner
-	triggerer     identity.Identity // the Run triggerer
-	isApproved    bool              // if the CL has been approved (LGTMed) in Gerrit
-	depsToExamine common.CLIDs      // deps that are possibly untrusted.
-	trustedDeps   common.CLIDsSet   // deps that have been proven to be trustable.
+	owner                    identity.Identity // the CL owner
+	triggerer                identity.Identity // the Run triggerer
+	isApproved               bool              // if the CL has been approved (LGTMed) in Gerrit
+	isSuspiciouslyUnapproved bool              // true if isApproved == false w/ all submit reqs met
+	depsToExamine            common.CLIDs      // deps that are possibly untrusted.
+	trustedDeps              common.CLIDsSet   // deps that have been proven to be trustable.
 }
 
 func (ck runCreateChecker) canTrustDeps(ctx context.Context) (evalResult, error) {
@@ -178,8 +184,12 @@ func (ck runCreateChecker) canCreateFullRun(ctx context.Context) (evalResult, er
 		return no, err
 	}
 	if isCommitter {
-		if ck.isApproved {
+		switch {
+		case ck.isApproved:
 			return yes, nil
+		case ck.isSuspiciouslyUnapproved:
+			reportSuspiciouslyUnapproved(ctx, ck.cl, false)
+			return noWithReason(suspiciousNoLGTM), nil
 		}
 		return noWithReason(noLGTM), nil
 	}
@@ -204,6 +214,10 @@ func (ck runCreateChecker) canCreateFullRun(ctx context.Context) (evalResult, er
 		return noWithReason(fmt.Sprintf(ownerNotCommitter, ck.triggerer, ck.triggerer)), nil
 	}
 	if !ck.isApproved {
+		if ck.isSuspiciouslyUnapproved {
+			reportSuspiciouslyUnapproved(ctx, ck.cl, false)
+			return noWithReason(suspiciousNoLGTM), nil
+		}
 		return noWithReason(noLGTM), nil
 	}
 	return yes, nil
@@ -256,6 +270,10 @@ func (ck runCreateChecker) canCreateDryRun(ctx context.Context) (evalResult, err
 			return noWithReason(fmt.Sprintf(ownerNotDryRunner, ck.triggerer, ck.triggerer)), nil
 		}
 		if !ck.isApproved {
+			if ck.isSuspiciouslyUnapproved {
+				reportSuspiciouslyUnapproved(ctx, ck.cl, false)
+				return noWithReason(suspiciousNoLGTM), nil
+			}
 			return noWithReason(noLGTM), nil
 		}
 		return ck.canTrustDeps(ctx)
@@ -350,6 +368,10 @@ func evaluateCLs(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger
 			isApproved:    isApproved,
 			depsToExamine: depsToExamine,
 			trustedDeps:   trustedDeps,
+
+			isSuspiciouslyUnapproved: !isApproved &&
+				len(cl.Snapshot.GetGerrit().GetInfo().GetSubmitRequirements()) > 0 &&
+				checkSubmitRequirements(ctx, cl.Snapshot),
 		}
 	}
 	return cks, nil
