@@ -132,7 +132,7 @@ func (ck runCreateChecker) canTrustDeps(ctx context.Context) (evalResult, error)
 		if len(d.Snapshot.GetGerrit().GetInfo().GetSubmitRequirements()) > 0 {
 			if checkSubmitRequirements(ctx, d.Snapshot) {
 				reportSuspiciouslyUnapproved(ctx, d, true)
-				shouldHaveBeenTrusted = append(shouldHaveBeenTrusted, d)
+				//shouldHaveBeenTrusted = append(shouldHaveBeenTrusted, d)
 			}
 		}
 		untrusted = append(untrusted, d)
@@ -189,7 +189,7 @@ func (ck runCreateChecker) canCreateFullRun(ctx context.Context) (evalResult, er
 			return yes, nil
 		case ck.isSuspiciouslyUnapproved:
 			reportSuspiciouslyUnapproved(ctx, ck.cl, false)
-			return noWithReason(suspiciousNoLGTM), nil
+			//return noWithReason(suspiciousNoLGTM), nil
 		}
 		return noWithReason(noLGTM), nil
 	}
@@ -216,7 +216,7 @@ func (ck runCreateChecker) canCreateFullRun(ctx context.Context) (evalResult, er
 	if !ck.isApproved {
 		if ck.isSuspiciouslyUnapproved {
 			reportSuspiciouslyUnapproved(ctx, ck.cl, false)
-			return noWithReason(suspiciousNoLGTM), nil
+			//return noWithReason(suspiciousNoLGTM), nil
 		}
 		return noWithReason(noLGTM), nil
 	}
@@ -272,7 +272,7 @@ func (ck runCreateChecker) canCreateDryRun(ctx context.Context) (evalResult, err
 		if !ck.isApproved {
 			if ck.isSuspiciouslyUnapproved {
 				reportSuspiciouslyUnapproved(ctx, ck.cl, false)
-				return noWithReason(suspiciousNoLGTM), nil
+				//return noWithReason(suspiciousNoLGTM), nil
 			}
 			return noWithReason(noLGTM), nil
 		}
