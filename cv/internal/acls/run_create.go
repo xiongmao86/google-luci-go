@@ -19,8 +19,12 @@ import (
 	"fmt"
 	"strings"
 
+	"google.golang.org/protobuf/encoding/protojson"
+
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/cv/internal/changelist"
@@ -41,6 +45,14 @@ const (
 		"CV cannot trigger the Run because of the following dependencies. " +
 		"They must be approved because their owners are not committers. " +
 		"Alternatively, you can ask the owner of this CL to trigger a dry-run."
+	untrustedDepsAllSuspicious = "" +
+		"That said, all they appear to satisfy all the submit requirements. " +
+		"It's possible that your project and/or CV could be misconfigured. " +
+		"Please contact your project's infra team."
+	untrustedDepsSomeSuspicious = "" +
+		"That said, the following CLs appear to satisfy all the submit requirements. " +
+		"It's possible that your project and/or CV could be misconfigured. " +
+		"Please contact your project's infra team."
 )
 
 // runCreateChecker holds the evaluation results of a CL Run, and checks
@@ -79,6 +91,7 @@ func (ck runCreateChecker) canTrustDeps(ctx context.Context) (evalResult, error)
 	if err := changelist.LoadCLs(ctx, deps); err != nil {
 		return no, err
 	}
+	var shouldHaveBeenTrusted []*changelist.CL
 	untrusted := deps[:0]
 	for _, d := range deps {
 		// Dep is trusted, if
@@ -104,6 +117,20 @@ func (ck runCreateChecker) canTrustDeps(ctx context.Context) (evalResult, error)
 			ck.trustedDeps.Add(d.ID)
 			continue
 		}
+		// It's possible that a CL is marked as not submittable, although all the submit
+		// requirements are met. It's likely a bug in the project config.
+		//
+		// Note that this does NOT include the not-approved CLs from committers.
+		// It's possible that they could also be marked as not-approved while satisfying
+		// all the requirements.
+		if len(d.Snapshot.GetGerrit().GetInfo().GetSubmitRequirements()) > 0 {
+			if checkSubmitRequirements(ctx, d.Snapshot) {
+				logging.Errorf(
+					ctx, "crbug/1300301: dep-CL(%d) is not submittable, while satisfying all the submit requirements - %s",
+					d.ID, strSubmitReqs(d.Snapshot))
+				shouldHaveBeenTrusted = append(shouldHaveBeenTrusted, d)
+			}
+		}
 		untrusted = append(untrusted, d)
 	}
 	if len(untrusted) == 0 {
@@ -116,6 +143,22 @@ func (ck runCreateChecker) canTrustDeps(ctx context.Context) (evalResult, error)
 		sb.WriteString("\n  - ")
 		sb.WriteString(d.ExternalID.MustURL())
 	}
+	switch {
+	// are all untrusted deps suspicious?
+	case len(untrusted) == len(shouldHaveBeenTrusted) &&
+		untrusted[0] == shouldHaveBeenTrusted[0] &&
+		untrusted[len(untrusted)-1] == shouldHaveBeenTrusted[len(shouldHaveBeenTrusted)-1]:
+		sb.WriteString("\n\n")
+		sb.WriteString(untrustedDepsAllSuspicious)
+	case len(shouldHaveBeenTrusted) > 0:
+		sb.WriteString("\n\n")
+		sb.WriteString(untrustedDepsSomeSuspicious)
+		for _, d := range shouldHaveBeenTrusted {
+			sb.WriteString("\n - ")
+			sb.WriteString(d.ExternalID.MustURL())
+		}
+	}
+
 	return noWithReason(sb.String()), nil
 }
 
@@ -312,4 +355,56 @@ func evaluateCLs(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger
 		}
 	}
 	return cks, nil
+}
+
+// checkSubmitRequirements returns true if all the applicable requirements were satisfied.
+func checkSubmitRequirements(ctx context.Context, snap *changelist.Snapshot) bool {
+	// if the snapshot is missing submit_requirements, it's probably that the project config
+	// hasn't been updated to use the submit requirements.
+	for _, req := range snap.GetGerrit().GetInfo().GetSubmitRequirements() {
+		switch req.GetStatus() {
+		// These are a list of the statuses that are considered to be satisfied.
+		case gerritpb.SubmitRequirementResultInfo_NOT_APPLICABLE:
+		case gerritpb.SubmitRequirementResultInfo_SATISFIED:
+		case gerritpb.SubmitRequirementResultInfo_OVERRIDDEN:
+		case gerritpb.SubmitRequirementResultInfo_FORCED:
+
+		// Log the error. It may be helpful for diagnosing the reason of a Run rejection.
+		case gerritpb.SubmitRequirementResultInfo_ERROR:
+			logging.Warningf(ctx, "Gerrit reported SubmissionRequirement error %s",
+				protojson.MarshalOptions{}.Format(req))
+			return false
+		default:
+			return false
+		}
+	}
+	// Gerrit UI doesn't list the submit requirements with NOT_APPLICABLE, and it's possible
+	// that all the submit requirements were NOT_APPLICABLE for a given CL.
+	//
+	// If so, it'd be confusing if
+	// - Gerrit reports that the CL is not submittable, and
+	// - CV posts a Run rejection message, alerting that the CL is not submittable although
+	// all the submit requirements are met. (but the Gerrit UI wouldn't show any requirements)
+	//
+	// Neverthless, this still returns true to give the possibly-confusing message to the user.
+	// The CL should have been marked as submittable, if all the requirements were NOT_APPLICABLE.
+	// The Gerrit UI alone is already confusing the user, if the CL is not submittable but the UI
+	// doesn't show why. It's better to investigate and fix the project config.
+	//
+	// If the CL was marked as submittable, the possibly-confusing message wouldn't be posted.
+	return true
+}
+
+func strSubmitReqs(snap *changelist.Snapshot) string {
+	var b strings.Builder
+	b.WriteString("[")
+	for i, req := range snap.GetGerrit().GetInfo().GetSubmitRequirements() {
+		comma := ""
+		if i > 0 {
+			comma = ", "
+		}
+		fmt.Fprintf(&b, "%s(%s, %s)", comma, req.Name, req.Status.String())
+	}
+	b.WriteString("]")
+	return b.String()
 }
