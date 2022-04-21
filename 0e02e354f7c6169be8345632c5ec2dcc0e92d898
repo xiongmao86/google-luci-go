@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6411c45_88343d64",
+        "filename": "cv/internal/buildbucket/facade/facade.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-21T23:12:23Z",
+      "side": 1,
+      "message": "Good catch! totally missed this.",
+      "parentUuid": "02b9d244_4fcb6e71",
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "890e42f6_582dc076",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-04-21T20:05:33Z",
       "side": 1,
       "message": "`GetTimeout()`\n\nI think it\u0027s possible that status_details is nil.",
+      "range": {
+        "startLine": 112,
+        "startChar": 35,
+        "endLine": 112,
+        "endChar": 42
+      },
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3146ce_42c72034",
+        "filename": "cv/internal/buildbucket/facade/facade.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-21T23:12:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "890e42f6_582dc076",
       "range": {
         "startLine": 112,
         "startChar": 35,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14444d95_250f7426",
+        "filename": "cv/internal/buildbucket/facade/facade.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-21T23:12:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fca18521_cffdd5ad",
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b0ef8b5_8c631fe7",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-04-21T20:05:33Z",
       "side": 1,
       "message": "why only failed tryjobs? I think we also need to update the succeeded tryjobs (and the incremental progress that a RUNNING Tryjobs has made) unless you plan to do it in some other places.",
+      "range": {
+        "startLine": 144,
+        "startChar": 54,
+        "endLine": 144,
+        "endChar": 71
+      },
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10302b11_98710cf2",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-21T23:12:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b0ef8b5_8c631fe7",
       "range": {
         "startLine": 144,
         "startChar": 54,
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6252a3c6_faab5f08",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-21T23:12:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffbed60d_524986be",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 13
+      },
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec61310f_613c7e1a",
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8369c482_e2798f98",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-21T23:12:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec61310f_613c7e1a",
+      "range": {
+        "startLine": 261,
+        "startChar": 42,
+        "endLine": 261,
+        "endChar": 55
+      },
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "217ddddd_6a18e02b",
@@ -140,6 +272,24 @@
       "writtenOn": "2022-04-21T20:05:33Z",
       "side": 1,
       "message": "WDYT of making it another Result_Status like TIMEOUT? Do you have any other concern that persuade you to use an additional field?",
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1aea54_26853f3e",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-21T23:12:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "217ddddd_6a18e02b",
       "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
