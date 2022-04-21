@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b5f64b_d8e80e2a",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-21T03:19:29Z",
+      "side": 1,
+      "message": "clar: why not reuse same error handling?\n```\nerrors.Annotate(err, \"error trimming fields for test variant with ID: %s, variant hash: %s\", current.TestId, current.VariantHash).Err()\n```",
+      "range": {
+        "startLine": 369,
+        "startChar": 3,
+        "endLine": 369,
+        "endChar": 9
+      },
+      "revId": "8f68e591ecd86972102db5a3fddd46da3fb64625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
