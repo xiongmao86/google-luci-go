@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f2bd65b_b4ac7a03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-21T00:18:06Z",
+      "side": 1,
+      "message": "So for this I will be making a couple more projects with state management. What are your thoughts about RPCs? I can include an example api call and some fetching code, would that be sufficient?\nMy goal for this project is to be as small as it can be to fit any use case that developers might have. The usual difficulties are around configuring and wiring everything to make it work as well as an example of it working.",
+      "parentUuid": "e8e90f7b_82293f42",
+      "revId": "a61de39a000db7f0a8e15a86603caaf7d4443b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "384a5d51_8284e2fb",
         "filename": "examples/reactjs/no_state_management/README.md",
         "patchSetId": 2
