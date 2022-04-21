@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b9d244_4fcb6e71",
+        "filename": "cv/internal/buildbucket/facade/facade.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T20:05:33Z",
+      "side": 1,
+      "message": "I think we need to include `status_details` as well.",
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890e42f6_582dc076",
+        "filename": "cv/internal/buildbucket/facade/facade.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T20:05:33Z",
+      "side": 1,
+      "message": "`GetTimeout()`\n\nI think it\u0027s possible that status_details is nil.",
+      "range": {
+        "startLine": 112,
+        "startChar": 35,
+        "endLine": 112,
+        "endChar": 42
+      },
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca18521_cffdd5ad",
+        "filename": "cv/internal/buildbucket/facade/facade.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T20:05:33Z",
+      "side": 1,
+      "message": "CANCELLED status is reserved for tryjobs cancelled by LUCI CV only[1]. In other world, only stale tryjob cancellator will set the tryjob to CANCELLED status. Therefore, I think we should keep the status as ENDED.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/v0/tryjob.proto;l\u003d41;drc\u003d9597c5c382e509b84dca0206bc6c77afa7901275",
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0ef8b5_8c631fe7",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T20:05:33Z",
+      "side": 1,
+      "message": "why only failed tryjobs? I think we also need to update the succeeded tryjobs (and the incremental progress that a RUNNING Tryjobs has made) unless you plan to do it in some other places.",
+      "range": {
+        "startLine": 144,
+        "startChar": 54,
+        "endLine": 144,
+        "endChar": 71
+      },
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbed60d_524986be",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T20:05:33Z",
+      "side": 1,
+      "message": "This should be moved to `toTryjobStatusAndResult` where CANCELLED build status is categorized to ended + failed_transiently. As I mentioned in the other comment, tryjob.Status_CANCELLED is the status reserved for tryjobs cancelled by LUCI CV only instead of user.",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 13
+      },
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec61310f_613c7e1a",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T20:05:33Z",
+      "side": 1,
+      "message": "failedTryjobs may contain experimental and reuse tryjobs. So probably, we should leave that out?",
+      "range": {
+        "startLine": 261,
+        "startChar": 42,
+        "endLine": 261,
+        "endChar": 55
+      },
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "217ddddd_6a18e02b",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T20:05:33Z",
+      "side": 1,
+      "message": "WDYT of making it another Result_Status like TIMEOUT? Do you have any other concern that persuade you to use an additional field?",
+      "revId": "0e02e354f7c6169be8345632c5ec2dcc0e92d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
