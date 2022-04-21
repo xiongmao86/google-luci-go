@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24159b6_82b3e5c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T01:32:12Z",
+      "side": 1,
+      "message": "Great suggestion! PTAL again",
+      "parentUuid": "d7db3c9f_c17541b9",
+      "revId": "2bb041635f984b8ec7d2ffb819d0eef5182dac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdd4a9f6_7613e18e",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-04-20T20:59:45Z",
       "side": 1,
       "message": "I am having a hard time following what these are with respect to the build.\n\nI see that the original TryjobBuildMask includes a few output properties, and that searchBuildsMask adds the requested_properties field (and this is the one that hasAdditionalProperties actually checks).\n\nCould you add some context?",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "2bb041635f984b8ec7d2ffb819d0eef5182dac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c5475e_e21d2832",
+        "filename": "cv/internal/buildbucket/facade/search.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T01:32:12Z",
+      "side": 1,
+      "message": "I\u0027ve added some comments to clarify. Let me know if it\u0027s still unclear to you.",
+      "parentUuid": "fdd4a9f6_7613e18e",
       "range": {
         "startLine": 36,
         "startChar": 3,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d206c4c_a7f411c3",
+        "filename": "cv/internal/buildbucket/facade/search.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T01:32:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "019bf521_c25c667f",
+      "range": {
+        "startLine": 70,
+        "startChar": 47,
+        "endLine": 70,
+        "endChar": 54
+      },
+      "revId": "2bb041635f984b8ec7d2ffb819d0eef5182dac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33aa62f2_0fc9bd48",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-04-20T20:59:45Z",
       "side": 1,
       "message": "This sounds a bit error-prone to me.\n\nWould it make sense to provide a facility that ensures this?\n\nE.g. taking a callback from the caller and run it against each build found until exhausted, or when one callback returns an error (and then drain the channel before returning).",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "2bb041635f984b8ec7d2ffb819d0eef5182dac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11aa779d_af9f9b99",
+        "filename": "cv/internal/buildbucket/facade/search.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T01:32:12Z",
+      "side": 1,
+      "message": "Good point This is internal code so I didn\u0027t pay too much attention about it. Callback is an excellent suggestion. It simplifies the code by a lot!",
+      "parentUuid": "33aa62f2_0fc9bd48",
       "range": {
         "startLine": 81,
         "startChar": 0,
@@ -129,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1c86c40_1de477a3",
+        "filename": "cv/internal/buildbucket/facade/search.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T01:32:12Z",
+      "side": 1,
+      "message": "I think it depends. In some cases, derived context and channel for signalling will work. but atomic variable fits best here.\n\nThe primary reason is that since stop is triggered in each result collecting go routine. Therefore, it\u0027s possible multiple goroutine could contend to cancel the context (or close the channel) at the same time. I don\u0027t know if the context cancel function is goroutine safe. but double closing channel will panic. Therefore, I go with the safest route.",
+      "parentUuid": "caca89e8_2350410c",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "2bb041635f984b8ec7d2ffb819d0eef5182dac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e43ee37a_12b79834",
         "filename": "cv/internal/buildbucket/facade/search.go",
         "patchSetId": 3
@@ -140,6 +254,30 @@
       "writtenOn": "2022-04-20T20:59:45Z",
       "side": 1,
       "message": "I think this would make a good separate function.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 2
+      },
+      "revId": "2bb041635f984b8ec7d2ffb819d0eef5182dac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01513d70_34e536ae",
+        "filename": "cv/internal/buildbucket/facade/search.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T01:32:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e43ee37a_12b79834",
       "range": {
         "startLine": 147,
         "startChar": 0,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5fa0d5_ec70e61b",
+        "filename": "cv/internal/buildbucket/facade/search.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T01:32:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04216da3_71ab7849",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 3
+      },
+      "revId": "2bb041635f984b8ec7d2ffb819d0eef5182dac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15fda413_94d07b26",
@@ -186,6 +348,30 @@
       "writtenOn": "2022-04-20T20:59:45Z",
       "side": 1,
       "message": "nit-nit: I think this is okay as-is, but I would find it easier to parse if it was phrased more like:\n```\nworker, ok :\u003d hostToWorker[def.GetBuildbucket().GetHost()]\nif !ok {\n  bbClient, err :\u003d ...\n  if err... {\n    return nil, err\n  }\n  worker \u003d searchWorker {...}\n  hostToWorker[bbhost] \u003d worker\n}\n```",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 32
+      },
+      "revId": "2bb041635f984b8ec7d2ffb819d0eef5182dac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e41328_f12754bc",
+        "filename": "cv/internal/buildbucket/facade/search.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-21T01:32:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15fda413_94d07b26",
       "range": {
         "startLine": 174,
         "startChar": 0,
