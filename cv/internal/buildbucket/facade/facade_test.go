@@ -90,7 +90,7 @@ func TestToTryjobStatusAndResult(t *testing.T) {
 				b.Status = bbpb.Status_CANCELED
 				status, result, err = toTryjobStatusAndResult(ctx, b)
 				So(err, ShouldBeNil)
-				So(status, ShouldEqual, tryjob.Status_ENDED)
+				So(status, ShouldEqual, tryjob.Status_CANCELLED)
 				So(result.Status, ShouldEqual, tryjob.Result_FAILED_TRANSIENTLY)
 			})
 			// Fields copied without change.

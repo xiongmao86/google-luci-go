@@ -109,7 +109,7 @@ func toTryjobStatusAndResult(ctx context.Context, b *bbpb.Build) (tryjob.Status,
 	r := &tryjob.Result{
 		CreateTime: b.CreateTime,
 		UpdateTime: b.UpdateTime,
-		IsTimeout:  b.GetStatusDetails().Timeout != nil,
+		IsTimeout:  b.GetStatusDetails().GetTimeout() != nil,
 		Backend: &tryjob.Result_Buildbucket_{
 			Buildbucket: &tryjob.Result_Buildbucket{
 				Id:              b.Id,
