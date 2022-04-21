@@ -22,6 +22,29 @@
       },
       "revId": "623f65879c4cf68bb6a1a7c6a1c7145ba674c833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97e3475_94415207",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-21T01:14:30Z",
+      "side": 1,
+      "message": "change to\n```\n#build-pkgs-table\u003etr:nth-child(even)\n```\nif you don\u0027t want the alternating background color in the child tables.",
+      "range": {
+        "startLine": 775,
+        "startChar": 6,
+        "endLine": 775,
+        "endChar": 42
+      },
+      "revId": "623f65879c4cf68bb6a1a7c6a1c7145ba674c833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
