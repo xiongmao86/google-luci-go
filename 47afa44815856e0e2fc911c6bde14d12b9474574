@@ -55,6 +55,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cc9c8c6_686eb761",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-21T00:14:22Z",
+      "side": 1,
+      "message": "This is interesting and will potentially cause a gap in the test history / test failure ingestion.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d70b8af_43798758",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-21T00:14:22Z",
+      "side": 1,
+      "message": "I think it would be good to add a comment here documenting what is or is not populated on the test result passed to the callback. The code is a bit tricky to follow.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 185
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ac12de_6bacbd22",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-21T00:14:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t trimming of current happen here too?",
+      "range": {
+        "startLine": 367,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 28
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a16a853a_3b0c3dd0",
         "filename": "resultdb/internal/testvariants/query.go",
         "patchSetId": 9
@@ -90,6 +159,30 @@
       "side": 1,
       "message": "spanner doesn\u0027t support returning a struct as a column. Returning an array of structs is acceptable however.\nHence the hack is needed here.",
       "parentUuid": "a16a853a_3b0c3dd0",
+      "range": {
+        "startLine": 556,
+        "startChar": 2,
+        "endLine": 556,
+        "endChar": 15
+      },
+      "revId": "47afa44815856e0e2fc911c6bde14d12b9474574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f486fe53_ca38a9b0",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-21T00:14:22Z",
+      "side": 1,
+      "message": "Sounds good. Consider adding a comment / referring to:\n-- https://cloud.google.com/spanner/docs/reference/standard-sql/query-syntax#using_structs_with_select",
+      "parentUuid": "0fb9b7d3_2c3dfb3c",
       "range": {
         "startLine": 556,
         "startChar": 2,
