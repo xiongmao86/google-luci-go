@@ -151,6 +151,14 @@ func TestCheckRunCLs(t *testing.T) {
 		setAllowOwner := func(action cfgpb.Verifiers_GerritCQAbility_CQAction) {
 			cg.Content.Verifiers.GerritCqAbility.AllowOwnerIfSubmittable = action
 		}
+		addSubmitReqs := func(cl *changelist.CL, sts ...gerritpb.SubmitRequirementResultInfo_Status) {
+			ci := cl.Snapshot.Kind.(*changelist.Snapshot_Gerrit).Gerrit.Info
+			for _, st := range sts {
+				ci.SubmitRequirements = append(ci.SubmitRequirements,
+					&gerritpb.SubmitRequirementResultInfo{Status: st})
+			}
+			So(datastore.Put(ctx, cl), ShouldBeNil)
+		}
 
 		Convey("mode == FullRun", func() {
 			m := run.FullRun
@@ -318,6 +326,35 @@ func TestCheckRunCLs(t *testing.T) {
 					res := mustFailWith(cl, untrustedDeps)
 					So(res.Failure(cl), ShouldContainSubstring, dep1.ExternalID.MustURL())
 					So(res.Failure(cl), ShouldContainSubstring, dep2.ExternalID.MustURL())
+					// if the deps have no submit requirements, the rejection message
+					// shouldn't contain a warning for suspicious CLs.
+					So(res.Failure(cl), ShouldNotContainSubstring, untrustedDepsSomeSuspicious)
+					So(res.Failure(cl), ShouldNotContainSubstring, untrustedDepsAllSuspicious)
+
+					Convey("but dep1 satisfies all the SubmissionRequirements", func() {
+						addSubmitReqs(dep1,
+							gerritpb.SubmitRequirementResultInfo_NOT_APPLICABLE,
+							gerritpb.SubmitRequirementResultInfo_SATISFIED,
+						)
+						mustFailWith(cl, untrustedDeps)
+						mustFailWith(cl, untrustedDepsSomeSuspicious)
+					})
+
+					Convey("but both dep1 and dep2 satisfy all the SubmissionRequirements", func() {
+						addSubmitReqs(dep1, gerritpb.SubmitRequirementResultInfo_SATISFIED)
+						addSubmitReqs(dep2, gerritpb.SubmitRequirementResultInfo_SATISFIED)
+						mustFailWith(cl, untrustedDeps)
+						mustFailWith(cl, untrustedDepsAllSuspicious)
+					})
+
+					Convey("dep1 and dep2 have unsatisfied requirements", func() {
+						addSubmitReqs(dep1, gerritpb.SubmitRequirementResultInfo_UNSATISFIED)
+						addSubmitReqs(dep2, gerritpb.SubmitRequirementResultInfo_UNSATISFIED)
+						res := mustFailWith(cl, untrustedDeps)
+						// The rejection message shouldn't contain warnings for suspicious CLs.
+						So(res.Failure(cl), ShouldNotContainSubstring, untrustedDepsSomeSuspicious)
+						So(res.Failure(cl), ShouldNotContainSubstring, untrustedDepsAllSuspicious)
+					})
 				})
 				Convey("trusted because it's apart of the Run", func() {
 					cls = append(cls, dep1, dep2)
