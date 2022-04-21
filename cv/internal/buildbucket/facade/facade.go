@@ -109,6 +109,7 @@ func toTryjobStatusAndResult(ctx context.Context, b *bbpb.Build) (tryjob.Status,
 	r := &tryjob.Result{
 		CreateTime: b.CreateTime,
 		UpdateTime: b.UpdateTime,
+		IsTimeout:  b.GetStatusDetails().GetTimeout() != nil,
 		Backend: &tryjob.Result_Buildbucket_{
 			Buildbucket: &tryjob.Result_Buildbucket{
 				Id:              b.Id,
@@ -136,7 +137,10 @@ func toTryjobStatusAndResult(ctx context.Context, b *bbpb.Build) (tryjob.Status,
 		} else {
 			r.Status = tryjob.Result_FAILED_PERMANENTLY
 		}
-	case bbpb.Status_INFRA_FAILURE, bbpb.Status_CANCELED:
+	case bbpb.Status_CANCELED:
+		s = tryjob.Status_CANCELLED
+		r.Status = tryjob.Result_FAILED_TRANSIENTLY
+	case bbpb.Status_INFRA_FAILURE:
 		s = tryjob.Status_ENDED
 		r.Status = tryjob.Result_FAILED_TRANSIENTLY
 	case bbpb.Status_SUCCESS:
