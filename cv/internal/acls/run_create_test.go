@@ -199,6 +199,11 @@ func TestCheckRunCLs(t *testing.T) {
 						mustFailWith(cl, noLGTM)
 					})
 				})
+				Convey("suspiciously noLGTM", func() {
+					addDryRunner(tr)
+					addSubmitReqs(cl, gerritpb.SubmitRequirementResultInfo_SATISFIED)
+					mustFailWith(cl, suspiciousNoLGTM)
+				})
 			})
 
 			Convey("triggerer != owner", func() {
@@ -226,13 +231,17 @@ func TestCheckRunCLs(t *testing.T) {
 					setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
 					mustFailWith(cl, "neither the CL owner nor a committer")
 				})
-
 				Convey("triggerer is neither dry-runner nor committer", func() {
 					// Should fail always.
 					mustFailWith(cl, "neither the CL owner nor a committer")
 					approveCL(cl)
 					setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
 					mustFailWith(cl, "neither the CL owner nor a committer")
+				})
+				Convey("suspiciously noLGTM", func() {
+					addCommitter(tr)
+					addSubmitReqs(cl, gerritpb.SubmitRequirementResultInfo_SATISFIED)
+					mustFailWith(cl, suspiciousNoLGTM)
 				})
 			})
 		})
