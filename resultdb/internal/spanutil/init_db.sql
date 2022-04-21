@@ -21,7 +21,6 @@
 CREATE TABLE Invocations (
   -- Identifies an invocation.
   -- Format: "${hex(sha256(user_provided_id)[:8])}:${user_provided_id}".
-  -- SQL query construction: "CONCAT(SUBSTR(TO_HEX(SHA256(${user_provided_id})), 0, 8), ':', ${user_provided_id})"
   InvocationId STRING(MAX) NOT NULL,
 
   -- A random value in [0, Shards) where Shards constant is
@@ -168,12 +167,9 @@ CREATE TABLE TestResults (
   -- See also TestResult.variant in test_result.proto.
   Variant ARRAY<STRING(MAX)>,
 
-  -- A hash of the key:variant pairs in the test variant.
-  -- Computed as hex(sha256(<concatenated_key_value_pairs>)[:8]),
-  -- where concatenated_key_value_pairs is the result of concatenating
-  -- variant pairs formatted as "<key>:<value>\n" in ascending key order.
+  -- A hex-encoded sha256 of concatenated "<key>:<value>\n" variant pairs.
   -- Used to filter test results by variant.
-  VariantHash STRING(16) NOT NULL,
+  VariantHash STRING(64) NOT NULL,
 
   -- Last time this row was modified.
   -- Given that we only create and delete row, for an existing row this equals
@@ -248,6 +244,10 @@ CREATE TABLE Artifacts (
   -- if this artifact is stored in isolate.
   -- TODO(nodir): remove this when we completely switch to ResultSink.
   IsolateURL STRING(MAX),
+
+  -- A string of format "gs://{bucket}/{path}"
+  -- if this artifact is stored in Google Cloud Storage (GCS).
+  GcsURI STRING(MAX),
 ) PRIMARY KEY (InvocationId, ParentId, ArtifactId),
   INTERLEAVE IN PARENT Invocations ON DELETE CASCADE;
 
@@ -281,12 +281,9 @@ CREATE TABLE TestExonerations (
   -- The exoneration applies only to test results with this exact test variant.
   Variant ARRAY<STRING(MAX)> NOT NULL,
 
-  -- A hash of the key:variant pairs in the test variant.
-  -- Computed as hex(sha256(<concatenated_key_value_pairs>)[:8]),
-  -- where concatenated_key_value_pairs is the result of concatenating
-  -- variant pairs formatted as "<key>:<value>\n" in ascending key order.
+  -- A hex-encoded sha256 of concatenated "<key>:<value>\n" variant pairs.
   -- Used in conjunction with TestResults.VariantHash column.
-  VariantHash STRING(16) NOT NULL,
+  VariantHash STRING(64) NOT NULL,
 
   -- Compressed explanation of the exoneration for humans, in HTML.
   -- See span.Compress type for details of compression.
@@ -325,7 +322,7 @@ CREATE TABLE TestResultCounts (
 CREATE TABLE UniqueTestVariants (
   Realm STRING(64) NOT NULL,
   TestId STRING(MAX) NOT NULL,
-  VariantHash STRING(16) NOT NULL,
+  VariantHash STRING(64) NOT NULL,
   Variant ARRAY<STRING(MAX)>,
 
   -- When the last test result in the same Realm with the same TestId and
