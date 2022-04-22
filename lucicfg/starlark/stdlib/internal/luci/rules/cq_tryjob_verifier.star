@@ -33,6 +33,7 @@ def _cq_tryjob_verifier(
         experiment_percentage = None,
         location_regexp = None,
         location_regexp_exclude = None,
+        location_filters = None,
         owner_whitelist = None,
         equivalent_builder = None,
         equivalent_builder_percentage = None,
@@ -55,7 +56,7 @@ def _cq_tryjob_verifier(
     The CQ can examine a set of files touched by the CL and decide to skip this
     verifier. Touching a file means either adding, modifying or removing it.
 
-    This is controlled by `location_regexp` and `location_regexp_exclude`
+    This is controlled by the `location_regexp` and `location_regexp_exclude`
     fields:
 
       * If `location_regexp` is specified and no file in a CL matches any of the
@@ -82,6 +83,10 @@ def _cq_tryjob_verifier(
     This filtering currently cannot be used in any of the following cases:
 
       * For verifiers in CQ groups with `allow_submit_with_open_deps = True`.
+
+    NOTE: location_regexp and location_regexp_exclude are deprecated in favor
+    of location_filters.
+    TODO(crbug.com/1171945): Update this after location_filters is used.
 
     Please talk to CQ owners if these restrictions are limiting you.
 
@@ -271,6 +276,11 @@ def _cq_tryjob_verifier(
       location_regexp_exclude: a list of regexps that define a set of files to
         completely skip when evaluating whether the verifier should be applied
         to a CL or not. See the explanation above for all details.
+      location_filters: a list of filters that define a set of files whose
+        modification trigger this verifier. Each filter includes regexes for
+        host, project and path, and whether it is an exclude or include filter.
+        This will replace location_regexp and location_regexp_exclude (see
+        crbug.com/1171945).
       owner_whitelist: a list of groups with accounts of CL owners to enable
         this builder for. If set, only CLs owned by someone from any one of
         these groups will be verified by this builder.
@@ -306,6 +316,8 @@ def _cq_tryjob_verifier(
     for r in location_regexp_exclude:
         validate.string("location_regexp_exclude", r)
 
+    location_filters = validate.list("location_filters", location_filters)
+
     # Note: CQ does this itself implicitly, but we want configs to be explicit.
     if location_regexp_exclude and not location_regexp:
         location_regexp = [".*"]
@@ -340,7 +352,7 @@ def _cq_tryjob_verifier(
         validate.string("mode_allowlist", m)
 
     if cq.MODE_ANALYZER_RUN in mode_allowlist:
-        # TODO(crbug/1202952): Remove all following restrictions after tricium
+        # TODO(crbug/1202952): Remove all following restrictions after Tricium
         # is folded into CV.
         if location_regexp:
             re_for_gerrit_url_re = r"https://([a-z\-]+)\-review\.googlesource\.com/([a-z0-9_\-/]+)+/\[\+\]/"
@@ -367,10 +379,10 @@ def _cq_tryjob_verifier(
                 ext_to_gerrit_urls[ext].append(gerrit_url)
                 all_gerrit_urls.append(gerrit_url)
 
-            # Since all analyzers in Tricium config are watching the same set
+            # Since all analyzers in a Tricium config are watching the same set
             # of Gerrit repos, we need to make sure that for each extension
             # this analyzer is watching, it MUST specify the same set of Gerrit
-            # repos it is watching. It allows lucicfg to derive a homogeneous
+            # repos it is watching. This allows lucicfg to derive a homogeneous
             # set of watching Gerrit repos when generating Tricium config
             # later.
             #
@@ -440,6 +452,7 @@ def _cq_tryjob_verifier(
         ),
         "location_regexp": location_regexp,
         "location_regexp_exclude": location_regexp_exclude,
+        "location_filters": location_filters,
         "owner_whitelist": owner_whitelist,
         "mode_allowlist": mode_allowlist,
     })
