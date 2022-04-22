@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98eb334f_1ad67eae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-04-22T16:18:22Z",
+      "side": 1,
+      "message": "Awesome work so far!",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001414dd_ffe6a6c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-04-22T16:18:22Z",
+      "side": 1,
+      "message": "Yeah one thing I was thinking about was whether we wanted to also provide an example of a complete frontend/backend. Like, my app deploys both the FE and a BE service, but do other orgs deploy them separately?\n\nI could also see an example frontend \u0026 backend project that symlinks in the frontend example here to produce the full deployable.",
+      "parentUuid": "9275b215_07dc3e6a",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bcd2794_d91396e1",
@@ -96,6 +131,30 @@
       "side": 1,
       "message": "Oh, that\u0027s strange - I\u0027ve not encountered issues with our existing LICENSE header for Monorail JS/TS files - maybe try pasting the LICENSE headers from Monorail and see if they pass presubmit?",
       "parentUuid": "0dce1efe_b8876a11",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b147b1ff_77d86aad",
+        "filename": "examples/reactjs/no_state_management/App.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-04-22T16:18:22Z",
+      "side": 1,
+      "message": "Yes I would prefer Chromium Authors as well.",
+      "parentUuid": "1fb1130f_944fa0d2",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -213,6 +272,30 @@
       "side": 1,
       "message": "Sure, I will explain exactly what is meant by that note.",
       "parentUuid": "6ac7da47_bcd2424c",
+      "range": {
+        "startLine": 4,
+        "startChar": 72,
+        "endLine": 4,
+        "endChar": 145
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e6e014_c8a3e3c8",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-04-22T16:18:22Z",
+      "side": 1,
+      "message": "If someone is coming to a FE completely fresh, would we recommend that they use Redux, MobX, or Reach Hooks? My impression is that we would recommend that they use Redux?",
+      "parentUuid": "20b65f8d_aeb33321",
       "range": {
         "startLine": 4,
         "startChar": 72,

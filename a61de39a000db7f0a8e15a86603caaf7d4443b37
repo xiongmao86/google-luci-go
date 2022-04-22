@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19d39ba1_585fdaa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-04-22T16:18:22Z",
+      "side": 1,
+      "message": "My only concern about having more projects is that the more we have, the more likely it is to get out of date over time. Ideally we\u0027d update the example projects when we either adopt new patterns, or even to upgrade libraries every once in a while. If there are 3 projects, that\u0027s 3x the number of updates, which increase the staleness.\n\nMy thought is that if there\u0027s only 1 project that has most of what you need out of the box, that\u0027s easy to update and there\u0027s no need to keep it in sync with other example projects. And we can have instructions in there about what to remove if you need to rip parts of it out.\n\nFor RPCs yes an example API call and some fetching code would be plenty. Just to show how to fetch data and then show it in the UI.",
+      "parentUuid": "0f2bd65b_b4ac7a03",
+      "revId": "a61de39a000db7f0a8e15a86603caaf7d4443b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "384a5d51_8284e2fb",
         "filename": "examples/reactjs/no_state_management/README.md",
         "patchSetId": 2
