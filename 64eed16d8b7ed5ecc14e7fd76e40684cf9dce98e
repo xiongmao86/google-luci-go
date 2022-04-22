@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "64eed16d8b7ed5ecc14e7fd76e40684cf9dce98e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7cbbeb_4e320fbd",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-22T21:32:48Z",
+      "side": 1,
+      "message": "why not do it right here?",
+      "revId": "64eed16d8b7ed5ecc14e7fd76e40684cf9dce98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
