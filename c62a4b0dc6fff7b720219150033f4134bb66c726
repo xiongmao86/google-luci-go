@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3110e0da_261dad84",
+        "filename": "cv/internal/buildbucket/facade/facade.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T01:30:43Z",
+      "side": 1,
+      "message": "nit:\n\n```\nswitch buildStatus :\u003d b.Status; {\ncase buildStatus \u003d\u003d bbpb.Status_XXX:\n  //...\n}\n```",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 38
+      },
+      "revId": "c62a4b0dc6fff7b720219150033f4134bb66c726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c6f69e_842a10f1",
+        "filename": "cv/internal/buildbucket/facade/facade.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T01:30:43Z",
+      "side": 1,
+      "message": "This should be moved after `b.GetStatusDetails().GetTimeout() !\u003d nil`. If a build has FAILURE status and timeout bit is set, I believe the tryjob result status should be TIMEOUT rather than FAILED_TRANSIENTLY|PERMANENTLY.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 3
+      },
+      "revId": "c62a4b0dc6fff7b720219150033f4134bb66c726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aafdc481_57487e1f",
+        "filename": "cv/internal/buildbucket/facade/facade.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T01:30:43Z",
+      "side": 1,
+      "message": "Can we add a test for this?",
+      "revId": "c62a4b0dc6fff7b720219150033f4134bb66c726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e161df_b76ff8ea",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T01:30:43Z",
+      "side": 1,
+      "message": "nit: tryjobsByID for brevity",
+      "range": {
+        "startLine": 143,
+        "startChar": 54,
+        "endLine": 143,
+        "endChar": 73
+      },
+      "revId": "c62a4b0dc6fff7b720219150033f4134bb66c726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1036d5cb_89c06fc7",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T01:30:43Z",
+      "side": 1,
+      "message": "I think we can just update blindly? even if the top-level status doesn\u0027t change. There could be change in result.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 43
+      },
+      "revId": "c62a4b0dc6fff7b720219150033f4134bb66c726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a599ff84_12d203ac",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T01:30:43Z",
+      "side": 1,
+      "message": "nit: `var failed Tryjobs` to avoid initialize empty slice.",
+      "revId": "c62a4b0dc6fff7b720219150033f4134bb66c726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54a13de_f79dd1d4",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T01:30:43Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to do anything different for absent retry config. In fact this could be one of the condition to check in the for loop starting at L214.\n\nThe current logic also has a bug that if the attempt is a reuse and retry config is missing. The Run will just fail without even launching its own tryjob. This should be fixed if checking retryConfig is a condition in the for loop below.",
+      "revId": "c62a4b0dc6fff7b720219150033f4134bb66c726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5799478a_2dd16f94",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T01:30:43Z",
+      "side": 1,
+      "message": "nit: I think we can drop this if we change L262 to `totalUsedQuota +\u003d exec.UsedQuota",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 2
+      },
+      "revId": "c62a4b0dc6fff7b720219150033f4134bb66c726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab21197_fa6af828",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T01:30:43Z",
+      "side": 1,
+      "message": "nit: These along with last.Resused could all be folded into a helper function like `canRetry(..)`",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 0
+      },
+      "revId": "c62a4b0dc6fff7b720219150033f4134bb66c726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
