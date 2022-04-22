@@ -20,8 +20,11 @@ import (
 	"go.chromium.org/luci/common/logging"
 )
 
+// isLogging specifies if message is expeted to be logged.
+type isLogging func(logging.Logger, logging.Level) bool
+
 type teeImpl struct {
-	c context.Context // for logging level check
+	f isLogging
 	l []logging.Logger
 }
 
@@ -42,11 +45,10 @@ func (t *teeImpl) Errorf(fmt string, args ...interface{}) {
 }
 
 func (t *teeImpl) LogCall(level logging.Level, calldepth int, f string, args []interface{}) {
-	if t.c != nil && !logging.IsLogging(t.c, level) {
-		return
-	}
 	for _, logger := range t.l {
-		logger.LogCall(level, calldepth+1, f, args)
+		if t.f == nil || t.f(logger, level) {
+			logger.LogCall(level, calldepth+1, f, args)
+		}
 	}
 }
 
@@ -65,6 +67,50 @@ func Use(ctx context.Context, factories ...logging.Factory) context.Context {
 		for i, f := range factories {
 			loggers[i] = f(ic)
 		}
-		return &teeImpl{ic, loggers}
+		f := func(_ logging.Logger, level logging.Level) bool {
+			return logging.IsLogging(ic, level)
+		}
+		return &teeImpl{f, loggers}
+	})
+}
+
+// Filtered is a static representation of a single entry to filter messages to
+// loggres by provided level.
+type Filtered struct {
+	Logger logging.Logger
+	Level  logging.Level
+}
+
+// UseFiltered adds a tee logger to the context, using the logger factory in
+// the context, as well as the other loggers produced by given filtereds.
+//
+// The logger instance bound to context is used with level provided by context.
+func UseFiltered(ctx context.Context, filtereds ...Filtered) context.Context {
+	cur := logging.GetFactory(ctx)
+	var loggers []logging.Logger
+	if cur != nil {
+		loggers = make([]logging.Logger, len(filtereds))
+	} else {
+		loggers = make([]logging.Logger, len(filtereds)+1)
+	}
+	loggerMap := make(map[logging.Logger]logging.Level, len(filtereds))
+	for i, f := range filtereds {
+		loggers[i] = f.Logger
+		loggerMap[f.Logger] = f.Level
+	}
+	return logging.SetFactory(ctx, func(ic context.Context) logging.Logger {
+		if cur != nil {
+			loggers = append(loggers, cur(ic))
+		}
+		f := func(logger logging.Logger, level logging.Level) bool {
+			if l, ok := loggerMap[logger]; ok {
+				return level >= l
+			}
+			if cur != nil {
+				return logging.IsLogging(ic, level)
+			}
+			return false
+		}
+		return &teeImpl{f, loggers}
 	})
 }
