@@ -188,6 +188,70 @@
       },
       "revId": "c62a4b0dc6fff7b720219150033f4134bb66c726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b61f35b_673e775e",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T19:12:59Z",
+      "side": 1,
+      "message": "This test is mainly focusing on testing whether retry will be triggered for FAILED tryjob or the execution should just fail. However, `computeRetries` does more than that, it also updates the state for all provided tryjobs(doesn\u0027t matter if the tryjob is SUCCEEDED or FAILED). I think it\u0027ll be cleaner if we can separate out those two.\n 1. In prepExecutionPlan, we call `updateAttempts` first to update the execution state with the latest Tryjob info.\n 2. After that, we call computeRetires that iterate through *ALL* attempts and try to figure out whether any execution should be retried or the whole execution will fail.\n \nThis may also help when there is a bug that a previous retry is never launched and we never revisit because this tryjob execution will no longer get any update from Tryjob.\n \n\nWDYT?",
+      "revId": "c62a4b0dc6fff7b720219150033f4134bb66c726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679c8c8c_38f760c0",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T19:12:59Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 72,
+        "endChar": 25
+      },
+      "revId": "c62a4b0dc6fff7b720219150033f4134bb66c726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f736780c_562e7431",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T19:12:59Z",
+      "side": 1,
+      "message": "\u003e ST1003: var prevTryjobId should be prevTryjobID\n\nPlease fix.",
+      "parentUuid": "c5946ae7_6bb8d1bc",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 0
+      },
+      "revId": "c62a4b0dc6fff7b720219150033f4134bb66c726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
