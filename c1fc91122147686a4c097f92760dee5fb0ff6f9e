@@ -41,6 +41,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0497240_edaea690",
+        "filename": "deploy/api/rpcpb/assets.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-25T20:33:10Z",
+      "side": 1,
+      "message": "nit; add a comma.\n\n\"As a result, possible IDs ...\"",
+      "range": {
+        "startLine": 58,
+        "startChar": 71,
+        "endLine": 58,
+        "endChar": 72
+      },
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "07797fbf_9c5412ab",
@@ -64,6 +87,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d8088df_222d9c1d",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-25T20:33:10Z",
+      "side": 1,
+      "message": "what if req.Limit \u003c 0?",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f845ab1f_67f4e3d2",
@@ -82,6 +128,29 @@
         "startChar": 9,
         "endLine": 92,
         "endChar": 17
+      },
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41abe0b_073f2fdd",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-25T20:33:10Z",
+      "side": 1,
+      "message": "It\u0027s possible that\n1) fetchAssetEntity fetches the asset with assetHistory\n2) a cron kicks in and removes some or all of the assetHistory due to age.\n3) datastore.GetAll() in L96 failed due to missing entitiy.\n\nI\u0027d check and skips an error for no entity.",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 7
       },
       "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
