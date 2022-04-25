@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7de259_2612f20a",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-25T23:10:21Z",
+      "side": 1,
+      "message": "Ahh, didn\u0027t know an empty row would be too narrow.\nIn that case, using \u003c/br\u003e in a single row (i.e. what you had in patch 2) is probably better.",
+      "parentUuid": "3c1b1035_e6a702f3",
+      "range": {
+        "startLine": 271,
+        "startChar": 40,
+        "endLine": 271,
+        "endChar": 45
+      },
+      "revId": "773f8b5ba2d389f2dd14f45d7017f6e733e1d2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9247ea7_18000f4e",
