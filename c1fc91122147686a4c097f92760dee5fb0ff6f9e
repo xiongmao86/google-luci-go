@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c6c7fe_f005eb28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-25T20:26:24Z",
+      "side": 1,
+      "message": "no tests?",
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8a2a02_e0fca569",
+        "filename": "deploy/api/rpcpb/assets.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-25T20:26:24Z",
+      "side": 1,
+      "message": "nit: I think \"consecutive\" already means this?",
+      "range": {
+        "startLine": 57,
+        "startChar": 53,
+        "endLine": 57,
+        "endChar": 65
+      },
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07797fbf_9c5412ab",
+        "filename": "deploy/api/rpcpb/assets.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-25T20:26:24Z",
+      "side": 1,
+      "message": "😊",
+      "range": {
+        "startLine": 73,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f845ab1f_67f4e3d2",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-25T20:26:24Z",
+      "side": 1,
+      "message": "it\u0027s too bad you can\u0027t order this by __key__",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 17
+      },
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
