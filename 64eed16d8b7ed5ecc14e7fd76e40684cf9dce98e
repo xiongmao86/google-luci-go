@@ -51,6 +51,24 @@
       "parentUuid": "be7cbbeb_4e320fbd",
       "revId": "64eed16d8b7ed5ecc14e7fd76e40684cf9dce98e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d1a225_a5c02da6",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-04-25T17:49:47Z",
+      "side": 1,
+      "message": "I\u0027ll land this CL assuming this is your only comment. LMK if you have other ones and I\u0027ll address them in a follow-up CL.",
+      "parentUuid": "87266fd8_16448198",
+      "revId": "64eed16d8b7ed5ecc14e7fd76e40684cf9dce98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
