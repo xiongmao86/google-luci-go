@@ -19,6 +19,7 @@ import (
 	"fmt"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 
@@ -128,8 +129,8 @@ func prepExecutionPlan(ctx context.Context, execState *tryjob.ExecutionState, r 
 		}
 
 		updateAttempts(execState, tryjobsByID)
-		// TODO(robertocn) actually compute retries
-		return &plan{}, nil
+
+		return &plan{retry: computeRetries(ctx, execState, tryjobsByID)}, nil
 	case reqmtChanged:
 		// TODO(yiwzhang): compute the plan
 		return &plan{}, nil
@@ -202,4 +203,68 @@ func needsRetry(definition *tryjob.Definition, execution *tryjob.ExecutionState_
 		return lastAttempt, retryDenied
 	}
 	return lastAttempt, retryRequired
+}
+
+// computeRetries gets the tryjobs to retry if quotas allow.
+//
+// It updates the execState status if the tryjobs cannot be retried.
+func computeRetries(
+	ctx context.Context,
+	execState *tryjob.ExecutionState,
+	tryjobsByID map[common.TryjobID]*tryjob.Tryjob,
+) map[*tryjob.Definition]*tryjob.ExecutionState_Execution {
+	ret := make(map[*tryjob.Definition]*tryjob.ExecutionState_Execution)
+
+	var totalUsedQuota int32
+	var failedTryjobs []*tryjob.Tryjob
+	for i, execution := range execState.Executions {
+		definition := execState.GetRequirement().GetDefinitions()[i]
+		attempt, r := needsRetry(definition, execution)
+		switch r {
+		case retryNotNeeded:
+			totalUsedQuota += execution.UsedQuota
+			continue
+		case retryDenied:
+			failedTryjobs = append(failedTryjobs, tryjobsByID[common.TryjobID(attempt.TryjobId)])
+			logging.Debugf(ctx, "tryjob %d cannot be retried as per recipe output", attempt.TryjobId)
+			execState.Status = tryjob.ExecutionState_FAILED
+		case reuseFailed:
+			ret[definition] = execution
+			continue
+		default:
+			// The tryjob is critical and failed, it would need to be retried for
+			// the Run to succeed.
+			ret[definition] = execution
+			failedTryjobs = append(failedTryjobs, tryjobsByID[common.TryjobID(attempt.TryjobId)])
+
+			// If retries are not configured, use this as a weight for failed tryjobs
+			// triggered by this run to ensure that the quota checks fail.
+			const defaultFailureWeight = 1
+
+			switch s := attempt.Result.Status; {
+			case execState.GetRequirement().GetRetryConfig() == nil:
+				execution.UsedQuota += defaultFailureWeight
+			case s == tryjob.Result_TIMEOUT:
+				execution.UsedQuota += execState.GetRequirement().GetRetryConfig().GetTimeoutWeight()
+			case s == tryjob.Result_FAILED_PERMANENTLY:
+				execution.UsedQuota += execState.GetRequirement().GetRetryConfig().GetFailureWeight()
+			case s == tryjob.Result_FAILED_TRANSIENTLY:
+				execution.UsedQuota += execState.GetRequirement().GetRetryConfig().GetTransientFailureWeight()
+			}
+			totalUsedQuota += execution.UsedQuota
+			if execution.UsedQuota > execState.Requirement.RetryConfig.GetSingleQuota() {
+				logging.Debugf(ctx, "tryjob %d cannot be retried due to insufficient quota", attempt.TryjobId)
+				execState.Status = tryjob.ExecutionState_FAILED
+			}
+		}
+	}
+	if totalUsedQuota > execState.GetRequirement().GetRetryConfig().GetGlobalQuota() {
+		logging.Debugf(ctx, "tryjobs cannot be retried due to insufficient global quota")
+		execState.Status = tryjob.ExecutionState_FAILED
+	}
+	if execState.Status == tryjob.ExecutionState_FAILED {
+		execState.FailureReason = composeReason(failedTryjobs)
+		return nil
+	}
+	return ret
 }
