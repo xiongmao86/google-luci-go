@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9365e6d0_1036bff2",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-25T19:51:51Z",
+      "side": 1,
+      "message": "yup. thanks for a summary. done.",
+      "parentUuid": "2ffc629b_8ecedf04",
+      "range": {
+        "startLine": 121,
+        "startChar": 27,
+        "endLine": 121,
+        "endChar": 67
+      },
+      "revId": "62799577b34c2ac4e65b3fe77adb4c1143073890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7425406e_64328eed",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-21T22:49:31Z",
       "side": 1,
       "message": "Del. It will make this line a block instead of a list.",
+      "range": {
+        "startLine": 141,
+        "startChar": 20,
+        "endLine": 141,
+        "endChar": 22
+      },
+      "revId": "62799577b34c2ac4e65b3fe77adb4c1143073890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e092fdf6_64ec780b",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-25T19:51:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7425406e_64328eed",
       "range": {
         "startLine": 141,
         "startChar": 20,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ca9b342_a2f1a0d8",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-25T19:51:51Z",
+      "side": 1,
+      "message": "That sounds like a great idea.\n\nHow about listing all the submit requirements for a CL that was not marked as approved?\n\ne.g.,\n-------\nCV cannot trigger .....\n  - review/123: \"Code-Review\"(satisfied), \"Code-Owner\"(unsatisfied),\n  - review/456: \"Code-Review\"(overridden), \"Code-Owner\"(satisfied)\n\n\nI assume that # of submit requirements are quite small in most cases, like 1 or 2.\nHence, the length of each line would be somewhat acceptable. Here are the advantages of listing all the submit requirements.\n\n1) Let users decide if an approval status is suspicious.\nWe can simply add the following at the comments.\n\n```\nIf a CL is listed as unapproved, while satisfying all the requirements, it\u0027s likely that the project and/or CV config is misconfigured. If any, please contact ... \n```\n\n2) (maybe) easier to understand the reasons of a rejection\nIf CV posts a comment both with satisfied and not-satisfied, then it could be easier for CV users to understand, as long as # of submit requirements is as small as 2 (or 3).,\n\n\nAlso, I like your proposal because it will make this work improve UX at a much higher chance. If this CL was to show the submit requirements for suspiciously unapproved CLs only, then nobody may never benefit from it, until suspiciously unapproved CLs are found. However, with your suggestion, this CL can improve UX for a commonly found case, which is missing LGTM.\n\nI think it\u0027d be super helpful for CrOS folks who happen to land a large stack of CLs.",
+      "parentUuid": "760c8961_b8a259a0",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 2
+      },
+      "revId": "62799577b34c2ac4e65b3fe77adb4c1143073890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7498b830_f3b95730",
         "filename": "cv/internal/acls/run_create.go",
         "patchSetId": 7
@@ -83,6 +155,30 @@
       "writtenOn": "2022-04-21T22:49:31Z",
       "side": 1,
       "message": "over 80 chars. move to next line.\n\nSame for all code in function.",
+      "range": {
+        "startLine": 358,
+        "startChar": 80,
+        "endLine": 358,
+        "endChar": 90
+      },
+      "revId": "62799577b34c2ac4e65b3fe77adb4c1143073890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d140ba_f4c52b09",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-25T19:51:51Z",
+      "side": 1,
+      "message": "👍 how did you catch this?",
+      "parentUuid": "7498b830_f3b95730",
       "range": {
         "startLine": 358,
         "startChar": 80,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e35b40ac_c7ac338a",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-25T19:51:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edb4bd94_fecb3f19",
+      "range": {
+        "startLine": 360,
+        "startChar": 75,
+        "endLine": 360,
+        "endChar": 89
+      },
+      "revId": "62799577b34c2ac4e65b3fe77adb4c1143073890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "549799e5_c48d31ec",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c748059_8e2ec26e",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-25T19:51:51Z",
+      "side": 1,
+      "message": "TIL; done",
+      "parentUuid": "549799e5_c48d31ec",
+      "range": {
+        "startLine": 373,
+        "startChar": 4,
+        "endLine": 373,
+        "endChar": 42
+      },
+      "revId": "62799577b34c2ac4e65b3fe77adb4c1143073890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb398dcb_34530173",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-04-21T22:49:31Z",
       "side": 1,
       "message": "```\ncase gerritpb.SubmitRequirementResultInfo_UNSATISFIED:\n  return false\ndefault:\n  logging.Errorf(ctx, \"Gerrit reports unknown SubmissionRequirement Status: %s\", req.GetStatus())\n  return false\n```\n\nI think we should be informed if Gerrit introduce new status so that we can properly categorize.",
+      "range": {
+        "startLine": 375,
+        "startChar": 2,
+        "endLine": 376,
+        "endChar": 15
+      },
+      "revId": "62799577b34c2ac4e65b3fe77adb4c1143073890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f519447a_3fea71eb",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-25T19:51:51Z",
+      "side": 1,
+      "message": "Done.\n\nIf Gerrit introduces a new Status, but we didn\u0027t update common/{api,proto} with the new Status, [1] would return an error, before CV reaches this point. That said, I made your suggestion, in case we forgot to update CV after common/{api,proto}/gerrit updates.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/api/gerrit/json.go;l\u003d637-639\n\n(Alternatively, we could use a static analysis like [2] to ensure that CV handles all the enums listed in common/proto/gerrit. However, I think it\u0027s over-engineering here)\n\n[2]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/static_test.go",
+      "parentUuid": "fb398dcb_34530173",
       "range": {
         "startLine": 375,
         "startChar": 2,
