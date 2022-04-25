@@ -22,6 +22,30 @@
       },
       "revId": "8827cfc6b5f6e16901b47a7be95311f92708a07d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bffc80a4_ce1c70d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1307983
+      },
+      "writtenOn": "2022-04-25T03:14:24Z",
+      "side": 1,
+      "message": "I guess its pretty easy to get to them from the first link :) but I defer to you for the convention around import CLs in this repo. Done.",
+      "parentUuid": "9fbc63a6_202d4d5d",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "8827cfc6b5f6e16901b47a7be95311f92708a07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
