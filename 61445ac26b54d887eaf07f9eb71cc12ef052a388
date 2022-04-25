@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f80af2af_3801bb61",
+        "filename": "common/logging/teelogger/teelogger.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-25T21:14:41Z",
+      "side": 1,
+      "message": "strictly speaking this is not correct: there\u0027s no guarantee that factories will return distinct logger.Logger instances. Theoretically a factory can decide to keep returning the same logger.Logger (in practice it doesn\u0027t happen, but still).\n\nI think it would be cleaner to de-generalize this a bit\n\n```\ntype leveledLogger {\n  level logging.Level\n  logger logging.Logger\n}\n\ntype teeImpl []leveledLogger\n\n...\n```\n\nand avoid using `map` in favor of just list of pairs",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "61445ac26b54d887eaf07f9eb71cc12ef052a388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
