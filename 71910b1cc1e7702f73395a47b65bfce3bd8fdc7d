@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167ab7f6_d0866752",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307983
+      },
+      "writtenOn": "2022-04-25T03:37:18Z",
+      "side": 1,
+      "message": "Sorry, created another change at https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3605007 (I don\u0027t think I\u0027ve created this change correctly).",
+      "revId": "71910b1cc1e7702f73395a47b65bfce3bd8fdc7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
