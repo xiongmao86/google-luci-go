@@ -340,6 +340,30 @@
       },
       "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ce3b6c_6613f82a",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-25T21:55:14Z",
+      "side": 1,
+      "message": "Note that even in regular datastore Ancestor queries are fully consistent (by default)",
+      "parentUuid": "d37ca5f1_53300337",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
