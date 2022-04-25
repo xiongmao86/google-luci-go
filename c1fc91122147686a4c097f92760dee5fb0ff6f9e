@@ -154,6 +154,30 @@
       },
       "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303c18f3_6e9f8a68",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-25T20:36:24Z",
+      "side": 1,
+      "message": "GetAll is doing a query, not getting fetching actual entities by \"Get\" (GetAll is perhaps a bad name :()",
+      "parentUuid": "d41abe0b_073f2fdd",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
