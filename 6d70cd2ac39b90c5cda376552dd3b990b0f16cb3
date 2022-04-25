@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dda8bbe_44e1f2cf",
+        "filename": "common/logging/teelogger/teelogger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-25T20:46:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf4a2cf0_b042937c",
+      "range": {
+        "startLine": 23,
+        "startChar": 37,
+        "endLine": 23,
+        "endChar": 44
+      },
+      "revId": "6d70cd2ac39b90c5cda376552dd3b990b0f16cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07936eb7_2d32e986",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-25T19:38:24Z",
       "side": 1,
       "message": "This will not work with fields correctly:\n\n```\nctx \u003d \u003csome initial context with Logger1\u003e\nctx \u003d teelogger.UseFiltered(ctx, \u003cLogger2\u003e)\n\nctx \u003d logging.SetField(ctx, \"activity\", \"something\")\nlogging.Infof(ctx, \"Blah\")\n\n// Logger1 would emit {\"blah\", {\"activity\": \"something\"}\n// Logger2 would emit just \"blah\".\n```\n\nInstead of logging.Logger UseFiltered should accept logging.Factory and construct logging.Logging inside the inner SetFactory callback based on `ic` (`ic` is where all fields are already known).\n\nFields are important, for example, when logging on GKE or GAE Second Gen. They end up in a structured form in Cloud Logging, allowing relatively efficient filtering logs by field, e.g. https://screenshot.googleplex.com/8bczfMhifRMj7PT.png where \"activity\" came from https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/server.go;l\u003d1037?q\u003d%22activity%22%20server.go\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "6d70cd2ac39b90c5cda376552dd3b990b0f16cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f4ac31_8d7d117f",
+        "filename": "common/logging/teelogger/teelogger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-25T20:46:24Z",
+      "side": 1,
+      "message": "Thank you for details. good to know. Done.",
+      "parentUuid": "07936eb7_2d32e986",
       "range": {
         "startLine": 80,
         "startChar": 1,
