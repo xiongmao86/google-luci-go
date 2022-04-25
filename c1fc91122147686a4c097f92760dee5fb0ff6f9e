@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e8b2a0_94391339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-25T21:53:12Z",
+      "side": 1,
+      "message": "Writing them... I was hoping you\u0027ll not notice :P",
+      "parentUuid": "d3c6c7fe_f005eb28",
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a8a2a02_e0fca569",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e006deb_cc79232f",
+        "filename": "deploy/api/rpcpb/assets.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-25T21:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8a2a02_e0fca569",
+      "range": {
+        "startLine": 57,
+        "startChar": 53,
+        "endLine": 57,
+        "endChar": 65
+      },
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0497240_edaea690",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-04-25T20:33:10Z",
       "side": 1,
       "message": "nit; add a comma.\n\n\"As a result, possible IDs ...\"",
+      "range": {
+        "startLine": 58,
+        "startChar": 71,
+        "endLine": 58,
+        "endChar": 72
+      },
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "721a063a_8fef5efe",
+        "filename": "deploy/api/rpcpb/assets.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-25T21:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0497240_edaea690",
       "range": {
         "startLine": 58,
         "startChar": 71,
@@ -112,6 +178,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9da6323e_9540fff7",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-25T21:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d8088df_222d9c1d",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f845ab1f_67f4e3d2",
         "filename": "deploy/service/rpcs/assets.go",
         "patchSetId": 1
@@ -123,6 +213,30 @@
       "writtenOn": "2022-04-25T20:26:24Z",
       "side": 1,
       "message": "it\u0027s too bad you can\u0027t order this by __key__",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 17
+      },
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be217fb6_8f07ca37",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-25T21:53:12Z",
+      "side": 1,
+      "message": "Eh, it doesn\u0027t matter, it\u0027s not a high traffic application.\n\nNote that it is possible to avoid Query altogether, since keys are sequential at it is not hard to \"predict\" them, but I decided to keep the query anyway since I think it is slightly faster and also slightly simpler.",
+      "parentUuid": "f845ab1f_67f4e3d2",
       "range": {
         "startLine": 92,
         "startChar": 9,
@@ -194,6 +308,30 @@
       "side": 1,
       "message": "ah you are right. I was confused between AssetHistory and HistoryEntry.",
       "parentUuid": "303c18f3_6e9f8a68",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "c1fc91122147686a4c097f92760dee5fb0ff6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37ca5f1_53300337",
+        "filename": "deploy/service/rpcs/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-25T21:53:12Z",
+      "side": 1,
+      "message": "Good observation. \n\nThe clean up cron deletes entities non-transactionally. It is theoretically possible the query tail will see e.g. an entity with ID 122 already deleted and entity with ID 121 still alive, in which case the result would have a gap: [124, 123, 121]. \n\nI suspect Spanner-based datastore (that luci-deploy GAE app is using) makes this very unlikely. Even if it happens, it affects only the very tail of the query with 1y old entities. I\u0027d prefer to ignore this problem.\n\nIf it would become an issue, the best fix is actually to make the cleanup cron delete AssetHistory entities transactionally, to make the whole tail disappear \"at once\". Then the query will never see any gaps.",
+      "parentUuid": "b542c4de_20302933",
       "range": {
         "startLine": 96,
         "startChar": 1,
