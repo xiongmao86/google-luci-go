@@ -21,6 +21,8 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/cv/internal/changelist"
@@ -41,6 +43,14 @@ const (
 		"CV cannot trigger the Run because of the following dependencies. " +
 		"They must be approved because their owners are not committers. " +
 		"Alternatively, you can ask the owner of this CL to trigger a dry-run."
+	untrustedDepsAllSuspicious = "" +
+		"That said, all they appear to satisfy all the submit requirements. " +
+		"It's possible that your project and/or CV could be misconfigured. " +
+		"Please contact your project's infra team."
+	untrustedDepsSomeSuspicious = "" +
+		"That said, the following CLs appear to satisfy all the submit requirements. " +
+		"It's possible that your project and/or CV could be misconfigured. " +
+		"Please contact your project's infra team."
 )
 
 // runCreateChecker holds the evaluation results of a CL Run, and checks
@@ -79,6 +89,7 @@ func (ck runCreateChecker) canTrustDeps(ctx context.Context) (evalResult, error)
 	if err := changelist.LoadCLs(ctx, deps); err != nil {
 		return no, err
 	}
+	var shouldHaveBeenTrusted []*changelist.CL
 	untrusted := deps[:0]
 	for _, d := range deps {
 		// Dep is trusted, if
@@ -104,6 +115,18 @@ func (ck runCreateChecker) canTrustDeps(ctx context.Context) (evalResult, error)
 			ck.trustedDeps.Add(d.ID)
 			continue
 		}
+		// It's possible that a CL is marked as not submittable, although all the submit
+		// requirements are met. It's likely a bug in the project config.
+		//
+		// Note that this does NOT include the not-approved CLs from committers.
+		// It's possible that they could also be marked as not-approved while satisfying
+		// all the requirements.
+		if len(d.Snapshot.GetGerrit().GetInfo().GetSubmitRequirements()) > 0 {
+			if checkSubmitRequirements(ctx, d) {
+				reportSuspiciouslyUnapproved(ctx, d, true)
+				shouldHaveBeenTrusted = append(shouldHaveBeenTrusted, d)
+			}
+		}
 		untrusted = append(untrusted, d)
 	}
 	if len(untrusted) == 0 {
@@ -113,9 +136,25 @@ func (ck runCreateChecker) canTrustDeps(ctx context.Context) (evalResult, error)
 	var sb strings.Builder
 	sb.WriteString(untrustedDeps)
 	for _, d := range untrusted {
-		sb.WriteString("\n  - ")
+		sb.WriteString("\n- ")
 		sb.WriteString(d.ExternalID.MustURL())
 	}
+	switch {
+	// are all untrusted deps suspicious?
+	case len(untrusted) == len(shouldHaveBeenTrusted) &&
+		untrusted[0] == shouldHaveBeenTrusted[0] &&
+		untrusted[len(untrusted)-1] == shouldHaveBeenTrusted[len(shouldHaveBeenTrusted)-1]:
+		sb.WriteString("\n\n")
+		sb.WriteString(untrustedDepsAllSuspicious)
+	case len(shouldHaveBeenTrusted) > 0:
+		sb.WriteString("\n\n")
+		sb.WriteString(untrustedDepsSomeSuspicious)
+		for _, d := range shouldHaveBeenTrusted {
+			sb.WriteString("\n - ")
+			sb.WriteString(d.ExternalID.MustURL())
+		}
+	}
+
 	return noWithReason(sb.String()), nil
 }
 
@@ -312,4 +351,90 @@ func evaluateCLs(ctx context.Context, cg *prjcfg.ConfigGroup, trs []*run.Trigger
 		}
 	}
 	return cks, nil
+}
+
+// checkSubmitRequirements returns true if all the applicable requirements
+// were satisfied.
+func checkSubmitRequirements(ctx context.Context, cl *changelist.CL) bool {
+	// if the snapshot is missing submit_requirements, it's probably that
+	// the Gerrit config hasn't been updated to use the submit requirements.
+	var nNA int
+	reqs := cl.Snapshot.GetGerrit().GetInfo().GetSubmitRequirements()
+	if len(reqs) == 0 {
+		return false
+	}
+
+	for _, req := range reqs {
+		switch req.GetStatus() {
+		case gerritpb.SubmitRequirementResultInfo_SUBMIT_REQUIREMENT_STATUS_UNSPECIFIED:
+			panic(errors.New("Unspecified SubmitRequirement.Status; this should never happen"))
+		case gerritpb.SubmitRequirementResultInfo_UNSATISFIED:
+			return false
+
+		// NOT_APPLICABLE is not shown in Gerrit UI, and the expression is not evaluated.
+		case gerritpb.SubmitRequirementResultInfo_NOT_APPLICABLE:
+			nNA++
+		// log the error. It may be helpful for diagnosing the reason of a Run rejection.
+		case gerritpb.SubmitRequirementResultInfo_ERROR:
+			logging.Warningf(ctx, "Gerrit reported SubmissionRequirement error %s", req)
+			return false
+
+		// these are the statuses that are considered to be satisfied.
+		case gerritpb.SubmitRequirementResultInfo_SATISFIED:
+		case gerritpb.SubmitRequirementResultInfo_OVERRIDDEN:
+		case gerritpb.SubmitRequirementResultInfo_FORCED:
+
+		default:
+			// This must be a bug in CV. If Gerrit added a new Status, but common/proto/gerrit
+			// doesn't have an equivalent status, common/api/gerrit would return an error
+			// when parsing a Gerrit ChangeInfo.
+			//
+			// If this happens, it indicates that this switch{} is missing an enum listed
+			// under common/proto/gerrit:SubmitRequirementResultInfo.Status.
+			logging.Errorf(ctx, "Unknown SubmitRequirementStatus %q", req.GetStatus().String())
+			return false
+		}
+	}
+
+	// Gerrit UI doesn't list the submit requirements with NOT_APPLICABLE, and it's possible
+	// that all the submit requirements were NOT_APPLICABLE for a given CL.
+	//
+	// If so, this consider that the CL does not to satisfy all the submit requirements, so
+	// that CV won't post a message for suspiciously unapproved CLs. That said,
+	// it's suspicious if all submit requirments are NOT_APPLICABLE.
+	//
+	// If the below error message is reported, please contact the Gerrit config maintainer,
+	// and ask for fixes.
+	if nNA == len(reqs) {
+		var b strings.Builder
+		fmt.Fprintf(&b, "In CL(%d), all submit requirements were NOT_APPLICABLE: ", cl.ID)
+		for i, req := range reqs {
+			comma := ", "
+			if i == 0 {
+				comma = ""
+			}
+			fmt.Fprintf(&b, "%s%s", comma, req.Name)
+		}
+		logging.Errorf(ctx, b.String())
+	}
+	return nNA != len(reqs)
+}
+
+func reportSuspiciouslyUnapproved(ctx context.Context, cl *changelist.CL, isDep bool) {
+	var b strings.Builder
+	target := "CL"
+	if isDep {
+		target = "dep-CL"
+	}
+	fmt.Fprintf(&b, "crbug/1300301: %s(%d) is not submittable, ", target, cl.ID)
+	fmt.Fprintf(&b, "while satisfying all the submit requirements - [")
+	for i, req := range cl.Snapshot.GetGerrit().GetInfo().GetSubmitRequirements() {
+		comma := ""
+		if i > 0 {
+			comma = ", "
+		}
+		fmt.Fprintf(&b, "%s(%s, %s)", comma, req.Name, req.Status.String())
+	}
+	fmt.Fprintf(&b, "]")
+	logging.Errorf(ctx, b.String())
 }
