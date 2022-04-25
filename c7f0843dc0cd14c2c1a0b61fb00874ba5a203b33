@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "060cd6cf_7e634d66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-25T22:11:54Z",
+      "side": 1,
+      "message": "Addressed all comments in a new stack of cls: 3606314: [cv] [tj] Implement computeRetries. | https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3606314",
+      "revId": "c7f0843dc0cd14c2c1a0b61fb00874ba5a203b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
