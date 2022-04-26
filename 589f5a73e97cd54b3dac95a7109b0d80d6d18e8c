@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6df025_bade894b",
+        "filename": "deploy/api/modelpb/deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-26T22:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76ea356d_39f1539d",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 77,
+        "endChar": 15
+      },
+      "revId": "589f5a73e97cd54b3dac95a7109b0d80d6d18e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b8088a8_72457ec3",
@@ -60,6 +84,30 @@
       "writtenOn": "2022-04-26T22:33:51Z",
       "side": 1,
       "message": "nvm; rev !\u003d commit",
+      "parentUuid": "3b8088a8_72457ec3",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "589f5a73e97cd54b3dac95a7109b0d80d6d18e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0d2a75_d3377101",
+        "filename": "deploy/api/modelpb/deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-26T22:53:18Z",
+      "side": 1,
+      "message": "I don\u0027t want to break existing entities in the luci-deploy-dev datastore. Also I\u0027m not really interested in commit details of `repo_rev`. If I replace `config_rev` with a Commit message, it would be odd to keep `repo_rev` as is. So I decided to keep `config_rev` and `repo_rev` both untouched and add extra details as a separate field.",
       "parentUuid": "3b8088a8_72457ec3",
       "range": {
         "startLine": 78,
