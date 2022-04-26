@@ -22,6 +22,30 @@
       },
       "revId": "61445ac26b54d887eaf07f9eb71cc12ef052a388",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d60f90e_0287434d",
+        "filename": "common/logging/teelogger/teelogger.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-26T01:07:06Z",
+      "side": 1,
+      "message": "resolved in offline chat. Thank you for explanation some cases. Done.",
+      "parentUuid": "f80af2af_3801bb61",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "61445ac26b54d887eaf07f9eb71cc12ef052a388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
