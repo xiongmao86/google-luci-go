@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95811809_1337f023",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-04-26T04:17:16Z",
+      "side": 1,
+      "message": "This is a fairly long list of caveats.  I wonder if a view enum (https://google.aip.dev/157#view-enumeration) might be slightly better, if there\u0027s only expected to be a small number of permutations in practice?\n\nStill, we already have read_mask fields on other requests with caveats (although simpler ones), so this seems acceptable to me.",
+      "range": {
+        "startLine": 484,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 13
+      },
+      "revId": "864ce16a018f7d44d6f906bb3d36ebfd216cf7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
