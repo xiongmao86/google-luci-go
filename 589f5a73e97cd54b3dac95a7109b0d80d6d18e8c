@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ea356d_39f1539d",
+        "filename": "deploy/api/modelpb/deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-26T22:28:48Z",
+      "side": 1,
+      "message": "nit; an",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 77,
+        "endChar": 15
+      },
+      "revId": "589f5a73e97cd54b3dac95a7109b0d80d6d18e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8088a8_72457ec3",
+        "filename": "deploy/api/modelpb/deployment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-26T22:28:48Z",
+      "side": 1,
+      "message": "alternatively, this message could have a field, `rev`, which replaces `Deployment.config_rev`?",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "589f5a73e97cd54b3dac95a7109b0d80d6d18e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
