@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e1ac2de_ffb62d97",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-26T01:29:45Z",
+      "side": 1,
+      "message": "\u003e\u003e I would list all submit requirements *only* when all requirements are satisfied\nAcked.\n\n\u003e\u003e I\u0027m not sure if they will understand the difference between  overridden  and  satisfied .\nAcked. I will update the logic to generate a message `satisfied` for all.\n\n\u003e\u003e for suspicious disapproval use case, I would just inline the message rather than append add the end\n\nThat\u0027s a good point, but I\u0027d like to make the inlined message as short as possible.\nIt\u0027s very likely that all or none of the deps are suspiciously unapproved, if it was due to misconfigurations.\n\ne.g.,\n* review/123: All requirements .... Please contact your Git admin.\n* review/456: All requirements .... Please contact your Git admin.\n\nHow about this?\n\n```\n* review/123: \"Code-Review\", \"Code-Owner\" unsatisfied\n* review/456: \"Code-Owner\" unsatisfied\n* review/789\" \"Code-Review\", \"Code-Owner\" satisfied, but the CL is unapproved.\n\nNote that Gerrit can report that a CL is unapproved while satisfying all the requirements. It\u0027s likely caused by misconfigured Gerrit configs. If any, please contact your Git admin.\n```\n\nThe latter message will be added only if there was any suspicious unapproved CL found.",
+      "parentUuid": "349bb3aa_956a7b60",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 2
+      },
+      "revId": "62799577b34c2ac4e65b3fe77adb4c1143073890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7498b830_f3b95730",
         "filename": "cv/internal/acls/run_create.go",
         "patchSetId": 7
