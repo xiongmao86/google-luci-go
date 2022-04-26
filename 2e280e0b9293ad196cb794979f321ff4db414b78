@@ -33,6 +33,24 @@
       "message": "I\u0027m trying to understand how we can split the version specified code if we ensure interpreter here. Do we plan to fork the vpython code for every version?",
       "revId": "2e280e0b9293ad196cb794979f321ff4db414b78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffeeed4b_021046d8",
+        "filename": "vpython/venv/venv.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-04-26T01:50:06Z",
+      "side": 1,
+      "message": "We\u0027d fork the code if and when there are changes that are incompatible with an old python version.\n\nToday we want to have vpython2.7 (guaranteed to keep 2.7 support) and plain vpython, which has no guarantee of keeping 2.7 support. We have not yet made any changes to the vpython code that actually break 2.7, so vpython2.7 can continue to link against the main luci-go/vpython module, and it would only provide the CIPD package for python 2.7.\n\nIf we make a change that breaks 2.7 compatibility (making the probing py3-only, switching to venv module, etc) then at that point we could fork the luci-go/vpython module, and change the vpython2.7 binary to link against the luci-go/vpython2.7 library.\n\nDoes this seem reasonable?",
+      "parentUuid": "9e472b80_2f5c056a",
+      "revId": "2e280e0b9293ad196cb794979f321ff4db414b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
