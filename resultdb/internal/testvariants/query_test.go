@@ -211,19 +211,21 @@ func TestQueryTestVariants(t *testing.T) {
 		})
 
 		Convey(`Field mask works`, func() {
-			q.Mask = mask.MustFromReadMask(
-				&pb.TestVariant{},
-				"results.*.result.name",
+			Convey(`with non-expected test variants`, func() {
+				q.Mask = mask.MustFromReadMask(
+					&pb.TestVariant{},
+					"results.*.result.name",
 
-				// Result fields that are included in the parent test variant will not
-				// be populated even when specified.
-				"results.*.result.test_id",
-				"results.*.result.variant_hash",
-				"results.*.result.variant",
-				"results.*.result.test_metadata",
-			)
+					// Result fields that are included in the parent test variant will not
+					// be populated even when specified.
+					"results.*.result.test_id",
+					"results.*.result.variant_hash",
+					"results.*.result.variant",
+					"results.*.result.test_metadata",
+				)
 
-			verifyFields := func(tvs []*pb.TestVariant) {
+				tvs, _ := mustFetch(q)
+
 				for _, tv := range tvs {
 					for _, result := range tv.Results {
 						// Check all results have and only have .Name populated.
@@ -245,14 +247,14 @@ func TestQueryTestVariants(t *testing.T) {
 						Results:     tv.Results,
 					})
 				}
-			}
-
-			Convey(`with non-expected test variants`, func() {
-				tvs, _ := mustFetch(q)
-				verifyFields(tvs)
 			})
 
 			Convey(`with expected test variants`, func() {
+				q.Mask = mask.MustFromReadMask(
+					&pb.TestVariant{},
+					"results.*.result.status",
+				)
+
 				// Ensure the last test result (ordered by TestId, then by VariantHash)
 				// is expected, so we can verify that the tail is trimmed properly.
 				testutil.MustApply(ctx,
@@ -260,7 +262,27 @@ func TestQueryTestVariants(t *testing.T) {
 				)
 				q.PageToken = pagination.Token("EXPECTED", "", "")
 				tvs, _ := mustFetch(q)
-				verifyFields(tvs)
+				for _, tv := range tvs {
+					for _, result := range tv.Results {
+						// Check all results have and only have .Status populated.
+						So(result.Result.Status, ShouldNotBeEmpty)
+						So(result, ShouldResembleProto, &pb.TestResultBundle{Result: &pb.TestResult{Status: result.Result.Status}})
+					}
+
+					// Check all results have and only have .TestId, .VariantHash,
+					// .Status, and .Results populated.
+					// Those fields should be included even when not specified.
+					So(tv.TestId, ShouldNotBeEmpty)
+					So(tv.VariantHash, ShouldNotBeEmpty)
+					So(tv.Status, ShouldNotBeEmpty)
+					So(tv.Results, ShouldNotBeEmpty)
+					So(tv, ShouldResembleProto, &pb.TestVariant{
+						TestId:      tv.TestId,
+						VariantHash: tv.VariantHash,
+						Status:      tv.Status,
+						Results:     tv.Results,
+					})
+				}
 				So(tvs[len(tvs)-1].TestId, ShouldEqual, "Tz0")
 			})
 		})

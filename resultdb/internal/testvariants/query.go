@@ -119,7 +119,7 @@ func (q *Query) resultSelectColumns(requiredColumns ...string) []string {
 		}
 	}
 
-	selectIfIncluded("InvocationId", "results.*.result.name", "results.*.result.invocation_id")
+	selectIfIncluded("InvocationId", "results.*.result.name")
 	selectIfIncluded("ResultId", "results.*.result.name", "results.*.result.result_id")
 	selectIfIncluded("IsUnexpected", "results.*.result.expected")
 	selectIfIncluded("Status", "results.*.result.status")
@@ -158,9 +158,11 @@ func (q *Query) decompressProto(src []byte, dest proto.Message) error {
 
 func (q *Query) toTestResultProto(r *tvResult, testID string) (*pb.TestResult, error) {
 	tr := &pb.TestResult{
-		Name:     pbutil.TestResultName(string(invocations.IDFromRowID(r.InvocationID)), testID, r.ResultID),
 		ResultId: r.ResultID,
 		Status:   pb.TestStatus(r.Status),
+	}
+	if r.InvocationID != "" && testID != "" && r.ResultID != "" {
+		tr.Name = pbutil.TestResultName(string(invocations.IDFromRowID(r.InvocationID)), testID, r.ResultID)
 	}
 	if r.StartTime.Valid {
 		tr.StartTime = pbutil.MustTimestampProto(r.StartTime.Time)
