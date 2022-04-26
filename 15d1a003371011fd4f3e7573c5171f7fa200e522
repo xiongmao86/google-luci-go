@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a59ecd_c0ba1a41",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-26T20:01:52Z",
+      "side": 1,
+      "message": "Maybe we could move this to a utility function similar to https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/util.go;l\u003d49-58?q\u003dcv%20LoadCLs\n\nFollow up CL is fine.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "15d1a003371011fd4f3e7573c5171f7fa200e522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a04d5d2_9ed51fbe",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-26T20:01:52Z",
+      "side": 1,
+      "message": "nit: I think AppendAttempt is a better name. With sounds like it will override all attempt.",
+      "range": {
+        "startLine": 92,
+        "startChar": 29,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "15d1a003371011fd4f3e7573c5171f7fa200e522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
