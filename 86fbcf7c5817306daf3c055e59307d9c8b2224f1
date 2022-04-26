@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1502b72_340d7c3b",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-26T22:29:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7dfa4415_0ab90152",
+      "revId": "86fbcf7c5817306daf3c055e59307d9c8b2224f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04afd825_50ef13df",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-04-26T19:52:40Z",
       "side": 1,
       "message": "This sounds odd for needsRetry method. What\u0027s preventing the caller access the latest attempt after getting retryRequired?",
+      "range": {
+        "startLine": 180,
+        "startChar": 3,
+        "endLine": 180,
+        "endChar": 73
+      },
+      "revId": "86fbcf7c5817306daf3c055e59307d9c8b2224f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b80717_d505d40b",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-26T22:29:53Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s need for it, just an artifact of when I broke the function out. Removed.",
+      "parentUuid": "04afd825_50ef13df",
       "range": {
         "startLine": 180,
         "startChar": 3,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1dcf70_87e79838",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-26T22:29:53Z",
+      "side": 1,
+      "message": "Thanks for the link. I somehow thought that since I couldn\u0027t put the first if in the switch, then it wouldn\u0027t make sense.\nIt looks better now.",
+      "parentUuid": "d6fec2ae_f7788087",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 2
+      },
+      "revId": "86fbcf7c5817306daf3c055e59307d9c8b2224f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd730b4b_d1af4ebe",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-04-26T19:52:40Z",
       "side": 1,
       "message": "I would say nonCritial because experimental !\u003d nonCritical",
+      "range": {
+        "startLine": 71,
+        "startChar": 33,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "86fbcf7c5817306daf3c055e59307d9c8b2224f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0884dec3_b0795b28",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-26T22:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd730b4b_d1af4ebe",
       "range": {
         "startLine": 71,
         "startChar": 33,
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9dfda1_cc0b1aa3",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-26T22:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd45fd43_5666ab22",
+      "revId": "86fbcf7c5817306daf3c055e59307d9c8b2224f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "336ea9f4_2a99eb5e",
@@ -117,6 +225,30 @@
       "writtenOn": "2022-04-26T19:52:40Z",
       "side": 1,
       "message": "Del. I don\u0027t think this takes any effect because Reuse should be false at this time, it is only set to true within scope of `reused tryjob failed`",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 47
+      },
+      "revId": "86fbcf7c5817306daf3c055e59307d9c8b2224f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb5c7a5_ed05c5f2",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-26T22:29:53Z",
+      "side": 1,
+      "message": "This was necessary because I had a bug: I was setting up execState outside the topmost convey so changes were persisting between tests. Removed",
+      "parentUuid": "336ea9f4_2a99eb5e",
       "range": {
         "startLine": 111,
         "startChar": 0,
