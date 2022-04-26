@@ -171,6 +171,7 @@ kinds = struct(
     MILO_VIEW = "luci.milo_view",
     CQ_VERIFIERS_ROOT = "luci.cq_verifiers_root",
     CQ_EQUIVALENT_BUILDER = "luci.cq_equivalent_builder",
+    CQ_LOCATION_FILTER = "luci.cq_location_filter",
 )
 
 # Keys is a collection of key constructors for various LUCI config nodes.
