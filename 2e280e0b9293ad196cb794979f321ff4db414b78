@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76f0b9d6_2bba7483",
+        "filename": "vpython/venv/venv.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-04-26T23:51:25Z",
+      "side": 1,
+      "message": "As discussed -- there is a cost to forking, in that we are carrying that code in the repo until that version of vpython is no longer used. I lean towards only forking when we are changing something that would break compatibility (which I don\u0027t think will be very frequent).\n\nIn any case I\u0027m not sure how this decision affects the implementation of ensureInterpreterPackage? We can pass in packages for just one interpreter version, or several, the implementation is very flexible.",
+      "parentUuid": "b4bafaa4_35968a4d",
+      "revId": "2e280e0b9293ad196cb794979f321ff4db414b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9836312_5406d76b",
         "filename": "vpython/venv/venv.go",
         "patchSetId": 3
@@ -85,6 +103,30 @@
       "side": 1,
       "message": "\u003e Error return value of `cfg.Python.Set` is not checked\n\nPlease fix.",
       "parentUuid": "d5223e02_a5eaf7cf",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 0
+      },
+      "revId": "2e280e0b9293ad196cb794979f321ff4db414b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "404c56c4_a7fd2cfb",
+        "filename": "vpython/venv/venv.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-04-26T23:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9836312_5406d76b",
       "range": {
         "startLine": 197,
         "startChar": 0,
