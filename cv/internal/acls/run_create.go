@@ -39,7 +39,11 @@ const (
 	ownerNotDryRunner    = "CV cannot trigger the Run for %q because %q is not a dry-runner."
 	notOwnerNotCommitter = "CV cannot trigger the Run for %q because %q is neither the CL owner nor a committer."
 	noLGTM               = "This CL needs to be approved first to trigger a Run."
-	untrustedDeps        = "" +
+	suspiciouslyNoLGTM   = "" +
+		"This CL appears to satisfy all the submit requirements. " +
+		"It's likely caused by an issue in Gerrit or Gerrit configuration. " +
+		"Please contact your Git admin."
+	untrustedDeps = "" +
 		"CV cannot trigger the Run because of the following dependencies. " +
 		"They must be approved because their owners are not committers. " +
 		"Alternatively, you can ask the owner of this CL to trigger a dry-run."
@@ -139,7 +143,7 @@ func (ck runCreateChecker) canCreateFullRun(ctx context.Context) (evalResult, er
 		if ck.isApproved {
 			return yes, nil
 		}
-		return noWithReason(noLGTM), nil
+		return noWithReason(noLGTMReason(ctx, ck.cl)), nil
 	}
 
 	// A non-committer can trigger a full-run,
@@ -162,7 +166,7 @@ func (ck runCreateChecker) canCreateFullRun(ctx context.Context) (evalResult, er
 		return noWithReason(fmt.Sprintf(ownerNotCommitter, ck.triggerer, ck.triggerer)), nil
 	}
 	if !ck.isApproved {
-		return noWithReason(noLGTM), nil
+		return noWithReason(noLGTMReason(ctx, ck.cl)), nil
 	}
 	return yes, nil
 }
@@ -214,7 +218,7 @@ func (ck runCreateChecker) canCreateDryRun(ctx context.Context) (evalResult, err
 			return noWithReason(fmt.Sprintf(ownerNotDryRunner, ck.triggerer, ck.triggerer)), nil
 		}
 		if !ck.isApproved {
-			return noWithReason(noLGTM), nil
+			return noWithReason(noLGTMReason(ctx, ck.cl)), nil
 		}
 		return ck.canTrustDeps(ctx)
 	}
@@ -327,6 +331,20 @@ func untrustedDepsReason(ctx context.Context, udeps []*changelist.CL) string {
 	}
 	if anySuspicious {
 		fmt.Fprintf(&sb, "\n\n%s", suspiciouslyUntrustedDeps)
+	}
+	return sb.String()
+}
+
+// noLGTMReason generates a RunCreate rejection comment for unapproved CL.
+func noLGTMReason(ctx context.Context, cl *changelist.CL) string {
+	var sb strings.Builder
+	sb.WriteString(noLGTM)
+	allSatisfied, msg := strSubmitReqsForUnapprovedCL(ctx, cl)
+	if len(msg) > 0 {
+		fmt.Fprintf(&sb, "\n: %s", msg)
+	}
+	if allSatisfied {
+		fmt.Fprintf(&sb, "\n\n%s", suspiciouslyNoLGTM)
 	}
 	return sb.String()
 }
