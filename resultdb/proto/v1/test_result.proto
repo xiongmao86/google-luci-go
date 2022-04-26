@@ -212,4 +212,42 @@ message TestExoneration {
   // Hash of the variant.
   // hex(sha256(sorted(''.join('%s:%s\n' for k, v in variant.items())))).
   string variant_hash = 6 [(google.api.field_behavior) = IMMUTABLE];
+
+  // Reasoning behind the exoneration, in machine-readable form.
+  ExonerationReason reason = 7 [(google.api.field_behavior) = IMMUTABLE];
+}
+
+// Reason why a test variant was exonerated.
+enum ExonerationReason {
+  // Reason was not specified.
+  // Not to be used in actual test exonerations; serves as a default value for
+  // an unset field.
+  EXONERATION_REASON_UNSPECIFIED = 0;
+
+  // The unexpected result was observed in the tree (i.e. without patch).
+  // This includes flaky and deterministic failure modes.
+  // Only use this status if there is signal that the unexpected result
+  // occurs without patchset. Otherwise, use CROSS_CL_FAILURE.
+  // Applies to unexpected results in presubmit/CQ runs only.
+  BROKEN_WITHOUT_PATCHSET = 1;
+
+  // The unexpected result was exonerated because similar results had been
+  // observed in presubmit runs for a number of other CLs (indicating
+  // it is present in the tree or in infra, perhaps in a flaky way).
+  // If it applies, prefer BROKEN_WITHOUT_PATCHSET.
+  // Applies to failures in presubmit/CQ runs only.
+  CROSS_CL_FAILURE = 2;
+
+  // The tests were not critical to the build or CQ run passing.
+  // This could be because more data is being collected to determine if
+  // they can be made critical (as is often the case for experimental
+  // test suites).
+  // If information exists indicating the tests are producing unexpected
+  // results, and the tests are not critical for that reason, prefer
+  // more specific reasons BROKEN_WITHOUT_PATCHSET or CROSS_CL_FAILURE.
+  NOT_CRITICAL = 3;
+
+  // The test result was an unexpected pass, and the project configured
+  // such results to be exonerated.
+  UNEXPECTED_PASS = 4;
 }
