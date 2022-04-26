@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a39aa6e1_35e7f093",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-26T23:55:21Z",
+      "side": 1,
+      "message": "It can actually return \"A, B satisfied, but the CL is unapproved\"\n\n(1) This CL needs to be approved ... because Code-Review not satisfied.\n(2) This CL needs to be approved ... because Code-Review satisfied, but the CL is unapproved.\n\n(1) sounds ok, but (2) may sound a bit confusing. \nWDYT of using \u0027;\u0027 instead of because?\nI think it sounds better.\nAlternatively, \u0027-\u0027 can be used.\n\n```\nThis CL needs to be approved first to trigger a Run; Code-Review not satisfied.\n\nThis CL needs to be approved first to trigger a Run; Code-Review satisfied, but the CL is unapproved. It\u0027s likely caused by an issue in Gerrit ...\n```",
+      "parentUuid": "7d503580_a869184b",
+      "range": {
+        "startLine": 344,
+        "startChar": 22,
+        "endLine": 344,
+        "endChar": 24
+      },
+      "revId": "4fb0b391a544377a7eb381e376dd1462bd8f6c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2773ddbf_61d2d7f5",
         "filename": "cv/internal/acls/run_create.go",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-26T23:26:32Z",
       "side": 1,
       "message": "I think the msg already include info in the first sentence of `suspiciouslyNoLGTM` consider just keep \"It\u0027s likely caused by an..\"",
+      "range": {
+        "startLine": 347,
+        "startChar": 29,
+        "endLine": 347,
+        "endChar": 47
+      },
+      "revId": "4fb0b391a544377a7eb381e376dd1462bd8f6c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deffad0c_2e8d2f93",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-26T23:55:21Z",
+      "side": 1,
+      "message": "great point. done",
+      "parentUuid": "2773ddbf_61d2d7f5",
       "range": {
         "startLine": 347,
         "startChar": 29,
