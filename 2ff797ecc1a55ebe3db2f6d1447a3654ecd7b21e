@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e68d053_36409f9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-26T06:27:39Z",
+      "side": 1,
+      "message": "Overall LGTM. One suggestion for the tests.",
+      "revId": "2ff797ecc1a55ebe3db2f6d1447a3654ecd7b21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb3b96a1_e59b0ac9",
+        "filename": "resultdb/internal/testvariants/query_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-26T06:27:39Z",
+      "side": 1,
+      "message": "clar: Maybe I\u0027ve misunderstood something, but I think the main cases that should be tested is a field mask that results in the smallest number of fields being returned, and the field mask that results in all fields being returned. (The latter probably being provided by the existing tests prior to the field mask change.)\n\nI think it would be good to test this for both expected and not-expected cases.\n\nIf you want to test what happens when you ask for just the status, then maybe add that as an additional test on top of all of the above.",
+      "range": {
+        "startLine": 252,
+        "startChar": 3,
+        "endLine": 256,
+        "endChar": 5
+      },
+      "revId": "2ff797ecc1a55ebe3db2f6d1447a3654ecd7b21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
