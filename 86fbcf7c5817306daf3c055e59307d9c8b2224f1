@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dfa4415_0ab90152",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-26T19:52:40Z",
+      "side": 1,
+      "message": "The variable ties to a specific use case rather than indicating the reliability. I would consider renaming to `retryRequiredSkippingQuota`.",
+      "revId": "86fbcf7c5817306daf3c055e59307d9c8b2224f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04afd825_50ef13df",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-26T19:52:40Z",
+      "side": 1,
+      "message": "This sounds odd for needsRetry method. What\u0027s preventing the caller access the latest attempt after getting retryRequired?",
+      "range": {
+        "startLine": 180,
+        "startChar": 3,
+        "endLine": 180,
+        "endChar": 73
+      },
+      "revId": "86fbcf7c5817306daf3c055e59307d9c8b2224f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fec2ae_f7788087",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-26T19:52:40Z",
+      "side": 1,
+      "message": "nit-nit: switch is more idometic in golang https://go.dev/doc/effective_go#switch\n\n```\nswitch lasAttempt:\u003d execution.Attempts[len(execution.Attempts)-1]; {\ncase definition.Critical:\n  return ...\ncase lastAttempt.Status !\u003d tryjob.Status_ENDED || lastAttempt.Result.Status \u003d\u003d tryjob.Result_SUCCEEDED:\n  return ...\ncase lastAttempt.Reused:\n  return ...\ncase lastAttempt.Result.GetOutput().GetRetry() \u003d\u003d recipe.Output_OUTPUT_RETRY_DENIED:\n  return ...\ndefault:\n  return ... \n}",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 2
+      },
+      "revId": "86fbcf7c5817306daf3c055e59307d9c8b2224f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd730b4b_d1af4ebe",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-26T19:52:40Z",
+      "side": 1,
+      "message": "I would say nonCritial because experimental !\u003d nonCritical",
+      "range": {
+        "startLine": 71,
+        "startChar": 33,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "86fbcf7c5817306daf3c055e59307d9c8b2224f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd45fd43_5666ab22",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-26T19:52:40Z",
+      "side": 1,
+      "message": "consider move it after L96 as the set up of `reused tryjob failed`",
+      "revId": "86fbcf7c5817306daf3c055e59307d9c8b2224f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336ea9f4_2a99eb5e",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-26T19:52:40Z",
+      "side": 1,
+      "message": "Del. I don\u0027t think this takes any effect because Reuse should be false at this time, it is only set to true within scope of `reused tryjob failed`",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 47
+      },
+      "revId": "86fbcf7c5817306daf3c055e59307d9c8b2224f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
