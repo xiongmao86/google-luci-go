@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe33e23b_87a011f6",
+        "filename": "common/logging/teelogger/teelogger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-26T01:19:33Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "784c70af6fc2da529ab52349dc56e99735208dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32886c3c_9f17b431",
+        "filename": "common/logging/teelogger/teelogger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-26T01:19:33Z",
+      "side": 1,
+      "message": "this is not necessary, it should not be nil. It is fine to panic in LogCall if it is nil (just like `Use` does).",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 14
+      },
+      "revId": "784c70af6fc2da529ab52349dc56e99735208dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9d7956_259ab286",
+        "filename": "common/logging/teelogger/teelogger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-26T01:19:33Z",
+      "side": 1,
+      "message": "I think it should be max(f.Level, logging.GetLevel(ic)): the level in the context always acts as a first filter, e.g. this code should NEVER actually emit any logging regardless what loggers are configured:\n\n```\nctx \u003d logging.SetLevel(ctx, logging.Error)\nlogging.Infof(ctx, \"This will never be printed\")\n```\n\nIf you want it to emit logs, I think UseFiltered should explicitly document that Filtered loggers ignore the current logging level in the context.",
+      "range": {
+        "startLine": 103,
+        "startChar": 15,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "784c70af6fc2da529ab52349dc56e99735208dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f92ca2_733034df",
+        "filename": "common/logging/teelogger/teelogger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-26T01:19:33Z",
+      "side": 1,
+      "message": "also unnecessary",
+      "range": {
+        "startLine": 108,
+        "startChar": 20,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "784c70af6fc2da529ab52349dc56e99735208dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
