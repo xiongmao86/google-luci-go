@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6c5aa7_aaad44e3",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-26T22:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f95f14b_6991b1f4",
+      "range": {
+        "startLine": 48,
+        "startChar": 54,
+        "endLine": 48,
+        "endChar": 55
+      },
+      "revId": "8cd74e3a4bab313577b494b3cf1b7130fedcd809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eede49e3_909820b1",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed97ac64_c2e06089",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-26T22:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eede49e3_909820b1",
+      "revId": "8cd74e3a4bab313577b494b3cf1b7130fedcd809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff252cea_8d40678d",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-04-26T21:00:27Z",
       "side": 1,
       "message": "Del. Not necessary. `String()` is implicitly called.",
+      "range": {
+        "startLine": 390,
+        "startChar": 76,
+        "endLine": 390,
+        "endChar": 85
+      },
+      "revId": "8cd74e3a4bab313577b494b3cf1b7130fedcd809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8bb782e_266c1977",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-26T22:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff252cea_8d40678d",
       "range": {
         "startLine": 390,
         "startChar": 76,
