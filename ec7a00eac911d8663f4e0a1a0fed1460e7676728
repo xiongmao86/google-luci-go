@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "113b8743_59ea1248",
+        "filename": "cv/internal/buildbucket/facade/facade.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-26T18:35:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e285524_0f658e6a",
+      "revId": "ec7a00eac911d8663f4e0a1a0fed1460e7676728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e94cbe07_ae039744",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-26T17:05:31Z",
       "side": 1,
       "message": "Del",
+      "revId": "ec7a00eac911d8663f4e0a1a0fed1460e7676728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4a9686_51c6e652",
+        "filename": "cv/internal/buildbucket/facade/facade.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-26T18:35:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e94cbe07_ae039744",
       "revId": "ec7a00eac911d8663f4e0a1a0fed1460e7676728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
