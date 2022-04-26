@@ -51,6 +51,48 @@
       "parentUuid": "9e472b80_2f5c056a",
       "revId": "2e280e0b9293ad196cb794979f321ff4db414b78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bafaa4_35968a4d",
+        "filename": "vpython/venv/venv.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-04-26T02:57:15Z",
+      "side": 1,
+      "message": "I can think two ways to manage the vpythons\u0027 versions\n\n- fork a new vpython for every python minor version regardless of our code compatibility\n- fork a new vpython only when we break the compatibility for old python version\n\nFor the first solution, we can specify an exact cpython version bind to the binary. Instead if we take the second solution, we use a range of versions and resolve the version tag in the spec.\n\nI\u0027m slightly lean to the forking for every verison because that\u0027s more mechanical (means we can forcast the required work a little easier) and only happenened once a year, but both are fine to me.",
+      "parentUuid": "ffeeed4b_021046d8",
+      "revId": "2e280e0b9293ad196cb794979f321ff4db414b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9836312_5406d76b",
+        "filename": "vpython/venv/venv.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-04-26T02:57:15Z",
+      "side": 1,
+      "message": "\u003e Error return value of `cfg.Python.Set` is not checked\n\nPlease fix.",
+      "parentUuid": "d5223e02_a5eaf7cf",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 0
+      },
+      "revId": "2e280e0b9293ad196cb794979f321ff4db414b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
