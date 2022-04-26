@@ -29,8 +29,6 @@ import (
 	"go.chromium.org/luci/common/proto/internal/testingpb"
 
 	. "github.com/smartystreets/goconvey/convey"
-
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestFixFieldMasks(t *testing.T) {
@@ -116,22 +114,6 @@ func TestFixFieldMasks(t *testing.T) {
 						]
 					}`,
 			)
-		})
-
-		Convey("invalid field", func() {
-			input := `{
-				"a": 1
-			}`
-			_, err := FixFieldMasksBeforeUnmarshal([]byte(input), reflect.TypeOf(testingpb.Simple{}))
-			So(err, ShouldErrLike, `unexpected field path "a"`)
-		})
-
-		Convey("invalid field nested", func() {
-			input := `{
-				"some": {"a": 1}
-			}`
-			_, err := FixFieldMasksBeforeUnmarshal([]byte(input), reflect.TypeOf(testingpb.Simple{}))
-			So(err, ShouldErrLike, `unexpected field path "some.a"`)
 		})
 
 		Convey("quotes", func() {

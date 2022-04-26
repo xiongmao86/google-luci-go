@@ -63,7 +63,7 @@ func readMessage(r *http.Request, msg proto.Message, fixFieldMasksForJSON bool) 
 			buf, err = luciproto.FixFieldMasksBeforeUnmarshal(buf, t)
 		}
 		if err == nil {
-			err = jsonpb.Unmarshal(bytes.NewBuffer(buf), msg)
+			err = (&jsonpb.Unmarshaler{AllowUnknownFields: true}).Unmarshal(bytes.NewBuffer(buf), msg)
 		}
 
 	case FormatText:

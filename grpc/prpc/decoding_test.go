@@ -91,7 +91,7 @@ func TestDecoding(t *testing.T) {
 		})
 
 		Convey("json", func() {
-			body := []byte(`{"name": "Lucy", "fields": "name"}`)
+			body := []byte(`{"name": "Lucy", "extra": 123, "fields": "name"}`)
 			Convey(ContentTypeJSON, func() {
 				testLucy(ContentTypeJSON, body)
 			})

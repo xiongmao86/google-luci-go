@@ -17,10 +17,8 @@ package proto
 import (
 	"bytes"
 	"encoding/json"
-	"fmt"
 	"reflect"
 	"strconv"
-	"strings"
 	"sync"
 	"unicode"
 
@@ -52,21 +50,17 @@ func FixFieldMasksBeforeUnmarshal(jsonMessage []byte, messageType reflect.Type) 
 	if err := json.Unmarshal(jsonMessage, &msg); err != nil {
 		return nil, err
 	}
-
-	if err := fixFieldMasksBeforeUnmarshal(make([]string, 0, 10), msg, messageType); err != nil {
-		return nil, err
-	}
-
+	fixFieldMasksBeforeUnmarshal(make([]string, 0, 10), msg, messageType)
 	return json.Marshal(msg)
 }
 
-func fixFieldMasksBeforeUnmarshal(fieldPath []string, msg map[string]interface{}, messageType reflect.Type) error {
+func fixFieldMasksBeforeUnmarshal(fieldPath []string, msg map[string]interface{}, messageType reflect.Type) {
 	fieldTypes := getFieldTypes(messageType)
 	for name, val := range msg {
 		localPath := append(fieldPath, name)
 		typ := fieldTypes[name]
 		if typ == nil {
-			return fmt.Errorf("unexpected field path %q", strings.Join(localPath, "."))
+			continue // an unknown field: this is fine and allowed in pRPC JSONPB
 		}
 
 		switch val := val.(type) {
@@ -77,9 +71,7 @@ func fixFieldMasksBeforeUnmarshal(fieldPath []string, msg map[string]interface{}
 
 		case map[string]interface{}:
 			if typ != structType && typ.Implements(protoMessageType) {
-				if err := fixFieldMasksBeforeUnmarshal(localPath, val, typ.Elem()); err != nil {
-					return err
-				}
+				fixFieldMasksBeforeUnmarshal(localPath, val, typ.Elem())
 			}
 
 		case []interface{}:
@@ -88,15 +80,12 @@ func fixFieldMasksBeforeUnmarshal(fieldPath []string, msg map[string]interface{}
 				for i, el := range val {
 					if subMsg, ok := el.(map[string]interface{}); ok {
 						elPath := append(localPath, strconv.Itoa(i))
-						if err := fixFieldMasksBeforeUnmarshal(elPath, subMsg, subMsgType); err != nil {
-							return err
-						}
+						fixFieldMasksBeforeUnmarshal(elPath, subMsg, subMsgType)
 					}
 				}
 			}
 		}
 	}
-	return nil
 }
 
 // convertFieldMask converts a FieldMask from a string according to
