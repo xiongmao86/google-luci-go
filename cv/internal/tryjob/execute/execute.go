@@ -120,7 +120,14 @@ func prepExecutionPlan(ctx context.Context, execState *tryjob.ExecutionState, r 
 		if err := datastore.Get(ctx, tryjobs); err != nil {
 			return nil, errors.Annotate(err, "failed to load tryjobs").Tag(transient.Tag).Err()
 		}
-		// TODO(robertocn): update the state and compute the plan
+
+		tryjobsByID := make(map[common.TryjobID]*tryjob.Tryjob, len(tryjobs))
+		for _, tj := range tryjobs {
+			tryjobsByID[tj.ID] = tj
+		}
+
+		updateAttempts(execState, tryjobsByID)
+		// TODO(robertocn) actually compute retries
 		return &plan{}, nil
 	case reqmtChanged:
 		// TODO(yiwzhang): compute the plan
@@ -133,4 +140,19 @@ func prepExecutionPlan(ctx context.Context, execState *tryjob.ExecutionState, r 
 // execute executes the plan and mutate the state.
 func (p plan) execute(ctx context.Context, r *run.Run, execState *tryjob.ExecutionState) (*tryjob.ExecuteTryjobsResult, error) {
 	panic("implement")
+}
+
+// updateAttempts updates the attempts associated with the given tryjobs.
+func updateAttempts(execState *tryjob.ExecutionState, tryjobsToUpdateByID map[common.TryjobID]*tryjob.Tryjob) {
+	for _, exec := range execState.Executions {
+		if len(exec.Attempts) == 0 {
+			continue
+		}
+		// Only look at the most recent attempt in the execution.
+		lastAttempt := exec.Attempts[len(exec.Attempts)-1]
+		if tj, present := tryjobsToUpdateByID[common.TryjobID(lastAttempt.TryjobId)]; present {
+			lastAttempt.Result = tj.Result
+			lastAttempt.Status = tj.Status
+		}
+	}
 }
