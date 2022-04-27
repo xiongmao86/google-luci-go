@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff05ac2_574f30f2",
+        "filename": "vpython/venv/venv.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-04-27T00:36:47Z",
+      "side": 1,
+      "message": "Oh, I misunderstood the version is resolved from spec. You are right this change won\u0027t affect that.",
+      "parentUuid": "76f0b9d6_2bba7483",
+      "revId": "2e280e0b9293ad196cb794979f321ff4db414b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9836312_5406d76b",
