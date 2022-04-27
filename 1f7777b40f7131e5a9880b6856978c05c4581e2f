@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9262d30c_1b47245f",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-27T01:07:33Z",
+      "side": 1,
+      "message": "I think this should be `noLGTM + suspiciouslyNoLGTM`",
+      "range": {
+        "startLine": 342,
+        "startChar": 9,
+        "endLine": 342,
+        "endChar": 27
+      },
+      "revId": "1f7777b40f7131e5a9880b6856978c05c4581e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
