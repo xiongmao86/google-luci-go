@@ -1037,10 +1037,40 @@ func setInfraAgentInputData(build *pb.Build, globalCfg *pb.SettingsCfg) {
 	}
 	cipdServer := globalCfg.GetCipd().GetServer()
 	id := protoutil.FormatBuilderID(build.Builder)
+loop:
 	for _, p := range userPackages {
 		if !builderMatches(id, p.Builders) {
 			continue
 		}
+
+		for _, exp := range build.GetInput().GetExperiments() {
+			for _, e := range p.GetOmitOnExperiment() {
+				if e == exp {
+					continue loop
+				}
+			}
+		}
+
+		if len(p.GetIncludeOnExperiment()) > 0 {
+			includeOnExperiment := false
+
+			for _, exp := range build.GetInput().GetExperiments() {
+				for _, e := range p.GetIncludeOnExperiment() {
+					if e == exp {
+						includeOnExperiment = true
+						break
+					}
+				}
+			}
+
+			if !includeOnExperiment {
+				continue
+			}
+
+		}
+
+		// p.IncludeOnExperiment
+
 		path := UserPackageDir
 		if p.Subdir != "" {
 			path = fmt.Sprintf("%s/%s", path, p.Subdir)
