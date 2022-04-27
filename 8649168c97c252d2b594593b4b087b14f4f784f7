@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a095b1ae_e6c36c10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-04-27T21:18:42Z",
+      "side": 1,
+      "message": "seems like a good breakdown of reasons to me.\n\nWeetbix is going to ignore both OCCURS exonerations for the purpose of filing bugs correct?\n\nDo you have plans to easily enable clients to distinguish between the two OCCURS cases in the batchgetpresubmitimpact RPC?",
+      "revId": "8649168c97c252d2b594593b4b087b14f4f784f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
