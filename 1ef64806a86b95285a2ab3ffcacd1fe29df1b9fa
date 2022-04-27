@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ba6a00d_05aa7b97",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-27T18:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9baa2af_9eb0fcff",
+      "range": {
+        "startLine": 30,
+        "startChar": 44,
+        "endLine": 30,
+        "endChar": 49
+      },
+      "revId": "1ef64806a86b95285a2ab3ffcacd1fe29df1b9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb46103e_65f79209",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-27T18:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d3764f_cbd33c29",
+      "revId": "1ef64806a86b95285a2ab3ffcacd1fe29df1b9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca9074f6_73f657eb",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-04-27T00:00:05Z",
       "side": 1,
       "message": "Since this become a general utility function. There\u0027s no guarantee that the Tryjob entity associated with provided ID exist. Therefore, we need to handle ErrNoSuchEntity. Consider following the pattern here: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/util.go;l\u003d76-90;drc\u003d778fdda4cbd014b982941d034cc53b01428c882a",
+      "revId": "1ef64806a86b95285a2ab3ffcacd1fe29df1b9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f231cd2d_d453a8c4",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-27T18:37:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca9074f6_73f657eb",
       "revId": "1ef64806a86b95285a2ab3ffcacd1fe29df1b9fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
