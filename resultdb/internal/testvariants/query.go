@@ -36,9 +36,6 @@ import (
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-// testResultLimit is the limit of test results each test variant includes.
-const testResultLimit = 10
-
 // AllFields is a field mask that selects all TestVariant fields.
 var AllFields = mask.All(&pb.TestVariant{})
 
@@ -55,6 +52,7 @@ func QueryMask(readMask *field_mask.FieldMask) (*mask.Mask, error) {
 type Query struct {
 	InvocationIDs invocations.IDSet
 	Predicate     *pb.TestVariantPredicate
+	ResultLimit   int // must be positive
 	PageSize      int // must be positive
 	// Consists of test variant status, test id and variant hash.
 	PageToken string
@@ -214,7 +212,7 @@ func (q *Query) queryTestVariantsWithUnexpectedResults(ctx context.Context, f fu
 	}
 	st.Params = q.params
 	st.Params["limit"] = q.PageSize
-	st.Params["testResultLimit"] = testResultLimit
+	st.Params["testResultLimit"] = q.ResultLimit
 
 	var b spanutil.Buffer
 	return spanutil.Query(ctx, st, func(row *spanner.Row) error {
@@ -321,7 +319,7 @@ func (q *Query) fetchTestVariantsWithOnlyExpectedResults(ctx context.Context) (t
 		trLen++
 		if current != nil {
 			if current.TestId == testId && current.VariantHash == variantHash {
-				if len(current.Results) < testResultLimit {
+				if len(current.Results) < q.ResultLimit {
 					current.Results = append(current.Results, &pb.TestResultBundle{
 						Result: tr,
 					})
