@@ -56,6 +56,12 @@ func (s *resultDBServer) BatchGetTestVariants(ctx context.Context, in *pb.BatchG
 	if err := validateBatchGetTestVariantsRequest(in); err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
+	switch {
+	case in.ResultLimit < 0:
+		return nil, appstatus.BadRequest(errors.Reason("result_limit must be positive").Err())
+	case in.ResultLimit == 0:
+		in.ResultLimit = 10
+	}
 
 	testIDs := make([]string, len(in.TestVariants))
 	type key struct {
@@ -83,6 +89,7 @@ func (s *resultDBServer) BatchGetTestVariants(ctx context.Context, in *pb.BatchG
 		InvocationIDs: invs,
 		TestIDs:       testIDs,
 		Predicate:     &pb.TestVariantPredicate{},
+		ResultLimit:   int(in.ResultLimit),
 		// Number chosen fairly arbitrarily.
 		PageSize:  1000,
 		PageToken: "",

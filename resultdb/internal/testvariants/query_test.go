@@ -48,6 +48,7 @@ func TestQueryTestVariants(t *testing.T) {
 		q := &Query{
 			InvocationIDs: invocations.NewIDSet("inv0", "inv1"),
 			PageSize:      100,
+			ResultLimit:   10,
 		}
 
 		fetch := func(q *Query) (tvs []*pb.TestVariant, token string, err error) {
@@ -453,6 +454,15 @@ func TestQueryTestVariants(t *testing.T) {
 					"40/T1/e3b0c44298fc1c14",
 				})
 			})
+		})
+
+		Convey(`ResultLimit works`, func() {
+			q.ResultLimit = 2
+			tvs, _ := mustFetch(q)
+
+			for _, tv := range tvs {
+				So(len(tv.Results), ShouldBeLessThanOrEqualTo, q.ResultLimit)
+			}
 		})
 	})
 }

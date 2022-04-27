@@ -43,6 +43,12 @@ func (s *resultDBServer) QueryTestVariants(ctx context.Context, in *pb.QueryTest
 	if err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
+	switch {
+	case in.ResultLimit < 0:
+		return nil, appstatus.BadRequest(errors.Reason("result_limit must be positive").Err())
+	case in.ResultLimit == 0:
+		in.ResultLimit = 10
+	}
 
 	// Open a transaction.
 	ctx, cancel := span.ReadOnlyTransaction(ctx)
@@ -58,6 +64,7 @@ func (s *resultDBServer) QueryTestVariants(ctx context.Context, in *pb.QueryTest
 	q := testvariants.Query{
 		InvocationIDs: invs,
 		Predicate:     in.Predicate,
+		ResultLimit:   int(in.ResultLimit),
 		PageSize:      pagination.AdjustPageSize(in.PageSize),
 		PageToken:     in.PageToken,
 		Mask:          readMask,
