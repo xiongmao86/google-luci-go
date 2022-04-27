@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f2aa5a3_aff149f1",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-27T22:06:01Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "064a4c8d_b4d943a3",
+      "range": {
+        "startLine": 38,
+        "startChar": 68,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "fb80c5ffa9a40db3e2b17bb47707779441e951ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ceecb647_7501e57a",
         "filename": "cv/internal/acls/run_create.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-27T21:44:20Z",
       "side": 1,
       "message": "it may be safer to do\n```\nemail :\u003d id.Email()\nif email \u003d\u003d \"\" {\n  return id.Value()\n}\n```",
+      "range": {
+        "startLine": 418,
+        "startChar": 1,
+        "endLine": 423,
+        "endChar": 2
+      },
+      "revId": "fb80c5ffa9a40db3e2b17bb47707779441e951ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a772e0f_c6e4d8e6",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-27T22:06:01Z",
+      "side": 1,
+      "message": "If we return id.Value, then we won\u0027t surface the kind of identity (bot/project/service)\n\nHow about\n```\nemail :\u003d id.Email()\nif email \u003d\u003d \"\" {\n  return string(id)\n}\n```",
+      "parentUuid": "ceecb647_7501e57a",
       "range": {
         "startLine": 418,
         "startChar": 1,
