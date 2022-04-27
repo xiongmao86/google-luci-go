@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad969825_deb3ce4c",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-27T00:52:02Z",
+      "side": 1,
+      "message": "I think we can move this above the switch statement, there\u0027s no harm always adding up quota imo.",
+      "revId": "fb44964d6e5cd13343dba5eb1b27943cc83995d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc64e1a_03804426",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-27T00:52:02Z",
+      "side": 1,
+      "message": "Is this necessary? same as L219",
+      "range": {
+        "startLine": 212,
+        "startChar": 3,
+        "endLine": 212,
+        "endChar": 11
+      },
+      "revId": "fb44964d6e5cd13343dba5eb1b27943cc83995d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd879678_4772fc41",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-27T00:52:02Z",
+      "side": 1,
+      "message": "Del or move to L187 because this could be misleading in the log if tomorrow retry could be denied by something other than recipe output.",
+      "revId": "fb44964d6e5cd13343dba5eb1b27943cc83995d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b757bdb_df552ce3",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-27T00:52:02Z",
+      "side": 1,
+      "message": "Smart, but would it be more clearer if we have another `case execState.GetRequirement().GetRetryConfig() \u003d\u003d nil` after `case retryRequiredIgnoreQuota` that fail the state and add to failed tryjob?",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 33
+      },
+      "revId": "fb44964d6e5cd13343dba5eb1b27943cc83995d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20af9f46_7e14f2e2",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-27T00:52:02Z",
+      "side": 1,
+      "message": "```\ndefault:\n  // log unexpected status.\n  // use failure weight for unexpected status.\n}\n```",
+      "range": {
+        "startLine": 239,
+        "startChar": 3,
+        "endLine": 239,
+        "endChar": 4
+      },
+      "revId": "fb44964d6e5cd13343dba5eb1b27943cc83995d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
