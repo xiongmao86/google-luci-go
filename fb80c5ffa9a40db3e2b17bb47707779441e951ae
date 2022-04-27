@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc584715_9ebfaf28",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-27T22:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f2aa5a3_aff149f1",
+      "range": {
+        "startLine": 38,
+        "startChar": 68,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "fb80c5ffa9a40db3e2b17bb47707779441e951ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ceecb647_7501e57a",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "If we return id.Value, then we won\u0027t surface the kind of identity (bot/project/service)\n\nHow about\n```\nemail :\u003d id.Email()\nif email \u003d\u003d \"\" {\n  return string(id)\n}\n```",
       "parentUuid": "ceecb647_7501e57a",
+      "range": {
+        "startLine": 418,
+        "startChar": 1,
+        "endLine": 423,
+        "endChar": 2
+      },
+      "revId": "fb80c5ffa9a40db3e2b17bb47707779441e951ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0c5af2_a6828035",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-27T22:17:54Z",
+      "side": 1,
+      "message": "Actually, dumb me. I don\u0027t even need this. We assemble the user identity using email, we should just use the email instead of parsing. The identity will never be bot/project/service.",
+      "parentUuid": "4a772e0f_c6e4d8e6",
       "range": {
         "startLine": 418,
         "startChar": 1,
