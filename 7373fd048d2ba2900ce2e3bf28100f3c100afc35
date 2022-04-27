@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66ae456_358d5c4b",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-27T21:19:23Z",
+      "side": 1,
+      "message": "I would prefer:\n  * make a stringset for build.Input.Experiments\n  * make an experimentsMatch(experimentSet, p.IncludeOnExperiments, p.OmitOnExperiments) function\n  * use that like builderMatches above in this loop.",
+      "revId": "7373fd048d2ba2900ce2e3bf28100f3c100afc35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b5258a4_31f7032c",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 6157,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-27T21:19:23Z",
+      "side": 1,
+      "message": "I think there\u0027s no test for omit?",
+      "revId": "7373fd048d2ba2900ce2e3bf28100f3c100afc35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
