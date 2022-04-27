@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73e2027_739ea271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-27T22:05:09Z",
+      "side": 1,
+      "message": "Maybe this can be done in conjunction with a specific header X-Prpc-Loose-Parse or something? Then our prpc clients can set this (when the message is coming from an actual proto), but other clients will still get the old (400) behavior?",
+      "parentUuid": "1a1c5cbc_e8f7bf29",
+      "revId": "231d5b84694ca0929992aa1fabde6c1f64724570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6a075f8_a6d1227c",
