@@ -306,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a781b5f_b779838a",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-27T00:36:27Z",
+      "side": 1,
+      "message": "I wouldn\u0027t recommend any global state management tool out of the box unless they need it, I think something like React Query would suffice for most small to medium sized apps. Combined with React Context, they will have all the tools they need.\nI would recommend redux if the app grows bigger or if they have complex state management to handle.",
+      "parentUuid": "47e6e014_c8a3e3c8",
+      "range": {
+        "startLine": 4,
+        "startChar": 72,
+        "endLine": 4,
+        "endChar": 145
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fa2eebbd_e7a2e827",

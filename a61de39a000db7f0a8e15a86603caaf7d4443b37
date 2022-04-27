@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c79935c_4a2f6947",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-27T00:36:27Z",
+      "side": 1,
+      "message": "I agree that having multiple projects adds some maintenance overhead, the only issue I have with one project is it might require too much work upfront to opt out of things that you don\u0027t need (Create React App has that issue usually). \nI wanted to give devs 3 skeletal projects, each using different paradigms of state management.\nI will add an RPC call here.",
+      "parentUuid": "19d39ba1_585fdaa0",
+      "revId": "a61de39a000db7f0a8e15a86603caaf7d4443b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "384a5d51_8284e2fb",
         "filename": "examples/reactjs/no_state_management/README.md",
         "patchSetId": 2
