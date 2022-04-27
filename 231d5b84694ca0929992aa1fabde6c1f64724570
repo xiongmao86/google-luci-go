@@ -70,6 +70,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef0a6f9_38dda23b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-27T22:32:43Z",
+      "side": 1,
+      "message": "OTOH IIRC it caused multiple mini-outages of bbagent \u003c-\u003e buildbucket due to outdated protos and bbagent using JSON because binary protos on Python GAE are super slow (is it still using JSON?..).\n\nWe make this configurable per call using some header (or extending Content-Type). Meh.\n\nFor RPC Explorer specifically, we can move schema validation to the client side (it has descriptors and already uses them for auto-complete).",
+      "revId": "231d5b84694ca0929992aa1fabde6c1f64724570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6a075f8_a6d1227c",
