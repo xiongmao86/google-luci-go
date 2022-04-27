@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b42d7c9a_e485bcf2",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-27T00:41:29Z",
+      "side": 1,
+      "message": "ah I see. But the second message is still repeating itself (i.e. This CL needs to be approved is the same meaning as the CL is unapproved). Maybe we should just customize the message for all cases. Like\n\n```\nswitch {\ncase allSatisfied:\n  return fmt.Sprintf(\"%s However, all requirements appear to be satisfied. %s\", noLGTM, suspiciouslyNoLGTM)\ncase msg !\u003d \"\":\n  return fmt.Sprintf(\u0026sb, \"%s This CL is not approved because requirement %s\", noLGTM, msg)\ndefault:\n  return noLGTM\n```\n\nWDYT?",
+      "parentUuid": "a39aa6e1_35e7f093",
+      "range": {
+        "startLine": 344,
+        "startChar": 22,
+        "endLine": 344,
+        "endChar": 24
+      },
+      "revId": "4fb0b391a544377a7eb381e376dd1462bd8f6c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2773ddbf_61d2d7f5",
         "filename": "cv/internal/acls/run_create.go",
         "patchSetId": 7
