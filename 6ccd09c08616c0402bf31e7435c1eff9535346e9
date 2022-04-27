@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef387d5_a1fac7c8",
+        "filename": "server/auth/service/protocol/components/auth/proto/replication.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-27T20:34:04Z",
+      "side": 1,
+      "message": "it weirds me out that this doesn\u0027t match...",
+      "revId": "6ccd09c08616c0402bf31e7435c1eff9535346e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
