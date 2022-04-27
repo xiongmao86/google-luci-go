@@ -16,6 +16,52 @@
       "message": "r",
       "revId": "c47bf4e8428a7bc29db9931b0072b68b42598b40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6970492b_35231cd8",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-27T20:26:00Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 374,
+        "startChar": 53,
+        "endLine": 374,
+        "endChar": 54
+      },
+      "revId": "c47bf4e8428a7bc29db9931b0072b68b42598b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48daa160_221b51ba",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-27T20:26:00Z",
+      "side": 1,
+      "message": "Nit: Based on the message I saw early today https://screenshot.googleplex.com/7fxxR4sFKGQNUAa. I will add\n\n```\ncase len(unsatisfied) \u003d\u003d 1:\n  msg \u003d fmt.Sprintf(\"%s is not satisfied\", unsatisfied[0]) \ndefault:\n  msg \u003d fmt.Sprintf(\"%s are not satisfied\", join(unsatisfied))\n}\n```",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 378,
+        "endChar": 58
+      },
+      "revId": "c47bf4e8428a7bc29db9931b0072b68b42598b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
