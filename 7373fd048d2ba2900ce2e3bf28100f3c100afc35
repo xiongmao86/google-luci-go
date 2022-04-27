@@ -33,6 +33,46 @@
       "message": "I think there\u0027s no test for omit?",
       "revId": "7373fd048d2ba2900ce2e3bf28100f3c100afc35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a245aa3_7d57eaa1",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-27T21:21:43Z",
+      "side": 1,
+      "message": "I would say \"builds\" instead of \"builder\" here (since experiments can be set per-build, not just on a builder). I would also say \"any of these experiments\".",
+      "range": {
+        "startLine": 72,
+        "startChar": 34,
+        "endLine": 72,
+        "endChar": 41
+      },
+      "revId": "7373fd048d2ba2900ce2e3bf28100f3c100afc35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf4c7ee_d6412f97",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-27T21:21:43Z",
+      "side": 1,
+      "message": "Maybe:\n\nIf non-empty, include this package only on builds which have any of these experiments set. `omit_on_experiment` takes precedence if an experiment is in\nboth of these lists.",
+      "revId": "7373fd048d2ba2900ce2e3bf28100f3c100afc35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
