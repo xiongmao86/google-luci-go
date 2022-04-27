@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bf584c_496c2d27",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-27T23:51:12Z",
+      "side": 1,
+      "message": "Yep. Done. Only needed to adjust the accumulation in the default clause ptal.",
+      "parentUuid": "ad969825_deb3ce4c",
+      "revId": "fb44964d6e5cd13343dba5eb1b27943cc83995d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdc64e1a_03804426",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-04-27T00:52:02Z",
       "side": 1,
       "message": "Is this necessary? same as L219",
+      "range": {
+        "startLine": 212,
+        "startChar": 3,
+        "endLine": 212,
+        "endChar": 11
+      },
+      "revId": "fb44964d6e5cd13343dba5eb1b27943cc83995d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eaefed8_57b72be6",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-27T23:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc64e1a_03804426",
       "range": {
         "startLine": 212,
         "startChar": 3,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc5068d_ccd7d1af",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-27T23:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd879678_4772fc41",
+      "revId": "fb44964d6e5cd13343dba5eb1b27943cc83995d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b757bdb_df552ce3",
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da01b13c_dbf74b40",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-27T23:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b757bdb_df552ce3",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 33
+      },
+      "revId": "fb44964d6e5cd13343dba5eb1b27943cc83995d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20af9f46_7e14f2e2",
@@ -94,6 +178,30 @@
       "writtenOn": "2022-04-27T00:52:02Z",
       "side": 1,
       "message": "```\ndefault:\n  // log unexpected status.\n  // use failure weight for unexpected status.\n}\n```",
+      "range": {
+        "startLine": 239,
+        "startChar": 3,
+        "endLine": 239,
+        "endChar": 4
+      },
+      "revId": "fb44964d6e5cd13343dba5eb1b27943cc83995d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af74eaa9_b64e13b6",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-04-27T23:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20af9f46_7e14f2e2",
       "range": {
         "startLine": 239,
         "startChar": 3,
