@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87141369_910e21d5",
+        "filename": "resultdb/internal/services/resultdb/batch_get_test_variants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-04-28T02:11:41Z",
+      "side": 1,
+      "message": "I think you should also add tests to batch_get_variants_test.go and query_test_variants_test.go for the result_limit field.",
+      "revId": "0812bfc6fd2923159c8aa2fb5d6fff9f2d6cf08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
