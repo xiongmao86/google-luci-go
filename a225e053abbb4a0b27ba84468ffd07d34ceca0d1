@@ -87,6 +87,30 @@
       },
       "revId": "a225e053abbb4a0b27ba84468ffd07d34ceca0d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e31dca_be35d327",
+        "filename": "deploy/service/ui/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-28T21:05:47Z",
+      "side": 1,
+      "message": "\u003e I guess you want assetIDs to be valid in the URL representation(w/o URL encoding) as well?\n\nYes.\n\n\u003e I guess not, but using EscapePath() doesn\u0027t seem hard to my eyes, either.\n\nI still don\u0027t understand what problem it solves. It looks like a complication to me. Besides, it appears either http.Server or the router we are using already handles escaped paths just fine (by deescaping automatically). This URL works as expected: http://localhost:8800/a/apps%2fchrome-infra-packages-dev%2fhistory%2f13\n\n\u003e Can you elaborate more on \"any number of them in the output\"?\n\nFrom the doc: https://pkg.go.dev/net/url#URL.EscapedPath\n\n```\nIn general there are multiple possible escaped forms of any path. EscapedPath returns u.RawPath when it is a valid escaping of u.Path.\n```\n\nGiven \"apps/stuff%2fhistory\" it would return \"apps/stuff%2fhistory\". Given \"apps%2fstuff%2fhistory\" it would return \"apps%2fstuff%2fhistory\". Both are valid escaping of \"apps/stuff/history\". It means splitting URL.EscapedPath() on \"/\" leads to undefined result (since position of \"/\" or their number depends on how the path was escaped in the original HTTP request).\n\nI still don\u0027t understand what problem you are proposing to solve with EscapedPath.",
+      "parentUuid": "512c1e98_11fb12da",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "a225e053abbb4a0b27ba84468ffd07d34ceca0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
