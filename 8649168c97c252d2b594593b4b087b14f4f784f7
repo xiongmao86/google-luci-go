@@ -16,6 +16,41 @@
       "message": "seems like a good breakdown of reasons to me.\n\nWeetbix is going to ignore both OCCURS exonerations for the purpose of filing bugs correct?\n\nDo you have plans to easily enable clients to distinguish between the two OCCURS cases in the batchgetpresubmitimpact RPC?",
       "revId": "8649168c97c252d2b594593b4b087b14f4f784f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d54173f_ee333256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-28T00:25:16Z",
+      "side": 1,
+      "message": "\u003e Weetbix is going to ignore both OCCURS exonerations for the purpose of filing bugs correct?\nYes.\n\n\u003e Do you have plans to easily enable clients to distinguish between the two OCCURS cases in the batchgetpresubmitimpact RPC?\nNot at this stage. IIRC, the RPC will return impact before exoneration. We might need to change this.",
+      "parentUuid": "a095b1ae_e6c36c10",
+      "revId": "8649168c97c252d2b594593b4b087b14f4f784f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852b3398_c84b57ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-28T00:25:16Z",
+      "side": 1,
+      "message": "Will wait for abennetts@ approval.",
+      "revId": "8649168c97c252d2b594593b4b087b14f4f784f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
