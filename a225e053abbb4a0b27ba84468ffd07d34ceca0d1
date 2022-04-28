@@ -111,6 +111,30 @@
       },
       "revId": "a225e053abbb4a0b27ba84468ffd07d34ceca0d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b5d6bf_5f306b89",
+        "filename": "deploy/service/ui/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-28T21:55:10Z",
+      "side": 1,
+      "message": "\u003e\u003e It means splitting URL.EscapedPath() on \"/\" leads to undefined result (since position of \"/\" or their number depends on how the path was escaped in the original HTTP request).\nYou are right. If all assetIDs are valid w/o URL encoding, then we don\u0027t need the complication.\n\n\u003e\u003e I still don\u0027t understand what problem you are proposing to solve with EscapedPath.\nPlease ignore my comment. 😞",
+      "parentUuid": "f5e31dca_be35d327",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "a225e053abbb4a0b27ba84468ffd07d34ceca0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
