@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ef77b1b_83b0a813",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-28T05:05:12Z",
+      "side": 1,
+      "message": "I have added a couple of state management solutions for server state. I would love to see this project used in the future in another example app that generate a go project out of the box.",
+      "parentUuid": "001414dd_ffe6a6c1",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bcd2794_d91396e1",
         "filename": "examples/reactjs/no_state_management/.eslintrc.cjs",
         "patchSetId": 4
@@ -183,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e955f31e_2531f7bd",
+        "filename": "examples/reactjs/no_state_management/App.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-28T05:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b147b1ff_77d86aad",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74da2faf_d5727714",
@@ -220,6 +262,30 @@
       "side": 1,
       "message": "That\u0027s good to know, I will modify my eslint to do that, I am actually using `@typescript-eslint/indent` not sure why google\u0027s rules are not being applied for this, will look into it.",
       "parentUuid": "74da2faf_d5727714",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 4
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d345393d_25d7de74",
+        "filename": "examples/reactjs/no_state_management/App.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-28T05:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bf8c333_12bb6c3c",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -374,6 +440,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "41049378_a0ac888e",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-28T05:05:12Z",
+      "side": 1,
+      "message": "Added multiple state management solutions.",
+      "parentUuid": "9a781b5f_b779838a",
+      "range": {
+        "startLine": 4,
+        "startChar": 72,
+        "endLine": 4,
+        "endChar": 145
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fa2eebbd_e7a2e827",
         "filename": "examples/reactjs/no_state_management/README.md",
         "patchSetId": 4
@@ -479,6 +569,24 @@
       "side": 1,
       "message": "That probably should have been customizable, copy paste error 😞, will remove it 😊",
       "parentUuid": "03843366_654554fc",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c028fbb4_294c610a",
+        "filename": "examples/reactjs/no_state_management/cypress.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-28T05:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcf43abe_75eecdfc",
       "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c90358_86f6492a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-28T05:05:12Z",
+      "side": 1,
+      "message": "On second thought I added the state management to this project.",
+      "parentUuid": "2c79935c_4a2f6947",
+      "revId": "a61de39a000db7f0a8e15a86603caaf7d4443b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "384a5d51_8284e2fb",
