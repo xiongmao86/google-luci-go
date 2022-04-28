@@ -16,6 +16,29 @@
       "message": "More HTML goo 😞\n\nLooks like this: https://screenshot.googleplex.com/AR7VPhjwYnBXEvq.png\n\nI also realized recording UP-TO-DATE decisions at all weren\u0027t such a great idea. The history ends up \"stripped\": UPDATED, UP-TO-DATE, UPDATED, UP-TO-DATE, ... I think I\u0027ll drop all UP-TO-DATE decisions from the history, they aren\u0027t very useful.",
       "revId": "a225e053abbb4a0b27ba84468ffd07d34ceca0d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc53b38_b3f98139",
+        "filename": "deploy/service/ui/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-28T18:21:14Z",
+      "side": 1,
+      "message": "it looks like this assumes that an asset ID can contain / characters.\nIt\u0027d be easier and safer to use ctx.Request.URL.EscapedPath()?\n\ne.g.,\n```\npath :\u003d strings.TrimPrefix(ctx.Request.URL.EscapedPath(), \"/\")\nchunks :\u003d ...\n...\n\nif l \u003c 2 {\n  return ui.assetPage(...)\n}\n\nassetID :\u003d url.QueryUnescape(l[2])\n```",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "a225e053abbb4a0b27ba84468ffd07d34ceca0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
