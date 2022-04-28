@@ -99,7 +99,7 @@ func TestQueryTestVariants(t *testing.T) {
 			insert.TestResults("inv1", "Tz", nil, pb.TestStatus_SKIP, pb.TestStatus_SKIP),
 
 			insert.TestExonerations("inv0", "T1", nil, pb.ExonerationReason_OCCURS_ON_OTHER_CLS, 1),
-			insert.TestExonerationsLegacy("inv0", "T2", nil, 1),
+			insert.TestExonerations("inv0", "T2", nil, pb.ExonerationReason_EXONERATION_REASON_UNSPECIFIED, 1),
 		)...)
 
 		// Insert an additional TestResult for comparing TestVariant.Results.Result.
@@ -199,7 +199,7 @@ func TestQueryTestVariants(t *testing.T) {
 				Reason:          pb.ExonerationReason_OCCURS_ON_OTHER_CLS,
 			})
 			So(tvs[8].Exonerations[0], ShouldResemble, &pb.TestExoneration{
-				ExplanationHtml: "legacy explanation 0",
+				ExplanationHtml: "explanation 0",
 				Reason:          pb.ExonerationReason_EXONERATION_REASON_UNSPECIFIED,
 			})
 			So(len(tvs[2].Results), ShouldEqual, 10)
