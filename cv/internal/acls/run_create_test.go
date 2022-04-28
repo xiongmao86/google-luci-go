@@ -186,14 +186,14 @@ func TestCheckRunCLs(t *testing.T) {
 					Convey("CL approved", func() {
 						// Should fail, even if it was approved.
 						approveCL(cl)
-						mustFailWith(cl, "CV cannot trigger the Run for `%s` because the user is not a committer", tr)
+						mustFailWith(cl, "CV cannot start a Run for `%s` because the user is not a committer", tr)
 						// unless AllowOwnerIfSubmittable == COMMIT
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
 						mustOK()
 					})
 					Convey("CL not approved", func() {
 						// Should fail always.
-						mustFailWith(cl, "CV cannot trigger the Run for `%s` because the user is not a committer", tr)
+						mustFailWith(cl, "CV cannot start a Run for `%s` because the user is not a committer", tr)
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
 						mustFailWith(cl, noLGTM)
 					})
@@ -201,7 +201,7 @@ func TestCheckRunCLs(t *testing.T) {
 				Convey("suspiciously noLGTM", func() {
 					addDryRunner(tr)
 					addSubmitReq(cl, "Code-Review", gerritpb.SubmitRequirementResultInfo_SATISFIED)
-					mustFailWith(cl, suspiciouslyNoLGTM)
+					mustFailWith(cl, noLGTMSuspicious)
 				})
 			})
 
@@ -240,7 +240,7 @@ func TestCheckRunCLs(t *testing.T) {
 				Convey("suspiciously noLGTM", func() {
 					addCommitter(tr)
 					addSubmitReq(cl, "Code-Review", gerritpb.SubmitRequirementResultInfo_SATISFIED)
-					mustFailWith(cl, suspiciouslyNoLGTM)
+					mustFailWith(cl, noLGTMSuspicious)
 				})
 			})
 		})
@@ -267,7 +267,7 @@ func TestCheckRunCLs(t *testing.T) {
 					Convey("CL approved", func() {
 						// Should fail, even if it was approved.
 						approveCL(cl)
-						mustFailWith(cl, "CV cannot trigger the Run for `%s` because the user is not a dry-runner", owner)
+						mustFailWith(cl, "CV cannot start a Run for `%s` because the user is not a dry-runner", owner)
 						// Unless AllowOwnerIfSubmittable == DRY_RUN
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_DRY_RUN)
 						mustOK()
@@ -277,7 +277,7 @@ func TestCheckRunCLs(t *testing.T) {
 					})
 					Convey("CL not approved", func() {
 						// Should fail always.
-						mustFailWith(cl, "CV cannot trigger the Run for `%s` because the user is not a dry-runner", owner)
+						mustFailWith(cl, "CV cannot start a Run for `%s` because the user is not a dry-runner", owner)
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
 						mustFailWith(cl, noLGTM)
 					})
@@ -338,7 +338,7 @@ func TestCheckRunCLs(t *testing.T) {
 					So(res.Failure(cl), ShouldContainSubstring, dep2URL)
 					// if the deps have no submit requirements, the rejection message
 					// shouldn't contain a warning for suspicious CLs.
-					So(res.Failure(cl), ShouldNotContainSubstring, suspiciouslyUntrustedDeps)
+					So(res.Failure(cl), ShouldNotContainSubstring, untrustedDepsSuspicious)
 
 					Convey("but dep2 satisfies all the SubmitRequirements", func() {
 						addSubmitReq(dep1, "Code-Review", gerritpb.SubmitRequirementResultInfo_NOT_APPLICABLE)
@@ -347,14 +347,14 @@ func TestCheckRunCLs(t *testing.T) {
 						So(res.Failure(cl), ShouldContainSubstring, fmt.Sprintf(
 							"- %s\n- %s `Code-Owner` is satisfied, but the CL is not approved",
 							dep1URL, dep2URL))
-						So(res.Failure(cl), ShouldContainSubstring, suspiciouslyUntrustedDeps)
+						So(res.Failure(cl), ShouldContainSubstring, untrustedDepsSuspicious)
 					})
 
 					Convey("dep1 and dep2 have unsatisfied requirements", func() {
 						addSubmitReq(dep1, "Code-Review", gerritpb.SubmitRequirementResultInfo_UNSATISFIED)
 						addSubmitReq(dep1, "Code-Owner", gerritpb.SubmitRequirementResultInfo_UNSATISFIED)
 						res := mustFailWith(cl, untrustedDeps)
-						So(res.Failure(cl), ShouldNotContainSubstring, suspiciouslyUntrustedDeps)
+						So(res.Failure(cl), ShouldNotContainSubstring, untrustedDepsSuspicious)
 					})
 				})
 				Convey("trusted because it's apart of the Run", func() {
@@ -405,7 +405,7 @@ func TestCheckRunCLs(t *testing.T) {
 			})
 			Convey("Some CLs failed", func() {
 				approveCL(cl1)
-				mustFailWith(cl1, "CV cannot continue this run due to errors on the other CL(s)")
+				mustFailWith(cl1, "CV cannot start a Run due to errors on the following CL(s)")
 				mustFailWith(cl2, noLGTM)
 			})
 		})
