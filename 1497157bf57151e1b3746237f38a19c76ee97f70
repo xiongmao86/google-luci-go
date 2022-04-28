@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ccccb36_a6221c78",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-28T06:32:04Z",
+      "side": 1,
+      "message": "how many builds have ancestor builds? if builds with ancestor builds are not common\nwould it be better to hide this row altogether when there\u0027s no ancestor builds?",
+      "range": {
+        "startLine": 291,
+        "startChar": 59,
+        "endLine": 291,
+        "endChar": 77
+      },
+      "revId": "1497157bf57151e1b3746237f38a19c76ee97f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
