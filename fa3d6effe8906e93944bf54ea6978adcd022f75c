@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10069d3e_41cad5b9",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-28T03:57:32Z",
+      "side": 0,
+      "message": "why deleted? I feel like it\u0027s fairly reasonable for adding requirement because it helps understanding. If we just say `because `Code-Owner` is not satisfied`, then my natural question as an user will be, what exactly is `Code-Owner`? I believe adding requirements will help a bit as once can just ctrl-f and they will see the Submit Requirements on the top of Gerrit Change page.",
+      "range": {
+        "startLine": 346,
+        "startChar": 57,
+        "endLine": 346,
+        "endChar": 68
+      },
+      "revId": "fa3d6effe8906e93944bf54ea6978adcd022f75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
