@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93307e1e_ef3febce",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-28T06:46:42Z",
+      "side": 0,
+      "message": "This is the part of the query that was blowing up.",
+      "revId": "358deaea5d33e749eed83fa5ef10915d843168b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
