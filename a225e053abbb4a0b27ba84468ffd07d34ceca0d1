@@ -63,6 +63,30 @@
       },
       "revId": "a225e053abbb4a0b27ba84468ffd07d34ceca0d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "512c1e98_11fb12da",
+        "filename": "deploy/service/ui/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-28T20:32:01Z",
+      "side": 1,
+      "message": "`apps%2Fsomething` wouldn\u0027t be a valid asset ID in models. It\u0027s just how it is represented in the URL. I guess you want assetIDs to be valid in the URL representation(w/o URL encoding) as well?\n\nIf an assetID doesn\u0027t allow special chars, like % ? # / \u0026, etc. I guess not, but using EscapePath() doesn\u0027t seem hard to my eyes, either. Hence, I was questioning.\n\n\u003e\u003e using it will only complicate parsing of \"/\", since there can be any number of them in the output ..\nI\u0027m not sure why it\u0027s more complicated. I believe that it would be as follows?\n\n```\npath :\u003d strings.TrimPrefix(ctx.Request.URLEscapePath(), \"/\")\nchunks :\u003d strings.Split(path, \"/\")\nif l \u003c 2 {\n  // no assetID\n  return ...\n}\n// unescape the segment to get the actual asset ID.\nassetID :\u003d url.QueryUnescape(l[2])\n```\n\nTo my eyes, this is the comparison of \n1) `assetID :\u003d strings.Join(chunks[:l-2], \"/\")`\nvs\n2) `assetID :\u003d url.QueryUnescape(l[2])`\n\nCan you elaborate more on \"any number of them in the output\"? what is the output in the context?",
+      "parentUuid": "d8966c1b_f7ca8ec6",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "a225e053abbb4a0b27ba84468ffd07d34ceca0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
