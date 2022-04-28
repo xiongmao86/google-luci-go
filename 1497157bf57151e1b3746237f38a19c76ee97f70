@@ -22,6 +22,30 @@
       },
       "revId": "1497157bf57151e1b3746237f38a19c76ee97f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be04d5a3_d1d76e60",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-04-28T07:03:54Z",
+      "side": 1,
+      "message": "Depends on the project.  Many projects have 0, chromium has ~15%, ChromeOS has ~12% (although many are not marked correctly due to a bug, I would expect this to go \u003e 50% once the bug is fixed)\n\nAs to hiding it, whatever you like.  I tend to prefer things to be there so I can verify it is actually missing rather than a problem with the UI, but it can of course get overwhelming if over-applied.",
+      "parentUuid": "1ccccb36_a6221c78",
+      "range": {
+        "startLine": 291,
+        "startChar": 59,
+        "endLine": 291,
+        "endChar": 77
+      },
+      "revId": "1497157bf57151e1b3746237f38a19c76ee97f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
