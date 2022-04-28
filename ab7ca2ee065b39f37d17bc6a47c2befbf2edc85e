@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "584a806f_3616b064",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-28T00:42:48Z",
+      "side": 1,
+      "message": "`Errorf` so that we get notified through cloud error reporting.",
+      "range": {
+        "startLine": 237,
+        "startChar": 12,
+        "endLine": 237,
+        "endChar": 20
+      },
+      "revId": "ab7ca2ee065b39f37d17bc6a47c2befbf2edc85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
