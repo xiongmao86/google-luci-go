@@ -34,15 +34,18 @@ import (
 )
 
 const (
-	okButDueToOthers     = "CV cannot continue this run due to errors on the other CL(s) included in this run."
-	ownerNotCommitter    = "CV cannot trigger the Run for `%s` because the user is not a committer."
-	ownerNotDryRunner    = "CV cannot trigger the Run for `%s` because the user is not a dry-runner."
-	notOwnerNotCommitter = "CV cannot trigger the Run for `%s` because the user is neither the CL owner nor a committer."
-	noLGTM               = "This CL needs to be approved first to trigger a Run."
-	suspiciouslyNoLGTM   = noLGTM + " " +
+	okButDueToOthers     = "CV cannot start a Run due to errors on the following CL(s)."
+	ownerNotCommitter    = "CV cannot start a Run for `%s` because the user is not a committer."
+	ownerNotDryRunner    = "CV cannot start a Run for `%s` because the user is not a dry-runner."
+	notOwnerNotCommitter = "CV cannot start a Run for `%s` because the user is neither the CL owner nor a committer."
+
+	noLGTM             = "CV cannot start a Run because this CL is missing approval."
+	noLGTMWithReqs     = "CV cannot start a Run because this CL is missing %s"
+	noLGTMSuspiciously = noLGTM + " " +
 		"However, all requirements appear to be satisfied. " +
 		"It's likely caused by an issue in Gerrit or Gerrit configuration. " +
 		"Please contact your Git admin."
+
 	untrustedDeps = "" +
 		"CV cannot trigger the Run because of the following dependencies. " +
 		"They must be approved because their owners are not committers. " +
@@ -341,9 +344,9 @@ func untrustedDepsReason(ctx context.Context, udeps []*changelist.CL) string {
 func noLGTMReason(ctx context.Context, cl *changelist.CL) string {
 	switch allSatisfied, msg := strSubmitReqsForUnapprovedCL(ctx, cl); {
 	case allSatisfied:
-		return suspiciouslyNoLGTM
+		return noLGTMSuspiciously
 	case len(msg) > 0:
-		return fmt.Sprintf("%s This CL is not approved because requirement %s", noLGTM, msg)
+		return fmt.Sprintf(noLGTMWithReqs, msg)
 	}
 	return noLGTM
 }
@@ -356,10 +359,20 @@ func strSubmitReqsForUnapprovedCL(ctx context.Context, cl *changelist.CL) (allSa
 	join := func(ss []string) string {
 		var sb strings.Builder
 		sb.Grow(len(ss) * 16) // typically, len(submit_requirement.name) is < 16.
-		comma := ""
-		for _, s := range ss {
-			fmt.Fprintf(&sb, "%s`%s`", comma, s)
-			comma = ", "
+		comma := ", "
+		if len(ss) == 0 {
+			return ""
+		}
+		if len(ss) == 2 {
+			comma = " "
+		}
+		var and string
+		fmt.Fprintf(&sb, "`%s`", ss[0])
+		for i, s := range ss[1:] {
+			if i == len(ss)-1 {
+				and = "and "
+			}
+			fmt.Sprintf("%s%s`%s`", comma, and, s)
 		}
 		return sb.String()
 	}
