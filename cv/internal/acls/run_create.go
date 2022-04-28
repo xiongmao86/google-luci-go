@@ -343,7 +343,7 @@ func noLGTMReason(ctx context.Context, cl *changelist.CL) string {
 	case allSatisfied:
 		return suspiciouslyNoLGTM
 	case len(msg) > 0:
-		return fmt.Sprintf("%s This CL is not approved because requirement %s", noLGTM, msg)
+		return fmt.Sprintf("%s This CL is not approved because %s", noLGTM, msg)
 	}
 	return noLGTM
 }
