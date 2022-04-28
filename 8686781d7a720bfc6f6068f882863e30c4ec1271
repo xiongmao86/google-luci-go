@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63a31d2_437eb8db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-28T19:30:47Z",
+      "side": 1,
+      "message": "PTAL. now it contains more changes than I thought at the beginning.",
+      "revId": "8686781d7a720bfc6f6068f882863e30c4ec1271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37200a5_39358313",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-28T19:30:47Z",
+      "side": 1,
+      "message": "I remove \"included in this run.\", because I think the implication is obvious. The triggerer should know what the CLs listed below this message.\n\ne.g.,\n\n```\nCV cannot start a Run due to errors on the following CL(s).\n  - https://crrev.com/c/123\n  - https://crrev.com/c/234\n```\n\n(Just to remind you that the above message doesn\u0027t include the actual errors on the listed CLs. It\u0027s intentional, because the CL triggerer may not have access to the other CLs.)\n\nAlso, I replaced \"other\" with \"following\". The triggerer should know what the listed CLs are. There is no point to use the word \"other\" to indicate that there is nothing wrong in the CL, where the message is psoted. Hence, \"following\" seems clearer.\n\nLet me know if you have other opinions.",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 37,
+        "endChar": 85
+      },
+      "revId": "8686781d7a720bfc6f6068f882863e30c4ec1271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
