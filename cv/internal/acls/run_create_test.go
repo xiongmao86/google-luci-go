@@ -186,14 +186,14 @@ func TestCheckRunCLs(t *testing.T) {
 					Convey("CL approved", func() {
 						// Should fail, even if it was approved.
 						approveCL(cl)
-						mustFailWith(cl, "CV cannot trigger the Run for `%s` because the user is not a committer", tr)
+						mustFailWith(cl, "CV cannot start a Run for `%s` because the user is not a committer", tr)
 						// unless AllowOwnerIfSubmittable == COMMIT
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
 						mustOK()
 					})
 					Convey("CL not approved", func() {
 						// Should fail always.
-						mustFailWith(cl, "CV cannot trigger the Run for `%s` because the user is not a committer", tr)
+						mustFailWith(cl, "CV cannot start a Run for `%s` because the user is not a committer", tr)
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
 						mustFailWith(cl, noLGTM)
 					})
@@ -201,7 +201,7 @@ func TestCheckRunCLs(t *testing.T) {
 				Convey("suspiciously noLGTM", func() {
 					addDryRunner(tr)
 					addSubmitReq(cl, "Code-Review", gerritpb.SubmitRequirementResultInfo_SATISFIED)
-					mustFailWith(cl, suspiciouslyNoLGTM)
+					mustFailWith(cl, noLGTMSuspiciously)
 				})
 			})
 
@@ -240,7 +240,7 @@ func TestCheckRunCLs(t *testing.T) {
 				Convey("suspiciously noLGTM", func() {
 					addCommitter(tr)
 					addSubmitReq(cl, "Code-Review", gerritpb.SubmitRequirementResultInfo_SATISFIED)
-					mustFailWith(cl, suspiciouslyNoLGTM)
+					mustFailWith(cl, noLGTMSuspiciously)
 				})
 			})
 		})
@@ -267,7 +267,7 @@ func TestCheckRunCLs(t *testing.T) {
 					Convey("CL approved", func() {
 						// Should fail, even if it was approved.
 						approveCL(cl)
-						mustFailWith(cl, "CV cannot trigger the Run for `%s` because the user is not a dry-runner", owner)
+						mustFailWith(cl, "CV cannot start a Run for `%s` because the user is not a dry-runner", owner)
 						// Unless AllowOwnerIfSubmittable == DRY_RUN
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_DRY_RUN)
 						mustOK()
@@ -277,7 +277,7 @@ func TestCheckRunCLs(t *testing.T) {
 					})
 					Convey("CL not approved", func() {
 						// Should fail always.
-						mustFailWith(cl, "CV cannot trigger the Run for `%s` because the user is not a dry-runner", owner)
+						mustFailWith(cl, "CV cannot start a Run for `%s` because the user is not a dry-runner", owner)
 						setAllowOwner(cfgpb.Verifiers_GerritCQAbility_COMMIT)
 						mustFailWith(cl, noLGTM)
 					})
@@ -405,7 +405,7 @@ func TestCheckRunCLs(t *testing.T) {
 			})
 			Convey("Some CLs failed", func() {
 				approveCL(cl1)
-				mustFailWith(cl1, "CV cannot continue this run due to errors on the other CL(s)")
+				mustFailWith(cl1, "CV cannot start a Run due to errors on the other CL(s)")
 				mustFailWith(cl2, noLGTM)
 			})
 		})
