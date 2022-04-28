@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ad72ea_216b51b0",
+        "filename": "examples/reactjs/no_state_management/.eslintrc.cjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-28T05:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bcd2794_d91396e1",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c72bc5e0_6a93d551",
@@ -332,6 +350,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e301594f_75d94e40",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-28T05:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3613912f_670002d3",
+      "range": {
+        "startLine": 4,
+        "startChar": 144,
+        "endLine": 4,
+        "endChar": 145
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fa2eebbd_e7a2e827",
         "filename": "examples/reactjs/no_state_management/README.md",
         "patchSetId": 4
@@ -388,6 +430,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f202fedc_a6836827",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-28T05:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60256701_1b4d2967",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03843366_654554fc",
@@ -440,6 +500,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb67b00_6a785888",
+        "filename": "examples/reactjs/no_state_management/package.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-28T05:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd690ecf_27b03ff4",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac977a1d_b981a6e4",
@@ -471,6 +549,24 @@
       "side": 1,
       "message": "yup I agree, will remove that as well, was added with copy pasting as well.",
       "parentUuid": "ac977a1d_b981a6e4",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3f1bbb_e6feaee2",
+        "filename": "examples/reactjs/no_state_management/src/components/example/example.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-28T05:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f54454a_c166822e",
       "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -512,6 +608,30 @@
       "side": 1,
       "message": "That should have been caught by the linter, as it expects double quotes always for React JSX elements.",
       "parentUuid": "895cdb8f_d8f511d0",
+      "range": {
+        "startLine": 27,
+        "startChar": 42,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fa0b05_434acc83",
+        "filename": "examples/reactjs/no_state_management/src/components/example/example.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-28T05:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f1be1b3_43ceea1f",
       "range": {
         "startLine": 27,
         "startChar": 42,
