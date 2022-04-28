@@ -39,6 +39,30 @@
       },
       "revId": "a225e053abbb4a0b27ba84468ffd07d34ceca0d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8966c1b_f7ca8ec6",
+        "filename": "deploy/service/ui/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-04-28T19:15:54Z",
+      "side": 1,
+      "message": "Why is it easier or safer? I actually don\u0027t want to recognize assets IDs \"apps%2Fsomething\" as valid, the URL should contain only \"apps/something\".\n\nIf my understanding of https://pkg.go.dev/net/url#URL.EscapedPath is correct, using it will only complicate parsing of \"/\", since there can be any number of them in the output (see the example the give where escaped path has both \"/\" and %2F at the same time).",
+      "parentUuid": "4fc53b38_b3f98139",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "a225e053abbb4a0b27ba84468ffd07d34ceca0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
