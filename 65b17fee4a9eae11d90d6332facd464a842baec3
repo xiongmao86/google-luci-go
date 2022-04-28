@@ -16,6 +16,24 @@
       "message": "Please focus attention here in particular, as this is API surface.",
       "revId": "65b17fee4a9eae11d90d6332facd464a842baec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2003b7b1_58cebebe",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-28T02:35:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b98813ca_1259d58b",
+      "revId": "65b17fee4a9eae11d90d6332facd464a842baec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
