@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a476773d_a073083d",
+        "filename": "resultdb/internal/services/resultdb/query_test_exonerations_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-28T05:03:22Z",
+      "side": 0,
+      "message": "Refactored this test case to share more code with another test case.",
+      "revId": "358deaea5d33e749eed83fa5ef10915d843168b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

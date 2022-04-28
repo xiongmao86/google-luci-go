@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa59b0cc_85457f55",
+        "filename": "resultdb/internal/exonerations/exoneration_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-28T05:03:22Z",
+      "side": 1,
+      "message": "I felt the existing test failed to test the case where ExplanationHTML was null, so I added this case.",
+      "revId": "a13c1ca2189dddf4bc3f1cf757e4dd8d7b992f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f37ffa_0a1207a5",
+        "filename": "resultdb/internal/services/resultdb/get_test_exoneration_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-28T05:03:22Z",
+      "side": 1,
+      "message": "I felt the existing test failed to test the case where ExplanationHTML was null, so I added this case.",
+      "revId": "a13c1ca2189dddf4bc3f1cf757e4dd8d7b992f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
