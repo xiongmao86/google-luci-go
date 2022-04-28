@@ -199,8 +199,9 @@ func (q *Query) toTestResultProto(r *tvResult, testID string) (*pb.TestResult, e
 type tvExoneration struct {
 	// ExplanationHTML is the compressed explanation HTML.
 	ExplanationHTML []byte
-	// Reason is the exoneration reason (if any).
-	Reason spanner.NullInt64
+	// Reason is the exoneration reason (if any). This should
+	// be converted to a pb.ExonerationReason.
+	Reason int64
 }
 
 func (q *Query) queryTestVariantsWithUnexpectedResults(ctx context.Context, f func(*pb.TestVariant) error) (err error) {
@@ -267,7 +268,7 @@ func (q *Query) queryTestVariantsWithUnexpectedResults(ctx context.Context, f fu
 			if e.ExplanationHtml, err = q.decompressText(ex.ExplanationHTML); err != nil {
 				return err
 			}
-			e.Reason = pb.ExonerationReason(ex.Reason.Int64)
+			e.Reason = pb.ExonerationReason(ex.Reason)
 			tv.Exonerations[i] = e
 		}
 		return f(tv)
