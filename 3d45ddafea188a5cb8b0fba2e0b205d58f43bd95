@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a37dc5ad_6cef6505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-04-29T21:16:50Z",
+      "side": 1,
+      "message": "I\u0027d be happy to link this to a go project at some point.",
+      "parentUuid": "6ef77b1b_83b0a813",
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bcd2794_d91396e1",
         "filename": "examples/reactjs/no_state_management/.eslintrc.cjs",
         "patchSetId": 4
@@ -452,6 +470,30 @@
       "side": 1,
       "message": "Added multiple state management solutions.",
       "parentUuid": "9a781b5f_b779838a",
+      "range": {
+        "startLine": 4,
+        "startChar": 72,
+        "endLine": 4,
+        "endChar": 145
+      },
+      "revId": "3d45ddafea188a5cb8b0fba2e0b205d58f43bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2514e4_32cfaa7e",
+        "filename": "examples/reactjs/no_state_management/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-04-29T21:16:50Z",
+      "side": 1,
+      "message": "Did you add both redux and react hooks? I saw the redux stuff but couldn\u0027t find the react state management pieces. Am I missing something?",
+      "parentUuid": "41049378_a0ac888e",
       "range": {
         "startLine": 4,
         "startChar": 72,
