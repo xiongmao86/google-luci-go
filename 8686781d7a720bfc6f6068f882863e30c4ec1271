@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85659f27_f25f7361",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-29T20:19:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7eac334_8a9ff3ee",
+      "range": {
+        "startLine": 37,
+        "startChar": 61,
+        "endLine": 37,
+        "endChar": 63
+      },
+      "revId": "8686781d7a720bfc6f6068f882863e30c4ec1271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6136780_3ab272e7",
@@ -111,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "408b00fe_45c55f41",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-29T20:19:54Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "d6136780_3ab272e7",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 3
+      },
+      "revId": "8686781d7a720bfc6f6068f882863e30c4ec1271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d20d3a6_b4960786",
@@ -124,6 +172,30 @@
       "writtenOn": "2022-04-28T20:35:30Z",
       "side": 1,
       "message": "This reads pretty complicated and has a bug that `i \u003d\u003d len(ss)-1` will never be true because you are iterating on ss[1:] so the last element should be `len(ss) - 2`. How about?\n```\nswitch len(ss) {\ncase 0:\n  return \"\"\ncase 1:\n  return fmt.Sprintf(\"`%s`\", ss[0])\ndefault:\n  lastIdx :\u003d len(ss) - 1\n  return fmt.Sprintf(\"`%s` and `%s`\", strings.Join(\"`, `\", ss[:lastIdx]), ss[lastIdx])\n }\n```\n\nProbably, not super efficient, but I think readability ++.",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 20
+      },
+      "revId": "8686781d7a720bfc6f6068f882863e30c4ec1271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f45e5718_d4fce2fd",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-29T20:19:54Z",
+      "side": 1,
+      "message": "++1. That\u0027s smart to call strings.Join() with \"`, `\"; done",
+      "parentUuid": "8d20d3a6_b4960786",
       "range": {
         "startLine": 366,
         "startChar": 0,

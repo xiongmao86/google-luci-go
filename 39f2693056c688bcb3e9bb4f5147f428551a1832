@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1de8fb_86a94492",
+        "filename": "cv/internal/acls/run_create_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-29T20:19:54Z",
+      "side": 1,
+      "message": "added test. 😂 (thanks for catching the bug, Yiwei)",
+      "range": {
+        "startLine": 379,
+        "startChar": 6,
+        "endLine": 382,
+        "endChar": 6
+      },
+      "revId": "39f2693056c688bcb3e9bb4f5147f428551a1832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
