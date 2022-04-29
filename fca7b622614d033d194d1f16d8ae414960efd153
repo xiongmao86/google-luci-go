@@ -16,6 +16,46 @@
       "message": "PTAL; thanks",
       "revId": "fca7b622614d033d194d1f16d8ae414960efd153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbe58b0_19fbaaa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-29T21:15:20Z",
+      "side": 1,
+      "message": "lgtm % fixing failed test.",
+      "revId": "fca7b622614d033d194d1f16d8ae414960efd153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5624ed30_4c7ff573",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-29T21:15:20Z",
+      "side": 1,
+      "message": "nit: I\u0027d move to default in the switch statement.",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 81
+      },
+      "revId": "fca7b622614d033d194d1f16d8ae414960efd153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
