@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59f4950_8f91324b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-02T23:48:15Z",
+      "side": 1,
+      "message": "PTAL, more HTML vomit.\n\nLooks like this:\nhttps://screenshot.googleplex.com/6KUyaUPru3cyJXa.png\nhttps://screenshot.googleplex.com/3ULyvWBfYUEMdMp.png",
+      "revId": "39e076605554f8e3c6a7297afc4785c1893099bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3963151f_58d384c1",
+        "filename": "deploy/api/rpcpb/assets.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-02T23:48:15Z",
+      "side": 1,
+      "message": "This is needed to know when to highlight \"Newer\" button in the UI when pagination: https://screenshot.googleplex.com/5JbPndVN95tDwdj.png vs https://screenshot.googleplex.com/9zug7vqthPCAQ7B.png\n\n(it is highlighted only if there\u0027s something newer to show, i.e. last_recorded_history_id \u003e latest ID shown on the page).",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "39e076605554f8e3c6a7297afc4785c1893099bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ed79e2_9cd4b47a",
+        "filename": "deploy/service/templates/includes/base.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-02T23:48:15Z",
+      "side": 1,
+      "message": "no significant changes here, just extracted from asset.html for reuse in history-listing.html",
+      "revId": "39e076605554f8e3c6a7297afc4785c1893099bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
