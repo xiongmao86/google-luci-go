@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6c238b_2de876be",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-03T23:06:22Z",
+      "side": 1,
+      "message": "nit: change to `unspecifiedErr()` ?",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "f6913039865164f070a498fb7ceecca6c716b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19fdca6_0ec87bbb",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-03T23:06:22Z",
+      "side": 1,
+      "message": "any reason not reusing the existing `validateRequestedDimensions()`?",
+      "range": {
+        "startLine": 202,
+        "startChar": 13,
+        "endLine": 202,
+        "endChar": 31
+      },
+      "revId": "f6913039865164f070a498fb7ceecca6c716b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf88f44_375e7df2",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-03T23:06:22Z",
+      "side": 1,
+      "message": "reuse the existing one - `validateExecutable(exe *pb.Executable)`?",
+      "revId": "f6913039865164f070a498fb7ceecca6c716b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
