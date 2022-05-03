@@ -56,6 +56,23 @@
       "message": "no significant changes here, just extracted from asset.html for reuse in history-listing.html",
       "revId": "39e076605554f8e3c6a7297afc4785c1893099bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e9a589_a30c0aa6",
+        "filename": "deploy/service/ui/asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-03T00:01:34Z",
+      "side": 1,
+      "message": "looks better? or?",
+      "revId": "39e076605554f8e3c6a7297afc4785c1893099bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
