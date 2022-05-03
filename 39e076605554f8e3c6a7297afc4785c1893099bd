@@ -73,6 +73,24 @@
       "message": "looks better? or?",
       "revId": "39e076605554f8e3c6a7297afc4785c1893099bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab33dfac_6cd07781",
+        "filename": "deploy/service/ui/asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-03T00:05:24Z",
+      "side": 1,
+      "message": "Yes, there\u0027s a page now to see more. Leaves more room to add \"Current actuation\" UI I\u0027m working on now.",
+      "parentUuid": "60e9a589_a30c0aa6",
+      "revId": "39e076605554f8e3c6a7297afc4785c1893099bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
