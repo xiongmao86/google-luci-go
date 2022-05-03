@@ -18,6 +18,9 @@ that can be found in the LICENSE file. -->
     .tooltip {
       font-size: 12px;
     }
+    .font-small {
+      font-size: 12px;
+    }
     a {
       text-decoration: none!important;
     }
@@ -26,6 +29,19 @@ that can be found in the LICENSE file. -->
       height: 30px;
       border-radius: 5px;
     }
+    #asset-title {
+      margin-bottom: 0px;
+    }
+    #asset-title img {
+      width: 40px;
+      height: 40px;
+    }
+    .popover-html-content {
+      display: none;
+    }
+    .popover-big {
+      max-width: 800px;
+    }
     {{block "style" .}}{{end}}
   </style>
 
@@ -33,7 +49,25 @@ that can be found in the LICENSE file. -->
     function onPageLoaded() {
       // Activate all fancy Bootstrap popovers and tooltips.
       document.querySelectorAll('[data-bs-toggle="popover"]').forEach(
-          elem => new bootstrap.Popover(elem, {container: 'body'})
+          elem => {
+            let opts = {container: 'body'};
+            let content = elem.querySelector('.popover-html-content');
+            if (content != null) {
+              content.remove();
+              content.classList.remove('popover-html-content');
+              opts['html'] = true;
+              opts['sanitize'] = false;
+              opts['content'] = content;
+              opts['template'] = `
+              <div class="popover popover-big" role="tooltip">
+                <div class="popover-arrow"></div>
+                <h3 class="popover-header"></h3>
+                <div class="popover-body"></div>
+              </div>
+              `;
+            }
+            return new bootstrap.Popover(elem, opts);
+          }
       );
       document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(
           elem => new bootstrap.Tooltip(elem, {container: 'body'})
@@ -94,7 +128,7 @@ that can be found in the LICENSE file. -->
 {{define "linkHref"}}
 {{if .Href}}
 <a
-  href="{{.Href}}" target="_blank"
+  href="{{.Href}}" target="{{.Target}}"
   {{if .Tooltip}}
   data-bs-toggle="tooltip"
   data-bs-html="true"
@@ -141,4 +175,108 @@ that can be found in the LICENSE file. -->
     {{end}}
   </ol>
 </nav>
+{{end}}
+
+
+{{define "assetOverview"}}
+<div class="row align-items-center pb-3">
+  <div class="col-8">
+    <h3 id="asset-title">{{template "assetTitle" .Ref}}</h3>
+  </div>
+
+  <div class="col-4">
+    <div class="row">
+      <div class="col">Status</div>
+      <div class="col"><span class="badge {{.BadgeClass}}">{{.State}}</span></div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <span data-bs-toggle="popover"
+              data-bs-placement="left"
+              data-bs-trigger="hover"
+              data-bs-content="
+                  The last time the actuator reported the current observed
+                  state and Infrastructure-as-Code (IaC) configuration of
+                  this asset.
+        ">
+        Last check in
+        </span>
+      </div>
+      <div class="col">{{template "linkHref" .LastCheckIn}}</div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <span data-bs-toggle="popover"
+              data-bs-placement="left"
+              data-bs-trigger="hover"
+              data-bs-content="
+                  The last time the actuator tried to update the asset
+                  to match the Infrastructure-as-Code (IaC) configuration
+                  (successfully or not).
+        ">
+        Last actuation
+        </span>
+      </div>
+      <div class="col">{{template "linkHref" .LastActuation}}</div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <span data-bs-toggle="popover"
+              data-bs-placement="left"
+              data-bs-trigger="hover"
+              data-bs-content="
+                  The revision of the Infrastructure-as-Code (IaC)
+                  configuration the actuator successfully applied most
+                  recently.
+        ">
+        Applied revision
+        </span>
+      </div>
+      <div class="col">{{template "linkHref" .Revision}}</div>
+    </div>
+  </div>
+</div>
+{{end}}
+
+
+{{define "historyListing"}}
+<div>
+  {{if .}}
+  <table class="table table-sm">
+    <tbody>
+    {{range .}}
+      <tr class="{{.TableClass}}">
+        <td class="col-1">{{template "linkHref" .ID}}</td>
+        <td class="col-2">{{template "linkHref" .Age}}</td>
+        <td class="col-7">
+          <span
+            data-bs-toggle="popover"
+            data-bs-placement="top"
+            data-bs-trigger="hover"
+          >
+          <div class="popover-html-content font-monospace font-small lh-sm">
+            <div><b>Commit: </b>{{.Commit.Rev}}</div>
+            <div><b>Author: </b>{{.Commit.AuthorEmail}}</div>
+            <hr class="mt-2 mb-3">
+            <pre>{{.Commit.CommitMessage}}</pre>
+          </div>
+          {{template "linkHref" .Commit.Subject}}
+          </span>
+        </td>
+        <td class="col-2">
+          <a href="{{.ID.Href}}">
+            <span class="badge {{.BadgeClass}}">{{.Outcome}}</span>
+          </a>
+        </td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <i>No history</i>
+  {{end}}
+</div>
 {{end}}
