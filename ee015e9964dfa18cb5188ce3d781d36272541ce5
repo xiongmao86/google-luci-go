@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0389db26_72cb0121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-05-03T16:31:18Z",
+      "side": 1,
+      "message": "LGTM with a few remaining nits - thanks for putting this together! I expect this to be helpful to a lot of teams. ",
+      "revId": "ee015e9964dfa18cb5188ce3d781d36272541ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97833dc7_b0c912c9",
+        "filename": "examples/reactjs/example_app/src/components/example/example.test.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-05-03T16:31:18Z",
+      "side": 1,
+      "message": "Nit: fireEvent and waitFor seem to be uncommented code - could we remove these lines instead?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "ee015e9964dfa18cb5188ce3d781d36272541ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc42f45a_09e71bfe",
+        "filename": "examples/reactjs/example_app/src/components/example/example.test.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-05-03T16:31:18Z",
+      "side": 1,
+      "message": "Optional nit: For brevity, I tend to prefer the naming convention: \n\ndescribe(\u0027\u003cExample /\u003e\u0027, () \u003d\u003e {...});\n\nFrom the format, it\u0027s obvious that the test suite is testing a component, and it makes it easier at a glance to tell which tests are component tests vs. other kinds of tests.",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "ee015e9964dfa18cb5188ce3d781d36272541ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
