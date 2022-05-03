@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88626a60_5316301e",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-03T22:38:45Z",
+      "side": 1,
+      "message": "I guess we\u0027ll share the request_id with the one in ScheduleBuildRequest? Should we add a comment saying it will return the same existing build if it\u0027s the same request id in EITHER ScheduleBuildRequest OR CreateBuildRequest? (in case users call Schedule and then call Create with same id.)",
+      "range": {
+        "startLine": 474,
+        "startChar": 9,
+        "endLine": 474,
+        "endChar": 19
+      },
+      "revId": "cb5bcde42170b105170f424e574e52b629672b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
