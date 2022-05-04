@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b579e2b9_609d1fac",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-04T23:00:50Z",
+      "side": 1,
+      "message": "can we use proto reflection for this? I think because you annotated all the fields you might just be able to write a single routine to loop \u0026 check these.\n\nAlso aip.dev suggests that OUTPUT_ONLY means that the server should zero these out, rather than erroring (https://google.aip.dev/203)",
+      "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ebd456d_6ee578b4",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-04T23:00:50Z",
+      "side": 1,
+      "message": "this too",
+      "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4afe7d8_a0d2faa8",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-04T23:00:50Z",
+      "side": 1,
+      "message": "same",
+      "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a434f1ac_de66e35d",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-04T23:00:50Z",
+      "side": 1,
+      "message": "same",
+      "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37d909f_a8fb8285",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-04T23:00:50Z",
+      "side": 1,
+      "message": "same",
+      "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5ed120_1fe6b87e",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-04T23:00:50Z",
+      "side": 1,
+      "message": "this is not true any more; could you remove this whole section?",
+      "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
