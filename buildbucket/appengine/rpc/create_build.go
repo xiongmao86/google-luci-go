@@ -45,6 +45,8 @@ import (
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
+var permCreateBuild = realms.RegisterPermission("buildbucket.builds.create")
+
 type buildCreator struct {
 	globalCfg *pb.SettingsCfg
 	blds      []*model.Build // Builds to be saved in datastore.
@@ -230,14 +232,12 @@ func getValidBlds(blds []*model.Build, origErrs errors.MultiError, idxMapBldToRe
 	return validBlds, idxMap
 }
 
-var permCreateBuild = realms.RegisterPermission("buildbucket.builds.create")
-
 func unspecified() error {
 	return errors.Reason("unspecified").Err()
 }
 
 func verifyCreateBuildRequestPermissions(ctx context.Context, req *pb.CreateBuildRequest) error {
-	realm := fmt.Sprintf("%s:%s", req.Build.Builder.Project, req.Build.Builder.Bucket)
+	realm := fmt.Sprintf("%s:%s", req.GetBuild().GetBuilder().GetProject(), req.GetBuild().GetBuilder().GetBucket())
 	switch allowed, err := auth.HasPermission(ctx, permCreateBuild, realm, nil); {
 	case err != nil:
 		return err
@@ -521,7 +521,7 @@ func validateCreateBuildRequest(wellKnownExperiments stringset.Set, req *pb.Crea
 	return m, nil
 }
 
-// CreateBuild handles a request to schedule a build. Implements pb.BuildsServer.
+// CreateBuild handles a request to create a build. Implements pb.BuildsServer.
 func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb.Build, error) {
 	if err := verifyCreateBuildRequestPermissions(ctx, req); err != nil {
 		return nil, err
@@ -533,10 +533,31 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 	}
 	wellKnownExperiments := protoutil.WellKnownExperiments(globalCfg)
 
-	_, err = validateCreateBuildRequest(wellKnownExperiments, req)
+	m, err := validateCreateBuildRequest(wellKnownExperiments, req)
 	if err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
 
-	return nil, errors.New("not implemented")
+	// Bucket -> Builder -> *pb.BuilderConfig.
+	cfgs, err := fetchBuilderConfigs(ctx, []*pb.BuilderID{req.Build.Builder})
+	if err != nil {
+		return nil, errors.Annotate(err, "error fetching builder config").Err()
+	}
+
+	bld := &model.Build{
+		Proto: req.Build,
+	}
+	bc := &buildCreator{
+		globalCfg:      globalCfg,
+		blds:           []*model.Build{bld},
+		cfgs:           cfgs,
+		idxMapBldToReq: []int{0},
+		reqIDs:         []string{req.RequestId},
+	}
+	blds, err := bc.createBuilds(ctx, make(errors.MultiError, 1))
+	if err != nil {
+		return nil, errors.Annotate(err, "error creating build").Err()
+	}
+
+	return blds[0].ToProto(ctx, m)
 }

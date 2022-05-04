@@ -88,18 +88,12 @@ func TestCancelBuild(t *testing.T) {
 				ctx = auth.WithState(ctx, &authtest.FakeState{
 					Identity: "user:user",
 				})
-				So(datastore.Put(ctx, &model.Bucket{
-					ID:     "bucket",
-					Parent: model.ProjectKey(ctx, "project"),
-					Proto: &pb.Bucket{
-						Acls: []*pb.Acl{
-							{
-								Identity: "user:user",
-								Role:     pb.Acl_READER,
-							},
-						},
+				putBucket(ctx, "project", "bucket 1", nil, []*pb.Acl{
+					{
+						Identity: "user:user",
+						Role:     pb.Acl_READER,
 					},
-				}), ShouldBeNil)
+				})
 				So(datastore.Put(ctx, &model.Build{
 					Proto: &pb.Build{
 						Id: 1,
@@ -126,18 +120,12 @@ func TestCancelBuild(t *testing.T) {
 				})
 				now := testclock.TestRecentTimeLocal
 				ctx, _ = testclock.UseTime(ctx, now)
-				So(datastore.Put(ctx, &model.Bucket{
-					ID:     "bucket",
-					Parent: model.ProjectKey(ctx, "project"),
-					Proto: &pb.Bucket{
-						Acls: []*pb.Acl{
-							{
-								Identity: "user:user",
-								Role:     pb.Acl_SCHEDULER,
-							},
-						},
+				putBucket(ctx, "project", "bucket", nil, []*pb.Acl{
+					{
+						Identity: "user:user",
+						Role:     pb.Acl_SCHEDULER,
 					},
-				}), ShouldBeNil)
+				})
 				So(datastore.Put(ctx, &model.Build{
 					Proto: &pb.Build{
 						Id: 1,

@@ -260,18 +260,12 @@ func TestSearchBuilds(t *testing.T) {
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
 
-		So(datastore.Put(ctx, &model.Bucket{
-			ID:     "bucket",
-			Parent: model.ProjectKey(ctx, "project"),
-			Proto: &pb.Bucket{
-				Acls: []*pb.Acl{
-					{
-						Identity: "user:user",
-						Role:     pb.Acl_READER,
-					},
-				},
+		putBucket(ctx, "project", "bucket", nil, []*pb.Acl{
+			{
+				Identity: "user:user",
+				Role:     pb.Acl_READER,
 			},
-		}), ShouldBeNil)
+		})
 		So(datastore.Put(ctx, &model.Build{
 			Proto: &pb.Build{
 				Id: 1,
