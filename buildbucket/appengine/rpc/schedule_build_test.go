@@ -117,36 +117,10 @@ func TestScheduleBuild(t *testing.T) {
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
 
-		So(datastore.Put(ctx, &model.Builder{
-			Parent: model.BucketKey(ctx, "project", "bucket 1"),
-			ID:     "builder 1",
-			Config: &pb.BuilderConfig{
-				Name: "builder 1",
-			},
-		}), ShouldBeNil)
-		So(datastore.Put(ctx, &model.Builder{
-			Parent: model.BucketKey(ctx, "project", "bucket 1"),
-			ID:     "builder 2",
-			Config: &pb.BuilderConfig{
-				Name: "builder 2",
-			},
-		}), ShouldBeNil)
-
-		So(datastore.Put(ctx, &model.Bucket{
-			Parent: model.ProjectKey(ctx, "project"),
-			ID:     "bucket 1",
-			Proto: &pb.Bucket{
-				Name:     "bucket 1",
-				Swarming: &pb.Swarming{},
-			},
-		}), ShouldBeNil)
-		So(datastore.Put(ctx, &model.Bucket{
-			Parent: model.ProjectKey(ctx, "project"),
-			ID:     "bucket 2",
-			Proto: &pb.Bucket{
-				Name: "bucket 2",
-			},
-		}), ShouldBeNil)
+		putBuilder(ctx, "project", "bucket 1", "builder 1")
+		putBuilder(ctx, "project", "bucket 1", "builder 2")
+		putBucket(ctx, "project", "bucket 1", &pb.Swarming{}, nil)
+		putBucket(ctx, "project", "bucket 2", nil, nil)
 
 		Convey("bucket not found", func() {
 			bldrIDs := []*pb.BuilderID{
@@ -431,13 +405,7 @@ func TestScheduleBuild(t *testing.T) {
 			})
 
 			Convey("dynamic", func() {
-				So(datastore.Put(ctx, &model.Bucket{
-					Parent: model.ProjectKey(ctx, "project"),
-					ID:     "bucket",
-					Proto: &pb.Bucket{
-						Name: "bucket",
-					},
-				}), ShouldBeNil)
+				putBucket(ctx, "project", "bucket", nil, nil)
 				req := &pb.ScheduleBuildRequest{
 					Builder: &pb.BuilderID{
 						Project: "project",
@@ -513,20 +481,8 @@ func TestScheduleBuild(t *testing.T) {
 		})
 
 		Convey("dry run", func() {
-			So(datastore.Put(ctx, &model.Builder{
-				Parent: model.BucketKey(ctx, "project", "bucket"),
-				ID:     "builder",
-				Config: &pb.BuilderConfig{
-					Name: "builder",
-				},
-			}), ShouldBeNil)
-			So(datastore.Put(ctx, &model.Bucket{
-				Parent: model.ProjectKey(ctx, "project"),
-				ID:     "bucket",
-				Proto: &pb.Bucket{
-					Name: "bucket",
-				},
-			}), ShouldBeNil)
+			putBuilder(ctx, "project", "bucket", "builder")
+			putBucket(ctx, "project", "bucket", nil, nil)
 
 			Convey("mixed", func() {
 				reqs := []*pb.ScheduleBuildRequest{
@@ -670,20 +626,8 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				},
 			}
-			So(datastore.Put(ctx, &model.Builder{
-				Parent: model.BucketKey(ctx, "project", "bucket"),
-				ID:     "builder",
-				Config: &pb.BuilderConfig{
-					Name: "builder",
-				},
-			}), ShouldBeNil)
-			So(datastore.Put(ctx, &model.Bucket{
-				Parent: model.ProjectKey(ctx, "project"),
-				ID:     "bucket",
-				Proto: &pb.Bucket{
-					Name: "bucket",
-				},
-			}), ShouldBeNil)
+			putBuilder(ctx, "project", "bucket", "builder")
+			putBucket(ctx, "project", "bucket", nil, nil)
 
 			blds, err := scheduleBuilds(ctx, globalCfg, req)
 			So(err, ShouldBeNil)
@@ -830,28 +774,9 @@ func TestScheduleBuild(t *testing.T) {
 					Critical: pb.Trinary_NO,
 				},
 			}
-			So(datastore.Put(ctx, &model.Builder{
-				Parent: model.BucketKey(ctx, "project", "static bucket"),
-				ID:     "static builder",
-				Config: &pb.BuilderConfig{
-					Name: "static builder",
-				},
-			}), ShouldBeNil)
-			So(datastore.Put(ctx, &model.Bucket{
-				Parent: model.ProjectKey(ctx, "project"),
-				ID:     "static bucket",
-				Proto: &pb.Bucket{
-					Name:     "static bucket",
-					Swarming: &pb.Swarming{},
-				},
-			}), ShouldBeNil)
-			So(datastore.Put(ctx, &model.Bucket{
-				Parent: model.ProjectKey(ctx, "project"),
-				ID:     "dynamic bucket",
-				Proto: &pb.Bucket{
-					Name: "dynamic bucket",
-				},
-			}), ShouldBeNil)
+			putBuilder(ctx, "project", "static bucket", "static builder")
+			putBucket(ctx, "project", "static bucket", &pb.Swarming{}, nil)
+			putBucket(ctx, "project", "dynamic bucket", nil, nil)
 
 			blds, err := scheduleBuilds(ctx, globalCfg, reqs...)
 			So(err, ShouldBeNil)
@@ -1175,13 +1100,7 @@ func TestScheduleBuild(t *testing.T) {
 						Name: "builder",
 					},
 				}), ShouldBeNil)
-			So(datastore.Put(ctx, &model.Bucket{
-				Parent: model.ProjectKey(ctx, "project"),
-				ID:     "bucket",
-				Proto: &pb.Bucket{
-					Name: "bucket",
-				},
-			}), ShouldBeNil)
+			putBucket(ctx, "project", "bucket", nil, nil)
 
 			blds, err := scheduleBuilds(ctx, globalCfg, reqs...)
 			So(err.(errors.MultiError), ShouldHaveLength, 2)
@@ -1326,20 +1245,9 @@ func TestScheduleBuild(t *testing.T) {
 			So(err, ShouldBeNil)
 			tk := base64.RawURLEncoding.EncodeToString(tkeBytes)
 
-			So(datastore.Put(ctx, &model.Builder{
-				Parent: model.BucketKey(ctx, "project", "bucket"),
-				ID:     "builder",
-				Config: &pb.BuilderConfig{
-					Name: "builder",
-				},
-			}), ShouldBeNil)
-			So(datastore.Put(ctx, &model.Bucket{
-				Parent: model.ProjectKey(ctx, "project"),
-				ID:     "bucket",
-				Proto: &pb.Bucket{
-					Name: "bucket",
-				},
-			}), ShouldBeNil)
+			putBuilder(ctx, "project", "bucket", "builder")
+			putBuilder(ctx, "project", "bucket", "builder")
+			putBucket(ctx, "project", "bucket", nil, nil)
 
 			So(datastore.Put(ctx, &model.Build{
 				Proto: &pb.Build{
@@ -1502,18 +1410,12 @@ func TestScheduleBuild(t *testing.T) {
 			Identity: "user:caller@example.com",
 		})
 
-		So(datastore.Put(ctx, &model.Bucket{
-			ID:     "bucket",
-			Parent: model.ProjectKey(ctx, "project"),
-			Proto: &pb.Bucket{
-				Acls: []*pb.Acl{
-					{
-						Identity: "user:caller@example.com",
-						Role:     pb.Acl_READER,
-					},
-				},
+		putBucket(ctx, "project", "bucket", nil, []*pb.Acl{
+			{
+				Identity: "user:caller@example.com",
+				Role:     pb.Acl_READER,
 			},
-		}), ShouldBeNil)
+		})
 
 		Convey("nil", func() {
 			ret, err := scheduleRequestFromTemplate(ctx, nil)
@@ -4741,19 +4643,12 @@ func TestScheduleBuild(t *testing.T) {
 			})
 
 			Convey("dynamic", func() {
-				So(datastore.Put(ctx, &model.Bucket{
-					ID:     "bucket",
-					Parent: model.ProjectKey(ctx, "project"),
-					Proto: &pb.Bucket{
-						Acls: []*pb.Acl{
-							{
-								Identity: "user:caller@example.com",
-								Role:     pb.Acl_SCHEDULER,
-							},
-						},
-						Name: "bucket",
+				putBucket(ctx, "project", "bucket", nil, []*pb.Acl{
+					{
+						Identity: "user:caller@example.com",
+						Role:     pb.Acl_SCHEDULER,
 					},
-				}), ShouldBeNil)
+				})
 				req := &pb.ScheduleBuildRequest{
 					Builder: &pb.BuilderID{
 						Project: "project",
@@ -4781,20 +4676,12 @@ func TestScheduleBuild(t *testing.T) {
 			})
 
 			Convey("static", func() {
-				So(datastore.Put(ctx, &model.Bucket{
-					ID:     "bucket",
-					Parent: model.ProjectKey(ctx, "project"),
-					Proto: &pb.Bucket{
-						Acls: []*pb.Acl{
-							{
-								Identity: "user:caller@example.com",
-								Role:     pb.Acl_SCHEDULER,
-							},
-						},
-						Name:     "bucket",
-						Swarming: &pb.Swarming{},
+				putBucket(ctx, "project", "bucket", &pb.Swarming{}, []*pb.Acl{
+					{
+						Identity: "user:caller@example.com",
+						Role:     pb.Acl_SCHEDULER,
 					},
-				}), ShouldBeNil)
+				})
 				req := &pb.ScheduleBuildRequest{
 					Builder: &pb.BuilderID{
 						Project: "project",
@@ -4811,13 +4698,7 @@ func TestScheduleBuild(t *testing.T) {
 				})
 
 				Convey("exists", func() {
-					So(datastore.Put(ctx, &model.Builder{
-						Parent: model.BucketKey(ctx, "project", "bucket"),
-						ID:     "builder",
-						Config: &pb.BuilderConfig{
-							Name: "builder",
-						},
-					}), ShouldBeNil)
+					putBuilder(ctx, "project", "bucket", "builder")
 					So(datastore.Put(ctx, &model.Build{
 						ID: 9021868963221667745,
 						Proto: &pb.Build{
@@ -4939,13 +4820,7 @@ func TestScheduleBuild(t *testing.T) {
 						},
 						RequestId: "id",
 					}
-					So(datastore.Put(ctx, &model.Builder{
-						Parent: model.BucketKey(ctx, "project", "bucket"),
-						ID:     "builder",
-						Config: &pb.BuilderConfig{
-							Name: "builder",
-						},
-					}), ShouldBeNil)
+					putBuilder(ctx, "project", "bucket", "builder")
 
 					Convey("deduplication", func() {
 						So(datastore.Put(ctx, &model.RequestID{
@@ -5055,20 +4930,12 @@ func TestScheduleBuild(t *testing.T) {
 			})
 
 			Convey("ok", func() {
-				So(datastore.Put(ctx, &model.Bucket{
-					ID:     "bucket",
-					Parent: model.ProjectKey(ctx, "project"),
-					Proto: &pb.Bucket{
-						Acls: []*pb.Acl{
-							{
-								Identity: "user:caller@example.com",
-								Role:     pb.Acl_SCHEDULER,
-							},
-						},
-						Name:     "bucket",
-						Swarming: &pb.Swarming{},
+				putBucket(ctx, "project", "bucket", &pb.Swarming{}, []*pb.Acl{
+					{
+						Identity: "user:caller@example.com",
+						Role:     pb.Acl_SCHEDULER,
 					},
-				}), ShouldBeNil)
+				})
 				So(datastore.Put(ctx, &model.Build{
 					ID: 1000,
 					Proto: &pb.Build{
@@ -5151,20 +5018,12 @@ func TestScheduleBuild(t *testing.T) {
 			},
 		}
 
-		So(datastore.Put(ctx, &model.Bucket{
-			ID:     "bucket",
-			Parent: model.ProjectKey(ctx, "project"),
-			Proto: &pb.Bucket{
-				Acls: []*pb.Acl{
-					{
-						Identity: "user:caller@example.com",
-						Role:     pb.Acl_SCHEDULER,
-					},
-				},
-				Name:     "bucket",
-				Swarming: &pb.Swarming{},
+		putBucket(ctx, "project", "bucket", &pb.Swarming{}, []*pb.Acl{
+			{
+				Identity: "user:caller@example.com",
+				Role:     pb.Acl_SCHEDULER,
 			},
-		}), ShouldBeNil)
+		})
 		So(datastore.Put(ctx, &model.Build{
 			ID: 1000,
 			Proto: &pb.Build{
@@ -5690,18 +5549,12 @@ func TestScheduleBuild(t *testing.T) {
 				So(err, ShouldBeNil)
 				tk := base64.RawURLEncoding.EncodeToString(tkeBytes)
 				Convey("ended parent", func() {
-					So(datastore.Put(ctx, &model.Bucket{
-						ID:     "bucket",
-						Parent: model.ProjectKey(ctx, "project"),
-						Proto: &pb.Bucket{
-							Acls: []*pb.Acl{
-								{
-									Identity: "user:caller@example.com",
-									Role:     pb.Acl_READER,
-								},
-							},
+					putBucket(ctx, "project", "bucket", nil, []*pb.Acl{
+						{
+							Identity: "user:caller@example.com",
+							Role:     pb.Acl_SCHEDULER,
 						},
-					}), ShouldBeNil)
+					})
 					So(datastore.Put(ctx, &model.Build{
 						Proto: &pb.Build{
 							Id: 1,
@@ -5721,18 +5574,12 @@ func TestScheduleBuild(t *testing.T) {
 				})
 
 				Convey("OK", func() {
-					So(datastore.Put(ctx, &model.Bucket{
-						ID:     "bucket",
-						Parent: model.ProjectKey(ctx, "project"),
-						Proto: &pb.Bucket{
-							Acls: []*pb.Acl{
-								{
-									Identity: "user:caller@example.com",
-									Role:     pb.Acl_READER,
-								},
-							},
+					putBucket(ctx, "project", "bucket", nil, []*pb.Acl{
+						{
+							Identity: "user:caller@example.com",
+							Role:     pb.Acl_SCHEDULER,
 						},
-					}), ShouldBeNil)
+					})
 					So(datastore.Put(ctx, &model.Build{
 						Proto: &pb.Build{
 							Id: 1,

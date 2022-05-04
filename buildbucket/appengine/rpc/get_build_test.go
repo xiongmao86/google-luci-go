@@ -77,18 +77,13 @@ func TestGetBuild(t *testing.T) {
 			})
 
 			Convey("found", func() {
-				So(datastore.Put(ctx, &model.Bucket{
-					ID:     "bucket",
-					Parent: model.ProjectKey(ctx, "project"),
-					Proto: &pb.Bucket{
-						Acls: []*pb.Acl{
-							{
-								Identity: "user:caller@example.com",
-								Role:     pb.Acl_READER,
-							},
-						},
+				putBucket(ctx, "project", "bucket", nil, []*pb.Acl{
+					{
+						Identity: "user:caller@example.com",
+						Role:     pb.Acl_READER,
 					},
-				}), ShouldBeNil)
+				})
+
 				So(datastore.Put(ctx, &model.Build{
 					Proto: &pb.Build{
 						Id: 1,
@@ -195,17 +190,11 @@ func TestGetBuild(t *testing.T) {
 			})
 
 			Convey("ok", func() {
-				So(datastore.Put(ctx, &model.Bucket{
-					ID:     "bucket",
-					Parent: model.ProjectKey(ctx, "project"),
-					Proto: &pb.Bucket{
-						Acls: []*pb.Acl{
-							{
-								Identity: "user:caller@example.com",
-							},
-						},
+				putBucket(ctx, "project", "bucket", nil, []*pb.Acl{
+					{
+						Identity: "user:caller@example.com",
 					},
-				}), ShouldBeNil)
+				})
 				So(datastore.Put(ctx, &model.TagIndex{
 					ID: ":2:build_address:luci.project.bucket/builder/1",
 					Entries: []model.TagIndexEntry{
