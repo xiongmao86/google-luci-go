@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "090051e8_d9cbd8cd",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-04T22:27:11Z",
+      "side": 1,
+      "message": "oh lol that\u0027s exactly what you do in the next CL.",
+      "parentUuid": "0e9594cc_bf3b720a",
+      "revId": "cb5bcde42170b105170f424e574e52b629672b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88626a60_5316301e",
