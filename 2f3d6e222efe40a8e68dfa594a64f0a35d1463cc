@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4accf0b1_59849877",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-04T18:07:40Z",
+      "side": 1,
+      "message": "Is there a bug or something for the background of this change?",
+      "revId": "2f3d6e222efe40a8e68dfa594a64f0a35d1463cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9e6609_7c02f597",
+        "filename": "examples/reactjs/example_app/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-04T18:07:40Z",
+      "side": 1,
+      "message": "I don\u0027t have access to this doc... Is there a public alternative?",
+      "range": {
+        "startLine": 8,
+        "startChar": 78,
+        "endLine": 8,
+        "endChar": 104
+      },
+      "revId": "2f3d6e222efe40a8e68dfa594a64f0a35d1463cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf41ef56_11953c92",
+        "filename": "examples/reactjs/example_app/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-04T18:07:40Z",
+      "side": 1,
+      "message": "nit: please add a new line. Same for other files",
+      "revId": "2f3d6e222efe40a8e68dfa594a64f0a35d1463cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
