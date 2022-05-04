@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff5365f_76127fae",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-04T00:31:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b6c238b_2de876be",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "f6913039865164f070a498fb7ceecca6c716b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f19fdca6_0ec87bbb",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7684a567_48045ebf",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-04T00:31:38Z",
+      "side": 1,
+      "message": "Thought ScheduleBuild would change it. But yeah we should directly use validateRequestedDimensions here.",
+      "parentUuid": "f19fdca6_0ec87bbb",
+      "range": {
+        "startLine": 202,
+        "startChar": 13,
+        "endLine": 202,
+        "endChar": 31
+      },
+      "revId": "f6913039865164f070a498fb7ceecca6c716b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cf88f44_375e7df2",
@@ -60,6 +108,24 @@
       "writtenOn": "2022-05-03T23:06:22Z",
       "side": 1,
       "message": "reuse the existing one - `validateExecutable(exe *pb.Executable)`?",
+      "revId": "f6913039865164f070a498fb7ceecca6c716b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ad0c8b_5a0f81a2",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-04T00:31:38Z",
+      "side": 1,
+      "message": "Because in https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/schedule_build.go;l\u003d583;drc\u003d8506f1b84db613b636dcd11e4407e949634d0a3a we\u0027ll set exe\u0027s CipdPackage.",
+      "parentUuid": "3cf88f44_375e7df2",
       "revId": "f6913039865164f070a498fb7ceecca6c716b122",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
