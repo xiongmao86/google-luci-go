@@ -16,6 +16,98 @@
       "message": "PTAL",
       "revId": "b420b454362bd00f04eee04cfe8641ddd7738a99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c71fc7d3_1c441fc7",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-04T22:52:30Z",
+      "side": 1,
+      "message": "Moving it into builderCreator struct makes more sense. Because idxMapBldToReq, blds and  merr errors.MultiError couples together. The index of merr is the index of original req.",
+      "range": {
+        "startLine": 62,
+        "startChar": 58,
+        "endLine": 62,
+        "endChar": 80
+      },
+      "revId": "b420b454362bd00f04eee04cfe8641ddd7738a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbefdf36_9e0ced84",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-04T22:52:30Z",
+      "side": 1,
+      "message": "nit: use `protoutil.FormatBucketID(bldr.Project, bldr.Bucket)`",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 59
+      },
+      "revId": "b420b454362bd00f04eee04cfe8641ddd7738a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad10c83_39d7f7a0",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-04T22:52:30Z",
+      "side": 1,
+      "message": "nit: builderIDs",
+      "range": {
+        "startLine": 317,
+        "startChar": 75,
+        "endLine": 317,
+        "endChar": 79
+      },
+      "revId": "b420b454362bd00f04eee04cfe8641ddd7738a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d777de4_60e0d00b",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-04T22:52:30Z",
+      "side": 1,
+      "message": "Not related to this CL. But there is a minor bug. It loses the track of multiErr info for dryRun. Can you help to change it to\n```\nif merr.First() \u003d\u003d nil {\n\treturn blds, nil\n}\nreturn blds, merr\n```",
+      "range": {
+        "startLine": 1176,
+        "startChar": 2,
+        "endLine": 1176,
+        "endChar": 18
+      },
+      "revId": "b420b454362bd00f04eee04cfe8641ddd7738a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
