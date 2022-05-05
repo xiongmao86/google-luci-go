@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "f5edaba7e6bae7d732da86766bfa83cf79538010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a949bb_44585046",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-05T20:45:42Z",
+      "side": 1,
+      "message": "maybe \"When called, ...\"\n\nI would also maybe leave out details about Cloud task, perhaps something like\n\n```\nWhen called, Buildbucket will set the build\u0027s cancelTime to \"now\".  This will also\nrecursively start the cancelation process any children of this build which are marked as can_outlive_parent\u003dfalse.\n\nThe next time the build checks in (which happens periodically in `bbagent`), bbagent will see the cancelTime, and start the cancelation process described by the \u0027deadline\u0027 section in https://chromium.googlesource.com/infra/luci/luci-py/+/HEAD/client/LUCI_CONTEXT.md. \n\nIf the build ends before the build\u0027s grace_period, then the final status reported from the build is accepted; this is considered \u0027graceful termination\u0027.\n\nIf the build doesn\u0027t end within the build\u0027s grace_period, Buildbucket will forcibly cancel the build.\n```\n\nIt just occurred to me; probably we should also block ScheduleBuild operations which indicate this build as a parent and have can_outlive_parent\u003dfalse?",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 27
+      },
+      "revId": "f5edaba7e6bae7d732da86766bfa83cf79538010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
