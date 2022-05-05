@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9080ae62_f557ba20",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-05T20:12:58Z",
+      "side": 1,
+      "message": "If the purpose of this type is to annotate an execution with its corresponding definition, there is no reason  we couldn\u0027t have a string here providing a reason for its discarding which would be ignored when the type is used in \"plan.triggerNewAttempt\"\n\nThen the type below would have two slices of the same type, and we wouldn\u0027t have to inline the struct definition in line 159.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "e47f63f3383cc5bbcf55ebd694351814b51887dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b62b1fd_0fb33755",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-05T20:12:58Z",
+      "side": 1,
+      "message": "nit-nit:\n\nIt would be a little easier to read if we had: ```\n\nupdates :\u003d len(tryjobsUpdated) \u003e 0\nswitch {\ncase reqmtChanged \u003d\u003d updates:\n  panic(\"requirement changes and tryjob updates are mutually exclusive\")\ncase updates:\n  return planForRetries(ctx, execState, tryjobsUpdated)\ndefault:\n  return planWithChangedReqs(ctx, execState, r)\n```\n\nAnd then two separate functions to do the rest of the work.",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 7
+      },
+      "revId": "e47f63f3383cc5bbcf55ebd694351814b51887dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ab1101_e562bd9c",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-05T20:12:58Z",
+      "side": 1,
+      "message": "Question: if the definition has changed, we just wait for the current execution to complete, even if it was triggered by the previous version of the definition?",
+      "revId": "e47f63f3383cc5bbcf55ebd694351814b51887dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
