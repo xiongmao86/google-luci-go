@@ -2431,7 +2431,17 @@ type BuildsClient interface {
 	// The requester must have at least SCHEDULER role in the destination bucket.
 	// Note that cancelling a build in ended state (meaning build is not in
 	// STATUS_UNSPECIFIED, SCHEDULED or STARTED status) will be a no-op and
-	// directly return up-to-date Build message
+	// directly return up-to-date Build message.
+	//
+	// Upon getting requested, Buildbucket sets the build's cancelTime
+	// and schedules a Cloud task which is delayed for grace_period +  MinUpdateBuildInterval.
+	// The task will actually cancel the build.
+	// During the time between the task is scheduled and is run, bbagent will try
+	// to work on clean-ups and terminates the build gracefully.
+	//
+	// At the same time, Buildbucket also looks for the build's children that
+	// cannot outlive it and cancels them as well. This is done recursively, so
+	// eventually the entire build tree will be canceled.
 	CancelBuild(ctx context.Context, in *CancelBuildRequest, opts ...grpc.CallOption) (*Build, error)
 	// Executes multiple requests in a batch.
 	// The response code is always OK.
@@ -2617,7 +2627,17 @@ type BuildsServer interface {
 	// The requester must have at least SCHEDULER role in the destination bucket.
 	// Note that cancelling a build in ended state (meaning build is not in
 	// STATUS_UNSPECIFIED, SCHEDULED or STARTED status) will be a no-op and
-	// directly return up-to-date Build message
+	// directly return up-to-date Build message.
+	//
+	// Upon getting requested, Buildbucket sets the build's cancelTime
+	// and schedules a Cloud task which is delayed for grace_period +  MinUpdateBuildInterval.
+	// The task will actually cancel the build.
+	// During the time between the task is scheduled and is run, bbagent will try
+	// to work on clean-ups and terminates the build gracefully.
+	//
+	// At the same time, Buildbucket also looks for the build's children that
+	// cannot outlive it and cancels them as well. This is done recursively, so
+	// eventually the entire build tree will be canceled.
 	CancelBuild(context.Context, *CancelBuildRequest) (*Build, error)
 	// Executes multiple requests in a batch.
 	// The response code is always OK.
