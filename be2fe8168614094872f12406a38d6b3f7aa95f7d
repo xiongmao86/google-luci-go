@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aeea929_9a354bf3",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-05T19:14:04Z",
+      "side": 1,
+      "message": "The template at this URL is set with the old component, `Infra\u003ePlatform\u003eCQ`",
+      "range": {
+        "startLine": 858,
+        "startChar": 36,
+        "endLine": 858,
+        "endChar": 58
+      },
+      "revId": "be2fe8168614094872f12406a38d6b3f7aa95f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a9c0ea_b2463274",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-05T19:14:04Z",
+      "side": 1,
+      "message": "I think \"attempt\" is unnecessarily verbose here. In this context, it\u0027s not important for the user to distinguish between \"attempted, but failed\" and \"not even attempted\".\n\nWhat about just stating that \"this CL was not submitted\"?\n\n```\nThis CL was not submitted because it failed to submit the following CL(s), on which this CL depends:\"\n```",
+      "range": {
+        "startLine": 864,
+        "startChar": 39,
+        "endLine": 866,
+        "endChar": 18
+      },
+      "revId": "be2fe8168614094872f12406a38d6b3f7aa95f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93afaa3_8d081a8c",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-05T19:14:04Z",
+      "side": 1,
+      "message": "(1) *the* following CL(s)\n(2) which depend\nIIUC, (s) implies that it can be one or multiple, and it is treated as a plural noun?",
+      "range": {
+        "startLine": 868,
+        "startChar": 17,
+        "endLine": 868,
+        "endChar": 46
+      },
+      "revId": "be2fe8168614094872f12406a38d6b3f7aa95f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080bd84b_db099810",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-05T19:14:04Z",
+      "side": 1,
+      "message": "\"the\" or \"this\" CL for consistency.",
+      "range": {
+        "startLine": 891,
+        "startChar": 54,
+        "endLine": 891,
+        "endChar": 58
+      },
+      "revId": "be2fe8168614094872f12406a38d6b3f7aa95f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
