@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51188f5c_94acae7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-05T18:32:45Z",
+      "side": 1,
+      "message": "PTAL. There is no functional change. I move code around and rename a function in test.",
+      "revId": "26884f3dd287b6c9b7f7f3237d3068b82913688b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
