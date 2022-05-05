@@ -39,6 +39,30 @@
       },
       "revId": "f5edaba7e6bae7d732da86766bfa83cf79538010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c36d80d_8def67b3",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-05T21:39:53Z",
+      "side": 1,
+      "message": "Done.\n\nFor ScheduleBuild, currently we already reject the request if the parent is ended. We don\u0027t reject the request if the parent is in cancellation process, and I think that\u0027s acceptable. Just like we keep the build running during the cancellation process.",
+      "parentUuid": "87a949bb_44585046",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 27
+      },
+      "revId": "f5edaba7e6bae7d732da86766bfa83cf79538010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
