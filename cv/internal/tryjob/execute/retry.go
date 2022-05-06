@@ -72,8 +72,8 @@ func computeRetries(
 	ctx context.Context,
 	execState *tryjob.ExecutionState,
 	tryjobsByID map[common.TryjobID]*tryjob.Tryjob,
-) []executionInfo {
-	var ret []executionInfo
+) []planItem {
+	var ret []planItem
 
 	var totalUsedQuota int32
 	var failedTryjobs []*tryjob.Tryjob
@@ -88,7 +88,7 @@ func computeRetries(
 			failedTryjobs = append(failedTryjobs, tryjobsByID[common.TryjobID(attempt.TryjobId)])
 			execState.Status = tryjob.ExecutionState_FAILED
 		case r == retryRequiredIgnoreQuota:
-			ret = append(ret, executionInfo{
+			ret = append(ret, planItem{
 				defintion: definition,
 				execution: execution,
 			})
@@ -99,7 +99,7 @@ func computeRetries(
 		default:
 			// The tryjob is critical and failed, it would need to be retried for
 			// the Run to succeed.
-			ret = append(ret, executionInfo{
+			ret = append(ret, planItem{
 				defintion: definition,
 				execution: execution,
 			})
