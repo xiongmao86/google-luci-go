@@ -22,6 +22,30 @@
       },
       "revId": "6897d7cd8c5cd57ee621b1a406fd2f72a3d76d67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96308bc_51267481",
+        "filename": "examples/reactjs/OWNERS",
+        "patchSetId": 12
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-06T06:26:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9accec5d_7a8e748b",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 19
+      },
+      "revId": "6897d7cd8c5cd57ee621b1a406fd2f72a3d76d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
