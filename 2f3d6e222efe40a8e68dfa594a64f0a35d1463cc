@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cee60838_a8b61014",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-06T04:28:17Z",
+      "side": 1,
+      "message": "I don\u0027t have a bug for this change but it was a result of the document mentioned in the README go/luci-test-tools-reactjs, I have granted you access to it",
+      "parentUuid": "4accf0b1_59849877",
+      "revId": "2f3d6e222efe40a8e68dfa594a64f0a35d1463cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c9e6609_7c02f597",
         "filename": "examples/reactjs/example_app/README.md",
         "patchSetId": 9
@@ -31,6 +49,30 @@
       "writtenOn": "2022-05-04T18:07:40Z",
       "side": 1,
       "message": "I don\u0027t have access to this doc... Is there a public alternative?",
+      "range": {
+        "startLine": 8,
+        "startChar": 78,
+        "endLine": 8,
+        "endChar": 104
+      },
+      "revId": "2f3d6e222efe40a8e68dfa594a64f0a35d1463cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f50ac15_f882043e",
+        "filename": "examples/reactjs/example_app/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-06T04:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c9e6609_7c02f597",
       "range": {
         "startLine": 8,
         "startChar": 78,
@@ -54,6 +96,24 @@
       "writtenOn": "2022-05-04T18:07:40Z",
       "side": 1,
       "message": "nit: please add a new line. Same for other files",
+      "revId": "2f3d6e222efe40a8e68dfa594a64f0a35d1463cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c51c2f_edd00f3a",
+        "filename": "examples/reactjs/example_app/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-06T04:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf41ef56_11953c92",
       "revId": "2f3d6e222efe40a8e68dfa594a64f0a35d1463cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

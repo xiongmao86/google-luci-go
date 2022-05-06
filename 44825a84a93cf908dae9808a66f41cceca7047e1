@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe4cc61_874aaf3c",
+        "filename": "examples/reactjs/example_app/.gitignore",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-06T04:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e419157_d4628a19",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 8
+      },
+      "revId": "44825a84a93cf908dae9808a66f41cceca7047e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75606208_59d72833",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc089e4_e8de03e0",
+        "filename": "examples/reactjs/example_app/src/components/example/example.css",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-06T04:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75606208_59d72833",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "44825a84a93cf908dae9808a66f41cceca7047e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a4662c0_49fd6f44",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-05-06T00:50:54Z",
       "side": 1,
       "message": "2022?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "44825a84a93cf908dae9808a66f41cceca7047e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c83ce11_5323193f",
+        "filename": "examples/reactjs/example_app/styles/style.css",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-06T04:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a4662c0_49fd6f44",
       "range": {
         "startLine": 1,
         "startChar": 13,
