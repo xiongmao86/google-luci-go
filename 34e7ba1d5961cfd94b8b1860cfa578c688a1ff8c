@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8dfbce2_3e5d5a98",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-06T19:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6815b679_bc8baa5f",
+      "range": {
+        "startLine": 866,
+        "startChar": 3,
+        "endLine": 867,
+        "endChar": 15
+      },
+      "revId": "34e7ba1d5961cfd94b8b1860cfa578c688a1ff8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b088fab_495cacb8",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-06T18:57:05Z",
       "side": 1,
       "message": "ditto.\n\nsubmission failed in the following CL(s), which ...",
+      "range": {
+        "startLine": 869,
+        "startChar": 4,
+        "endLine": 869,
+        "endChar": 72
+      },
+      "revId": "34e7ba1d5961cfd94b8b1860cfa578c688a1ff8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ac0970_4e002dbf",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-06T19:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b088fab_495cacb8",
       "range": {
         "startLine": 869,
         "startChar": 4,
