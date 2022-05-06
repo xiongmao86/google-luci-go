@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b032859f_18b182f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-06T18:42:06Z",
+      "side": 1,
+      "message": "Scott. PTAL follow up CL: https://crrev.com/c/3630647",
+      "revId": "be2fe8168614094872f12406a38d6b3f7aa95f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aeea929_9a354bf3",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-05-05T19:14:04Z",
       "side": 1,
       "message": "The template at this URL is set with the old component, `Infra\u003ePlatform\u003eCQ`",
+      "range": {
+        "startLine": 858,
+        "startChar": 36,
+        "endLine": 858,
+        "endChar": 58
+      },
+      "revId": "be2fe8168614094872f12406a38d6b3f7aa95f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d0c4f0_989a0413",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-06T18:42:06Z",
+      "side": 1,
+      "message": "Good catch. I\u0027ll just use the full url as this is not commonly published.",
+      "parentUuid": "1aeea929_9a354bf3",
       "range": {
         "startLine": 858,
         "startChar": 36,
@@ -47,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b024abca_4d02b250",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-06T18:42:06Z",
+      "side": 1,
+      "message": "Make sense. It\u0027s not important to CL author or run triggerer. The fact that CL is not submitted is more important.",
+      "parentUuid": "a7a9c0ea_b2463274",
+      "range": {
+        "startLine": 864,
+        "startChar": 39,
+        "endLine": 866,
+        "endChar": 18
+      },
+      "revId": "be2fe8168614094872f12406a38d6b3f7aa95f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f93afaa3_8d081a8c",
@@ -70,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b437523a_83aab75f",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-06T18:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f93afaa3_8d081a8c",
+      "range": {
+        "startLine": 868,
+        "startChar": 17,
+        "endLine": 868,
+        "endChar": 46
+      },
+      "revId": "be2fe8168614094872f12406a38d6b3f7aa95f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "080bd84b_db099810",
@@ -83,6 +172,30 @@
       "writtenOn": "2022-05-05T19:14:04Z",
       "side": 1,
       "message": "\"the\" or \"this\" CL for consistency.",
+      "range": {
+        "startLine": 891,
+        "startChar": 54,
+        "endLine": 891,
+        "endChar": 58
+      },
+      "revId": "be2fe8168614094872f12406a38d6b3f7aa95f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6415b69_6d552ec1",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-06T18:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "080bd84b_db099810",
       "range": {
         "startLine": 891,
         "startChar": 54,
