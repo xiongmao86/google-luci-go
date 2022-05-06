@@ -93,6 +93,30 @@ func TestTypeConversion(t *testing.T) {
 		)
 	})
 
+	Convey(`[]*pb.BigQueryExport`, t, func() {
+		test(
+			[]*pb.BigQueryExport{
+				{
+					Project: "project",
+					Dataset: "dataset",
+					Table:   "table1",
+					ResultType: &pb.BigQueryExport_TestResults_{
+						TestResults: &pb.BigQueryExport_TestResults{},
+					},
+				},
+				{
+					Project: "project",
+					Dataset: "dataset",
+					Table:   "table2",
+					ResultType: &pb.BigQueryExport_TestResults_{
+						TestResults: &pb.BigQueryExport_TestResults{},
+					},
+				},
+			},
+			[][]byte{{10, 7, 112, 114, 111, 106, 101, 99, 116, 18, 7, 100, 97, 116, 97, 115, 101, 116, 26, 6, 116, 97, 98, 108, 101, 49, 34, 0}, {10, 7, 112, 114, 111, 106, 101, 99, 116, 18, 7, 100, 97, 116, 97, 115, 101, 116, 26, 6, 116, 97, 98, 108, 101, 50, 34, 0}},
+		)
+	})
+
 	Convey(`Compressed`, t, func() {
 		Convey(`Empty`, func() {
 			test(Compressed(nil), []byte(nil))
