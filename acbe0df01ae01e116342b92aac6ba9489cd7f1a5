@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a025a65_1af6104f",
+        "filename": "resultdb/internal/services/recorder/update_invocation_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-05-06T07:22:11Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "1018ad97_991b1b08",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "acbe0df01ae01e116342b92aac6ba9489cd7f1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e45ab830_835f53e3",
+        "filename": "resultdb/internal/services/recorder/update_invocation_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-05-06T07:22:11Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "0d3ac42a_811f5938",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 0
+      },
+      "revId": "acbe0df01ae01e116342b92aac6ba9489cd7f1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
