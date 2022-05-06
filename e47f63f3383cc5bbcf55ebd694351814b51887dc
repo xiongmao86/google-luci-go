@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e819693b_a02d567a",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-06T19:45:41Z",
+      "side": 1,
+      "message": "SG",
+      "parentUuid": "b7bdddc4_f7075b87",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 7
+      },
+      "revId": "e47f63f3383cc5bbcf55ebd694351814b51887dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33ab1101_e562bd9c",
@@ -126,6 +150,24 @@
       "side": 1,
       "message": "Right. Change means properties like `disableReuse` has changed but the builder stay the same. Therefore, even if the tryjob is triggered by the previous version of the definition, we can still use it because it won\u0027t change the run result. I think one outlier is a tryjob change from critical -\u003e non-critical which probably means we can end the run early. I will have a follow up CL to handle this case.",
       "parentUuid": "33ab1101_e562bd9c",
+      "revId": "e47f63f3383cc5bbcf55ebd694351814b51887dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b82c4e6_9e75deb6",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-06T19:45:41Z",
+      "side": 1,
+      "message": "Thanks for the clarification.",
+      "parentUuid": "e2c13b77_e9599d1c",
       "revId": "e47f63f3383cc5bbcf55ebd694351814b51887dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
