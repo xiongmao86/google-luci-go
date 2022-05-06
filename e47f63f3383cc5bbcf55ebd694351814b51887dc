@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ae5369_c3b9888a",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-06T01:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9080ae62_f557ba20",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "e47f63f3383cc5bbcf55ebd694351814b51887dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b62b1fd_0fb33755",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7bdddc4_f7075b87",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-06T01:02:28Z",
+      "side": 1,
+      "message": "Good point. Would you mind a follow up CL. I imagine this will cause some merge conflict in my local workstation.",
+      "parentUuid": "3b62b1fd_0fb33755",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 7
+      },
+      "revId": "e47f63f3383cc5bbcf55ebd694351814b51887dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33ab1101_e562bd9c",
         "filename": "cv/internal/tryjob/execute/execute.go",
         "patchSetId": 8
@@ -60,6 +108,24 @@
       "writtenOn": "2022-05-05T20:12:58Z",
       "side": 1,
       "message": "Question: if the definition has changed, we just wait for the current execution to complete, even if it was triggered by the previous version of the definition?",
+      "revId": "e47f63f3383cc5bbcf55ebd694351814b51887dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c13b77_e9599d1c",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-06T01:02:28Z",
+      "side": 1,
+      "message": "Right. Change means properties like `disableReuse` has changed but the builder stay the same. Therefore, even if the tryjob is triggered by the previous version of the definition, we can still use it because it won\u0027t change the run result. I think one outlier is a tryjob change from critical -\u003e non-critical which probably means we can end the run early. I will have a follow up CL to handle this case.",
+      "parentUuid": "33ab1101_e562bd9c",
       "revId": "e47f63f3383cc5bbcf55ebd694351814b51887dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
