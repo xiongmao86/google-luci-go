@@ -17,7 +17,6 @@ import 'node-fetch';
  * if you run it in a constructor of a class), your mocks will fail.
  */
 import fetchMock from 'fetch-mock-jest';
-import React from 'react';
 
 import {
     render,

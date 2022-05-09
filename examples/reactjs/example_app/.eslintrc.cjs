@@ -11,8 +11,9 @@ module.exports = {
     },
     'extends': [
         'eslint:recommended',
-        'plugin:react/recommended',
         'google',
+        'plugin:react/recommended',
+        'plugin:react-hooks/recommended',
         'plugin:@typescript-eslint/recommended',
         'prettier',
         'plugin:jest/recommended',
@@ -57,6 +58,12 @@ module.exports = {
         'import/order': ['error'],
         'no-trailing-spaces': 'error',
         'no-console': ['error', { allow: ['error'] }],
-        'eol-last': ['error', 'always']
+        'eol-last': ['error', 'always'],
+        'react/jsx-uses-react': 'off',
+        'react/react-in-jsx-scope': 'off',
+        'react/jsx-closing-bracket-location': [1, {
+            'nonEmpty': 'after-props',
+            'selfClosing': 'after-props'
+        }]
     },
 };
