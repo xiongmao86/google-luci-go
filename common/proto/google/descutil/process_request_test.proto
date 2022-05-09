@@ -1,0 +1,58 @@
+// vim: noexpandtab
+// Copyright 2022 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+
+syntax = "proto3";
+
+package descutil;
+
+import "google/api/field_behavior.proto";
+import "google/protobuf/descriptor.proto";
+
+import "go.chromium.org/luci/common/proto/google/descutil/util_test.proto";
+
+option go_package = "go.chromium.org/luci/common/proto/google/descutil;descutil";
+
+message Msg {
+  string ok = 1;
+
+  string a = 2 [deprecated = true];
+  string b = 3 [(google.api.field_behavior) = REQUIRED];
+  string c = 4 [
+		(google.api.field_behavior) = OUTPUT_ONLY,
+		(ext) = "narf"
+	];
+}
+
+message Outer {
+	// We add the extra extension here to ensure that fields with extensions, but
+	// NOT field_behavior don't get goofed up.
+  string ok = 1 [(ext) = "narf"];
+
+  string a = 2 [deprecated = true];
+  string b = 3 [(google.api.field_behavior) = REQUIRED];
+  string c = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  Msg msg = 5;
+
+  repeated Msg msgs = 6;
+
+  map<int32, Msg> int_map = 7;
+  map<string, Msg> str_map = 8;
+
+  Msg output_only_msg = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
+  repeated Msg output_only_list = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
+  map<string,Msg> output_only_map = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
