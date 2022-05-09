@@ -33,6 +33,24 @@
       "message": "Perhaps clean up the commit message to mention that it also refactors the handling of the tryjob updates.\n\nI think the code is a lot easier to read now.",
       "revId": "c081d6a7ba89bd6b2676a7606c4bb51375688f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d27560aa_d6d00c25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-09T22:01:58Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "7298d222_1c2f0f89",
+      "revId": "c081d6a7ba89bd6b2676a7606c4bb51375688f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
