@@ -5,8 +5,6 @@
 
 import './example.css';
 
-import React from 'react';
-
 import Grid from '@mui/material/Grid';
 
 import CircularProgress from '@mui/material/CircularProgress';
