@@ -18,6 +18,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28370f15_39fa1847",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-09T21:57:06Z",
+      "side": 1,
+      "message": "I\u0027ll wait for https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3632598",
+      "parentUuid": "b579e2b9_609d1fac",
+      "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142437aa_0aea961e",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-09T21:57:06Z",
+      "side": 1,
+      "message": "status cannot be output_only, UpdateBuild updates it.\n\nSame for summary_markdown, status_details, steps and output",
+      "range": {
+        "startLine": 220,
+        "startChar": 6,
+        "endLine": 220,
+        "endChar": 51
+      },
+      "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ebd456d_6ee578b4",
@@ -31,6 +72,24 @@
       "writtenOn": "2022-05-04T23:00:50Z",
       "side": 1,
       "message": "this too",
+      "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58bbffdc_6b01ea9b",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-09T21:57:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ebd456d_6ee578b4",
       "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +113,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49182151_c83955c3",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-09T21:57:06Z",
+      "side": 1,
+      "message": "This field is set in ScheduleBuild, so I don\u0027t think it could be output_only",
+      "parentUuid": "d4afe7d8_a0d2faa8",
+      "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a434f1ac_de66e35d",
         "filename": "buildbucket/proto/build.proto",
         "patchSetId": 5
@@ -65,6 +142,24 @@
       "writtenOn": "2022-05-04T23:00:50Z",
       "side": 1,
       "message": "same",
+      "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5773d3be_730305b5",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-09T21:57:06Z",
+      "side": 1,
+      "message": "Neither this one",
+      "parentUuid": "a434f1ac_de66e35d",
       "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +183,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "567fe131_59a23b35",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-09T21:57:06Z",
+      "side": 1,
+      "message": "neither this",
+      "parentUuid": "a37d909f_a8fb8285",
+      "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b5ed120_1fe6b87e",
         "filename": "buildbucket/proto/build.proto",
         "patchSetId": 5
@@ -99,6 +212,24 @@
       "writtenOn": "2022-05-04T23:00:50Z",
       "side": 1,
       "message": "this is not true any more; could you remove this whole section?",
+      "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac8e9dd3_6bd9ddd7",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-09T21:57:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5ed120_1fe6b87e",
       "revId": "fe72466020b15152a0ff6a878c509fba6cb81035",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
