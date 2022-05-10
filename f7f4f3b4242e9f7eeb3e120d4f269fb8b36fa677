@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc70ba92_d8471ed2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-10T00:10:33Z",
+      "side": 1,
+      "message": "PTAL\n\nLooks like this: https://screenshot.googleplex.com/6S3kB8EyfEa64ZT\n\nThe UI is still far from finished, but I\u0027m fatigued doing HTML/CSS crap, so after this lands I\u0027ll probably switch to implementing notifications. I needed this page to be able to link to it in notifications.",
+      "revId": "f7f4f3b4242e9f7eeb3e120d4f269fb8b36fa677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
