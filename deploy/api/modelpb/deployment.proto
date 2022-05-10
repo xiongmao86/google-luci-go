@@ -71,6 +71,40 @@ message DeploymentConfig {
   //
   // Default is 20 min.
   google.protobuf.Duration actuation_timeout = 1;
+
+  // Who to notify on noteworthy events.
+  message Notification {
+    // A type of event to notify on.
+    enum Event {
+      EVENT_UNSPECIFIED = 0;
+
+      ACTUATION_STARTING  = 1;  // starting executing
+      ACTUATION_SUCCEEDED = 2;  // finished successfully
+      ACTUATION_FAILED    = 3;  // failed, see also `consecutive_failures`
+      ACTUATION_FIXED     = 4;  // succeeded after several consecutive failures
+    }
+    Event event = 1;
+
+    // List of emails to send notifications to.
+    repeated string emails = 2;
+
+    // List of Google Chat spaces to send notifications to.
+    message ChatSpace {
+      // Space ID e.g. "AAAA9ulaM5M", can be extracted from the Space URL.
+      //
+      // The chat app needs to be added into the space.
+      string id = 1;
+    }
+    repeated ChatSpace chat_spaces = 3;
+
+    // Consecutive failures threshold for ACTUATION_FAILED and ACTUATION_FIXED.
+    //
+    // First few failures (below the threshold) will *not* result in
+    // a notification. This is useful to avoid spamming on flaky failures
+    // resolved by automatic retries.
+    int32 consecutive_failures = 4;
+  }
+  repeated Notification notifications = 2;
 }
 
 
