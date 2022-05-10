@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1420819_104cc0cb",
+        "filename": "auth_service/impl/model/changelog.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-10T22:49:24Z",
+      "side": 1,
+      "message": "nit: move this after negative revision check.",
+      "revId": "55c32bb94830ba66e8eb19f66d33d2ec687d669b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "320c7fb3_58c5c564",
@@ -20,6 +37,23 @@
         "endLine": 51,
         "endChar": 91
       },
+      "revId": "55c32bb94830ba66e8eb19f66d33d2ec687d669b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d641da4_0edffba0",
+        "filename": "auth_service/impl/model/init.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-10T22:49:24Z",
+      "side": 1,
+      "message": "I don\u0027t see tq lib read the host name from `Meta` and modify the targeting host in the submitted cloud task. I believe you should set the TargetHost with the backend host name instead: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/tq/dispatcher.go;l\u003d287-292;drc\u003d9356286e9445cad6860e92707a033bdaf2a7b2c2",
       "revId": "55c32bb94830ba66e8eb19f66d33d2ec687d669b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
