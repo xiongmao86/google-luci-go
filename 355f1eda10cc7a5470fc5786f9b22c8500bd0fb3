@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebad2d4e_d0620593",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-05-10T07:00:41Z",
+      "side": 1,
+      "message": "Typo: two many \"R\"s.",
+      "range": {
+        "startLine": 15,
+        "startChar": 30,
+        "endLine": 15,
+        "endChar": 36
+      },
+      "revId": "355f1eda10cc7a5470fc5786f9b22c8500bd0fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
