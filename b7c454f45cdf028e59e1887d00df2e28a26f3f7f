@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95245b1_66f4d1ea",
+        "filename": "deploy/api/modelpb/deployment.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-10T23:24:17Z",
+      "side": 1,
+      "message": "There are potentially more configs there (e.g. how to group messages into threads). I\u0027ll hardcode some rules initially (one thread per space per day, that\u0027s what alerts IRC bot seems to be doing). Still adding proto message for potential future extensibility.",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "b7c454f45cdf028e59e1887d00df2e28a26f3f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aec42ed_2d8de7d2",
+        "filename": "deploy/api/modelpb/deployment.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-10T23:24:17Z",
+      "side": 1,
+      "message": "there\u0027ll be proper user docs for this later",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 55
+      },
+      "revId": "b7c454f45cdf028e59e1887d00df2e28a26f3f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
