@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4aa01c_c21d113e",
+        "filename": "deploy/service/ui/history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-10T00:18:16Z",
+      "side": 1,
+      "message": "oh, I\u0027m reusing this because: \n\n1. It already checks if the Asset exists.\n2. It returns the currently executing actuation already, which is used below.\n3. It allows to easily check \"is there more\" for paging buttons (to gray them our if there\u0027s no more).\n\nIt is probably not as efficient as direct datastore get by key, but this page will be viewed manually by people when then debug issues with their deployments. The performance doesn\u0027t matter (as long as it is not super slow, and this query is fast enough).\n\nSo I opted just to reuse this instead of adding more RPCs.",
+      "range": {
+        "startLine": 255,
+        "startChar": 22,
+        "endLine": 255,
+        "endChar": 48
+      },
+      "revId": "7cfeb02168e73351aded2e6196acfee686de7145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
