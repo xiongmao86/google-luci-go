@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2e7a406a_869ed5d9",
+        "filename": "deploy/api/modelpb/deployment.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-10T23:26:42Z",
+      "side": 1,
+      "message": "makes sense to me",
+      "parentUuid": "e95245b1_66f4d1ea",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "b7c454f45cdf028e59e1887d00df2e28a26f3f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2aec42ed_2d8de7d2",
         "filename": "deploy/api/modelpb/deployment.proto",
         "patchSetId": 2
