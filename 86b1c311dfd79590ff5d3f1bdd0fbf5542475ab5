@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba5c973b_ec8c6dab",
+        "filename": "auth_service/impl/servers/authdb/server.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-05-10T16:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3da7b98f_323291b6",
+      "revId": "86b1c311dfd79590ff5d3f1bdd0fbf5542475ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bab1dc20_85d30bb9",
