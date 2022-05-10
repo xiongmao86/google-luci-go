@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ade6277_dbf95126",
+        "filename": "auth_service/services/frontend/static/js/change_log.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-10T23:35:03Z",
+      "side": 1,
+      "message": "IIUC, this is a fancy way to HTML-escape `items`? If so, items.length \u003d\u003d 1 above needs a similar treatment, otherwise single-item lists can be used to inject arbitrary HTML into the page.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "159698d4a4ba490a6d194aa9901e9cc082cdffd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de77f408_248e701d",
+        "filename": "auth_service/services/frontend/static/js/change_log.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-10T23:35:03Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 240,
+        "startChar": 61,
+        "endLine": 240,
+        "endChar": 62
+      },
+      "revId": "159698d4a4ba490a6d194aa9901e9cc082cdffd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
