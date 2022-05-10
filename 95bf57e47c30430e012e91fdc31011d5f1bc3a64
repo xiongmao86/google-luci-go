@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d94c3e61_cab3296a",
+        "filename": "resultdb/internal/exonerations/exoneration_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-05-10T01:07:19Z",
+      "side": 1,
+      "message": "Big thanks for including this comment!",
+      "range": {
+        "startLine": 67,
+        "startChar": 25,
+        "endLine": 67,
+        "endChar": 74
+      },
+      "revId": "95bf57e47c30430e012e91fdc31011d5f1bc3a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
