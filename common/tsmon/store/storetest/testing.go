@@ -936,6 +936,22 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 			}
 		})
 	})
+
+	Convey("GetAll with a unit annotation", t, func() {
+		s := opts.Factory()
+		m := &FakeMetric{
+			types.MetricInfo{"m", "", []field.Field{}, types.NonCumulativeIntType, target.TaskType},
+			types.MetricMetadata{Units: types.Seconds}}
+
+		// Set a value and check if GetAll
+		// returns the cell with the unit annotation.
+		s.Set(ctx, m, time.Time{}, []interface{}{}, 552)
+		cells := s.GetAll(ctx)
+		So(cells, ShouldHaveLength, 1)
+		So(cells[0].Name, ShouldEqual, "m")
+		So(cells[0].Value, ShouldEqual, 552)
+		So(cells[0].Units, ShouldEqual, types.Seconds)
+	})
 }
 
 func makeInterfaceSlice(v ...interface{}) []interface{} {
