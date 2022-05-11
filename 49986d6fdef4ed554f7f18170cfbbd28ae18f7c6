@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4e1f64_38f0b4f1",
+        "filename": "common/tsmon/store/storetest/testing.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-11T19:54:27Z",
+      "side": 1,
+      "message": "verified that this fails without the change in inmemory.go above.",
+      "range": {
+        "startLine": 714,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 5
+      },
+      "revId": "49986d6fdef4ed554f7f18170cfbbd28ae18f7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
