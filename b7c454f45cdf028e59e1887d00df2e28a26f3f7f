@@ -92,6 +92,30 @@
       },
       "revId": "b7c454f45cdf028e59e1887d00df2e28a26f3f7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e36e46_f0202c1f",
+        "filename": "deploy/api/modelpb/deployment.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-11T00:02:08Z",
+      "side": 1,
+      "message": "If I have a sequence of actuations: UPTODATE, FAILURE, FAILURE, FAILURE, FAILURE, SUCCESS, UPTODATE, SUCCESS, UPTODATE, SUCCESS and notification config {events: [ACTUATION_SUCCEEDED, ACTUATION_FAILED, ACTUATION_FIXED], consecutive_failures: 3}, then the following notifications will be sent:\n\nUP-TO-DATE: nothing\nFAILURE: nothing \nFAILURE: nothing \nFAILURE: ACTUATION_FAILED\nFAILURE: ACTUATION_FAILED // yes, it starts spamming at this point\nSUCCESS: ACTUATION_FIXED // suppresses ACTUATION_SUCCEEDED\nUPTODATE: nothing\nSUCCESS: ACTUATION_SUCCEEDED // fires on any success\nUPTODATE: nothing\nSUCCESS: ACTUATION_SUCCEEDED // fires on any success",
+      "parentUuid": "bd0724d7_7cadda6f",
+      "range": {
+        "startLine": 100,
+        "startChar": 63,
+        "endLine": 100,
+        "endChar": 78
+      },
+      "revId": "b7c454f45cdf028e59e1887d00df2e28a26f3f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
