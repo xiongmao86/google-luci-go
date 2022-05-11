@@ -111,7 +111,7 @@ func TestConfig(t *testing.T) {
 			content := []byte(`
 				experiment {
 					experiments {
-						name: "luci.buildbucket.bbagent_getbuild"
+						name: "luci.buildbucket.canary_software"
 						builders {
 							regex: "(no right parenthesis"
 						}
@@ -126,7 +126,7 @@ func TestConfig(t *testing.T) {
 			content := []byte(`
 				experiment {
 					experiments {
-						name: "luci.buildbucket.bbagent_getbuild"
+						name: "luci.buildbucket.canary_software"
 						minimum_value: 101
 					}
 				}
@@ -139,7 +139,7 @@ func TestConfig(t *testing.T) {
 			content := []byte(`
 				experiment {
 					experiments {
-						name: "luci.buildbucket.bbagent_getbuild"
+						name: "luci.buildbucket.canary_software"
 						default_value: 5
 						minimum_value: 10
 					}
@@ -153,7 +153,7 @@ func TestConfig(t *testing.T) {
 			content := []byte(`
 				experiment {
 					experiments {
-						name: "luci.buildbucket.bbagent_getbuild"
+						name: "luci.buildbucket.canary_software"
 						minimum_value: 5
 						default_value: 5
 						inactive: true
@@ -194,7 +194,7 @@ func TestConfig(t *testing.T) {
 				known_public_gerrit_hosts: "webrtc.googlesource.com"
 				experiment {
 					experiments {
-						name: "luci.buildbucket.bbagent_getbuild"
+						name: "luci.buildbucket.canary_software"
 					}
 					# inactive experiments
 					experiments { name: "luci.use_realms" inactive: true }
