@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66286d57_53a737e3",
+        "filename": "server/module/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-11T18:28:24Z",
+      "side": 1,
+      "message": "Protecting this with mutex didn\u0027t prevent the task failure from happening; i.e., it\u0027s unrelated",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "6d62f7775c084f8510b5d76d89022a1e275c9890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
