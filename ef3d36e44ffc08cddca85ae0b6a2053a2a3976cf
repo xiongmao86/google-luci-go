@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ab72e5_65e8145e",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-11T22:25:47Z",
+      "side": 1,
+      "message": "could this also report # of retries?\n\nwithRetry uses retry.Default which is ExpoentialBackOff. It can mislead the log readers if it computes the speed with the total time elapsed. # of retries woudln\u0027t provide sufficient hint to guess the actual speed, but better than nothing?",
+      "range": {
+        "startLine": 475,
+        "startChar": 16,
+        "endLine": 475,
+        "endChar": 66
+      },
+      "revId": "ef3d36e44ffc08cddca85ae0b6a2053a2a3976cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
