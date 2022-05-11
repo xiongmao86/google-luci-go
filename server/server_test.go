@@ -455,14 +455,20 @@ func TestOptions(t *testing.T) {
 	})
 }
 
+var (
+	// These vars are used in TestResolveDependencies().
+	//
+	// If go test runs with -count > 1, it invokes TestResolveDependencies()
+	// in multiple goroutines, and module.RegisterName() panics with
+	// "already registered". Hence, they are declared
+	// out of TestResolveDepenencies().
+	a = module.RegisterName("a")
+	b = module.RegisterName("b")
+	c = module.RegisterName("c")
+	d = module.RegisterName("d")
+)
+
 func TestResolveDependencies(t *testing.T) {
-	t.Parallel()
-
-	a := module.RegisterName("a")
-	b := module.RegisterName("b")
-	c := module.RegisterName("c")
-	d := module.RegisterName("d")
-
 	mod := func(n module.Name, deps ...module.Dependency) module.Module {
 		return &testModule{name: n, deps: deps}
 	}
