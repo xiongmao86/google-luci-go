@@ -582,10 +582,10 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 		s := opts.Factory()
 		foo := &FakeMetric{
 			types.MetricInfo{"foo", "", []field.Field{}, types.NonCumulativeIntType, target.NilType},
-			types.MetricMetadata{}}
+			types.MetricMetadata{types.Seconds}}
 		bar := &FakeMetric{
 			types.MetricInfo{"bar", "", []field.Field{field.String("f")}, types.StringType, target.NilType},
-			types.MetricMetadata{}}
+			types.MetricMetadata{types.Bytes}}
 		baz := &FakeMetric{
 			types.MetricInfo{"baz", "", []field.Field{field.String("f")}, types.NonCumulativeFloatType, target.NilType},
 			types.MetricMetadata{}}
@@ -627,7 +627,7 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					ValueType:  types.NonCumulativeIntType,
 					TargetType: target.NilType,
 				},
-				types.MetricMetadata{},
+				types.MetricMetadata{Units: types.Seconds},
 				types.CellData{
 					FieldVals: []interface{}{},
 					Value:     int64(42),
@@ -640,7 +640,7 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					ValueType:  types.StringType,
 					TargetType: target.NilType,
 				},
-				types.MetricMetadata{},
+				types.MetricMetadata{Units: types.Bytes},
 				types.CellData{
 					FieldVals: makeInterfaceSlice("one"),
 					Value:     "hello",
@@ -653,7 +653,7 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 					ValueType:  types.StringType,
 					TargetType: target.NilType,
 				},
-				types.MetricMetadata{},
+				types.MetricMetadata{Units: types.Bytes},
 				types.CellData{
 					FieldVals: makeInterfaceSlice("two"),
 					Value:     "world",
@@ -710,6 +710,7 @@ func RunStoreImplementationTests(t *testing.T, ctx context.Context, opts TestOpt
 				So(g.ValueType, ShouldEqual, w.ValueType)
 				So(g.FieldVals, ShouldResemble, w.FieldVals)
 				So(g.Value, ShouldResemble, w.Value)
+				So(g.Units, ShouldEqual, w.Units)
 			})
 		}
 	})
