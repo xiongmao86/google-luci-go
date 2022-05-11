@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04271a00_d67f4ee3",
+        "filename": "common/tsmon/monitor/serialize.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-11T22:40:49Z",
+      "side": 1,
+      "message": "verified that serialize_test.go fails with segv, if I remove this change.\n\n`grep -w Units` and `grep -w Annotations` show that this is the only place referencing cell.Units or Annotations.Unit out of store.go.",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "0e05703a15e807c407b26686a85201fc1d5ee1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
