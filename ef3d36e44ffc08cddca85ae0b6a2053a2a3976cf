@@ -22,6 +22,30 @@
       },
       "revId": "ef3d36e44ffc08cddca85ae0b6a2053a2a3976cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a73471_bf1533ef",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-11T23:47:01Z",
+      "side": 1,
+      "message": "it intentionally includes all retry delays into `dt`, so if retries happen, the reported speed would be low. It is high-level speed that accounts for how long it took to download the file chunk including all connection setup and retries.\n\n(also retries are already logged by withRetry)",
+      "parentUuid": "a2ab72e5_65e8145e",
+      "range": {
+        "startLine": 475,
+        "startChar": 16,
+        "endLine": 475,
+        "endChar": 66
+      },
+      "revId": "ef3d36e44ffc08cddca85ae0b6a2053a2a3976cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
