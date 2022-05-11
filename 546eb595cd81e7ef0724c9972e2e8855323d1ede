@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48f965a_05af823a",
+        "filename": "cipd/appengine/impl/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-11T21:31:46Z",
+      "side": 1,
+      "message": "this is actually kind of awful, but should be good enough for my current purpose of understanding what the average speed is (I hope it will be relatively stable)",
+      "range": {
+        "startLine": 457,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 13
+      },
+      "revId": "546eb595cd81e7ef0724c9972e2e8855323d1ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
