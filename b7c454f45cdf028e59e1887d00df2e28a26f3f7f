@@ -116,6 +116,30 @@
       },
       "revId": "b7c454f45cdf028e59e1887d00df2e28a26f3f7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c430054_f3b4f6cb",
+        "filename": "deploy/api/modelpb/deployment.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-11T00:16:42Z",
+      "side": 1,
+      "message": "\u003e\u003e notification config {events: [ACTUATION_SUCCEEDED, ACTUATION_FAILED, ACTUATION_FIXED], consecutive_failures: 3}\n\nL86 is `event`, not `repeated Event events`. Hence, I imagine that the configs would be like below?\n\n```\nconfig.notifications \u003d [\n  Notification(event\u003dACTUATION_SUCCEEDED, ...),\n  Notification(event\u003dACTUATION_FAILED, consecutive_failures\u003d3, ....),\n  Notification(event\u003dACTUATION_FIXED, consecutive_failures\u003d3, ....),\n]\n```\n\n\u003e\u003e FAILURE: ACTUATION_FAILED // yes, it starts spamming at this point\nJust in case it was the actual intent, L20 implies that it will send notifications when # of consecutive failures reaches the threshold value. Hence, it should start spamming at the 3rd failure.\n\n\u003e\u003e SUCCESS: ACTUATION_FIXED // suppresses ACTUATION_SUCCEEDED\nIf I take a look at the comments in this proto file, it doesn\u0027t seem clear that defining a notification config for ACTUATION_FIXED will suppress ACTUATION_SUCCEEDED. It\u0027d be nice if the behaviour is documented in L82 or L84.\n\nAlso, what if ACTUATION_FIXED happened before the consecutive failure reaches the threshold? Would it still suppress ACTUATION_SUCCEEDED, whether the count reached the threshold or not?",
+      "parentUuid": "c4e36e46_f0202c1f",
+      "range": {
+        "startLine": 100,
+        "startChar": 63,
+        "endLine": 100,
+        "endChar": 78
+      },
+      "revId": "b7c454f45cdf028e59e1887d00df2e28a26f3f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
