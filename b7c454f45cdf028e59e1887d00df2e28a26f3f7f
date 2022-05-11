@@ -140,6 +140,30 @@
       },
       "revId": "b7c454f45cdf028e59e1887d00df2e28a26f3f7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65daea1a_6cd68cc4",
+        "filename": "deploy/api/modelpb/deployment.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-11T00:42:31Z",
+      "side": 1,
+      "message": "\u003e L86 is  event , not  repeated Event events \n\nI changed it to `repeated events` in the latest patchset, but it is not essential. `repeated events` is same as multiple Notification with single concrete event, like in your snippet.\n\n\u003e Hence, it should start spamming at the 3rd failure.\n\nYes, it sends first notification on 3rd failure. By \"starts spamming\" I meant it will keep sending notifications on *every failure* after the 3rd one too.\n\n\u003e Also, what if ACTUATION_FIXED happened before the consecutive failure reaches the threshold?\n\nIt can\u0027t happen by definition. ACTUATION_FIXED \u003d\u003d SUCCESS after \u003e\u003d consecutive_failures consecutive failures. I\u0027ll clarify the doc.",
+      "parentUuid": "5c430054_f3b4f6cb",
+      "range": {
+        "startLine": 100,
+        "startChar": 63,
+        "endLine": 100,
+        "endChar": 78
+      },
+      "revId": "b7c454f45cdf028e59e1887d00df2e28a26f3f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
