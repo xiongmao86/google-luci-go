@@ -33,6 +33,24 @@
       "message": "There is one more ref to delete - https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/led/job/jobcreate/create.go;l\u003d246;drc\u003dec4429642857db792d4b304516532b8a3dcbac5e\n",
       "revId": "2aaf6730f74d816b204629dd4a99afde44599453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3aae48f_f08e0e58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-12T22:19:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "449d40d4_92ef52e0",
+      "revId": "2aaf6730f74d816b204629dd4a99afde44599453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
