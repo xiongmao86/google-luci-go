@@ -151,6 +151,30 @@
       },
       "revId": "6a85454477f32cfbe79a0d707af5a066a0f695c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b07909_b540f9e2",
+        "filename": "grpc/cmd/cproto/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-12T18:24:19Z",
+      "side": 1,
+      "message": "Restored in patchset 3 (had added it, then did the \u0027magic\u0027 thing, next patchset rips out the magic)",
+      "parentUuid": "410c2a6c_592986ae",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "6a85454477f32cfbe79a0d707af5a066a0f695c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
