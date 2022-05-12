@@ -16,6 +16,24 @@
       "message": "QQ: does protoc-gen-validate support output_only or deprecated? I don\u0027t find it in the rules at https://github.com/envoyproxy/protoc-gen-validate/blob/main/validate/validate.proto...",
       "revId": "6a85454477f32cfbe79a0d707af5a066a0f695c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b993f8b7_b6f1df23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-12T00:50:21Z",
+      "side": 1,
+      "message": "I don\u0027t think so; However both of these are \"weird\" in the sense that they\u0027re not _errors_, so it would be hard to put them into the Validate() call signature.\n\nI\u0027m looking at what it takes to make our own generated code for doing these, it looks like we can leverage the same bulk code that the validate generator does. This would be a lot more efficient than the protoreflect way. If I can\u0027t do that though, we can fall back to the reflection solution.",
+      "parentUuid": "7a987a4e_23d7ff48",
+      "revId": "6a85454477f32cfbe79a0d707af5a066a0f695c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
