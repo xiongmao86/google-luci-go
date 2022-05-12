@@ -69,6 +69,29 @@
       "parentUuid": "b84a2b63_2c77be64",
       "revId": "7faba2d832758bee13e7153f4f7ed83c4a7c2696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186e4177_0ce03c91",
+        "filename": "grpc/cmd/cproto/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-12T19:55:37Z",
+      "side": 1,
+      "message": "nit: adding -go-root-module %s",
+      "range": {
+        "startLine": 80,
+        "startChar": 23,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "7faba2d832758bee13e7153f4f7ed83c4a7c2696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
