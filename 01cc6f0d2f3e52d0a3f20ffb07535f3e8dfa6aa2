@@ -56,6 +56,23 @@
       },
       "revId": "01cc6f0d2f3e52d0a3f20ffb07535f3e8dfa6aa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc09fd7b_9e465dab",
+        "filename": "hacks/osx_crypto_rand_entropy/fix_amd64.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-12T05:34:46Z",
+      "side": 1,
+      "message": "I guess since we\u0027re nuking libc_getentropy we couldn\u0027t conditionally enable this hack when libSystem is missing it?",
+      "revId": "01cc6f0d2f3e52d0a3f20ffb07535f3e8dfa6aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
