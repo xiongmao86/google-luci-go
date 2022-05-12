@@ -66,6 +66,10 @@ func Compile(ctx context.Context, p *CompileParams) error {
 		if p.GoGRPCEnabled {
 			args = append(args, fmt.Sprintf("--go-grpc_out=%s", p.Inputs.OutputDir))
 		}
+
+		if p.Inputs.UsesValidate {
+			args = append(args, fmt.Sprintf("--validate_out=lang=go:%s", p.Inputs.OutputDir))
+		}
 	}
 
 	// protoc searches import paths purely lexicographically. Since we pass

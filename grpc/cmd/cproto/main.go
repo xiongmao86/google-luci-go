@@ -41,6 +41,7 @@ var (
 	verbose          = flag.Bool("verbose", false, "print debug messages to stderr")
 	protoImportPaths = stringlistflag.Flag{}
 	goModules        = stringlistflag.Flag{}
+	goRootModules    = stringlistflag.Flag{}
 	pathMap          = stringmapflag.Value{}
 	withDiscovery    = flag.Bool(
 		"discovery", true,
@@ -58,11 +59,15 @@ var (
 		"use-grpc-plugin", false,
 		"use protoc-gen-go-grpc to generate gRPC stubs instead of protoc-gen-go",
 	)
+	disableValidation = flag.Bool(
+		"disable-pgv", false,
+		"disable protoc-gen-validate discovery and generation.",
+	)
 )
 
 func run(ctx context.Context, inputDir string) error {
 	// Stage all requested Go modules under a single root.
-	inputs, err := protoc.StageGoInputs(ctx, inputDir, goModules, protoImportPaths)
+	inputs, err := protoc.StageGoInputs(ctx, inputDir, !*disableValidation, goModules, protoImportPaths)
 	if err != nil {
 		return err
 	}
@@ -211,8 +216,12 @@ func setupLogging(ctx context.Context) context.Context {
 
 func usage() {
 	fmt.Fprintln(os.Stderr,
-		`Compiles all .proto files in a directory to .go with grpc+prpc support.
+		`Compiles all .proto files in a directory to .go with grpc+prpc+validate support.
 usage: cproto [flags] [dir]
+
+This includes support for github.com/envoyproxy/protoc-gen-validate. If your
+proto files import "validate/validate.proto", this will automatically include
+the import and generate Validate() calls for your proto library.
 
 Flags:`)
 	flag.PrintDefaults()
@@ -229,6 +238,11 @@ func main() {
 		&goModules,
 		"go-module",
 		"make protos in the given module available in proto import path. "+
+			"May be specified multiple times.")
+	flag.Var(
+		&goRootModules,
+		"go-root-module",
+		"make protos relative to the root of the given module available in proto import path. "+
 			"May be specified multiple times.")
 	flag.Var(
 		&pathMap,

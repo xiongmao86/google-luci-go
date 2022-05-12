@@ -15,13 +15,16 @@
 package protoc
 
 import (
+	"bufio"
 	"context"
 	"encoding/json"
+	"fmt"
 	"go/build"
 	"io/ioutil"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strings"
 
 	"go.chromium.org/luci/common/data/stringset"
@@ -37,6 +40,12 @@ type StagedInputs struct {
 	OutputDir    string   // a directory with Go package root to put *.pb.go under
 	ProtoFiles   []string // names of proto files in InputDir
 	ProtoPackage string   // proto package path matching InputDir
+
+	// true if the InputDir included protos which import "validate/validate.proto"
+	// which is part of "protoc-gen-validate".
+	//
+	// cproto.Compile will use this to decide to generate validation code or not.
+	UsesValidate bool
 
 	tmp string // if not empty, should be deleted (recursively) when done
 }
@@ -56,7 +65,25 @@ func (s *StagedInputs) Cleanup() error {
 // directories being staged, changes their paths to be rooted in the staged
 // directory root. Such paths still point to the exact same directories, just
 // through symlinks in the staging area.
-func StageGoInputs(ctx context.Context, inputDir string, mods, protoImportPaths []string) (inputs *StagedInputs, err error) {
+func StageGoInputs(ctx context.Context, inputDir string, enableValidate bool, mods, protoImportPaths []string) (inputs *StagedInputs, err error) {
+	// Find .proto files in the staged input directory.
+	protoFiles, err := findProtoFiles(inputDir)
+	if err != nil {
+		return nil, err
+	}
+	if len(protoFiles) == 0 {
+		return nil, errors.Reason("%s: no .proto files found", inputDir).Err()
+	}
+
+	// Discover if any files import 'validate/validate.proto'
+	var usesValidate bool
+	if enableValidate {
+		usesValidate, err = checkProtoFileImport(protoFiles, "validate/validate.proto")
+		if err != nil {
+			return nil, errors.Annotate(err, "reading proto files from %s", inputDir).Err()
+		}
+	}
+
 	// Try to find the main module (if running in modules mode). We'll put
 	// generated files there.
 	var mainMod *moduleInfo
@@ -73,6 +100,9 @@ func StageGoInputs(ctx context.Context, inputDir string, mods, protoImportPaths 
 	// If running in Go Modules mode, always put the main module and luci-go
 	// modules into the proto path.
 	modules := stringset.NewFromSlice(mods...)
+	if usesValidate {
+		modules.Add("github.com/envoyproxy/protoc-gen-validate")
+	}
 	if mainMod != nil {
 		modules.Add(mainMod.Path)
 		if luciInfo, err := getModuleInfo("go.chromium.org/luci"); err == nil {
@@ -135,6 +165,9 @@ func StageGoInputs(ctx context.Context, inputDir string, mods, protoImportPaths 
 	// relocated `protoImportPaths`.
 	var paths []string
 	paths = append(paths, stagedRoot)
+	if usesValidate {
+		paths = append(paths, filepath.Join(stagedRoot, "github.com/envoyproxy/protoc-gen-validate"))
+	}
 	paths = append(paths, build.Default.SrcDirs()...)
 
 	// Explicitly requested import paths come last. This is needed to make sure
@@ -185,15 +218,6 @@ func StageGoInputs(ctx context.Context, inputDir string, mods, protoImportPaths 
 		}
 	}
 
-	// Find .proto files in the staged input directory.
-	protoFiles, err := findProtoFiles(inputDir)
-	if err != nil {
-		return nil, err
-	}
-	if len(protoFiles) == 0 {
-		return nil, errors.Reason(".proto files not found").Err()
-	}
-
 	// Discover the proto package path by locating `inputDir` among import paths.
 	var protoPkg string
 	for _, p := range paths {
@@ -212,6 +236,7 @@ func StageGoInputs(ctx context.Context, inputDir string, mods, protoImportPaths 
 		OutputDir:    outputDir,
 		ProtoFiles:   protoFiles,
 		ProtoPackage: protoPkg,
+		UsesValidate: usesValidate,
 		tmp:          stagedRoot,
 	}, nil
 }
@@ -320,4 +345,37 @@ func findProtoFiles(dir string) ([]string, error) {
 		files[i] = filepath.Base(f)
 	}
 	return files, err
+}
+
+// Checks to see if any files contain a line like:
+//
+//    import "$target";
+//
+// Will not do any fancy parsing to detect an import line broken up across lines
+// or something like that.
+func checkProtoFileImport(files []string, target string) (has bool, err error) {
+	importRE := regexp.MustCompile(fmt.Sprintf(`\s*import\s*"%s"\s*;\s*`, target))
+	for _, file := range files {
+		has, err = func() (bool, error) {
+			f, err := os.Open(file)
+			if err != nil {
+				return false, err
+			}
+			defer f.Close()
+			scn := bufio.NewScanner(f)
+			for scn.Scan() {
+				if err := scn.Err(); err != nil {
+					return false, err
+				}
+				if importRE.MatchString(scn.Text()) {
+					return true, nil
+				}
+			}
+			return false, nil
+		}()
+		if has || err != nil {
+			return
+		}
+	}
+	return
 }
