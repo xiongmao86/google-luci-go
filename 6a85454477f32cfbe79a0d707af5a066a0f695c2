@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a987a4e_23d7ff48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-12T00:43:04Z",
+      "side": 1,
+      "message": "QQ: does protoc-gen-validate support output_only or deprecated? I don\u0027t find it in the rules at https://github.com/envoyproxy/protoc-gen-validate/blob/main/validate/validate.proto...",
+      "revId": "6a85454477f32cfbe79a0d707af5a066a0f695c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
