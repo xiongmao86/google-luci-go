@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "206edbcf_8ad85180",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-12T17:53:15Z",
+      "side": 1,
+      "message": "PTAL, iannucci@\n\nI landed crrev.com/c/3642700 yesterday, but it broke LUCI services badly. This CL is to fix the segv caused by the CL. If LGTY, I will try a tainted version in bb-dev with this CL and crrev.com/c/3642700, and then land the CLs if the tainted version LG.",
+      "revId": "0e05703a15e807c407b26686a85201fc1d5ee1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "04271a00_d67f4ee3",
         "filename": "common/tsmon/monitor/serialize.go",
         "patchSetId": 1
