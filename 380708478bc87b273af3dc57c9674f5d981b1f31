@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3c29f42_170d3c29",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-12T17:06:47Z",
+      "side": 1,
+      "message": "use len(pb.Status_name) or len(pb.Status_value)? Just in case we add new status in the future.",
+      "range": {
+        "startLine": 90,
+        "startChar": 46,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "380708478bc87b273af3dc57c9674f5d981b1f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c63fe95a_ee7d5caa",
         "filename": "buildbucket/appengine/model/mask.go",
         "patchSetId": 1
@@ -31,6 +54,23 @@
       "writtenOn": "2022-05-12T05:19:51Z",
       "side": 1,
       "message": "given the code below, couldn\u0027t this just be omitted?",
+      "revId": "380708478bc87b273af3dc57c9674f5d981b1f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8e9970_c4cd7850",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-12T17:06:47Z",
+      "side": 1,
+      "message": "Or all_fields is true.",
       "revId": "380708478bc87b273af3dc57c9674f5d981b1f31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
