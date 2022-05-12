@@ -73,6 +73,24 @@
       "message": "I guess since we\u0027re nuking libc_getentropy we couldn\u0027t conditionally enable this hack when libSystem is missing it?",
       "revId": "01cc6f0d2f3e52d0a3f20ffb07535f3e8dfa6aa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a2d424_31d5235b",
+        "filename": "hacks/osx_crypto_rand_entropy/fix_amd64.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-12T06:15:50Z",
+      "side": 1,
+      "message": "Yeah, I believe as soon as we refer to getentropy anywhere via `go:cgo_import_dynamic`, it will add a dependency on this symbol in libSystem which OSX resolves when the binary starts (i.e. not lazily), which would cause issues on OSX 10.11. But I haven\u0027t checked.\n\nLoading it lazily via dlopen requires CGO_ENABLED, which we try to avoid.\n\nIt\u0027ll be fiiiiiine...",
+      "parentUuid": "fc09fd7b_9e465dab",
+      "revId": "01cc6f0d2f3e52d0a3f20ffb07535f3e8dfa6aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
