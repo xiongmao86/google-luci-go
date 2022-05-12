@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce70955_ac7d2fc3",
+        "filename": "common/proto/protoc/inputs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-12T06:22:31Z",
+      "side": 1,
+      "message": "yeah you\u0027re probably right",
+      "parentUuid": "ec50e48a_b45e80d5",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 2
+      },
+      "revId": "6a85454477f32cfbe79a0d707af5a066a0f695c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e523a80f_7caa3264",
@@ -72,6 +96,30 @@
       "writtenOn": "2022-05-12T03:31:05Z",
       "side": 1,
       "message": "`files []string` here are files names relative to inputDir. This code would work only if inputDir \u003d\u003d cwd, which is not always the case (cproto accepts arbitrary input dir as its positional argument)",
+      "range": {
+        "startLine": 360,
+        "startChar": 13,
+        "endLine": 360,
+        "endChar": 26
+      },
+      "revId": "6a85454477f32cfbe79a0d707af5a066a0f695c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98dd14fa_2678a5ac",
+        "filename": "common/proto/protoc/inputs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-12T06:22:31Z",
+      "side": 1,
+      "message": "removed this in next ps",
+      "parentUuid": "e523a80f_7caa3264",
       "range": {
         "startLine": 360,
         "startChar": 13,
