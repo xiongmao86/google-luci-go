@@ -102,10 +102,7 @@ func SerializeDataSet(c types.Cell) *pb.MetricsDataSet {
 	}
 
 	if c.Units.IsSpecified() {
-		d.Annotations = &pb.Annotations{
-			Unit:      proto.String(string(c.Units)),
-			Timestamp: proto.Bool(c.Units.IsTime()),
-		}
+		d.Annotations.Unit = proto.String(string(c.Units))
 	}
 	return &d
 }
