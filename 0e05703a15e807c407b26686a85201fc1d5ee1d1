@@ -62,6 +62,30 @@
       },
       "revId": "0e05703a15e807c407b26686a85201fc1d5ee1d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5911a4_f7ec4686",
+        "filename": "common/tsmon/monitor/serialize.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-12T21:47:16Z",
+      "side": 1,
+      "message": "Updated to set `Timestamp`.\nDidn\u0027t set deprecation, as tsmon doesn\u0027t provide an interface to mark a metric as deprecated.\n\njfyi, http://shortn/_CNmYvytz1S",
+      "parentUuid": "0acc7a85_0ad1e5da",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "0e05703a15e807c407b26686a85201fc1d5ee1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
