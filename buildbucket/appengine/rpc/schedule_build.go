@@ -795,9 +795,8 @@ func configuredCacheToTaskCache(builderCache *pb.BuilderConfig_CacheEntry) *pb.B
 func setInfra(req *pb.ScheduleBuildRequest, cfg *pb.BuilderConfig, build *pb.Build, globalCfg *pb.SettingsCfg) {
 	build.Infra = &pb.BuildInfra{
 		Bbagent: &pb.BuildInfra_BBAgent{
-			CacheDir:               "cache",
-			KnownPublicGerritHosts: globalCfg.GetKnownPublicGerritHosts(),
-			PayloadPath:            "kitchen-checkout",
+			CacheDir:    "cache",
+			PayloadPath: "kitchen-checkout",
 		},
 		Buildbucket: &pb.BuildInfra_Buildbucket{
 			RequestedDimensions:    req.GetDimensions(),
