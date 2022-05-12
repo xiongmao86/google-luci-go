@@ -16,6 +16,46 @@
       "message": "🙈",
       "revId": "01cc6f0d2f3e52d0a3f20ffb07535f3e8dfa6aa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "051fb7fb_db4eeec0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-12T05:33:06Z",
+      "side": 1,
+      "message": "well... yay? 🎉",
+      "revId": "01cc6f0d2f3e52d0a3f20ffb07535f3e8dfa6aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11528a35_c4207897",
+        "filename": "hacks/osx_crypto_rand_entropy/fix_amd64.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-12T05:33:06Z",
+      "side": 1,
+      "message": "😮",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 64
+      },
+      "revId": "01cc6f0d2f3e52d0a3f20ffb07535f3e8dfa6aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
