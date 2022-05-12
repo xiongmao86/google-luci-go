@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "914f9ff4_2e4caf49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-12T22:46:52Z",
+      "side": 1,
+      "message": "JFYI, I decided to change ScheduleBuild in a later CL, after bbagent and led containing this CL are released. So that we don\u0027t need to worry about the order of releases.",
+      "revId": "159a14f05de7bdb0611cca7346a2d78a55b7363a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
