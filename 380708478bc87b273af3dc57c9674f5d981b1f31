@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca7271a_096f14fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-12T05:19:51Z",
+      "side": 1,
+      "message": "Cool! 😄",
+      "revId": "380708478bc87b273af3dc57c9674f5d981b1f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63fe95a_ee7d5caa",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-12T05:19:51Z",
+      "side": 1,
+      "message": "given the code below, couldn\u0027t this just be omitted?",
+      "revId": "380708478bc87b273af3dc57c9674f5d981b1f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
