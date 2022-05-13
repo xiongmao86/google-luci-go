@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f52cd20f_02cf0b32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340253
+      },
+      "writtenOn": "2022-05-13T23:09:11Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m still stuck :/\n\nI did a fresh depot_tools clone `git clone https://chromium.googlesource.com/chromium/tools/depot_tools`, and then did: \n\n```\nmkdir chromeinfra\ncd chromeinfra\nfetch infra\ncd infra/go\neval `./env.py`\ncd src/go.chromium.org/luci\n```\n\nThen\n\n```\ncd common/proto/gerrit\ngo generate\n```\n\nError is still\n\n```\n$ go generate\n--go_out: protoc-gen-go: plugins are not supported; use \u0027protoc --go-grpc_out\u003d...\u0027 to generate gRPC\n\nSee https://grpc.io/docs/languages/go/quickstart/#regenerate-grpc-code for more information.\nexit status 1\ngenerate.go:15: running \"cproto\": exit status 1\n```\n\nAlso tried `cproto -verbose` to get more debug logs:\n\n```\ncproto -verbose\n[D2022-05-13T16:05:50.845223-07:00 2732738 0 inputs.go:68] The main module is \"go.chromium.org/luci\" at \"/usr/local/google/home/atyfto/chromeinfra/infra/go/src/go.chromium.org/luci\"\n[D2022-05-13T16:05:51.030798-07:00 2732738 0 protoc.go:78] protoc --descriptor_set_out\u003d/tmp/3425236085/package.desc --include_imports --include_source_info --proto_path\u003d/tmp/cproto3999047010 --proto_path\u003d/usr/local/google/home/atyfto/chromeinfra/golang/go/src --proto_path\u003d/usr/local/google/home/atyfto/go/src --proto_path\u003d/tmp/cproto3999047010/go.chromium.org/luci/common/proto/googleapis --go_out\u003dplugins\u003dgrpc:/tmp/cproto3999047010 /tmp/cproto3999047010/go.chromium.org/luci/common/proto/gerrit/gerrit.proto\n--go_out: protoc-gen-go: plugins are not supported; use \u0027protoc --go-grpc_out\u003d...\u0027 to generate gRPC\n\nSee https://grpc.io/docs/languages/go/quickstart/#regenerate-grpc-code for more information.\nexit status 1\n```\n\nAny idea what to try from here?",
+      "parentUuid": "22fe25dd_0a241c09",
+      "revId": "02bf5747fb3d7cb52095cf6eff5456368a8c3a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77239e6f_3892d404",
         "filename": "common/proto/gerrit/gerrit.proto",
         "patchSetId": 1
