@@ -22,6 +22,30 @@
       },
       "revId": "7991cb8ad5db7ea3c1c42a2aa20fe180dcd73c0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb26bbba_b0d4d31a",
+        "filename": "luciexe/invoke/subprocess_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-13T23:37:58Z",
+      "side": 1,
+      "message": "TIL+1",
+      "parentUuid": "db450f88_ac83c17f",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 13
+      },
+      "revId": "7991cb8ad5db7ea3c1c42a2aa20fe180dcd73c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
