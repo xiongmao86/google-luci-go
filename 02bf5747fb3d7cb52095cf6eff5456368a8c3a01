@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a657bf7_5ab2a8f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340253
+      },
+      "writtenOn": "2022-05-13T19:16:23Z",
+      "side": 1,
+      "message": "Hi Yiwei,\n\nI\u0027m looking to update the Gerrit proto here, but I\u0027m having trouble getting `go generate` to work. I did a fresh checkout through https://chromium.googlesource.com/infra/infra.git/+/HEAD/doc/source.md#Checkout-code, installed protoc using `sudo apt install -y protobuf-compiler`, and built cproto from source (I couldn\u0027t find where to get a prebuilt).\n\nWhen I run `go generate` in common/proto/gerrit/, I get:\n\n```\n$ go generate\n--go_out: protoc-gen-go: plugins are not supported; use \u0027protoc --go-grpc_out\u003d...\u0027 to generate gRPC\n\nSee https://grpc.io/docs/languages/go/quickstart/#regenerate-grpc-code for more information.\nexit status 1\ngenerate.go:15: running \"cproto\": exit status 1\n```\n\nI have a feeling I\u0027m incorrectly hacking my way around getting cproto and protoc, do you have pointers on how to get this working?",
+      "revId": "02bf5747fb3d7cb52095cf6eff5456368a8c3a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
