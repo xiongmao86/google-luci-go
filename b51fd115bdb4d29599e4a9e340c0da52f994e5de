@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46909080_1360b5ad",
+        "filename": "buildbucket/appengine/model/tagindex.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-13T22:06:20Z",
+      "side": 1,
+      "message": "The error is thrown from the later code when Buildbucket uses entries returned here to check if users have access to the bucket -https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/internal/search/query.go;l\u003d459;drc\u003d10cefebcbe2fe76a9b23f497df439fa0f830b7eb. \n\nLogging here to see what the actual entites are. I tried to search these TagIndex via the datastore console, but got nothing.",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 50
+      },
+      "revId": "b51fd115bdb4d29599e4a9e340c0da52f994e5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
