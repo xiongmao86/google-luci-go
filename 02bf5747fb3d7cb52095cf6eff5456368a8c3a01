@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e290374c_60655847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-13T23:21:33Z",
+      "side": 1,
+      "message": "This is odd. the generation works fine for me locally. Does `which protoc` show you are using the protoc supplied by the infra repo? \n\nIt\u0027s possible that you are using a newer version of protoc which is no longer compatible with the old protoc-gen-go plugin https://pkg.go.dev/github.com/golang/protobuf/protoc-gen-go\n\nIn fact, I would change this line[1] to `//go:generate cproto -use-grpc-plugin\n` to see if it work.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/gerrit/generate.go;l\u003d15;drc\u003d9aeb7facb5bcc2ee82acc267f11f100bacc89063",
+      "parentUuid": "f52cd20f_02cf0b32",
+      "revId": "02bf5747fb3d7cb52095cf6eff5456368a8c3a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77239e6f_3892d404",
         "filename": "common/proto/gerrit/gerrit.proto",
         "patchSetId": 1
