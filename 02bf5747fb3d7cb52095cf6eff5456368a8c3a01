@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85d3f2ac_4b698605",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-13T23:36:10Z",
+      "side": 1,
+      "message": "ah from https://crrev.com/c/3645573. Looks like the `protoc-gen-go` version on you machine is slightly newer. Maybe that\u0027s the reason.\n\nI\u0027ve uploaded https://crrev.com/c/3648551 to switch to use-grpc-plugin.",
+      "parentUuid": "f2f220af_7d6a7aab",
+      "revId": "02bf5747fb3d7cb52095cf6eff5456368a8c3a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77239e6f_3892d404",
         "filename": "common/proto/gerrit/gerrit.proto",
         "patchSetId": 1
