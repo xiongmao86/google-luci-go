@@ -22,6 +22,29 @@
       },
       "revId": "b51fd115bdb4d29599e4a9e340c0da52f994e5de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7859613d_0a798c72",
+        "filename": "buildbucket/appengine/model/tagindex.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-13T22:37:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a part of SearchBuildRequest validation?",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 51
+      },
+      "revId": "b51fd115bdb4d29599e4a9e340c0da52f994e5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
