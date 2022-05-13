@@ -22,6 +22,30 @@
       },
       "revId": "1c8d4ca20311d2131f949cb61e7ff2e34aa34565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277a749b_0f58b19b",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1340253
+      },
+      "writtenOn": "2022-05-13T23:28:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf763253_16630def",
+      "range": {
+        "startLine": 775,
+        "startChar": 0,
+        "endLine": 775,
+        "endChar": 60
+      },
+      "revId": "1c8d4ca20311d2131f949cb61e7ff2e34aa34565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
