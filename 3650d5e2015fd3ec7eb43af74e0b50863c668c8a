@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "00b04d65_4efd4aca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-14T03:56:53Z",
+      "side": 1,
+      "message": "hmm I don\u0027t think I add cancelBuild in this CL. cancelBuild is already there. But I do have the plan to remove cancelBuild in favor of batch.",
+      "parentUuid": "53d37270_1185faee",
+      "revId": "3650d5e2015fd3ec7eb43af74e0b50863c668c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fca53cc1_af68e875",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
