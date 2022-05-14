@@ -45,6 +45,30 @@
       },
       "revId": "b51fd115bdb4d29599e4a9e340c0da52f994e5de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e4686e_ae2b3c5f",
+        "filename": "buildbucket/appengine/model/tagindex.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-14T00:06:36Z",
+      "side": 1,
+      "message": "No, tagIndexEntries are not part of SearchBuildRequest. They are in TagIndex entities in Datastore. Buildbucket get them by a querying sql `Key(TagIndex, \u0027:1:buildset:patch/gerrit/chromium-review.googlesource.com/1034024/6\u0027)`. \n\nwhen users send a request like this:  \n```\nsearch_builds: \u003c\n    predicate: \u003c\n      gerrit_changes: \u003c\n        host: \"chromium-review.googlesource.com\"\n        project: \"infra/luci/luci-go\"\n        change: 1034024\n        patchset: 6\n      \u003e\n    \u003e\n\u003e\n```\n\nBTW, there is a comment I left in patcheset5 which might be hidden (https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3648296/5/buildbucket/appengine/model/tagindex.go#115)",
+      "parentUuid": "7859613d_0a798c72",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 51
+      },
+      "revId": "b51fd115bdb4d29599e4a9e340c0da52f994e5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
