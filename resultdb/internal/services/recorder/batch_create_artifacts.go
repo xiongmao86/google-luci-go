@@ -50,6 +50,7 @@ type artifactCreationRequest struct {
 	hash string
 	size int64
 	data []byte
+	gcsURI string
 }
 
 // name returns the artifact name.
@@ -95,6 +96,7 @@ func parseCreateArtifactRequest(req *pb.CreateArtifactRequest) (invocations.ID, 
 		size:        int64(len(req.Artifact.Contents)),
 		testID:      testID,
 		resultID:    resultID,
+		gcsURI:      req.Artifact.gcsURI,
 	}, nil
 }
 
@@ -179,6 +181,7 @@ func findNewArtifacts(ctx context.Context, invID invocations.ID, arts []*artifac
 		// Save the hash, so that it can be reused in the post-verification
 		// after rbecase.UpdateBlob().
 		if a.hash == "" {
+			// TODO: Check if this still works with nil a.data
 			h := sha256.Sum256(a.data)
 			a.hash = artifacts.AddHashPrefix(hex.EncodeToString(h[:]))
 		}
@@ -242,6 +245,7 @@ func createArtifactStates(ctx context.Context, realm string, invID invocations.I
 				"ContentType":  a.contentType,
 				"Size":         a.size,
 				"RBECASHash":   a.hash,
+				"GcsURI":				a.gcsURI,
 			}))
 		}
 		return nil
@@ -256,10 +260,12 @@ func createArtifactStates(ctx context.Context, realm string, invID invocations.I
 func uploadArtifactBlobs(ctx context.Context, rbeIns string, casClient repb.ContentAddressableStorageClient, invID invocations.ID, arts []*artifactCreationRequest) error {
 	casReq := &repb.BatchUpdateBlobsRequest{InstanceName: rbeIns}
 	for _, a := range arts {
-		casReq.Requests = append(casReq.Requests, &repb.BatchUpdateBlobsRequest_Request{
-			Digest: &repb.Digest{Hash: artifacts.TrimHashPrefix(a.hash), SizeBytes: a.size},
-			Data:   a.data,
-		})
+		if a.gcsURI != "" {
+			casReq.Requests = append(casReq.Requests, &repb.BatchUpdateBlobsRequest_Request{
+				Digest: &repb.Digest{Hash: artifacts.TrimHashPrefix(a.hash), SizeBytes: a.size},
+				Data:   a.data,
+			})
+		}
 	}
 	resp, err := casClient.BatchUpdateBlobs(ctx, casReq, &grpc.MaxSendMsgSizeCallOption{MaxBatchCreateArtifactSize})
 	if err != nil {
