@@ -26,9 +26,12 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	bbutil "go.chromium.org/luci/buildbucket/protoutil"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/auth"
@@ -179,7 +182,23 @@ func (c *Client) shouldIncludeBuild(ctx context.Context, b *bbpb.Build, pred *bb
 
 // CancelBuild implements buildbucket.Client.
 func (c *Client) CancelBuild(ctx context.Context, in *bbpb.CancelBuildRequest, opts ...grpc.CallOption) (*bbpb.Build, error) {
-	panic("not implemented")
+	c.fake.storeMu.Lock()
+	defer c.fake.storeMu.Unlock()
+	switch build, err := c.getBuildLocked(ctx, in.GetId()); {
+	case err != nil:
+		return nil, err
+	case bbutil.IsEnded(build.GetStatus()):
+		return applyMask(build, in.GetMask())
+	default:
+		build.Status = bbpb.Status_CANCELED
+		now := timestamppb.New(clock.Now(ctx).UTC())
+		if build.GetStartTime() == nil {
+			build.StartTime = now
+		}
+		build.EndTime = now
+		build.SummaryMarkdown = in.GetSummaryMarkdown()
+		return applyMask(build, in.GetMask())
+	}
 }
 
 // Batch implements buildbucket.Client.
