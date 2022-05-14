@@ -93,6 +93,30 @@
       },
       "revId": "b51fd115bdb4d29599e4a9e340c0da52f994e5de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137a4e77_a229ddf9",
+        "filename": "buildbucket/appengine/model/tagindex.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-14T01:19:25Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to bubble it up. The empty response is expected for the two reasons. \n\nFirstly, the usage pattern is when someone opens a very old gerrit CL(e.g. year 2017 or 2018), the gerrit UI sends a search req to get all builds for that CL.  Because BB cleans up old builds(\u003e18 month). For the user perspective, they should get an empty response.  However, I doubt some of our very very old TagIndexEntries have  corrupted bucketID formats where the bucketID is \" / \". It leads to the current 500s errors.  So I want the log to see what these tagIndex are. Technically, I should find them out by manually construct a TagIndex query from logs.  But when I query via the dashboard, I got nothing. However, our code got something by running the same query. It\u0027s very weird. I don\u0027t know why. That\u0027s why I\u0027d like a log here.\n\nBut again, from user side, they should get an empty result because old builds don\u0027t exist.\n\nSecondly, our current Go code guarantees that the bucketID in TagIndexEntry is correct in the build creation stage. Theoretically, no need to check the format again when searching.  So here is more like a debugging process to find out the mystery. It should be invisible to users.  \n\n\nNote that current, the response code is 500 with err msg: `Non-appstatus error in a batch response: failed to fetch bucket \"/\": project name is empty`.",
+      "parentUuid": "cc33778e_fdeb25be",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 51
+      },
+      "revId": "b51fd115bdb4d29599e4a9e340c0da52f994e5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
