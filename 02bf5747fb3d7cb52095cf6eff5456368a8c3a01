@@ -126,6 +126,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a535c1_a6ece1f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340253
+      },
+      "writtenOn": "2022-05-14T01:39:06Z",
+      "side": 1,
+      "message": "Ahh you\u0027re right, I had a newer protoc-gen-go and protoc-gen-go-grpc. I removed them.\n\nRebased on your CL and `go generate` works now! Thanks so much.",
+      "parentUuid": "85d3f2ac_4b698605",
+      "revId": "02bf5747fb3d7cb52095cf6eff5456368a8c3a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77239e6f_3892d404",
