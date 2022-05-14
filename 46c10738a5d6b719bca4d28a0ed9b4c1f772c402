@@ -33,6 +33,24 @@
       "message": "These sort of change would not impact existing data, right?\nDo I understand correctly that when reading from datastore this will work even if the data was written with the previous version because the underlying data type is the same?",
       "revId": "46c10738a5d6b719bca4d28a0ed9b4c1f772c402",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13472231_0692bcfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-14T03:58:29Z",
+      "side": 1,
+      "message": "Right. the underlying type is the same which are all slice of string. I don\u0027t think datastore lib will store go type information.",
+      "parentUuid": "45bc8148_0f5d2cc8",
+      "revId": "46c10738a5d6b719bca4d28a0ed9b4c1f772c402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
