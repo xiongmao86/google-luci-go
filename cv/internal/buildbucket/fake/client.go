@@ -23,13 +23,15 @@ import (
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/stringset"
-	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/cv/internal/buildbucket"
 )
@@ -57,7 +59,31 @@ type Client struct {
 
 // GetBuild implements buildbucket.Client.
 func (c *Client) GetBuild(ctx context.Context, in *bbpb.GetBuildRequest, opts ...grpc.CallOption) (*bbpb.Build, error) {
-	panic("not implemented")
+	switch {
+	case in.GetId() == 0:
+		return nil, status.Errorf(codes.InvalidArgument, "requested build id is 0")
+	case in.GetBuilder() != nil && in.GetBuildNumber() != 0:
+		return nil, status.Errorf(codes.Unimplemented, "GetBuild by builder+number is not supported")
+	}
+	build, err := c.getBuild(ctx, in.GetId())
+	if err != nil {
+		return nil, err
+	}
+	return applyMask(build, in.GetMask())
+}
+
+func (c *Client) getBuild(ctx context.Context, id int64) (*bbpb.Build, error) {
+	c.fake.storeMu.RLock()
+	defer c.fake.storeMu.RUnlock()
+	for buildID, build := range c.fake.store {
+		if buildID.host == c.bbHost && buildID.id == id {
+			if !c.canAccessBuild(ctx, build) {
+				break
+			}
+			return build, nil
+		}
+	}
+	return nil, status.Errorf(codes.NotFound, "requested resource not found or %s does not have permission to view it", auth.CurrentIdentity(ctx))
 }
 
 var supportedPredicates = stringset.NewFromSlice(
@@ -84,7 +110,7 @@ func (c *Client) SearchBuilds(ctx context.Context, in *bbpb.SearchBuildsRequest,
 			return true
 		})
 		if len(notSupportedPredicates) > 0 {
-			return nil, appstatus.Errorf(codes.InvalidArgument, "predicates [%s] are not supported", strings.Join(notSupportedPredicates, ", "))
+			return nil, status.Errorf(codes.InvalidArgument, "predicates [%s] are not supported", strings.Join(notSupportedPredicates, ", "))
 		}
 	}
 	var lastReturnedBuildID int64
@@ -92,7 +118,7 @@ func (c *Client) SearchBuilds(ctx context.Context, in *bbpb.SearchBuildsRequest,
 		var err error
 		lastReturnedBuildID, err = strconv.ParseInt(token, 10, 64)
 		if err != nil {
-			return nil, appstatus.Errorf(codes.InvalidArgument, "invalid token %q, expecting a build ID", token)
+			return nil, status.Errorf(codes.InvalidArgument, "invalid token %q, expecting a build ID", token)
 		}
 	}
 	c.fake.storeMu.RLock()
@@ -113,15 +139,11 @@ func (c *Client) SearchBuilds(ctx context.Context, in *bbpb.SearchBuildsRequest,
 	resBuilds := make([]*bbpb.Build, 0, pageSize)
 	for _, b := range candidates {
 		if c.shouldIncludeBuild(ctx, b, in.GetPredicate(), lastReturnedBuildID) {
-			clone := proto.Clone(b).(*bbpb.Build)
-			mask, err := model.NewBuildMask("", nil, in.GetMask())
+			b, err := applyMask(b, in.GetMask())
 			if err != nil {
-				return nil, appstatus.Errorf(codes.Internal, "error while constructing BuildMask: %s", err)
+				return nil, status.Error(codes.Internal, err.Error())
 			}
-			if err := mask.Trim(clone); err != nil {
-				return nil, appstatus.Errorf(codes.Internal, "error while applying field mask: %s", err)
-			}
-			resBuilds = append(resBuilds, clone)
+			resBuilds = append(resBuilds, b)
 			if len(resBuilds) == int(pageSize) {
 				return &bbpb.SearchBuildsResponse{
 					Builds:        resBuilds,
@@ -168,4 +190,16 @@ func (c *Client) Batch(ctx context.Context, in *bbpb.BatchRequest, opts ...grpc.
 func (c *Client) canAccessBuild(ctx context.Context, build *bbpb.Build) bool {
 	// TODO(yiwzhang): implement proper ACL
 	return c.luciProject == build.GetBuilder().GetProject()
+}
+
+func applyMask(build *bbpb.Build, bm *bbpb.BuildMask) (*bbpb.Build, error) {
+	mask, err := model.NewBuildMask("", nil, bm)
+	if err != nil {
+		return nil, errors.Annotate(err, "error while constructing BuildMask: %s", bm).Err()
+	}
+	ret := proto.Clone(build).(*bbpb.Build)
+	if err := mask.Trim(ret); err != nil {
+		return nil, errors.Annotate(err, "error while applying mask").Err()
+	}
+	return ret, nil
 }
