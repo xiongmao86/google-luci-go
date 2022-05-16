@@ -74,6 +74,30 @@
       },
       "revId": "aa451fc20c9fd2c5060473fb91189487c9237e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3781bcd2_751f6b68",
+        "filename": "cv/internal/run/impl/submit/submitter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-16T21:15:25Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m not following here. I didn\u0027t assign the value back to `parentCLs`. Therefore, no matter how many times I append, the `parentCLs` will *not* change. See example: https://goplay.tools/snippet/6nBfLufIE5p . If I understand how slice works in go correctly, this will create a new slice descriptor pointing the memory space of parentCLs and then append `cl.ID` to array space of `parentCLs` and increment the length of the new slice descriptor. The `parentCLs` descriptor remains unchanged. \n\nhttps://go.dev/blog/slices-intro",
+      "parentUuid": "d131147e_f757a509",
+      "range": {
+        "startLine": 210,
+        "startChar": 48,
+        "endLine": 210,
+        "endChar": 72
+      },
+      "revId": "aa451fc20c9fd2c5060473fb91189487c9237e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
