@@ -98,6 +98,99 @@
       },
       "revId": "aa451fc20c9fd2c5060473fb91189487c9237e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d18e327_f83a0e85",
+        "filename": "cv/internal/run/impl/submit/submitter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-16T21:46:02Z",
+      "side": 1,
+      "message": "From https://go.dev/blog/slices-intro\n\n\u003e\u003e func append(s []T, x ...T) []T\n\u003e\u003e The append function appends the elements x to the end of the slice s, and grows the slice if a greater capacity is needed.\n\nderp; You are right that the descriptor of parentCLs will remain unchanged, and retry will just append cl.ID into the same memory space.",
+      "parentUuid": "3781bcd2_751f6b68",
+      "range": {
+        "startLine": 210,
+        "startChar": 48,
+        "endLine": 210,
+        "endChar": 72
+      },
+      "revId": "aa451fc20c9fd2c5060473fb91189487c9237e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f701479_a136ec50",
+        "filename": "cv/internal/run/impl/submit/submitter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-16T21:46:02Z",
+      "side": 1,
+      "message": "nit; cannot\nhttp://shortn/_gtQuXPjeG5",
+      "range": {
+        "startLine": 317,
+        "startChar": 28,
+        "endLine": 317,
+        "endChar": 35
+      },
+      "revId": "aa451fc20c9fd2c5060473fb91189487c9237e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e512c1b7_1fd3b7fb",
+        "filename": "cv/internal/run/impl/submit/submitter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-16T21:46:02Z",
+      "side": 1,
+      "message": "another nit;\n\nFrom a user\u0027s PoV, the child CL failed the submission. However, this message may be read as \"Cannot submit this CL because [this CL] failed to submit its child CL:\"\n(\"*its* child CL\" implies the omitted subject is the parent of the CL)\n\nI\u0027d rephrase this as follows.\n\n\"Cannot submit this CL because it failed to submit the child CL\"\n\"Cannot submit this CL because submission failed in the child CL\"",
+      "range": {
+        "startLine": 317,
+        "startChar": 51,
+        "endLine": 317,
+        "endChar": 88
+      },
+      "revId": "aa451fc20c9fd2c5060473fb91189487c9237e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7ecad4_60fa373a",
+        "filename": "cv/internal/run/impl/submit/submitter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-16T21:46:02Z",
+      "side": 1,
+      "message": "what is this for?",
+      "range": {
+        "startLine": 317,
+        "startChar": 91,
+        "endLine": 317,
+        "endChar": 92
+      },
+      "revId": "aa451fc20c9fd2c5060473fb91189487c9237e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
