@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "148d67703d0904fed45f1f6a634990e5cdda7082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc63a7fd_384e5d89",
+        "filename": "cv/internal/buildbucket/fake/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-16T23:18:50Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 22
+      },
+      "revId": "148d67703d0904fed45f1f6a634990e5cdda7082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
