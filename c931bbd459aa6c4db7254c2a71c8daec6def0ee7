@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "c931bbd459aa6c4db7254c2a71c8daec6def0ee7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0bf671_eedaa53c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-16T22:47:52Z",
+      "side": 1,
+      "message": "LGTM % Comments",
+      "revId": "c931bbd459aa6c4db7254c2a71c8daec6def0ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8ccd41_7a010f53",
+        "filename": "cv/internal/buildbucket/fake/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-16T22:47:52Z",
+      "side": 1,
+      "message": "this hides the imported package name, although it doesn\u0027t matter in this case, it can cause if we ever want to refer to the package in new code added inside this case.",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "c931bbd459aa6c4db7254c2a71c8daec6def0ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "059d4d1d_9a1fe3da",
+        "filename": "cv/internal/buildbucket/fake/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-16T22:47:52Z",
+      "side": 1,
+      "message": "we are no longer cloning the build, if that\u0027s not intended we probably want to do it here.\n\nIf it is intended, then there is no need to return a pointer to the build, as mask.Trim will trim it in place IIUC.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 76
+      },
+      "revId": "c931bbd459aa6c4db7254c2a71c8daec6def0ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e06610_8bfdba25",
+        "filename": "cv/internal/buildbucket/fake/client_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-16T22:47:52Z",
+      "side": 1,
+      "message": "How is this different from the case below?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "c931bbd459aa6c4db7254c2a71c8daec6def0ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
