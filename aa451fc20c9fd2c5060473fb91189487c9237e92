@@ -51,6 +51,29 @@
       "parentUuid": "8fe0ec43_5edf1f4b",
       "revId": "aa451fc20c9fd2c5060473fb91189487c9237e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d131147e_f757a509",
+        "filename": "cv/internal/run/impl/submit/submitter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-16T20:20:53Z",
+      "side": 1,
+      "message": "append() doesn\u0027t guarantee that it will always create a new slice to merge the given operands. Hence, if retry happens in L195, this line can possibly be executed multiple times, and cl.ID gets added to parentCLs multiple times.",
+      "range": {
+        "startLine": 210,
+        "startChar": 48,
+        "endLine": 210,
+        "endChar": 72
+      },
+      "revId": "aa451fc20c9fd2c5060473fb91189487c9237e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
