@@ -24,17 +24,18 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	bbutil "go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/cv/internal/buildbucket"
 )
@@ -46,18 +47,20 @@ type clientFactory struct {
 // MakeClient implements buildbucket.ClientFactory.
 func (factory clientFactory) MakeClient(ctx context.Context, host, luciProject string) (buildbucket.Client, error) {
 	return &Client{
-		fake:        factory.fake,
-		luciProject: luciProject,
-		bbHost:      host,
+		fake:            factory.fake,
+		luciProject:     luciProject,
+		projectIdentity: identity.Identity(fmt.Sprintf("%s:%s", identity.Project, luciProject)),
+		bbHost:          host,
 	}, nil
 }
 
 // Client connects a Buildbucket Fake and scope to a certain LUCI Project +
 // Buildbucket host.
 type Client struct {
-	fake        *Fake
-	luciProject string
-	bbHost      string
+	fake            *Fake
+	luciProject     string
+	projectIdentity identity.Identity
+	bbHost          string
 }
 
 // GetBuild implements buildbucket.Client.
@@ -86,7 +89,7 @@ func (c *Client) getBuildLocked(ctx context.Context, id int64) (*bbpb.Build, err
 			return build, nil
 		}
 	}
-	return nil, status.Errorf(codes.NotFound, "requested resource not found or %s does not have permission to view it", auth.CurrentIdentity(ctx))
+	return nil, status.Errorf(codes.NotFound, "requested resource not found or %q does not have permission to view it", c.projectIdentity)
 }
 
 var supportedPredicates = stringset.NewFromSlice(
@@ -201,9 +204,52 @@ func (c *Client) CancelBuild(ctx context.Context, in *bbpb.CancelBuildRequest, o
 	}
 }
 
+func (c *Client) scheduleBuild(ctx context.Context, in *bbpb.ScheduleBuildRequest) (*bbpb.Build, error) {
+	return nil, status.Errorf(codes.Unimplemented, "not implemented yet")
+}
+
 // Batch implements buildbucket.Client.
+//
+// Supports:
+//  * CancelBuild
+//  * GetBuild
 func (c *Client) Batch(ctx context.Context, in *bbpb.BatchRequest, opts ...grpc.CallOption) (*bbpb.BatchResponse, error) {
-	panic("not implemented")
+	responses := make([]*bbpb.BatchResponse_Response, len(in.GetRequests()))
+	for i, req := range in.GetRequests() {
+		res := &bbpb.BatchResponse_Response{}
+		switch req.GetRequest().(type) {
+		case *bbpb.BatchRequest_Request_CancelBuild:
+			if b, err := c.CancelBuild(ctx, req.GetCancelBuild()); err != nil {
+				res.Response = toBatchErrResponse(err)
+			} else {
+				res.Response = &bbpb.BatchResponse_Response_CancelBuild{
+					CancelBuild: b,
+				}
+			}
+		case *bbpb.BatchRequest_Request_GetBuild:
+			if b, err := c.GetBuild(ctx, req.GetGetBuild()); err != nil {
+				res.Response = toBatchErrResponse(err)
+			} else {
+				res.Response = &bbpb.BatchResponse_Response_GetBuild{
+					GetBuild: b,
+				}
+			}
+		case *bbpb.BatchRequest_Request_ScheduleBuild:
+			if b, err := c.scheduleBuild(ctx, req.GetScheduleBuild()); err != nil {
+				res.Response = toBatchErrResponse(err)
+			} else {
+				res.Response = &bbpb.BatchResponse_Response_ScheduleBuild{
+					ScheduleBuild: b,
+				}
+			}
+		default:
+			return nil, status.Errorf(codes.Unimplemented, "received not supported batch request type: %T", req.GetRequest())
+		}
+		responses[i] = res
+	}
+	return &bbpb.BatchResponse{
+		Responses: responses,
+	}, nil
 }
 
 func (c *Client) canAccessBuild(ctx context.Context, build *bbpb.Build) bool {
@@ -221,4 +267,10 @@ func applyMask(build *bbpb.Build, bm *bbpb.BuildMask) (*bbpb.Build, error) {
 		return nil, errors.Annotate(err, "error while applying mask").Err()
 	}
 	return ret, nil
+}
+
+func toBatchErrResponse(err error) *bbpb.BatchResponse_Response_Error {
+	return &bbpb.BatchResponse_Response_Error{
+		Error: status.Convert(err).Proto(),
+	}
 }
