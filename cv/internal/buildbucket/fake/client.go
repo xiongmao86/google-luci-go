@@ -25,7 +25,6 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -47,17 +46,16 @@ type clientFactory struct {
 // MakeClient implements buildbucket.ClientFactory.
 func (factory clientFactory) MakeClient(ctx context.Context, host, luciProject string) (buildbucket.Client, error) {
 	return &Client{
-		fake:            factory.fake,
+		fh:              factory.fake.ensureHost(host),
 		luciProject:     luciProject,
 		projectIdentity: identity.Identity(fmt.Sprintf("%s:%s", identity.Project, luciProject)),
-		bbHost:          host,
 	}, nil
 }
 
 // Client connects a Buildbucket Fake and scope to a certain LUCI Project +
 // Buildbucket host.
 type Client struct {
-	fake            *Fake
+	fh              *fakeHost
 	luciProject     string
 	projectIdentity identity.Identity
 	bbHost          string
@@ -65,31 +63,21 @@ type Client struct {
 
 // GetBuild implements buildbucket.Client.
 func (c *Client) GetBuild(ctx context.Context, in *bbpb.GetBuildRequest, opts ...grpc.CallOption) (*bbpb.Build, error) {
-	if in.GetBuilder() != nil || in.GetBuildNumber() != 0 {
+	switch {
+	case in.GetBuilder() != nil || in.GetBuildNumber() != 0:
 		return nil, status.Errorf(codes.Unimplemented, "GetBuild by builder+number is not supported")
-	}
-	c.fake.storeMu.RLock()
-	defer c.fake.storeMu.RUnlock()
-	build, err := c.getBuildLocked(ctx, in.GetId())
-	if err != nil {
-		return nil, err
-	}
-	return applyMask(build, in.GetMask())
-}
-
-func (c *Client) getBuildLocked(ctx context.Context, id int64) (*bbpb.Build, error) {
-	if id == 0 {
+	case in.GetId() == 0:
 		return nil, status.Errorf(codes.InvalidArgument, "requested build id is 0")
 	}
-	for buildID, build := range c.fake.store {
-		if buildID.host == c.bbHost && buildID.id == id {
-			if !c.canAccessBuild(ctx, build) {
-				break
-			}
-			return build, nil
-		}
+	build := c.fh.getBuild(in.GetId())
+	switch {
+	case build == nil:
+		fallthrough
+	case !c.canAccessBuild(build):
+		return nil, status.Errorf(codes.NotFound, "requested resource not found or %q does not have permission to view it", c.projectIdentity)
+	default:
+		return applyMask(build, in.GetMask())
 	}
-	return nil, status.Errorf(codes.NotFound, "requested resource not found or %q does not have permission to view it", c.projectIdentity)
 }
 
 var supportedPredicates = stringset.NewFromSlice(
@@ -127,14 +115,10 @@ func (c *Client) SearchBuilds(ctx context.Context, in *bbpb.SearchBuildsRequest,
 			return nil, status.Errorf(codes.InvalidArgument, "invalid token %q, expecting a build ID", token)
 		}
 	}
-	c.fake.storeMu.RLock()
-	candidates := make([]*bbpb.Build, 0, len(c.fake.store))
-	for id, b := range c.fake.store {
-		if id.host == c.bbHost {
-			candidates = append(candidates, b)
-		}
-	}
-	c.fake.storeMu.RUnlock()
+	candidates := make([]*bbpb.Build, 0, len(c.fh.buildStore))
+	c.fh.iterBuildStore(func(build *bbpb.Build) {
+		candidates = append(candidates, build)
+	})
 	sort.Slice(candidates, func(i, j int) bool {
 		return candidates[i].Id < candidates[j].Id
 	})
@@ -144,7 +128,7 @@ func (c *Client) SearchBuilds(ctx context.Context, in *bbpb.SearchBuildsRequest,
 	}
 	resBuilds := make([]*bbpb.Build, 0, pageSize)
 	for _, b := range candidates {
-		if c.shouldIncludeBuild(ctx, b, in.GetPredicate(), lastReturnedBuildID) {
+		if c.shouldIncludeBuild(b, in.GetPredicate(), lastReturnedBuildID) {
 			b, err := applyMask(b, in.GetMask())
 			if err != nil {
 				return nil, status.Error(codes.Internal, err.Error())
@@ -161,11 +145,11 @@ func (c *Client) SearchBuilds(ctx context.Context, in *bbpb.SearchBuildsRequest,
 	return &bbpb.SearchBuildsResponse{Builds: resBuilds}, nil
 }
 
-func (c *Client) shouldIncludeBuild(ctx context.Context, b *bbpb.Build, pred *bbpb.BuildPredicate, lastReturnedBuildID int64) bool {
+func (c *Client) shouldIncludeBuild(b *bbpb.Build, pred *bbpb.BuildPredicate, lastReturnedBuildID int64) bool {
 	switch {
 	case b.GetId() <= lastReturnedBuildID:
 		return false
-	case !c.canAccessBuild(ctx, b):
+	case !c.canAccessBuild(b):
 		return false
 	case !pred.GetIncludeExperimental() && b.GetInput().GetExperimental():
 		return false
@@ -185,22 +169,34 @@ func (c *Client) shouldIncludeBuild(ctx context.Context, b *bbpb.Build, pred *bb
 
 // CancelBuild implements buildbucket.Client.
 func (c *Client) CancelBuild(ctx context.Context, in *bbpb.CancelBuildRequest, opts ...grpc.CallOption) (*bbpb.Build, error) {
-	c.fake.storeMu.Lock()
-	defer c.fake.storeMu.Unlock()
-	switch build, err := c.getBuildLocked(ctx, in.GetId()); {
-	case err != nil:
-		return nil, err
-	case bbutil.IsEnded(build.GetStatus()):
-		return applyMask(build, in.GetMask())
-	default:
-		build.Status = bbpb.Status_CANCELED
-		now := timestamppb.New(clock.Now(ctx).UTC())
-		if build.GetStartTime() == nil {
-			build.StartTime = now
+	if in.GetId() == 0 {
+		return nil, status.Errorf(codes.InvalidArgument, "requested build id is 0")
+	}
+	var noAccess bool
+	updated := c.fh.updateBuild(in.GetId(), func(build *bbpb.Build) {
+		switch {
+		case !c.canAccessBuild(build):
+			noAccess = true
+		case bbutil.IsEnded(build.GetStatus()):
+			// noop on ended build
+		default:
+			build.Status = bbpb.Status_CANCELED
+			now := timestamppb.New(clock.Now(ctx).UTC())
+			if build.GetStartTime() == nil {
+				build.StartTime = now
+			}
+			build.EndTime = now
+			build.SummaryMarkdown = in.GetSummaryMarkdown()
 		}
-		build.EndTime = now
-		build.SummaryMarkdown = in.GetSummaryMarkdown()
-		return applyMask(build, in.GetMask())
+	})
+
+	switch {
+	case updated == nil:
+		fallthrough
+	case noAccess:
+		return nil, status.Errorf(codes.NotFound, "requested resource not found or %q does not have permission to view it", c.projectIdentity)
+	default:
+		return applyMask(updated, in.GetMask())
 	}
 }
 
@@ -252,7 +248,7 @@ func (c *Client) Batch(ctx context.Context, in *bbpb.BatchRequest, opts ...grpc.
 	}, nil
 }
 
-func (c *Client) canAccessBuild(ctx context.Context, build *bbpb.Build) bool {
+func (c *Client) canAccessBuild(build *bbpb.Build) bool {
 	// TODO(yiwzhang): implement proper ACL
 	return c.luciProject == build.GetBuilder().GetProject()
 }
@@ -262,11 +258,10 @@ func applyMask(build *bbpb.Build, bm *bbpb.BuildMask) (*bbpb.Build, error) {
 	if err != nil {
 		return nil, errors.Annotate(err, "error while constructing BuildMask: %s", bm).Err()
 	}
-	ret := proto.Clone(build).(*bbpb.Build)
-	if err := mask.Trim(ret); err != nil {
+	if err := mask.Trim(build); err != nil {
 		return nil, errors.Annotate(err, "error while applying mask").Err()
 	}
-	return ret, nil
+	return build, nil
 }
 
 func toBatchErrResponse(err error) *bbpb.BatchResponse_Response_Error {
