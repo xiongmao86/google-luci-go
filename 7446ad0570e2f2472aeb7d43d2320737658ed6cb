@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "7446ad0570e2f2472aeb7d43d2320737658ed6cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dec33e6_cded4d64",
+        "filename": "cv/internal/buildbucket/fake/fake.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-16T22:25:43Z",
+      "side": 1,
+      "message": "question: is there a reason this is no longer deferred immediately after lock?",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 25
+      },
+      "revId": "7446ad0570e2f2472aeb7d43d2320737658ed6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb91930_c1f434e7",
+        "filename": "cv/internal/buildbucket/fake/fake.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-16T22:25:43Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 2
+      },
+      "revId": "7446ad0570e2f2472aeb7d43d2320737658ed6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
