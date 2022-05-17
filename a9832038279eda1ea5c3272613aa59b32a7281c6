@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "a9832038279eda1ea5c3272613aa59b32a7281c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad3d048_59c7f1b3",
+        "filename": "cv/internal/buildbucket/fake/timed_map.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-17T19:08:05Z",
+      "side": 1,
+      "message": "Consider doing this cleanup in a best-effort basis (i.e. with .TryLock()) s.t. get() always returns without waiting for a blocked lock.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 16
+      },
+      "revId": "a9832038279eda1ea5c3272613aa59b32a7281c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
