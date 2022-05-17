@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66badfba_2aeb4a1d",
+        "filename": "cv/internal/buildbucket/fake/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-17T20:21:12Z",
+      "side": 1,
+      "message": "This line breaks `go build`: https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8813891207642570097/+/u/go_build/stdout",
+      "revId": "990d6900519df6e923cc20b955030f3f025a6e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
