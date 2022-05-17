@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2535810d_b250d629",
+        "filename": "cv/internal/buildbucket/fake/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-17T01:18:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e8ccd41_7a010f53",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "c931bbd459aa6c4db7254c2a71c8daec6def0ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "059d4d1d_9a1fe3da",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e2dc132_cf31dac7",
+        "filename": "cv/internal/buildbucket/fake/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-17T01:18:48Z",
+      "side": 1,
+      "message": "You are right, it should just return error.",
+      "parentUuid": "059d4d1d_9a1fe3da",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 76
+      },
+      "revId": "c931bbd459aa6c4db7254c2a71c8daec6def0ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5e06610_8bfdba25",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-05-16T22:47:52Z",
       "side": 1,
       "message": "How is this different from the case below?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "c931bbd459aa6c4db7254c2a71c8daec6def0ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1263d841_1d9a07fd",
+        "filename": "cv/internal/buildbucket/fake/client_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-17T01:18:48Z",
+      "side": 1,
+      "message": "This test case is testing Project A tries to get a build in Project B while Project A doesn\u0027t have access to any build in Project B.\n\nThe case below test Project A is getting a build that doesn\u0027t exist at all.",
+      "parentUuid": "f5e06610_8bfdba25",
       "range": {
         "startLine": 91,
         "startChar": 0,
