@@ -16,6 +16,24 @@
       "message": "Somehow it broke the build: https://ci.chromium.org/ui/p/infra/builders/ci/luci-go-continuous-mac-10.15-64/5945/overview",
       "revId": "95b6d46dd165039896e8a57a6a37ddfb700af23c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8ca53b_791fb81b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-17T22:21:06Z",
+      "side": 1,
+      "message": "typical error made in rebase:( Fixed in https://crrev.com/c/3653055",
+      "parentUuid": "7c705454_a25eefbb",
+      "revId": "95b6d46dd165039896e8a57a6a37ddfb700af23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
