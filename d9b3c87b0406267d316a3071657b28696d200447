@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b2f790_e8d41bd3",
+        "filename": "cv/internal/buildbucket/facade/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-17T23:39:53Z",
+      "side": 1,
+      "message": "yeah. but I don\u0027t want to get too specific to this because it could be stale very soon. I added a comment to explain in a high level.",
+      "parentUuid": "76e7723e_64e512f7",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 53
+      },
+      "revId": "d9b3c87b0406267d316a3071657b28696d200447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "141a1276_1c08e76d",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-17T19:23:11Z",
       "side": 1,
       "message": "nit: The following",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "d9b3c87b0406267d316a3071657b28696d200447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa0beb5b_71d99eea",
+        "filename": "cv/internal/buildbucket/facade/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-17T23:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "141a1276_1c08e76d",
       "range": {
         "startLine": 44,
         "startChar": 3,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5b90e7_6c884a25",
+        "filename": "cv/internal/buildbucket/facade/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-17T23:39:53Z",
+      "side": 1,
+      "message": "No.. and I\u0027m not sure if we should document this publicly. I don\u0027t know if this is for informational purpose or someone depends on it. fwiw, LUCI CV doesn\u0027t actually need those tags. I think we should probably consider removing them (or moving to input properties) once decommission of CQDaemon is done. WDYT?",
+      "parentUuid": "ced86793_82929449",
+      "revId": "d9b3c87b0406267d316a3071657b28696d200447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "02af4565_2ef54215",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-05-17T19:23:11Z",
       "side": 1,
       "message": "🤣🤮",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 139
+      },
+      "revId": "d9b3c87b0406267d316a3071657b28696d200447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d57035_cf1cff42",
+        "filename": "cv/internal/buildbucket/facade/launch_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-17T23:39:53Z",
+      "side": 1,
+      "message": "I know. ugly as hell 😞",
+      "parentUuid": "02af4565_2ef54215",
       "range": {
         "startLine": 216,
         "startChar": 4,
