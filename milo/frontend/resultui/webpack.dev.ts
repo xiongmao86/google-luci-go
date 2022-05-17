@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import 'cypress';
+import 'webpack-dev-server';
 import fs from 'fs';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import path from 'path';
@@ -30,23 +31,30 @@ export default merge(common, {
   devtool: 'eval-source-map',
   // Service workers makes live/hot reload harder, so it should be disabled by
   // default in dev mode.
-  plugins: DEBUG_SW
-    ? [
-        new DefinePlugin({ ENABLE_UI_SW: JSON.stringify(true) }),
+  plugins: [
+    new DefinePlugin({
+      IS_DEV: JSON.stringify(true),
+    }),
+    ...(DEBUG_SW
+      ? [
+          new DefinePlugin({
+            ENABLE_UI_SW: JSON.stringify(true),
+          }),
 
-        new Workbox.GenerateSW({
-          // Without this, new release will not take effect until users close
-          // all build page tabs.
-          skipWaiting: true,
-          navigateFallback: '/ui/index.html',
-          sourcemap: true,
-          importScriptsViaChunks: ['service-worker-ext'],
-          // Set to 5 MB to suppress the warning in dev mode.
-          // Dev bundles are naturally larger as they have inline source maps.
-          maximumFileSizeToCacheInBytes: 5242880,
-        }),
-      ]
-    : [new DefinePlugin({ ENABLE_UI_SW: JSON.stringify(false) })],
+          new Workbox.GenerateSW({
+            // Without this, new release will not take effect until users close
+            // all build page tabs.
+            skipWaiting: true,
+            navigateFallback: '/ui/index.html',
+            sourcemap: true,
+            importScriptsViaChunks: ['service-worker-ext'],
+            // Set to 5 MB to suppress the warning in dev mode.
+            // Dev bundles are naturally larger as they have inline source maps.
+            maximumFileSizeToCacheInBytes: 5242880,
+          }),
+        ]
+      : [new DefinePlugin({ ENABLE_UI_SW: JSON.stringify(false) })]),
+  ],
 
   devServer: {
     hot: false,
@@ -62,15 +70,8 @@ export default merge(common, {
       index: '/ui/index.html',
     },
     port: Number(new URL(cypressConfig.baseUrl || 'https://localhost:8080').port),
-    server: {
-      type: 'https',
-      options: {
-        key: fs.readFileSync(path.join(__dirname, 'dev-configs/cert.key')),
-        cert: fs.readFileSync(path.join(__dirname, 'dev-configs/cert.pem')),
-      },
-    },
-    onBeforeSetupMiddleware: (devServer) => {
-      devServer.app.use((req, _res, next) => {
+    setupMiddlewares: (middlewares, devServer) => {
+      devServer.app!.use((req, _res, next) => {
         // Host root-sw.js at root so it can have root scope.
         if (/^\/(root-sw\.js(\.map)?)$/.test(req.path)) {
           req.url = req.url.slice(0, req.url.length - req.path.length) + '/ui' + req.path;
@@ -78,7 +79,7 @@ export default merge(common, {
         next();
       });
 
-      devServer.app.get('/configs.js', async (_req, res) => {
+      devServer.app!.get('/configs.js', async (_req, res) => {
         res.set('content-type', 'application/javascript');
         const appConfigs = JSON.parse(fs.readFileSync(path.join(__dirname, 'dev-configs/configs.json'), 'utf8'));
         const configsTemplate = fs.readFileSync(path.join(__dirname, 'assets/configs.template.js'), 'utf8');
@@ -88,7 +89,7 @@ export default merge(common, {
         res.send(config);
       });
 
-      devServer.app.use(
+      devServer.app!.use(
         /^(?!\/ui\/).*/,
         createProxyMiddleware({
           // This attribute is required. However the value will be overridden by
@@ -101,8 +102,11 @@ export default merge(common, {
             return localDevConfigs.milo.url;
           },
           changeOrigin: true,
+          secure: false,
         })
       );
+
+      return middlewares;
     },
   },
 });
