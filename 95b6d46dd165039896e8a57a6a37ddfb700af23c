@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c705454_a25eefbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-17T20:41:33Z",
+      "side": 1,
+      "message": "Somehow it broke the build: https://ci.chromium.org/ui/p/infra/builders/ci/luci-go-continuous-mac-10.15-64/5945/overview",
+      "revId": "95b6d46dd165039896e8a57a6a37ddfb700af23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
