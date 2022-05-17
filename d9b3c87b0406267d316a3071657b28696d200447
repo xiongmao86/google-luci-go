@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "d9b3c87b0406267d316a3071657b28696d200447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e7723e_64e512f7",
+        "filename": "cv/internal/buildbucket/facade/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-17T19:23:11Z",
+      "side": 1,
+      "message": "I wonder if the description below should say what r and cls are used for.",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 53
+      },
+      "revId": "d9b3c87b0406267d316a3071657b28696d200447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141a1276_1c08e76d",
+        "filename": "cv/internal/buildbucket/facade/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-17T19:23:11Z",
+      "side": 1,
+      "message": "nit: The following",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "d9b3c87b0406267d316a3071657b28696d200447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced86793_82929449",
+        "filename": "cv/internal/buildbucket/facade/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-17T19:23:11Z",
+      "side": 1,
+      "message": "Are the tags documented somewhere? (other than existing in cqd code)",
+      "revId": "d9b3c87b0406267d316a3071657b28696d200447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02af4565_2ef54215",
+        "filename": "cv/internal/buildbucket/facade/launch_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-17T19:23:11Z",
+      "side": 1,
+      "message": "🤣🤮",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 139
+      },
+      "revId": "d9b3c87b0406267d316a3071657b28696d200447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
