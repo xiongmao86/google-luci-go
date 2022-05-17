@@ -34,6 +34,24 @@
       "parentUuid": "66badfba_2aeb4a1d",
       "revId": "990d6900519df6e923cc20b955030f3f025a6e71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d7115d_15f5c20d",
+        "filename": "cv/internal/buildbucket/fake/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-17T21:20:09Z",
+      "side": 1,
+      "message": "I don\u0027t think  https://crrev.com/c/3649735 fixed it? \n\napplyMask(build, in.GetMask()) only returns error, but scheduleBuild here requires to return (*bbpb.Build, error)",
+      "parentUuid": "19afc2dc_aa41d67f",
+      "revId": "990d6900519df6e923cc20b955030f3f025a6e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
