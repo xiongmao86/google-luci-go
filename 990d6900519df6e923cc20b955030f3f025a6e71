@@ -16,6 +16,24 @@
       "message": "This line breaks `go build`: https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8813891207642570097/+/u/go_build/stdout",
       "revId": "990d6900519df6e923cc20b955030f3f025a6e71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19afc2dc_aa41d67f",
+        "filename": "cv/internal/buildbucket/fake/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-17T21:04:33Z",
+      "side": 1,
+      "message": "Ah, sorry. This CL https://crrev.com/c/3649735 fixed the issue but blocked by closed tree. Chumped the fix in.",
+      "parentUuid": "66badfba_2aeb4a1d",
+      "revId": "990d6900519df6e923cc20b955030f3f025a6e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
