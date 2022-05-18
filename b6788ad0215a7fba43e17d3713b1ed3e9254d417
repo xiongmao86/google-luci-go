@@ -16,6 +16,46 @@
       "message": "PTAL again; this is completely rewritten now.",
       "revId": "b6788ad0215a7fba43e17d3713b1ed3e9254d417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c44d91_8ec29bfa",
+        "filename": "common/proto/process/deprecated.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-18T20:50:46Z",
+      "side": 1,
+      "message": "missing \"msg.Clear(field)\"?",
+      "revId": "b6788ad0215a7fba43e17d3713b1ed3e9254d417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f1835f_7e2af6b5",
+        "filename": "common/proto/process/process.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-18T20:50:46Z",
+      "side": 1,
+      "message": "What\u0027s this \"10\" here?",
+      "range": {
+        "startLine": 292,
+        "startChar": 38,
+        "endLine": 292,
+        "endChar": 40
+      },
+      "revId": "b6788ad0215a7fba43e17d3713b1ed3e9254d417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
