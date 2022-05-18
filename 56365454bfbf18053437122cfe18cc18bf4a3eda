@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbdbe8b0_c18167e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-18T22:10:08Z",
+      "side": 1,
+      "message": "This is noted below, but clarified.",
+      "parentUuid": "0a5baa57_879ad0e6",
+      "range": {
+        "startLine": 34,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 42
+      },
+      "revId": "56365454bfbf18053437122cfe18cc18bf4a3eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccb63907_66945c9a",
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de350983_87f6ce4c",
+        "filename": "gae/impl/prod/logger_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-18T22:10:08Z",
+      "side": 1,
+      "message": "\"Setenv sets the value of the environment variable named by the key. It returns an error, if any.\"\n\nThis is a great doc. Superb.",
+      "parentUuid": "ccb63907_66945c9a",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "56365454bfbf18053437122cfe18cc18bf4a3eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e94eca68_f72d0dde",
@@ -83,6 +131,30 @@
       "writtenOn": "2022-05-18T21:39:25Z",
       "side": 1,
       "message": "lol I read this as \"1/2\" and was very confused how you were making a one-half length slice... maybe s/l/nibbles/?",
+      "range": {
+        "startLine": 72,
+        "startChar": 20,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "56365454bfbf18053437122cfe18cc18bf4a3eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a671df9_8626f972",
+        "filename": "gae/impl/prod/logger_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-18T22:10:08Z",
+      "side": 1,
+      "message": "Hogwarts school of programming.",
+      "parentUuid": "e94eca68_f72d0dde",
       "range": {
         "startLine": 72,
         "startChar": 20,
