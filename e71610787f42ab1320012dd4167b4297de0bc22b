@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "e71610787f42ab1320012dd4167b4297de0bc22b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5866919_10abb0b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-18T21:08:03Z",
+      "side": 1,
+      "message": "LGTM; in addition I think it\u0027s a good idea to include a brief reason in the CL description. I see it\u0027s for the \"Implement Tryjob Executor\" bug, but you could also note how builder is going to be used.",
+      "revId": "e71610787f42ab1320012dd4167b4297de0bc22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f4acfa_31064708",
+        "filename": "cv/internal/buildbucket/facade/parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-18T21:08:03Z",
+      "side": 1,
+      "message": "This refactor LGTM, although moving it at the same time as adding entries makes it non-obvious that both builder and summary_markdown are added here. Was summary_markdown accidentally omitted before?",
+      "revId": "e71610787f42ab1320012dd4167b4297de0bc22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d86c969_9221e9a3",
+        "filename": "cv/internal/buildbucket/facade/parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-18T21:08:03Z",
+      "side": 1,
+      "message": "I forgot, what\u0027s the advantage of b.GetX() over b.X? Will it be nil if unset in both cases?",
+      "revId": "e71610787f42ab1320012dd4167b4297de0bc22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
