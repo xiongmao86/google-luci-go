@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba817f2_d4ae70d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-18T23:02:04Z",
+      "side": 1,
+      "message": "Finally have a CL here :-)\n\nI think that the existing tests might be sufficient; I added some more examples of location regexps in full_example.star, and as far as I know that covers all actual usages I found through search (https://source.corp.google.com/search?q\u003dlocation_regexp%20f:commit-queue.cfg).",
+      "revId": "138f47642759479bd6341a12f5b200b31d1a8cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a75a8b2_e980bfb2",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-18T23:02:04Z",
+      "side": 1,
+      "message": "This is the main \"interesting\" part",
+      "revId": "138f47642759479bd6341a12f5b200b31d1a8cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
