@@ -16,6 +16,24 @@
       "message": "LGTM, the CL description doesn\u0027t list an explicit reason, but it looks like this is separating out code from a longer file to a new shorter file in the same package for code organization purposes, right?",
       "revId": "bcbcb96e6cea62447bd216813bb5aa2b4460e432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527e5663_6437845b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-18T22:19:21Z",
+      "side": 1,
+      "message": "Right. Just moving relevant code into the same places to make the code more coherent.",
+      "parentUuid": "5462a52b_fc0ac95b",
+      "revId": "bcbcb96e6cea62447bd216813bb5aa2b4460e432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
