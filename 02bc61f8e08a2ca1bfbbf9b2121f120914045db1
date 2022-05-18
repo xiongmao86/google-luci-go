@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f0e866_1a31cb5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-18T20:59:52Z",
+      "side": 1,
+      "message": "Nits:\n\n1. Potentially wrap the long line.\n2. Would it be accurate to say \"Refactor build output parsing...\"?\n3. \"when prop key exists\" -- specifically, when a key exists for a property that CV is interested in?",
+      "revId": "02bc61f8e08a2ca1bfbbf9b2121f120914045db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1dbd139_2e74101b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-18T20:59:52Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "02bc61f8e08a2ca1bfbbf9b2121f120914045db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f253f4de_ac6e50d3",
+        "filename": "cv/internal/buildbucket/facade/recipe_output.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-18T20:59:52Z",
+      "side": 1,
+      "message": "Nit: This could potentially be more specific if it were named cvOutputPropKeys or cvRelatedPropKeys, but it\u0027s also OK as is",
+      "revId": "02bc61f8e08a2ca1bfbbf9b2121f120914045db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
