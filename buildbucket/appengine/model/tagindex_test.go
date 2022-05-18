@@ -18,13 +18,14 @@ import (
 	"context"
 	"testing"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	// TODO(crbug/1242998): Remove once safe get becomes datastore default.
 	_ "go.chromium.org/luci/gae/service/datastore/crbug1242998safeget"
 
-	. "github.com/smartystreets/goconvey/convey"
+        . "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
@@ -348,6 +349,13 @@ func TestTagIndex(t *testing.T) {
 				entries, err := SearchTagIndex(ctx, "key", "val")
 				So(err, ShouldBeNil)
 				So(entries, ShouldBeNil)
+
+				So(datastore.Put(ctx, &TagIndex{
+					ID:      "key2:val2",
+					Entries: []TagIndexEntry{{BuildID: 123, BucketID: "tryserver.chromium.win", CreatedTime: clock.Now(ctx).UTC()}},
+				}), ShouldBeNil)
+				_, err = SearchTagIndex(ctx, "key2", "val2")
+				So(err, ShouldErrLike, "Bad BucketId(tryserver.chromium.win)")
 			})
 		})
 	})
