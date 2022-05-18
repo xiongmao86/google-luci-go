@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "392ee6d3_8f43c7be",
+        "filename": "gae/impl/prod/logger_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-18T21:12:55Z",
+      "side": 1,
+      "message": "copied from luci/server essentially (with simplifications since I have no plans to add support for Cloud Trace spans, since appengine/v2 doesn\u0027t support them either: SpanID is hardcoded for the entire duration of the request).",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 73
+      },
+      "revId": "f56d7a4e325ca33858859ac02127413aaa7ddba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c48e526_c355788f",
+        "filename": "gae/impl/prod/logger_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-18T21:12:55Z",
+      "side": 1,
+      "message": "copied from appengine/v2",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "f56d7a4e325ca33858859ac02127413aaa7ddba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
