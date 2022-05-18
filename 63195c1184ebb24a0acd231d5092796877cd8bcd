@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5768e6a7_98696351",
+        "filename": "milo/frontend/resultui/package.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-18T12:45:19Z",
+      "side": 1,
+      "message": "Ack. I haven\u0027t set that up yet.\nBut even when we do, it should not matter a lot since it only affect the build step.\nThe code all runs in a browser.",
+      "parentUuid": "9562acbc_b5f0cfa7",
+      "revId": "63195c1184ebb24a0acd231d5092796877cd8bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eba3edb5_6dcfe365",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-05-18T02:34:05Z",
       "side": 1,
       "message": "This seems to be an implementation detail that probably the clients of this class should worry about rather than the class itself. Perhaps move this URL to somewhere where there is a default value, and then override it in tests.",
+      "revId": "63195c1184ebb24a0acd231d5092796877cd8bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0066803d_55028fc2",
+        "filename": "milo/frontend/resultui/src/service_workers/prefetch.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-18T12:45:19Z",
+      "side": 1,
+      "message": "the client will not know what URL prefetcher uses to fetch authState.\nThis should only be known to Prefetcher (though it does assume the URL queryAuthState uses to query auth state but that\u0027s another issue).\nSo I prefer keeping the implementation contained in the class itself.",
+      "parentUuid": "eba3edb5_6dcfe365",
       "revId": "63195c1184ebb24a0acd231d5092796877cd8bcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88add203_f274c8e6",
+        "filename": "milo/frontend/resultui/webpack.dev.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-18T12:45:19Z",
+      "side": 1,
+      "message": "simplified this a bit but I don\u0027t see good way getting around the wrapping array.\nWe still have a conditional element.",
+      "parentUuid": "2b7da59f_7b81e0b6",
+      "revId": "63195c1184ebb24a0acd231d5092796877cd8bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3155d5b_2ebe9851",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-05-18T02:34:05Z",
       "side": 1,
       "message": "nit: instead of `!` perhaps throw an error if it doesn\u0027t exist.",
+      "revId": "63195c1184ebb24a0acd231d5092796877cd8bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79939ad6_ef0140f7",
+        "filename": "milo/frontend/resultui/webpack.dev.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-18T12:45:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3155d5b_2ebe9851",
       "revId": "63195c1184ebb24a0acd231d5092796877cd8bcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
