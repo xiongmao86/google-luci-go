@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a351ba_71480b67",
+        "filename": "buildbucket/appengine/model/tagindex.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-18T00:51:20Z",
+      "side": 1,
+      "message": "Ideally, we should delete these entities. But I feel like having a deletion ops in a read only flow doesn\u0027t make sense. We can also chose to delete old TagIndex Entities in the delete-build cron job. But unlike Build entities, the `created_time` is field is inside an array field of TagIndex and they are not indexed. To delete them, it has to scan the entire table, which is a bad idea. Considering each entity size is pretty small, we just ignore them here without further actions.",
+      "range": {
+        "startLine": 118,
+        "startChar": 7,
+        "endLine": 118,
+        "endChar": 29
+      },
+      "revId": "8d28502ff0a6a1e042757edc22ef91ba50a7694f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
