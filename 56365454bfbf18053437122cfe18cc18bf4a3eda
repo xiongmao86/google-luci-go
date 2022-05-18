@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06bd477b_48200f91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-18T21:39:25Z",
+      "side": 1,
+      "message": "💩 lol 💩",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 66
+      },
+      "revId": "56365454bfbf18053437122cfe18cc18bf4a3eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5baa57_879ad0e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-18T21:39:25Z",
+      "side": 1,
+      "message": "I would also note that we can\u0027t do this without (likely) silently making various apps un-deployable due to v1/v2 incompatibility (iiuc)",
+      "range": {
+        "startLine": 34,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 42
+      },
+      "revId": "56365454bfbf18053437122cfe18cc18bf4a3eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb63907_66945c9a",
+        "filename": "gae/impl/prod/logger_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-18T21:39:25Z",
+      "side": 1,
+      "message": "maybe panic on error? I don\u0027t think this can fail on appengine?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "56365454bfbf18053437122cfe18cc18bf4a3eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94eca68_f72d0dde",
+        "filename": "gae/impl/prod/logger_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-18T21:39:25Z",
+      "side": 1,
+      "message": "lol I read this as \"1/2\" and was very confused how you were making a one-half length slice... maybe s/l/nibbles/?",
+      "range": {
+        "startLine": 72,
+        "startChar": 20,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "56365454bfbf18053437122cfe18cc18bf4a3eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
