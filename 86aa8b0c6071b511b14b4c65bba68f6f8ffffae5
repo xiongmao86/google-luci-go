@@ -111,6 +111,30 @@
       },
       "revId": "86aa8b0c6071b511b14b4c65bba68f6f8ffffae5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98cd3f9a_d8705dda",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-18T19:41:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96bce5db_a8f8c864",
+      "range": {
+        "startLine": 1372,
+        "startChar": 29,
+        "endLine": 1372,
+        "endChar": 33
+      },
+      "revId": "86aa8b0c6071b511b14b4c65bba68f6f8ffffae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
