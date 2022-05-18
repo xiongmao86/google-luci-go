@@ -328,6 +328,11 @@ type EnsureOptions struct {
 
 	// Silent, if true, suppresses all logging output from EnsurePackages.
 	Silent bool
+
+	// Override the install mode for all packages.
+	//
+	// Note that "symlink" will still result in copy-mode on Windows.
+	OverrideInstallMode pkg.InstallMode
 }
 
 // ClientOptions is passed to NewClient factory function.
@@ -1647,7 +1652,7 @@ func (c *clientImpl) EnsurePackages(ctx context.Context, allPins common.PinSlice
 	}
 
 	// Figure out what needs to be updated and deleted, log it.
-	aMap = buildActionPlan(allPins, existing, c.makeRepairChecker(ctx, realOpts.Paranoia))
+	aMap = buildActionPlan(allPins, existing, c.makeRepairChecker(ctx, realOpts.Paranoia, realOpts.OverrideInstallMode))
 	if len(aMap) == 0 {
 		if !realOpts.Silent {
 			logging.Debugf(ctx, "Everything is up-to-date.")
@@ -1745,7 +1750,7 @@ func (c *clientImpl) EnsurePackages(ctx context.Context, allPins common.PinSlice
 			case ActionRemove:
 				err = c.deployer.RemoveDeployed(ctx, a.subdir, a.pin.PackageName)
 			case ActionRelink:
-				err = c.deployer.RepairDeployed(ctx, a.subdir, a.pin, c.MaxThreads, deployer.RepairParams{
+				err = c.deployer.RepairDeployed(ctx, a.subdir, a.pin, realOpts.OverrideInstallMode, c.MaxThreads, deployer.RepairParams{
 					ToRelink: a.repairPlan.ToRelink,
 				})
 			default:
@@ -1789,9 +1794,9 @@ func (c *clientImpl) EnsurePackages(ctx context.Context, allPins common.PinSlice
 		for deployErr == nil && actionIdx < len(state.updates) {
 			switch a := state.updates[actionIdx]; a.action {
 			case ActionInstall:
-				_, deployErr = c.deployer.DeployInstance(unzipCtx, a.subdir, res.Instance, c.MaxThreads)
+				_, deployErr = c.deployer.DeployInstance(unzipCtx, a.subdir, res.Instance, realOpts.OverrideInstallMode, c.MaxThreads)
 			case ActionRepair:
-				deployErr = c.deployer.RepairDeployed(unzipCtx, a.subdir, state.pin, c.MaxThreads, deployer.RepairParams{
+				deployErr = c.deployer.RepairDeployed(unzipCtx, a.subdir, state.pin, realOpts.OverrideInstallMode, c.MaxThreads, deployer.RepairParams{
 					Instance:   res.Instance,
 					ToRedeploy: a.repairPlan.ToRedeploy,
 					ToRelink:   a.repairPlan.ToRelink,
@@ -1868,7 +1873,7 @@ func (c *clientImpl) EnsurePackages(ctx context.Context, allPins common.PinSlice
 // to repair an already installed package.
 //
 // The implementation depends on selected paranoia mode.
-func (c *clientImpl) makeRepairChecker(ctx context.Context, paranoia ParanoidMode) repairCB {
+func (c *clientImpl) makeRepairChecker(ctx context.Context, paranoia ParanoidMode, overrideInstallMode pkg.InstallMode) repairCB {
 	if paranoia == NotParanoid {
 		return func(string, common.Pin) *RepairPlan { return nil }
 	}
@@ -1888,6 +1893,11 @@ func (c *clientImpl) makeRepairChecker(ctx context.Context, paranoia ParanoidMod
 			return &RepairPlan{
 				NeedsReinstall:  true,
 				ReinstallReason: "the package is not deployed at all",
+			}
+		case overrideInstallMode != "" && state.ActualInstallMode != overrideInstallMode:
+			return &RepairPlan{
+				NeedsReinstall:  true,
+				ReinstallReason: fmt.Sprintf("the package is not deployed in %s-mode", overrideInstallMode),
 			}
 		case state.Pin.InstanceID != pin.InstanceID:
 			// Same here.
