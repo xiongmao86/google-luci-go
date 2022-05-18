@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "342c1a02_3c11ef57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-18T22:25:37Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "e5866919_10abb0b4",
+      "revId": "e71610787f42ab1320012dd4167b4297de0bc22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7f4acfa_31064708",
@@ -54,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dbcee949_ab4b7829",
+        "filename": "cv/internal/buildbucket/facade/parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-18T22:25:37Z",
+      "side": 1,
+      "message": "yes. it was a bug before because this code consumes summary_markdown already. So I take advantage of this CL to fix the bug.",
+      "parentUuid": "c7f4acfa_31064708",
+      "revId": "e71610787f42ab1320012dd4167b4297de0bc22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8d86c969_9221e9a3",
         "filename": "cv/internal/buildbucket/facade/parse.go",
         "patchSetId": 2
@@ -65,6 +101,24 @@
       "writtenOn": "2022-05-18T21:08:03Z",
       "side": 1,
       "message": "I forgot, what\u0027s the advantage of b.GetX() over b.X? Will it be nil if unset in both cases?",
+      "revId": "e71610787f42ab1320012dd4167b4297de0bc22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72c7e74_a991af88",
+        "filename": "cv/internal/buildbucket/facade/parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-18T22:25:37Z",
+      "side": 1,
+      "message": "Because eventually there will be only b.GetX(). See: go/go-opaque-proto-faq. I\u0027m just saving some effort for tomorrow 😄",
+      "parentUuid": "8d86c969_9221e9a3",
       "revId": "e71610787f42ab1320012dd4167b4297de0bc22b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
