@@ -110,6 +110,30 @@
       },
       "revId": "2be69c12c333180550636c6eadba18e6dfa26299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "328f6fb6_3ff0a36e",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-18T20:31:40Z",
+      "side": 1,
+      "message": "I think it became unused with the cli args change. Nuked.",
+      "parentUuid": "158ba33e_23d966c3",
+      "range": {
+        "startLine": 1431,
+        "startChar": 0,
+        "endLine": 1450,
+        "endChar": 1
+      },
+      "revId": "2be69c12c333180550636c6eadba18e6dfa26299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
