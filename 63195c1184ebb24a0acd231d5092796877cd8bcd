@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9562acbc_b5f0cfa7",
+        "filename": "milo/frontend/resultui/package.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-18T02:34:05Z",
+      "side": 1,
+      "message": "just a heads up, if you run the Milo tests in CI, then make sure that the version of Node in CI is the same one that you expect here, or at least won\u0027t break your tests.",
+      "revId": "63195c1184ebb24a0acd231d5092796877cd8bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba3edb5_6dcfe365",
+        "filename": "milo/frontend/resultui/src/service_workers/prefetch.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-18T02:34:05Z",
+      "side": 1,
+      "message": "This seems to be an implementation detail that probably the clients of this class should worry about rather than the class itself. Perhaps move this URL to somewhere where there is a default value, and then override it in tests.",
+      "revId": "63195c1184ebb24a0acd231d5092796877cd8bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b7da59f_7b81e0b6",
+        "filename": "milo/frontend/resultui/webpack.dev.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-18T02:34:05Z",
+      "side": 1,
+      "message": "nit: only expand the first case and the else clause can be written without the wrapping array",
+      "revId": "63195c1184ebb24a0acd231d5092796877cd8bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3155d5b_2ebe9851",
+        "filename": "milo/frontend/resultui/webpack.dev.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-18T02:34:05Z",
+      "side": 1,
+      "message": "nit: instead of `!` perhaps throw an error if it doesn\u0027t exist.",
+      "revId": "63195c1184ebb24a0acd231d5092796877cd8bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
