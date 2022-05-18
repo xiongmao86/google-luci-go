@@ -1,0 +1,228 @@
+// Copyright 2022 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package process
+
+import (
+	"fmt"
+	"sort"
+	"testing"
+
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/types/descriptorpb"
+
+	. "github.com/smartystreets/goconvey/convey"
+)
+
+type CustomChecker struct{}
+
+var _ FieldProcessor = CustomChecker{}
+
+func (CustomChecker) AppliesTo(field protoreflect.FieldDescriptor) (set, unset bool) {
+	if fo := field.Options().(*descriptorpb.FieldOptions); fo != nil {
+		if proto.GetExtension(fo, E_Custom).(*CustomExt) != nil {
+			return true, true
+		}
+	}
+	return
+}
+
+func (CustomChecker) Process(field protoreflect.FieldDescriptor, msg protoreflect.Message) *Result {
+	chk := proto.GetExtension(field.Options().(*descriptorpb.FieldOptions), E_Custom).(*CustomExt)
+	s := msg.Get(field).String()
+	if s != chk.MustEqual {
+		return &Result{Message: fmt.Sprintf("%q doesn't equal %q", s, chk.MustEqual)}
+	}
+	return nil
+}
+
+func TestFields(t *testing.T) {
+	// These tests interact with globalFieldProcessorCache.
+	// t.Parallel()
+
+	Convey(`Fields`, t, func() {
+		// Reset the cache
+		globalFieldProcessorCache = fieldProcessorCache{}
+
+		Convey(`works with no FieldProcessors`, func() {
+			msg := &Outer{}
+			So(Fields(msg), ShouldBeEmpty)
+			So(globalFieldProcessorCache, ShouldBeEmpty)
+		})
+
+		Convey(`works with one processor on empty message`, func() {
+			msg := &Outer{}
+			So(Fields(msg, DeprecatedProcessor{}), ShouldResemble, Results{nil})
+			keys := make([]string, 0, len(globalFieldProcessorCache))
+			for k := range globalFieldProcessorCache {
+				keys = append(keys, fmt.Sprintf("%s+%s.%s", k.message, k.processorPkg, k.processorName))
+			}
+			sort.Strings(keys)
+			So(keys, ShouldResemble, []string{
+				"process.Inner+go.chromium.org/luci/common/proto/process.DeprecatedProcessor",
+				"process.Inner.Embedded+go.chromium.org/luci/common/proto/process.DeprecatedProcessor",
+				"process.Outer+go.chromium.org/luci/common/proto/process.DeprecatedProcessor",
+			})
+		})
+
+		Convey(`works on populated messages`, func() {
+			msg := &Outer{Deprecated: "extra"}
+			So(Fields(msg, DeprecatedProcessor{}).Strings(), ShouldResemble, []string{
+				".deprecated: deprecated",
+			})
+		})
+
+		Convey(`works on nested populated messages`, func() {
+			msg := &Outer{SingleInner: &Inner{Deprecated: "extra"}}
+			So(Fields(msg, DeprecatedProcessor{}).Strings(), ShouldResemble, []string{
+				".single_inner.deprecated: deprecated",
+			})
+		})
+
+		Convey(`works on maps`, func() {
+			msg := &Outer{
+				MapInner: map[string]*Inner{
+					"something": {Deprecated: "yo"},
+				},
+				IntMapInner: map[int32]*Inner{
+					20: {Deprecated: "hay"},
+				},
+			}
+			So(Fields(msg, DeprecatedProcessor{}).Strings(), ShouldResemble, []string{
+				".map_inner[\"something\"].deprecated: deprecated",
+				".int_map_inner[20].deprecated: deprecated",
+			})
+		})
+
+		Convey(`works on lists`, func() {
+			msg := &Outer{
+				MultiInner: []*Inner{
+					{},
+					{},
+					{Deprecated: "hay"},
+				},
+			}
+			So(Fields(msg, DeprecatedProcessor{}).Strings(), ShouldResemble, []string{
+				".multi_inner[2].deprecated: deprecated",
+			})
+		})
+
+		Convey(`works with custom check`, func() {
+			msg := &Outer{
+				MultiInner: []*Inner{
+					{Custom: "neat"},
+					{},
+					{Custom: "hello"},
+					{},
+				},
+			}
+			So(Fields(msg, &CustomChecker{}).Strings(), ShouldResemble, []string{
+				`.custom: "" doesn't equal "hello"`,
+				`.multi_inner[0].custom: "neat" doesn't equal "hello"`,
+				`.multi_inner[1].custom: "" doesn't equal "hello"`,
+				// 2 is OK!
+				`.multi_inner[3].custom: "" doesn't equal "hello"`,
+			})
+
+		})
+	})
+}
+
+func TestDeprecated(t *testing.T) {
+	t.Parallel()
+
+	Convey(`Deprecated field check`, t, func() {
+		msg := &Outer{
+			Deprecated: "hey",
+			SingleInner: &Inner{
+				Regular:    "things",
+				Deprecated: "yo",
+			},
+			MapInner: map[string]*Inner{
+				"schwoot": {
+					Deprecated: "thing",
+					SingleEmbed: &Inner_Embedded{
+						Deprecated: "yarp",
+					},
+					MultiEmbed: []*Inner_Embedded{
+						{Deprecated: "yay"},
+						{Regular: "ignore"},
+					},
+				},
+			},
+			MultiDeprecated: []*Inner{
+				{Regular: "something"},
+				{Deprecated: "something else"},
+			},
+		}
+		So(Fields(msg, DeprecatedProcessor{}).Strings(), ShouldResemble, []string{
+			`.deprecated: deprecated`,
+			`.single_inner.deprecated: deprecated`,
+			`.map_inner["schwoot"].deprecated: deprecated`,
+			`.map_inner["schwoot"].single_embed.deprecated: deprecated`,
+			`.map_inner["schwoot"].multi_embed[0].deprecated: deprecated`,
+			`.multi_deprecated: deprecated`,
+			`.multi_deprecated[1].deprecated: deprecated`,
+		})
+	})
+}
+
+func TestRequired(t *testing.T) {
+	t.Parallel()
+
+	Convey(`Required field check`, t, func() {
+		msg := &Outer{
+			SingleInner: &Inner{},
+			MapInner: map[string]*Inner{
+				"schwoot": {
+					Deprecated:  "thing",
+					SingleEmbed: &Inner_Embedded{},
+					MultiEmbed: []*Inner_Embedded{
+						{},
+					},
+				},
+			},
+			MultiDeprecated: []*Inner{
+				{},
+			},
+		}
+		So(Fields(msg, RequiredProcessor{}).Strings(), ShouldResemble, []string{
+			`.req: required`,
+			`.single_inner.req: required`,
+			`.map_inner["schwoot"].req: required`,
+			`.map_inner["schwoot"].single_embed.req: required`,
+			`.map_inner["schwoot"].multi_embed[0].req: required`,
+			`.multi_deprecated[0].req: required`,
+		})
+	})
+}
+
+func TestOutputOnly(t *testing.T) {
+	t.Parallel()
+
+	Convey(`Output-only field check`, t, func() {
+		msg := &Outer{
+			Output: "stuff",
+			OutputInner: &Inner{
+				Regular: "a bunch of stuff",
+				Output:  "ignored because output_inner is cleared",
+			},
+		}
+		So(Fields(msg, OutputOnlyProcessor{}).Strings(), ShouldResemble, []string{
+			`.output: cleared OUTPUT_ONLY field`,
+			`.output_inner: cleared OUTPUT_ONLY field`,
+		})
+	})
+}
