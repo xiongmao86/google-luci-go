@@ -22,6 +22,29 @@
       },
       "revId": "8d28502ff0a6a1e042757edc22ef91ba50a7694f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e58c75c_302e300a",
+        "filename": "buildbucket/appengine/model/tagindex.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-18T18:04:56Z",
+      "side": 1,
+      "message": "Nit: maybe just say to filter out the tagIndexes that are too old?",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 70
+      },
+      "revId": "8d28502ff0a6a1e042757edc22ef91ba50a7694f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
