@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b149b5_baeaf6ab",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-19T06:43:34Z",
+      "side": 1,
+      "message": "nit: collapse if",
+      "revId": "6c23c8b203d7bde62a86f5d828bcfae7c9462dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
