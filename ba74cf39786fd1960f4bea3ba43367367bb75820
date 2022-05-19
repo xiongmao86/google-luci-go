@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2cf1a9_2c94d572",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-19T00:03:06Z",
+      "side": 1,
+      "message": "I\u0027d recommend we apply the default value here if empty so that the generated config is very explicit. i.e. `node.gerrit_host_regexp or \".*\"`\n\nSame for project and path.",
+      "range": {
+        "startLine": 1106,
+        "startChar": 29,
+        "endLine": 1106,
+        "endChar": 52
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c573bf69_4314c7a7",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-19T00:03:06Z",
+      "side": 1,
+      "message": "Should we validate the location_filter here using the validate_location_filter you\u0027ve created.",
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb6b691_e7e7500d",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-19T00:03:06Z",
+      "side": 1,
+      "message": "I would just fail if both location_filter and location_regexp(_exclude) are defined to avoid surprising behavior. For example, user defines both location_filters and location_regexp. However, the server only hornor location filters. Then location_regexp is silently ignored.",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 34
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51913c4_df09daeb",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-19T00:03:06Z",
+      "side": 1,
+      "message": "I think this can also be omitted?",
+      "range": {
+        "startLine": 514,
+        "startChar": 34,
+        "endLine": 514,
+        "endChar": 52
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb6b4ea1_9fe0edc3",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-19T00:03:06Z",
+      "side": 1,
+      "message": "the gerrit host CV is matching doesn\u0027t contain scheme: https://luci-change-verifier.appspot.com/rpcexplorer/services/cv.internal.rpc.admin.api.Admin/GetCL?request\u003d{%20%20%20%20%22external_id%22:%20%22gerrit/chromium-review.googlesource.com/3417073%22}",
+      "range": {
+        "startLine": 529,
+        "startChar": 30,
+        "endLine": 529,
+        "endChar": 39
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab4cd5f1_7011accf",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-19T00:03:06Z",
+      "side": 1,
+      "message": "are we sure the prefix is always `.*`? it will be problematic if the prefix is `.+`.",
+      "range": {
+        "startLine": 541,
+        "startChar": 58,
+        "endLine": 541,
+        "endChar": 67
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2fa73b3_d034982c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-19T00:03:06Z",
+      "side": 1,
+      "message": "This may cause unexpected behavior (like launch builder user is not intend to). I think we should just fail loudly if we can\u0027t perform the translation.",
+      "range": {
+        "startLine": 543,
+        "startChar": 0,
+        "endLine": 545,
+        "endChar": 31
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
