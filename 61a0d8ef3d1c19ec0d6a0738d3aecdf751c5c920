@@ -33,6 +33,24 @@
       "message": "nit: do we need to write some tests?",
       "revId": "61a0d8ef3d1c19ec0d6a0738d3aecdf751c5c920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6020d81_5ae6241b",
+        "filename": "milo/frontend/resultui/src/services/weetbix.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-19T05:31:07Z",
+      "side": 1,
+      "message": "Don\u0027t think that\u0027s necessary. All the service interaction code follow the same simply pattern and should\u0027ve been automatically generated. But alas, we don\u0027t have a code generator for this yet.\nThe only complicated part is the cache function, which has its own unit tests.",
+      "parentUuid": "c83b8e3e_54452ec9",
+      "revId": "61a0d8ef3d1c19ec0d6a0738d3aecdf751c5c920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
