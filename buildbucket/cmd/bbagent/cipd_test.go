@@ -22,7 +22,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"strings"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -157,12 +156,6 @@ func TestInstallCipdPackages(t *testing.T) {
 					},
 				},
 			})
-			pathEnv := os.Getenv("PATH")
-			var expectedPath []string
-			for _, p := range []string{"path_a", "path_a/bin", "path_b", "path_b/bin"} {
-				expectedPath = append(expectedPath, filepath.Join(cwd, p))
-			}
-			So(strings.Contains(pathEnv, strings.Join(expectedPath, string(os.PathListSeparator))), ShouldBeTrue)
 		})
 
 		Convey("failure", func() {
