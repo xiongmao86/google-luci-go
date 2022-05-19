@@ -16,6 +16,24 @@
       "message": "nit: collapse if",
       "revId": "6c23c8b203d7bde62a86f5d828bcfae7c9462dba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1372e5a9_94ca74c5",
+        "filename": "milo/frontend/resultui/src/models/test_history_variant_loader.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-19T09:19:48Z",
+      "side": 1,
+      "message": "actually, the if should not be collapsed. the return statement below was erroneous. \n\nBut it did not matter because it could never be triggered. This condition was used when we had a mechanism to reuse the entries we got during variant discovery. But that\u0027s not a thing anymore.\n\nThe code could be further simplified. But considering that it will be changed soon once we integration with the QueryStats RPC, I will leave it as is for now.",
+      "parentUuid": "c5b149b5_baeaf6ab",
+      "revId": "6c23c8b203d7bde62a86f5d828bcfae7c9462dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
