@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1cf98bc_9d750a61",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-19T21:48:31Z",
+      "side": 1,
+      "message": "Sure, done.\n\nThe reason why I made it this way (currently written in the doc for _location_filter in cq.star) is: Right now, there\u0027s an optimization in CV that it skips compiling and matching against regexps if the field is empty.\n\nSpecifically: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/requirement/location.go;l\u003d88?q\u003dcv%20luci%20LocationFilters\u0026ss\u003dchromium\n\nOf course, (1) we can also add a special case to skip compiling and evaluating regexp in the case of \".*\" and (2) maybe that optimization is not significant anyway.\n\nAnyway, I think it\u0027s OK either way, so if you still prefer specifying \".*\" for all three regexps, I\u0027ll do that.",
+      "parentUuid": "de2cf1a9_2c94d572",
+      "range": {
+        "startLine": 1106,
+        "startChar": 29,
+        "endLine": 1106,
+        "endChar": 52
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c573bf69_4314c7a7",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
         "patchSetId": 9
@@ -37,6 +61,24 @@
       "writtenOn": "2022-05-19T00:03:06Z",
       "side": 1,
       "message": "Should we validate the location_filter here using the validate_location_filter you\u0027ve created.",
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ece3967_fa340039",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-19T21:48:31Z",
+      "side": 1,
+      "message": "Done, I think; do you know if just calling it is enough? It seems like this is done for other validate functions.",
+      "parentUuid": "c573bf69_4314c7a7",
       "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c65fdf9_38e734e2",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-19T21:48:31Z",
+      "side": 1,
+      "message": "That makes sense. Later when users are updating configs to change to location_filters, they\u0027ll be required to remove existing location_regexp at the same time.",
+      "parentUuid": "0fb6b691_e7e7500d",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 34
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a51913c4_df09daeb",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
         "patchSetId": 9
@@ -77,6 +143,30 @@
       "writtenOn": "2022-05-19T00:03:06Z",
       "side": 1,
       "message": "I think this can also be omitted?",
+      "range": {
+        "startLine": 514,
+        "startChar": 34,
+        "endLine": 514,
+        "endChar": 52
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf2a6f6_c37dd19d",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-19T21:48:31Z",
+      "side": 1,
+      "message": "Right, it can be. (When I was writing this I wanted to make sure that this conditional was being followed as expected.)",
+      "parentUuid": "a51913c4_df09daeb",
       "range": {
         "startLine": 514,
         "startChar": 34,
@@ -112,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee52812b_a60c1e86",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-19T21:48:31Z",
+      "side": 1,
+      "message": "Right, internally CV doesn\u0027t use scheme in hosts.\n\nHowever, location_regexp values do use scheme. (And in real configs, location_regexp always starts with https:// in cases where host is matched).\n\nProto doc: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/cq.proto;l\u003d537\nExample config: https://source.corp.google.com/chromeos_internal/infra/config/generated/commit-queue.cfg;l\u003d7016?q\u003dlocation_regexp%20f:commit-queue.cfg\n\nSo I think the question is, should gerrit_host_regexp in LocationFilter include schema or not? Up until now, I\u0027ve been assuming it will because that\u0027s how location_regexp is.",
+      "parentUuid": "bb6b4ea1_9fe0edc3",
+      "range": {
+        "startLine": 529,
+        "startChar": 30,
+        "endLine": 529,
+        "endChar": 39
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab4cd5f1_7011accf",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
         "patchSetId": 9
@@ -123,6 +237,30 @@
       "writtenOn": "2022-05-19T00:03:06Z",
       "side": 1,
       "message": "are we sure the prefix is always `.*`? it will be problematic if the prefix is `.+`.",
+      "range": {
+        "startLine": 541,
+        "startChar": 58,
+        "endLine": 541,
+        "endChar": 67
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479a4568_88b1b37e",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-19T21:48:31Z",
+      "side": 1,
+      "message": "Changed the RE to match that too. In practice, I only found a pattern like this in one place in a real config: \".*manifest/[+].*\" (in pigweed_internal)\n\nNote, users could also try to match project in other different ways, e.g.: \"https://.+/some.*projects/[+]/.*\", which would also fail here by generating the wrong config. But I didn\u0027t see anything like that in real configs.",
+      "parentUuid": "ab4cd5f1_7011accf",
       "range": {
         "startLine": 541,
         "startChar": 58,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f186e8_0cb6a7b0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-19T21:48:31Z",
+      "side": 1,
+      "message": "Done, agreed.",
+      "parentUuid": "b2fa73b3_d034982c",
+      "range": {
+        "startLine": 543,
+        "startChar": 0,
+        "endLine": 545,
+        "endChar": 31
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "838ce296_2e508c09",
@@ -169,6 +331,30 @@
       "writtenOn": "2022-05-19T00:14:47Z",
       "side": 1,
       "message": "Can we move this to a separate test case (i.e. a new star file) so that it is easier to delete in the future once the migration is done.",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 112
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f25868_f3d2430a",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-19T21:48:31Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "838ce296_2e508c09",
       "range": {
         "startLine": 456,
         "startChar": 0,
