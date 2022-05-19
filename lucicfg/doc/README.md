@@ -2325,6 +2325,7 @@ luci.cq_tryjob_verifier(
     experiment_percentage = None,
     location_regexp = None,
     location_regexp_exclude = None,
+    location_filters = None,
     owner_whitelist = None,
     equivalent_builder = None,
     equivalent_builder_percentage = None,
@@ -2352,7 +2353,7 @@ it is ignored.
 The CQ can examine a set of files touched by the CL and decide to skip this
 verifier. Touching a file means either adding, modifying or removing it.
 
-This is controlled by `location_regexp` and `location_regexp_exclude`
+This is controlled by the `location_regexp` and `location_regexp_exclude`
 fields:
 
   * If `location_regexp` is specified and no file in a CL matches any of the
@@ -2379,6 +2380,10 @@ here](https://github.com/google/re2/wiki/Syntax).
 This filtering currently cannot be used in any of the following cases:
 
   * For verifiers in CQ groups with `allow_submit_with_open_deps = True`.
+
+NOTE: location_regexp and location_regexp_exclude are deprecated in favor
+of location_filters.
+TODO(crbug.com/1171945): Update this after location_filters is used.
 
 Please talk to CQ owners if these restrictions are limiting you.
 
@@ -2531,6 +2536,7 @@ break CQ. This can be done by asking lucicfg to track only Tricium config:
 * **experiment_percentage**: when this field is present, it marks the verifier as experimental. Such verifier is only triggered on a given percentage of the CLs and the outcome does not affect the decision whether a CL can land or not. This is typically used to test new builders and estimate their capacity requirements. May be combined with `location_regexp` and `location_regexp_exclude`.
 * **location_regexp**: a list of regexps that define a set of files whose modification trigger this verifier. See the explanation above for all details.
 * **location_regexp_exclude**: a list of regexps that define a set of files to completely skip when evaluating whether the verifier should be applied to a CL or not. See the explanation above for all details.
+* **location_filters**: a list of filters that define a set of files whose modification trigger this verifier. Each filter includes regexes for host, project and path, and whether it is an exclude or include filter. This will replace location_regexp and location_regexp_exclude (see crbug.com/1171945).
 * **owner_whitelist**: a list of groups with accounts of CL owners to enable this builder for. If set, only CLs owned by someone from any one of these groups will be verified by this builder.
 * **equivalent_builder**: an optional alternative builder for the CQ to choose instead. If provided, the CQ will choose only one of the equivalent builders as required based purely on the given CL and CL's owner and **regardless** of the possibly already completed try jobs.
 * **equivalent_builder_percentage**: a percentage expressing probability of the CQ triggering `equivalent_builder` instead of `builder`. A choice itself is made deterministically based on CL alone, hereby all CQ attempts on all patchsets of a given CL will trigger the same builder, assuming CQ config doesn't change in the mean time. Note that if `equivalent_builder_whitelist` is also specified, the choice over which of the two builders to trigger will be made only for CLs owned by the accounts in the whitelisted group. Defaults to 0, meaning the equivalent builder is never triggered by the CQ, but an existing build can be re-used.
@@ -2639,7 +2645,7 @@ resultdb.settings(enable = None, bq_exports = None, history_options = None)
 
 
 
-Specifies how buildbucket should integrate with ResultDB.
+Specifies how Buildbucket should integrate with ResultDB.
 
 #### Arguments {#resultdb.settings-args}
 
@@ -3291,6 +3297,42 @@ Defines a CQ Run mode and how it can be triggered.
 #### Returns  {#cq.run_mode-returns}
 
 cq.run_mode struct.
+
+
+
+### cq.location_filter {#cq.location_filter}
+
+```python
+cq.location_filter(
+    # Optional arguments.
+    gerrit_host_regexp = None,
+    gerrit_project_regexp = None,
+    path_regexp = None,
+    exclude = None,
+)
+```
+
+
+
+Defines a location filter for the builder location_filters field.
+
+All regexp fields can be empty, which is treated the same as ".*", i.e. a
+wildcard which should match anything. Allowing empty values for unspecified
+fields potentially allows CV to take a shortcut and skip regex evaluation.
+Patterns are implicitly wrapped with "^...$". They are allowed to contain
+these anchors, but it's redundant.
+
+#### Arguments {#cq.location_filter-args}
+
+* **gerrit_host_regexp**: Gerrit host regex. Must be a valid regex.
+* **gerrit_project_regexp**: Gerrit project pattern. Must be a valid regex.
+* **path_regexp**: File path pattern. Must be a valid regex.
+* **exclude**: Whether this is an "exclude" pattern.
+
+
+#### Returns  {#cq.location_filter-returns}
+
+cq.location_filter struct.
 
 
 
