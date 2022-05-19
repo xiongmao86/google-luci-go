@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c28baf_3d696fca",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-19T00:14:47Z",
+      "side": 0,
+      "message": "I\u0027d just change them to use location_filter directly rather than relying on the translation since this is current way to write the config.",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 39
+      },
+      "revId": "d0f553937f547e59d29064f509e552bdb8fc5f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

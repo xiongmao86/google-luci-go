@@ -154,6 +154,29 @@
       },
       "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "838ce296_2e508c09",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-19T00:14:47Z",
+      "side": 1,
+      "message": "Can we move this to a separate test case (i.e. a new star file) so that it is easier to delete in the future once the migration is done.",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 112
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
