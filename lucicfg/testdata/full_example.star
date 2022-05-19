@@ -453,13 +453,25 @@ luci.cq_group(
             builder = "linux try builder",
             cancel_stale = False,
             result_visibility = cq.COMMENT_LEVEL_RESTRICTED,
-            location_regexp_exclude = ["https://example.com/repo/[+]/all/one.txt"],
+            location_filters = [
+                cq.location_filter(
+                    gerrit_host_regexp = "https://example.com",
+                    gerrit_project_regexp = "repo",
+                    path_regexp = "/all/one.txt",
+                    exclude = True),
+            ],
             mode_allowlist = [cq.MODE_DRY_RUN, cq.MODE_QUICK_DRY_RUN],
         ),
         # An experimental verifier with location_regexp_exclude.
         luci.cq_tryjob_verifier(
             builder = "linux try builder 2",
-            location_regexp_exclude = ["https://example.com/repo/[+]/all/two.txt"],
+            location_filters = [
+                cq.location_filter(
+                    gerrit_host_regexp = "https://example.com",
+                    gerrit_project_regexp = "repo",
+                    path_regexp = "/all/two.txt",
+                    exclude = True),
+            ],
             experiment_percentage = 50,
         ),
         # An alias for luci.cq_tryjob_verifier(**{...}).
@@ -568,6 +580,16 @@ lucicfg.emit(
 #         name: "another-project/analyzer/format checker"
 #         location_regexp: ".+\\.py"
 #         location_regexp: ".+\\.go"
+#         location_filters {
+#           gerrit_host_regexp: ".*"
+#           gerrit_project_regexp: ".*"
+#           path_regexp: ".+\\.py"
+#         }
+#         location_filters {
+#           gerrit_host_regexp: ".*"
+#           gerrit_project_regexp: ".*"
+#           path_regexp: ".+\\.go"
+#         }
 #         owner_whitelist_group: "project-contributor"
 #         mode_allowlist: "ANALYZER_RUN"
 #         mode_allowlist: "FULL_RUN"
@@ -596,16 +618,24 @@ lucicfg.emit(
 #         name: "infra/try/linux try builder"
 #         result_visibility: COMMENT_LEVEL_RESTRICTED
 #         cancel_stale: NO
-#         location_regexp: ".*"
-#         location_regexp_exclude: "https://example.com/repo/[+]/all/one.txt"
+#         location_filters {
+#           gerrit_host_regexp: "https://example.com"
+#           gerrit_project_regexp: "repo"
+#           path_regexp: "/all/one.txt"
+#           exclude: true
+#         }
 #         mode_allowlist: "DRY_RUN"
 #         mode_allowlist: "QUICK_DRY_RUN"
 #       }
 #       builders {
 #         name: "infra/try/linux try builder 2"
 #         experiment_percentage: 50
-#         location_regexp: ".*"
-#         location_regexp_exclude: "https://example.com/repo/[+]/all/two.txt"
+#         location_filters {
+#           gerrit_host_regexp: "https://example.com"
+#           gerrit_project_regexp: "repo"
+#           path_regexp: "/all/two.txt"
+#           exclude: true
+#         }
 #       }
 #       builders {
 #         name: "infra/try/main cq builder"
