@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7e0d03_f9088ad9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T23:47:17Z",
+      "side": 1,
+      "message": "PTAL. \n\nI also rename the file because I will anyway do it and it is easier to review.",
+      "revId": "2db82a8318874a635c6de4c78cd74acde2011cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
