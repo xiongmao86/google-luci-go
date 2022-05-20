@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31818027_53bb8f04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:24:35Z",
+      "side": 1,
+      "message": "we should also bump up the minor version: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/version.go;l\u003d27;drc\u003d8506f1b84db613b636dcd11e4407e949634d0a3a",
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33bbcfd2_f9c0d19e",
