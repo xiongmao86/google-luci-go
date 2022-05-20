@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33bbcfd2_f9c0d19e",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "nit: None. It is effectively the same as empty string but without creating an empty string in the memory space.",
+      "range": {
+        "startLine": 195,
+        "startChar": 29,
+        "endLine": 195,
+        "endChar": 31
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efde3df7_da19da42",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "nit: Del. This is stale now.",
+      "range": {
+        "startLine": 202,
+        "startChar": 42,
+        "endLine": 203,
+        "endChar": 78
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "531c1b28_79cde691",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "Thinking about it a bit more. I think it\u0027s a bit premature to expose this in the api. I would probably wait until we have the comparison done. After that, we could expose this and make the code only accept one of regexp and filters. If users define both, fail the generation logic and ask user to migrate their starlark code.",
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4001be_c9668be6",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "It\u0027s unclear to me what scenario is this for. Can you explain a little bit?",
+      "range": {
+        "startLine": 542,
+        "startChar": 14,
+        "endLine": 542,
+        "endChar": 51
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170b5af9_d9e5bdab",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "better to include the location_regexp that fails to convert for easier debugging.",
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80182bba_bb7be30d",
+        "filename": "lucicfg/testdata/cq/location_filter_generation.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "nit: I\u0027ll just keep one as it doesn\u0027t add much value to the test.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 74
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023d0d35_91815a99",
+        "filename": "lucicfg/testdata/cq/location_filter_generation.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "nit: Del",
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec178b29_d5cbe102",
+        "filename": "lucicfg/testdata/cq/location_filter_generation.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "nit:Del",
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2453565a_f4e38daa",
+        "filename": "lucicfg/testdata/cq/location_filter_generation.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "These regexp seems repetitive with the location_regexp in the previous builder. Should we just keep the previous builder?",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 84
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f838d18e_e52dc3c6",
+        "filename": "lucicfg/testdata/cq/location_filter_generation.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "I don\u0027t think we should include the slash? the file path to be matched won\u0027t start with slash.",
+      "range": {
+        "startLine": 79,
+        "startChar": 26,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8491518d_2120c3e1",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "I would prefer specifying \".*\" for all three regexes because I think it\u0027s better to be explicit in the config so that when someone looks at the config, it\u0027s very clear what\u0027s going on rather than go back to the proto documentation and figure out what the default value is. I believe this is also the exact same behavior for existing location_regexp when it is not specified in the starlark file. I understand that it will make your existing optimization futile. But I think this optimization is trivial that it is okay to sacrifice for explicitness in the config. Of course, if we want, we can always do the optimization you suggested in the comment (i.e skip compiling and evaluating for `.*`)",
+      "parentUuid": "f1cf98bc_9d750a61",
+      "range": {
+        "startLine": 1106,
+        "startChar": 29,
+        "endLine": 1106,
+        "endChar": 52
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c573bf69_4314c7a7",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "Done, I think; do you know if just calling it is enough? It seems like this is done for other validate functions.",
       "parentUuid": "c573bf69_4314c7a7",
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eedae0f1_df6f3df7",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "yep",
+      "parentUuid": "5ece3967_fa340039",
       "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +162,30 @@
       "side": 1,
       "message": "That makes sense. Later when users are updating configs to change to location_filters, they\u0027ll be required to remove existing location_regexp at the same time.",
       "parentUuid": "0fb6b691_e7e7500d",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 34
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab6bf11_166eeff8",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "please see my suggestion in the other comment about not exposing location filters in this CL.",
+      "parentUuid": "1c65fdf9_38e734e2",
       "range": {
         "startLine": 416,
         "startChar": 0,
@@ -214,6 +280,30 @@
       "side": 1,
       "message": "Right, internally CV doesn\u0027t use scheme in hosts.\n\nHowever, location_regexp values do use scheme. (And in real configs, location_regexp always starts with https:// in cases where host is matched).\n\nProto doc: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/cq.proto;l\u003d537\nExample config: https://source.corp.google.com/chromeos_internal/infra/config/generated/commit-queue.cfg;l\u003d7016?q\u003dlocation_regexp%20f:commit-queue.cfg\n\nSo I think the question is, should gerrit_host_regexp in LocationFilter include schema or not? Up until now, I\u0027ve been assuming it will because that\u0027s how location_regexp is.",
       "parentUuid": "bb6b4ea1_9fe0edc3",
+      "range": {
+        "startLine": 529,
+        "startChar": 30,
+        "endLine": 529,
+        "endChar": 39
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad518d13_35943def",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:18:46Z",
+      "side": 1,
+      "message": "No, it should not and there\u0027s no point adding the scheme because it\u0027s anyway gonna be `https://`. Sure this is how location_regexp works because in CV we manually add the https scheme when constructing the location[1]\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/requirement/requirement.go;l\u003d186;drc\u003d72c6ebc6f8fe3b51b2b6227644ca317419c7b97e",
+      "parentUuid": "ee52812b_a60c1e86",
       "range": {
         "startLine": 529,
         "startChar": 30,
