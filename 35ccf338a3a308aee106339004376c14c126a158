@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa895ce5_0880aec4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T20:40:37Z",
+      "side": 1,
+      "message": "Ah, TIL\n\nFor prosperity, I read https://www.whitehatsec.com/glossary/content/format-string-attack",
+      "range": {
+        "startLine": 11,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "35ccf338a3a308aee106339004376c14c126a158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
