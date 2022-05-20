@@ -16,6 +16,24 @@
       "message": "There is no point in this. We deleted the project. I should still remove the code base though. context: b/189864019",
       "revId": "961603977c00ccaf49bf84a8f3241f8884b2e9bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2134dc8_c4400b27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-05-20T17:54:59Z",
+      "side": 1,
+      "message": "Damn. Didn\u0027t read the commit message 😞. Will check and see where the references are and remove them. Thanks",
+      "parentUuid": "461d8fba_147fcb8f",
+      "revId": "961603977c00ccaf49bf84a8f3241f8884b2e9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
