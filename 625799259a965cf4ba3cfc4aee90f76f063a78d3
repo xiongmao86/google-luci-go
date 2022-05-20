@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2bfa3a_26e8a00f",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-05-20T04:59:28Z",
+      "side": 1,
+      "message": "Nit: there\u0027s an extraneous space here.",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 15
+      },
+      "revId": "625799259a965cf4ba3cfc4aee90f76f063a78d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b298b517_780b063f",
+        "filename": "resultdb/internal/services/recorder/batch_create_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-05-20T04:59:28Z",
+      "side": 1,
+      "message": "Not sure why this is double-indented?  So long as gofmt is happy I\u0027m happy…",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 3
+      },
+      "revId": "625799259a965cf4ba3cfc4aee90f76f063a78d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
