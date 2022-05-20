@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e042dd01_c1350b4e",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-20T18:49:20Z",
+      "side": 1,
+      "message": "Update: creating an empty string in the memory space is not the most important reason here. I think overall, it\u0027s considered as best practice for the code to differentiate kwarg is not provided from kwarg is an empty string. Even though right now, they will both yield the same result. But it\u0027s also possible, in a imaginary scenario, empty string means matches things. Therefore, I think it\u0027s overall better to use None over empty object(like \"\") in programing language like python.",
+      "parentUuid": "33bbcfd2_f9c0d19e",
+      "range": {
+        "startLine": 195,
+        "startChar": 29,
+        "endLine": 195,
+        "endChar": 31
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efde3df7_da19da42",
         "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
         "patchSetId": 11
