@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c870880_fbcfb1c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-20T21:26:32Z",
+      "side": 1,
+      "message": "Added the test back to main_test.go",
+      "parentUuid": "4f324448_539b50fe",
+      "revId": "52e4ceb0bdfd8d7b8383737112814d0faaeef56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79123f9c_421901b2",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-05-20T21:08:34Z",
       "side": 1,
       "message": "nit: remove this comment.",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 66
+      },
+      "revId": "52e4ceb0bdfd8d7b8383737112814d0faaeef56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c5605d_840581b5",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-20T21:26:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79123f9c_421901b2",
       "range": {
         "startLine": 56,
         "startChar": 18,
