@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f324448_539b50fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-20T21:14:19Z",
+      "side": 1,
+      "message": "Actually, Moving `prependPath` to somewhere and keeping the unit tests are better. Maybe into a util.go file? My main concern is that it removes the unite tests. And testing the path env vars are sorted is important. If in future, we accidentally change that flow, we can\u0027t find it out util in prod/canary.",
+      "revId": "52e4ceb0bdfd8d7b8383737112814d0faaeef56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79123f9c_421901b2",
