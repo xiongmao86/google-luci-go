@@ -16,6 +16,24 @@
       "message": "lgtm.\n\nCan we prevent this dependency from being re-added somehow?",
       "revId": "84ed593e0a7cfc0f13d49897866ce3847e1646fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e0fad58_75884524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-20T23:11:54Z",
+      "side": 1,
+      "message": "Dunno, maybe with a separate presubmit python script. I think it is an overkill.",
+      "parentUuid": "43cdce58_30497798",
+      "revId": "84ed593e0a7cfc0f13d49897866ce3847e1646fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
