@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d99b9de_7e9ddf90",
+        "filename": "milo/frontend/resultui/src/components/test_variants_table/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-20T04:53:33Z",
+      "side": 1,
+      "message": "Will this be shown to the end users? Will/Should they care about \"Partition time\"?",
+      "revId": "77863a0db3049a2b8a84b7d2a6a3e79bdf684bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
