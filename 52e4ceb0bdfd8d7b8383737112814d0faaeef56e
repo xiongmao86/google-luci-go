@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79123f9c_421901b2",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-20T21:08:34Z",
+      "side": 1,
+      "message": "nit: remove this comment.",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 66
+      },
+      "revId": "52e4ceb0bdfd8d7b8383737112814d0faaeef56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
