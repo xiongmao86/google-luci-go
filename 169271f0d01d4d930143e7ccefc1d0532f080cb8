@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ca7845_53b5dda1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-20T02:13:01Z",
+      "side": 1,
+      "message": "This is the last code that uses go111 in luci-go. After this is gone, we\u0027ll have 3 services in luci-go that use go116 in hacked mode: LUCI Scheduler, GCE Provider, Logdog coordinator.",
+      "revId": "169271f0d01d4d930143e7ccefc1d0532f080cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
