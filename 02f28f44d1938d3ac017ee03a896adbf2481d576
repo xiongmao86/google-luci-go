@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "133361fb_29b341ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T22:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31818027_53bb8f04",
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33bbcfd2_f9c0d19e",
@@ -67,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1652234e_1917214f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T22:23:39Z",
+      "side": 1,
+      "message": "Just below here, on lines 217 - 231, we validate that the values are all strings. If the default values are changed to None, then I would change the below, e.g. from `gerrit_host_regexp` to `gerrit_change_regexp or \"\"`.\n\nI think I would actually would like the case of kwarg not provided to be the same as empty string, i.e. match anything. Empty string is not a valid regex to specify, and if \"\" were specified it would be the same as not specifying anything.\n\nNone is useful in Python, but in this case, I think empty string still seems reasonable to me.",
+      "parentUuid": "e042dd01_c1350b4e",
+      "range": {
+        "startLine": 195,
+        "startChar": 29,
+        "endLine": 195,
+        "endChar": 31
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efde3df7_da19da42",
         "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
         "patchSetId": 11
@@ -78,6 +120,30 @@
       "writtenOn": "2022-05-20T18:18:46Z",
       "side": 1,
       "message": "nit: Del. This is stale now.",
+      "range": {
+        "startLine": 202,
+        "startChar": 42,
+        "endLine": 203,
+        "endChar": 78
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64ea182_6cb60d69",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T22:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efde3df7_da19da42",
       "range": {
         "startLine": 202,
         "startChar": 42,
@@ -101,6 +167,24 @@
       "writtenOn": "2022-05-20T18:18:46Z",
       "side": 1,
       "message": "Thinking about it a bit more. I think it\u0027s a bit premature to expose this in the api. I would probably wait until we have the comparison done. After that, we could expose this and make the code only accept one of regexp and filters. If users define both, fail the generation logic and ask user to migrate their starlark code.",
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c11d364_9ba380f7",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T22:23:39Z",
+      "side": 1,
+      "message": "Sounds OK. This also means we change the test example to not use location_filters directly yet.",
+      "parentUuid": "531c1b28_79cde691",
       "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -130,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74a4b080_08b93560",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T22:23:39Z",
+      "side": 1,
+      "message": "What we\u0027re trying to do here is capture the scenario in which the incoming location_regexp is matching project but not host. If someone specified host and project but not path, e.g. \"https://example.com/my/repo/[+].+\", then this pattern would match.\n\nNote that I didn\u0027t see any examples of this in real configs but it\u0027s a conceivable possibility.",
+      "parentUuid": "2e4001be_c9668be6",
+      "range": {
+        "startLine": 542,
+        "startChar": 14,
+        "endLine": 542,
+        "endChar": 51
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "170b5af9_d9e5bdab",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
         "patchSetId": 11
@@ -141,6 +249,24 @@
       "writtenOn": "2022-05-20T18:18:46Z",
       "side": 1,
       "message": "better to include the location_regexp that fails to convert for easier debugging.",
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aaad173_248c4488",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T22:23:39Z",
+      "side": 1,
+      "message": "Done, thanks",
+      "parentUuid": "170b5af9_d9e5bdab",
       "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -168,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa285488_b3659e97",
+        "filename": "lucicfg/testdata/cq/location_filter_generation.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T22:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80182bba_bb7be30d",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 74
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "023d0d35_91815a99",
@@ -185,6 +335,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2a8246_ad7254b0",
+        "filename": "lucicfg/testdata/cq/location_filter_generation.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T22:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "023d0d35_91815a99",
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec178b29_d5cbe102",
@@ -198,6 +366,24 @@
       "writtenOn": "2022-05-20T18:18:46Z",
       "side": 1,
       "message": "nit:Del",
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e529ca81_e37cf11f",
+        "filename": "lucicfg/testdata/cq/location_filter_generation.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T22:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec178b29_d5cbe102",
       "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +411,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac60bc59_379a3145",
+        "filename": "lucicfg/testdata/cq/location_filter_generation.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T22:23:39Z",
+      "side": 1,
+      "message": "Agreed, done.",
+      "parentUuid": "2453565a_f4e38daa",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 84
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f838d18e_e52dc3c6",
@@ -238,6 +448,30 @@
       "writtenOn": "2022-05-20T18:18:46Z",
       "side": 1,
       "message": "I don\u0027t think we should include the slash? the file path to be matched won\u0027t start with slash.",
+      "range": {
+        "startLine": 79,
+        "startChar": 26,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af1e4c81_0b7d7dfa",
+        "filename": "lucicfg/testdata/cq/location_filter_generation.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T22:23:39Z",
+      "side": 1,
+      "message": "Thanks, this is an important point and I wasn\u0027t sure.\n\nI looked at https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#file-id to see whether Gerrit generally used starting slash in file paths... It includes the special files /COMMIT_MSG etc.\n\nBut now I see from Tricium code that Gerrit uses relative paths from repo root, except in the case of special \"magic paths\".\n\nThis is another area where I think I need to specify this in the cq.proto doc.",
+      "parentUuid": "f838d18e_e52dc3c6",
       "range": {
         "startLine": 79,
         "startChar": 26,

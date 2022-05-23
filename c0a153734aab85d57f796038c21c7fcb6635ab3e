@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a360e53c_8e738571",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T22:23:39Z",
+      "side": 1,
+      "message": "Ready for review again!\n\nNote, along with this I should make a change in LUCI to:\n\n (1) update doc to specify host has no scheme and path has no starting slash\n (2) also (maybe separately later) we could change the optimization in CV implementation to also skip matching if the value is exactly \".*\".\n \n I included the cq.proto doc changes in this CL since it\u0027s related.",
+      "revId": "c0a153734aab85d57f796038c21c7fcb6635ab3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

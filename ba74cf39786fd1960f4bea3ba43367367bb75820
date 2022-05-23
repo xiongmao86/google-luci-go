@@ -314,6 +314,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00d5669_f38c5d2c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T22:23:39Z",
+      "side": 1,
+      "message": "OK. Then:\n\n(1) we still need to match https here because we\u0027re looking for this pattern in the location_regexp.\n(2) I should update the cq.proto doc for LocationFilter to explicitly specify that host regexp doesn\u0027t contain scheme, https:// is always assumed.",
+      "parentUuid": "ad518d13_35943def",
+      "range": {
+        "startLine": 529,
+        "startChar": 30,
+        "endLine": 529,
+        "endChar": 39
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab4cd5f1_7011accf",
