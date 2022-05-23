@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3084f2b_9e17e4af",
+        "filename": "cv/internal/tryjob/execute/reuse_common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-05-23T18:15:38Z",
+      "side": 1,
+      "message": "This assumption may change. I was thinking that new-patchset-run is only allowed if listed explicitly.\n\nit\u0027s okay to leave as-is since this is a refactor.",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 64
+      },
+      "revId": "1cf366e86cec86e2f98683433f24dce28f224744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
