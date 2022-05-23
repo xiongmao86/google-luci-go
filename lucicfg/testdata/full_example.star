@@ -568,6 +568,16 @@ lucicfg.emit(
 #         name: "another-project/analyzer/format checker"
 #         location_regexp: ".+\\.py"
 #         location_regexp: ".+\\.go"
+#         location_filters {
+#           gerrit_host_regexp: ".*"
+#           gerrit_project_regexp: ".*"
+#           path_regexp: ".+\\.py"
+#         }
+#         location_filters {
+#           gerrit_host_regexp: ".*"
+#           gerrit_project_regexp: ".*"
+#           path_regexp: ".+\\.go"
+#         }
 #         owner_whitelist_group: "project-contributor"
 #         mode_allowlist: "ANALYZER_RUN"
 #         mode_allowlist: "FULL_RUN"
@@ -598,6 +608,17 @@ lucicfg.emit(
 #         cancel_stale: NO
 #         location_regexp: ".*"
 #         location_regexp_exclude: "https://example.com/repo/[+]/all/one.txt"
+#         location_filters {
+#           gerrit_host_regexp: ".*"
+#           gerrit_project_regexp: ".*"
+#           path_regexp: ".*"
+#         }
+#         location_filters {
+#           gerrit_host_regexp: "https://example.com"
+#           gerrit_project_regexp: "repo"
+#           path_regexp: "all/one.txt"
+#           exclude: true
+#         }
 #         mode_allowlist: "DRY_RUN"
 #         mode_allowlist: "QUICK_DRY_RUN"
 #       }
@@ -606,6 +627,17 @@ lucicfg.emit(
 #         experiment_percentage: 50
 #         location_regexp: ".*"
 #         location_regexp_exclude: "https://example.com/repo/[+]/all/two.txt"
+#         location_filters {
+#           gerrit_host_regexp: ".*"
+#           gerrit_project_regexp: ".*"
+#           path_regexp: ".*"
+#         }
+#         location_filters {
+#           gerrit_host_regexp: "https://example.com"
+#           gerrit_project_regexp: "repo"
+#           path_regexp: "all/two.txt"
+#           exclude: true
+#         }
 #       }
 #       builders {
 #         name: "infra/try/main cq builder"

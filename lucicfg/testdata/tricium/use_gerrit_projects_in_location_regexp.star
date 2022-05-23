@@ -72,6 +72,16 @@ luci.cq_group(
 #         name: "infra/analyzer/go-linter"
 #         location_regexp: "https://example-review.googlesource.com/proj/repo1/[+]/.+\\.go"
 #         location_regexp: "https://example-internal-review.googlesource.com/proj/repo2/[+]/.+\\.go"
+#         location_filters {
+#           gerrit_host_regexp: "https://example-review.googlesource.com"
+#           gerrit_project_regexp: "proj/repo1"
+#           path_regexp: ".+\\.go"
+#         }
+#         location_filters {
+#           gerrit_host_regexp: "https://example-internal-review.googlesource.com"
+#           gerrit_project_regexp: "proj/repo2"
+#           path_regexp: ".+\\.go"
+#         }
 #         owner_whitelist_group: "project-contributor"
 #         mode_allowlist: "ANALYZER_RUN"
 #       }
@@ -79,6 +89,16 @@ luci.cq_group(
 #         name: "infra/analyzer/spell-checker"
 #         location_regexp: "https://example-review.googlesource.com/proj/repo1/[+]/.+"
 #         location_regexp: "https://example-internal-review.googlesource.com/proj/repo2/[+]/.+"
+#         location_filters {
+#           gerrit_host_regexp: "https://example-review.googlesource.com"
+#           gerrit_project_regexp: "proj/repo1"
+#           path_regexp: ".+"
+#         }
+#         location_filters {
+#           gerrit_host_regexp: "https://example-internal-review.googlesource.com"
+#           gerrit_project_regexp: "proj/repo2"
+#           path_regexp: ".+"
+#         }
 #         owner_whitelist_group: "project-contributor"
 #         mode_allowlist: "ANALYZER_RUN"
 #       }
