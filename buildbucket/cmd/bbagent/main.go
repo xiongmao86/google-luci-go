@@ -634,7 +634,15 @@ func processExeArgs(input *bbpb.BBAgentArgs, check func(err error)) []string {
 	if len(input.Build.Exe.Cmd) == 0 {
 		// TODO(iannucci): delete me with ExecutablePath.
 		payloadPath, exeCmd = path.Split(input.ExecutablePath)
+	} else {
+		for p, purpose := range input.Build.Infra.Buildbucket.Agent.Purposes {
+			if purpose == bbpb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD {
+				payloadPath = p
+				break
+			}
+		}
 	}
+
 	exeRelPath := filepath.Join(payloadPath, exeCmd)
 	exePath, err := filepath.Abs(exeRelPath)
 	check(errors.Annotate(err, "absoluting exe path %q", exeRelPath).Err())
@@ -642,6 +650,7 @@ func processExeArgs(input *bbpb.BBAgentArgs, check func(err error)) []string {
 		exePath, err = resolveExe(exePath)
 		check(errors.Annotate(err, "resolving %q", exePath).Err())
 	}
+
 	exeArgs = append(exeArgs, exePath)
 	exeArgs = append(exeArgs, input.Build.Exe.Cmd[1:]...)
 
