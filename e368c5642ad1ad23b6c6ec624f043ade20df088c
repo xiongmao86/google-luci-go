@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15950589_290fb901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-23T21:39:00Z",
+      "side": 1,
+      "message": "Quick note, the presubmit failure is not related to the content of the CL; it is:\n\n```\ngo mod tidy\nvpython /b/s/w/ir/cache/builder/infra/go/src/go.chromium.org/luci/scripts/check_go_mod_tidy.py /b/s/w/ir/cache/builder/infra/go/src/go.chromium.org/luci (12.29s) failed\ngo.sum file is stale\nRun \"go mod tidy -compat\u003d1.17\" to update it.\n```\n\nInterestingly I can\u0027t run \"go mod tidy -compat\u003d1.17\" locally right now.",
+      "revId": "e368c5642ad1ad23b6c6ec624f043ade20df088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
