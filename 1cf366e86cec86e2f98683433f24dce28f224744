@@ -22,6 +22,30 @@
       },
       "revId": "1cf366e86cec86e2f98683433f24dce28f224744",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1baba47_bee69cbe",
+        "filename": "cv/internal/tryjob/execute/reuse_common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-23T23:54:17Z",
+      "side": 1,
+      "message": "I think you might be confused this with [1]. In builder configuration, yes, new-patchset-run is only allowed if listed explicitly. But here, the mode_allowlist is for a build to declare what run mode can reuse this build. Which means, if we implements the restriction you suggest, a builder launched by previous new-patchset-run must always set this field in order to be reused by future new-patchset-run. I feel like this is a bit redundant.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/cq.proto;l\u003d637-639;drc\u003dfe5d8778d9067a201fa66350a18ba6752b00bc4b",
+      "parentUuid": "d3084f2b_9e17e4af",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 64
+      },
+      "revId": "1cf366e86cec86e2f98683433f24dce28f224744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
