@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "9efa33f7f3e2af4901e36f588e6072c9209208cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f05251cc_8cea11c3",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-24T19:00:09Z",
+      "side": 1,
+      "message": "Adding this means we expose the ability of specifying EXE_PAYLOAD path to users. I think it\u0027s fine as long as users\u0027 customized exe follow \nluciexe protocal. Even if it doesn\u0027t follow, the bbagent will fail due to the users side error which is also fine.  I just highlight it to make sure we\u0027re aware of it.",
+      "range": {
+        "startLine": 639,
+        "startChar": 22,
+        "endLine": 639,
+        "endChar": 70
+      },
+      "revId": "9efa33f7f3e2af4901e36f588e6072c9209208cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
