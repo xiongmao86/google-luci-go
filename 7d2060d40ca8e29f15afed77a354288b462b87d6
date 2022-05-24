@@ -16,6 +16,24 @@
       "message": "Some more background in crbug.com/1326814 and https://groups.google.com/a/google.com/g/luci-eng/c/p3EaeGW3xIU. Would it be possible to get a review from another owner while Sana is out?",
       "revId": "7d2060d40ca8e29f15afed77a354288b462b87d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ac37fb_607fde68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2022-05-24T18:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35509c31_814595f3",
+      "revId": "7d2060d40ca8e29f15afed77a354288b462b87d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
