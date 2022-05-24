@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "429580d5_874ab065",
+        "filename": "buildbucket/cmd/bbagent/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-24T22:38:43Z",
+      "side": 1,
+      "message": "ah, missed that doc. Just read. lgtm. Having buildbucket to control the version sounds better.",
+      "parentUuid": "9b6b1818_c5a2ee32",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "5797a549b854fd3c43282975d1a751e4f7cc4c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34085e4c_19032a7f",

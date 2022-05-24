@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee272160_8eb4f4c7",
+        "filename": "buildbucket/cmd/bbagent/cas.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-24T22:38:43Z",
+      "side": 1,
+      "message": "nit: inline the err.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 18
+      },
+      "revId": "b374c8663e778393768c4ea7b61c1e6badac68e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
