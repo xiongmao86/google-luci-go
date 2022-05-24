@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ad229a_f4c1fd96",
+        "filename": "cv/internal/run/impl/longops/execute_tryjobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-24T00:44:48Z",
+      "side": 1,
+      "message": "Yes and run manager will load the execution state to read the execution status and failure reason.",
+      "parentUuid": "b6d4c2c8_507f6058",
+      "revId": "e8821684e7a06dc2de3b9bacc95ff59aa7434808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4266fd0c_a9787da9",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-05-24T00:09:23Z",
       "side": 1,
       "message": "return sideEffect(ctx)",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 4
+      },
+      "revId": "e8821684e7a06dc2de3b9bacc95ff59aa7434808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce700bd_919423e8",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-24T00:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4266fd0c_a9787da9",
       "range": {
         "startLine": 117,
         "startChar": 0,
