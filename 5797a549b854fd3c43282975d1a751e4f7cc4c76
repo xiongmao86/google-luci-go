@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "5797a549b854fd3c43282975d1a751e4f7cc4c76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a714abdc_edd27669",
+        "filename": "buildbucket/cmd/bbagent/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-24T18:55:40Z",
+      "side": 1,
+      "message": "Like \"cipd\" client binary, we can assume \"cas\" binary has already been installed before running bbagent (at bot start-up code - https://source.chromium.org/chromium/_/chromium/infra/luci/luci-py/+/13f9dc21ec7e1236e343396de5bec354fd6f4cb2:client/run_isolated.py). Build input won\u0027t explicitly provide cas client. So this function is not needed.\n\nBTW, Agent_PURPOSE_BBAGENT_UTILITY  is for future `nsjail` usage - https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/build.proto",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "5797a549b854fd3c43282975d1a751e4f7cc4c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34085e4c_19032a7f",
+        "filename": "buildbucket/cmd/bbagent/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-24T18:55:40Z",
+      "side": 1,
+      "message": "We also need to populate ResolvedDataRef_CAS. But this field is not well-defined currently, as we don\u0027t know the what\u0027s stats are really necessary (e.g. cache_hits,cache_misses..) As an initial version, populating original casintance, digest, and timing should suffice.",
+      "revId": "5797a549b854fd3c43282975d1a751e4f7cc4c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
