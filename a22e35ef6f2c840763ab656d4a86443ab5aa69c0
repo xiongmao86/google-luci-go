@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b530878_1e514675",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-24T16:33:57Z",
+      "side": 1,
+      "message": "CQ-2 in case Roberto has an opinion.",
+      "revId": "a22e35ef6f2c840763ab656d4a86443ab5aa69c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
