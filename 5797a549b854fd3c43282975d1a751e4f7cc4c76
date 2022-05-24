@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b6b1818_c5a2ee32",
+        "filename": "buildbucket/cmd/bbagent/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-24T22:07:51Z",
+      "side": 1,
+      "message": "Yeah in http://go/bbagent-supports-cas-input we agreed to add cas client as a cipd input, and use Agent_PURPOSE_BBAGENT_UTILITY.",
+      "parentUuid": "a057f16d_252f3e34",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "5797a549b854fd3c43282975d1a751e4f7cc4c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34085e4c_19032a7f",
         "filename": "buildbucket/cmd/bbagent/cas.go",
         "patchSetId": 3
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "Note that the cache hit/miss fields are meant to model the existing swarming fields for CAS - I expect that as more things use CAS in buildbucket, we\u0027ll need this data back on the API. However I think it\u0027s fine to TODO for now, since it\u0027s just going to be used for led for now, and we know where to populate it.",
       "parentUuid": "34085e4c_19032a7f",
+      "revId": "5797a549b854fd3c43282975d1a751e4f7cc4c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56062e21_f14b2b2f",
+        "filename": "buildbucket/cmd/bbagent/cas.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-24T22:07:51Z",
+      "side": 1,
+      "message": "Yeah I didn\u0027t see/think of anything in ResolvedDataRef_CAS that\u0027s immediately useful for the led case. \n\nWill add a TODO.",
+      "parentUuid": "8a611c66_d0c4c2c7",
       "revId": "5797a549b854fd3c43282975d1a751e4f7cc4c76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
