@@ -112,6 +112,7 @@ func InitServer(srv *server.Server, opts Options) error {
 	srv.PRPC.HackFixFieldMasksForJSON = true
 
 	srv.RegisterUnaryServerInterceptor(spanutil.SpannerDefaultsInterceptor(sppb.RequestOptions_PRIORITY_MEDIUM))
+	srv.RegisterUnaryServerInterceptor(internal.IdentityKindCountingInterceptor())
 	return nil
 }
 
