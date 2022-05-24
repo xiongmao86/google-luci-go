@@ -143,7 +143,7 @@ Starlark interpreter. Also this is **advanced stuff**. Its full understanding is
 not required to use `lucicfg` effectively.
 ***
 
-### Modules and packages {#modules_and_packages}
+### Modules and packages {#modules-and-packages}
 
 Each individual Starlark file is called a module. Several modules under the same
 root directory form a package. Modules within a single package can refer to each
@@ -278,7 +278,7 @@ repurposing `lucicfg` for generating non-LUCI conifgs.
 
 ## Common tasks
 
-### Resolving naming ambiguities {#resolving_ambiguities}
+### Resolving naming ambiguities {#resolving-ambiguities}
 
 Builder names are scoped to buckets. For example, it is possible to have the
 following definition:
@@ -325,7 +325,7 @@ name if the resulting reference is non-ambiguous. In the example above, if we
 remove one of the builders, `builder = 'Linux'` reference becomes valid.
 
 
-### Referring to builders in other projects {#external_builders}
+### Referring to builders in other projects {#external-builders}
 
 *** note
 **Experimental.** This feature is not yet supported in all contexts. If you want
@@ -352,7 +352,7 @@ luci.console_view_entry(
 )
 ```
 
-### Defining cron schedules {#schedules_doc}
+### Defining cron schedules {#schedules-doc}
 
 [luci.builder(...)](#luci.builder) and [luci.gitiles_poller(...)](#luci.gitiles_poller) rules have `schedule` field that
 defines how often the builder or poller should run. Schedules are given as
@@ -393,7 +393,7 @@ strings. Supported kinds of schedules (illustrated via examples):
         only on manual requests, not periodically.
 
 
-## Formatting and linting Starlark code {#formatting_linting}
+## Formatting and linting Starlark code {#formatting-linting}
 
 lucicfg uses [buildifier] internally to format and lint Starlark code.
 Buildifier is primarily intended for Bazel BUILD and \*.bzl files, but it works
@@ -449,7 +449,7 @@ docs nor can it be disabled via `buildifier: disable=...`.
 [buildifier warnings list]: https://github.com/bazelbuild/buildtools/blob/master/WARNINGS.md
 
 
-### Examples {#linter_config}
+### Examples {#linter-config}
 
 To apply all default checks when running `lucicfg validate` use:
 
@@ -601,7 +601,7 @@ assigning to a variable.
 * **config_dir**: a directory to place generated configs into, relative to the directory that contains the entry point \*.star file. `..` is allowed. If set via `-config-dir` command line flag, it is relative to the current working directory. Will be created if absent. If `-`, the configs are just printed to stdout in a format useful for debugging. Default is "generated".
 * **tracked_files**: a list of glob patterns that define a subset of files under `config_dir` that are considered generated. Each entry is either `<glob pattern>` (a "positive" glob) or `!<glob pattern>` (a "negative" glob). A file under `config_dir` is considered tracked if its slash-separated path matches any of the positive globs and none of the negative globs. If a pattern starts with `**/`, the rest of it is applied to the base name of the file (not the whole path). If only negative globs are given, single positive `**/*` glob is implied as well. `tracked_files` can be used to limit what files are actually emitted: if this set is not empty, only files that are in this set will be actually written to the disk (and all other files are discarded). This is beneficial when `lucicfg` is used to generate only a subset of config files, e.g. during the migration from handcrafted to generated configs. Knowing the tracked files set is also important when some generated file disappears from `lucicfg` output: it must be deleted from the disk as well. To do this, `lucicfg` needs to know what files are safe to delete. If `tracked_files` is empty (default), `lucicfg` will save all generated files and will never delete any file in this case it is responsibility of the caller to make sure no stale output remains).
 * **fail_on_warnings**: if set to True treat validation warnings as errors. Default is False (i.e. warnings do not cause the validation to fail). If set to True via `lucicfg.config` and you want to override it to False via command line flags use `-fail-on-warnings=false`.
-* **lint_checks**: a list of linter checks to apply in `lucicfg validate`. The first entry defines what group of checks to use as a base and it can be one of `none`, `default` or `all`. The following entries either add checks to the set (`+<name>`) or remove them (`-<name>`). See [Formatting and linting Starlark code](#formatting_linting) for more info. Default is `['none']` for now.
+* **lint_checks**: a list of linter checks to apply in `lucicfg validate`. The first entry defines what group of checks to use as a base and it can be one of `none`, `default` or `all`. The following entries either add checks to the set (`+<name>`) or remove them (`-<name>`). See [Formatting and linting Starlark code](#formatting-linting) for more info. Default is `['none']` for now.
 
 
 
@@ -1515,7 +1515,7 @@ Buildbucket.
 * **swarming_tags**: Deprecated. Used only to enable "vpython:native-python-wrapper" and does not actually propagate to Swarming. A list of tags (`k:v` strings).
 * **expiration_timeout**: how long to wait for a build to be picked up by a matching bot (based on `dimensions`) before canceling the build and marking it as expired. If None, defer the decision to Buildbucket service. Supports the module-scoped default.
 * **wait_for_capacity**: tell swarming to wait for `expiration_timeout` even if it has never seen a bot whose dimensions are a superset of the requested dimensions. This is useful if this builder has bots whose dimensions are mutated dynamically. Supports the module-scoped default.
-* **schedule**: string with a cron schedule that describes when to run this builder. See [Defining cron schedules](#schedules_doc) for the expected format of this field. If None, the builder will not be running periodically.
+* **schedule**: string with a cron schedule that describes when to run this builder. See [Defining cron schedules](#schedules-doc) for the expected format of this field. If None, the builder will not be running periodically.
 * **triggering_policy**: [scheduler.policy(...)](#scheduler.policy) struct with a configuration that defines when and how LUCI Scheduler should launch new builds in response to triggering requests from [luci.gitiles_poller(...)](#luci.gitiles_poller) or from EmitTriggers API. Does not apply to builds started directly through Buildbucket. By default, only one concurrent build is allowed and while it runs, triggering requests accumulate in a queue. Once the build finishes, if the queue is not empty, a new build starts right away, "consuming" all pending requests. See [scheduler.policy(...)](#scheduler.policy) doc for more details. Supports the module-scoped default.
 * **build_numbers**: if True, generate monotonically increasing contiguous numbers for each build, unique within the builder. If None, defer the decision to Buildbucket service. Supports the module-scoped default.
 * **experimental**: if True, by default a new build in this builder will be marked as experimental. This is seen from the executable and it may behave differently (e.g. avoiding any side-effects). If None, defer the decision to Buildbucket service. Supports the module-scoped default.
@@ -1611,7 +1611,7 @@ at once declares a builder and a poller that triggers this builder.
 * **refs**: a list of regular expressions that define the watched set of refs, e.g. `refs/heads/[^/]+` or `refs/branch-heads/\d+\.\d+`. The regular expression should have a literal prefix with at least two slashes present, e.g. `refs/release-\d+/foobar` is *not allowed*, because the literal prefix `refs/release-` contains only one slash. The regexp should not start with `^` or end with `$` as they will be added automatically. Each supplied regexp must match at least one ref in the gitiles output, e.g. specifying `refs/tags/v.+` for a repo that doesn't have tags starting with `v` causes a runtime error. If empty, defaults to `['refs/heads/main']`.
 * **path_regexps**: a list of regexps that define a set of files to watch for changes. `^` and `$` are implied and should not be specified manually. See the explanation above for all details.
 * **path_regexps_exclude**: a list of regexps that define a set of files to *ignore* when watching for changes. `^` and `$` are implied and should not be specified manually. See the explanation above for all details.
-* **schedule**: string with a schedule that describes when to run one iteration of the poller. See [Defining cron schedules](#schedules_doc) for the expected format of this field. Note that it is rare to use custom schedules for pollers. By default, the poller will run each 30 sec.
+* **schedule**: string with a schedule that describes when to run one iteration of the poller. See [Defining cron schedules](#schedules-doc) for the expected format of this field. Note that it is rare to use custom schedules for pollers. By default, the poller will run each 30 sec.
 * **triggers**: builders to trigger whenever the poller detects a new git commit on any ref in the watched ref set.
 
 
@@ -1702,7 +1702,7 @@ Or separately one by one via [luci.list_view_entry(...)](#luci.list_view_entry) 
     )
 
 Note that list views support builders defined in other projects. See
-[Referring to builders in other projects](#external_builders) for more
+[Referring to builders in other projects](#external-builders) for more
 details.
 
 #### Arguments {#luci.list_view-args}
@@ -1748,7 +1748,7 @@ can be omitted in this case:
 
 #### Arguments {#luci.list_view_entry-args}
 
-* **builder**: a builder to add, see [luci.builder(...)](#luci.builder). Can also be a reference to a builder defined in another project. See [Referring to builders in other projects](#external_builders) for more details.
+* **builder**: a builder to add, see [luci.builder(...)](#luci.builder). Can also be a reference to a builder defined in another project. See [Referring to builders in other projects](#external-builders) for more details.
 * **list_view**: a list view to add the builder to. Can be omitted if `list_view_entry` is used inline inside some [luci.list_view(...)](#luci.list_view) declaration.
 
 
@@ -1839,7 +1839,7 @@ Or separately one by one via [luci.console_view_entry(...)](#luci.console_view_e
     )
 
 Note that consoles support builders defined in other projects. See
-[Referring to builders in other projects](#external_builders) for more
+[Referring to builders in other projects](#external-builders) for more
 details.
 
 #### Console headers
@@ -1941,7 +1941,7 @@ the console declaration. In particular useful in functions. For example:
 
 #### Arguments {#luci.console_view_entry-args}
 
-* **builder**: a builder to add, see [luci.builder(...)](#luci.builder). Can also be a reference to a builder defined in another project. See [Referring to builders in other projects](#external_builders) for more details.
+* **builder**: a builder to add, see [luci.builder(...)](#luci.builder). Can also be a reference to a builder defined in another project. See [Referring to builders in other projects](#external-builders) for more details.
 * **short_name**: a shorter name of the builder. The recommendation is to keep this name as short as reasonable, as longer names take up more horizontal space.
 * **category**: a string of the form `term1|term2|...` that describes the hierarchy of the builder columns. Neighboring builders with common ancestors will have their column headers merged. In expanded view, each leaf category or builder under a non-leaf category will have it's own column. The recommendation for maximum density is not to mix subcategories and builders for children of each category.
 * **console_view**: a console view to add the builder to. Can be omitted if `console_view_entry` is used inline inside some [luci.console_view(...)](#luci.console_view) declaration.
@@ -2300,7 +2300,7 @@ See https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cv/#l
 * **allow_submit_with_open_deps**: controls how a CQ full run behaves when the current Gerrit CL has open dependencies (not yet submitted CLs on which *this* CL depends). If set to False (default), the CQ will abort a full run attempt immediately if open dependencies are detected. If set to True, then the CQ will not abort a full run, and upon passing all other verifiers, the CQ will attempt to submit the CL regardless of open dependencies and whether the CQ verified those open dependencies. In turn, if the Gerrit project config allows this, Gerrit will submit all dependent CLs first and then this CL.
 * **allow_owner_if_submittable**: allow CL owner to trigger CQ after getting `Code-Review` and other approvals regardless of `acl.CQ_COMMITTER` or `acl.CQ_DRY_RUNNER` roles. Only `cq.ACTION_*` are allowed here. Default is `cq.ACTION_NONE` which grants no additional permissions. CL owner is user owning a CL, i.e. its first patchset uploader, not to be confused with OWNERS files. **WARNING**: using this option is not recommended if you have sticky `Code-Review` label because this allows a malicious developer to upload a good looking patchset at first, get code review approval, and then upload a bad patchset and CQ it right away.
 * **tree_status_host**: a hostname of the project tree status app (if any). It is used by the CQ to check the tree status before committing a CL. If the tree is closed, then the CQ will wait until it is reopened.
-* **retry_config**: a new [cq.retry_config(...)](#cq.retry_config) struct or one of `cq.RETRY_*` constants that define how CQ should retry failed builds. See [CQ](#cq_doc) for more info. Default is `cq.RETRY_TRANSIENT_FAILURES`.
+* **retry_config**: a new [cq.retry_config(...)](#cq.retry_config) struct or one of `cq.RETRY_*` constants that define how CQ should retry failed builds. See [CQ](#cq-doc) for more info. Default is `cq.RETRY_TRANSIENT_FAILURES`.
 * **cancel_stale_tryjobs**: unused anymore, but kept for backward compatibility.
 * **verifiers**: a list of [luci.cq_tryjob_verifier(...)](#luci.cq_tryjob_verifier) specifying what checks to run on a pending CL. See [luci.cq_tryjob_verifier(...)](#luci.cq_tryjob_verifier) for all details. As a shortcut, each entry can also either be a dict or a string. A dict is an alias for `luci.cq_tryjob_verifier(**entry)` and a string is an alias for `luci.cq_tryjob_verifier(builder = entry)`.
 * **additional_modes**: either a single [cq.run_mode(...)](#cq.run_mode) or a list of [cq.run_mode(...)](#cq.run_mode) defining additional run modes supported by this CQ group apart from standard DRY_RUN and FULL_RUN. If specified, CQ will create the Run with the first mode for which triggering conditions are fulfilled. If there is no such mode, CQ will fallback to standard DRY_RUN or FULL_RUN.
@@ -2521,7 +2521,7 @@ break CQ. This can be done by asking lucicfg to track only Tricium config:
 
 #### Arguments {#luci.cq_tryjob_verifier-args}
 
-* **builder**: a builder to launch when verifying a CL, see [luci.builder(...)](#luci.builder). Can also be a reference to a builder defined in another project. See [Referring to builders in other projects](#external_builders) for more details. Required.
+* **builder**: a builder to launch when verifying a CL, see [luci.builder(...)](#luci.builder). Can also be a reference to a builder defined in another project. See [Referring to builders in other projects](#external-builders) for more details. Required.
 * **cq_group**: a CQ group to add the verifier to. Can be omitted if `cq_tryjob_verifier` is used inline inside some [luci.cq_group(...)](#luci.cq_group) declaration.
 * **result_visibility**: can be used to restrict the visibility of the tryjob results in comments on Gerrit. Valid values are `cq.COMMENT_LEVEL_FULL` and `cq.COMMENT_LEVEL_RESTRICTED` constants. Default is to give full visibility: builder name and full summary markdown are included in the Gerrit comment.
 * **cancel_stale**: Controls whether not yet finished builds previously triggered by CQ will be cancelled as soon as a substantially different patchset is uploaded to a CL. Default is True, meaning CQ will cancel. In LUCI Change Verifier (aka CV, successor of CQ), changing this option will only take effect on newly-created Runs once config propagates to CV. Ongoing Runs will retain the old behavior. (TODO(crbug/1127991): refactor this doc after migration. As of 09/2020, CV implementation is WIP)
@@ -2543,7 +2543,7 @@ break CQ. This can be done by asking lucicfg to track only Tricium config:
 
 ## ACLs
 
-### Roles {#roles_doc}
+### Roles {#roles-doc}
 
 Below is the table with role constants that can be passed as `roles` in
 [acl.entry(...)](#acl.entry).
@@ -3141,7 +3141,7 @@ See [scheduler.policy(...)](#scheduler.policy) for all details.
 
 
 
-## CQ  {#cq_doc}
+## CQ  {#cq-doc}
 
 CQ module exposes structs and enums useful when defining [luci.cq_group(...)](#luci.cq_group)
 entities.
@@ -3246,7 +3246,7 @@ All parameters are integers, with default value of 0. The returned struct
 can be passed as `retry_config` field to [luci.cq_group(...)](#luci.cq_group).
 
 Some commonly used presents are available as `cq.RETRY_*` constants. See
-[CQ](#cq_doc) for more info.
+[CQ](#cq-doc) for more info.
 
 #### Arguments {#cq.retry_config-args}
 
@@ -3338,7 +3338,7 @@ load('//module.star', 'x', y2='y', 'z')    # assigns x, y2, and z
 
 A load statement within a function is a static error.
 
-See also [Modules and packages](#modules_and_packages) for how load(...)
+See also [Modules and packages](#modules-and-packages) for how load(...)
 interacts with [exec(...)](#exec).
 
 #### Arguments {#__load-args}
