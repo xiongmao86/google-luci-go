@@ -80,15 +80,18 @@ export interface QueryTestHistoryStatsRequest {
   readonly pageToken?: string;
 }
 
-export interface QueryTestHistoryStatsResponseGroup {
-  readonly partitionTime: string;
-  readonly variantHash: string;
+export interface TestHistoryStats {
   readonly unexpectedCount?: number;
   readonly unexpectedlySkippedCount?: number;
   readonly flakyCount?: number;
   readonly exoneratedCount?: number;
   readonly expectedCount?: number;
-  readonly avgPassedAvgDuration?: string;
+  readonly passedAvgDuration?: string;
+}
+
+export interface QueryTestHistoryStatsResponseGroup extends TestHistoryStats {
+  readonly partitionTime: string;
+  readonly variantHash: string;
 }
 
 export interface QueryTestHistoryStatsResponse {
