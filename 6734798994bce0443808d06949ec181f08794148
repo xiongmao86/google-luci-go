@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29192f4a_0bfb9c5a",
+        "filename": "grpc/grpcutil/errors.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-25T20:15:14Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 241,
+        "startChar": 56,
+        "endLine": 242,
+        "endChar": 38
+      },
+      "revId": "6734798994bce0443808d06949ec181f08794148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
