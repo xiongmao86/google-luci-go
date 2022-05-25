@@ -104,6 +104,30 @@
       },
       "revId": "43b14f9ee0694bea9848977d581a06176db8826e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa36aa13_7463aacd",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-25T17:25:18Z",
+      "side": 1,
+      "message": "Thanks. Although I wonder, why do you want to set up the queues first and leave them run idle? WDYT about implementing the handlers first?",
+      "parentUuid": "a6876158_630c64c4",
+      "range": {
+        "startLine": 183,
+        "startChar": 13,
+        "endLine": 183,
+        "endChar": 29
+      },
+      "revId": "43b14f9ee0694bea9848977d581a06176db8826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
