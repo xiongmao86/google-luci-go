@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f575535c_8e545605",
+        "filename": "grpc/grpcutil/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-25T19:02:45Z",
+      "side": 1,
+      "message": "I felt `grpcutil.WrapIfTransient(err, codes.DeadlineExceeded)` looked odd. \"Wrap it with DeadlineExceeded if transient?\". I think `grpcutil.WrapIfTransientOr(err, codes.DeadlineExceeded)` reads smoother.",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 22
+      },
+      "revId": "c41086d9fc038e7916d2c43445db56e67b2412f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
