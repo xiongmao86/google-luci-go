@@ -22,6 +22,30 @@
       },
       "revId": "11a84a764d46f9e97e65a0288d29f893e8fafe62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eac9f0c_5cf662ab",
+        "filename": "milo/frontend/resultui/src/libs/queries/th_filter_query.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-25T23:43:17Z",
+      "side": 1,
+      "message": "The hash is encoded in hex string, which is case insensitive.",
+      "parentUuid": "72e131d5_191714f2",
+      "range": {
+        "startLine": 78,
+        "startChar": 70,
+        "endLine": 78,
+        "endChar": 86
+      },
+      "revId": "11a84a764d46f9e97e65a0288d29f893e8fafe62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
