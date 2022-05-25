@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e131d5_191714f2",
+        "filename": "milo/frontend/resultui/src/libs/queries/th_filter_query.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-25T23:20:40Z",
+      "side": 1,
+      "message": "Just want to double check: is the hash really case-insensitive (treating lower case and upper case as the same)? I don\u0027t know the details, but it sounds strange that a hash is case-insensitive.",
+      "range": {
+        "startLine": 78,
+        "startChar": 70,
+        "endLine": 78,
+        "endChar": 86
+      },
+      "revId": "11a84a764d46f9e97e65a0288d29f893e8fafe62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
