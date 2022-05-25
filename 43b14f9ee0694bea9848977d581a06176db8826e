@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94fccb32_d80fbee4",
+        "filename": "buildbucket/appengine/frontend/queue.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-25T01:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad4cc4f_ea443ae7",
+      "revId": "43b14f9ee0694bea9848977d581a06176db8826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "184365d5_0a673728",
@@ -54,6 +72,30 @@
       "writtenOn": "2022-05-25T00:53:29Z",
       "side": 1,
       "message": "RejectionHandler means bb go rejects the task and it\u0027s for the tasks handled by bb py.\n\nThese new tasks are supposed to be handled be go, so you\u0027ll need to add their handlers here, instead of using rejectionHandler",
+      "range": {
+        "startLine": 183,
+        "startChar": 13,
+        "endLine": 183,
+        "endChar": 29
+      },
+      "revId": "43b14f9ee0694bea9848977d581a06176db8826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6876158_630c64c4",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-05-25T01:25:08Z",
+      "side": 1,
+      "message": "I meant the handler isn\u0027t ready.  Changed it to be more accurate.",
+      "parentUuid": "184365d5_0a673728",
       "range": {
         "startLine": 183,
         "startChar": 13,
