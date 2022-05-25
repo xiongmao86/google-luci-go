@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9adbf252_3d777f13",
+        "filename": "lucicfg/starlark/stdlib/internal/strutil.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-25T01:01:28Z",
+      "side": 1,
+      "message": "can you document what happens when other bits are added like:\n  * v1.2\n  * 1.2.3-rc1\n  \n(specifically that it fails).\n\nWdyt about having a kwarg \"num_components\u003d3\" which specifies the target number of components, instead of hard-coding to 3?",
+      "revId": "c9638ebc13c44f0e0a9a52ba3e0f9aa6aaba1303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
