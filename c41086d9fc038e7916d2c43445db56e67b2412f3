@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e2dbf3_27364e3f",
+        "filename": "grpc/grpcutil/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-25T19:46:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e6fe327_b37b97b0",
+      "range": {
+        "startLine": 241,
+        "startChar": 56,
+        "endLine": 241,
+        "endChar": 63
+      },
+      "revId": "c41086d9fc038e7916d2c43445db56e67b2412f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59ac33e3_81b361b0",
@@ -60,6 +84,30 @@
       "writtenOn": "2022-05-25T19:33:54Z",
       "side": 1,
       "message": "shouldn\u0027t it check if the context is still valid in this scope? If it is no longer valid, it should not mark it as a transient?",
+      "range": {
+        "startLine": 356,
+        "startChar": 1,
+        "endLine": 356,
+        "endChar": 63
+      },
+      "revId": "c41086d9fc038e7916d2c43445db56e67b2412f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177da635_99ca2d7c",
+        "filename": "scheduler/appengine/task/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-25T19:46:51Z",
+      "side": 1,
+      "message": "What is \"invalid context\"? A context past its expiration time? It still needs to mark the error as transient, to trigger a retry of entire AbortTask call. In Scheduler transient errors bubble up to Cloud Tasks and outter retries happen in Cloud Tasks. An expired context in one task doesn\u0027t mean we should give up other task attempts.",
+      "parentUuid": "59ac33e3_81b361b0",
       "range": {
         "startLine": 356,
         "startChar": 1,
