@@ -56,8 +56,6 @@ type Client struct {
 	// Once a bundle has this many items, handle the bundle. Since only one
 	// item at a time is added to a bundle, no bundle will exceed this
 	// threshold, so it also serves as a limit.
-	//
-	// The default is bundler.DefaultBundleCountThreshold.
 	BundleCountThreshold int
 
 	initBundlerOnce sync.Once
