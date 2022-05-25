@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae52b62_81dffe83",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-25T23:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d02a36_9a33bf28",
+      "range": {
+        "startLine": 333,
+        "startChar": 17,
+        "endLine": 333,
+        "endChar": 57
+      },
+      "revId": "a2bbc1fdc445cc8fe16bd3743b5a2355380dbc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85cd32ca_3ee92275",
@@ -100,6 +124,30 @@
       "writtenOn": "2022-05-24T23:17:33Z",
       "side": 1,
       "message": "nit: can just replace newManifest.InstallMode with newManifest.ActualInstallMode instead of reapplying the override",
+      "range": {
+        "startLine": 386,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 2
+      },
+      "revId": "a2bbc1fdc445cc8fe16bd3743b5a2355380dbc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "816b2b98_5628400d",
+        "filename": "cipd/client/cipd/deployer/deployer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-25T23:37:27Z",
+      "side": 1,
+      "message": "it\u0027s not even newManifest.InstallMode; just a local installMode variable (can use ActualInstallMode directly as you suggest)",
+      "parentUuid": "4085a1b4_647cde63",
       "range": {
         "startLine": 386,
         "startChar": 1,
