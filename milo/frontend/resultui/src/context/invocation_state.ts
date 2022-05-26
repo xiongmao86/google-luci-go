@@ -17,12 +17,12 @@ import { html } from 'lit-html';
 import { autorun, comparer, computed, observable } from 'mobx';
 import { fromPromise, IPromiseBasedObservable } from 'mobx-utils';
 
-import { TestVariantTableState, VariantGroup } from '../components/test_variants_table/context';
 import { createContextLink } from '../libs/context';
 import { parseTestResultSearchQuery } from '../libs/queries/tr_search_query';
 import { InnerTag, TAG_SOURCE } from '../libs/tag';
 import { unwrapObservable } from '../libs/unwrap_observable';
 import { TestLoader } from '../models/test_loader';
+import { VariantGroup } from '../pages/test_results_tab/test_variants_table';
 import { router } from '../routes';
 import { TestPresentationConfig } from '../services/buildbucket';
 import { createTVCmpFn, createTVPropGetter, Invocation, TestVariant, TestVariantStatus } from '../services/resultdb';
@@ -40,7 +40,7 @@ export class QueryInvocationError extends Error implements InnerTag {
 /**
  * Records state of an invocation.
  */
-export class InvocationState implements TestVariantTableState {
+export class InvocationState {
   // '' means no associated invocation ID.
   // null means uninitialized.
   @observable.ref invocationId: string | null = null;
@@ -100,7 +100,6 @@ export class InvocationState implements TestVariantTableState {
     return this.customSortingKeys || this.defaultSortingKeys;
   }
 
-  readonly enablesGrouping = true;
   @observable.ref private customGroupingKeys?: readonly string[];
   setGroupingKeys(v: readonly string[]): void {
     this.customGroupingKeys = v;
