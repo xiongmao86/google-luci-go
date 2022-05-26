@@ -146,10 +146,40 @@ func shouldCancel(ctx context.Context, cl *changelist.CL, rcl *run.RunCL, cg *pr
 	return time.Time{}, ""
 }
 
-func hasTriggerChanged(old, cur *run.Trigger, clURL string) string {
+// hasTriggerChanged checks whether a trigger is no longer valid for a given CL.
+//
+// A trigger is no longer valid if it is no longer present in the list of
+// triggers found in the CL.
+//
+// This function tries to detect the nature of the change and returns it as a
+// string.
+func hasTriggerChanged(old *run.Trigger, all []*run.Trigger, clURL string) string {
+	var cur *run.Trigger
+
+	// If the old trigger is in NewPatchsetRun mode, only compare against a
+	// NewPatchsetRun mode trigger.
+	// If the old trigger is not in NewPatchsetRun mode, compare it against the
+	// first trigger that is not NewPatchsetRun mode.
+	switch old.GetMode() {
+	case string(run.NewPatchsetRun):
+		for _, t := range all {
+			if t.GetMode() == old.GetMode() {
+				cur = t
+				break
+			}
+		}
+	default:
+		for _, t := range all {
+			if t.GetMode() != string(run.NewPatchsetRun) {
+				cur = t
+				break
+			}
+		}
+	}
+
 	switch {
 	case cur == nil:
-		return fmt.Sprintf("the trigger on %s has been removed", clURL)
+		return fmt.Sprintf("the %s trigger on %s has been removed", old.GetMode(), clURL)
 	case old.GetMode() != cur.GetMode():
 		return fmt.Sprintf("the triggering vote on %s has requested a different run mode: %s", clURL, cur.GetMode())
 	case !old.GetTime().AsTime().Equal(cur.GetTime().AsTime()):
