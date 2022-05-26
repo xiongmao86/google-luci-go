@@ -16,6 +16,167 @@
       "message": "Ok, I think this is in better shape now, PTAL",
       "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "913d7223_49532502",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-26T20:36:05Z",
+      "side": 1,
+      "message": "strictly speaking this is impossible, since we nuke .cipd after exports?",
+      "range": {
+        "startLine": 1911,
+        "startChar": 2,
+        "endLine": 1917,
+        "endChar": 4
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b92b245_8de19a5a",
+        "filename": "cipd/client/cipd/deployer/deployer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-26T20:36:05Z",
+      "side": 1,
+      "message": "This can just be d.InstallMode.\n\nd.InstallMode is populated by PickInstallMode, it is already resolved and can\u0027t be \"\", ResolveDefaultInstallMode will do nothing.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 1
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67256f59_4661a1b6",
+        "filename": "cipd/client/cipd/deployer/deployer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-26T20:36:05Z",
+      "side": 1,
+      "message": "Same here if you follow my suggestion below, it can just be d.ActualInstallMode.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 1
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d6a818_8c49bc74",
+        "filename": "cipd/client/cipd/deployer/deployer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-26T20:36:05Z",
+      "side": 1,
+      "message": "I think this will be incorrect when checking packages installed prior to this release. They will have ActualInstallMode \u003d\u003d \"\", and PickInstallMode will pick a platform default. If a package had `copy` install mode on Linux, we end up with manifest.InstallMode \u003d\u003d \"copy\" and manifest.ActualInstallMode \u003d\u003d \"symlink\" which is incorrect.\n\nI think instead of using PickInstallMode, we should use something like:\n\n  if manifest.ActualInstallMode \u003d\u003d \"\" {\n    out.ActualInstallMode \u003d out.InstallMode\n  } else {\n    out.ActualInstallMode, err \u003d pkg.ValidateInstallMode(manifest.ActualInstallMode)\n    ...\n  }",
+      "range": {
+        "startLine": 523,
+        "startChar": 2,
+        "endLine": 526,
+        "endChar": 3
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f1798c_4bb0a440",
+        "filename": "cipd/client/cipd/pkg/installmode.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-26T20:36:05Z",
+      "side": 1,
+      "message": "I don\u0027t think this function will be needed after you apply suggestions I left in deployer.go. Even if you prefer to keep it, knownValid can be removed. The only caller that checks it is PickInstallMode, and knownValid\u003d\u003dtrue just \"optimizes\" a call to ValidateInstallMode, which is trivial. Remove the bool and let PickInstallMode call ValidateInstallMode all the time.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 1
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68db1d0d_16770445",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-26T20:36:05Z",
+      "side": 1,
+      "message": "nit: Upper case in logging",
+      "range": {
+        "startLine": 1724,
+        "startChar": 24,
+        "endLine": 1724,
+        "endChar": 25
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de846e02_2f521474",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-26T20:36:05Z",
+      "side": 1,
+      "message": "I don\u0027t think we should be ignoring this error, since if it happens, the export directory will have some unexpected crap in it. \n\nBetter to make these calls outside of defer, before c.done(...).",
+      "range": {
+        "startLine": 1726,
+        "startChar": 6,
+        "endLine": 1726,
+        "endChar": 63
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
