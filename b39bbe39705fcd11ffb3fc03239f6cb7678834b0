@@ -228,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c516f46b_22910801",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-26T23:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68db1d0d_16770445",
+      "range": {
+        "startLine": 1724,
+        "startChar": 24,
+        "endLine": 1724,
+        "endChar": 25
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de846e02_2f521474",
@@ -241,6 +265,30 @@
       "writtenOn": "2022-05-26T20:36:05Z",
       "side": 1,
       "message": "I don\u0027t think we should be ignoring this error, since if it happens, the export directory will have some unexpected crap in it. \n\nBetter to make these calls outside of defer, before c.done(...).",
+      "range": {
+        "startLine": 1726,
+        "startChar": 6,
+        "endLine": 1726,
+        "endChar": 63
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d768de9_f9e8c459",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-26T23:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de846e02_2f521474",
       "range": {
         "startLine": 1726,
         "startChar": 6,
