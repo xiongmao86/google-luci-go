@@ -63,15 +63,29 @@ func ValidateInstallMode(mode InstallMode) error {
 	return fmt.Errorf("invalid install mode %q", mode)
 }
 
+// ResolveDefaultInstallMode will return the default install mode for the
+// platform (copy on windows, symlink if `im` is "" otherwise), or
+// return `im` if it already has a value.
+//
+// Returns `knownValid==true` if `resolved` is already validated.
+func ResolveDefaultInstallMode(im InstallMode) (resolved InstallMode, knownValid bool) {
+	switch {
+	case runtime.GOOS == "windows":
+		return InstallModeCopy, true // Windows supports only 'copy' mode
+	case im == "":
+		return InstallModeSymlink, true // default on other platforms
+	}
+	return im, false
+}
+
 // PickInstallMode validates the install mode and picks the correct default
 // for the platform if no install mode is given.
 func PickInstallMode(im InstallMode) (InstallMode, error) {
-	switch {
-	case runtime.GOOS == "windows":
-		return InstallModeCopy, nil // Windows supports only 'copy' mode
-	case im == "":
-		return InstallModeSymlink, nil // default on other platforms
+	im, knownValid := ResolveDefaultInstallMode(im)
+	if knownValid {
+		return im, nil
 	}
+
 	if err := ValidateInstallMode(im); err != nil {
 		return "", err
 	}
