@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee352a4f_f5bf8481",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-26T01:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85cd32ca_3ee92275",
+      "range": {
+        "startLine": 1896,
+        "startChar": 0,
+        "endLine": 1905,
+        "endChar": 4
+      },
+      "revId": "a2bbc1fdc445cc8fe16bd3743b5a2355380dbc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2d0fd23_0f504f9b",
@@ -101,6 +125,30 @@
       "writtenOn": "2022-05-24T23:17:33Z",
       "side": 1,
       "message": "why not just d.InstallMode? This \u0027panic\u0027 bothers me. I think its presence (also comment \"validated install mode\" on the field) implies d.InstallMode has already been \"picked\" and validated. If not, this method should not panic.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 10
+      },
+      "revId": "a2bbc1fdc445cc8fe16bd3743b5a2355380dbc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebcaf8b8_493e966f",
+        "filename": "cipd/client/cipd/deployer/deployer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-26T01:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2d0fd23_0f504f9b",
       "range": {
         "startLine": 117,
         "startChar": 0,
@@ -181,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db64e8d8_2607abe6",
+        "filename": "cipd/client/cipd/deployer/deployer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-26T01:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31746d4e_112d2632",
+      "range": {
+        "startLine": 525,
+        "startChar": 2,
+        "endLine": 525,
+        "endChar": 40
+      },
+      "revId": "a2bbc1fdc445cc8fe16bd3743b5a2355380dbc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15f4d65e_f67d4311",
@@ -194,6 +266,30 @@
       "writtenOn": "2022-05-24T23:17:33Z",
       "side": 1,
       "message": "nit: indicate it is present only in deployed manifests",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "a2bbc1fdc445cc8fe16bd3743b5a2355380dbc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "accabfbf_c133c6a5",
+        "filename": "cipd/client/cipd/pkg/manifest.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-26T01:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15f4d65e_f67d4311",
       "range": {
         "startLine": 41,
         "startChar": 1,
