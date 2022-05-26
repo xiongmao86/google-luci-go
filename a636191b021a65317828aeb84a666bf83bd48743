@@ -72,6 +72,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "125b3e59_561ffa8c",
+        "filename": "milo/frontend/resultui/src/models/test_history_stats_loader.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-26T04:02:52Z",
+      "side": 1,
+      "message": "I am not sure I understand the usage of a generator. Seems like this can be a function that accepts a target index and then loads data until that target index.\n\nI think moving it to a normal function would make much easier to reason about given that we always only return null.\n\nWe also do not seem to handle errors in this method, which might be harder to reason about if it is a generator.",
+      "revId": "a636191b021a65317828aeb84a666bf83bd48743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e32a202_7e42ac88",
         "filename": "milo/frontend/resultui/src/models/test_history_stats_loader.ts",
         "patchSetId": 2
@@ -89,6 +106,23 @@
         "endLine": 70,
         "endChar": 54
       },
+      "revId": "a636191b021a65317828aeb84a666bf83bd48743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bd31c3_1535860b",
+        "filename": "milo/frontend/resultui/src/models/test_history_stats_loader.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-26T04:02:52Z",
+      "side": 1,
+      "message": "nit: should this be an `if`?",
       "revId": "a636191b021a65317828aeb84a666bf83bd48743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
