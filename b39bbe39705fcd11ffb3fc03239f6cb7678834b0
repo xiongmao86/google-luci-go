@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d9fbbe_50eb047e",
+        "filename": "cipd/client/cipd/deployer/deployer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-26T23:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b92b245_8de19a5a",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 1
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67256f59_4661a1b6",
@@ -101,6 +125,30 @@
       "writtenOn": "2022-05-26T20:36:05Z",
       "side": 1,
       "message": "Same here if you follow my suggestion below, it can just be d.ActualInstallMode.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 1
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd284707_2bba8590",
+        "filename": "cipd/client/cipd/deployer/deployer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-26T23:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67256f59_4661a1b6",
       "range": {
         "startLine": 121,
         "startChar": 0,
