@@ -68,7 +68,9 @@ func TestCancel(t *testing.T) {
 			gf.Updated(clock.Now(ctx).Add(-1*time.Minute)),
 			gf.Reviewer(gf.U(fmt.Sprintf("user-%d", reviewerID))),
 		)
-		So(trigger.Find(ci, &cfgpb.ConfigGroup{}).GerritAccountId, ShouldEqual, 100)
+		triggers := trigger.Find(ci, &cfgpb.ConfigGroup{})
+		So(triggers, ShouldHaveLength, 1)
+		So(triggers[0].GerritAccountId, ShouldEqual, 100)
 		cl := &changelist.CL{
 			ID:         99999,
 			ExternalID: changelist.MustGobID(gHost, int64(changeNum)),
@@ -115,7 +117,8 @@ func TestCancel(t *testing.T) {
 		findTrigger := func(resultCI *gerritpb.ChangeInfo) *run.Trigger {
 			for _, cg := range input.ConfigGroups {
 				if t := trigger.Find(resultCI, cg.Content); t != nil {
-					return t
+					// If there's multiple triggers, ignore the first one.
+					return t[len(t)-1]
 				}
 			}
 			return nil
