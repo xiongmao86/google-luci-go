@@ -129,6 +129,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3df89759_c6391698",
+        "filename": "milo/frontend/resultui/src/pages/test_history_page/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-26T04:15:02Z",
+      "side": 1,
+      "message": "nit: add a comment explaining the [0][0] index.",
+      "revId": "a636191b021a65317828aeb84a666bf83bd48743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2104c310_5a8771b9",
         "filename": "milo/frontend/resultui/src/pages/test_history_page/status_graph.ts",
         "patchSetId": 2
