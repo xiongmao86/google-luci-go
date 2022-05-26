@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53bca592_925a1a99",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-26T23:55:05Z",
+      "side": 1,
+      "message": "it\u0027s now possible (due to $OverrideInstallMode)",
+      "parentUuid": "913d7223_49532502",
+      "range": {
+        "startLine": 1911,
+        "startChar": 2,
+        "endLine": 1917,
+        "endChar": 4
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b92b245_8de19a5a",
@@ -110,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f814ac76_eb91b85e",
+        "filename": "cipd/client/cipd/deployer/deployer.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-26T23:55:05Z",
+      "side": 1,
+      "message": "Yep, you\u0027re totally right. Fixed and nuked the extra useless methods + implied refactor.",
+      "parentUuid": "03d6a818_8c49bc74",
+      "range": {
+        "startLine": 523,
+        "startChar": 2,
+        "endLine": 526,
+        "endChar": 3
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33f1798c_4bb0a440",
@@ -123,6 +171,30 @@
       "writtenOn": "2022-05-26T20:36:05Z",
       "side": 1,
       "message": "I don\u0027t think this function will be needed after you apply suggestions I left in deployer.go. Even if you prefer to keep it, knownValid can be removed. The only caller that checks it is PickInstallMode, and knownValid\u003d\u003dtrue just \"optimizes\" a call to ValidateInstallMode, which is trivial. Remove the bool and let PickInstallMode call ValidateInstallMode all the time.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 1
+      },
+      "revId": "b39bbe39705fcd11ffb3fc03239f6cb7678834b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11a0da9_85d3cef1",
+        "filename": "cipd/client/cipd/pkg/installmode.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-26T23:55:05Z",
+      "side": 1,
+      "message": "Yep, its gone.",
+      "parentUuid": "33f1798c_4bb0a440",
       "range": {
         "startLine": 66,
         "startChar": 0,
