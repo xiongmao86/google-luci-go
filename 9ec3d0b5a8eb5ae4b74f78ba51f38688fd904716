@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50bebfbb_4787ecad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-27T06:49:02Z",
+      "side": 1,
+      "message": "Do you have a demo link of both pages after the split?",
+      "revId": "9ec3d0b5a8eb5ae4b74f78ba51f38688fd904716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d55675_8cfb75db",
+        "filename": "milo/frontend/resultui/src/components/column_header.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-27T06:49:02Z",
+      "side": 1,
+      "message": "I think it would be great to track a renamed from tvt_column_header to this file (I think a lot of contents are the same). It would help with the file\u0027s Git history and the review as well.",
+      "revId": "9ec3d0b5a8eb5ae4b74f78ba51f38688fd904716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2cd623_54aaca30",
+        "filename": "milo/frontend/resultui/src/components/column_header.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-27T06:49:02Z",
+      "side": 1,
+      "message": "So you want to add some tests here? I see that tvt_column_header has some tests",
+      "revId": "9ec3d0b5a8eb5ae4b74f78ba51f38688fd904716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
