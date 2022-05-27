@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6ee235_0d608fe6",
+        "filename": "milo/frontend/resultui/src/models/test_history_stats_loader.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-27T02:46:24Z",
+      "side": 1,
+      "message": "added the explanation to the class documentation.",
+      "parentUuid": "0718df62_1cee8437",
+      "range": {
+        "startLine": 24,
+        "startChar": 36,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "revId": "a636191b021a65317828aeb84a666bf83bd48743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "578a17f4_4fc5fec0",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-26T00:18:53Z",
       "side": 1,
       "message": "Should it be this.worker?",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "a636191b021a65317828aeb84a666bf83bd48743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a2da6b_f4a3855c",
+        "filename": "milo/frontend/resultui/src/models/test_history_stats_loader.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-27T02:46:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "578a17f4_4fc5fec0",
       "range": {
         "startLine": 34,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe047f0_acfc0c8b",
+        "filename": "milo/frontend/resultui/src/models/test_history_stats_loader.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-27T02:46:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d45d3e4_f8948546",
+      "range": {
+        "startLine": 35,
+        "startChar": 46,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "a636191b021a65317828aeb84a666bf83bd48743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "125b3e59_561ffa8c",
@@ -83,6 +155,24 @@
       "writtenOn": "2022-05-26T04:02:52Z",
       "side": 1,
       "message": "I am not sure I understand the usage of a generator. Seems like this can be a function that accepts a target index and then loads data until that target index.\n\nI think moving it to a normal function would make much easier to reason about given that we always only return null.\n\nWe also do not seem to handle errors in this method, which might be harder to reason about if it is a generator.",
+      "revId": "a636191b021a65317828aeb84a666bf83bd48743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fff482c_accac1c0",
+        "filename": "milo/frontend/resultui/src/models/test_history_stats_loader.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-27T02:46:24Z",
+      "side": 1,
+      "message": "the errors will propagate to the caller and can be captured in the `loadUntil` method.\nHowever, currently it\u0027s not surfaced to the user. I will fix that in a separate CL.\n\nThe benefit of having it in a generator is that we don\u0027t need to worry about triggering two loadNextPage actions at the same time. Because that would be impossible in a generator.\n\nIn any case, most if not all loader logic will be generalized into a single class in a following CL. Let\u0027s address the concern there if you don\u0027t mind.",
+      "parentUuid": "125b3e59_561ffa8c",
       "revId": "a636191b021a65317828aeb84a666bf83bd48743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e435fb6_f608eaeb",
+        "filename": "milo/frontend/resultui/src/models/test_history_stats_loader.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-27T02:46:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e32a202_7e42ac88",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 54
+      },
+      "revId": "a636191b021a65317828aeb84a666bf83bd48743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0bd31c3_1535860b",
@@ -123,6 +237,24 @@
       "writtenOn": "2022-05-26T04:02:52Z",
       "side": 1,
       "message": "nit: should this be an `if`?",
+      "revId": "a636191b021a65317828aeb84a666bf83bd48743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a592e10_5a17523d",
+        "filename": "milo/frontend/resultui/src/models/test_history_stats_loader.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-27T02:46:24Z",
+      "side": 1,
+      "message": "`while` has the added benefit that if the targetDateIndex it not updated to a larger number, resuming this generator won\u0027t load unnecessary data.",
+      "parentUuid": "b0bd31c3_1535860b",
       "revId": "a636191b021a65317828aeb84a666bf83bd48743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +276,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd290888_94cd3894",
+        "filename": "milo/frontend/resultui/src/pages/test_history_page/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-27T02:46:24Z",
+      "side": 1,
+      "message": "removed the tracking entirely.\nsince the bottleneck was on the server side and the rendering time was never captured anyway, it\u0027s much easier to track the RPC performance on the server side.",
+      "parentUuid": "3df89759_c6391698",
+      "revId": "a636191b021a65317828aeb84a666bf83bd48743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2104c310_5a8771b9",
@@ -157,6 +307,30 @@
       "writtenOn": "2022-05-25T22:50:01Z",
       "side": 1,
       "message": "to reduce CL size. this will be implemented immediately after this CL.\nBoth CLs will be landed at the same time.",
+      "range": {
+        "startLine": 165,
+        "startChar": 10,
+        "endLine": 165,
+        "endChar": 59
+      },
+      "revId": "a636191b021a65317828aeb84a666bf83bd48743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4873be_53067c72",
+        "filename": "milo/frontend/resultui/src/pages/test_history_page/status_graph.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-27T02:46:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2104c310_5a8771b9",
       "range": {
         "startLine": 165,
         "startChar": 10,
