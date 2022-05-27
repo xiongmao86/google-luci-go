@@ -69,6 +69,24 @@
       "parentUuid": "e182d474_67ae22f8",
       "revId": "3e3341edf975344c461a027f5d9d20b93c2297a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4c86ab_8d806f83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-27T22:08:55Z",
+      "side": 1,
+      "message": "I don\u0027t like that it conflates experiments with \"non-default but stable\" functionality. As I tried to explain in comments, releasing a lucicfg version with experiments.register(\"something\", \"1.2.3\") means experiment \"something\" must never change after that, because all lucicfg users who used lucicfg.check_version(\"1.2.3\") are now relying on stability of output produced by \"something\" experiment. Before, they had to explicitly call lucicfg.enable_experiment(\"something\"), and the doc string for this call aggressively warns that experiments may change or break any time.\n\nI think I\u0027ll follow Robbie\u0027s suggestion to name such experiments \"features\".\n\nBut overall this approach starts to smell. One of the ideas of lucicfg is to separate Starlark interpreter \"core\" from LUCI-specific things. That\u0027s the primary reason *all* LUCI things are implemented in Starlark (instead of being wrappers over some Go implementation). Go things are generic in nature. The idea was to eventually move LUCI-specific things into a separate LUCI Starlark library. \n\nExisting experiments mechanism works fine with Starlark libraries. They can register and check experiments. But by gating experiments on *lucicfg interpreter* version, we are introducing more coupling between LUCI Starlark library and lucicfg interpreter. We are making them harder to untangle in the future.\n\nWhat I\u0027d like to see eventually instead is:\n1. There\u0027s lucicfg binary which doesn\u0027t have LUCI config stuff hardcoded. It is just a Starlark interpreter with additional batteries (like the graph+generators model, LUCI Config validation integration, etc).\n2. LUCI config generation is a separately versioned Starlark library with its own release cycle.\n3. Project configs import LUCI config library using its semver, e.g. \"1.2.3\".\n4. When we make a change to LUCI configs, we update the starlark library and release it as a new version e.g. \"1.2.4\".\n5. Individual projects pick up this change by starting importing version \"1.2.4\" of the LUCI config library.\n\nIt overall looks less convoluted than the existing mechanism and it extends to other sorts of configs (not just LUCI ones).\n\nI think if we switch to a model of \"we release a library, you use it\", and then mandate \"your project will break unless it uses library \u003e\u003d vX.Y.Z\", we\u0027ll be able to \"decentralize\" LUCI config updates a bit better. Right now changes are released with the release of lucicfg, and we control it, so we are on the hook to make sure nothing breaks.\n\nI suspect we still will need a mechanism to check lucicfg interpreter version and experiments bound to lucicfg own version, but their usage will be very rare (there were very little changes to the lucicfg core since it became \"feature complete\").",
+      "parentUuid": "3cf05425_90eb77eb",
+      "revId": "3e3341edf975344c461a027f5d9d20b93c2297a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
