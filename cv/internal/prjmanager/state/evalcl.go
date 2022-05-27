@@ -330,9 +330,9 @@ func (s *State) tryUsingApplicableConfigGroups(ap *changelist.ApplicableConfig_P
 
 // setTrigger sets a .Trigger of a PCL.
 func (s *State) setTrigger(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
-	// Trigger is a function of a CL and applicable ConfigGroup, which may define
+	// Triggers are a function of a CL and applicable ConfigGroup, which may define
 	// additional modes.
-	// In case of misconfiguratiuon, they may be 0 or 2+ applicable ConfigGroups,
+	// In case of misconfiguration, there may be 0 or 2+ applicable ConfigGroups,
 	// in which case we use empty ConfigGroup{}. This doesn't matter much,
 	// since such CLs will be soon purged. In the very worst case, CL purger will
 	// remove just the CQ vote and not the additional label's vote defined in
@@ -343,10 +343,11 @@ func (s *State) setTrigger(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
 	} else {
 		cg = &cfgpb.ConfigGroup{}
 	}
-	t := trigger.Find(ci, cg)
-	if t == nil {
+	ts := trigger.Find(ci, cg)
+	if ts == nil {
 		return
 	}
+	t := ts[0]
 
 	switch mode := run.Mode(t.GetMode()); mode {
 	case "", run.DryRun, run.FullRun, run.QuickDryRun:
