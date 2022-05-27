@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdd4aca_612e6715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-27T00:11:10Z",
+      "side": 1,
+      "message": "PTAL; Latest patchset includes $OverrideInstallMode setting for ensure file.",
+      "revId": "e5c0fb84758682b0575e5cb3422d5763a81ef9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
