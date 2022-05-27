@@ -17,7 +17,6 @@ import '@material/mwc-icon';
 import { BeforeEnterObserver, PreventAndRedirectCommands, RouterLocation } from '@vaadin/router';
 import { css, customElement, html } from 'lit-element';
 import { styleMap } from 'lit-html/directives/style-map';
-import { DateTime } from 'luxon';
 import { observable, reaction, when } from 'mobx';
 
 import '../../components/dot_spinner';
@@ -132,18 +131,16 @@ export class TestHistoryPageElement extends MiloBaseElement implements BeforeEnt
 
     // Track the time it takes to load all the test history in the past week.
     // The rendering time is not record. But it should be negligible.
-    const oneWeekAgo = DateTime.now().minus({ weeks: 1 });
     this.addDisposer(
       when(
         () => {
           if (!this.pageState) {
             return false;
           }
-          const loader = this.pageState.testHistoryLoader;
-          if (loader.variants.length === 0) {
+          if (this.pageState.variantLoader.variants.length === 0) {
             return false;
           }
-          return Boolean(loader.getEntries(loader.variants[0][0], oneWeekAgo));
+          return Boolean(this.pageState.statsLoader.getStats(this.pageState.variantLoader.variants[0][0], 7));
         },
         () =>
           trackEvent(
@@ -223,7 +220,7 @@ export class TestHistoryPageElement extends MiloBaseElement implements BeforeEnt
         <i>${this.pageState.filteredVariants.length}</i>
         variant${this.pageState.filteredVariants.length === 1 ? '' : 's'} that
         <i>match${this.pageState.filteredVariants.length === 1 ? '' : 'es'} the filter</i>, out of
-        <i>${this.pageState.testHistoryLoader.variants.length}+</i> variants.
+        <i>${this.pageState.variantLoader.variants.length}+</i> variants.
         <span>
           ${
             !this.pageState.isDiscoveringVariants && !this.pageState.loadedAllVariants
