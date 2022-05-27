@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d386d2e_80a78b4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-27T05:33:14Z",
+      "side": 1,
+      "message": "should it be a different thing then? Like `features.register()` instead?\n\nSo:\n1) add an experiment, monkey with the implementation\n2) when it\u0027s release time, change your condition from \"if experiment\" to \"if experiment or feature\"; register the feature with a minimum version\n3) rollouts, psas, regeneration cls, etc. etc.\n4) remove the experiment and feature, making the new behavior always-on\n\nIt\u0027s not really \"different\" in a technical sense, but it\u0027s different in the semantic sense you\u0027ve identified; maybe just having a separate \"thing\" so this can be explicit would be better?",
+      "revId": "3e3341edf975344c461a027f5d9d20b93c2297a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e7791269_be287fec",
@@ -14,6 +31,24 @@
       "writtenOn": "2022-05-27T01:43:48Z",
       "side": 1,
       "message": "For the record: I don\u0027t like this anymore :)",
+      "revId": "3e3341edf975344c461a027f5d9d20b93c2297a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e182d474_67ae22f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-27T05:33:14Z",
+      "side": 1,
+      "message": "Care to elaborate?",
+      "parentUuid": "e7791269_be287fec",
       "revId": "3e3341edf975344c461a027f5d9d20b93c2297a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
