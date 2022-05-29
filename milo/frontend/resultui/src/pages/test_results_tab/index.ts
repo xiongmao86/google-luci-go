@@ -19,7 +19,7 @@ import { observable, reaction } from 'mobx';
 import '../../components/dot_spinner';
 import '../../components/hotkey';
 import './test_variants_table';
-import './test_variants_table/tvt_config_widget';
+import './test_variants_table/config_widget';
 import './search_box';
 import { MiloBaseElement } from '../../components/milo_base';
 import { AppState, consumeAppState } from '../../context/app_state';
