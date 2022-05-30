@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1be326_c74e8e3c",
+        "filename": "examples/reactjs/example_app/src/components/example_react_query/example_react_query.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-30T23:50:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6529f271_1ff74dad",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 41
+      },
+      "revId": "89759642fe1dd123ff0403df74942cba919845c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "917b37ab_6b23090c",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Same answer as above but with a caveat, the issue here is not that we resolved multiple children, but that the data type of `data` is not assignable to `ReactNode`.",
       "parentUuid": "917b37ab_6b23090c",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "89759642fe1dd123ff0403df74942cba919845c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c776336b_f650139e",
+        "filename": "examples/reactjs/example_app/src/components/example_react_query/example_react_query.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-30T23:50:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6850236e_0c506571",
       "range": {
         "startLine": 30,
         "startChar": 0,
