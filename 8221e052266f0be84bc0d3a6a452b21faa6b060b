@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01956d1e_bd0d00dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-05-30T06:14:20Z",
+      "side": 1,
+      "message": "Please wait for +1 from Weiwei to ensure this is no longer required (as it is recently migrated away from)",
+      "revId": "8221e052266f0be84bc0d3a6a452b21faa6b060b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
