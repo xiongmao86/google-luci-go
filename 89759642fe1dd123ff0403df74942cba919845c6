@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6529f271_1ff74dad",
+        "filename": "examples/reactjs/example_app/src/components/example_react_query/example_react_query.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-30T07:38:38Z",
+      "side": 1,
+      "message": "Oh yeah I forgot to write a comment about this one, Starting from `React 18` and the `@react/types`, they removed the implicit `children` property, and text resolved to two children components which apparently the `Alert` component was not expecting.",
+      "parentUuid": "519bc954_fcd14458",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 41
+      },
+      "revId": "89759642fe1dd123ff0403df74942cba919845c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "917b37ab_6b23090c",
         "filename": "examples/reactjs/example_app/src/components/example_react_query/example_react_query.tsx",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-30T07:01:17Z",
       "side": 1,
       "message": "(Same question as above)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "89759642fe1dd123ff0403df74942cba919845c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6850236e_0c506571",
+        "filename": "examples/reactjs/example_app/src/components/example_react_query/example_react_query.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-30T07:38:38Z",
+      "side": 1,
+      "message": "Same answer as above but with a caveat, the issue here is not that we resolved multiple children, but that the data type of `data` is not assignable to `ReactNode`.",
+      "parentUuid": "917b37ab_6b23090c",
       "range": {
         "startLine": 30,
         "startChar": 0,
