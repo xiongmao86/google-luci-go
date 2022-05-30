@@ -15,10 +15,9 @@
 import { assert } from 'chai';
 
 import { TestVariantStatus, Variant } from '../../services/resultdb';
-import { TestVariantHistoryEntry } from '../../services/test_history_service';
 import { parseVariantFilter, suggestTestHistoryFilterQuery } from './th_filter_query';
 
-const entry1: TestVariantHistoryEntry = {
+const entry1 = {
   variant: { def: { key1: 'val1' } },
   variantHash: 'key1:val1',
   status: TestVariantStatus.UNEXPECTED,
@@ -26,7 +25,7 @@ const entry1: TestVariantHistoryEntry = {
   invocationTimestamp: '2021-01-01T00:00:00Z',
 };
 
-const entry2: TestVariantHistoryEntry = {
+const entry2 = {
   variant: { def: { key1: 'val2' } },
   variantHash: 'key1:val2',
   status: TestVariantStatus.UNEXPECTED,
@@ -34,7 +33,7 @@ const entry2: TestVariantHistoryEntry = {
   invocationTimestamp: '2021-01-01T00:00:00Z',
 };
 
-const entry3: TestVariantHistoryEntry = {
+const entry3 = {
   variant: { def: { key1: 'val3' } },
   variantHash: 'key1:val3',
   status: TestVariantStatus.FLAKY,
@@ -42,7 +41,7 @@ const entry3: TestVariantHistoryEntry = {
   invocationTimestamp: '2021-01-01T00:00:00Z',
 };
 
-const entry4: TestVariantHistoryEntry = {
+const entry4 = {
   variant: { def: { key1: 'val2' } },
   variantHash: 'key1:val2',
   status: TestVariantStatus.EXONERATED,
@@ -50,7 +49,7 @@ const entry4: TestVariantHistoryEntry = {
   invocationTimestamp: '2021-01-01T00:00:00Z',
 };
 
-const entry5: TestVariantHistoryEntry = {
+const entry5 = {
   variant: { def: { key1: 'val2', key2: 'val1' } },
   variantHash: 'key1:val2|key2:val1',
   status: TestVariantStatus.EXPECTED,
@@ -58,7 +57,7 @@ const entry5: TestVariantHistoryEntry = {
   invocationTimestamp: '2021-01-01T00:00:00Z',
 };
 
-const entry6: TestVariantHistoryEntry = {
+const entry6 = {
   variant: { def: { key1: 'val2', key2: 'val3' } },
   variantHash: 'key1:val2|key2:val3',
   status: TestVariantStatus.EXPECTED,
@@ -66,7 +65,7 @@ const entry6: TestVariantHistoryEntry = {
   invocationTimestamp: '2021-01-01T00:00:00Z',
 };
 
-const entry7: TestVariantHistoryEntry = {
+const entry7 = {
   variant: { def: { key1: 'val2', key2: 'val3=val' } },
   variantHash: 'key1:val2|key2:val3=val',
   status: TestVariantStatus.EXPECTED,
