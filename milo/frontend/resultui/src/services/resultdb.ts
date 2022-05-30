@@ -193,6 +193,7 @@ export interface QueryTestVariantsRequest {
   readonly invocations: readonly string[];
   readonly pageSize?: number;
   readonly pageToken?: string;
+  readonly resultLimit?: number;
 }
 
 export interface QueryTestVariantsResponse {

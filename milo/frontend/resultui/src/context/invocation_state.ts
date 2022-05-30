@@ -196,7 +196,7 @@ export class InvocationState {
     if (this.isDisposed || !this.invocationName || !this.appState.resultDb) {
       return null;
     }
-    return new TestLoader({ invocations: [this.invocationName] }, this.appState.resultDb);
+    return new TestLoader({ invocations: [this.invocationName], resultLimit: 100 }, this.appState.resultDb);
   }
 
   @computed get variantGroups() {

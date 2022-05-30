@@ -133,7 +133,7 @@ describe('prefetch', () => {
     assert.strictEqual(fetchStub.callCount, 4);
 
     // Check whether the test variants was prefetched.
-    resultdb.queryTestVariants({ invocations: [invName] });
+    resultdb.queryTestVariants({ invocations: [invName], resultLimit: 100 });
     cacheHit = prefetcher.respondWithPrefetched({
       request: new Request(...fetchInterceptor.getCall(3).args),
       respondWith: respondWithStub,
@@ -211,7 +211,7 @@ describe('prefetch', () => {
     assert.strictEqual(fetchStub.callCount, 4);
 
     // Check whether the test variants was prefetched.
-    resultdb.queryTestVariants({ invocations: [invName] });
+    resultdb.queryTestVariants({ invocations: [invName], resultLimit: 100 });
     cacheHit = prefetcher.respondWithPrefetched({
       request: new Request(...fetchInterceptor.getCall(3).args),
       respondWith: respondWithStub,

@@ -174,7 +174,7 @@ export class Prefetcher {
         // Ignore any error, let the consumer of the cache deal with it.
         .catch((_e) => {});
       this.prefetchResultDBService
-        .queryTestVariants({ invocations: [invName] }, CACHE_OPTION)
+        .queryTestVariants({ invocations: [invName], resultLimit: 100 }, CACHE_OPTION)
         // Ignore any error, let the consumer of the cache deal with it.
         .catch((_e) => {});
     }
