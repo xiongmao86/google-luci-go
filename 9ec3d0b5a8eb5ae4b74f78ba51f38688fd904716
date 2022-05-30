@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a3da2f_6a382fab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-30T06:19:51Z",
+      "side": 1,
+      "message": "Here\u0027s a demo\ntest results: https://11472-451bb8f-weiwei-diverge-table-implementation-dot-luci-milo.appspot.com/ui/p/chromium/builders/ci/Win%207%20Tests%20x64%20(1)/90853/test-results\nhistory: https://11472-451bb8f-weiwei-diverge-table-implementation-dot-luci-milo.appspot.com/ui/test/chromium%3Aci/ninja%3A%2F%2Fcontent%2Ftest%3Acontent_browsertests%2FAttributionsPrerenderBrowserTest.ConversionsRegisteredOnActivatedPrerender?q\u003dVHASH%3A782cde34fc4f3ff5",
+      "parentUuid": "50bebfbb_4787ecad",
+      "revId": "9ec3d0b5a8eb5ae4b74f78ba51f38688fd904716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d55675_8cfb75db",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91015ca_f857c6bc",
+        "filename": "milo/frontend/resultui/src/components/column_header.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-30T06:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3d55675_8cfb75db",
+      "revId": "9ec3d0b5a8eb5ae4b74f78ba51f38688fd904716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee2cd623_54aaca30",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-05-27T06:49:02Z",
       "side": 1,
       "message": "So you want to add some tests here? I see that tvt_column_header has some tests",
+      "revId": "9ec3d0b5a8eb5ae4b74f78ba51f38688fd904716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2eb692_9fcc690b",
+        "filename": "milo/frontend/resultui/src/components/column_header.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-30T06:19:51Z",
+      "side": 1,
+      "message": "The key addition/removal is no longer performed in this component.\nI will add an integration test in a later CL to test this.\nCurrently the implementation is unstable and integration tests are broken due to a configuration issue.",
+      "parentUuid": "ee2cd623_54aaca30",
       "revId": "9ec3d0b5a8eb5ae4b74f78ba51f38688fd904716",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
