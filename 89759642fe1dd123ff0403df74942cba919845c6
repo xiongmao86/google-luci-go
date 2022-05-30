@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d4555c_994b84d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-05-30T07:01:17Z",
+      "side": 1,
+      "message": "LGTM with just one question in the comments",
+      "revId": "89759642fe1dd123ff0403df74942cba919845c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519bc954_fcd14458",
+        "filename": "examples/reactjs/example_app/src/components/example_react_query/example_react_query.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-05-30T07:01:17Z",
+      "side": 1,
+      "message": "Question: What\u0027s the purpose of this fragment when the content is already wrapped in a component?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 41
+      },
+      "revId": "89759642fe1dd123ff0403df74942cba919845c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917b37ab_6b23090c",
+        "filename": "examples/reactjs/example_app/src/components/example_react_query/example_react_query.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-05-30T07:01:17Z",
+      "side": 1,
+      "message": "(Same question as above)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "89759642fe1dd123ff0403df74942cba919845c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
