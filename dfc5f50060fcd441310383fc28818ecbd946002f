@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c05906_743e90c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-30T03:48:56Z",
+      "side": 1,
+      "message": "See note in crbug.com/1322723.\n\nI believe access to ResultDB is always occuring via one of the resultdb.reader, resultdb.invocationCreator , or luci.internal.system roles (directly or indirectly via inclusion in other roles, e.g. \u0027roles/buildbucket.reader\u0027). Therefore, I do not expect this to cause any existing calls to fail.",
+      "revId": "dfc5f50060fcd441310383fc28818ecbd946002f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
