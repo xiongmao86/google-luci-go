@@ -16,6 +16,41 @@
       "message": "See note in crbug.com/1322723.\n\nI believe access to ResultDB is always occuring via one of the resultdb.reader, resultdb.invocationCreator , or luci.internal.system roles (directly or indirectly via inclusion in other roles, e.g. \u0027roles/buildbucket.reader\u0027). Therefore, I do not expect this to cause any existing calls to fail.",
       "revId": "dfc5f50060fcd441310383fc28818ecbd946002f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afcd57af_fdd85ca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-05-31T01:01:48Z",
+      "side": 1,
+      "message": "Seems reasonable.  We should check the canary rollout to see if the failure rates go up, but I don\u0027t expect issues either.",
+      "parentUuid": "a8c05906_743e90c7",
+      "revId": "dfc5f50060fcd441310383fc28818ecbd946002f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b220ed_0666b756",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-05-31T01:01:48Z",
+      "side": 1,
+      "message": "[optional]\n\nThe logic here is starting to get complex enough to warrant unit tests.\n\nI\u0027m confident enough in the indirect coverage that I\u0027m not too worried, so I\u0027m happy to leave this to \"next time\".  But if you feel in the mood to add some, go ahead 😊",
+      "revId": "dfc5f50060fcd441310383fc28818ecbd946002f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
