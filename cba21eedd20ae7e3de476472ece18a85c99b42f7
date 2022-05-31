@@ -46,6 +46,30 @@
       },
       "revId": "cba21eedd20ae7e3de476472ece18a85c99b42f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4c41c0_c6a2c7d2",
+        "filename": "logdog/client/cmd/logdog/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-31T20:25:28Z",
+      "side": 0,
+      "message": "how about now?\n\n```\n$ go run main.go help query\nReturns log stream paths that match a given path pattern\n\nAn input path must be of the form \u0027full/path/prefix/+/stream/name\u0027\n\u0027stream/name\u0027 portion can contain glob-style \u0027*\u0027 and \u0027**\u0027 operators.\n\nusage:  logdog query -path ... [OPTIONS]\n  ...\n  -path string\n        Filter logs matching this path (may include globbing).\n```\n\nThe proto seems fine.(no change necessary)\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/logdog/api/endpoints/coordinator/logs/v1/logs.proto;l\u003d162-163",
+      "parentUuid": "7bad5402_201bddb5",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 78
+      },
+      "revId": "cba21eedd20ae7e3de476472ece18a85c99b42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
