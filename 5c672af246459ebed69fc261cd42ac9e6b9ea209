@@ -16,6 +16,24 @@
       "message": "nit: do we have another type to strongly type these entries?",
       "revId": "5c672af246459ebed69fc261cd42ac9e6b9ea209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b14dbb_7b826a01",
+        "filename": "milo/frontend/resultui/src/libs/queries/th_filter_query_test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-31T04:28:50Z",
+      "side": 1,
+      "message": "we don\u0027t need strong types for those entries anymore.\nThey are merely a grouping of data for testing now.",
+      "parentUuid": "501bed26_f55a3fd5",
+      "revId": "5c672af246459ebed69fc261cd42ac9e6b9ea209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
