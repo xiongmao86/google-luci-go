@@ -119,7 +119,7 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 		return nil
 	}
 
-	msg, err := usertext.SFormatCLErrors(ctx, task.GetReasons(), cl, run.Mode(task.GetTriggers()[0].GetMode()))
+	msg, err := usertext.SFormatCLErrors(ctx, task.GetReasons(), cl, run.Mode(task.GetCQTrigger().GetMode()))
 	if err != nil {
 		return errors.Annotate(err, "CL %d of project %q", cl.ID, task.GetLuciProject()).Err()
 	}
@@ -133,7 +133,7 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 		AddToAttentionSet: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
 		AttentionReason:   "CV can't start a new Run as requested",
 		Requester:         "prjmanager/clpurger",
-		Trigger:           task.GetTriggers()[0],
+		Trigger:           task.GetCQTrigger(),
 		Message:           msg,
 		RunCLExternalIDs:  nil, // there is no Run.
 		ConfigGroups:      configGroups,
@@ -175,16 +175,19 @@ func needsPurging(ctx context.Context, cl *changelist.CL, task *prjpb.PurgeCLTas
 	// votes). But do a best effort check that Trigger's timestamp is still the
 	// same to the best of CV's knowledge. Note that this ignores potentially
 	// configured additional modes such as run.QuickDryRun.
-	switch ts := trigger.Find(ci, &cfgpb.ConfigGroup{}); {
-	case len(ts) == 0:
+	t := getCQTrigger(trigger.Find(ci, &cfgpb.ConfigGroup{}))
+	if t == nil {
 		logging.Debugf(ctx, "CL is no longer triggered")
 		return false
-	case !proto.Equal(ts[0].GetTime(), task.GetTriggers()[0].GetTime()):
+	}
+
+	switch {
+	case !proto.Equal(t.GetTime(), task.GetCQTrigger().GetTime()):
 		logging.Debugf(
 			ctx,
 			"CL has different trigger time \n%s\n, but expected\n %s",
-			ts[0].GetTime().AsTime(),
-			task.GetTriggers()[0].GetTime().AsTime(),
+			t.GetTime().AsTime(),
+			task.GetCQTrigger().GetTime().AsTime(),
 		)
 		return false
 	}
@@ -202,4 +205,13 @@ func loadConfigGroups(ctx context.Context, task *prjpb.PurgeCLTask) ([]*prjcfg.C
 		res[i] = cg
 	}
 	return res, nil
+}
+
+func getCQTrigger(ts []*run.Trigger) *run.Trigger {
+	for _, t := range ts {
+		if t.GetMode() != string(run.NewPatchsetRun) {
+			return t
+		}
+	}
+	return nil
 }

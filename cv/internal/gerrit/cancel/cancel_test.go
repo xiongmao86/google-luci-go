@@ -117,7 +117,8 @@ func TestCancel(t *testing.T) {
 		findTrigger := func(resultCI *gerritpb.ChangeInfo) *run.Trigger {
 			for _, cg := range input.ConfigGroups {
 				if t := trigger.Find(resultCI, cg.Content); t != nil {
-					return t[0]
+					// If there's multiple triggers, ignore the first one.
+					return t[len(t)-1]
 				}
 			}
 			return nil
