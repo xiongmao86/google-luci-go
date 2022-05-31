@@ -69,6 +69,24 @@
       "parentUuid": "14b220ed_0666b756",
       "revId": "dfc5f50060fcd441310383fc28818ecbd946002f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a501d0_fcbab0e4",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-05-31T01:39:56Z",
+      "side": 1,
+      "message": "Looks great, thanks!",
+      "parentUuid": "286d4128_071d04f5",
+      "revId": "dfc5f50060fcd441310383fc28818ecbd946002f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
