@@ -51,6 +51,24 @@
       "message": "[optional]\n\nThe logic here is starting to get complex enough to warrant unit tests.\n\nI\u0027m confident enough in the indirect coverage that I\u0027m not too worried, so I\u0027m happy to leave this to \"next time\".  But if you feel in the mood to add some, go ahead 😊",
       "revId": "dfc5f50060fcd441310383fc28818ecbd946002f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286d4128_071d04f5",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-31T01:33:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "14b220ed_0666b756",
+      "revId": "dfc5f50060fcd441310383fc28818ecbd946002f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
