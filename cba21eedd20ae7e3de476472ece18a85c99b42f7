@@ -22,6 +22,30 @@
       },
       "revId": "cba21eedd20ae7e3de476472ece18a85c99b42f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bad5402_201bddb5",
+        "filename": "logdog/client/cmd/logdog/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-31T19:02:58Z",
+      "side": 0,
+      "message": "yeah that works now; In the past, logdog used to facilitate these globs with datastore queries; at some point I changed this because _literally no one_ was using globs on the prefix portion of the path, and just doing the filtering in memory on the stream name was substantially faster than relying on datastore indexes (and less eventual consistency stuff too).\n\nI missed updating this doc when I changed it though 😞\n\nIs there/should there be a corresponding bit of documentation in the tool/proto, too?",
+      "parentUuid": "b852748f_25392725",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 78
+      },
+      "revId": "cba21eedd20ae7e3de476472ece18a85c99b42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
