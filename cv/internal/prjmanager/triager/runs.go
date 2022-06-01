@@ -20,6 +20,7 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
@@ -66,6 +67,12 @@ func stageNewRuns(ctx context.Context, c *prjpb.Component, cls map[int64]*clInfo
 		default:
 			next = earliest(next, nt)
 		}
+		switch newPatchsetRun, err := rs.stageNewPatchsetRunsFrom(ctx, clid, info); {
+		case err != nil:
+			return nil, time.Time{}, err
+		case newPatchsetRun != nil:
+			out = append(out, newPatchsetRun)
+		}
 	}
 	return out, next, nil
 }
@@ -87,6 +94,48 @@ type runStage struct {
 	cachedReverseDeps map[int64][]int64
 }
 
+func (rs *runStage) stageNewPatchsetRunsFrom(ctx context.Context, clid int64, info *clInfo) (*runcreator.Creator, error) {
+	for _, t := range info.pcl.GetTriggers() {
+		if run.Mode(t.Mode) != run.NewPatchsetRun {
+			continue
+		}
+		// if run doesn't exist make a new creator and return it.
+		cgIndex := info.pcl.GetConfigGroupIndexes()[0]
+		cg := rs.pm.ConfigGroup(cgIndex)
+		cl := changelist.CL{ID: common.CLID(clid)}
+		switch err := datastore.Get(ctx, &cl); {
+		case err != nil:
+			return nil, errors.Annotate(err, "failed to load CLs").Tag(transient.Tag).Err()
+		case cl.EVersion != info.pcl.GetEversion():
+			return nil, errors.Annotate(itriager.ErrOutdatedPMState, "CL %d EVersion changed %d => %d", cl.ID, info.pcl.GetEversion(), cl.EVersion).Err()
+		}
+		rc := &runcreator.Creator{
+			LUCIProject:   cg.ProjectString(),
+			ConfigGroupID: cg.ID,
+			InputCLs:      []runcreator.CL{{ID: common.CLID(clid), ExpectedEVersion: info.pcl.Eversion, TriggerInfo: t, Snapshot: cl.Snapshot}},
+			Mode:          run.Mode(t.GetMode()),
+			// Consider the uploader of the patchset as the owner of the Run.
+			Owner: identity.Identity(t.Email),
+			// TODO: If the tricium flag is present here, use it to skip the run creation.
+			Options:                  run.ExtractOptions(cl.Snapshot),
+			ExpectedIncompleteRunIDs: nil, // no Run is expected
+			OperationID:              fmt.Sprintf("PM-%d", mathrand.Int63(ctx)),
+			CreateTime:               t.GetTime().AsTime(),
+		}
+		existing := run.Run{ID: rc.ExpectedRunID()}
+		switch err := datastore.Get(ctx, &existing); {
+		case err == datastore.ErrNoSuchEntity:
+			// This is the expected case.
+			// NOTE: actual creation may still fail due to a race, and that's fine.
+			return rc, nil
+		case err != nil:
+			return nil, errors.Annotate(err, "failed to check for existing Run %q", existing.ID).Tag(transient.Tag).Err()
+		default:
+			return nil, nil
+		}
+	}
+	return nil, nil
+}
 func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clInfo) (*runcreator.Creator, time.Time, error) {
 	// Only start with ready CLs. Non-ready ones can't form new Runs anyway.
 	if !info.ready {
