@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c38aaf62_69432642",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T20:57:45Z",
+      "side": 1,
+      "message": "lgtm (% chan\u0027s comment), but I\u0027m not a big fan of gomock, and I wish we had services provide their own fakes instead.",
+      "revId": "02d7208531aa7871cd20b6b8c321ca848e88d4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9a3dec2_5a382140",
@@ -14,6 +31,41 @@
       "writtenOn": "2022-06-02T20:09:29Z",
       "side": 1,
       "message": "I\u0027m not sure if this is needed...\n\nWhat\u0027s wrong with buildbucket/appengine/internal/swarming/ ?\n\nNote that we\u0027ve already had go/src/go.chromium.org/luci/buildbucket/appengine/internal/resultdb/",
+      "revId": "02d7208531aa7871cd20b6b8c321ca848e88d4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f3e0d5_d0b9dcd3",
+        "filename": "buildbucket/appengine/internal/clients/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T20:57:45Z",
+      "side": 1,
+      "message": "I\u0027m actually wondering... should these mocks live as libraries in their respective services?",
+      "parentUuid": "d9a3dec2_5a382140",
+      "revId": "02d7208531aa7871cd20b6b8c321ca848e88d4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e61cec_d226fdd5",
+        "filename": "buildbucket/appengine/internal/clients/swarming.mock.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T20:57:45Z",
+      "side": 1,
+      "message": "ugh... I hate gomock 😞",
       "revId": "02d7208531aa7871cd20b6b8c321ca848e88d4c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
