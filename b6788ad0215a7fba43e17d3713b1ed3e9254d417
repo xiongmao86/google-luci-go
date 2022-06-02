@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68b0547f_2538bcd7",
+        "filename": "common/proto/process/deprecated.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T21:01:05Z",
+      "side": 1,
+      "message": "Discussed; the doc above was an error, but on reflection I think it\u0027s actually good to clear these deprecated fields. Will update w/ docs",
+      "parentUuid": "50c44d91_8ec29bfa",
+      "revId": "b6788ad0215a7fba43e17d3713b1ed3e9254d417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db10b6a2_7269c8da",
         "filename": "common/proto/process/process.go",
         "patchSetId": 8
