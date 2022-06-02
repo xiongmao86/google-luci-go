@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e47476f_fe303842",
+        "filename": "milo/frontend/resultui/src/libs/queries/th_filter_query.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-02T03:55:33Z",
+      "side": 1,
+      "message": "Added explanation.",
+      "parentUuid": "e49353ad_b9ed54a1",
+      "range": {
+        "startLine": 74,
+        "startChar": 47,
+        "endLine": 74,
+        "endChar": 62
+      },
+      "revId": "dd4336c6212e3060b6307d5e466548d1d7f1473d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d9422d2_aaf8a607",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-06-02T02:59:45Z",
       "side": 1,
       "message": "I think this comment should better live in the code instead of the test to explain the behaviour of the function.",
+      "revId": "dd4336c6212e3060b6307d5e466548d1d7f1473d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344a3aab_f9afd5f3",
+        "filename": "milo/frontend/resultui/src/libs/queries/th_filter_query_test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-02T03:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d9422d2_aaf8a607",
       "revId": "dd4336c6212e3060b6307d5e466548d1d7f1473d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
