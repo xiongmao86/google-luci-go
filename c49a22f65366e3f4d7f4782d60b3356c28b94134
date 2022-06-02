@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b227e6_dfaf23f0",
+        "filename": "server/auth/realms/permissions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T05:19:41Z",
+      "side": 1,
+      "message": "I think it would be better to unlock here, maybe like:\n\n```\nRLock()\nvar err error\nfor .... names {\n  ...\n    err \u003d errors.reason(...)\n    break\n}\nRUnlock()\nif err !\u003d nil { return err }\nperms :\u003d make(...)\n...\nreturn perms\n```",
+      "revId": "c49a22f65366e3f4d7f4782d60b3356c28b94134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55970395_bb1986e9",
+        "filename": "server/auth/realms/permissions_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T05:19:41Z",
+      "side": 1,
+      "message": "I would add a comment\n\n```\n// t.Parallel()\n// This test interacts with the global `perms` cache.\n```\n\nSo someone doesn\u0027t add t.Parallel() again",
+      "revId": "c49a22f65366e3f4d7f4782d60b3356c28b94134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9ea129_e65e15ec",
+        "filename": "server/auth/realms/permissions_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T05:19:41Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 4
+      },
+      "revId": "c49a22f65366e3f4d7f4782d60b3356c28b94134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
