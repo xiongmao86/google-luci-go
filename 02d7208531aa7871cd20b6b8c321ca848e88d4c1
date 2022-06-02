@@ -104,6 +104,24 @@
       "parentUuid": "76e61cec_d226fdd5",
       "revId": "02d7208531aa7871cd20b6b8c321ca848e88d4c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "975ce8c3_d9cea786",
+        "filename": "buildbucket/appengine/internal/clients/swarming.mock.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T22:57:57Z",
+      "side": 1,
+      "message": "Just general dislike of mocks; If Swarming changes API semantics, theoretically you need to go to every single mocked callsite and update semantics as well, however this usually doesn\u0027t happen, and you discover the mismatched semantics in production instead.",
+      "parentUuid": "9ce099e8_15ec6e25",
+      "revId": "02d7208531aa7871cd20b6b8c321ca848e88d4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
