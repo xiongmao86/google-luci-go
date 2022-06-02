@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "23cbfb902e16924aad87bfc2269861fc1a28a6d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89047e43_afdf38ee",
+        "filename": "common/proto/protowalk/reflectutil/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-02T22:53:43Z",
+      "side": 1,
+      "message": "I\u0027d remove \"Currently\", as it can easily go stale.\n\nHow about\n\n```\n// Package reflectutil has an arbitrary assortment ...\n// protobuf reflection, including\n//  * Path for ...\n//  * MapRangeSorted for ...\n```",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "23cbfb902e16924aad87bfc2269861fc1a28a6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2ae06b_038179a0",
+        "filename": "common/proto/protowalk/reflectutil/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-02T22:53:43Z",
+      "side": 1,
+      "message": "I noticed that all files in this CL have an empty line at the end. Is this necessary?",
+      "revId": "23cbfb902e16924aad87bfc2269861fc1a28a6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "befef112_f80dec3f",
+        "filename": "common/proto/protowalk/reflectutil/proto_path.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-02T22:53:43Z",
+      "side": 1,
+      "message": "please copy\u0026paste this to all the other String() implementations.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "23cbfb902e16924aad87bfc2269861fc1a28a6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3802b404_8eabb738",
+        "filename": "common/proto/protowalk/reflectutil/sorted_range.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-02T22:53:43Z",
+      "side": 1,
+      "message": "early return if len() \u003d\u003d 0?\n\n```\nif m.Len() \u003d\u003d 0 {\n return\n}\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "23cbfb902e16924aad87bfc2269861fc1a28a6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
