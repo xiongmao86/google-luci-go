@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a3dec2_5a382140",
+        "filename": "buildbucket/appengine/internal/clients/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-02T20:09:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is needed...\n\nWhat\u0027s wrong with buildbucket/appengine/internal/swarming/ ?\n\nNote that we\u0027ve already had go/src/go.chromium.org/luci/buildbucket/appengine/internal/resultdb/",
+      "revId": "02d7208531aa7871cd20b6b8c321ca848e88d4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
