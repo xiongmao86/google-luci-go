@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3a9238_a34a524c",
+        "filename": "buildbucket/appengine/internal/clients/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-02T22:45:46Z",
+      "side": 1,
+      "message": "Not naming the package to `/internal/swarming` is that this package intends to be just a thin wrapper which simply make calls to Swarming, not doing any other complex logic (conversion or construct requests, etc...).  This is different from `internal/resultdb/` which actually does heavy-lifting with resultdb related logic. Most importantly it\u0027s not a wrapper of resultdb (resultdb also doesn\u0027t need a wrapper).\n\nAlso `clients` means we can put other client wrappers inside this package in future.\n\n\n\u003e should these mocks live as libraries in their respective services?\nNot seeing an easy way to put mocks in Swarming side. Swarming APIs are still V1 and don\u0027t use protobuf. Swarming team doesn\u0027t seems to have a plan to provide any mocks.",
+      "parentUuid": "a1f3e0d5_d0b9dcd3",
+      "revId": "02d7208531aa7871cd20b6b8c321ca848e88d4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "76e61cec_d226fdd5",
@@ -66,6 +84,24 @@
       "writtenOn": "2022-06-02T20:57:45Z",
       "side": 1,
       "message": "ugh... I hate gomock 😞",
+      "revId": "02d7208531aa7871cd20b6b8c321ca848e88d4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce099e8_15ec6e25",
+        "filename": "buildbucket/appengine/internal/clients/swarming.mock.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-02T22:45:46Z",
+      "side": 1,
+      "message": "hmm, what\u0027re the downsides with gomock. I see it\u0027s the most recommended mocking framework and maintained by official Golang team.",
+      "parentUuid": "76e61cec_d226fdd5",
       "revId": "02d7208531aa7871cd20b6b8c321ca848e88d4c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
