@@ -109,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b414ea7_9d82e6e0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-02T21:58:17Z",
+      "side": 1,
+      "message": "My $0.02:\nyou can pass the None value to validate.string if you pass a default:\n```\ngerrit_project_regexp \u003d validate.string(\n  \"gerrit_project_regexp\",\n  gerrit_project_regexp,\n  default \u003d \"\",\n  allow_empty \u003d True,\n),\n```\n\nThis makes the defaulting logic explicit.\nSee examples in https://chromium.googlesource.com/infra/luci/luci-go/+/e5fe37e638679e2ef65a344d3514e0666cea3fb4/lucicfg/testdata/misc/validators.star#8",
+      "parentUuid": "1652234e_1917214f",
+      "range": {
+        "startLine": 195,
+        "startChar": 29,
+        "endLine": 195,
+        "endChar": 31
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efde3df7_da19da42",
         "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
         "patchSetId": 11
