@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfe0df0_5392b33d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-03T17:43:14Z",
+      "side": 1,
+      "message": "Thanks for working on this quickly! LGTM",
+      "revId": "69977c605d3b12e3d836a104cc14ba29d4255b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62c4b63_a1e72fc8",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-03T17:43:14Z",
+      "side": 1,
+      "message": "A RequestID has to be unique universally in the Redis instance. For example, unique across all the policy names and $user. I think it\u0027s the caller\u0027s responsibility to ensure the uniqueness, but it\u0027s worth noting it here?\n\nFor example, for a given single user, it\u0027s possible that CV or an app updates multiple policies within a single request session. Then, the caller has to provide a different Options{} with unique keys for each of the policy updates.",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "69977c605d3b12e3d836a104cc14ba29d4255b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
