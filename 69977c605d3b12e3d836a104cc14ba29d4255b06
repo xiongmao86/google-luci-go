@@ -39,6 +39,30 @@
       },
       "revId": "69977c605d3b12e3d836a104cc14ba29d4255b06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ccc15c_c50a1f25",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-03T17:45:54Z",
+      "side": 1,
+      "message": "I meant, it\u0027s worth noting that this RequestID is not per *User* defined in the Options{}.\n\n```\n// RequestIDs are not per User. \noptsUser1 \u003d Options {\"key\", \"user1\"}\noptsUser2 \u003d Options {\"Key\", \"user2\"}\n```",
+      "parentUuid": "e62c4b63_a1e72fc8",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "69977c605d3b12e3d836a104cc14ba29d4255b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
