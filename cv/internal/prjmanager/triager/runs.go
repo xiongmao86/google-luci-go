@@ -20,6 +20,7 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
@@ -62,7 +63,7 @@ func stageNewRuns(ctx context.Context, c *prjpb.Component, cls map[int64]*clInfo
 		case err != nil:
 			return nil, time.Time{}, err
 		case rc != nil:
-			out = append(out, rc)
+			out = append(out, rc...)
 		default:
 			next = earliest(next, nt)
 		}
@@ -87,14 +88,25 @@ type runStage struct {
 	cachedReverseDeps map[int64][]int64
 }
 
-func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clInfo) (*runcreator.Creator, time.Time, error) {
+func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clInfo) ([]*runcreator.Creator, time.Time, error) {
+	var ret []*runcreator.Creator
+
+	if info.newPatchset {
+		switch rc, err := rs.makeNewPatchsetCreator(ctx, clid, info); {
+		case err != nil:
+			return ret, time.Time{}, err
+		case ret != nil:
+			ret = append(ret, rc)
+		}
+	}
+
 	// Only start with ready CLs. Non-ready ones can't form new Runs anyway.
-	if !info.ready {
-		return nil, time.Time{}, nil
+	if !info.depsReady {
+		return ret, time.Time{}, nil
 	}
 
 	if !rs.markVisited(clid) {
-		return nil, time.Time{}, nil
+		return ret, time.Time{}, nil
 	}
 
 	combo := combo{}
@@ -116,10 +128,10 @@ func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clIn
 	}
 
 	if combo.withNotYetLoadedDeps != nil {
-		return rs.postponeDueToNotYetLoadedDeps(ctx, &combo)
+		return rs.postponeDueToNotYetLoadedDeps(ctx, &combo, ret)
 	}
 	if len(combo.notReady) > 0 {
-		return rs.postponeDueToNotReadyCLs(ctx, &combo)
+		return rs.postponeDueToNotReadyCLs(ctx, &combo, ret)
 	}
 
 	// At this point all CLs in combo are stable, ready and with valid deps.
@@ -153,7 +165,7 @@ func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clIn
 				//  * during cancellation: some CLs' votes have already been removed;
 				//  * a newly ingested LUCI project config splits Run across multiple
 				//    ConfigGroups or even makes one CL unwatched by the project.
-				return rs.postponeDueToExistingRunDiffScope(ctx, &combo, prun)
+				return rs.postponeDueToExistingRunDiffScope(ctx, &combo, prun, ret)
 			case sharedCLsCount == len(combo.all):
 				// The combo scope is exactly the same as Run. This is the most likely
 				// situation -- there is nothing for PM to do but wait.
@@ -184,7 +196,7 @@ func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clIn
 				// tryjobs, which won't even be cancelled. Grrr.
 				// TODO(tandrii): alternatively, consider canceling the existing Run,
 				// similar to CQDaemon.
-				return rs.postponeExpandingExistingRunScope(ctx, &combo, prun)
+				return rs.postponeExpandingExistingRunScope(ctx, &combo, prun, ret)
 			}
 		}
 		panic("unreachable")
@@ -202,7 +214,7 @@ func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clIn
 	case err == datastore.ErrNoSuchEntity:
 		// This is the expected case.
 		// NOTE: actual creation may still fail due to a race, and that's fine.
-		return rc, time.Time{}, nil
+		return append(ret, rc), time.Time{}, nil
 	case err != nil:
 		return nil, time.Time{}, errors.Annotate(err, "failed to check for existing Run %q", existing.ID).Tag(transient.Tag).Err()
 	case !run.IsEnded(existing.Status):
@@ -274,30 +286,72 @@ func (rs *runStage) expandCombo(clid int64, result *combo) {
 	rs.expandComboVisited(info, result)
 }
 
-func (rs *runStage) postponeDueToNotYetLoadedDeps(ctx context.Context, combo *combo) (*runcreator.Creator, time.Time, error) {
+func (rs *runStage) postponeDueToNotYetLoadedDeps(ctx context.Context, combo *combo, ret []*runcreator.Creator) ([]*runcreator.Creator, time.Time, error) {
 	// TODO(crbug/1211576): this waiting can last forever. Component needs to
 	// record how long it has been waiting and abort with clear message to the
 	// user.
 	logging.Warningf(ctx, "%s waits for not yet loaded deps", combo)
-	return nil, time.Time{}, nil
+	return ret, time.Time{}, nil
 }
 
-func (rs *runStage) postponeDueToNotReadyCLs(ctx context.Context, combo *combo) (*runcreator.Creator, time.Time, error) {
+func (rs *runStage) postponeDueToNotReadyCLs(ctx context.Context, combo *combo, ret []*runcreator.Creator) ([]*runcreator.Creator, time.Time, error) {
 	// TODO(crbug/1211576): for safety, this should not wait forever.
 	logging.Warningf(ctx, "%s waits for not yet ready CLs", combo)
-	return nil, time.Time{}, nil
+	return ret, time.Time{}, nil
 }
 
-func (rs *runStage) postponeDueToExistingRunDiffScope(ctx context.Context, combo *combo, r *prjpb.PRun) (*runcreator.Creator, time.Time, error) {
+func (rs *runStage) postponeDueToExistingRunDiffScope(ctx context.Context, combo *combo, r *prjpb.PRun, ret []*runcreator.Creator) ([]*runcreator.Creator, time.Time, error) {
 	// TODO(crbug/1211576): for safety, this should not wait forever.
 	logging.Warningf(ctx, "%s is waiting for a differently scoped run %q to finish", combo, r.GetId())
-	return nil, time.Time{}, nil
+	return ret, time.Time{}, nil
 }
 
-func (rs *runStage) postponeExpandingExistingRunScope(ctx context.Context, combo *combo, r *prjpb.PRun) (*runcreator.Creator, time.Time, error) {
+func (rs *runStage) postponeExpandingExistingRunScope(ctx context.Context, combo *combo, r *prjpb.PRun, ret []*runcreator.Creator) ([]*runcreator.Creator, time.Time, error) {
 	// TODO(crbug/1211576): for safety, this should not wait forever.
 	logging.Warningf(ctx, "%s is waiting for smaller scoped run %q to finish", combo, r.GetId())
-	return nil, time.Time{}, nil
+	return ret, time.Time{}, nil
+}
+func (rs *runStage) makeNewPatchsetCreator(ctx context.Context, clid int64, info *clInfo) (*runcreator.Creator, error) {
+	cgIndex := info.pcl.GetConfigGroupIndexes()[0]
+	cg := rs.pm.ConfigGroup(cgIndex)
+	for _, t := range info.pcl.GetTriggers() {
+		if run.Mode(t.Mode) != run.NewPatchsetRun {
+			continue
+		}
+
+		cl := changelist.CL{ID: common.CLID(clid)}
+		switch err := datastore.Get(ctx, &cl); {
+		case err != nil:
+			return nil, errors.Annotate(err, "failed to load CLs").Tag(transient.Tag).Err()
+		case cl.EVersion != info.pcl.GetEversion():
+			return nil, errors.Annotate(itriager.ErrOutdatedPMState, "CL %d EVersion changed %d => %d", cl.ID, info.pcl.GetEversion(), cl.EVersion).Err()
+		}
+		rc := &runcreator.Creator{
+			LUCIProject:   cg.ProjectString(),
+			ConfigGroupID: cg.ID,
+			InputCLs:      []runcreator.CL{{ID: common.CLID(clid), ExpectedEVersion: info.pcl.Eversion, TriggerInfo: t, Snapshot: cl.Snapshot}},
+			Mode:          run.Mode(t.GetMode()),
+			// Consider the uploader of the patchset as the owner of the Run.
+			Owner: identity.Identity(t.Email),
+			// TODO: If the tricium flag is present here, use it to skip the run creation.
+			Options:                  run.ExtractOptions(cl.Snapshot),
+			ExpectedIncompleteRunIDs: nil, // no Run is expected
+			OperationID:              fmt.Sprintf("PM-%d", mathrand.Int63(ctx)),
+			CreateTime:               t.GetTime().AsTime(),
+		}
+		existing := run.Run{ID: rc.ExpectedRunID()}
+		switch err := datastore.Get(ctx, &existing); {
+		case err == datastore.ErrNoSuchEntity:
+			// This is the expected case.
+			// NOTE: actual creation may still fail due to a race, and that's fine.
+			return rc, nil
+		case err != nil:
+			return nil, errors.Annotate(err, "failed to check for existing Run %q", existing.ID).Tag(transient.Tag).Err()
+		default:
+			return nil, nil
+		}
+	}
+	return nil, nil
 }
 
 func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.ConfigGroup) (*runcreator.Creator, error) {
@@ -417,7 +471,7 @@ func (c *combo) add(info *clInfo) {
 		c.clids[info.pcl.GetClid()] = struct{}{}
 	}
 
-	if !info.ready {
+	if !info.depsReady {
 		c.notReady = append(c.notReady, info)
 	}
 

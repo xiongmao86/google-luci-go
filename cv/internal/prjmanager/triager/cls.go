@@ -20,6 +20,7 @@ import (
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"go.chromium.org/luci/cv/internal/run"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
@@ -93,11 +94,15 @@ type triagedCL struct {
 	//
 	// Not set if CL is .purgingCL is non-nil since CL is already being purged.
 	purgeReasons []*changelist.CLError
-	// ready is true if it can be used in creation of new Runs.
+	// depsReady is true if it can be used in creation of new
+	// dependency-sensitive Runs. I.e. Runs triggered by votes on the
+	// `Commit-Queue` label.
 	//
 	// If true, purgeReason must be nil, and deps must be OK though they may contain
 	// not-yet-loaded deps.
-	ready bool
+	depsReady bool
+	// newPatchset is true if the CL has a new patchset that may trigger a run.
+	newPatchset bool
 }
 
 // triage sets the triagedCL part of clInfo.
@@ -141,8 +146,18 @@ func (info *clInfo) triageInRun(pm pmState) {
 	cgIndex := pcl.GetConfigGroupIndexes()[0]
 	info.deps = triageDeps(pcl, cgIndex, pm)
 	// A purging CL must not be "ready" to avoid creating new Runs with them.
-	if info.deps.OK() && info.purgingCL == nil {
-		info.ready = true
+	if info.purgingCL != nil {
+		return
+	}
+
+	if info.deps.OK() {
+		info.depsReady = true
+	}
+	for _, t := range info.pcl.GetTriggers() {
+		if t.Mode == string(run.NewPatchsetRun) {
+			info.newPatchset = true
+			break
+		}
 	}
 }
 
@@ -214,8 +229,15 @@ func (info *clInfo) triageNew(pm pmState) {
 		panic(fmt.Errorf("PCL %d without ConfigGroup index %s", clid, assumption))
 	case 1:
 		if info.deps = triageDeps(pcl, cgIndexes[0], pm); info.deps.OK() {
-			info.ready = true
-		} else {
+			info.depsReady = true
+		}
+		for _, t := range info.pcl.GetTriggers() {
+			if t.Mode == string(run.NewPatchsetRun) {
+				info.newPatchset = true
+				break
+			}
+		}
+		if !info.depsReady && !info.newPatchset {
 			info.purgeReasons = append(info.purgeReasons, info.deps.makePurgeReason())
 		}
 	default:
