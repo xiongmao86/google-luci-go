@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a64b72d_143614ef",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 14
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-03T21:05:40Z",
+      "side": 1,
+      "message": "cq.proto:L577 shows the following description\n\n```\n// If host, project or path are empty, then they will match anything\n// (\".*\") by default.\n```\n\nSo, in the configuration proto layer, if the value is empty, CV service will treat it as \".*\". Then, why does this lucicfg pass \".*\" for an empty string? If CV server will do it already, there is no reason for lucicfg to perform this substitution.\n\nIf lucicfg will always perform this substitution, it\u0027s better for CV not to support empty values.",
+      "range": {
+        "startLine": 1113,
+        "startChar": 8,
+        "endLine": 1115,
+        "endChar": 47
+      },
+      "revId": "55b8f3c914813ebfc1974462495cc2a1a12f87b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

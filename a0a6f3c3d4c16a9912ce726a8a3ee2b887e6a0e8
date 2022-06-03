@@ -16,6 +16,29 @@
       "message": "Ready for review!\n\nYiwei did a couple rounds of review; the change in the latest patchset is that in the latest patchset, nothing new is generated unless the \"crbug.com/1171945\" experiment is enabled.\n\nThis means that after lucicfg version deployment, config verification will still work, and updating projects\u0027 configs will involve enabling the experiment. Later, the experiment may be removed (see notes in bug).",
       "revId": "a0a6f3c3d4c16a9912ce726a8a3ee2b887e6a0e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d6a834_d8f00d41",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-03T21:05:40Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 606,
+        "startChar": 44,
+        "endLine": 606,
+        "endChar": 45
+      },
+      "revId": "a0a6f3c3d4c16a9912ce726a8a3ee2b887e6a0e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
