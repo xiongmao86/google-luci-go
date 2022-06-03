@@ -131,6 +131,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "046cf16a_c6a1b177",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-03T19:53:56Z",
+      "side": 1,
+      "message": "That works, done.",
+      "parentUuid": "3b414ea7_9d82e6e0",
+      "range": {
+        "startLine": 195,
+        "startChar": 29,
+        "endLine": 195,
+        "endChar": 31
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efde3df7_da19da42",
@@ -250,6 +274,30 @@
       "side": 1,
       "message": "What we\u0027re trying to do here is capture the scenario in which the incoming location_regexp is matching project but not host. If someone specified host and project but not path, e.g. \"https://example.com/my/repo/[+].+\", then this pattern would match.\n\nNote that I didn\u0027t see any examples of this in real configs but it\u0027s a conceivable possibility.",
       "parentUuid": "2e4001be_c9668be6",
+      "range": {
+        "startLine": 542,
+        "startChar": 14,
+        "endLine": 542,
+        "endChar": 51
+      },
+      "revId": "02f28f44d1938d3ac017ee03a896adbf2481d576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771f80ad_171eab51",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-03T19:53:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74a4b080_08b93560",
       "range": {
         "startLine": 542,
         "startChar": 14,

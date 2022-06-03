@@ -385,6 +385,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52257fea_abd42764",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-03T19:53:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "479a4568_88b1b37e",
+      "range": {
+        "startLine": 541,
+        "startChar": 58,
+        "endLine": 541,
+        "endChar": 67
+      },
+      "revId": "ba74cf39786fd1960f4bea3ba43367367bb75820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2fa73b3_d034982c",
