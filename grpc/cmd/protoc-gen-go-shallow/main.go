@@ -21,6 +21,12 @@ import (
 )
 
 func processMessage(gf *protogen.GeneratedFile, msg *protogen.Message) {
+	// Map entry messages are implicit in Go; don't add methods to them because
+	// their struct types don't exist.
+	if msg.Desc.IsMapEntry() {
+		return
+	}
+
 	// Per https://github.com/golang/protobuf/issues/1320, the default code
 	// gen will never create methods with an underscore.
 	gf.Annotate(fmt.Sprintf("%s.Shallow_Clone", msg.GoIdent), msg.Location)
