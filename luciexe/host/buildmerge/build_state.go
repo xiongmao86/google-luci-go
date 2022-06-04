@@ -120,6 +120,15 @@ func (t *buildStateTracker) processDataUnlocked(state *buildState, data []byte) 
 					return errors.Annotate(err, "step[%q].logs[%q]", step.Name, log.Name).Err()
 				}
 			}
+			if mb := step.GetMergeBuild(); mb != nil && mb.FromLogdogStream != "" {
+				var err error
+				mb.FromLogdogStream, _, err = absolutizeURLs(mb.FromLogdogStream, "", t.ldNamespace, t.merger.calculateURLs)
+				if err != nil {
+					step.Status = bbpb.Status_INFRA_FAILURE
+					step.SummaryMarkdown += err.Error()
+					return errors.Annotate(err, "step[%q].merge_build.from_logdog_stream", step.Name).Err()
+				}
+			}
 		}
 		for _, log := range parsedBuild.GetOutput().GetLogs() {
 			var err error
