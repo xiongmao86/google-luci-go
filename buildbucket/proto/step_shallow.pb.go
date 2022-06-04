@@ -15,6 +15,20 @@ func (m *Step) Shallow_Clone() *Step {
 		EndTime:         m.EndTime,
 		Status:          m.Status,
 		Logs:            m.Logs,
+		MergeBuild:      m.MergeBuild,
 		SummaryMarkdown: m.SummaryMarkdown,
+	}
+}
+
+// Shallow_Clone returns a safe shallow clone of this Step_MergeBuild.
+//
+// Calling this on a nil message returns nil.
+func (m *Step_MergeBuild) Shallow_Clone() *Step_MergeBuild {
+	if m == nil {
+		return nil
+	}
+	return &Step_MergeBuild{
+		FromLogdogStream:  m.FromLogdogStream,
+		ToGlobalNamespace: m.ToGlobalNamespace,
 	}
 }

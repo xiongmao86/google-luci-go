@@ -66,7 +66,7 @@ func processFinalBuild(now *timestamppb.Timestamp, build *bbpb.Build) {
 			continue
 		}
 
-		if luciexe.IsMergeStep(s) {
+		if luciexe.GetMergeBuildStream(s) != "" {
 			// It is okay merge step has a non-terminal status at this moment.
 			// The final merge will make sure this merge step is updated with
 			// the final state of sub build in the final build.

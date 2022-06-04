@@ -254,13 +254,12 @@
 // of the responsibilities of the Host Application.
 //
 // The parent can achieve this by recording a Step S (with no children), and
-// a Step.Log named "$build.proto" which points to a "build.proto" stream (see
-// "Updating the Build State"). If step S has multiple logs, the
-// "$build.proto" log must be the first one. This is called a "Merge Step", and
-// is a directive for the host to merge the Build message located in the
-// "$build.proto" log here. Note that the provision that 'Step.Log.Url' fields
-// must be relative still applies here. However, it's the invoker's
-// responsibility to populate $LOGDOG_NAMESPACE with the new, full, namespace.
+// a Step.MergeBuild.from_logdog_stream which points to a "build.proto" stream (see
+// "Updating the Build State"). This is called a "Merge Step", and
+// is a directive for the host to merge Build messages from in the
+// from_logdog_stream log here. Note that this stream name should follow the
+// same provisions specified for "Step.Log.Url". It's the invoker's responsibility
+// to populate $LOGDOG_NAMESPACE with the new, full, namespace.
 // Failure to do this will result in missing logs/step data.
 //
 // (SIDENOTE: There's an internal proposal to improve the Logdog "butler" API so
@@ -290,6 +289,20 @@
 // namespacing rules of the Log.Url fields; Since Log.Url fields are relative to
 // their build's namespace, it's only possible to have a merge step point
 // further 'down' the tree, making it impossible to create a cycle.
+//
+// Recursive Invocation - ChromeOS style
+//
+// Note that there's an option in MergeBuild called 'to_global_namespace'. This
+// mode is NOT RECOMMENDED, and is only added to support legacy ChromeOS
+// builders which relied on this functionality in annotator mode.
+//
+// When this option is turned on, all top-level outputs on the build stream will
+// be merged on top of (i.e. will overwrite) the outputs on the build containing
+// the Merge Step.
+//
+// The downside of using this functionality is that data in the parent build
+// WILL BE ERASED by the merged build stream. In ChromeOS's case this is "OK"
+// because the legacy recipes do a short bootstrap followed by the main payload.
 //
 // Related Libraries
 //
