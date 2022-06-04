@@ -12,19 +12,21 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+//go:build tools
 // +build tools
 
 package main
 
 import (
+	_ "google.golang.org/api/google-api-go-generator"
+	_ "google.golang.org/grpc/cmd/protoc-gen-go-grpc"
+
 	_ "github.com/envoyproxy/protoc-gen-validate"
 	_ "github.com/golang/mock/mockgen"
 	_ "github.com/golang/protobuf/protoc-gen-go"
 	_ "github.com/smartystreets/goconvey"
 	_ "golang.org/x/tools/cmd/goimports"
 	_ "golang.org/x/tools/cmd/stringer"
-	_ "google.golang.org/api/google-api-go-generator"
-	_ "google.golang.org/grpc/cmd/protoc-gen-go-grpc"
 
 	_ "go.chromium.org/luci/gae/tools/proto-gae"
 	_ "go.chromium.org/luci/grpc/cmd/cproto"
