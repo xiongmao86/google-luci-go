@@ -56,14 +56,29 @@ func TestTriage(t *testing.T) {
 		const lProject = "v8"
 
 		const stabilizationDelay = 5 * time.Minute
-		const singIdx, combIdx, anotherIdx = 0, 1, 2
+		const singIdx, combIdx, anotherIdx, singNPRIdx, combNPRIdx = 0, 1, 2, 3, 4
 		cfg := &cfgpb.Config{
 			ConfigGroups: []*cfgpb.ConfigGroup{
 				{Name: "singular"},
-				{Name: "combinable", CombineCls: &cfgpb.CombineCLs{
-					StabilizationDelay: durationpb.New(stabilizationDelay),
-				}},
+				{Name: "combinable",
+					CombineCls: &cfgpb.CombineCLs{StabilizationDelay: durationpb.New(stabilizationDelay)},
+				},
 				{Name: "another"},
+				{Name: "singularWithNPR",
+					Verifiers: &cfgpb.Verifiers{Tryjob: &cfgpb.Verifiers_Tryjob{
+						Builders: []*cfgpb.Verifiers_Tryjob_Builder{
+							{Name: "On upload builder", ModeAllowlist: []string{string(run.NewPatchsetRun)}},
+						},
+					}},
+				},
+				{Name: "combinableWithNPR",
+					CombineCls: &cfgpb.CombineCLs{StabilizationDelay: durationpb.New(stabilizationDelay)},
+					Verifiers: &cfgpb.Verifiers{Tryjob: &cfgpb.Verifiers_Tryjob{
+						Builders: []*cfgpb.Verifiers_Tryjob_Builder{
+							{Name: "On upload builder", ModeAllowlist: []string{string(run.NewPatchsetRun)}},
+						},
+					}},
+				},
 			},
 		}
 		prjcfgtest.Create(ctx, lProject, cfg)
@@ -109,20 +124,21 @@ func TestTriage(t *testing.T) {
 				mods = append(mods, gf.CQ(+2, triggerTime, u))
 			case run.DryRun:
 				mods = append(mods, gf.CQ(+1, triggerTime, u))
+			case run.NewPatchsetRun:
 			default:
 				panic(fmt.Errorf("unsupported %s", mode))
 			}
 			ci := gf.CI(clid, mods...)
-			tr := trigger.Find(ci, nil)
-			So(tr, ShouldHaveLength, 1)
-			So(tr[0].GetMode(), ShouldResemble, string(mode))
+			tr := trigger.Find(ci, cfg.ConfigGroups[grpIndex])
+			So(tr[len(tr)-1].GetMode(), ShouldResemble, string(mode))
 			cl := &changelist.CL{
 				ID:       common.CLID(clid),
 				EVersion: 1,
 				Snapshot: &changelist.Snapshot{Kind: &changelist.Snapshot_Gerrit{Gerrit: &changelist.Gerrit{
 					Host: gHost,
 					Info: ci,
-				}}},
+				},
+				}},
 			}
 			for _, d := range depsCLIDs {
 				cl.Snapshot.Deps = append(cl.Snapshot.Deps, &changelist.Dep{
@@ -131,15 +147,23 @@ func TestTriage(t *testing.T) {
 				})
 			}
 			So(datastore.Put(ctx, cl), ShouldBeNil)
-			pclTrigger := proto.Clone(tr[0]).(*run.Trigger)
-			pclTrigger.Email = ""
-			pclTrigger.GerritAccountId = 0
+			pclTriggers := make([]*run.Trigger, len(tr))
+			for i, t := range tr {
+				pclTriggers[i] = proto.Clone(t).(*run.Trigger)
+				if t.Mode == string(run.NewPatchsetRun) {
+					// new patchset run triggers require leaving the email set,
+					// as this is treated as the owner of the run.
+					continue
+				}
+				pclTriggers[i].Email = ""
+				pclTriggers[i].GerritAccountId = 0
+			}
 			return cl, &prjpb.PCL{
 				Clid:               int64(clid),
 				Eversion:           1,
 				Status:             prjpb.PCL_OK,
 				ConfigGroupIndexes: []int32{grpIndex},
-				Triggers:           []*run.Trigger{pclTrigger},
+				Triggers:           pclTriggers,
 				Deps:               cl.Snapshot.GetDeps(),
 			}
 		}
@@ -254,6 +278,78 @@ func TestTriage(t *testing.T) {
 		})
 
 		Convey("Creates Runs", func() {
+			Convey("NewPatchsetRun", func() {
+				Convey("Without CQ Votes", func() {
+					Convey("Singular", func() {
+						_, pcl := putPCL(33, singNPRIdx, run.NewPatchsetRun, ct.Clock.Now())
+						pm.pb.Pcls = []*prjpb.PCL{pcl}
+						oldC := &prjpb.Component{Clids: []int64{33}, TriageRequired: true}
+						res := mustTriage(oldC)
+						So(res.NewValue, ShouldResembleProto, markTriaged(oldC))
+						So(res.CLsToPurge, ShouldBeEmpty)
+						So(res.RunsToCreate, ShouldHaveLength, 1)
+						rc := res.RunsToCreate[0]
+						So(rc.ConfigGroupID.Name(), ShouldResemble, "singularWithNPR")
+						So(rc.Mode, ShouldResemble, run.NewPatchsetRun)
+						So(rc.InputCLs, ShouldHaveLength, 1)
+						So(rc.InputCLs[0].ID, ShouldEqual, 33)
+					})
+				})
+				Convey("With CQ Votes", func() {
+					Convey("Singular", func() {
+						_, pcl := putPCL(33, singNPRIdx, run.DryRun, ct.Clock.Now())
+						pm.pb.Pcls = []*prjpb.PCL{pcl}
+						oldC := &prjpb.Component{Clids: []int64{33}, TriageRequired: true}
+						res := mustTriage(oldC)
+						So(res.NewValue, ShouldResembleProto, markTriaged(oldC))
+						So(res.CLsToPurge, ShouldBeEmpty)
+						So(res.RunsToCreate, ShouldHaveLength, 2)
+						rcNPR := res.RunsToCreate[0]
+						So(rcNPR.ConfigGroupID.Name(), ShouldResemble, "singularWithNPR")
+						So(rcNPR.Mode, ShouldResemble, run.NewPatchsetRun)
+						So(rcNPR.InputCLs, ShouldHaveLength, 1)
+						So(rcNPR.InputCLs[0].ID, ShouldEqual, 33)
+						rcDR := res.RunsToCreate[1]
+						So(rcDR.ConfigGroupID.Name(), ShouldResemble, "singularWithNPR")
+						So(rcDR.Mode, ShouldResemble, run.DryRun)
+						So(rcDR.InputCLs, ShouldHaveLength, 1)
+						So(rcDR.InputCLs[0].ID, ShouldEqual, 33)
+					})
+					Convey("Combinable ", func() {
+						_, pcl31 := putPCL(31, combNPRIdx, run.FullRun, ct.Clock.Now().Add(-time.Minute), 33)
+						_, pcl32 := putPCL(32, combNPRIdx, run.FullRun, ct.Clock.Now().Add(-time.Second), 31)
+						_, pcl33 := putPCL(33, combNPRIdx, run.FullRun, ct.Clock.Now(), 32, 31)
+						pm.pb.Pcls = []*prjpb.PCL{pcl31, pcl32, pcl33}
+						oldC := &prjpb.Component{Clids: []int64{31, 32, 33}, TriageRequired: true}
+						res := mustTriage(oldC)
+						So(res.NewValue.GetTriageRequired(), ShouldBeFalse)
+						So(res.NewValue.GetDecisionTime().AsTime(), ShouldResemble, ct.Clock.Now().Add(stabilizationDelay).UTC())
+						So(res.CLsToPurge, ShouldBeEmpty)
+						So(res.RunsToCreate, ShouldHaveLength, 3)
+						for _, rc := range res.RunsToCreate {
+							So(rc.Mode, ShouldEqual, run.NewPatchsetRun)
+						}
+
+						ct.Clock.Add(stabilizationDelay)
+
+						oldC = res.NewValue
+						res = mustTriage(oldC)
+						So(res.NewValue.GetTriageRequired(), ShouldBeFalse)
+						So(res.NewValue.GetDecisionTime(), ShouldBeNil)
+						So(res.RunsToCreate, ShouldHaveLength, 4)
+						for _, rc := range res.RunsToCreate {
+							if rc.Mode == run.NewPatchsetRun {
+								continue
+							}
+							So(rc.ConfigGroupID.Name(), ShouldResemble, "combinableWithNPR")
+							So(rc.Mode, ShouldResemble, run.FullRun)
+							So(rc.CreateTime, ShouldEqual, getCQTrigger(pcl33.GetTriggers()).GetTime().AsTime())
+							So(rc.InputCLs, ShouldHaveLength, 3)
+							break
+						}
+					})
+				})
+			})
 			Convey("Singular", func() {
 				Convey("OK", func() {
 					_, pcl := putPCL(33, singIdx, run.DryRun, ct.Clock.Now())
