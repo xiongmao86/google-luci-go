@@ -16,6 +16,149 @@
       "message": "Please take another look; I added more docs and tests (check doc.go) and refactored some other bits into a previous CL.",
       "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d7fee3_91fdda43",
+        "filename": "common/proto/protowalk/attributes.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-04T01:22:31Z",
+      "side": 1,
+      "message": "So recurseMapBool \u003d\u003d recurseMapKind ?",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f3e5842_e8501c95",
+        "filename": "common/proto/protowalk/attributes.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-04T01:22:31Z",
+      "side": 1,
+      "message": "I think \"set\" is a slightly better name than \"update (or \"setOrMatch\" to be more clear). \n\nAnd the docstring could be something like\n\"\n// set will set `a` with other, if `a` is empty and other has a non-empty value.\n//\n// Returns true if `a` is set to other, or `a` and `other` match.\n//\n// Panics ...\n\"",
+      "range": {
+        "startLine": 77,
+        "startChar": 22,
+        "endLine": 77,
+        "endChar": 28
+      },
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b6c5f97_f9c70cb3",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-04T01:22:31Z",
+      "side": 1,
+      "message": "Nit: name it fieldNum?",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e990c6fd_ea0c044f",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-04T01:22:31Z",
+      "side": 1,
+      "message": "nit: separate import group?",
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653ccec9_ecfea1e5",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-04T01:22:31Z",
+      "side": 1,
+      "message": "nit: move plan related logic to a separate file?",
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eac978e_433d83cd",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-04T01:22:31Z",
+      "side": 1,
+      "message": "Why not just declare acc here?",
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9bb674_05c99290",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-04T01:22:31Z",
+      "side": 1,
+      "message": "But why do we need to cap the path?",
+      "range": {
+        "startLine": 182,
+        "startChar": 45,
+        "endLine": 182,
+        "endChar": 47
+      },
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
