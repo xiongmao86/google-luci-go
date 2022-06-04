@@ -46,6 +46,30 @@
       },
       "revId": "33364540e0e551273fbab4f2dbcd7772665fe3f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e7ca0f_d9de000d",
+        "filename": "buildbucket/proto/build_shallow.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-04T01:46:12Z",
+      "side": 1,
+      "message": "NVM... I was confused",
+      "parentUuid": "3598f0dd_6ad9ce7f",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "33364540e0e551273fbab4f2dbcd7772665fe3f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
