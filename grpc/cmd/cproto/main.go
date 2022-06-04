@@ -65,6 +65,10 @@ var (
 		"enable-pgv", false,
 		"enable protoc-gen-validate generation. Makes 'validate/validate.proto' and annotations available.",
 	)
+	enableShallow = flag.Bool(
+		"enable-shallow", false,
+		"enable protoc-gen-go-shallow generation.",
+	)
 )
 
 func run(ctx context.Context, inputDir string) error {
@@ -109,6 +113,7 @@ func run(ctx context.Context, inputDir string) error {
 		GoDeprecatedGRPCPlugin: !*disableGRPC && !*useGRPCPlugin,
 		GoGRPCEnabled:          !*disableGRPC && *useGRPCPlugin,
 		GoPGVEnabled:           *enablePGV,
+		GoShallowEnabled:       *enableShallow,
 	})
 	if err != nil {
 		return err
@@ -236,9 +241,14 @@ func usage() {
 		`Compiles all .proto files in a directory to .go with grpc+prpc+validate support.
 usage: cproto [flags] [dir]
 
-This also has support for github.com/envoyproxy/protoc-gen-validate. Have your
-proto files import "validate/validate.proto" and then add '-enable-pgv' to your
+github.com/envoyproxy/protoc-gen-validate support:
+
+Have your proto files import "validate/validate.proto" and then add '-enable-pgv' to your
 cproto invocation to generate Validate() calls for your proto library.
+
+go.chromium.org/luci/grpc/cmd/protoc-gen-go-shallow support:
+
+Pass '-enable-shallow' to generate Shallow_Clone methods on your messages.
 
 Flags:`)
 	flag.PrintDefaults()
