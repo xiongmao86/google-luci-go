@@ -37,6 +37,7 @@ type CompileParams struct {
 	GoDeprecatedGRPCPlugin bool              // true to use deprecated grpc protoc-gen-go plugin
 	GoGRPCEnabled          bool              // true to use protoc-gen-go-grpc
 	GoPGVEnabled           bool              // enable protoc-gen-validate support
+	GoShallowEnabled       bool              // enable protoc-gen-shallow support
 }
 
 // Compile runs protoc over staged inputs.
@@ -70,6 +71,10 @@ func Compile(ctx context.Context, p *CompileParams) error {
 
 		if p.GoPGVEnabled {
 			args = append(args, fmt.Sprintf("--validate_out=lang=go:%s", p.Inputs.OutputDir))
+		}
+
+		if p.GoShallowEnabled {
+			args = append(args, fmt.Sprintf("--go-shallow_out=%s", p.Inputs.OutputDir))
 		}
 	}
 
