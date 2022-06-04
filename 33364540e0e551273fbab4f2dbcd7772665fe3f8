@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da8fbeb_6cd1cada",
+        "filename": "buildbucket/proto/build_shallow.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-04T01:43:37Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be m.Infra.Shallow_Clone() ?",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "33364540e0e551273fbab4f2dbcd7772665fe3f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
