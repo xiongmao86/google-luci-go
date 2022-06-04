@@ -80,19 +80,18 @@ func processFinalBuild(now *timestamppb.Timestamp, build *bbpb.Build) {
 			copy(newSteps, build.Steps)
 		}
 
-		// make a shallow copy of the step
-		sVal := *s
+		s = s.Shallow_Clone()
 		if !terminalStatus {
-			sVal.Status = bbpb.Status_CANCELED
-			if sVal.SummaryMarkdown != "" {
-				sVal.SummaryMarkdown += "\n"
+			s.Status = bbpb.Status_CANCELED
+			if s.SummaryMarkdown != "" {
+				s.SummaryMarkdown += "\n"
 			}
-			sVal.SummaryMarkdown += "step was never finalized; did the build crash?"
+			s.SummaryMarkdown += "step was never finalized; did the build crash?"
 		}
-		if sVal.EndTime == nil {
-			sVal.EndTime = now
+		if s.EndTime == nil {
+			s.EndTime = now
 		}
-		newSteps[i] = &sVal
+		newSteps[i] = s
 	}
 	build.Steps = newSteps
 	build.UpdateTime = now

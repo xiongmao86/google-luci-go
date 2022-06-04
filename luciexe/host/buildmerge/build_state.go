@@ -135,9 +135,7 @@ func (t *buildStateTracker) processDataUnlocked(state *buildState, data []byte) 
 			if state.build == nil {
 				parsedBuild = &bbpb.Build{}
 			} else {
-				// make a shallow copy of the latest build
-				buildVal := *state.build
-				parsedBuild = &buildVal
+				parsedBuild = state.build.Shallow_Clone()
 			}
 		}
 		setErrorOnBuild(parsedBuild, err)
@@ -228,8 +226,7 @@ func (t *buildStateTracker) finalize() {
 			Status:          bbpb.Status_INFRA_FAILURE,
 		}
 	} else {
-		buildVal := *state.build
-		state.build = &buildVal
+		state.build = state.build.Shallow_Clone()
 	}
 	processFinalBuild(t.merger.clockNow(), state.build)
 
@@ -254,8 +251,7 @@ func (t *buildStateTracker) parseAndSend(data *buffer.Batch) error {
 
 	// if we didn't update state.build, make a shallow copy.
 	if oldBuild == state.build {
-		buildVal := *state.build
-		state.build = &buildVal
+		state.build = state.build.Shallow_Clone()
 	}
 
 	if state.closed {
