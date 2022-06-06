@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d98e564d_bfa766b0",
+        "filename": "milo/frontend/resultui/src/libs/context.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-06T23:02:11Z",
+      "side": 1,
+      "message": "Does it mean if shouldFallback is true, we will let the global handler handle the event, event if the local handler exists?\n\nDoes it make sense to simplify the condition in line 299 to\n\n```\nif (globalHandler \u0026\u0026 (!localContextProviderCounter.get(eventType) || shouldFallback))?\n```",
+      "revId": "c4d6e8b2c5cce9c0b44c9c1f0d7cb8ab33d8dd53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ba3653_028dab6a",
+        "filename": "milo/frontend/resultui/src/libs/context_test.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-06T23:02:11Z",
+      "side": 1,
+      "message": "Should it be \"not updated\"?",
+      "range": {
+        "startLine": 301,
+        "startChar": 9,
+        "endLine": 301,
+        "endChar": 37
+      },
+      "revId": "c4d6e8b2c5cce9c0b44c9c1f0d7cb8ab33d8dd53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
