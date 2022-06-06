@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51724f49_a03a75ed",
+        "filename": "luciexe/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-06T20:08:15Z",
+      "side": 1,
+      "message": "I may miss some background here... Is it possible for those builders to migrate away from the legacy annotations mode?",
+      "range": {
+        "startLine": 296,
+        "startChar": 57,
+        "endLine": 297,
+        "endChar": 64
+      },
+      "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a64653_80d2253d",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-06T20:08:15Z",
+      "side": 1,
+      "message": "Add a TODO to remove this conversion after this CL is deployed?",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 76
+      },
+      "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
