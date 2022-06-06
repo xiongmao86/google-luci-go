@@ -22,6 +22,30 @@
       },
       "revId": "a94eef4ae7c148c3c728c412ab8b470579d8fc4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25f5478_6d6b3b69",
+        "filename": "buildbucket/cmd/bbagent/util/dump_bbagent_arg/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-06T20:25:33Z",
+      "side": 1,
+      "message": "No, this is a `go vet` issue; you\u0027re not supposed to `signal.Notify` on an unbuffered channel.",
+      "parentUuid": "9628fbc6_019f0e52",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 37
+      },
+      "revId": "a94eef4ae7c148c3c728c412ab8b470579d8fc4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
