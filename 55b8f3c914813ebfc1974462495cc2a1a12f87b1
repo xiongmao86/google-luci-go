@@ -46,6 +46,30 @@
       },
       "revId": "55b8f3c914813ebfc1974462495cc2a1a12f87b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ad1117_acb8c49f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 14
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-06T23:04:49Z",
+      "side": 1,
+      "message": "\u003e Here\u0027s my thoughts:\n\u003e \n\u003e I think it would be OK for lucicfg to pass empty string instead of \".*\", but Yiwei noted that it would be more explicit to generate \".*\".\n\u003e \nAn extreme example would be when I read the config, I would be very confused when I see \n```\nlocation_filters {\n}\n```\nwhere it actually means include everything.\n\n```\nlocation_filters {\n  gerrit_host_regexp: \".*\"\n  gerrit_project_regexp: \".*\"\n  path_regexp: \".*\"\n}\n``` \nreads better to me.",
+      "parentUuid": "31780533_e3eb035e",
+      "range": {
+        "startLine": 1113,
+        "startChar": 8,
+        "endLine": 1115,
+        "endChar": 47
+      },
+      "revId": "55b8f3c914813ebfc1974462495cc2a1a12f87b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

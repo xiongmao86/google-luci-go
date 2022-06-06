@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9749a786_9b6a1f36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-06T23:04:49Z",
+      "side": 1,
+      "message": "Can you also bump up the patch version number please?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/version.go;l\u003d24-27?q\u003dlucicfg%20version.go",
+      "revId": "2badde57c70a9a6a37b458530067d0868de9d982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69495bac_fdc4ce56",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 15
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-06T23:04:49Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t look right.",
+      "revId": "2badde57c70a9a6a37b458530067d0868de9d982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1fcbc2_89a22af5",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 15
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-06T23:04:49Z",
+      "side": 1,
+      "message": "nit-nit: What do you think exposing enum like `LOCATION_FILTER_INCLUDE_ALL` and `LOCATION_FILTER_EXCLUDE_ALL` to make it easier for user to write starlark config?",
+      "revId": "2badde57c70a9a6a37b458530067d0868de9d982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
