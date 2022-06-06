@@ -22,6 +22,30 @@
       },
       "revId": "55b8f3c914813ebfc1974462495cc2a1a12f87b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31780533_e3eb035e",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 14
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-06T22:16:06Z",
+      "side": 1,
+      "message": "Here\u0027s my thoughts:\n\nI think it would be OK for lucicfg to pass empty string instead of \".*\", but Yiwei noted that it would be more explicit to generate \".*\".\n\nEither way, I think that CV should accept either \"\" or \".*\" and treat them both the same way. (Or, \"be liberal in what you accept\", like in https://en.wikipedia.org/wiki/Robustness_principle).\n\nI don\u0027t believe there\u0027s a significant downside to (1) lucicfg generally generates \".*\" but \"\" is also allowed and (2) CV accepts \"\" and \".*\" and treats then both the same (i.e. skip matching).",
+      "parentUuid": "6a64b72d_143614ef",
+      "range": {
+        "startLine": 1113,
+        "startChar": 8,
+        "endLine": 1115,
+        "endChar": 47
+      },
+      "revId": "55b8f3c914813ebfc1974462495cc2a1a12f87b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
