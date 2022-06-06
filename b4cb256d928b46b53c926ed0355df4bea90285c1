@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf6272ea_41a146ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-06T23:39:12Z",
+      "side": 1,
+      "message": "It\u0027s `led get-builder` cmd. So it calls Python swarmibuckt.get_task_def to construct input args which doesn\u0027t construct the V2 `Agent` field. So the code should assume the agent field exists. \n\n(BTW, for the get-builder flow, swamring_bot handles cipd installation instead of bbagent).",
+      "parentUuid": "eedcecdf_de7fb840",
+      "revId": "b4cb256d928b46b53c926ed0355df4bea90285c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "98d2aa5b_828839a2",
