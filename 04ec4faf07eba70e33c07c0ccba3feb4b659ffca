@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1445a7_18d11c25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-06T19:36:18Z",
+      "side": 1,
+      "message": "I have some vague memories of learning how the protos interpret the serialized data, like if a repeated key is unmarshaled onto an optional field than the last value will prevail, note that if different fields are populated on the repeated values then the unmarshaling will take the most recent value of each field.\n\nThe gotcha is that this doesn\u0027t work for scalar fields because they are by default pack-encoded in proto3.\n\nThe closest thing to an explanation that I could find in official docco is here: https://developers.google.com/protocol-buffers/docs/encoding#optional\n\nThanks for the question, it made me realize that I hadn\u0027t tested this but only assumed it would work. So I made this to test, and seems to work as expected: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3688877",
+      "parentUuid": "7a148fdf_043f5950",
+      "range": {
+        "startLine": 9,
+        "startChar": 24,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "04ec4faf07eba70e33c07c0ccba3feb4b659ffca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ea63d849_48c50853",
