@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe012bb_0faaf170",
+        "filename": "milo/frontend/resultui/src/libs/context.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-06T23:28:50Z",
+      "side": 1,
+      "message": "If the local handler exists, shouldFallback will never be true.\n\nWe can simply L299 to\n```\nif (globalHandler \u0026\u0026 (!localContextProviderCounter.get(eventType) || this.displatchEvent(subscribeEvent))\n```\nBut that relies on complicated short-circuit rule to deliver the performance and IMO is not easy to understand (or document).\nSo I prefer leaving it as is.",
+      "parentUuid": "d98e564d_bfa766b0",
+      "revId": "c4d6e8b2c5cce9c0b44c9c1f0d7cb8ab33d8dd53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75ba3653_028dab6a",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-06T23:02:11Z",
       "side": 1,
       "message": "Should it be \"not updated\"?",
+      "range": {
+        "startLine": 301,
+        "startChar": 9,
+        "endLine": 301,
+        "endChar": 37
+      },
+      "revId": "c4d6e8b2c5cce9c0b44c9c1f0d7cb8ab33d8dd53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4940af8_4cf60d60",
+        "filename": "milo/frontend/resultui/src/libs/context_test.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-06T23:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ba3653_028dab6a",
       "range": {
         "startLine": 301,
         "startChar": 9,
