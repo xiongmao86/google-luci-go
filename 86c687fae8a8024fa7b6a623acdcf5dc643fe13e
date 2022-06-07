@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d2f7514_072f8261",
+        "filename": "buildbucket/proto/step.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-07T00:09:40Z",
+      "side": 1,
+      "message": "Can you clarify this a little bit more? Are you talking about just output properties or both output props and output logs?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7fe3d2_8f584858",
+        "filename": "luciexe/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-07T00:09:40Z",
+      "side": 1,
+      "message": "move to next line. more than 80 characters.",
+      "range": {
+        "startLine": 257,
+        "startChar": 79,
+        "endLine": 257,
+        "endChar": 83
+      },
+      "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51724f49_a03a75ed",
         "filename": "luciexe/doc.go",
         "patchSetId": 2
@@ -20,6 +66,23 @@
         "endLine": 297,
         "endChar": 64
       },
+      "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "399d23dd_707eba14",
+        "filename": "luciexe/host/buildmerge/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-07T00:09:40Z",
+      "side": 1,
+      "message": "I assume the support for copying over output to global namespace will be added later?",
       "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -43,6 +106,23 @@
         "endLine": 115,
         "endChar": 76
       },
+      "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839ed609_8c2b9ed7",
+        "filename": "luciexe/invoke/options.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-07T00:09:40Z",
+      "side": 1,
+      "message": "I don\u0027t recall this is ever used. Maybe we can switch to MergeBuild directly?",
       "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
