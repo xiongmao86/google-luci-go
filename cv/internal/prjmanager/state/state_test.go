@@ -200,13 +200,18 @@ func TestUpdateConfig(t *testing.T) {
 			203, gf.PS(3), gf.Ref("refs/heads/other"), gf.Project("repo/a"), gf.AllRevs(),
 			gf.CQ(+1, ct.Clock.Now(), gf.U("user-2")), gf.Updated(ct.Clock.Now()),
 		)
+		ci304 := gf.CI(
+			304, gf.PS(4), gf.Ref("refs/heads/main"), gf.Project("repo/a"),
+		)
 		ct.GFake.CreateChange(&gf.Change{Host: ct.gHost, ACLs: gf.ACLPublic(), Info: ci101})
 		ct.GFake.CreateChange(&gf.Change{Host: ct.gHost, ACLs: gf.ACLPublic(), Info: ci202})
 		ct.GFake.CreateChange(&gf.Change{Host: ct.gHost, ACLs: gf.ACLPublic(), Info: ci203})
+		ct.GFake.CreateChange(&gf.Change{Host: ct.gHost, ACLs: gf.ACLPublic(), Info: ci304})
 		ct.GFake.SetDependsOn(ct.gHost, "203_3" /* child */, "202_2" /*parent*/)
 		cl101 := ct.runCLUpdater(ctx, 101)
 		cl202 := ct.runCLUpdater(ctx, 202)
 		cl203 := ct.runCLUpdater(ctx, 203)
+		cl304 := ct.runCLUpdater(ctx, 304)
 
 		s1 := &State{
 			PB: &prjpb.PState{
@@ -492,7 +497,51 @@ func TestUpdateConfig(t *testing.T) {
 					},
 				})
 			})
+			Convey("CL with New Patchset Upload", func() {
+				s1.configGroups[0].Content.Verifiers = &cfgpb.Verifiers{
+					Tryjob: &cfgpb.Verifiers_Tryjob{
+						Builders: []*cfgpb.Verifiers_Tryjob_Builder{
+							{Name: "analyzer", ModeAllowlist: []string{string(run.NewPatchsetRun)}},
+						},
+					},
+				}
 
+				Convey("includes NPR trigger", func() {
+					So(s1.makePCL(ctx, cl304), ShouldResembleProto,
+						&prjpb.PCL{
+							Clid:               int64(cl304.ID),
+							Eversion:           cl304.EVersion,
+							ConfigGroupIndexes: []int32{0}, // g0
+							Triggers: []*run.Trigger{{
+								Mode: string(run.NewPatchsetRun),
+								Time: ci304.Revisions[ci304.CurrentRevision].GetCreated(),
+							}},
+						},
+					)
+				})
+				Convey("omits NPR trigger", func() {
+					Convey("CL with `Tricium: disable` ", func() {
+						cl304.Snapshot.Metadata = []*changelist.StringPair{{Key: "Tricium", Value: "disable"}}
+						So(s1.makePCL(ctx, cl304), ShouldResembleProto,
+							&prjpb.PCL{
+								Clid:               int64(cl304.ID),
+								Eversion:           cl304.EVersion,
+								ConfigGroupIndexes: []int32{0}, // g0
+							},
+						)
+					})
+					Convey("`No-New-Patchset-Run: true`", func() {
+						cl304.Snapshot.Metadata = []*changelist.StringPair{{Key: "No-New-Patchset-Run", Value: "true"}}
+						So(s1.makePCL(ctx, cl304), ShouldResembleProto,
+							&prjpb.PCL{
+								Clid:               int64(cl304.ID),
+								Eversion:           cl304.EVersion,
+								ConfigGroupIndexes: []int32{0}, // g0
+							},
+						)
+					})
+				})
+			})
 			Convey("CL with Commit: false footer has an error", func() {
 				cl101.Snapshot.Metadata = []*changelist.StringPair{{Key: "Commit", Value: "false"}}
 				So(s1.makePCL(ctx, cl101).GetErrors(), ShouldResembleProto, []*changelist.CLError{

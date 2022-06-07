@@ -273,7 +273,7 @@ func (s *State) makePCL(ctx context.Context, cl *changelist.CL) *prjpb.PCL {
 		})
 	}
 
-	s.setTrigger(ci, pcl)
+	s.setTrigger(ci, pcl, hasNewPatchsetRunDisabledFlag(cl.Snapshot.GetMetadata()))
 
 	// Check for "Commit: false" footer after setting Trigger, because this should
 	// only have an effect in the case of an attempted full run.
@@ -331,7 +331,7 @@ func (s *State) tryUsingApplicableConfigGroups(ap *changelist.ApplicableConfig_P
 }
 
 // setTriggers sets a .Triggers of a PCL.
-func (s *State) setTrigger(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
+func (s *State) setTrigger(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL, disableNewPatchsetUpload bool) {
 	// Triggers are a function of a CL and applicable ConfigGroup, which may define
 	// additional modes.
 	// In case of misconfiguration, there may be 0 or 2+ applicable ConfigGroups,
@@ -348,7 +348,12 @@ func (s *State) setTrigger(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
 	triggers := trigger.Find(ci, cg)
 	for _, t := range triggers {
 		switch mode := run.Mode(t.GetMode()); mode {
-		case "", run.DryRun, run.FullRun, run.QuickDryRun, run.NewPatchsetRun:
+		case "", run.DryRun, run.FullRun, run.QuickDryRun:
+			pcl.Triggers = append(pcl.Triggers, t)
+		case run.NewPatchsetRun:
+			if !disableNewPatchsetUpload {
+				pcl.Triggers = append(pcl.Triggers, t)
+			}
 		default:
 			pcl.Errors = append(pcl.Errors, &changelist.CLError{
 				Kind: &changelist.CLError_UnsupportedMode{UnsupportedMode: string(mode)},
@@ -359,7 +364,6 @@ func (s *State) setTrigger(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
 		t.Email = ""
 		t.GerritAccountId = 0
 	}
-	pcl.Triggers = triggers
 }
 
 // loadCLsForPCLs loads CLs from Datastore corresponding to PCLs.
@@ -416,6 +420,22 @@ func hasCommitFalseFlag(metadata []*changelist.StringPair) bool {
 		// Other possible values like "Commit: no" are not recognized.
 		if strings.ToLower(p.Key) == "commit" && strings.ToLower(p.Value) == "false" {
 			return true
+		}
+	}
+	return false
+}
+
+func hasNewPatchsetRunDisabledFlag(metadata []*changelist.StringPair) bool {
+	for _, p := range metadata {
+		switch strings.ToLower(p.Key) {
+		case "tricium":
+			if strings.ToLower(p.Value) == "disable" {
+				return true
+			}
+		case "no-new-patchset-run":
+			if strings.ToLower(p.Value) == "true" {
+				return true
+			}
 		}
 	}
 	return false
