@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be99412_4786729e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-07T01:03:31Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "34cf132d9d9dd9b085d696c02d79171f1817025c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b22fba_27c89da6",
+        "filename": "lucicfg/experiments.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-07T01:03:31Z",
+      "side": 1,
+      "message": "IIUC, Register here is always going to be called after check_version?\n\nedit: ah, I see, setMinVersion applies in the inverted case",
+      "revId": "34cf132d9d9dd9b085d696c02d79171f1817025c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd20c66_2afa5f4b",
+        "filename": "lucicfg/experiments.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-07T01:03:31Z",
+      "side": 1,
+      "message": "panic?",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 23
+      },
+      "revId": "34cf132d9d9dd9b085d696c02d79171f1817025c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d21b8b06_e7a8dcca",
+        "filename": "lucicfg/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-07T01:03:31Z",
+      "side": 1,
+      "message": "imo 1.31",
+      "revId": "34cf132d9d9dd9b085d696c02d79171f1817025c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
