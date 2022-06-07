@@ -27,7 +27,7 @@ option go_package = "go.chromium.org/luci/resultdb/proto/bq;resultpb";
 
 // TestResultRow represents a row in a BigQuery table for result of a functional
 // test case.
-// Next id: 19.
+// Next id: 20.
 message TestResultRow {
   // Exported contains info of the exported invocation.
   //
@@ -72,6 +72,9 @@ message TestResultRow {
 
   // A human-readable explanation of the result, in HTML.
   string summary_html = 9;
+  
+  // The point in time when the immediate parent invocation was created.
+  google.protobuf.Timestamp create_time = 19;
 
   // The point in time when the test case started to execute.
   google.protobuf.Timestamp start_time = 10;

@@ -39,6 +39,7 @@ func TestGenerateArtifactBQRow(t *testing.T) {
 			},
 			parent: &pb.Invocation{
 				Name: "invocations/parent",
+				CreateTime: pbutil.MustTimestampProto(testclock.TestRecentTimeUTC.AddDate(0, 0, 1)),
 			},
 			a: &pb.Artifact{
 				Name:      "invocations/a/tests/ninja:%2F%2Fchrome%2Ftest:foo_tests%2FBarTest.DoBaz/results/result5/artifacts/a",
