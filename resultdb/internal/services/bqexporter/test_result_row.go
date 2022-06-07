@@ -97,6 +97,7 @@ func (i *testResultRowInput) row() protoiface.MessageV1 {
 		Expected:      tr.Expected,
 		Status:        tr.Status.String(),
 		SummaryHtml:   tr.SummaryHtml,
+		CreateTime:    i.parent.CreateTime,
 		StartTime:     tr.StartTime,
 		Duration:      tr.Duration,
 		Tags:          tr.Tags,
