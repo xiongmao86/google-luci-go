@@ -29,6 +29,7 @@ import (
 
 	"github.com/maruel/subcommands"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/encoding/protojson"
 
@@ -41,6 +42,7 @@ import (
 	"go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/exitcode"
+	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/lucictx"
 	"go.chromium.org/luci/server/auth/realms"
@@ -365,21 +367,32 @@ func (r *streamRun) getLocationTags(ctx context.Context) (*sinkpb.LocationTags, 
 }
 
 func (r *streamRun) createInvocation(ctx context.Context, realm string) (ret lucictx.ResultDBInvocation, err error) {
-	invID, err := GenInvID(ctx)
-	if err != nil {
-		return
-	}
-
 	md := metadata.MD{}
-	resp, err := r.recorder.CreateInvocation(ctx, &pb.CreateInvocationRequest{
-		InvocationId: invID,
-		Invocation: &pb.Invocation{
-			Realm: realm,
-		},
-	}, grpc.Header(&md))
-	if err != nil {
-		err = errors.Annotate(err, "failed to create an invocation").Err()
-		return
+	invID := ""
+	resp := &pb.Invocation{}
+	for i := 0; i < 3; i++ {
+		invID, err = GenInvID(ctx)
+		if err != nil {
+			return
+		}
+
+		resp, err = r.recorder.CreateInvocation(ctx, &pb.CreateInvocationRequest{
+			InvocationId: invID,
+			Invocation: &pb.Invocation{
+				Realm: realm,
+			},
+		}, grpc.Header(&md))
+		if st, ok := appstatus.Get(err); ok && st.Code() == codes.AlreadyExists {
+			// Retry the CreateInvocationRequest with a new ID.
+			// Probably the first request actually succeeded but we
+			// didn't receive the response (and thus didn't receive
+			// the upload token).
+			continue
+		}
+		if err != nil {
+			err = errors.Annotate(err, "failed to create an invocation").Err()
+			return
+		}
 	}
 	tks := md.Get(pb.UpdateTokenMetadataKey)
 	if len(tks) == 0 {
