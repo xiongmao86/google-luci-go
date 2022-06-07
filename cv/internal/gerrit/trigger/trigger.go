@@ -72,6 +72,12 @@ func Find(ci *gerritpb.ChangeInfo, cg *cfgpb.ConfigGroup) []*run.Trigger {
 	var ret []*run.Trigger
 	curRevision := ci.GetCurrentRevision()
 	if isPatchsetRunTriggerable(cg) {
+		// TODO(robertocn): Consider not returning the trigger if the patchset
+		// was uploaded more than ~3 hours ago.
+		// This is to avoid making CV keep trying to create a Run that has
+		// already taken place.
+		// Note that unlike CQ-label based triggers, this cannot be removed
+		// upon completionm, like removing votes on the label would.
 		ret = append(ret, &run.Trigger{
 			Mode:  string(run.NewPatchsetRun),
 			Email: ci.Revisions[curRevision].GetUploader().GetEmail(),

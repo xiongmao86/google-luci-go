@@ -23,6 +23,7 @@ import (
 
 	"go.chromium.org/luci/cv/internal/prjmanager/itriager"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"go.chromium.org/luci/cv/internal/run"
 )
 
 // Triage triages a component with 1+ CLs deciding what has to be done now and
@@ -42,7 +43,13 @@ func Triage(ctx context.Context, c *prjpb.Component, s itriager.PMState) (itriag
 	}
 	res.CLsToPurge, nextPurge = stagePurges(ctx, cls, pm)
 
-	if len(res.RunsToCreate) > 0 || len(res.CLsToPurge) > 0 {
+	cqRuns := 0
+	for _, rc := range res.RunsToCreate {
+		if rc.Mode != run.NewPatchsetRun {
+			cqRuns++
+		}
+	}
+	if cqRuns > 0 || len(res.CLsToPurge) > 0 {
 		res.NewValue = c.CloneShallow()
 		res.NewValue.TriageRequired = false
 		// Wait for the Run Creation or the CL Purging to finish, which will result
