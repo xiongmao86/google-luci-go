@@ -139,9 +139,9 @@ func TestRunBuilder(t *testing.T) {
 			return cl
 		}
 		triggerOf := func(cl *changelist.CL) *run.Trigger {
-			t := trigger.Find(cl.Snapshot.GetGerrit().GetInfo(), &cfgpb.ConfigGroup{})
-			So(t, ShouldNotBeNil)
-			return t
+			triggers := trigger.Find(cl.Snapshot.GetGerrit().GetInfo(), &cfgpb.ConfigGroup{})
+			So(triggers, ShouldHaveLength, 1)
+			return triggers[0]
 		}
 
 		ct.Clock.Add(time.Minute)

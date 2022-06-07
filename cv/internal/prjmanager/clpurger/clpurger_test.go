@@ -103,6 +103,8 @@ func TestPurgeCL(t *testing.T) {
 			}})
 		}
 
+		ts := trigger.Find(ci, cfg.GetConfigGroups()[0])
+		So(ts, ShouldHaveLength, 1)
 		// Basic task.
 		task := &prjpb.PurgeCLTask{
 			LuciProject: lProject,
@@ -111,13 +113,12 @@ func TestPurgeCL(t *testing.T) {
 				Clid:        int64(clBefore.ID),
 				Deadline:    timestamppb.New(ct.Clock.Now().Add(10 * time.Minute)),
 			},
-			Trigger: trigger.Find(ci, cfg.GetConfigGroups()[0]),
+			Trigger: ts[0],
 			Reasons: []*changelist.CLError{
 				{Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true}},
 			},
 			ConfigGroups: []string{string(cfgMeta.ConfigGroupIDs[0])},
 		}
-		So(task.Trigger, ShouldNotBeNil)
 
 		schedule := func() error {
 			return datastore.RunInTransaction(ctx, func(tCtx context.Context) error {
@@ -176,7 +177,7 @@ func TestPurgeCL(t *testing.T) {
 			Convey("Trigger is no longer matching latest CL Snapshot", func() {
 				// Simulate old trigger for CQ+1, while snapshot contains CQ+2.
 				gf.CQ(+1, ct.Clock.Now().Add(-time.Hour), gf.U("user-1"))(ci)
-				task.Trigger = trigger.Find(ci, cfg.GetConfigGroups()[0])
+				task.Trigger = trigger.Find(ci, cfg.GetConfigGroups()[0])[0]
 
 				So(schedule(), ShouldBeNil)
 				ct.TQ.Run(ctx, tqtesting.StopAfterTask(prjpb.PurgeProjectCLTaskClass))
