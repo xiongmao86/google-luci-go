@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4c5ee3e_2adadc0c",
+        "filename": "buildbucket/cmd/bbagent/cas.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-07T06:26:02Z",
+      "side": 1,
+      "message": "nit\n\n  return errors.Annotate(cmd.Run(), \"Failed to run ...\").Err()\n\nwould work instead of the `if` (Annotate is noop if err \u003d\u003d nil)",
+      "revId": "b374c8663e778393768c4ea7b61c1e6badac68e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa0b969c_3ec1cb2a",
+        "filename": "buildbucket/cmd/bbagent/cas.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-07T06:26:02Z",
+      "side": 1,
+      "message": "may need to use Get-er\u0027s here; alternately, bbagent should do a pass at the beginning to merge in a minimal structure to the input Build so that nothing needs Get methods.",
+      "revId": "b374c8663e778393768c4ea7b61c1e6badac68e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee272160_8eb4f4c7",
         "filename": "buildbucket/cmd/bbagent/cas.go",
         "patchSetId": 5
@@ -20,6 +54,23 @@
         "endLine": 88,
         "endChar": 18
       },
+      "revId": "b374c8663e778393768c4ea7b61c1e6badac68e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee007a86_0ef29d21",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-07T06:26:02Z",
+      "side": 1,
+      "message": "add docstring for posterity",
       "revId": "b374c8663e778393768c4ea7b61c1e6badac68e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
