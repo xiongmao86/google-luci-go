@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "feeb686b_37c7cef7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-07T00:24:15Z",
+      "side": 1,
+      "message": "I tried adding a separate \"features\" module, but it looks messy because features and experiments share namespace. (E.g. once can register a feature, but then enable it as if it is an experiment). Another annoyance is that project.cfg has only \"experiments\" field (which will end up containing both experiments and features).\n\nSince I don\u0027t want to touch Go code too much, nor make changes to existing experiment names (this would result in project.cfg regeneration), I decided to keep this CL as is. There aren\u0027t many users of this API, they will have to be careful when using `enable_on_min_version`.",
+      "parentUuid": "5d386d2e_80a78b4f",
+      "revId": "3e3341edf975344c461a027f5d9d20b93c2297a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e7791269_be287fec",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
