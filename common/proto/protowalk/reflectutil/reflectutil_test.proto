@@ -42,3 +42,17 @@ message TestPathMessage {
   map<int32, Inner> int_map_inner = 3;
   repeated Inner multi_inner = 4;
 }
+
+message TestShallowCopyMessage {
+  message Inner {
+    string field = 1;
+  }
+
+  string field = 1;
+  repeated string repeated_field = 2;
+  map<string, string> mapped_field = 3;
+
+  Inner inner_msg = 4;
+  repeated Inner repeated_msg = 5;
+  map<string, Inner> mapped_msg = 6;
+}

@@ -16,4 +16,5 @@
 // protobuf reflection including:
 //   * Path for describing paths within proto Messages.
 //   * MapRangeSorted for deterministically iterating over proto Maps.
+//   * ShallowCopy to safely make a shallow copy of a message.
 package reflectutil
