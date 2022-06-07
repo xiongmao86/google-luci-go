@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7c6f38_98c31f71",
+        "filename": "common/gcloud/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-07T23:11:19Z",
+      "side": 1,
+      "message": "I would mention that other objects (like prodWriter) will use this value directly",
+      "range": {
+        "startLine": 90,
+        "startChar": 34,
+        "endLine": 90,
+        "endChar": 41
+      },
+      "revId": "169e4fa9ece18884bace84669e1b5d77f5034713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc060f16_c78144fb",
+        "filename": "common/gcloud/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-07T23:11:19Z",
+      "side": 1,
+      "message": "thank you",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "169e4fa9ece18884bace84669e1b5d77f5034713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8a5ebedf_5850e214",
@@ -14,6 +60,30 @@
       "writtenOn": "2022-06-07T23:03:26Z",
       "side": 1,
       "message": "this is total BS btw\n\nWrites done by cloud.google.com/go/storage are asynchronous (at least in the current version we are using). Retrying here will not help much. w.writer.Write just dumps bytes to io.PipeWriter.\n\ncommon/gcloud/gs library should not exist, it is just a source of errors and confusion...",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "169e4fa9ece18884bace84669e1b5d77f5034713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0798601_e8285e4f",
+        "filename": "common/gcloud/gs/writer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-07T23:11:19Z",
+      "side": 1,
+      "message": "\u003e this is total BS btw\n\u003e \n\u003e Writes done by cloud.google.com/go/storage are asynchronous (at least in the current version we are using). Retrying here will not help much. w.writer.Write just dumps bytes to io.PipeWriter.\n\u003e \n\u003e common/gcloud/gs library should not exist, it is just a source of errors and confusion...\n\n👍",
+      "parentUuid": "8a5ebedf_5850e214",
       "range": {
         "startLine": 54,
         "startChar": 1,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1974d62_254e92e1",
+        "filename": "common/gcloud/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-07T23:11:19Z",
+      "side": 0,
+      "message": "lol wat",
+      "revId": "92806d7afd6f2c29e30e33218e112090c99dc49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
