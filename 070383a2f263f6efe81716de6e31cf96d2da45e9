@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee4fc5e_47e9f9fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-07T01:03:53Z",
+      "side": 1,
+      "message": "I haven\u0027t finished yet. Looks fine so far, I just have nits and items to consider.",
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413abf73_c114aea4",
+        "filename": "common/proto/protowalk/doc.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-07T01:03:53Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1918c443_34d93c5f",
+        "filename": "common/proto/protowalk/field_processor.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-07T01:03:53Z",
+      "side": 1,
+      "message": "Consider making it a separate kind or entity or something, since this method operates on a different category of objects and has a lot of restrictions that would be nice to enforce via types somehow. \n\nFor example,\n\n```\nfunc init() {\n  protowalk.RegisterProcessor(\u0026DeprecatedProcessor{}, func(field ...) ProcessAttr {\n     ...\n  })\n}\n```\n\nThis makes it clear it is \"a class method\" and there\u0027s no \"this\" which can incorrectly be referenced in the implementation (in exchange for init() shit).\n\nI\u0027m not insisting, asking to consider.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 62
+      },
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0449aebd_9b814986",
+        "filename": "common/proto/protowalk/field_processor.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-07T01:03:53Z",
+      "side": 1,
+      "message": "\"Result\" is a pair and you are asking to return only one element of it. Why not just return it directly? To be able to return nil? In some circles returning nil to indicate \"no result\" is considered a bad practice and an alternative is `(processed bool, result string)` tuple. (Also consider type-aliasing \"string\" with something so it is easier to replace later in case we want not just strings).\n\nI\u0027m not insisting. It is just odd to return a pair, but always ignore one of its elements.",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7150521_28f119d6",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-07T01:03:53Z",
+      "side": 1,
+      "message": "considering all request handlers will be calling this, possibly multiple times, it may make sense to optimize this a little bit:\n\n1. Calculate the key outside of any locks.\n2. Use RWLock to avoid blocking on a single global section.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 43
+      },
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b1e05b_fb155be0",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-07T01:03:53Z",
+      "side": 1,
+      "message": "nit: del, useless",
+      "range": {
+        "startLine": 177,
+        "startChar": 62,
+        "endLine": 177,
+        "endChar": 65
+      },
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a43a16c8_316a2c45",
+        "filename": "common/proto/protowalk/processor_deprecated.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-07T01:03:53Z",
+      "side": 1,
+      "message": "nit: optionally clear",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2696ed_7dd92cae",
+        "filename": "common/proto/protowalk/result.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-07T01:03:53Z",
+      "side": 1,
+      "message": "nit: early exit if num\u003d\u003d0 to avoid allocating empty slice",
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
