@@ -273,7 +273,7 @@ func (s *State) makePCL(ctx context.Context, cl *changelist.CL) *prjpb.PCL {
 		})
 	}
 
-	s.setTriggers(ci, pcl)
+	s.setTrigger(ci, pcl)
 
 	// Check for "Commit: false" footer after setting Trigger, because this should
 	// only have an effect in the case of an attempted full run.
@@ -330,8 +330,8 @@ func (s *State) tryUsingApplicableConfigGroups(ap *changelist.ApplicableConfig_P
 	return true
 }
 
-// setTriggers sets the .Triggers field of a PCL.
-func (s *State) setTriggers(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
+// setTriggers sets a .Triggers of a PCL.
+func (s *State) setTrigger(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
 	// Triggers are a function of a CL and applicable ConfigGroup, which may define
 	// additional modes.
 	// In case of misconfiguration, there may be 0 or 2+ applicable ConfigGroups,
@@ -348,7 +348,7 @@ func (s *State) setTriggers(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
 	triggers := trigger.Find(ci, cg)
 	for _, t := range triggers {
 		switch mode := run.Mode(t.GetMode()); mode {
-		case "", run.DryRun, run.FullRun, run.QuickDryRun:
+		case "", run.DryRun, run.FullRun, run.QuickDryRun, run.NewPatchsetRun:
 		default:
 			pcl.Errors = append(pcl.Errors, &changelist.CLError{
 				Kind: &changelist.CLError_UnsupportedMode{UnsupportedMode: string(mode)},

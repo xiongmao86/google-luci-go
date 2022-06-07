@@ -18,10 +18,9 @@ import (
 	"fmt"
 	"time"
 
-	"google.golang.org/protobuf/types/known/timestamppb"
-
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 // triageCLs decides whether individual CLs ought to be acted upon.

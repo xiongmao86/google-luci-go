@@ -150,18 +150,42 @@ func shouldCancel(ctx context.Context, cl *changelist.CL, rcl *run.RunCL, cg *pr
 //
 // A trigger is no longer valid if it is no longer present in the list of
 // triggers found in the CL.
-func hasTriggerChanged(old *run.Trigger, triggers []*run.Trigger, clURL string) string {
+//
+// This function tries to detect the nature of the change and returns it as a
+// string.
+func hasTriggerChanged(old *run.Trigger, all []*run.Trigger, clURL string) string {
+	var cur *run.Trigger
+
+	// If the old trigger is in NewPatchsetRun mode, only compare against a
+	// NewPatchsetRun mode trigger.
+	// If the old trigger is not in NewPatchsetRun mode, compare it against the
+	// first trigger that is not NewPatchsetRun mode.
+	switch old.GetMode() {
+	case string(run.NewPatchsetRun):
+		for _, t := range all {
+			if t.GetMode() == old.GetMode() {
+				cur = t
+				break
+			}
+		}
+	default:
+		for _, t := range all {
+			if t.GetMode() != string(run.NewPatchsetRun) {
+				cur = t
+				break
+			}
+		}
+	}
+
 	switch {
-	case len(triggers) == 0:
+	case cur == nil:
 		return fmt.Sprintf("the %s trigger on %s has been removed", old.GetMode(), clURL)
-	case len(triggers) != 1:
-		panic("hasTriggerChanged has not been updated to support multiple triggers")
-	case old.GetMode() != triggers[0].GetMode():
-		return fmt.Sprintf("the triggering vote on %s has requested a different run mode: %s", clURL, triggers[0].GetMode())
-	case !old.GetTime().AsTime().Equal(triggers[0].GetTime().AsTime()):
+	case old.GetMode() != cur.GetMode():
+		return fmt.Sprintf("the triggering vote on %s has requested a different run mode: %s", clURL, cur.GetMode())
+	case !old.GetTime().AsTime().Equal(cur.GetTime().AsTime()):
 		return fmt.Sprintf(
 			"the timestamp of the triggering vote on %s has changed from %s to %s",
-			clURL, old.GetTime().AsTime(), triggers[0].GetTime().AsTime())
+			clURL, old.GetTime().AsTime(), cur.GetTime().AsTime())
 	default:
 		// Theoretically, if the triggering user changes, it should also be counted
 		// as changed trigger. However, checking whether triggering time has changed

@@ -59,11 +59,9 @@ func triageDeps(pcl *prjpb.PCL, cgIndex int32, pm pmState) *triagedDeps {
 	for _, dep := range pcl.GetDeps() {
 		dPCL := pm.PCL(dep.GetClid())
 		res.categorize(pcl, cgIndex, cg, dPCL, dep)
-		if len(dPCL.GetTriggers()) != 0 {
-			if tPB := dPCL.GetTriggers()[0].GetTime(); tPB != nil {
-				if t := tPB.AsTime(); res.lastTriggered.IsZero() || res.lastTriggered.Before(t) {
-					res.lastTriggered = t
-				}
+		if tPB := getCQTrigger(dPCL.GetTriggers()).GetTime(); tPB != nil {
+			if t := tPB.AsTime(); res.lastTriggered.IsZero() || res.lastTriggered.Before(t) {
+				res.lastTriggered = t
 			}
 		}
 	}
@@ -150,13 +148,8 @@ func (t *triagedDeps) categorize(pcl *prjpb.PCL, cgIndex int32, cg *cfgpb.Config
 		return
 	}
 
-	var tr, dtr *run.Trigger
-	if len(pcl.GetTriggers()) != 0 {
-		tr = pcl.GetTriggers()[0]
-	}
-	if len(dPCL.GetTriggers()) != 0 {
-		dtr = dPCL.GetTriggers()[0]
-	}
+	tr := getCQTrigger(pcl.GetTriggers())
+	dtr := getCQTrigger(dPCL.GetTriggers())
 	if cg.GetCombineCls() == nil {
 		t.categorizeSingle(tr, dtr, dep, cg)
 	} else {
@@ -247,4 +240,13 @@ func (t *triagedDeps) iterateNotSubmitted(pcl *prjpb.PCL, clbk func(dep *changel
 			all = all[1:]
 		}
 	}
+}
+
+func getCQTrigger(ts []*run.Trigger) *run.Trigger {
+	for _, t := range ts {
+		if t.GetMode() != string(run.NewPatchsetRun) {
+			return t
+		}
+	}
+	return nil
 }

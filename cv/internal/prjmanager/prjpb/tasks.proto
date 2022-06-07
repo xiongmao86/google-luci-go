@@ -50,10 +50,13 @@ message KickManageProjectTask {
 //
 // Queue: "purge-project-cl".
 message PurgeCLTask {
+  // Next field id: 8
+  reserved 3;
+
   string luci_project = 1;
   PurgingCL purging_cl = 2;
 
-  repeated cv.internal.run.Trigger triggers = 3;
+  repeated cv.internal.run.Trigger triggers = 7;
 
   repeated cv.internal.changelist.CLError reasons = 5;
 
