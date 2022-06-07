@@ -53,7 +53,7 @@ message PurgeCLTask {
   string luci_project = 1;
   PurgingCL purging_cl = 2;
 
-  cv.internal.run.Trigger trigger = 3;
+  repeated cv.internal.run.Trigger triggers = 3;
 
   repeated cv.internal.changelist.CLError reasons = 5;
 
