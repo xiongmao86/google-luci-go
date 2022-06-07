@@ -22,6 +22,30 @@
       },
       "revId": "60fbdb8a9e9bc43c784d3cfab86243f2f7836b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70cc1b46_7e71a7d7",
+        "filename": "milo/backend/batch_check_permissions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-07T00:03:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77452539_c954a135",
+      "range": {
+        "startLine": 68,
+        "startChar": 79,
+        "endLine": 68,
+        "endChar": 82
+      },
+      "revId": "60fbdb8a9e9bc43c784d3cfab86243f2f7836b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
