@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "452e8065_9ad8145b",
+        "filename": "buildbucket/cmd/bbagent/cas.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-07T21:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c5ee3e_2adadc0c",
+      "revId": "b374c8663e778393768c4ea7b61c1e6badac68e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa0b969c_3ec1cb2a",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-07T06:26:02Z",
       "side": 1,
       "message": "may need to use Get-er\u0027s here; alternately, bbagent should do a pass at the beginning to merge in a minimal structure to the input Build so that nothing needs Get methods.",
+      "revId": "b374c8663e778393768c4ea7b61c1e6badac68e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1744f936_24bf7463",
+        "filename": "buildbucket/cmd/bbagent/cas.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-07T21:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa0b969c_3ec1cb2a",
       "revId": "b374c8663e778393768c4ea7b61c1e6badac68e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ce201b_20a53628",
+        "filename": "buildbucket/cmd/bbagent/cas.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-07T21:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee272160_8eb4f4c7",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 18
+      },
+      "revId": "b374c8663e778393768c4ea7b61c1e6badac68e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee007a86_0ef29d21",
@@ -71,6 +131,24 @@
       "writtenOn": "2022-06-07T06:26:02Z",
       "side": 1,
       "message": "add docstring for posterity",
+      "revId": "b374c8663e778393768c4ea7b61c1e6badac68e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65cab970_3c080a7d",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-07T21:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee007a86_0ef29d21",
       "revId": "b374c8663e778393768c4ea7b61c1e6badac68e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
