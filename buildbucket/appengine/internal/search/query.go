@@ -253,6 +253,9 @@ func (q *Query) fetchOnBuild(ctx context.Context) (*pb.SearchBuildsResponse, err
 	if idHigh != 0 {
 		dq = dq.Lt("__key__", datastore.KeyForObj(ctx, &model.Build{ID: idHigh}))
 	}
+	if idLow != 0 && idHigh != 0 && idLow >= idHigh {
+		return &pb.SearchBuildsResponse{}, nil
+	}
 
 	if q.DescendantOf != 0 {
 		dq = dq.Eq("ancestor_ids", q.DescendantOf)
@@ -487,7 +490,8 @@ func (q *Query) idRange() (idLow, idHigh int64) {
 	}
 
 	if q.PageToken != "" {
-		if minExclusiveID, _ := strconv.ParseInt(q.PageToken[len("id>"):], 10, 64); minExclusiveID+1 > idLow {
+		minExclusiveID, _ := strconv.ParseInt(q.PageToken[len("id>"):], 10, 64)
+		if minExclusiveID+1 > idLow {
 			idLow = minExclusiveID + 1
 		}
 	}
