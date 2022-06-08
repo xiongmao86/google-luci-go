@@ -22,6 +22,29 @@
       },
       "revId": "345779ef876644070e7525c82bfcd8a22f8a77f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10f4d1d_3c301f81",
+        "filename": "resultdb/proto/bq/test_result_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-08T00:33:26Z",
+      "side": 1,
+      "message": "parent_create_time? \n\nan alternative would be to add create_time to the InvocationRecord for the parent and exported fields.",
+      "range": {
+        "startLine": 77,
+        "startChar": 28,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "345779ef876644070e7525c82bfcd8a22f8a77f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
