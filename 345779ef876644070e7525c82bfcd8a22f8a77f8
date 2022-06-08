@@ -45,6 +45,30 @@
       },
       "revId": "345779ef876644070e7525c82bfcd8a22f8a77f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe6f6d6b_ebf54f0b",
+        "filename": "resultdb/proto/bq/test_result_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-08T00:36:46Z",
+      "side": 1,
+      "message": "\u003e parent_create_time? \n\u003e \n\u003e an alternative would be to add create_time to the InvocationRecord for the parent and exported fields.\n\nThat means the create_time will be added to text_artifact tables. It may not be an issue though",
+      "parentUuid": "b10f4d1d_3c301f81",
+      "range": {
+        "startLine": 77,
+        "startChar": 28,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "345779ef876644070e7525c82bfcd8a22f8a77f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
