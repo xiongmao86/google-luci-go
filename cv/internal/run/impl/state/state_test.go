@@ -65,7 +65,7 @@ func TestCheckTree(t *testing.T) {
 		client := ct.TreeFake.Client()
 
 		Convey("Open", func() {
-			ct.TreeFake.ModifyState(ctx, tree.Open)
+			ct.TreeFake.ModifyState(ctx, tree.Open, nil)
 			open, err := rs.CheckTree(ctx, client)
 			So(err, ShouldBeNil)
 			So(open, ShouldBeTrue)
@@ -74,7 +74,7 @@ func TestCheckTree(t *testing.T) {
 		})
 
 		Convey("Closed", func() {
-			ct.TreeFake.ModifyState(ctx, tree.Closed)
+			ct.TreeFake.ModifyState(ctx, tree.Closed, nil)
 			open, err := rs.CheckTree(ctx, client)
 			So(err, ShouldBeNil)
 			So(open, ShouldBeFalse)
@@ -83,7 +83,7 @@ func TestCheckTree(t *testing.T) {
 		})
 
 		Convey("Closed but ignored", func() {
-			ct.TreeFake.ModifyState(ctx, tree.Closed)
+			ct.TreeFake.ModifyState(ctx, tree.Closed, nil)
 			rs.Run.Options = &run.Options{SkipTreeChecks: true}
 			open, err := rs.CheckTree(ctx, client)
 			So(err, ShouldBeNil)
@@ -93,7 +93,7 @@ func TestCheckTree(t *testing.T) {
 		})
 
 		Convey("Tree not defined", func() {
-			ct.TreeFake.ModifyState(ctx, tree.Closed)
+			ct.TreeFake.ModifyState(ctx, tree.Closed, nil)
 			prjcfgtest.Update(ctx, lProject, &cfgpb.Config{
 				ConfigGroups: []*cfgpb.ConfigGroup{
 					{Name: "main"},

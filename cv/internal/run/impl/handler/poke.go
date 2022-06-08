@@ -39,7 +39,7 @@ func (impl *Impl) Poke(ctx context.Context, rs *state.RunState) (*Result, error)
 		rs.Submission = proto.Clone(rs.Submission).(*run.Submission)
 		switch open, err := rs.CheckTree(ctx, impl.TreeClient); {
 		case err != nil:
-			return nil, err
+			return impl.checkTreeStatusFailure(ctx, rs, err, false)
 		case !open:
 			if err := impl.RM.PokeAfter(ctx, rs.ID, treeCheckInterval); err != nil {
 				return nil, err

@@ -30,6 +30,8 @@ type Fake struct {
 	TreeStatus tree.Status
 	// mu protects access/mutation to this fake Tree.
 	mu sync.RWMutex
+	// Error forces FetchLatest to fail when set.
+	Error error
 }
 
 // NewFake returns a fake Tree.
@@ -48,9 +50,10 @@ func (f *Fake) Client() tree.Client {
 }
 
 // ModifyState changes the state of this fake Tree.
-func (f *Fake) ModifyState(ctx context.Context, newState tree.State) {
+func (f *Fake) ModifyState(ctx context.Context, newState tree.State, err error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
+	f.Error = err
 	if f.TreeStatus.State != newState {
 		f.TreeStatus.State = newState
 		f.TreeStatus.Since = clock.Now(ctx).UTC()
@@ -66,5 +69,9 @@ var _ tree.Client = (*client)(nil)
 func (c *client) FetchLatest(ctx context.Context, endpoint string) (tree.Status, error) {
 	c.fake.mu.RLock()
 	defer c.fake.mu.RUnlock()
+	switch {
+	case c.fake.Error != nil:
+		return tree.Status{}, c.fake.Error
+	}
 	return c.fake.TreeStatus, nil
 }

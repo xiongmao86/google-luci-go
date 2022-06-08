@@ -309,7 +309,8 @@ type Submission struct {
 	FailedCls []int64 `protobuf:"varint,5,rep,packed,name=failed_cls,json=failedCls,proto3" json:"failed_cls,omitempty"`
 	// If True, Tree is currently in open state.
 	TreeOpen bool `protobuf:"varint,10,opt,name=tree_open,json=treeOpen,proto3" json:"tree_open,omitempty"`
-	// The timestamp when the Tree status was last fetched.
+	// The timestamp when the Tree status was last fetched or, if the fetch has
+	// not succeeded at least once, the first time that fetching the status failed.
 	LastTreeCheckTime *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=last_tree_check_time,json=lastTreeCheckTime,proto3" json:"last_tree_check_time,omitempty"`
 }
 

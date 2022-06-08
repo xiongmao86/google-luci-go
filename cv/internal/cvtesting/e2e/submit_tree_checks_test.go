@@ -51,7 +51,7 @@ func TestSubmissionDuringClosedTree(t *testing.T) {
 			gChangeSubmit: "This is a revert.\n\nNo-Tree-Checks: True\nNo-Try: True",
 		}
 
-		ct.TreeFake.ModifyState(ctx, tree.Closed)
+		ct.TreeFake.ModifyState(ctx, tree.Closed, nil)
 
 		cfg := MakeCfgSingular("cg0", gHost, gRepo, gRef)
 		cfg.ConfigGroups[0].Verifiers.TreeStatus = &cfgpb.Verifiers_TreeStatus{

@@ -16,6 +16,7 @@ package handler
 
 import (
 	"context"
+	"fmt"
 	"testing"
 	"time"
 
@@ -152,7 +153,7 @@ func TestPokeRecheckTree(t *testing.T) {
 				})
 
 				Convey("Close", func() {
-					ct.TreeFake.ModifyState(ctx, tree.Closed)
+					ct.TreeFake.ModifyState(ctx, tree.Closed, nil)
 					res, err := h.Poke(ctx, rs)
 					So(err, ShouldBeNil)
 					So(res.SideEffectFn, ShouldBeNil)
@@ -165,6 +166,25 @@ func TestPokeRecheckTree(t *testing.T) {
 						LastTreeCheckTime: timestamppb.New(now),
 					})
 					runtest.AssertReceivedPoke(ctx, rid, now.Add(1*time.Minute))
+				})
+
+				Convey("Failed", func() {
+					ct.TreeFake.ModifyState(ctx, tree.StateUnknown, fmt.Errorf("error retrieving tree status"))
+					Convey("Not too long", func() {
+						_, err := h.Poke(ctx, rs)
+						So(err, ShouldNotBeNil)
+					})
+
+					Convey("Too long", func() {
+						rs.Submission.LastTreeCheckTime = timestamppb.New(now.Add(-11 * time.Minute))
+						res, err := h.Poke(ctx, rs)
+						So(err, ShouldBeNil)
+						So(res.SideEffectFn, ShouldNotBeNil)
+						So(res.PreserveEvents, ShouldBeFalse)
+						So(res.PostProcessFn, ShouldBeNil)
+						So(res.State.Status, ShouldEqual, run.Status_CANCELLED)
+						So(res.State.CancellationReasons, ShouldContain, "consistently failed to retrieve tree status")
+					})
 				})
 			})
 

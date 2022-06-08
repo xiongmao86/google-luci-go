@@ -97,14 +97,14 @@ func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *state.RunState) 
 			rs.Submission = proto.Clone(rs.Submission).(*run.Submission)
 		}
 
-		switch treeOpen, err := rs.CheckTree(ctx, impl.TreeClient); {
-		case err != nil:
-			return nil, err
+		switch treeOpen, treeErr := rs.CheckTree(ctx, impl.TreeClient); {
+		case treeErr != nil:
+			return impl.checkTreeStatusFailure(ctx, rs, treeErr, true)
 		case !treeOpen:
 			err := parallel.WorkPool(2, func(work chan<- func() error) {
 				work <- func() error {
 					// Tree is closed, revisit after 1 minute.
-					return impl.RM.PokeAfter(ctx, rs.ID, 1*time.Minute)
+					return impl.RM.PokeAfter(ctx, rs.ID, treeCheckInterval)
 				}
 				work <- func() error {
 					// Give up the Submit Queue while waiting for tree to open.

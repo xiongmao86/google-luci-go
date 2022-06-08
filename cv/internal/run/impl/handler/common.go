@@ -90,6 +90,37 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status)
 	)
 }
 
+const treeStatusFailureTransiencyTreshold = 10 * time.Minute
+
+// checkTreeStatusFailure checks if, given an error caused by failing to fetch
+// the tree status, such failure is consistent over time and if so, cancels the
+// Run.
+//
+// If releaseQueue is set, it will release the submit queue before returning.
+func (impl *Impl) checkTreeStatusFailure(ctx context.Context, rs *state.RunState, err error, releaseQueue bool) (*Result, error) {
+	if releaseQueue {
+		releaseErr := releaseSubmitQueue(ctx, rs, impl.RM)
+		if releaseErr != nil {
+			return nil, releaseErr
+		}
+	}
+
+	switch {
+	case err == nil:
+		panic("Expected an error caused by failing to fetch the tree status")
+
+	case rs.Submission.LastTreeCheckTime == nil:
+		// Fail closed.
+		rs.Submission.LastTreeCheckTime = timestamppb.New(clock.Now(ctx))
+		rs.Submission.TreeOpen = false
+		return &Result{State: rs}, impl.RM.PokeAfter(ctx, rs.ID, treeCheckInterval)
+	case clock.Since(ctx, rs.Submission.LastTreeCheckTime.AsTime()) > treeStatusFailureTransiencyTreshold:
+		return impl.Cancel(ctx, rs, []string{"consistently failed to retrieve tree status"})
+	default:
+		return nil, err
+	}
+}
+
 // removeRunFromCLs atomically updates state of CL entities involved in this Run.
 //
 // For each CL:
