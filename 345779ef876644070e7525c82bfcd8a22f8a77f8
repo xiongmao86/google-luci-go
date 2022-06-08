@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cfdc49_5e7e5cc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-06-08T02:01:59Z",
+      "side": 1,
+      "message": "As discussed if it\u0027s not used to change the partition time column, might be nice to include the timing info along with the other requested timing info into the tags. ",
+      "revId": "345779ef876644070e7525c82bfcd8a22f8a77f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e206b10_958a4a83",
