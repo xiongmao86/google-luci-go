@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b3e41f_fa8b9ae5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-08T18:16:39Z",
+      "side": 1,
+      "message": "can you elaborate on the problem a bit more here? e.g. \"before when X+Y, Z happened, but now A happens instead\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 60,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "5c5caa758a3c302e25fbe377d13f6217d46826f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c4e3409b_3f30027f",
@@ -14,6 +37,29 @@
       "writtenOn": "2022-06-08T17:58:45Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "5c5caa758a3c302e25fbe377d13f6217d46826f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b6caf0_626b2979",
+        "filename": "buildbucket/appengine/internal/search/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-08T18:16:39Z",
+      "side": 1,
+      "message": "I assume that idHigh is meant to be exclusive with idLow then, given the \u0027\u003d\u0027 here?",
+      "range": {
+        "startLine": 256,
+        "startChar": 40,
+        "endLine": 256,
+        "endChar": 41
+      },
       "revId": "5c5caa758a3c302e25fbe377d13f6217d46826f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
