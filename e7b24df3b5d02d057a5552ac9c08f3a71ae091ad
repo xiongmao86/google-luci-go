@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9805541_7df7c0cc",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-09T00:45:54Z",
+      "side": 1,
+      "message": "nit: publishes",
+      "range": {
+        "startLine": 54,
+        "startChar": 61,
+        "endLine": 54,
+        "endChar": 73
+      },
+      "revId": "e7b24df3b5d02d057a5552ac9c08f3a71ae091ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ef627a_a4f76b34",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-09T00:45:54Z",
+      "side": 1,
+      "message": "Nit: errors.Annotate?",
+      "revId": "e7b24df3b5d02d057a5552ac9c08f3a71ae091ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5361e375_c00f5357",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-09T00:45:54Z",
+      "side": 1,
+      "message": "(Unrelated to this CL, probably in a follow up CL) we should extract the encoding and decoding the build token to a separate module.",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 164,
+        "endChar": 23
+      },
+      "revId": "e7b24df3b5d02d057a5552ac9c08f3a71ae091ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4daa0ce_d4e31b07",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-09T00:45:54Z",
+      "side": 1,
+      "message": "No need to pass in err as an argument?",
+      "range": {
+        "startLine": 164,
+        "startChar": 42,
+        "endLine": 164,
+        "endChar": 53
+      },
+      "revId": "e7b24df3b5d02d057a5552ac9c08f3a71ae091ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
