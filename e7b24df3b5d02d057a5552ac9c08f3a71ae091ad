@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "051d856b_3a1ab417",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-09T20:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9805541_7df7c0cc",
+      "range": {
+        "startLine": 54,
+        "startChar": 61,
+        "endLine": 54,
+        "endChar": 73
+      },
+      "revId": "e7b24df3b5d02d057a5552ac9c08f3a71ae091ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11ef627a_a4f76b34",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-06-09T00:45:54Z",
       "side": 1,
       "message": "Nit: errors.Annotate?",
+      "revId": "e7b24df3b5d02d057a5552ac9c08f3a71ae091ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a26356b_26fe9a67",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-09T20:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11ef627a_a4f76b34",
       "revId": "e7b24df3b5d02d057a5552ac9c08f3a71ae091ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +124,54 @@
         "startChar": 42,
         "endLine": 164,
         "endChar": 53
+      },
+      "revId": "e7b24df3b5d02d057a5552ac9c08f3a71ae091ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a44c3eb_0faf6fb7",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-09T20:18:13Z",
+      "side": 1,
+      "message": "thx for catching it. I used Intellij refactor but forgot to double check..",
+      "parentUuid": "a4daa0ce_d4e31b07",
+      "range": {
+        "startLine": 164,
+        "startChar": 42,
+        "endLine": 164,
+        "endChar": 53
+      },
+      "revId": "e7b24df3b5d02d057a5552ac9c08f3a71ae091ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4ba0d0_44614be8",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-09T20:18:13Z",
+      "side": 1,
+      "message": "yeah, those two should be in a separate package. Also, in future, the new way to generate a token will be added in. Will refactor in a follow-up cl.",
+      "parentUuid": "5361e375_c00f5357",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 164,
+        "endChar": 23
       },
       "revId": "e7b24df3b5d02d057a5552ac9c08f3a71ae091ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
