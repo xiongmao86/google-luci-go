@@ -94,6 +94,30 @@
       },
       "revId": "55b8f3c914813ebfc1974462495cc2a1a12f87b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37304f70_a466a77c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 14
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-09T16:40:22Z",
+      "side": 1,
+      "message": "\u003e I\u0027m perfectly OK with lucicfg generally always generating explicit configs with \".*\" instead of empty fields; but I still think that CV service should handle empty fields the same as .* if it does encounter it.\n\nyep, I second this thought as well.",
+      "parentUuid": "bd45063c_588f0bbb",
+      "range": {
+        "startLine": 1113,
+        "startChar": 8,
+        "endLine": 1115,
+        "endChar": 47
+      },
+      "revId": "55b8f3c914813ebfc1974462495cc2a1a12f87b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

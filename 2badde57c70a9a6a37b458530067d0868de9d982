@@ -104,6 +104,24 @@
       "parentUuid": "0e1fcbc2_89a22af5",
       "revId": "2badde57c70a9a6a37b458530067d0868de9d982",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd35023_614dcdc4",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 15
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-09T16:40:22Z",
+      "side": 1,
+      "message": "Right, they could do that. But imo, I feel like it\u0027s clearer to write\n\n```\nlocation_filters \u003d [\n  cq.LOCATION_FILTER_INCLUDE_ALL,\n  cq.location_filter(path\u003d\u0027OWNER\u0027, exclude\u003dTrue),\n]\n```\n\nthan \n```\nlocation_filters \u003d [\n  cq.location_filter(),\n  cq.location_filter(path\u003d\u0027OWNER\u0027, exclude\u003dTrue),\n]\n```\n\nIn fact, since the first include/execudle all expression can be omitted (LUCI CV will infer the intention). Maybe that\u0027s not a big problem. This is anyway a nit. So up to you whether you want to adopt.",
+      "parentUuid": "3cebd652_3492b875",
+      "revId": "2badde57c70a9a6a37b458530067d0868de9d982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
