@@ -23,6 +23,7 @@ import (
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
+
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
@@ -687,6 +688,50 @@ func TestCompute(t *testing.T) {
 							Critical: true,
 						}},
 					})
+				})
+			})
+
+			// TODO(crbug/1171945): This can be removed after migrating to location_filters.
+			Convey("location_filters and location_regexp result mismatch", func() {
+				in := makeInput(ctx, []*cfgpb.Verifiers_Tryjob_Builder{
+					builderConfigGenerator{
+						Name:                  "luci/test/builder1",
+						LocationRegexp:        []string{"https://example.com/repo/[+]/some/.+"},
+						LocationRegexpExclude: []string{"https://example.com/repo/[+]/some/excluded/.*"},
+						LocationFilters: []*cfgpb.Verifiers_Tryjob_Builder_LocationFilter{
+							{
+								GerritHostRegexp:    "https://example.com",
+								GerritProjectRegexp: "repo",
+								PathRegexp:          "some/.+",
+								Exclude:             false,
+							},
+							{
+								GerritHostRegexp:    "https://example.com",
+								GerritProjectRegexp: "repo",
+								PathRegexp:          "some/OTHER/.*",
+								Exclude:             true,
+							},
+						},
+					}.generate()},
+				)
+				Convey("matching CL skipping builder but location_filters doesn't match", func() {
+					in.CLs[0].Detail.GetGerrit().Files = []string{
+						"some/excluded/file",
+					}
+					res, err := Compute(ctx, *in)
+
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+					So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
+						RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
+							SingleQuota: 2,
+							GlobalQuota: 8,
+						},
+					})
+
+					// XXX fails
+					So(ct.TSMonSentValue(ctx, metricLocationFilterMismatch), ShouldEqual, 1)
+
 				})
 			})
 		})

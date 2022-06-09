@@ -26,6 +26,9 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/logging"
+	//"go.chromium.org/luci/common/tsmon/field"
+	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/server/auth"
 
@@ -34,6 +37,16 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
+)
+
+var (
+	// metricLocationFilterMismatch is meant to provide a quick
+	// diagnostic to show if LocationFilter is not working as intended.
+	metricLocationFilterMismatch = metric.NewCounter(
+		"cv/internal/tryjob/mismatch",
+		"Count of cases where location_regexp and location_filter don't agree",
+		nil,
+	)
 )
 
 // Input contains all info needed to compute the Tryjob Requirement.
@@ -412,10 +425,41 @@ func shouldInclude(ctx context.Context, in Input, er *rand.Rand, b *cfgpb.Verifi
 		return skipBuilder, nil, nil
 	}
 
-	switch matched, err := locationMatch(ctx, b.LocationRegexp, b.LocationRegexpExclude, in.CLs); {
-	case err != nil:
+	// Check for LocationRegexp match to decide whether
+	// to skip the builder.
+	// Also evaluate with LocationFilter (if it is set) to assess the
+	// correctness of LocationFilter matching.443
+
+	matched, err := locationMatch(ctx, b.LocationRegexp, b.LocationRegexpExclude, in.CLs)
+	if err != nil {
+
 		return skipBuilder, nil, err
-	case !matched:
+	}
+
+	if len(b.LocationFilters) > 0 {
+		locationFilterMatched, err := locationFilterMatch(ctx, b.LocationFilters, in.CLs)
+		if err != nil {
+			// Only log; the result here is not used.
+			logging.Errorf(ctx, "locationFilterMatch returned error: %s", err)
+		}
+		if matched != locationFilterMatched {
+			// If the result using LocationRegexp is not the same as LocationFilter,
+			// we want to know about it because this means that locationFilterMatch
+			// is not correct.
+			logging.Errorf(ctx, "LocationRegexp and LocationFilter did not give the same result:"+
+				"Locat", err)
+			logging.Fields{
+				"location_regexp":         b.LocationRegexp,
+				"location_regexp_exclude": b.LocationRegexpExclude,
+				"location_filters":        b.LocationFilters,
+				"location_regexp result":  matched,
+				"location_filters result": locationFilterMatched,
+			}.Errorf(ctx, "LocationFilters and LocationRegexp did not give the same result.")
+			metricLocationFilterMismatch.Add(ctx, 1)
+		}
+	}
+
+	if !matched {
 		return skipBuilder, nil, nil
 	}
 
