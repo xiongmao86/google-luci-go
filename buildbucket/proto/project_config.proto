@@ -67,6 +67,15 @@ message AclSet {
   repeated Acl acls = 2;
 }
 
+// Requirement for a bucket.
+message Requirement {
+  // Requirements on dimensions, such as only some particular pools are allowed.
+  // In the format of "<key>:<value>".
+  repeated string dimensions = 1;
+
+  // Only service accounts in this list are allowed.
+  repeated string service_accounts = 2;
+}
 
 // Defines a swarmbucket builder. A builder has a name, a category and specifies
 // what should happen if a build is scheduled to that builder.
@@ -75,7 +84,7 @@ message AclSet {
 // a user that has permissions to schedule a build to the bucket, can override
 // this config.
 //
-// Next tag: 35.
+// Next tag: 36.
 message BuilderConfig {
   reserved 8;  // cipd_packages
   reserved 11; // build_numbers of the old format.
@@ -441,6 +450,9 @@ message BuilderConfig {
   // Description that helps users understand the purpose of the builder, in
   // HTML.
   string description_html = 30;
+
+  // Name of the shadow bucket of this builder.
+  string shadow_bucket = 35;
 }
 
 // Configuration of buildbucket-swarming integration for one bucket.
@@ -473,6 +485,10 @@ message Bucket {
   repeated string acl_sets = 4;
   // Buildbucket-swarming integration.
   Swarming swarming = 3;
+  // Security requirements of the bucket.
+  // For example, the bucket may only allow builds within certain pools, or using
+  // some particular service accounts.
+  Requirement requirement = 5;
 }
 
 // Schema of buildbucket.cfg file, a project config.
