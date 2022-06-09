@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27eb9c52_3387c2a3",
+        "filename": "cv/internal/common/tree/treetest/fake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-09T17:37:06Z",
+      "side": 1,
+      "message": "nit: a separate method would probably be cleaner. E.g.\n\n```\n// InjectErr makes tree status app to return error.\n//\n// Passing nil error will bring tree status app to normal.\nfunc InjectErr(err error){\n // lock and unlock\n f.Error \u003d err\n}\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 69,
+        "endLine": 53,
+        "endChar": 78
+      },
+      "revId": "6a662c6182aa147b942908ebbea111c38468c675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6aa7aa_f1ec2875",
+        "filename": "cv/internal/common/tree/treetest/fake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-09T17:37:06Z",
+      "side": 1,
+      "message": "nit-nit: either use switch..case..default or use if. In fact, here, probably if is better since it only need 3 lines instead of 4 lines.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "6a662c6182aa147b942908ebbea111c38468c675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd922d14_79ca4ca9",
+        "filename": "cv/internal/cvtesting/e2e/submit_tree_checks_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-09T17:37:06Z",
+      "side": 1,
+      "message": "Can we add a new scenario test for this new behavior?",
+      "revId": "6a662c6182aa147b942908ebbea111c38468c675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b459cd4d_b884271b",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-09T17:37:06Z",
+      "side": 1,
+      "message": "hmmm.. This seems a hack to me I guess this is to handle the scenario that tree status app fails since the very first attempt as LastTreeCheckTime won\u0027t be populated. I would definitely expect updating LastTreeCheckTime is solely done in `CheckTree`. \n\nHow about implement it this way.\n\n1. Introduce a new field called `TreeErrorSince` that is updated when encounters error calling TreeStatusApp and is wiped out when call go through.\n2. change the caller logic to somthing like\n```\nswitch open, err :\u003d rs.CheckTree(ctx, impl.TreeClient); {\n  case err !\u003d nil \u0026\u0026 clock.Since(ctx, rs.Submission.TreeErrorSince) \u003e threshold:\n    // fail the run\n  case err !\u003d nil:\n    // check later\n  case treeOpen:\n    //....\n}\n```\n\nI think it\u0027s much cleaner this way as we don\u0027t overload LastTreeCheckTime to serve multiple purposes.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 32
+      },
+      "revId": "6a662c6182aa147b942908ebbea111c38468c675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eeee6b6_5c6d75f7",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-09T17:37:06Z",
+      "side": 1,
+      "message": "No, we should fail the Run. Cancel won\u0027t remove the triggers and notify users. Instead, you should call `cancelCLTriggers` to cancel the triggers of all CLs and call `endRun` and set Run to FAILED status.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 86
+      },
+      "revId": "6a662c6182aa147b942908ebbea111c38468c675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "151a84c4_4af235c2",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-09T17:37:06Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 107,
+        "startChar": 42,
+        "endLine": 107,
+        "endChar": 59
+      },
+      "revId": "6a662c6182aa147b942908ebbea111c38468c675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
