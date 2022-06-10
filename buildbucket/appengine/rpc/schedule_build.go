@@ -1153,9 +1153,16 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 	}
 
 	dryRun := reqs[0].DryRun
+	shadow := reqs[0].Shadow
+	if shadow && !dryRun {
+		return nil, appstatus.BadRequest(errors.Reason("dry_run must be true if shadow is true").Err())
+	}
 	for _, req := range reqs {
 		if req.DryRun != dryRun {
 			return nil, appstatus.BadRequest(errors.Reason("all requests must have the same dry_run value").Err())
+		}
+		if req.Shadow != shadow {
+			return nil, appstatus.BadRequest(errors.Reason("all requests must have the same shadow value").Err())
 		}
 	}
 
@@ -1242,6 +1249,10 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 		if cfg.GetBuildNumbers() == pb.Toggle_YES {
 			idxMapNums = append(idxMapNums, origI)
 			nums = append(nums, blds[i])
+		}
+
+		if shadow && cfg.GetShadowBucket() != "" {
+			blds[i].Proto.Builder.Bucket = cfg.ShadowBucket
 		}
 	}
 	if dryRun {
