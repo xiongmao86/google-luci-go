@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf50a02_c27720b0",
+        "filename": "cv/internal/configs/prjcfg/store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-10T23:45:59Z",
+      "side": 0,
+      "message": "this dot was 81th character.",
+      "range": {
+        "startLine": 191,
+        "startChar": 77,
+        "endLine": 191,
+        "endChar": 78
+      },
+      "revId": "2a6d31f47a3306ecae5a8c33ab0a604205c1d6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
