@@ -168,6 +168,16 @@ message ConfigGroup {
   // mode for which triggering conditions are fulfilled. If there is no such
   // mode, CQ will fallback to standard DRY_RUN or FULL_RUN.
   repeated Mode additional_modes = 7;
+
+  // Per-user quota config.
+  //
+  // All the Runs triggered under this ConfigGroup will be affected
+  // by the per-user quota configs, if it has a quota config for the Run
+  // triggerer.
+  //
+  // If not specified or there is no config for the triggerer, no quota policy
+  // will be enforced for the Run.
+  UserQuotaConfig user_quota_config = 8;
 }
 
 
@@ -751,4 +761,62 @@ enum Toggle {
   UNSET = 0;
   YES = 1;
   NO = 2;
+}
+
+// QuotaPolicy specifies the quota policy limits.
+message QuotaPolicy {
+    // Maximum number of Active Runs allowed at a given moment.
+    //
+    // Active Run is a Run set to a non-terminal status, but not PENDING.
+    int32 max_active_runs = 1;
+    // Maximum number of Active Tryjobs allowed at a given moment.
+    //
+    // Active TryJob is a tryjob that CV attempted or is attempting to schedule
+    // a build for, and has not been ended from CV's point of view.
+    //
+    // Note that a tryjob becomes active once CV decided to schedule a LUCI
+    // build for the tryjob. It means that a tryjob will be counted in
+    // the policy even if CV received an error from Buildbucket for the Build
+    // creation, until CV gives up the tryjob.
+    int32 max_active_tryjobs = 2;
+}
+
+// GroupQuotaPolicy is a QuotaPolicy that can be associated with a CrIA group.
+message GroupQuotaPolicy {
+    QuotaPolicy policy = 1;
+    string cria_group = 2;
+}
+
+// UserQuotaConfig specifies per-user quota configs for Gerrit users
+// and CrIA groups.
+//
+// At the time of a Run creation, CV looks up the UserQuotaConfig for
+// the triggerer from `individuals` first and then `groups` afterwards.
+//
+// If there is no matching UserQuotaConfig for the triggerer, the Run
+// will not be affected by any quota policy. i.e., unlimited quota.
+message UserQuotaConfig {
+    enum Payer {
+        PAYER_CL_OWNER = 0; // the CL owner pays the charged amount
+        PAYER_RUN_TRIGGERER = 1; // the Run triggerer pays the charged amount
+    }
+
+    // This allows specifying quota configs for individual Gerrit users.
+    map<string, QuotaPolicy> individuals = 1;
+    // An ordered list of Quotas by CriA groups.
+    // If a Gerrit user is a member of more than one groups,
+    // the quota config of the first group will be applied.
+    //
+    // Note that CV will pick the first matching group always.
+    // If the remaining UserQuota from the first matching group is not
+    // sufficient to start the Run, CV will wait until the quota becomes
+    // sufficient. It will not look into other matching groups to see if any
+    // of them have sufficient quotas for the user.
+    repeated GroupQuotaPolicy groups = 2;
+
+    // This field tells whose quotas should be consumed for the Run.
+    // If omitted, the CL owner pays the quota charges.
+    Payer payer = 3;
+    // if true, cv will not count tryjobs from experimental_percentage.
+    bool exclude_experimental = 4;
 }
