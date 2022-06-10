@@ -128,15 +128,9 @@ var (
 type Settings struct {
 	// GSBase is the base Google Storage path. This includes the bucket name
 	// and any associated path.
-	//
-	// This must be unique to this archival project. In practice, it will be
-	// composed of the project's archival bucket and project ID.
 	GSBase gs.Path
 	// GSStagingBase is the base Google Storage path for archive staging. This
 	// includes the bucket name and any associated path.
-	//
-	// This must be unique to this archival project. In practice, it will be
-	// composed of the project's staging archival bucket and project ID.
 	GSStagingBase gs.Path
 
 	// IndexStreamRange is the maximum number of stream indexes in between index
@@ -280,8 +274,7 @@ func (a *Archivist) archiveTaskImpl(ctx context.Context, task *logdog.ArchiveTas
 	}
 
 	// Build our staged archival plan. This doesn't actually do any archiving.
-	uid := fmt.Sprintf("%d", mathrand.Int63(ctx))
-	staged, err := a.makeStagedArchival(ctx, task.Project, task.Realm, settings, ls, uid)
+	staged, err := a.makeStagedArchival(ctx, task.Project, task.Realm, settings, ls)
 	if err != nil {
 		logging.WithError(err).Errorf(ctx, "Failed to create staged archival plan.")
 		return err
@@ -417,7 +410,7 @@ func (a *Archivist) loadSettings(ctx context.Context, project string) (*Settings
 }
 
 func (a *Archivist) makeStagedArchival(ctx context.Context, project string, realm string,
-	st *Settings, ls *logdog.LoadStreamResponse, uid string) (*stagedArchival, error) {
+	st *Settings, ls *logdog.LoadStreamResponse) (*stagedArchival, error) {
 
 	gsClient, err := a.GSClientFactory(ctx, project)
 	if err != nil {
@@ -452,7 +445,7 @@ func (a *Archivist) makeStagedArchival(ctx context.Context, project string, real
 	sa.path = sa.desc.Path()
 
 	// Construct staged archival paths sa.stream and sa.index.
-	if err = sa.makeStagingPaths(uid); err != nil {
+	if err = sa.makeStagingPaths(ctx); err != nil {
 		return nil, err
 	}
 
@@ -501,13 +494,15 @@ type stagedArchival struct {
 	clclient CLClient
 }
 
-// makeStagingPaths returns a stagingPaths instance for the given path and
-// file name. It incorporates a unique ID into the staging name to differentiate
-// it from other staging paths for the same path/name.
+// makeStagingPaths populates `staged` and `final` fields in sa.stream and
+// sa.index.
+//
+// It randomizes staging path prefixes to avoid hotspotting the staging GCS
+// bucket.
 //
 // These paths may be shared between projects. To enforce an absence of
 // conflicts, we will insert the project name as part of the path.
-func (sa *stagedArchival) makeStagingPaths(uid string) error {
+func (sa *stagedArchival) makeStagingPaths(ctx context.Context) error {
 	nameMap := map[string]*stagingPaths{
 		"logstream.entries": &sa.stream,
 		"logstream.index":   &sa.index,
@@ -526,8 +521,13 @@ func (sa *stagedArchival) makeStagingPaths(uid string) error {
 		}
 	}
 
+	// Put a random prefix into paths to avoid hotspotting GCS. Keep the set of
+	// possible prefixes relatively limited, so we still can enumerate them if
+	// really necessary: ["x/0000", "x/0001", ... "x/ffff"].
+	rndPfx := fmt.Sprintf("x/%04x", mathrand.Intn(ctx, 0x10000))
+
 	for name, spaths := range nameMap {
-		spaths.staged = sa.GSStagingBase.Concat(sa.project, string(sa.path), uid, name)
+		spaths.staged = sa.GSStagingBase.Concat(rndPfx, sa.project, string(sa.path), name)
 		spaths.final = sa.GSBase.Concat(sa.project, string(sa.path), name)
 		updateLongestFilenameLen(spaths.staged, spaths.final)
 	}
@@ -550,7 +550,7 @@ func (sa *stagedArchival) makeStagingPaths(uid string) error {
 	sapath := string(sa.path)[:len(sa.path)-excess-len(truncated)-len(h)] + truncated + h
 
 	for name, spaths := range nameMap {
-		spaths.staged = sa.GSStagingBase.Concat(sa.project, sapath, uid, name)
+		spaths.staged = sa.GSStagingBase.Concat(rndPfx, sa.project, sapath, name)
 		spaths.final = sa.GSBase.Concat(sa.project, sapath, name)
 	}
 	return nil
