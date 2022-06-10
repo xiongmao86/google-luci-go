@@ -246,7 +246,7 @@ message UpdateBuildRequest {
 
 // A request message for ScheduleBuild rpc.
 //
-// Next ID: 22.
+// Next ID: 23.
 message ScheduleBuildRequest {
   // ** STRONGLY RECOMMENDED **.
   // A unique string id used for detecting duplicate requests.
@@ -431,6 +431,12 @@ message ScheduleBuildRequest {
   // Does not cause side-effects. When batching, all requests must specify the
   // same value for dry_run.
   bool dry_run = 20;
+
+  // Whether or not this request is for generating a build proto for a led build.
+  //
+  // If shadow is true, duy_run MUST also be true. Directly scheduling a led
+  // build is never allowed.
+  bool shadow = 22;
 
   // Flag to control if the build can outlive its parent.
   //
