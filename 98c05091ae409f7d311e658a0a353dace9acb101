@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "337763d0_9a7710d8",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-10T20:57:25Z",
+      "side": 1,
+      "message": "I\u0027d argue that we don\u0027t really need to support this.\n\n1. As far as I know the flag to disable analyzers is very rarely used (and probably not widely known).\n2. I think we\u0027ll want to avoid using the word \"Tricium\"; it will be less relevant in the future.\n\nWe could perhaps add this now then later remove this option. If you think that\u0027s what we should do you could add a TODO.\n\nIf you think we should indefinitely support both flags and you feel strongly about it, that\u0027s OK too.",
+      "revId": "98c05091ae409f7d311e658a0a353dace9acb101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
