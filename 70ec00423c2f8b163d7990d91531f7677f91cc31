@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "431d7acd_9d3fc485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-10T20:29:54Z",
+      "side": 1,
+      "message": "lgtm to solve the problem, but I elaborated my preference a bit",
+      "revId": "70ec00423c2f8b163d7990d91531f7677f91cc31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f3bf467_d57d756e",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "\u003e What\u0027s the use case for enumerating them?\n\nWhen debugging stuff or clearing it or something. With the scheme I propose it is possible to visit e.g. all \"chromeos\" folders in O(1) (with giant constant though). If we hash prefixes, it is O(N): we need to enumerate them all to figure out where \"chromeos\" is.\n\n\u003e IMO we should just change the paths to be  sha256(prefix)/path \n\nWhat is \u0027prefix\u0027 and \u0027path\u0027 in this case? Logdog ones?\n\n\u003e I doubt that any one prefix will be a hotspot all by itself, so I think it\u0027s OK to put all paths within a single prefix?\n\nProbably. But why my scheme is bad? There\u0027s also edge cases with path limits. Using a prefix hash would slightly complicated this code.",
       "parentUuid": "2f3bf467_d57d756e",
+      "revId": "70ec00423c2f8b163d7990d91531f7677f91cc31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a9ac097_f6f7cb12",
+        "filename": "logdog/server/archivist/archivist.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-10T20:29:54Z",
+      "side": 1,
+      "message": "\u003e \u003e What\u0027s the use case for enumerating them?\n\u003e \n\u003e When debugging stuff or clearing it or something. With the scheme I propose it is possible to visit e.g. all \"chromeos\" folders in O(1) (with giant constant though). If we hash prefixes, it is O(N): we need to enumerate them all to figure out where \"chromeos\" is.\n\u003e \n\u003e \u003e IMO we should just change the paths to be  sha256(prefix)/path \n\u003e \n\u003e What is \u0027prefix\u0027 and \u0027path\u0027 in this case? Logdog ones?\n\nPrefix would be the part before the + in the path, e.g. \n\n```\ninfradata-k8s/buildbucket/cr-buildbucket/8811780339707544769/+/u/setup_build/run_recipe\n\nproject: infradata-k8s\nprefix: buildbucket/cr-buildbucket/8811780339707544769\npath: u/setup_build/run_recipe\n```\n\nI think \u0027sa.path\u0027 here is the whole thing minus project.\n\nI think a good layout in GCS would be:\n\ninfradata-k8s/sha256(buildbucket/cr-buildbucket/8811780339707544769)/u/setup_build/run_recipe\n\nWhy?\n  * logs from a give project are grouped\n  * given a log stream, you can calculate the prefix\n  * all streams in a prefix are grouped (as they are now)\n\nHowever, this is \u0027just staging\u0027, so I guess it doesn\u0027t matter.\n\nsidenote: we should set object lifetimes for the staging objects to like... 3 days?\n\n\n\u003e \n\u003e \u003e I doubt that any one prefix will be a hotspot all by itself, so I think it\u0027s OK to put all paths within a single prefix?\n\u003e \n\u003e Probably. But why my scheme is bad? There\u0027s also edge cases with path limits. Using a prefix hash would slightly complicated this code.\n\nI don\u0027t think so; I\u0027m meaning to cut `sa.path`, suck out \u0026 hash+base64 the logdog prefix, then use that in place. So you\u0027d get:\n\n```\ninfradata-k8s/buildbucket/cr-buildbucket/8811780339707544769/+/u/setup_build/run_recipe\n```\n\nto\n\n```\ninfradata-k8s/+7qV82qXkksj9QIB5pekAla5/VeqtvDzYFDI+yHg3xM\u003d/u/setup_build/run_recipe\n```\n\n(I would also eventually want to make the `final` paths be the same, too)",
+      "parentUuid": "6c5f15e7_a9575e0a",
       "revId": "70ec00423c2f8b163d7990d91531f7677f91cc31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
