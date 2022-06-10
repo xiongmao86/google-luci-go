@@ -16,6 +16,24 @@
       "message": "What\u0027s the use case for enumerating them?\n\nIMO we should just change the paths to be `sha256(prefix)/path`; With the current scheme, different paths from the same prefix will be spread across the whole bucket. I doubt that any one prefix will be a hotspot all by itself, so I think it\u0027s OK to put all paths within a single prefix?",
       "revId": "70ec00423c2f8b163d7990d91531f7677f91cc31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5f15e7_a9575e0a",
+        "filename": "logdog/server/archivist/archivist.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-10T20:08:46Z",
+      "side": 1,
+      "message": "\u003e What\u0027s the use case for enumerating them?\n\nWhen debugging stuff or clearing it or something. With the scheme I propose it is possible to visit e.g. all \"chromeos\" folders in O(1) (with giant constant though). If we hash prefixes, it is O(N): we need to enumerate them all to figure out where \"chromeos\" is.\n\n\u003e IMO we should just change the paths to be  sha256(prefix)/path \n\nWhat is \u0027prefix\u0027 and \u0027path\u0027 in this case? Logdog ones?\n\n\u003e I doubt that any one prefix will be a hotspot all by itself, so I think it\u0027s OK to put all paths within a single prefix?\n\nProbably. But why my scheme is bad? There\u0027s also edge cases with path limits. Using a prefix hash would slightly complicated this code.",
+      "parentUuid": "2f3bf467_d57d756e",
+      "revId": "70ec00423c2f8b163d7990d91531f7677f91cc31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
