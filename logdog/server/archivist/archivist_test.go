@@ -897,3 +897,42 @@ func TestHandleArchive(t *testing.T) {
 		})
 	})
 }
+
+func TestStagingPaths(t *testing.T) {
+	Convey("Works", t, func() {
+		sa := stagedArchival{
+			Settings: &Settings{
+				GSBase:        gs.MakePath("base-bucket", "base-dir"),
+				GSStagingBase: gs.MakePath("staging-bucket", "staging-dir"),
+			},
+			project: "some-project",
+		}
+
+		Convey("Fits limits", func() {
+			sa.path = "some-prefix/+/a/b/c/d/e"
+			So(sa.makeStagingPaths(100), ShouldBeNil)
+
+			So(sa.stream.staged, ShouldEqual, "gs://staging-bucket/staging-dir/some-project/p/96f02bdd/+/a/b/c/d/e/logstream.entries")
+			So(sa.stream.final, ShouldEqual, "gs://base-bucket/base-dir/some-project/some-prefix/+/a/b/c/d/e/logstream.entries")
+
+			So(sa.index.staged, ShouldEqual, "gs://staging-bucket/staging-dir/some-project/p/96f02bdd/+/a/b/c/d/e/logstream.index")
+			So(sa.index.final, ShouldEqual, "gs://base-bucket/base-dir/some-project/some-prefix/+/a/b/c/d/e/logstream.index")
+		})
+
+		Convey("Gets truncated", func() {
+			sa.path = "some-prefix/+/1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+			So(sa.makeStagingPaths(100), ShouldBeNil)
+
+			So(sa.stream.staged, ShouldEqual, "gs://staging-bucket/staging-dir/some-project/p/96f02bdd/+/1234567890abcdef1-TRUNCATED-35ab52a17f6ba835/logstream.entries")
+			So(sa.stream.final, ShouldEqual, "gs://base-bucket/base-dir/some-project/some-prefix/+/1234567890abcdef1-TRUNCATED-35ab52a17f6ba835/logstream.entries")
+
+			So(sa.index.staged, ShouldEqual, "gs://staging-bucket/staging-dir/some-project/p/96f02bdd/+/1234567890abcdef1-TRUNCATED-35ab52a17f6ba835/logstream.index")
+			So(sa.index.final, ShouldEqual, "gs://base-bucket/base-dir/some-project/some-prefix/+/1234567890abcdef1-TRUNCATED-35ab52a17f6ba835/logstream.index")
+
+			for _, p := range []stagingPaths{sa.stream, sa.index} {
+				So(len(p.staged.Filename()), ShouldBeLessThanOrEqualTo, 100)
+				So(len(p.final.Filename()), ShouldBeLessThanOrEqualTo, 100)
+			}
+		})
+	})
+}
