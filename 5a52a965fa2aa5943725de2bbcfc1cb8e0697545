@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2780efa5_8168ac7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-10T21:28:53Z",
+      "side": 1,
+      "message": "Adding both the logging and the metric might be overkill, maybe we\u0027ll add just the logging?",
+      "revId": "5a52a965fa2aa5943725de2bbcfc1cb8e0697545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
