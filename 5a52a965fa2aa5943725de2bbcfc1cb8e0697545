@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e533c155_1718bf4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-11T21:27:22Z",
+      "side": 1,
+      "message": "Yeah. Now changed so that this CL just contains logging.\n\nI\u0027ll plan to query logs after enabling the lucicfg experiment on some projects.",
+      "parentUuid": "a1d3276e_5ed4a5b1",
+      "revId": "5a52a965fa2aa5943725de2bbcfc1cb8e0697545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e8f2a10_744a1cc9",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "326edb82_92468b22",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-11T21:27:22Z",
+      "side": 1,
+      "message": "Done, thanks",
+      "parentUuid": "5e8f2a10_744a1cc9",
+      "revId": "5a52a965fa2aa5943725de2bbcfc1cb8e0697545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a513d8ea_ea10d96e",
@@ -66,6 +102,30 @@
       "writtenOn": "2022-06-10T22:20:32Z",
       "side": 1,
       "message": "`} else if `\n\nThere\u0027s no point to compare the result in the error case.",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 448,
+        "endChar": 4
+      },
+      "revId": "5a52a965fa2aa5943725de2bbcfc1cb8e0697545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34fcd22a_c211fee4",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-11T21:27:22Z",
+      "side": 1,
+      "message": "Done, thanks",
+      "parentUuid": "a513d8ea_ea10d96e",
       "range": {
         "startLine": 447,
         "startChar": 2,
