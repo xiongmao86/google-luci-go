@@ -22,7 +22,10 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/sync/dispatcher/buffer"
 	. "go.chromium.org/luci/common/testing/assertions"
+
+	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 type mockTransport func(*http.Request) (*http.Response, error)
@@ -40,6 +43,7 @@ func TestArtifactUploader(t *testing.T) {
 	contentType := "test/output"
 	// the hash of "the test passed"
 	hash := "sha256:e5d2956e29776b1bca33ff1572bf5ca457cabfb8c370852dbbfcea29953178d2"
+	gcsURI := "gs://bucket/foo"
 
 	Convey("ArtifactUploader", t, func() {
 		ctx := context.Background()
@@ -48,8 +52,13 @@ func TestArtifactUploader(t *testing.T) {
 			reqCh <- req
 			return &http.Response{StatusCode: http.StatusNoContent}, nil
 		}
+		batchReqCh := make(chan *pb.BatchCreateArtifactsRequest, 1)
+		keepBatchReq := func(ctx context.Context, in *pb.BatchCreateArtifactsRequest) (*pb.BatchCreateArtifactsResponse, error) {
+			batchReqCh <- in
+			return nil, nil
+		}
 		uploader := &artifactUploader{
-			Recorder:     &mockRecorder{},
+			Recorder:     &mockRecorder{batchCreateArtifacts: keepBatchReq},
 			StreamClient: &http.Client{Transport: mockTransport(keepReq)},
 			StreamHost:   "example.org",
 		}
@@ -100,6 +109,35 @@ func TestArtifactUploader(t *testing.T) {
 			So(sent.Header.Get("Content-Hash"), ShouldEqual, hash)
 			So(sent.Header.Get("Content-Type"), ShouldEqual, contentType)
 			So(sent.Header.Get("Update-Token"), ShouldEqual, token)
+		})
+
+		Convey("Upload w/ gcs not supported by stream upload", func() {
+			art := testArtifactWithGcs(gcsURI)
+			art.ContentType = contentType
+			ut, err := newUploadTask(name, art)
+			So(err, ShouldBeNil)
+
+			// StreamUpload does not support gcsUri upload
+			So(uploader.StreamUpload(ctx, ut, token), ShouldErrLike, "StreamUpload does not support gcsUri upload")
+		})
+
+		Convey("Batch Upload w/ gcs", func() {
+			art := testArtifactWithGcs(gcsURI)
+			art.ContentType = contentType
+			ut, err := newUploadTask(name, art)
+			So(err, ShouldBeNil)
+
+			b := &buffer.Batch{
+				Data: []buffer.BatchItem{{Item: ut, Size: 1}},
+			}
+
+			So(uploader.BatchUpload(ctx, b), ShouldBeNil)
+			sent := <-batchReqCh
+
+			So(sent.Requests[0].Artifact.ContentType, ShouldEqual, contentType)
+			So(sent.Requests[0].Artifact.Contents, ShouldBeNil)
+			So(sent.Requests[0].Artifact.SizeBytes, ShouldEqual, 0)
+			So(sent.Requests[0].Artifact.GcsUri, ShouldEqual, gcsURI)
 		})
 	})
 }
