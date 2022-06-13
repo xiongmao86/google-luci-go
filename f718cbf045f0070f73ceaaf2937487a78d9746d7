@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99135f7_01e7bf45",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-13T21:25:18Z",
+      "side": 1,
+      "message": "Consider introducing `type Triggers []*run.Trigger` so that we can add utility method instead of operating on raw slice. For example.\n\n```\nif ok :\u003d trigger.Find(ci, cg).Has(targetTrigger); !ok {\n  // do something\n}\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 58,
+        "endLine": 52,
+        "endChar": 72
+      },
+      "revId": "f718cbf045f0070f73ceaaf2937487a78d9746d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0f5bfe_1668662a",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-13T21:25:18Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s guarantee that the first trigger will always corresponds to the task trigger. imo, we should iterate through all triggers and return false if the trigger in the task is no longer there.",
+      "revId": "f718cbf045f0070f73ceaaf2937487a78d9746d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87cff6fa_3e70e0bf",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-13T21:25:18Z",
+      "side": 1,
+      "message": "more than 80 words. move to next line",
+      "range": {
+        "startLine": 333,
+        "startChar": 74,
+        "endLine": 333,
+        "endChar": 80
+      },
+      "revId": "f718cbf045f0070f73ceaaf2937487a78d9746d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbe1f10_42fbec2e",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-13T21:25:18Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 161,
+        "startChar": 36,
+        "endLine": 161,
+        "endChar": 47
+      },
+      "revId": "f718cbf045f0070f73ceaaf2937487a78d9746d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
