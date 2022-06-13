@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa7272e_17c9d0ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-13T23:10:34Z",
+      "side": 1,
+      "message": "Good job Roberto and hat tip to verifying the theory via test. But unfortunately, I\u0027m afraid this may not work because wire-format seems to be json instead of binary[1]. Since you change the field name and type, I think marshal and unmarshal will become incompatible. So we have to perform an old 3 way migration. i.e.\n  1. register new fields, write to both new and read from new\n  2. after 1 sticks, write to new only.\n  3. remove the old fields.\n  \n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/tq/dispatcher.go;l\u003d1311;drc\u003d9356286e9445cad6860e92707a033bdaf2a7b2c2",
+      "parentUuid": "9b1445a7_18d11c25",
+      "range": {
+        "startLine": 9,
+        "startChar": 24,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "04ec4faf07eba70e33c07c0ccba3feb4b659ffca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ea63d849_48c50853",
