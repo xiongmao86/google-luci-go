@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9794e15c_fd2f8b34",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-14T01:31:02Z",
+      "side": 1,
+      "message": "why not just `t.UnixNano() / 1000` (and void the function)",
+      "range": {
+        "startLine": 389,
+        "startChar": 1,
+        "endLine": 389,
+        "endChar": 71
+      },
+      "revId": "5baa4c1cff6fec23f52c9693e9e560c65a989530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
