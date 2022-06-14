@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34db67f8_7bcbcb82",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-14T00:43:06Z",
+      "side": 1,
+      "message": "This doesn\u0027t exist on go116 (it was added in go1.17). It breaks Buildbucket deploys: https://logs.chromium.org/logs/infradata-gae/buildbucket/cr-buildbucket/8811425517814254881/+/u/actuating_cr-buildbucket-dev/deploying/stdout",
+      "range": {
+        "startLine": 137,
+        "startChar": 87,
+        "endLine": 137,
+        "endChar": 98
+      },
+      "revId": "755d86520959b8497deb4bf3e52eeeb4572443e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
