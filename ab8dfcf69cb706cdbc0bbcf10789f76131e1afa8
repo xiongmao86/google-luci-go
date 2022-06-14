@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a4249f7_17cae42d",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T20:03:43Z",
+      "side": 1,
+      "message": "move to the line above",
+      "range": {
+        "startLine": 417,
+        "startChar": 4,
+        "endLine": 417,
+        "endChar": 24
+      },
+      "revId": "ab8dfcf69cb706cdbc0bbcf10789f76131e1afa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5785fe77_4fe2b8b9",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T20:03:43Z",
+      "side": 1,
+      "message": "del?",
+      "range": {
+        "startLine": 419,
+        "startChar": 43,
+        "endLine": 419,
+        "endChar": 46
+      },
+      "revId": "ab8dfcf69cb706cdbc0bbcf10789f76131e1afa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08af5c78_7788c9c0",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T20:03:43Z",
+      "side": 1,
+      "message": "imo, just return err. it\u0027s quite unlikely the match will return an error. If so, we should fix it asap. We are more about mismatch result.",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 431,
+        "endChar": 69
+      },
+      "revId": "ab8dfcf69cb706cdbc0bbcf10789f76131e1afa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
