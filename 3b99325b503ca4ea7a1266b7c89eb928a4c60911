@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33fcf564_f3b79b48",
+        "filename": "tools/cmd/spannerdataupdater/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-14T00:06:08Z",
+      "side": 1,
+      "message": "This is overkill, the error is returned by value and is not wrapper by anything (and private to this module). Just compare it by value in main() as well and avoid error tags.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "3b99325b503ca4ea7a1266b7c89eb928a4c60911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4f8314_5e34e912",
+        "filename": "tools/cmd/spannerdataupdater/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-14T00:06:08Z",
+      "side": 1,
+      "message": "Cloud Spanner",
+      "range": {
+        "startLine": 81,
+        "startChar": 43,
+        "endLine": 81,
+        "endChar": 51
+      },
+      "revId": "3b99325b503ca4ea7a1266b7c89eb928a4c60911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a708c4cd_d420b2f0",
+        "filename": "tools/cmd/spannerdataupdater/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-14T00:06:08Z",
+      "side": 1,
+      "message": "It would be better to use more generic cloud scope, since developers have refresh tokens for them already:\n\n```\n[]string{\n\t\"https://www.googleapis.com/auth/cloud-platform\",\n\t\"https://www.googleapis.com/auth/userinfo.email\",\n}\n```\n\n(aka https://source.chromium.org/search?q\u003d%22CloudOAuthScopes%22\u0026ss\u003dchromium)\n\nLess login flows. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/auth/client.go;l\u003d47?q\u003d%22CloudOAuthScopes%22\u0026ss\u003dchromium explains why two scopes.",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 42
+      },
+      "revId": "3b99325b503ca4ea7a1266b7c89eb928a4c60911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6614ac4b_6d7f6932",
+        "filename": "tools/cmd/spannerdataupdater/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-14T00:06:08Z",
+      "side": 1,
+      "message": "log? mixing log and fmt is not great, I think they go to different streams (stderr vs stdout).\n\nConsidering this also already uses LUCI logging library, I think it would be better to replace \"log\" with \"fmt\" and avoid two logging libraries in one process.",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 4
+      },
+      "revId": "3b99325b503ca4ea7a1266b7c89eb928a4c60911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b82a0bfa_4821ac40",
+        "filename": "tools/cmd/spannerdataupdater/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-14T00:06:08Z",
+      "side": 1,
+      "message": "WithTimeout",
+      "range": {
+        "startLine": 110,
+        "startChar": 24,
+        "endLine": 110,
+        "endChar": 36
+      },
+      "revId": "3b99325b503ca4ea7a1266b7c89eb928a4c60911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
