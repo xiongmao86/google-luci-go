@@ -16,6 +16,426 @@
       "message": "ping",
       "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d84a7a_09f8f808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "oops sorry. missed this change.",
+      "parentUuid": "c0c40e8b_e3ceb1e5",
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb7426e_faf5df76",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "apply_to",
+      "range": {
+        "startLine": 769,
+        "startChar": 10,
+        "endLine": 769,
+        "endChar": 17
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e13ad21_82e9383f",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "`cria_group`. I think it\u0027s important to emphasize this is a group.",
+      "range": {
+        "startLine": 773,
+        "startChar": 13,
+        "endLine": 773,
+        "endChar": 17
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28d0e0a_b33fe280",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 775,
+        "startChar": 25,
+        "endLine": 775,
+        "endChar": 26
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "102d448d_7fd57d73",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "any",
+      "range": {
+        "startLine": 775,
+        "startChar": 48,
+        "endLine": 775,
+        "endChar": 49
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a9312f_f7ec73ea",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "WDYT \"a Run that has started but not ended yet\"?",
+      "range": {
+        "startLine": 777,
+        "startChar": 27,
+        "endLine": 777,
+        "endChar": 73
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4e414e_0edd4b4e",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "any",
+      "range": {
+        "startLine": 779,
+        "startChar": 51,
+        "endLine": 779,
+        "endChar": 52
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d0f1e7_ed20a8c3",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 779,
+        "startChar": 0,
+        "endLine": 779,
+        "endChar": 26
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573b0781_6ac4908d",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 782,
+        "startChar": 32,
+        "endLine": 782,
+        "endChar": 36
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c10bd15_f57ac3e0",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "has successfully launched,",
+      "range": {
+        "startLine": 781,
+        "startChar": 41,
+        "endLine": 782,
+        "endChar": 19
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c17faa60_2e0c21ad",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "I\u0027d argue that this is more of implementation details without adding too much value to reader. In other word, are we expecting user do anything different with this piece of information, like setting up a higher threshold? My take is no. So I would hide this information from user. It\u0027s just easier to digest \"tryjob will be counted as active if it is successfully scheduled\". Also the window to retry bb failure is small. IIRC, 1 minute. So I don\u0027t think scenario like quota is debit but no build is scheduled will happen very often and even if it happens, it won\u0027t happen for a very long duration.\n\nUpdate: thinking of this a bit more, I think it still provides value to user to setup their expectation. So, I\u0027d rephrase a little bit without revealing too much implementation details:\n\nNote that counting the active tryjobs and launching tryjob are not atomic operations. So it\u0027s possible during a short time period, the active tryjob count doesn\u0027t match the number of tryjobs that are currently running, but they will be eventually consistent.",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 787,
+        "endChar": 46
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ba4200_8ddec337",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "Del. This may become stale very soon.",
+      "range": {
+        "startLine": 791,
+        "startChar": 52,
+        "endLine": 792,
+        "endChar": 19
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16015095_a7aa54c3",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 793,
+        "startChar": 0,
+        "endLine": 795,
+        "endChar": 71
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45634c70_a13f823b",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "payer",
+      "range": {
+        "startLine": 797,
+        "startChar": 51,
+        "endLine": 797,
+        "endChar": 60
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66533d31_f7a72228",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "Policy",
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ae4917_a830b261",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we really need this behavior. Imo, we can just keep it simple to evaluate from left to right and find the first matching policy. This is already a list which means user has a way to express some policy take precedence to other policies. I don\u0027t think we should put more restriction on that. User can always define all users at the front and all groups at the end if they want user to be evaluated first. If you want to prevent faulty config like\n```\npolicies {\n  apply_to {\n    group: googler\n  }\n}\npolicies {\n  apply_to {\n    user: ddoman@google.com\n  }\n}\n```\nwe could add a validation rule to ensure that the user in the policy defined later should be a member of a group in the policy defined earlier.",
+      "range": {
+        "startLine": 801,
+        "startChar": 0,
+        "endLine": 811,
+        "endChar": 6
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7237402b_37c6d7c6",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "QuotaPolicy",
+      "range": {
+        "startLine": 812,
+        "startChar": 12,
+        "endLine": 812,
+        "endChar": 23
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3eb0fd_58852f81",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "QuotaPolicy",
+      "range": {
+        "startLine": 813,
+        "startChar": 22,
+        "endLine": 813,
+        "endChar": 33
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f303ea_8ab3bf4b",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T18:25:58Z",
+      "side": 1,
+      "message": "I thought the conclusion is to consume user quotas for experimental tryjob because they share the same resource as other tryjobs. No?",
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
