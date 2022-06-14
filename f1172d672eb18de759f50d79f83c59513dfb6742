@@ -16,6 +16,69 @@
       "message": "addressed the comments. PTAL,thanks",
       "revId": "f1172d672eb18de759f50d79f83c59513dfb6742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "940e7795_3f6a8e6d",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-14T06:10:14Z",
+      "side": 1,
+      "message": "❤️ that all of these functions just take `build`. That makes me happy 😊",
+      "revId": "f1172d672eb18de759f50d79f83c59513dfb6742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad601a8f_f39b84b7",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-14T06:10:14Z",
+      "side": 1,
+      "message": "nit: `At most 6 unique expiration_secs and wait_for_warm_cache values are allowed in a Build.`",
+      "range": {
+        "startLine": 78,
+        "startChar": 62,
+        "endLine": 78,
+        "endChar": 75
+      },
+      "revId": "f1172d672eb18de759f50d79f83c59513dfb6742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "582dc224_a4585107",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-14T06:10:14Z",
+      "side": 1,
+      "message": "what\u0027s stopping us from finishing this?",
+      "range": {
+        "startLine": 199,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 23
+      },
+      "revId": "f1172d672eb18de759f50d79f83c59513dfb6742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

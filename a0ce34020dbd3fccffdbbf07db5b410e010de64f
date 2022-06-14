@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92aade32_4160da62",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-14T06:10:14Z",
+      "side": 1,
+      "message": "So one trick that led does is this: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/led/job/buildbucket.go;l\u003d35?q\u003dMerge\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2Fled%2F\n\nThis has the effect that all those merged entities will at least _exist_, even if they\u0027re empty.",
+      "parentUuid": "c650f028_ca4be41b",
+      "range": {
+        "startLine": 48,
+        "startChar": 23,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "a0ce34020dbd3fccffdbbf07db5b410e010de64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fc8fb2d_012473f5",
         "filename": "buildbucket/appengine/tasks/swarming.go",
         "patchSetId": 1
