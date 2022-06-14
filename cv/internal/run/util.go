@@ -20,8 +20,52 @@ import (
 	"sort"
 	"strconv"
 
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/gae/service/datastore"
 )
+
+// Triggers is a convenience type to provide Has method below.
+type Triggers []*Trigger
+
+// triggerModes is a special value type to make Has match a set of modes.
+type triggerModes map[Mode]struct{}
+
+var StandardCQTriggers triggerModes = triggerModes{
+	FullRun: struct{}{},
+	DryRun:  struct{}{},
+}
+
+// Has checks whether the given Triggers contain a trigger in the specified
+// Mode or set of Modes or a trigger equal to the given trigger.
+//
+// returns the first Trigger that matches the condition.
+// returns nil if there's no match.
+func (ts Triggers) Has(target interface{}) *Trigger {
+	switch v := target.(type) {
+	case Mode:
+		for _, t := range ts {
+			if t.Mode == string(v) {
+				return t
+			}
+		}
+	case *Trigger:
+		for _, t := range ts {
+			if proto.Equal(t, v) {
+				return t
+			}
+		}
+	case triggerModes:
+		for _, t := range ts {
+			if _, ok := v[Mode(t.Mode)]; ok {
+				return t
+			}
+		}
+	default:
+		panic("expected either a Mode or a Trigger")
+	}
+	return nil
+}
 
 // runHeapKey facilitates heap-based merge of multiple consistently sorted
 // ranges of Datastore keys, each range identified by its index.

@@ -175,20 +175,26 @@ func needsPurging(ctx context.Context, cl *changelist.CL, task *prjpb.PurgeCLTas
 	// votes). But do a best effort check that Trigger's timestamp is still the
 	// same to the best of CV's knowledge. Note that this ignores potentially
 	// configured additional modes such as run.QuickDryRun.
-	switch t := trigger.Find(ci, &cfgpb.ConfigGroup{}); {
-	case t == nil:
+	switch ts := trigger.Find(ci, &cfgpb.ConfigGroup{}); {
+	case len(ts) == 0:
 		logging.Debugf(ctx, "CL is no longer triggered")
 		return false
-	case !proto.Equal(t.GetTime(), task.GetTrigger().GetTime()):
-		logging.Debugf(
-			ctx,
-			"CL has different trigger time \n%s\n, but expected\n %s",
-			t.GetTime().AsTime(),
-			task.GetTrigger().GetTime().AsTime(),
-		)
+	default:
+		for _, t := range ts {
+			if proto.Equal(t.GetTime(), task.GetTrigger().GetTime()) {
+				return true
+			}
+		}
+		for _, t := range ts {
+			logging.Debugf(
+				ctx,
+				"CL has different trigger time \n%s\n, but expected\n %s",
+				t.GetTime().AsTime(),
+				task.GetTrigger().GetTime().AsTime(),
+			)
+		}
 		return false
 	}
-	return true
 }
 
 func loadConfigGroups(ctx context.Context, task *prjpb.PurgeCLTask) ([]*prjcfg.ConfigGroup, error) {
