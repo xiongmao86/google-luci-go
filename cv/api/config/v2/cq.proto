@@ -168,6 +168,15 @@ message ConfigGroup {
   // mode for which triggering conditions are fulfilled. If there is no such
   // mode, CQ will fallback to standard DRY_RUN or FULL_RUN.
   repeated Mode additional_modes = 7;
+
+  // Per-user quota config.
+  //
+  // All the Runs triggered under this ConfigGroup will be affected
+  // by the per-user quota configs, if there is a quota config for the Run
+  // triggerer.
+  //
+  // If none, no quota policy will be enforced for the Run.
+  UserQuotaConfig user_quota_config = 8;
 }
 
 
@@ -753,4 +762,52 @@ enum Toggle {
   UNSET = 0;
   YES = 1;
   NO = 2;
+}
+
+// QuotaPolicy specifies the quota policy limits.
+message QuotaPolicy {
+    oneof apply_to {
+      // Gerrit user to apply the quota policy to.
+      string user = 1;
+      // CrIA group to apply the quota policy to.
+      string cria_group = 2;
+    }
+    // Maximum number of active Runs allowed at any given moment.
+    //
+    // Active Run is a Run that has started but not ended yet.
+    int32 max_active_runs = 3;
+    // Maximum number of active Tryjobs allowed at any given moment.
+    //
+    // Active TryJob is a tryjob that CV has successfully launched, and has not
+    // ended yet from CV's point of view.
+    //
+    // Note that a tryjob becomes active once CV decided to schedule a LUCI
+    // build for the tryjob. It means that a tryjob will be counted in
+    // the policy even if CV received an error from Buildbucket for the Build
+    // creation, until CV gives up the tryjob.
+    int32 max_active_tryjobs = 4;
+}
+
+// UserQuotaConfig specifies per-user quota configs.
+message UserQuotaConfig {
+    // An ordered list of QuotaPolicy(s) for Gerrit users and CrIA groups.
+    //
+    // * Always pick the QuotaPolicy of the first matching QuotaPolicy
+    // If there are more than one applicable QuotaPolicy(s) for a given user,
+    // CV will pick the left-most applicable QuotaPolicy.
+    //
+    // * No QuotaPolicy, no quota enforcement.
+    // If there is no QuotaPolicy applicable to a given Gerrit user, no quota
+    // policy will be enforced, i.e., unlimited quota.
+    repeated QuotaPolicy policies = 2;
+    // Payer tells whose quotas should be consumed for the Run.
+    // If omitted, the CL owner pays the quota charges.
+    enum Payer {
+        PAYER_CL_OWNER = 0; // the CL owner pays the charged amount
+        PAYER_RUN_TRIGGERER = 1; // the Run triggerer pays the charged amount
+    }
+    Payer payer = 3;
+    // By default, tryjobs triggered by experiement_percentage do not consume
+    // user quotas. However, if this is true, they will consume user quotas.
+    bool include_experimental = 4;
 }
