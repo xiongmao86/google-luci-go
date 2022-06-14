@@ -21,11 +21,15 @@ import (
 	"go.chromium.org/luci/server"
 
 	"go.chromium.org/luci/auth_service/impl"
+	"go.chromium.org/luci/auth_service/impl/model"
 )
 
 func main() {
 	impl.Main(nil, func(srv *server.Server) error {
-		// Nothing here for now.
+		ctx := srv.Context
+		if err := model.RegisterTasks(ctx); err != nil {
+			return err
+		}
 		return nil
 	})
 }

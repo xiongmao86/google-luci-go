@@ -1,0 +1,3 @@
+cron:
+- url: /internal/tasks/c/sweep
+  schedule: every 1 minutes
