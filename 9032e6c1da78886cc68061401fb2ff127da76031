@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04cc1235_9fd1f5e9",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fb7426e_faf5df76",
+      "range": {
+        "startLine": 769,
+        "startChar": 10,
+        "endLine": 769,
+        "endChar": 17
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e13ad21_82e9383f",
@@ -72,6 +96,30 @@
       "writtenOn": "2022-06-14T18:25:58Z",
       "side": 1,
       "message": "`cria_group`. I think it\u0027s important to emphasize this is a group.",
+      "range": {
+        "startLine": 773,
+        "startChar": 13,
+        "endLine": 773,
+        "endChar": 17
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37fb08a8_104c34a6",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e13ad21_82e9383f",
       "range": {
         "startLine": 773,
         "startChar": 13,
@@ -128,6 +176,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d1c0c4_bd97fe7c",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e28d0e0a_b33fe280",
+      "range": {
+        "startLine": 775,
+        "startChar": 25,
+        "endLine": 775,
+        "endChar": 26
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49d9967_202b2be3",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "102d448d_7fd57d73",
+      "range": {
+        "startLine": 775,
+        "startChar": 48,
+        "endLine": 775,
+        "endChar": 49
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91a9312f_f7ec73ea",
@@ -141,6 +237,30 @@
       "writtenOn": "2022-06-14T18:25:58Z",
       "side": 1,
       "message": "WDYT \"a Run that has started but not ended yet\"?",
+      "range": {
+        "startLine": 777,
+        "startChar": 27,
+        "endLine": 777,
+        "endChar": 73
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c15aec2_7d8bf4cd",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "sounds better. done",
+      "parentUuid": "91a9312f_f7ec73ea",
       "range": {
         "startLine": 777,
         "startChar": 27,
@@ -197,6 +317,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2170cc_8c4ecaf3",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b4e414e_0edd4b4e",
+      "range": {
+        "startLine": 779,
+        "startChar": 51,
+        "endLine": 779,
+        "endChar": 52
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b40ced_c592bc97",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19d0f1e7_ed20a8c3",
+      "range": {
+        "startLine": 779,
+        "startChar": 0,
+        "endLine": 779,
+        "endChar": 26
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "573b0781_6ac4908d",
@@ -243,6 +411,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9821071e_24f24310",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "573b0781_6ac4908d",
+      "range": {
+        "startLine": 782,
+        "startChar": 32,
+        "endLine": 782,
+        "endChar": 36
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4491116_422db729",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c10bd15_f57ac3e0",
+      "range": {
+        "startLine": 781,
+        "startChar": 41,
+        "endLine": 782,
+        "endChar": 19
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c17faa60_2e0c21ad",
@@ -256,6 +472,30 @@
       "writtenOn": "2022-06-14T18:25:58Z",
       "side": 1,
       "message": "I\u0027d argue that this is more of implementation details without adding too much value to reader. In other word, are we expecting user do anything different with this piece of information, like setting up a higher threshold? My take is no. So I would hide this information from user. It\u0027s just easier to digest \"tryjob will be counted as active if it is successfully scheduled\". Also the window to retry bb failure is small. IIRC, 1 minute. So I don\u0027t think scenario like quota is debit but no build is scheduled will happen very often and even if it happens, it won\u0027t happen for a very long duration.\n\nUpdate: thinking of this a bit more, I think it still provides value to user to setup their expectation. So, I\u0027d rephrase a little bit without revealing too much implementation details:\n\nNote that counting the active tryjobs and launching tryjob are not atomic operations. So it\u0027s possible during a short time period, the active tryjob count doesn\u0027t match the number of tryjobs that are currently running, but they will be eventually consistent.",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 787,
+        "endChar": 46
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eaf4967_666094bc",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "\u003e\u003e  In other word, are we expecting user do anything different with this piece of information, like setting up a higher threshold?\n\nNo, but this gives the definition of the policy, \"Active TryJobs\". It\u0027s still important to help engineers understand what \"Active\" means in this context, because they will use the quota information via bq/metric/log/etc later?",
+      "parentUuid": "c17faa60_2e0c21ad",
       "range": {
         "startLine": 784,
         "startChar": 0,
@@ -291,6 +531,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e4cf006_a33cdc3f",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "done. but why do you expect that this would be stale? This is *User*QuotaConfig. What other types of Users would be supported additionally?",
+      "parentUuid": "90ba4200_8ddec337",
+      "range": {
+        "startLine": 791,
+        "startChar": 52,
+        "endLine": 792,
+        "endChar": 19
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16015095_a7aa54c3",
         "filename": "cv/api/config/v2/cq.proto",
         "patchSetId": 5
@@ -302,6 +566,30 @@
       "writtenOn": "2022-06-14T18:25:58Z",
       "side": 1,
       "message": "Del",
+      "range": {
+        "startLine": 793,
+        "startChar": 0,
+        "endLine": 795,
+        "endChar": 71
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eecf2e6_d46480f3",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16015095_a7aa54c3",
       "range": {
         "startLine": 793,
         "startChar": 0,
@@ -352,6 +640,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "634a105e_762890a1",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "the sentence was removed, as the comment of `policies` already contains the same info.",
+      "parentUuid": "45634c70_a13f823b",
+      "range": {
+        "startLine": 797,
+        "startChar": 51,
+        "endLine": 797,
+        "endChar": 60
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba80d2b_4e987d77",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66533d31_f7a72228",
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80ae4917_a830b261",
@@ -365,6 +695,30 @@
       "writtenOn": "2022-06-14T18:25:58Z",
       "side": 1,
       "message": "I\u0027m wondering if we really need this behavior. Imo, we can just keep it simple to evaluate from left to right and find the first matching policy. This is already a list which means user has a way to express some policy take precedence to other policies. I don\u0027t think we should put more restriction on that. User can always define all users at the front and all groups at the end if they want user to be evaluated first. If you want to prevent faulty config like\n```\npolicies {\n  apply_to {\n    group: googler\n  }\n}\npolicies {\n  apply_to {\n    user: ddoman@google.com\n  }\n}\n```\nwe could add a validation rule to ensure that the user in the policy defined later should be a member of a group in the policy defined earlier.",
+      "range": {
+        "startLine": 801,
+        "startChar": 0,
+        "endLine": 811,
+        "endChar": 6
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f4819f_809054b3",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "sgtm. ptal.",
+      "parentUuid": "80ae4917_a830b261",
       "range": {
         "startLine": 801,
         "startChar": 0,
@@ -398,6 +752,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25c67bb_bdfb7516",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7237402b_37c6d7c6",
+      "range": {
+        "startLine": 812,
+        "startChar": 12,
+        "endLine": 812,
+        "endChar": 23
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f3eb0fd_58852f81",
@@ -421,6 +799,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d2dbad_ba6580dc",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f3eb0fd_58852f81",
+      "range": {
+        "startLine": 813,
+        "startChar": 22,
+        "endLine": 813,
+        "endChar": 33
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9f303ea_8ab3bf4b",
@@ -434,6 +836,24 @@
       "writtenOn": "2022-06-14T18:25:58Z",
       "side": 1,
       "message": "I thought the conclusion is to consume user quotas for experimental tryjob because they share the same resource as other tryjobs. No?",
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf45221_287eb4fd",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-14T19:14:11Z",
+      "side": 1,
+      "message": "I believe that Browser Infra wants to exclude it.\n\n```\nFor Chrome, most devs don\u0027t know that experimental jobs may be running for their patch, so those jobs shouldn\u0027t affect their quota.\n```\n\nIf it turns out that most LUCI project teams would configure it to exclude exp tryjobs, then excluding it should be default. Do we know if they will? I don\u0027t know, but the claim of \"most devs don\u0027t know about experiemental jobs\" sounds reasonable, as exp jobs do not even appear in the Gerrit UI, I believe.\n\nLet\u0027s exclude exp jobs by default, and let project owners set it true if they find that they prioritize managing the H/W utilization higher.",
+      "parentUuid": "b9f303ea_8ab3bf4b",
       "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
