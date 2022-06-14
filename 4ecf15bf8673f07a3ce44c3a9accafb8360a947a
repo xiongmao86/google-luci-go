@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf5cc7b_6875a082",
+        "filename": "tools/cmd/spannerdataupdater/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-14T00:17:16Z",
+      "side": 1,
+      "message": "because\n\nWhen I read this first I thought that you meant that you had integrated it into gcloud somehow...",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "4ecf15bf8673f07a3ce44c3a9accafb8360a947a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
