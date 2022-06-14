@@ -508,6 +508,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc9b948a_50244a57",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T19:58:01Z",
+      "side": 1,
+      "message": "Correct. So what do you think of my suggestion in the last paragraph. To me, `will be counted in the policy even if CV received an error from Buildbucket for the Build creation, until CV gives up the tryjob.` is the implementation detail that may change in the future. Also, it is not quite true because datastore error could happen as well. Therefore, I think we should mention lack of atomicity (the rootcause of this behavior) and may overcount active Tryjobs (the impact). If you really want to cover in depth, I would describe in a bit more general terms. For example, the quota will be debited/charged as soon as LUCI CV attempt to launch the tryjob and will be credited back if the tryjob fails to launch.",
+      "parentUuid": "5eaf4967_666094bc",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 787,
+        "endChar": 46
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90ba4200_8ddec337",
         "filename": "cv/api/config/v2/cq.proto",
         "patchSetId": 5
@@ -543,6 +567,30 @@
       "side": 1,
       "message": "done. but why do you expect that this would be stale? This is *User*QuotaConfig. What other types of Users would be supported additionally?",
       "parentUuid": "90ba4200_8ddec337",
+      "range": {
+        "startLine": 791,
+        "startChar": 52,
+        "endLine": 792,
+        "endChar": 19
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a9a1e4_8dc7ea13",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T19:58:01Z",
+      "side": 1,
+      "message": "oh... I\u0027m not sure why I typed \"very soon\". I just mean this may become stale. I don\u0027t expect to support any additional type in the near future. One potential type I can think of is Gerrit group.",
+      "parentUuid": "8e4cf006_a33cdc3f",
       "range": {
         "startLine": 791,
         "startChar": 52,
@@ -729,6 +777,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8d7d1f_44177e4b",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T19:58:01Z",
+      "side": 1,
+      "message": "lgtm. Please update the documentation if you add the validation later.",
+      "parentUuid": "87f4819f_809054b3",
+      "range": {
+        "startLine": 801,
+        "startChar": 0,
+        "endLine": 811,
+        "endChar": 6
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7237402b_37c6d7c6",
@@ -854,6 +926,24 @@
       "side": 1,
       "message": "I believe that Browser Infra wants to exclude it.\n\n```\nFor Chrome, most devs don\u0027t know that experimental jobs may be running for their patch, so those jobs shouldn\u0027t affect their quota.\n```\n\nIf it turns out that most LUCI project teams would configure it to exclude exp tryjobs, then excluding it should be default. Do we know if they will? I don\u0027t know, but the claim of \"most devs don\u0027t know about experiemental jobs\" sounds reasonable, as exp jobs do not even appear in the Gerrit UI, I believe.\n\nLet\u0027s exclude exp jobs by default, and let project owners set it true if they find that they prioritize managing the H/W utilization higher.",
       "parentUuid": "b9f303ea_8ab3bf4b",
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4384427_4f089a98",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T19:58:01Z",
+      "side": 1,
+      "message": "sg. If that\u0027s the case, I\u0027d change the field name to `include_optional`. Note that experimental tryjob !\u003d optional tryjob, optional tryjob is an experimental tryjob that is not explicitly requested via git footer.",
+      "parentUuid": "bcf45221_287eb4fd",
       "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
