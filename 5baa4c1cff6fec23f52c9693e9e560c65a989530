@@ -22,6 +22,30 @@
       },
       "revId": "5baa4c1cff6fec23f52c9693e9e560c65a989530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd415524_e661e3df",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-14T02:04:55Z",
+      "side": 1,
+      "message": "Dividing by time.Microsecond looks more clear on the unit vs. `/ 1000` saves a function call. I don\u0027t have a strong preference.",
+      "parentUuid": "9794e15c_fd2f8b34",
+      "range": {
+        "startLine": 389,
+        "startChar": 1,
+        "endLine": 389,
+        "endChar": 71
+      },
+      "revId": "5baa4c1cff6fec23f52c9693e9e560c65a989530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
