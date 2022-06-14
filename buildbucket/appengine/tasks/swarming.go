@@ -23,6 +23,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/google/tink/go/subtle/random"
 	"google.golang.org/protobuf/proto"
@@ -134,7 +135,7 @@ func computeSwarmingNewTaskReq(ctx context.Context, build *model.Build) (*swarmi
 	}
 
 	taskReq.PubsubTopic = fmt.Sprintf(pubsubTopicTemplate, info.AppID(ctx))
-	taskReq.PubsubUserdata = fmt.Sprintf(pubSubUserDataTemplate, build.ID, clock.Now(ctx).UnixMicro(), sw.Hostname)
+	taskReq.PubsubUserdata = fmt.Sprintf(pubSubUserDataTemplate, build.ID, toUnixMicrosecond(clock.Now(ctx)), sw.Hostname)
 
 	return taskReq, err
 }
@@ -381,4 +382,9 @@ func deepCopy(src, dst interface{}) error {
 		return err
 	}
 	return json.Unmarshal(srcBytes, dst)
+}
+
+// toUnixMicrosecond converts a time to an integer in microseconds since epoch
+func toUnixMicrosecond(t time.Time) int64 {
+	return int64(time.Nanosecond) * t.UnixNano() / int64(time.Microsecond)
 }
