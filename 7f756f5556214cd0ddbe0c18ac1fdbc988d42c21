@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2953ec2a_985be99c",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T20:00:28Z",
+      "side": 1,
+      "message": "This sounds confusing given that payer could be either cl owner or run triggerer.",
+      "range": {
+        "startLine": 175,
+        "startChar": 36,
+        "endLine": 176,
+        "endChar": 15
+      },
+      "revId": "7f756f5556214cd0ddbe0c18ac1fdbc988d42c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46610d97_3213b700",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-14T20:00:28Z",
+      "side": 1,
+      "message": "nit: not specified",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 12
+      },
+      "revId": "7f756f5556214cd0ddbe0c18ac1fdbc988d42c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e312262_948fd16f",
         "filename": "cv/api/config/v2/cq.proto",
         "patchSetId": 6
