@@ -121,7 +121,7 @@ func RemoveUnusedGerritInfo(ci *gerritpb.ChangeInfo) {
 			c.Parents = nil
 			// TODO(crbug/1260615): erase commit message after CQDaemon is gone.
 		}
-		r.Uploader = nil
+		cleanUser(r.Uploader, keepEmail)
 		r.Files = nil
 	}
 

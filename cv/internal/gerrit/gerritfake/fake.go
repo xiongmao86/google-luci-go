@@ -392,6 +392,16 @@ func PS(ps int) CIModifier {
 		}
 	}
 }
+func PSUploader(ps int, username string, creationTime time.Time) CIModifier {
+	return func(ci *gerritpb.ChangeInfo) {
+		for _, ri := range ci.GetRevisions() {
+			if int(ri.GetNumber()) == ps {
+				ri.Uploader = U(username)
+				ri.Created = timestamppb.New(creationTime)
+			}
+		}
+	}
+}
 
 // AllRevs ensures ChangeInfo has a RevisionInfo per each revision
 // corresponding to patchsets 1..current.

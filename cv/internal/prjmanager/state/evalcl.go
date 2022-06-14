@@ -348,16 +348,18 @@ func (s *State) setTrigger(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
 	triggers := trigger.Find(ci, cg)
 	for _, t := range triggers {
 		switch mode := run.Mode(t.GetMode()); mode {
-		case "", run.DryRun, run.FullRun, run.QuickDryRun, run.NewPatchsetRun:
+		case "", run.DryRun, run.FullRun, run.QuickDryRun:
+			// Project Manager doesn't care about email or Gerrit account.
+			t.Email = ""
+			t.GerritAccountId = 0
+		case run.NewPatchsetRun:
 		default:
 			pcl.Errors = append(pcl.Errors, &changelist.CLError{
 				Kind: &changelist.CLError_UnsupportedMode{UnsupportedMode: string(mode)},
 			})
 			return
 		}
-		// Project Manager doesn't care about email or Gerrit account.
-		t.Email = ""
-		t.GerritAccountId = 0
+
 	}
 	pcl.Triggers = triggers
 }

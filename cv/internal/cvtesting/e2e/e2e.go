@@ -73,6 +73,7 @@ const (
 	fastClockFlagName    = "cv.fastclock"
 	committers           = "committer-group"
 	dryRunners           = "dry-runner-group"
+	uploaders            = "uploader-group"
 )
 
 var (
@@ -454,6 +455,11 @@ func (t *Test) AddCommitter(email string) {
 // AddDryRunner adds a given member into the dry-runner group.
 func (t *Test) AddDryRunner(email string) {
 	t.AddMember(email, dryRunners)
+}
+
+// AddUploader adds a given member into the uploader group.
+func (t *Test) AddUploader(email string) {
+	t.AddMember(email, uploaders)
 }
 
 // LogPhase emits easy to recognize log like
