@@ -16,6 +16,52 @@
       "message": "LGTM, but please wait for Vadim to LGTM it as well.",
       "revId": "21e8d49e77560641710e9239d9e470cafe2b5b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6c7a89_94b2a3a2",
+        "filename": "milo/common/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-14T19:23:47Z",
+      "side": 1,
+      "message": "this probably no longer applies",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 9
+      },
+      "revId": "21e8d49e77560641710e9239d9e470cafe2b5b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caab3818_397c2017",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-14T19:23:47Z",
+      "side": 1,
+      "message": "`for realm :\u003d range allRealms`\n\nwill be somewhat less wasteful",
+      "range": {
+        "startLine": 526,
+        "startChar": 1,
+        "endLine": 526,
+        "endChar": 42
+      },
+      "revId": "21e8d49e77560641710e9239d9e470cafe2b5b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
