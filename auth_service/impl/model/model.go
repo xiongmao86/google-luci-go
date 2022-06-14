@@ -17,13 +17,19 @@ package model
 
 import (
 	"context"
+	"fmt"
 	"time"
 
+	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth_service/api/rpcpb"
+	"go.chromium.org/luci/auth_service/api/taskspb"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/gae/service/info"
+	"go.chromium.org/luci/server/tq"
 )
 
 // AuthVersionedEntityMixin is for AuthDB entities that
@@ -439,4 +445,34 @@ func (snapshot *AuthDBSnapshot) ToProto() *rpcpb.Snapshot {
 		AuthDbDeflated: snapshot.AuthDBDeflated,
 		CreatedTs:      timestamppb.New(snapshot.CreatedTS),
 	}
+}
+
+func RegisterTasks(ctx context.Context) error {
+	hostname, err := info.ModuleHostname(ctx, "backend", "", "")
+	if err != nil {
+		return errors.Annotate(err, "unable to resolve hostname").Err()
+	}
+	tq.RegisterTaskClass(tq.TaskClass{
+		ID:        "process-change-task",
+		Prototype: (*taskspb.ProcessChangeTask)(nil),
+		Kind:      tq.Transactional,
+		Queue:     "process-auth-db-change",
+		Handler: func(ctx context.Context, payload protoreflect.ProtoMessage) error {
+			task := payload.(*taskspb.ProcessChangeTask)
+			logging.Infof(ctx, "got revision %d", task.AuthDbRev)
+			return handleTask(ctx, payload.(*taskspb.ProcessChangeTask))
+		},
+		TargetHost: hostname,
+		Custom: func(ctx context.Context, payload protoreflect.ProtoMessage) (*tq.CustomPayload, error) {
+			task := payload.(*taskspb.ProcessChangeTask)
+			if err != nil {
+				return nil, errors.Annotate(err, "issue while resolving appengine hostname").Err()
+			}
+			return &tq.CustomPayload{
+				Method:      "POST",
+				RelativeURI: fmt.Sprintf("/internal/auth/taskqueue/process-change/%d", task.AuthDbRev),
+			}, nil
+		},
+	})
+	return nil
 }
