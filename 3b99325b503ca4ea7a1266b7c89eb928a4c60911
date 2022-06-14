@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f735e2_ece9bcb8",
+        "filename": "tools/cmd/spannerdataupdater/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-14T00:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33fcf564_f3b79b48",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "3b99325b503ca4ea7a1266b7c89eb928a4c60911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d4f8314_5e34e912",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-14T00:06:08Z",
       "side": 1,
       "message": "Cloud Spanner",
+      "range": {
+        "startLine": 81,
+        "startChar": 43,
+        "endLine": 81,
+        "endChar": 51
+      },
+      "revId": "3b99325b503ca4ea7a1266b7c89eb928a4c60911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9890bdf8_b8585d8f",
+        "filename": "tools/cmd/spannerdataupdater/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-14T00:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d4f8314_5e34e912",
       "range": {
         "startLine": 81,
         "startChar": 43,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c12462_bd7bbf40",
+        "filename": "tools/cmd/spannerdataupdater/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-14T00:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a708c4cd_d420b2f0",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 42
+      },
+      "revId": "3b99325b503ca4ea7a1266b7c89eb928a4c60911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6614ac4b_6d7f6932",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f69e2ae_debbedfc",
+        "filename": "tools/cmd/spannerdataupdater/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-14T00:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6614ac4b_6d7f6932",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 4
+      },
+      "revId": "3b99325b503ca4ea7a1266b7c89eb928a4c60911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b82a0bfa_4821ac40",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-06-14T00:06:08Z",
       "side": 1,
       "message": "WithTimeout",
+      "range": {
+        "startLine": 110,
+        "startChar": 24,
+        "endLine": 110,
+        "endChar": 36
+      },
+      "revId": "3b99325b503ca4ea7a1266b7c89eb928a4c60911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5e177e_7ad41451",
+        "filename": "tools/cmd/spannerdataupdater/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-14T00:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b82a0bfa_4821ac40",
       "range": {
         "startLine": 110,
         "startChar": 24,
