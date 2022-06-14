@@ -51,6 +51,24 @@
       "parentUuid": "e35c95fb_b82c7e8d",
       "revId": "5d75ce6c1ca131e74708e25d8a822bbbcdb69a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1337d1b1_931c6433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-14T00:24:08Z",
+      "side": 1,
+      "message": "Thanks. bqschemaupdater also seems to be in this directory, so I might leave it here for now as they seem to serve related functions. If you feel strongly about it, feel free to move them both.",
+      "parentUuid": "e35c95fb_b82c7e8d",
+      "revId": "5d75ce6c1ca131e74708e25d8a822bbbcdb69a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
