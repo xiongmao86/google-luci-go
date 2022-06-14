@@ -33,6 +33,24 @@
       "message": "Since I think this wouldn\u0027t be included in https://chromium-review.googlesource.com/c/chromium/tools/depot_tools/+/3704326 maybe I\u0027ll make this version 1.31.2?",
       "revId": "80a815311492bbdec4f900daad4600654c36e125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0f9713_c7b067e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-14T21:39:25Z",
+      "side": 1,
+      "message": "yeah, let\u0027s make it 1.31.1 in https://chromium.googlesource.com/infra/luci/luci-go/+/main/lucicfg/version.go#27\n\n(1.31.1 in the depot_tools CL was a mistake, I fixed it)",
+      "parentUuid": "ca3a2645_5140b4cc",
+      "revId": "80a815311492bbdec4f900daad4600654c36e125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
