@@ -88,6 +88,9 @@ service Builds {
   // If build with the given ID already exists, returns ALREADY_EXISTS
   // error code.
   rpc CreateBuild(CreateBuildRequest) returns (Build) {};
+
+  // Generates a build proto.
+  rpc GenerateBuild(GenerateBuildRequest) returns (Build) {};
 }
 
 // A request message for GetBuild rpc.
@@ -493,6 +496,42 @@ message CreateBuildRequest {
   // If not set, the default mask is used, see Build message comments for the
   // list of fields returned by default.
   BuildMask mask = 3;
+}
+
+// A request message for GenerateBuild rpc.
+message GenerateBuildRequest {
+  // ID of a build to use as the template.
+  // When specified, fields below default to the values in the template build.
+  int64 template_build_id = 1;
+
+  // Value for Build.builder. See its comments.
+  // Required, unless template_build_id is specified.
+  BuilderID builder = 2;
+
+  // Flag to indicate if the build to be generated should use shadow config.
+  bool shadow = 3;
+
+  // If not zero, overrides swarming task priority.
+  // See also Build.infra.swarming.priority.
+  int32 priority = 11;
+
+  // Overrides default dimensions defined by builder config or template build.
+  //
+  // A set of entries with the same key defines a new or replaces an existing
+  // dimension with the same key.
+  // If the config does not allow overriding/adding the dimension, the request
+  // will fail with InvalidArgument error code.
+  //
+  // After merging, dimensions with empty value will be excluded.
+  //
+  // A dimension expiration must be a multiple of 1min.
+  repeated RequestedDimension dimensions = 10;
+
+  // What portion of the Build message to return.
+  //
+  // If not set, the default mask is used, see Build message comments for the
+  // list of fields returned by default.
+  BuildMask mask = 101;
 }
 
 // Defines a subset of Build fields and properties to return.
