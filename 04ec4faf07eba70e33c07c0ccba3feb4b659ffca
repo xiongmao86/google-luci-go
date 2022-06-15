@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "77e1ae0b_ebe92e11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-15T18:50:20Z",
+      "side": 1,
+      "message": "Thanks for answering and looking into it, remember to update the CL description if necessary.",
+      "parentUuid": "937fb46c_2bed5610",
+      "range": {
+        "startLine": 9,
+        "startChar": 24,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "04ec4faf07eba70e33c07c0ccba3feb4b659ffca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ea63d849_48c50853",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
