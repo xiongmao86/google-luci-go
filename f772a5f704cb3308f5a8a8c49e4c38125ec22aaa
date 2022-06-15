@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "476f5202_aac1fb19",
+        "filename": "resultdb/sink/artifact_channel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-06-15T03:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db65a016_5921ada6",
+      "range": {
+        "startLine": 94,
+        "startChar": 27,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "f772a5f704cb3308f5a8a8c49e4c38125ec22aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d36e0e73_78e70196",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-14T01:15:02Z",
       "side": 1,
       "message": "test with a larger size?",
+      "range": {
+        "startLine": 131,
+        "startChar": 46,
+        "endLine": 131,
+        "endChar": 47
+      },
+      "revId": "f772a5f704cb3308f5a8a8c49e4c38125ec22aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5599c5dd_faaae23f",
+        "filename": "resultdb/sink/artifact_uploader_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-06-15T03:22:51Z",
+      "side": 1,
+      "message": "Do you mean just increasing the size for this or add more items?",
+      "parentUuid": "d36e0e73_78e70196",
       "range": {
         "startLine": 131,
         "startChar": 46,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8b2200_6e328fd8",
+        "filename": "resultdb/sink/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-06-15T03:22:51Z",
+      "side": 1,
+      "message": "Currently the gcs_uri is specified within body extending from the existing structure  where it could either be file_path or contents. Let me know if you want me to change it.",
+      "parentUuid": "9c7d1023_16cf997f",
+      "range": {
+        "startLine": 81,
+        "startChar": 18,
+        "endLine": 81,
+        "endChar": 24
+      },
+      "revId": "f772a5f704cb3308f5a8a8c49e4c38125ec22aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bcc20cf_9697cfe2",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-06-14T01:15:02Z",
       "side": 1,
       "message": "do you need to specify file_path if this is specified?  Does the file need to exist?",
+      "range": {
+        "startLine": 89,
+        "startChar": 53,
+        "endLine": 89,
+        "endChar": 56
+      },
+      "revId": "f772a5f704cb3308f5a8a8c49e4c38125ec22aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8086452_61a19473",
+        "filename": "resultdb/sink/proto/v1/test_result.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-06-15T03:22:51Z",
+      "side": 1,
+      "message": "No, only one of file_path/contents/gcs_uri would be specified. The file path does not to exist.",
+      "parentUuid": "1bcc20cf_9697cfe2",
       "range": {
         "startLine": 89,
         "startChar": 53,
