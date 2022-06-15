@@ -92,6 +92,24 @@
       "parentUuid": "4d641da4_0edffba0",
       "revId": "55c32bb94830ba66e8eb19f66d33d2ec687d669b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85444ef1_878e149b",
+        "filename": "auth_service/impl/model/init.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-06-15T00:44:53Z",
+      "side": 1,
+      "message": "Specified the target for the process-auth-db-change queue in the queue.yaml in the python version.\n\nhttps://crrev.com/c/3705926\n\nhttps://cloud.google.com/appengine/docs/standard/python/config/queueref#syntax",
+      "parentUuid": "c1bc1029_27174e89",
+      "revId": "55c32bb94830ba66e8eb19f66d33d2ec687d669b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
