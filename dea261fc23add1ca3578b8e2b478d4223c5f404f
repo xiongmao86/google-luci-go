@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba83a43_90b60d5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-15T21:22:32Z",
+      "side": 1,
+      "message": "Could you add a little more explanation in the CL description? What\u0027s the state of CV behavior after this CL; would real NewPatchsetRuns be created (if configured) and trigger tryjobs and post to CLs etc.?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9a951f4_3dd689af",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-15T21:22:32Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 21
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e13cf46_e8bdf1cc",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-15T21:22:32Z",
+      "side": 1,
+      "message": "Nit: IMO, writing \"CQ label trigger\" or \"Commit-Queue label trigger\" would be a little clearer in general to refer to \"non-NewpatchSetRun Triggers\".",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b7eb6ba_0fd985e4",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-15T21:22:32Z",
+      "side": 1,
+      "message": "Earlier I think I wrote somewhere that I think we probably don\u0027t need to bother interpreting \"Tricium: disable\" since it\u0027s not widely used or known and we may want to phase out use of the word \"Tricium\". I forget now whether you decided to go ahead with looking for \"Tricium: disable\" anyway.\n\nAnyway if you do keep this TODO, please add a bug number or username to the TODO.",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 81
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec059cc9_c607154c",
+        "filename": "cv/internal/prjmanager/triager/triage_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-15T21:22:32Z",
+      "side": 1,
+      "message": "Nit: capitalize",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 11
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
