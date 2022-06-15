@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "937fb46c_2bed5610",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-15T18:32:24Z",
+      "side": 1,
+      "message": "Thanks for the investigation! You saved me from causing a weird breakage.\nDone. PTAL",
+      "parentUuid": "daa7272e_17c9d0ae",
+      "range": {
+        "startLine": 9,
+        "startChar": 24,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "04ec4faf07eba70e33c07c0ccba3feb4b659ffca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ea63d849_48c50853",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
