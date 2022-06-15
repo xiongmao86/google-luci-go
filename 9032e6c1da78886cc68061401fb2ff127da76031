@@ -1006,6 +1006,24 @@
       "parentUuid": "0536fa86_0f87e6d5",
       "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc7ff20_eb2b49e9",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-15T16:46:34Z",
+      "side": 1,
+      "message": "Good finding, and the answer to your question is yes. `includable_only` means tryjob can *only* be triggered via git footer. But rest of the tryjob can also be triggered via git footer. The specific scenario I\u0027m talking about is that say experienmental_percentage is 100 meaning that this experimental tryjob will always be triggered. If user also add this tryjob to `Cq-Include-Trybots` footer, then it means user are fully aware of this tryjob and the result of this tryjob will impact the final status of the Run.",
+      "parentUuid": "7ccbcc70_471746b5",
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
