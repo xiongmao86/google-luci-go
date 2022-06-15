@@ -17,6 +17,9 @@ package model
 
 import (
 	"context"
+	nerrors "errors"
+	"regexp"
+	"strings"
 	"time"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -202,6 +205,13 @@ type AuthDBSnapshotLatest struct {
 	ModifiedTS time.Time `gae:"modified_ts,noindex"`
 }
 
+var (
+	// ErrAlreadyExists is returned when an entity already exists.
+	ErrAlreadyExists = nerrors.New("entity already exists")
+	// ErrInvalidName is returned when a supplied entity name is invalid.
+	ErrInvalidName = nerrors.New("invalid entity name")
+)
+
 // RootKey gets the root key of the entity group with all AuthDB entities.
 func RootKey(ctx context.Context) *datastore.Key {
 	return datastore.NewKey(ctx, "AuthGlobalConfig", "root", 0, nil)
@@ -225,6 +235,19 @@ func GetReplicationState(ctx context.Context) (*AuthReplicationState, error) {
 	default:
 		return nil, errors.Annotate(err, "error getting AuthReplicationState").Err()
 	}
+}
+
+var groupName = regexp.MustCompile(`^([a-z\-]+/)?[0-9a-z_\-\.@]{1,100}$`)
+
+// IsValidAuthGroupName checks if the given name is a valid auth group name.
+func IsValidAuthGroupName(name string) bool {
+	return groupName.MatchString(name)
+}
+
+// IsValidAuthGroupName checks if the given name is a valid external auth group
+// name. This also implies that the auth group is not editable.
+func IsExternalAuthGroupName(name string) bool {
+	return strings.Contains(name, "/") && IsValidAuthGroupName(name)
 }
 
 // GetAuthGroup gets the AuthGroup with the given id(groupName).
@@ -259,6 +282,32 @@ func GetAllAuthGroups(ctx context.Context) ([]*AuthGroup, error) {
 		return nil, errors.Annotate(err, "error getting all AuthGroup entities").Err()
 	}
 	return authGroups, nil
+}
+
+func CreateAuthGroup(ctx context.Context, newGroup *AuthGroup) (*AuthGroup, error) {
+	name := newGroup.ID
+	// Check the group name is present.
+	if name == "" {
+		return nil, errors.Annotate(ErrInvalidName, "group name cannot be empty").Err()
+	}
+	// Check the supplied group name is valid, and not an external group.
+	if !IsValidAuthGroupName(name) || IsExternalAuthGroupName(name) {
+		return nil, errors.Annotate(ErrInvalidName, "%q is not a valid group name", name).Err()
+	}
+
+	// Check the group doesn't already exist.
+	if _, err := GetAuthGroup(ctx, name); err == nil {
+		return nil, errors.Annotate(ErrAlreadyExists, "group %q already exists", name).Err()
+	}
+
+	// TODO(jsca): Record revision
+
+	// Write to the datastore.
+	if err := datastore.Put(ctx, newGroup); err != nil {
+		return nil, errors.Annotate(err, "failed to create group").Err()
+	}
+
+	return newGroup, nil
 }
 
 // GetAuthIPAllowlist gets the AuthIPAllowlist with the given allowlist name.
@@ -416,6 +465,20 @@ func (group *AuthGroup) ToProto(includeMemberships bool) *rpcpb.AuthGroup {
 		authGroup.Nested = group.Nested
 	}
 	return authGroup
+}
+
+// FromProto allocates a new AuthGroup using the values supplied in the supplied protobuffer.
+func FromProto(c context.Context, grouppb *rpcpb.AuthGroup) *AuthGroup {
+	return &AuthGroup{
+		Kind:        "AuthGroup",
+		ID:          grouppb.GetName(),
+		Parent:      RootKey(c),
+		Members:     grouppb.GetMembers(),
+		Globs:       grouppb.GetGlobs(),
+		Nested:      grouppb.GetNested(),
+		Description: grouppb.GetDescription(),
+		Owners:      grouppb.GetOwners(),
+	}
 }
 
 // ToProto converts the AuthIPAllowlist entity to the protobuffer
