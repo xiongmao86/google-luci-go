@@ -22,6 +22,30 @@
       },
       "revId": "7f730cf4c3ca24dd1382109fe48180b0e48bb3a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea7de74_094b943d",
+        "filename": "milo/frontend/resultui/src/pages/test_results_tab/count_indicator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-15T05:29:18Z",
+      "side": 1,
+      "message": "return nothing is fine.\nUnlike react, lit-element render function doesn\u0027t force you to return an HTML template.",
+      "parentUuid": "7bf48880_4e953f80",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 10
+      },
+      "revId": "7f730cf4c3ca24dd1382109fe48180b0e48bb3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
