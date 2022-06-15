@@ -119,7 +119,7 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 		return nil
 	}
 
-	msg, err := usertext.SFormatCLErrors(ctx, task.GetReasons(), cl, run.Mode(task.GetTrigger().GetMode()))
+	msg, err := usertext.SFormatCLErrors(ctx, task.GetReasons(), cl, run.Mode(task.GetTriggers()[0].GetMode()))
 	if err != nil {
 		return errors.Annotate(err, "CL %d of project %q", cl.ID, task.GetLuciProject()).Err()
 	}
@@ -133,7 +133,7 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 		AddToAttentionSet: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
 		AttentionReason:   "CV can't start a new Run as requested",
 		Requester:         "prjmanager/clpurger",
-		Trigger:           task.GetTrigger(),
+		Trigger:           task.GetTriggers()[0],
 		Message:           msg,
 		RunCLExternalIDs:  nil, // there is no Run.
 		ConfigGroups:      configGroups,
@@ -175,26 +175,25 @@ func needsPurging(ctx context.Context, cl *changelist.CL, task *prjpb.PurgeCLTas
 	// votes). But do a best effort check that Trigger's timestamp is still the
 	// same to the best of CV's knowledge. Note that this ignores potentially
 	// configured additional modes such as run.QuickDryRun.
-	switch ts := trigger.Find(ci, &cfgpb.ConfigGroup{}); {
-	case len(ts) == 0:
+	newTrigger := trigger.Find(ci, &cfgpb.ConfigGroup{}).Has(run.StandardCQTriggers)
+	oldTrigger := run.Triggers(task.GetTriggers()).Has(run.StandardCQTriggers)
+	switch {
+	case newTrigger == nil:
 		logging.Debugf(ctx, "CL is no longer triggered")
 		return false
-	default:
-		for _, t := range ts {
-			if proto.Equal(t.GetTime(), task.GetTrigger().GetTime()) {
-				return true
-			}
-		}
-		for _, t := range ts {
-			logging.Debugf(
-				ctx,
-				"CL has different trigger time \n%s\n, but expected\n %s",
-				t.GetTime().AsTime(),
-				task.GetTrigger().GetTime().AsTime(),
-			)
-		}
+	case newTrigger.GetMode() != oldTrigger.GetMode():
+		logging.Debugf(ctx, "the trigger's run mode has changed")
+		return false
+	case !proto.Equal(newTrigger.GetTime(), oldTrigger.GetTime()):
+		logging.Debugf(
+			ctx,
+			"CL has different trigger time \n%s\n, but expected\n %s",
+			newTrigger.GetTime().AsTime(),
+			oldTrigger.GetTime().AsTime(),
+		)
 		return false
 	}
+	return true
 }
 
 func loadConfigGroups(ctx context.Context, task *prjpb.PurgeCLTask) ([]*prjcfg.ConfigGroup, error) {
