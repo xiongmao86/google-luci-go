@@ -988,6 +988,24 @@
       "parentUuid": "b4384427_4f089a98",
       "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccbcc70_471746b5",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-15T00:30:01Z",
+      "side": 1,
+      "message": "Can a user still specify an experimental tryjob *in the footer*, even if ....",
+      "parentUuid": "0536fa86_0f87e6d5",
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
