@@ -19,6 +19,7 @@ import (
 	"encoding/hex"
 	"sort"
 	"strconv"
+	"time"
 
 	"google.golang.org/protobuf/proto"
 
@@ -34,6 +35,15 @@ type triggerModes map[Mode]struct{}
 var StandardCQTriggers triggerModes = triggerModes{
 	FullRun: struct{}{},
 	DryRun:  struct{}{},
+}
+
+func (ts Triggers) SortedTimestamps() []time.Time {
+	ret := make([]time.Time, len(ts))
+	for i, t := range ts {
+		ret[i] = t.GetTime().AsTime()
+	}
+	sort.Slice(ret, func(i, j int) bool { return ret[i].Before(ret[j]) })
+	return ret
 }
 
 // Has checks whether the given Triggers contain a trigger in the specified
