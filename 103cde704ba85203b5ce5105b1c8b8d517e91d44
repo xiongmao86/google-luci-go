@@ -39,6 +39,30 @@
       },
       "revId": "103cde704ba85203b5ce5105b1c8b8d517e91d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea01d00_e9992d67",
+        "filename": "config/server/cfgmodule/handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-15T23:48:21Z",
+      "side": 1,
+      "message": "no, the server closes the request body itself",
+      "parentUuid": "116454d9_5815473a",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "103cde704ba85203b5ce5105b1c8b8d517e91d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
