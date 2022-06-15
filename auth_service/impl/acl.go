@@ -25,6 +25,9 @@ import (
 // groups is controlled by "owners" group field.
 const ServiceAccessGroup = "auth-service-access"
 
+// AdminGroup defines a group whose members are allowed to create new groups.
+const AdminGroup = "administrators"
+
 // AuthorizeRPCAccess is a gRPC unary interceptor that checks the caller is
 // in the group that grants access to the auth service API.
 var AuthorizeRPCAccess = rpcacl.Interceptor(rpcacl.Map{
@@ -38,6 +41,9 @@ var AuthorizeRPCAccess = rpcacl.Interceptor(rpcacl.Map{
 
 	// All methods to work with groups require authorization.
 	"/auth.service.Groups/*": ServiceAccessGroup,
+
+	// Only administrators can create groups.
+	"/auth.service.Groups/CreateGroup": AdminGroup,
 
 	// All methods to work with allowlists require authorization.
 	"/auth.service.Allowlists/*": ServiceAccessGroup,
