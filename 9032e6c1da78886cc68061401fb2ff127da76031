@@ -1024,6 +1024,24 @@
       "parentUuid": "7ccbcc70_471746b5",
       "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ffc18d4_dfeeb4ce",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-15T22:56:02Z",
+      "side": 1,
+      "message": "done.PTAL",
+      "parentUuid": "7dc7ff20_eb2b49e9",
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

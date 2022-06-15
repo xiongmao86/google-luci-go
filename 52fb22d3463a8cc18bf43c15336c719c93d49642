@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfae5685_a7368726",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-15T22:56:02Z",
+      "side": 1,
+      "message": "please take a final look (hopefully). thanks!",
+      "revId": "52fb22d3463a8cc18bf43c15336c719c93d49642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "696ca55c_f03aab7e",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-06-15T16:49:24Z",
       "side": 1,
       "message": "add `In the context of dry run and full run, the triggerer is the very first person who votes to CQ label.`",
+      "range": {
+        "startLine": 805,
+        "startChar": 71,
+        "endLine": 805,
+        "endChar": 77
+      },
+      "revId": "52fb22d3463a8cc18bf43c15336c719c93d49642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c5f874_b1a09221",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-15T22:56:02Z",
+      "side": 1,
+      "message": "\"Very first person\" might be read as the very first voter throughout all the patchset and all the Runs. I added additional phrases. PTAL.",
+      "parentUuid": "696ca55c_f03aab7e",
       "range": {
         "startLine": 805,
         "startChar": 71,
