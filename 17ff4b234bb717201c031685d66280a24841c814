@@ -16,6 +16,24 @@
       "message": "Looks like we\u0027re still getting ISE for this case, for example https://screenshot.googleplex.com/krYiszj4mkUQQfd\n\nOne thing I noticed: in the error message the like is 1048487, which is smaller than 1024 * 1024. Maybe we need to update the limit here?",
       "revId": "17ff4b234bb717201c031685d66280a24841c814",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2d0aa3_b87baf10",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-15T00:04:51Z",
+      "side": 1,
+      "message": "just saw this msg.Yeah we can lower this limit as well. I\u0027ll also address the double wrapping issue.",
+      "parentUuid": "b8379d23_6289ca3e",
+      "revId": "17ff4b234bb717201c031685d66280a24841c814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
