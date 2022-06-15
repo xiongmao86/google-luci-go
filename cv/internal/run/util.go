@@ -42,6 +42,19 @@ var CQVoteTriggers triggerModes = triggerModes{
 	QuickDryRun: struct{}{},
 }
 
+func (ts Triggers) Any() *Trigger {
+	switch len(ts) {
+	case 0:
+		return nil
+	case 1:
+		return ts[0]
+	default:
+		// If there's more than one trigger, return one that implies a vote on
+		// the commit-queue label for backwards-compatibility.
+		return ts.Has(CQVoteTriggers)
+	}
+}
+
 func (ts Triggers) SortedTimestamps() []time.Time {
 	ret := make([]time.Time, len(ts))
 	for i, t := range ts {

@@ -59,9 +59,11 @@ func triageDeps(pcl *prjpb.PCL, cgIndex int32, pm pmState) *triagedDeps {
 	for _, dep := range pcl.GetDeps() {
 		dPCL := pm.PCL(dep.GetClid())
 		res.categorize(pcl, cgIndex, cg, dPCL, dep)
-		if tPB := dPCL.GetTrigger().GetTime(); tPB != nil {
-			if t := tPB.AsTime(); res.lastTriggered.IsZero() || res.lastTriggered.Before(t) {
-				res.lastTriggered = t
+		if len(dPCL.GetTriggers()) != 0 {
+			if tPB := dPCL.GetTriggers()[0].GetTime(); tPB != nil {
+				if t := tPB.AsTime(); res.lastTriggered.IsZero() || res.lastTriggered.Before(t) {
+					res.lastTriggered = t
+				}
 			}
 		}
 	}
@@ -148,8 +150,13 @@ func (t *triagedDeps) categorize(pcl *prjpb.PCL, cgIndex int32, cg *cfgpb.Config
 		return
 	}
 
-	tr := pcl.GetTrigger()
-	dtr := dPCL.GetTrigger()
+	var tr, dtr *run.Trigger
+	if len(pcl.GetTriggers()) != 0 {
+		tr = pcl.GetTriggers()[0]
+	}
+	if len(dPCL.GetTriggers()) != 0 {
+		dtr = dPCL.GetTriggers()[0]
+	}
 	if cg.GetCombineCls() == nil {
 		t.categorizeSingle(tr, dtr, dep, cg)
 	} else {
@@ -185,7 +192,7 @@ func (t *triagedDeps) categorizeCombinable(tr, dtr *run.Trigger, dep *changelist
 	}
 }
 
-func (t *triagedDeps) categorizeSingle(tr, dtr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
+func (t *triagedDeps) categorizeSingle(tr, _ *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
 	// dependent is guaranteed non-nil.
 	switch mode := run.Mode(tr.GetMode()); mode {
 	case run.DryRun, run.QuickDryRun:
