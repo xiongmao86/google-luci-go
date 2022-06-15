@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf48880_4e953f80",
+        "filename": "milo/frontend/resultui/src/pages/test_results_tab/count_indicator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-15T05:23:49Z",
+      "side": 1,
+      "message": "Do you need to return html`` here? Or a return is enough?",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 10
+      },
+      "revId": "7f730cf4c3ca24dd1382109fe48180b0e48bb3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
