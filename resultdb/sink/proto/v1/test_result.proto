@@ -74,6 +74,7 @@ message TestResult {
 // See its comments for details.
 // Does not have a name or artifact_id because they are represented by the
 // TestResult.artifacts map key.
+// Next id: 5
 message Artifact {
   oneof body {
     // Absolute path to the artifact file on the same machine as the
@@ -84,6 +85,9 @@ message Artifact {
     // machine.
     // TODO(nodir, sajjadm): allow sending contents in chunks.
     bytes contents = 2;
+
+    // The GCS URI of the artifact if it's stored in GCS.
+    string gcs_uri = 4;
   }
 
   // Equivalent of luci.resultdb.v1.Artifact.content_type.
