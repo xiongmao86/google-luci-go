@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "287583f8_a9081a49",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-15T00:29:10Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "2953ec2a_985be99c",
+      "range": {
+        "startLine": 175,
+        "startChar": 36,
+        "endLine": 176,
+        "endChar": 15
+      },
+      "revId": "7f756f5556214cd0ddbe0c18ac1fdbc988d42c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46610d97_3213b700",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "291d6f83_d1d688b1",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-15T00:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46610d97_3213b700",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 12
+      },
+      "revId": "7f756f5556214cd0ddbe0c18ac1fdbc988d42c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e312262_948fd16f",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-14T19:58:01Z",
       "side": 1,
       "message": "email of the Gerrit user ....",
+      "range": {
+        "startLine": 770,
+        "startChar": 8,
+        "endLine": 770,
+        "endChar": 9
+      },
+      "revId": "7f756f5556214cd0ddbe0c18ac1fdbc988d42c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b250cc_7e5d93bf",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-15T00:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e312262_948fd16f",
       "range": {
         "startLine": 770,
         "startChar": 8,
@@ -116,6 +188,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29590957_515f57f2",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-15T00:29:10Z",
+      "side": 1,
+      "message": "done without (payer).",
+      "parentUuid": "f571c834_6b2ccb29",
+      "range": {
+        "startLine": 793,
+        "startChar": 45,
+        "endLine": 793,
+        "endChar": 73
+      },
+      "revId": "7f756f5556214cd0ddbe0c18ac1fdbc988d42c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e59310_ceb2f7ad",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-15T00:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c1858e6_2f6fc0e3",
+      "range": {
+        "startLine": 793,
+        "startChar": 10,
+        "endLine": 793,
+        "endChar": 17
+      },
+      "revId": "7f756f5556214cd0ddbe0c18ac1fdbc988d42c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e77b276_837b23a9",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-06-14T19:58:01Z",
       "side": 1,
       "message": "del",
+      "range": {
+        "startLine": 795,
+        "startChar": 25,
+        "endLine": 795,
+        "endChar": 43
+      },
+      "revId": "7f756f5556214cd0ddbe0c18ac1fdbc988d42c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7595bfe6_c75da63f",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-15T00:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e77b276_837b23a9",
       "range": {
         "startLine": 795,
         "startChar": 25,

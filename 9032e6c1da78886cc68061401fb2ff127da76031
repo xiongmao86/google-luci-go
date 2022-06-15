@@ -530,6 +530,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f14cfc_c1eba8ab",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-15T00:29:10Z",
+      "side": 1,
+      "message": "done. thanks for a good suggestion.",
+      "parentUuid": "bc9b948a_50244a57",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 787,
+        "endChar": 46
+      },
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90ba4200_8ddec337",
@@ -944,6 +968,24 @@
       "side": 1,
       "message": "sg. If that\u0027s the case, I\u0027d change the field name to `include_optional`. Note that experimental tryjob !\u003d optional tryjob, optional tryjob is an experimental tryjob that is not explicitly requested via git footer.",
       "parentUuid": "bcf45221_287eb4fd",
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0536fa86_0f87e6d5",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-15T00:29:10Z",
+      "side": 1,
+      "message": "\u003e\u003e optional tryjob is an experimental tryjob that is not explicitly requested via git footer.\n\n[1] shows that `includable_only` cannot be set with `experiment_percentage`. Can a user still specify an experimental tryjob, even if the builder was not set True in includable_only?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/cq.proto;l\u003d402-405",
+      "parentUuid": "b4384427_4f089a98",
       "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
