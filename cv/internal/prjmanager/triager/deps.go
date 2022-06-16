@@ -59,9 +59,12 @@ func triageDeps(pcl *prjpb.PCL, cgIndex int32, pm pmState) *triagedDeps {
 	for _, dep := range pcl.GetDeps() {
 		dPCL := pm.PCL(dep.GetClid())
 		res.categorize(pcl, cgIndex, cg, dPCL, dep)
-		if tPB := dPCL.GetTrigger().GetTime(); tPB != nil {
-			if t := tPB.AsTime(); res.lastTriggered.IsZero() || res.lastTriggered.Before(t) {
-				res.lastTriggered = t
+		cqTriggers := run.Triggers(dPCL.GetTriggers()).FilterByModes(run.CQVoteTriggers)
+		if cqTriggers.Len() != 0 {
+			if tPB := cqTriggers.MostRecent().GetTime(); tPB != nil {
+				if t := tPB.AsTime(); res.lastTriggered.IsZero() || res.lastTriggered.Before(t) {
+					res.lastTriggered = t
+				}
 			}
 		}
 	}
@@ -148,11 +151,11 @@ func (t *triagedDeps) categorize(pcl *prjpb.PCL, cgIndex int32, cg *cfgpb.Config
 		return
 	}
 
-	tr := pcl.GetTrigger()
-	dtr := dPCL.GetTrigger()
+	tr := run.Triggers(pcl.GetTriggers()).FirstInModes(run.CQVoteTriggers)
 	if cg.GetCombineCls() == nil {
-		t.categorizeSingle(tr, dtr, dep, cg)
+		t.categorizeSingle(tr, dep, cg)
 	} else {
+		dtr := run.Triggers(dPCL.GetTriggers()).FirstInModes(run.CQVoteTriggers)
 		t.categorizeCombinable(tr, dtr, dep)
 	}
 }
@@ -185,7 +188,7 @@ func (t *triagedDeps) categorizeCombinable(tr, dtr *run.Trigger, dep *changelist
 	}
 }
 
-func (t *triagedDeps) categorizeSingle(tr, dtr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
+func (t *triagedDeps) categorizeSingle(tr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
 	// dependent is guaranteed non-nil.
 	switch mode := run.Mode(tr.GetMode()); mode {
 	case run.DryRun, run.QuickDryRun:

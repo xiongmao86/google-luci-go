@@ -59,6 +59,26 @@ func (ts Triggers) Len() int {
 	return len(ts)
 }
 
+func (ts Triggers) MostRecent() *Trigger {
+	var ret *Trigger
+	for _, t := range ts {
+		if ret == nil || t.GetTime().AsTime().After(ret.GetTime().AsTime()) {
+			ret = t
+		}
+	}
+	return ret
+}
+
+func (ts Triggers) FilterByModes(ms triggerModes) Triggers {
+	var ret Triggers
+	for _, t := range ts {
+		if _, ok := ms[Mode(t.Mode)]; ok {
+			ret = append(ret, t)
+		}
+	}
+	return ret
+}
+
 func (ts Triggers) FirstInModes(ms triggerModes) *Trigger {
 	for _, t := range ts {
 		if _, ok := ms[Mode(t.Mode)]; ok {
@@ -71,6 +91,7 @@ func (ts Triggers) FirstInModes(ms triggerModes) *Trigger {
 func (ts Triggers) FirstInMode(m Mode) *Trigger {
 	return ts.FirstInModes(triggerModes{m: struct{}{}})
 }
+
 func (ts Triggers) SortedTimestamps() []time.Time {
 	ret := make([]time.Time, len(ts))
 	for i, t := range ts {
