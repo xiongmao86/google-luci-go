@@ -175,6 +175,24 @@
       "parentUuid": "e48c745f_c976be48",
       "revId": "715009c1a538f7a762caa1d4624e4b6fcfc8d0aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605fed6c_2e0075c0",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-16T18:19:43Z",
+      "side": 1,
+      "message": "(adding missing words)\n\nIf LUCI project teams have valid use cases where experimental tryjobs continuously consume too much H/W resources, and *want to* micro manage it for groups and users, then we can add it overridable in QuotaPolicy. Then, this user-quota-config-level becomes the default.",
+      "parentUuid": "f438503a_6f26cf96",
+      "revId": "715009c1a538f7a762caa1d4624e4b6fcfc8d0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
