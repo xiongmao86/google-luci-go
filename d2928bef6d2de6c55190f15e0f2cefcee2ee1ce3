@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0230e4e5_cec85738",
+        "filename": "resultdb/proto/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T01:38:05Z",
+      "side": 1,
+      "message": "GcsBucketPrefixes?",
+      "revId": "d2928bef6d2de6c55190f15e0f2cefcee2ee1ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f19da7d_8a8825b7",
+        "filename": "resultdb/proto/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T01:38:05Z",
+      "side": 1,
+      "message": "Make these top level messages?  If we set a precedent of all config messages being sub-messages this could get very unreadable very quickly.",
+      "revId": "d2928bef6d2de6c55190f15e0f2cefcee2ee1ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f58417d_b7904f6e",
+        "filename": "resultdb/proto/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T01:38:05Z",
+      "side": 1,
+      "message": "RealmGcsAllowList?",
+      "revId": "d2928bef6d2de6c55190f15e0f2cefcee2ee1ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e9a7ae_171e952a",
+        "filename": "resultdb/proto/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T01:38:05Z",
+      "side": 1,
+      "message": "generally, we should provide more explanation of what these fields do and the data they expect.  See for example the Weetbix config: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/proto/config/config.proto;l\u003d12?q\u003dweetbix%20config.proto\u0026ss\u003dchromium",
+      "revId": "d2928bef6d2de6c55190f15e0f2cefcee2ee1ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
