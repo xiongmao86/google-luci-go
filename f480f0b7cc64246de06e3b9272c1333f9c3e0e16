@@ -22,6 +22,30 @@
       },
       "revId": "f480f0b7cc64246de06e3b9272c1333f9c3e0e16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59dd8f19_39e3cc28",
+        "filename": "resultdb/proto/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-06-16T20:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53ef8473_a9664fc4",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "f480f0b7cc64246de06e3b9272c1333f9c3e0e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
