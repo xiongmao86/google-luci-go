@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f581cc31_2e086cb2",
+        "filename": "cv/internal/cvtesting/benchmarks/cl_1k_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T05:09:51Z",
+      "side": 1,
+      "message": "imo, we should never use index to access triggers. This is too fragile and make future refactoring extremely hard. For example, One have to go through the entire codebase to figure out where the trigger at index 0 is accessed. Instead, I would give Triggers type a method, maybe named as GetCQVoteTrigger() or CQVoteTrigger() which returns the trigger correspond to CQ vote. I\u0027d also consider to panic to if triggers contain more than 1 CQVoteTrigger so that the assumption that at most 1 CQVoteTrigger is returned is properly asserted in the code.",
+      "range": {
+        "startLine": 131,
+        "startChar": 76,
+        "endLine": 131,
+        "endChar": 79
+      },
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b32fed4d_7ba0d583",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T05:09:51Z",
+      "side": 1,
+      "message": "nit: also consider provide a Len() method and use that instead. I have a feeling that someday, Triggers will be a struct (contains a slice internally) instead a slice.",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4667f4bb_42373f0b",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T05:09:51Z",
+      "side": 1,
+      "message": "based on vote on Commit-Queue label.",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 65
+      },
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "695baf2b_912c7327",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T05:09:51Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right me, I think at the very minimal, the logic should be find the trigger of the same mode in triggers and compare time instead of comparing with every trigger.",
+      "range": {
+        "startLine": 183,
+        "startChar": 1,
+        "endLine": 195,
+        "endChar": 3
+      },
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe9afaa_cf5aaf21",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T05:09:51Z",
+      "side": 1,
+      "message": "ditto:\n\n```\nif ts.Len() \u003d\u003d 0 {\n return\n}\nt :\u003d ts.CQVoteTrigger()\n```",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 351,
+        "endChar": 11
+      },
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e32d19_60588a86",
+        "filename": "cv/internal/run/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T05:09:51Z",
+      "side": 1,
+      "message": "consider create a new file `trigger.go` and move everything there.",
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c814a0b4_00b0c4a2",
+        "filename": "cv/internal/run/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T05:09:51Z",
+      "side": 1,
+      "message": "This is cool. But imo, it\u0027s cleaner to break it down to 2 method.\n```\nfunc (ts Triggers) Has(target *Trigger) bool {\n}\n\nfunc (ts Triggers) FirstWithMode(mode run.Mode) *Trigger {\n}\n```\n\nThe reason is that, it\u0027s easier to know what input should be provided and setting up the right expectation of the return value from reading the method signature. It\u0027s not super obvious to me that `Has(mode)` will return the first trigger of that mode and `Has(trigger)` returns the original trigger rather than a boolean.",
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
