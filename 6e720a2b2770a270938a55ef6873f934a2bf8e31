@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40843fa1_7f58c9f3",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T22:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2411c600_c11ea16e",
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd7fb46e_8de01eb6",
@@ -32,6 +50,30 @@
       "side": 1,
       "message": "\u003e ST1016: methods on the same type should have the same receiver name (seen 1x \"c\", 4x \"info\")\n\nPlease fix.",
       "parentUuid": "4b852fb9_c28a154a",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334c4b39_ae227aba",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T22:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd7fb46e_8de01eb6",
       "range": {
         "startLine": 61,
         "startChar": 0,
@@ -65,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4ca440_5058dd84",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T22:47:13Z",
+      "side": 1,
+      "message": "Done, PTAL. I added a new helper Triggers.FilterByModes(triggerModes) that returns a subset of the Triggers list.\n\nI could have used .FirstByModes(), but I think it\u0027s better to avoid the assumption that there\u0027ll always be at most one CQVoteTrigger. WDYT?",
+      "parentUuid": "9650a0cf_b10f438a",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f079255e_475442a2",
@@ -82,6 +148,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a28b6065_92cbd72b",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T22:47:13Z",
+      "side": 1,
+      "message": "Done. Added a new helper function for Triggers called .MostRecent(), that way I can chain it with the .FilterByModes() and find the most recent trigger by cq votes",
+      "parentUuid": "f079255e_475442a2",
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dcb3042_5f4e7149",
@@ -95,6 +179,30 @@
       "writtenOn": "2022-06-16T20:06:40Z",
       "side": 1,
       "message": "Don\u0027t access using index. Be specific about what Trigger you are requesting in the code.",
+      "range": {
+        "startLine": 155,
+        "startChar": 24,
+        "endLine": 155,
+        "endChar": 27
+      },
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a773e41a_71cde747",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T22:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dcb3042_5f4e7149",
       "range": {
         "startLine": 155,
         "startChar": 24,
@@ -128,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e8311f_a9149ebe",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T22:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd09d484_059e4dcc",
+      "range": {
+        "startLine": 195,
+        "startChar": 43,
+        "endLine": 195,
+        "endChar": 44
+      },
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55c40e0a_c2881ff6",
@@ -141,6 +273,30 @@
       "writtenOn": "2022-06-16T20:06:40Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 338,
+        "startChar": 8,
+        "endLine": 338,
+        "endChar": 11
+      },
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24aaccb_7bea9bb0",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T22:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55c40e0a_c2881ff6",
       "range": {
         "startLine": 338,
         "startChar": 8,
