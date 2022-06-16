@@ -97,14 +97,51 @@ func (impl *Impl) OnReadyForSubmission(ctx context.Context, rs *state.RunState) 
 			rs.Submission = proto.Clone(rs.Submission).(*run.Submission)
 		}
 
-		switch treeOpen, err := rs.CheckTree(ctx, impl.TreeClient); {
-		case err != nil:
-			return nil, err
+		switch treeOpen, treeErr := rs.CheckTree(ctx, impl.TreeClient); {
+		case treeErr != nil && clock.Since(ctx, rs.Submission.TreeErrorSince.AsTime()) > treeStatusFailureTransiencyTreshold:
+			// Failed to fetch status for a long time. Fail the Run.
+			allCLIDs := common.MakeCLIDs(rs.Submission.GetCls()...)
+			allRunCLs, err := run.LoadRunCLs(ctx, rs.ID, allCLIDs)
+			if err != nil {
+				return nil, err
+			}
+			runCLExternalIDs := make([]changelist.ExternalID, len(allRunCLs))
+			for i, runCL := range allRunCLs {
+				runCLExternalIDs[i] = runCL.ExternalID
+			}
+			cg, err := prjcfg.GetConfigGroup(ctx, rs.ID.LUCIProject(), rs.ConfigGroupID)
+			if err != nil {
+				return nil, err
+			}
+			err = parallel.WorkPool(2, func(work chan<- func() error) {
+				work <- func() error {
+					return impl.cancelCLTriggers(ctx, rs.ID, allRunCLs, runCLExternalIDs, cg, reviewInputMeta{
+						notify: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
+						// Add the same set of group/people to the attention set.
+						addToAttention: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
+						reason:         submissionFailureAttentionReason,
+						message:        persistentTreeStatusAppFailure,
+					})
+				}
+				work <- func() error {
+					return releaseSubmitQueue(ctx, rs, impl.RM)
+				}
+			})
+			if err != nil {
+				return nil, common.MostSevereError(err)
+			}
+			return &Result{
+				State:        rs,
+				SideEffectFn: impl.endRun(ctx, rs, run.Status_FAILED),
+			}, nil
+		case treeErr != nil:
+			logging.Warningf(ctx, "%s, retrying in 1 minute", treeErr)
+			fallthrough
 		case !treeOpen:
 			err := parallel.WorkPool(2, func(work chan<- func() error) {
 				work <- func() error {
-					// Tree is closed, revisit after 1 minute.
-					return impl.RM.PokeAfter(ctx, rs.ID, 1*time.Minute)
+					// Tree is closed or status unknown, revisit after 1 minute.
+					return impl.RM.PokeAfter(ctx, rs.ID, treeCheckInterval)
 				}
 				work <- func() error {
 					// Give up the Submit Queue while waiting for tree to open.
@@ -666,6 +703,9 @@ const (
 		// case, CV can't do anything about it. After launching m1, gather data
 		// to see under what circumstance it may happen and revise this message
 		// so that CV doesn't get blamed for timeout it isn't responsible for.
+		"Please contact LUCI team.\n\n" + cvBugLink
+	persistentTreeStatusAppFailure = "CV could not determine if the tree is open " +
+		"as the tree status app repeatedly returned failures. " +
 		"Please contact LUCI team.\n\n" + cvBugLink
 	submissionFailureAttentionReason = "Submission failed."
 )

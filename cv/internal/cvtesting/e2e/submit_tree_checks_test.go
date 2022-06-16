@@ -15,6 +15,7 @@
 package e2e
 
 import (
+	"fmt"
 	"testing"
 
 	"google.golang.org/protobuf/proto"
@@ -34,8 +35,68 @@ import (
 
 func TestSubmissionDuringClosedTree(t *testing.T) {
 	t.Parallel()
+	Convey("CV fails Full Run if tree status app is down", t, func() {
+		ct := Test{}
+		ctx, cancel := ct.SetUp()
+		defer cancel()
 
-	Convey("CV submits Full Run if tree is closed only iff No-Tree-Checks: True", t, func() {
+		const lProject = "infra"
+		const gHost = "g-review"
+		const gRepo = "re/po"
+		const gRef = "refs/heads/main"
+		const gChange = 400
+
+		ct.TreeFake.ModifyState(ctx, tree.Open)
+		ct.TreeFake.InjectErr(fmt.Errorf("tree status app is down"))
+
+		cfg := MakeCfgSingular("cg0", gHost, gRepo, gRef)
+		cfg.ConfigGroups[0].Verifiers.TreeStatus = &cfgpb.Verifiers_TreeStatus{
+			Url: "https://tree-status.example.com/",
+		}
+		prjcfgtest.Create(ctx, lProject, cfg)
+		So(ct.PMNotifier.UpdateConfig(ctx, lProject), ShouldBeNil)
+
+		ct.GFake.AddFrom(gf.WithCIs(gHost, gf.ACLRestricted(lProject), gf.CI(
+			gChange, gf.Project(gRepo), gf.Ref(gRef),
+			gf.Owner("user-1"),
+			gf.CQ(+2, ct.Clock.Now(), gf.U("user-2")),
+			gf.Approve(),
+			gf.Updated(ct.Clock.Now()),
+			gf.Desc("Just a normal CL"),
+		)))
+
+		// Only a committer can trigger a FullRun for someone else' CL.
+		ct.AddCommitter("user-2")
+
+		// Start CQDaemon and make it succeed the Run immediately.
+		ct.MustCQD(ctx, lProject).SetVerifyClbk(
+			func(r *migrationpb.ReportedRun) *migrationpb.ReportedRun {
+				r = proto.Clone(r).(*migrationpb.ReportedRun)
+				r.Attempt.Status = cvbqpb.AttemptStatus_SUCCESS
+				r.Attempt.Substatus = cvbqpb.AttemptSubstatus_NO_SUBSTATUS
+				return r
+			},
+		)
+		ct.LogPhase(ctx, "CV starts Runs")
+		var r *run.Run
+		ct.RunUntil(ctx, func() bool {
+			rs := ct.LoadRunsOf(ctx, lProject)
+			if len(rs) == 0 {
+				return false
+			}
+			r = rs[0]
+			return true
+		})
+
+		ct.LogPhase(ctx, "CV fails to submit the CL")
+		ct.RunUntil(ctx, func() bool {
+			r = ct.LoadRun(ctx, r.ID)
+			return r.Status == run.Status_FAILED
+		})
+		So(ct.GFake.GetChange(gHost, gChange).Info.GetStatus(), ShouldEqual, gerritpb.ChangeStatus_NEW)
+	})
+
+	Convey("CV submits Full Run only iff No-Tree-Checks: True", t, func() {
 		ct := Test{}
 		ctx, cancel := ct.SetUp()
 		defer cancel()
@@ -50,8 +111,15 @@ func TestSubmissionDuringClosedTree(t *testing.T) {
 			gChangeWait:   "Just a normal CL",
 			gChangeSubmit: "This is a revert.\n\nNo-Tree-Checks: True\nNo-Try: True",
 		}
-
-		ct.TreeFake.ModifyState(ctx, tree.Closed)
+		expectedError := error(nil)
+		Convey("when tree is closed", func() {
+			ct.TreeFake.ModifyState(ctx, tree.Closed)
+		})
+		Convey("when tree status app is failing", func() {
+			ct.TreeFake.ModifyState(ctx, tree.Open)
+			expectedError = fmt.Errorf("tree status app is down")
+			ct.TreeFake.InjectErr(expectedError)
+		})
 
 		cfg := MakeCfgSingular("cg0", gHost, gRepo, gRef)
 		cfg.ConfigGroups[0].Verifiers.TreeStatus = &cfgpb.Verifiers_TreeStatus{
@@ -106,9 +174,9 @@ func TestSubmissionDuringClosedTree(t *testing.T) {
 		So(ct.GFake.GetChange(gHost, gChangeWait).Info.GetStatus(), ShouldEqual, gerritpb.ChangeStatus_NEW)
 		So(ct.GFake.GetChange(gHost, gChangeSubmit).Info.GetStatus(), ShouldEqual, gerritpb.ChangeStatus_MERGED)
 
-		// And the tree must remain closed.
+		// And the tree must not open.
 		st, err := ct.TreeFake.Client().FetchLatest(ctx, "whatever")
-		So(err, ShouldBeNil)
-		So(st.State, ShouldEqual, tree.Closed)
+		So(err, ShouldEqual, expectedError)
+		So(st.State, ShouldNotEqual, tree.Open)
 	})
 }
