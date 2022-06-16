@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33961695_3b6d66fb",
+        "filename": "cv/internal/common/tree/treetest/fake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T00:04:27Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "27eb9c52_3387c2a3",
+      "range": {
+        "startLine": 53,
+        "startChar": 69,
+        "endLine": 53,
+        "endChar": 78
+      },
+      "revId": "6a662c6182aa147b942908ebbea111c38468c675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b6aa7aa_f1ec2875",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-09T17:37:06Z",
       "side": 1,
       "message": "nit-nit: either use switch..case..default or use if. In fact, here, probably if is better since it only need 3 lines instead of 4 lines.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "6a662c6182aa147b942908ebbea111c38468c675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8575ab76_7c452388",
+        "filename": "cv/internal/common/tree/treetest/fake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T00:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b6aa7aa_f1ec2875",
       "range": {
         "startLine": 72,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a478d4d0_a682854d",
+        "filename": "cv/internal/cvtesting/e2e/submit_tree_checks_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T00:04:27Z",
+      "side": 1,
+      "message": "PTAL.",
+      "parentUuid": "cd922d14_79ca4ca9",
+      "revId": "6a662c6182aa147b942908ebbea111c38468c675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b459cd4d_b884271b",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14a2e7a_9caf9d9b",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T00:04:27Z",
+      "side": 1,
+      "message": "Great point! Done. PTAL. Spec\u0027ly to the release of the submit queue",
+      "parentUuid": "b459cd4d_b884271b",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 32
+      },
+      "revId": "6a662c6182aa147b942908ebbea111c38468c675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2eeee6b6_5c6d75f7",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-06-09T17:37:06Z",
       "side": 1,
       "message": "No, we should fail the Run. Cancel won\u0027t remove the triggers and notify users. Instead, you should call `cancelCLTriggers` to cancel the triggers of all CLs and call `endRun` and set Run to FAILED status.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 86
+      },
+      "revId": "6a662c6182aa147b942908ebbea111c38468c675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74db6a36_655a914d",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T00:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eeee6b6_5c6d75f7",
       "range": {
         "startLine": 118,
         "startChar": 0,
