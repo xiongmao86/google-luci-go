@@ -233,6 +233,117 @@ func TestGetAllAuthGroups(t *testing.T) {
 	})
 }
 
+func TestCreateAuthGroup(t *testing.T) {
+	t.Parallel()
+
+	Convey("CreateAuthGroup with empty group name", t, func() {
+		ctx := memory.Use(context.Background())
+
+		group := testAuthGroup(ctx, "", nil)
+
+		_, err := CreateAuthGroup(ctx, group)
+		So(err, ShouldEqual, ErrInvalidName)
+	})
+
+	Convey("CreateAuthGroup with invalid group name", t, func() {
+		ctx := memory.Use(context.Background())
+
+		group := testAuthGroup(ctx, "foo^", nil)
+
+		_, err := CreateAuthGroup(ctx, group)
+		So(err, ShouldEqual, ErrInvalidName)
+	})
+
+	Convey("CreateAuthGroup with external group name", t, func() {
+		ctx := memory.Use(context.Background())
+
+		group := testAuthGroup(ctx, "mdb/foo", nil)
+
+		_, err := CreateAuthGroup(ctx, group)
+		So(err, ShouldEqual, ErrInvalidName)
+	})
+
+	Convey("CreateAuthGroup with group name that already exists", t, func() {
+		ctx := memory.Use(context.Background())
+
+		So(datastore.Put(ctx,
+			testAuthGroup(ctx, "foo", nil),
+		), ShouldBeNil)
+
+		group := testAuthGroup(ctx, "foo", nil)
+
+		_, err := CreateAuthGroup(ctx, group)
+		So(err, ShouldEqual, ErrAlreadyExists)
+	})
+
+	Convey("CreateAuthGroup all referenced groups must exist", t, func() {
+		ctx := memory.Use(context.Background())
+
+		group := testAuthGroup(ctx, "foo", nil)
+		group.Owners = "bar"
+		group.Nested = []string{"baz", "qux"}
+
+		_, err := CreateAuthGroup(ctx, group)
+		So(err, ShouldBeError)
+		So(err.Error(), ShouldContainSubstring, "some referenced groups don't exist: baz, qux, bar")
+	})
+
+	Convey("CreateAuthGroup owner must exist", t, func() {
+		ctx := memory.Use(context.Background())
+
+		group := testAuthGroup(ctx, "foo", nil)
+		group.Owners = "bar"
+		group.Nested = nil
+
+		_, err := CreateAuthGroup(ctx, group)
+		So(err, ShouldBeError)
+		So(err.Error(), ShouldContainSubstring, "bar")
+	})
+
+	Convey("CreateAuthGroup with empty owners uses 'administrators' group", t, func() {
+		ctx := memory.Use(context.Background())
+
+		So(datastore.Put(ctx,
+			testAuthGroup(ctx, AdminGroup, nil),
+		), ShouldBeNil)
+
+		group := testAuthGroup(ctx, "foo", nil)
+		group.Owners = ""
+		group.Nested = nil
+
+		createdGroup, err := CreateAuthGroup(ctx, group)
+		So(err, ShouldBeNil)
+		So(createdGroup.Owners, ShouldEqual, AdminGroup)
+	})
+
+	Convey("CreateAuthGroup group can own itself", t, func() {
+		ctx := memory.Use(context.Background())
+
+		group := testAuthGroup(ctx, "foo", nil)
+		group.Owners = "foo"
+		group.Nested = nil
+
+		createdGroup, err := CreateAuthGroup(ctx, group)
+		So(err, ShouldBeNil)
+		So(createdGroup.Owners, ShouldEqual, createdGroup.ID)
+	})
+
+	Convey("CreateAuthGroup writes to datastore", t, func() {
+		ctx := memory.Use(context.Background())
+
+		group := testAuthGroup(ctx, "foo", nil)
+		group.Owners = "foo"
+		group.Nested = nil
+
+		_, err := CreateAuthGroup(ctx, group)
+		So(err, ShouldBeNil)
+
+		fetchedGroup, err := GetAuthGroup(ctx, "foo")
+		So(err, ShouldBeNil)
+		So(fetchedGroup, ShouldResemble, group)
+	})
+}
+
 func TestGetAuthIPAllowlist(t *testing.T) {
 	t.Parallel()
 
@@ -380,5 +491,26 @@ func TestGetAuthDBSnapshot(t *testing.T) {
 		actualSnapshot, err = GetAuthDBSnapshot(ctx, 42, true)
 		So(err, ShouldBeNil)
 		So(actualSnapshot.AuthDBDeflated, ShouldBeNil)
+	})
+}
+
+func TestProtoConversion(t *testing.T) {
+	t.Parallel()
+
+	Convey("AuthGroup FromProto and ToProto round trip equivalence", t, func() {
+		ctx := memory.Use(context.Background())
+
+		empty := &AuthGroup{
+			Kind:   "AuthGroup",
+			Parent: RootKey(ctx),
+		}
+
+		So(FromProto(ctx, empty.ToProto(true)), ShouldResemble, empty)
+
+		g := testAuthGroup(ctx, "foo-group", nil)
+		// Ignore the versioned entity mixin since this doesn't survive the proto conversion round trip.
+		g.AuthVersionedEntityMixin = AuthVersionedEntityMixin{}
+
+		So(FromProto(ctx, g.ToProto(true)), ShouldResemble, g)
 	})
 }

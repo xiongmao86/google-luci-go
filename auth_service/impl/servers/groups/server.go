@@ -63,6 +63,21 @@ func (*Server) GetGroup(ctx context.Context, request *rpcpb.GetGroupRequest) (*r
 	}
 }
 
+// CreateGroup implements the corresponding RPC method.
+func (*Server) CreateGroup(ctx context.Context, request *rpcpb.CreateGroupRequest) (*rpcpb.AuthGroup, error) {
+	group := model.FromProto(ctx, request.GetGroup())
+	switch createdGroup, err := model.CreateAuthGroup(ctx, group); {
+	case err == nil:
+		return createdGroup.ToProto(true), nil
+	case err == model.ErrAlreadyExists:
+		return nil, status.Errorf(codes.AlreadyExists, "group already exists: %s", err)
+	case err == model.ErrInvalidName:
+		return nil, status.Errorf(codes.InvalidArgument, "invalid group name: %s", err)
+	default:
+		return nil, status.Errorf(codes.Internal, "failed to create group %q: %s", request.GetGroup().GetName(), err)
+	}
+}
+
 // GetSubgraph implements the corresponding RPC method.
 //
 // Possible Errors:
