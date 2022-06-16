@@ -26,6 +26,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "116282f4_f1388124",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-16T04:56:58Z",
+      "side": 1,
+      "message": "Why Ignore? Why not Fatal? Same for other errors",
+      "range": {
+        "startLine": 137,
+        "startChar": 12,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "c4bbd9d6628847875ea958ad46371137a1f2b36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebdef177_c0dfe441",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-16T04:56:58Z",
+      "side": 1,
+      "message": "I think these 2 conditions should switch order? I assume apiErr.Code \u003e\u003d 500 is the more common case.",
+      "range": {
+        "startLine": 162,
+        "startChar": 42,
+        "endLine": 162,
+        "endChar": 77
+      },
+      "revId": "c4bbd9d6628847875ea958ad46371137a1f2b36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a486451f_415cf67a",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-16T04:56:58Z",
+      "side": 1,
+      "message": "Could be simplified to \n\nreturn datastore.Put(ctx, bld, infra)",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 12
+      },
+      "revId": "c4bbd9d6628847875ea958ad46371137a1f2b36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee98206f_35c6e26d",
         "filename": "buildbucket/appengine/tasks/swarming.go",
         "patchSetId": 2
