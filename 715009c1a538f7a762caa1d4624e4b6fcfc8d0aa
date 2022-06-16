@@ -97,6 +97,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5ea16a8_e375e4b5",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T18:40:59Z",
+      "side": 1,
+      "message": "Well, I agree in most of cases, it\u0027s enough. But if there\u0027s a mix of +1 and +2 vote. the first voter might vote for CQ+1 but the Run trigger is the first voter who votes for CQ+2. Anyway, I don\u0027t think this is super important details. let\u0027s go with your suggestion:\n\n\u003e Run triggerer, whose vote triggerered the Run, pays the changed amount.",
+      "parentUuid": "47cb92f0_0ef1d542",
+      "range": {
+        "startLine": 806,
+        "startChar": 64,
+        "endLine": 806,
+        "endChar": 72
+      },
+      "revId": "715009c1a538f7a762caa1d4624e4b6fcfc8d0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68930b23_4f5f9b47",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T18:40:59Z",
+      "side": 1,
+      "message": "hmmm.. but I\u0027ve also never heard `voter with`.",
+      "parentUuid": "f8a61c65_a5c23b6b",
+      "range": {
+        "startLine": 806,
+        "startChar": 49,
+        "endLine": 806,
+        "endChar": 55
+      },
+      "revId": "715009c1a538f7a762caa1d4624e4b6fcfc8d0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06d977bb_bfa5a8aa",
         "filename": "cv/api/config/v2/cq.proto",
         "patchSetId": 8
@@ -191,6 +239,24 @@
       "side": 1,
       "message": "(adding missing words)\n\nIf LUCI project teams have valid use cases where experimental tryjobs continuously consume too much H/W resources, and *want to* micro manage it for groups and users, then we can add it overridable in QuotaPolicy. Then, this user-quota-config-level becomes the default.",
       "parentUuid": "f438503a_6f26cf96",
+      "revId": "715009c1a538f7a762caa1d4624e4b6fcfc8d0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1507e518_7912eb7f",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T18:40:59Z",
+      "side": 1,
+      "message": "Sorry, I should state the reason in my initial comment. Micro management is one of the reasons why I suggest this move. The other reason is that I feel like it will be more coherent to put `include_optional` in the Policy because if I don\u0027t read `max_active_tryjobs` field in the Policy, I wouldn\u0027t be able to understand why `include_optional` matters.\n\nWith that saying, WDYT of removing this field in the initial implementation and defer this discussion later as most of user would be happy about whatever we implement as default in LUCI CV. Maybe it turns out there\u0027s no need to support this customization as the impact is tooooo low. WDYT?",
+      "parentUuid": "605fed6c_2e0075c0",
       "revId": "715009c1a538f7a762caa1d4624e4b6fcfc8d0aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
