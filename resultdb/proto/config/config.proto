@@ -1,0 +1,44 @@
+// Copyright 2022 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package luci.resultdb.config;
+
+option go_package = "go.chromium.org/luci/resultdb/proto/config;resultpb";
+
+// Config is the service-wide configuration data for Luci ResultDB.
+message Config {
+  // Per realm allow list to control GCS artifacts that could be uploaded to
+  // ResultDB for the associated realm.
+  // Since ResultDB returns GCS artifacts through signed urls, the allow list
+  // is needed to prevent potential exploit where user could gain access to
+  // artifacts in gcs locations they don't have access to by feigning the
+  // uploaded artifact gcs path.
+  repeated RealmGcsAllowList realm_gcs_allowlist = 1;
+}
+
+// Capture the per realm GCS artifact allow list.
+message RealmGcsAllowList {
+  // Realm name. e.g. chromeos:testplatform, chromeos:cq, etc.
+  string realm = 1;
+
+  // Allowed GCS bucket prefixes associated with the realm.
+  // Each bucket should be an entry along with allowed object prefixes for the
+  // bucket.
+  // There should not be multiple entries for the same bucket.
+  repeated GcsBucketPrefixes gcs_bucket_prefixes = 2;
+}
+
+
+// Capture a GCS bucket along with the allowed object prefixes.
+message GcsBucketPrefixes {
+  // Gcs bucket name.
+  // e.g. chromeos-test-logs
+  string bucket = 1;
+
+  // Object prefixes that are allowed for the bucket.
+  // Wildcard can be used to indicate everything e.g. '*'.
+  repeated string allowed_prefixes = 2;
+}
