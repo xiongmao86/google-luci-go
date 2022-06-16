@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7afff996_93e404bd",
+        "filename": "resultdb/proto/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-06-16T03:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0230e4e5_cec85738",
+      "revId": "d2928bef6d2de6c55190f15e0f2cefcee2ee1ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f19da7d_8a8825b7",
@@ -52,6 +70,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c969b9e_584e52dc",
+        "filename": "resultdb/proto/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-06-16T03:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f58417d_b7904f6e",
+      "revId": "d2928bef6d2de6c55190f15e0f2cefcee2ee1ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e582988c_8383b44b",
+        "filename": "resultdb/proto/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-06-16T03:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f19da7d_8a8825b7",
+      "revId": "d2928bef6d2de6c55190f15e0f2cefcee2ee1ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0e9a7ae_171e952a",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-06-16T01:38:05Z",
       "side": 1,
       "message": "generally, we should provide more explanation of what these fields do and the data they expect.  See for example the Weetbix config: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/proto/config/config.proto;l\u003d12?q\u003dweetbix%20config.proto\u0026ss\u003dchromium",
+      "revId": "d2928bef6d2de6c55190f15e0f2cefcee2ee1ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d6378f_87ea0250",
+        "filename": "resultdb/proto/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-06-16T03:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0e9a7ae_171e952a",
       "revId": "d2928bef6d2de6c55190f15e0f2cefcee2ee1ce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
