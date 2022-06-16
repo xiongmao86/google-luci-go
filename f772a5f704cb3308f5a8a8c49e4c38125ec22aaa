@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63874738_6b1d2bca",
+        "filename": "resultdb/sink/artifact_uploader_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T00:29:51Z",
+      "side": 1,
+      "message": "looks good, thanks",
+      "parentUuid": "7361f9c8_83ec8bf6",
+      "range": {
+        "startLine": 131,
+        "startChar": 46,
+        "endLine": 131,
+        "endChar": 47
+      },
+      "revId": "f772a5f704cb3308f5a8a8c49e4c38125ec22aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c7d1023_16cf997f",
