@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94794713_90edcfa9",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T17:54:55Z",
+      "side": 1,
+      "message": "I believe this needs to be updated to factor in treeErrorSince",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "719851b5610c4a66cd967d9f49592060a616cbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7706c4cc_77deb404",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T17:54:55Z",
+      "side": 1,
+      "message": "consider use a separate reason like \"tree status check failed\"",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 54
+      },
+      "revId": "719851b5610c4a66cd967d9f49592060a616cbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a6e447d_1d4fbdb2",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T17:54:55Z",
+      "side": 1,
+      "message": "I apologize that I provide the incorrect suggestion last time. After reading this code, I realize we should use `scheduleTriggersCancellation` instead. The reason is that I believe we need to guarantee the operation to cancel the trigger and releasing the submit queue are atomic. In other word, with your current implementation, it\u0027s possible that the submit queue is released but trigger cancellation fails in the middle and I don\u0027t yet know what\u0027s gonna happen with the retry. Therefore, we\u0027d better avoid that scenario. `scheduleTriggersCancellation` offloads trigger cancellation to a separate long ops and the schedule operation itself would be atomic with releasing submit queue (in most of the cases). \n\nYou might also ask why in couple lines below CV does poke and release submit queue in parallel. The answer is Poke doesn\u0027t has severe side effect. Worst case, RunManager will be woke up one extra time and realizing there\u0027s nothing to do.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 4
+      },
+      "revId": "719851b5610c4a66cd967d9f49592060a616cbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0781337_c3d1adf0",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T17:54:55Z",
+      "side": 1,
+      "message": "1. provide more context. For example, \"tree status check failed with error: %s\"\n2. use treeCheckInterval for string interpolation rather than hardcoded 1 mintute.",
+      "range": {
+        "startLine": 138,
+        "startChar": 26,
+        "endLine": 138,
+        "endChar": 50
+      },
+      "revId": "719851b5610c4a66cd967d9f49592060a616cbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b8cd42_fe23d023",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T17:54:55Z",
+      "side": 1,
+      "message": "I tried to avoid the term \"CV\" in the communication message as it doesn\u0027t provide too much value to user and make future migration hard (thinking about how much work that we have done or we will do to clean up all the mentioning of CQ or Commit-Queue. I\u0027d rephrase this to \"Could not submit this CL because tree status app repeatedly returned failures. Please check with your Project maintainer.\"",
+      "range": {
+        "startLine": 707,
+        "startChar": 35,
+        "endLine": 707,
+        "endChar": 38
+      },
+      "revId": "719851b5610c4a66cd967d9f49592060a616cbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ee4be0_f1633347",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T17:54:55Z",
+      "side": 1,
+      "message": "Nah, we don\u0027t own the tree status app so there\u0027s nothing we can do about it. Therefore, better not let user contact luci team.",
+      "revId": "719851b5610c4a66cd967d9f49592060a616cbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7022267_e696a994",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T17:54:55Z",
+      "side": 1,
+      "message": "I think the behavior has changed. It should be `was last successfully fetched`",
+      "range": {
+        "startLine": 121,
+        "startChar": 44,
+        "endLine": 122,
+        "endChar": 80
+      },
+      "revId": "719851b5610c4a66cd967d9f49592060a616cbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
