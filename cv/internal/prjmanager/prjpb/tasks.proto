@@ -59,4 +59,6 @@ message PurgeCLTask {
 
   // Applicable config groups of this CL within the given LUCI Project.
   repeated string config_groups = 6;
+
+  repeated  cv.internal.run.Trigger triggers = 7;
 }

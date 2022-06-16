@@ -19,13 +19,14 @@ import (
 	"encoding/hex"
 	"sort"
 	"strconv"
+	"time"
 
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/gae/service/datastore"
 )
 
-// Triggers is a convenience type to provide Has method below.
+// Triggers is a convenience type to add methods to a slice of Trigger.
 type Triggers []*Trigger
 
 // triggerModes is a special value type to make Has match a set of modes.
@@ -35,7 +36,6 @@ var StandardCQTriggers triggerModes = triggerModes{
 	FullRun: struct{}{},
 	DryRun:  struct{}{},
 }
-
 var CQVoteTriggers triggerModes = triggerModes{
 	FullRun:     struct{}{},
 	DryRun:      struct{}{},
@@ -70,6 +70,14 @@ func (ts Triggers) FirstInModes(ms triggerModes) *Trigger {
 
 func (ts Triggers) FirstInMode(m Mode) *Trigger {
 	return ts.FirstInModes(triggerModes{m: struct{}{}})
+}
+func (ts Triggers) SortedTimestamps() []time.Time {
+	ret := make([]time.Time, len(ts))
+	for i, t := range ts {
+		ret[i] = t.GetTime().AsTime()
+	}
+	sort.Slice(ret, func(i, j int) bool { return ret[i].Before(ret[j]) })
+	return ret
 }
 
 // Has checks whether the given Triggers contain a trigger in the specified
