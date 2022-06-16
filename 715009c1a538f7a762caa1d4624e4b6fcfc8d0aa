@@ -143,6 +143,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4f2ce1_a8fb2591",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-16T18:48:46Z",
+      "side": 1,
+      "message": "oh, I didn\u0027t think of the mix case. Done.",
+      "parentUuid": "b5ea16a8_e375e4b5",
+      "range": {
+        "startLine": 806,
+        "startChar": 64,
+        "endLine": 806,
+        "endChar": 72
+      },
+      "revId": "715009c1a538f7a762caa1d4624e4b6fcfc8d0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96dcd0cb_4b16956f",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-16T18:48:46Z",
+      "side": 1,
+      "message": "Let\u0027s mark this resolved. The phrase no longer exists 😊",
+      "parentUuid": "68930b23_4f5f9b47",
+      "range": {
+        "startLine": 806,
+        "startChar": 49,
+        "endLine": 806,
+        "endChar": 55
+      },
+      "revId": "715009c1a538f7a762caa1d4624e4b6fcfc8d0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d977bb_bfa5a8aa",
@@ -257,6 +305,24 @@
       "side": 1,
       "message": "Sorry, I should state the reason in my initial comment. Micro management is one of the reasons why I suggest this move. The other reason is that I feel like it will be more coherent to put `include_optional` in the Policy because if I don\u0027t read `max_active_tryjobs` field in the Policy, I wouldn\u0027t be able to understand why `include_optional` matters.\n\nWith that saying, WDYT of removing this field in the initial implementation and defer this discussion later as most of user would be happy about whatever we implement as default in LUCI CV. Maybe it turns out there\u0027s no need to support this customization as the impact is tooooo low. WDYT?",
       "parentUuid": "605fed6c_2e0075c0",
+      "revId": "715009c1a538f7a762caa1d4624e4b6fcfc8d0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ecccdf_07ba8c14",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-16T18:48:46Z",
+      "side": 1,
+      "message": "removed; sgtm.\n\nwdyt of adding the following note to max_active_jobs?\n\n```\nNote that optional tryjobs are not counted in this policy. ...\n```",
+      "parentUuid": "1507e518_7912eb7f",
       "revId": "715009c1a538f7a762caa1d4624e4b6fcfc8d0aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
