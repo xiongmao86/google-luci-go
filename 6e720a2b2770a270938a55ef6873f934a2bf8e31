@@ -1,0 +1,154 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2411c600_c11ea16e",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T20:06:40Z",
+      "side": 1,
+      "message": "can use FirstInMode(run.FullRun) instead.",
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd7fb46e_8de01eb6",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T20:06:40Z",
+      "side": 1,
+      "message": "\u003e ST1016: methods on the same type should have the same receiver name (seen 1x \"c\", 4x \"info\")\n\nPlease fix.",
+      "parentUuid": "4b852fb9_c28a154a",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9650a0cf_b10f438a",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T20:06:40Z",
+      "side": 1,
+      "message": "While this change make sense to match the semantic of this last method. I\u0027m afraid this change would unexpectedly break something. `lastTriggered` is currently used to calculate the purge ETA[1] for multiple CL run which means it expect last trigger that corresponds to the CQ vote. However, by mixing all triggers here, I\u0027m not sure what the consequence will be. I think it\u0027s better to change it to lastCQVoteTrigger or something like that and compute based on CQVote triggers only.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/triager/purges.go;l\u003d63;drc\u003d6ccb09de5227b02848bae97e3f6967943146088f",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f079255e_475442a2",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T20:06:40Z",
+      "side": 1,
+      "message": "same here. I believe this lasttriggered assumes triggered by cq votes as well.",
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dcb3042_5f4e7149",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T20:06:40Z",
+      "side": 1,
+      "message": "Don\u0027t access using index. Be specific about what Trigger you are requesting in the code.",
+      "range": {
+        "startLine": 155,
+        "startChar": 24,
+        "endLine": 155,
+        "endChar": 27
+      },
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd09d484_059e4dcc",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T20:06:40Z",
+      "side": 1,
+      "message": "nit: consider just delete this argument if possible.",
+      "range": {
+        "startLine": 195,
+        "startChar": 43,
+        "endLine": 195,
+        "endChar": 44
+      },
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c40e0a_c2881ff6",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T20:06:40Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 338,
+        "startChar": 8,
+        "endLine": 338,
+        "endChar": 11
+      },
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
