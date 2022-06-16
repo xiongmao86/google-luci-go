@@ -18,8 +18,11 @@ import (
 	"fmt"
 	"time"
 
+	"google.golang.org/protobuf/types/known/timestamppb"
+
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"go.chromium.org/luci/cv/internal/run"
 )
 
 // triageCLs decides whether individual CLs ought to be acted upon.
@@ -54,23 +57,28 @@ type clInfo struct {
 	triagedCL
 }
 
-// lastTriggered returns the last triggered time among this CL and its triggered
+// lastCQVoteTriggered returns the last triggered time among this CL and its triggered
 // deps. Can be zero time.Time if neither are triggered.
-func (c *clInfo) lastTriggered() time.Time {
-	thisPB := c.pcl.GetTrigger().GetTime()
+func (info *clInfo) lastCQVoteTriggered() time.Time {
+	var thisPB *timestamppb.Timestamp
+	for _, t := range run.Triggers(info.pcl.GetTriggers()).FilterByModes(run.CQVoteTriggers) {
+		if thisPB == nil || t.GetTime().AsTime().After(thisPB.AsTime()) {
+			thisPB = t.GetTime()
+		}
+	}
 	switch {
-	case thisPB == nil && c.deps == nil:
+	case thisPB == nil && info.deps == nil:
 		return time.Time{}
 	case thisPB == nil:
-		return c.deps.lastTriggered
-	case c.deps == nil || c.deps.lastTriggered.IsZero():
+		return info.deps.lastTriggered
+	case info.deps == nil || info.deps.lastTriggered.IsZero():
 		return thisPB.AsTime()
 	default:
 		this := thisPB.AsTime()
-		if c.deps.lastTriggered.Before(this) {
+		if info.deps.lastTriggered.Before(this) {
 			return this
 		}
-		return c.deps.lastTriggered
+		return info.deps.lastTriggered
 	}
 }
 
@@ -120,7 +128,7 @@ func (info *clInfo) triageInRun(pm pmState) {
 		s == prjpb.PCL_UNWATCHED ||
 		s == prjpb.PCL_UNKNOWN ||
 		pcl.GetSubmitted() ||
-		pcl.GetTrigger() == nil):
+		len(pcl.GetTriggers()) == 0):
 		// This is expected while Run is being finalized iff PM sees updates to a
 		// CL before OnRunFinished event.
 		return
@@ -162,7 +170,7 @@ func (info *clInfo) triageInPurge(pm pmState) {
 	case pcl.GetSubmitted():
 		// Someone already submitted CL while purging was ongoing.
 		return
-	case pcl.GetTrigger() == nil:
+	case len(pcl.GetTriggers()) == 0:
 		// Likely purging effect is already visible.
 		return
 	}
@@ -195,7 +203,7 @@ func (info *clInfo) triageNew(pm pmState) {
 	switch {
 	case pcl.GetSubmitted():
 		panic(fmt.Errorf("PCL %d submitted %s", clid, assumption))
-	case pcl.GetTrigger() == nil:
+	case len(pcl.GetTriggers()) == 0:
 		panic(fmt.Errorf("PCL %d not triggered %s", clid, assumption))
 	case len(pcl.GetErrors()) > 0:
 		info.purgeReasons = pcl.GetErrors()

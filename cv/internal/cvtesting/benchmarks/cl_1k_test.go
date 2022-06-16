@@ -128,10 +128,11 @@ func makePCL(cl *changelist.CL) *prjpb.PCL {
 	deps := make([]*changelist.Dep, len(cl.Snapshot.GetDeps()))
 	copy(deps, cl.Snapshot.GetDeps())
 
-	// TODO(robertocn): Remove .Any() when PCL supports multiple triggers.
-	tr := trigger.Find(cl.Snapshot.GetGerrit().GetInfo(), &cfgpb.ConfigGroup{}).Any()
-	// Copy trigger email string for realism of allocations.
-	tr.Email = tr.Email + " "
+	trs := trigger.Find(cl.Snapshot.GetGerrit().GetInfo(), &cfgpb.ConfigGroup{})
+	for _, tr := range trs {
+		// Copy trigger email string for realism of allocations.
+		tr.Email = tr.Email + " "
+	}
 	return &prjpb.PCL{
 		Clid:               int64(cl.ID),
 		Eversion:           cl.EVersion,
@@ -139,7 +140,7 @@ func makePCL(cl *changelist.CL) *prjpb.PCL {
 		Submitted:          false,
 		ConfigGroupIndexes: []int32{0},
 		Deps:               deps,
-		Trigger:            tr,
+		Triggers:           trs,
 	}
 }
 
