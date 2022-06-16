@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "941a0396_562b96e6",
+        "filename": "cv/internal/cvtesting/benchmarks/cl_1k_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T19:13:37Z",
+      "side": 1,
+      "message": "Yep, forgot to do it since this change, I have folded it in here from the later CL",
+      "parentUuid": "f581cc31_2e086cb2",
+      "range": {
+        "startLine": 131,
+        "startChar": 76,
+        "endLine": 131,
+        "endChar": 79
+      },
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b32fed4d_7ba0d583",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-16T05:09:51Z",
       "side": 1,
       "message": "nit: also consider provide a Len() method and use that instead. I have a feeling that someday, Triggers will be a struct (contains a slice internally) instead a slice.",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "928b4826_a4b86c49",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T19:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b32fed4d_7ba0d583",
       "range": {
         "startLine": 72,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb638fd_5b54f3a6",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T19:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4667f4bb_42373f0b",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 65
+      },
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "695baf2b_912c7327",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-06-16T05:09:51Z",
       "side": 1,
       "message": "This doesn\u0027t look right me, I think at the very minimal, the logic should be find the trigger of the same mode in triggers and compare time instead of comparing with every trigger.",
+      "range": {
+        "startLine": 183,
+        "startChar": 1,
+        "endLine": 195,
+        "endChar": 3
+      },
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37809a08_ce74f3ff",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T19:13:37Z",
+      "side": 1,
+      "message": "Yep. What I do in the later patch is more like this. For this one I\u0027ve made it as you suggest. PTAL",
+      "parentUuid": "695baf2b_912c7327",
       "range": {
         "startLine": 183,
         "startChar": 1,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e477b6_d395ac0e",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T19:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fe9afaa_cf5aaf21",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 351,
+        "endChar": 11
+      },
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e32d19_60588a86",
@@ -133,6 +253,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b10d16_b7f646db",
+        "filename": "cv/internal/run/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T19:13:37Z",
+      "side": 1,
+      "message": "Great idea. Mind if I do this higher in the stack of CLs for ease of rebasing?",
+      "parentUuid": "52e32d19_60588a86",
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c814a0b4_00b0c4a2",
@@ -146,6 +284,24 @@
       "writtenOn": "2022-06-16T05:09:51Z",
       "side": 1,
       "message": "This is cool. But imo, it\u0027s cleaner to break it down to 2 method.\n```\nfunc (ts Triggers) Has(target *Trigger) bool {\n}\n\nfunc (ts Triggers) FirstWithMode(mode run.Mode) *Trigger {\n}\n```\n\nThe reason is that, it\u0027s easier to know what input should be provided and setting up the right expectation of the return value from reading the method signature. It\u0027s not super obvious to me that `Has(mode)` will return the first trigger of that mode and `Has(trigger)` returns the original trigger rather than a boolean.",
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ef3a66_d7ba35cd",
+        "filename": "cv/internal/run/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-16T19:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c814a0b4_00b0c4a2",
       "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
