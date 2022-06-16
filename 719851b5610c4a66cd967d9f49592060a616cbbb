@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52604830_2832eaea",
+        "filename": "cv/internal/common/tree/treetest/fake.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-16T20:50:03Z",
+      "side": 1,
+      "message": "Nit: del \"to\". (although \"...causes Fake tree status app to return error\" sounds fine too)",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "719851b5610c4a66cd967d9f49592060a616cbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf47ede_95f74cc0",
+        "filename": "cv/internal/cvtesting/e2e/submit_tree_checks_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-16T20:50:03Z",
+      "side": 1,
+      "message": "nit: else\u0027s",
+      "range": {
+        "startLine": 68,
+        "startChar": 56,
+        "endLine": 68,
+        "endChar": 60
+      },
+      "revId": "719851b5610c4a66cd967d9f49592060a616cbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94794713_90edcfa9",
         "filename": "cv/internal/run/impl/handler/poke.go",
         "patchSetId": 2
@@ -118,6 +164,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ffa5336_3b1f1d7d",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-16T20:50:03Z",
+      "side": 1,
+      "message": "I also prefer the version without mentioning the subject (\"CV\" or \"CQ\"), since not everybody will know what CV is.",
+      "parentUuid": "33b8cd42_fe23d023",
+      "range": {
+        "startLine": 707,
+        "startChar": 35,
+        "endLine": 707,
+        "endChar": 38
+      },
+      "revId": "719851b5610c4a66cd967d9f49592060a616cbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78ee4be0_f1633347",
         "filename": "cv/internal/run/impl/handler/submit.go",
         "patchSetId": 2
@@ -129,6 +199,23 @@
       "writtenOn": "2022-06-16T17:54:55Z",
       "side": 1,
       "message": "Nah, we don\u0027t own the tree status app so there\u0027s nothing we can do about it. Therefore, better not let user contact luci team.",
+      "revId": "719851b5610c4a66cd967d9f49592060a616cbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b725e88c_5b6235f1",
+        "filename": "cv/internal/run/impl/handler/submit_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-16T20:50:03Z",
+      "side": 1,
+      "message": "Nit:",
       "revId": "719851b5610c4a66cd967d9f49592060a616cbbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
