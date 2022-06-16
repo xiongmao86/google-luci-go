@@ -1042,6 +1042,24 @@
       "parentUuid": "7dc7ff20_eb2b49e9",
       "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea521df_f2d90cd6",
+        "filename": "cv/api/config/v2/cq.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-16T17:49:11Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "6ffc18d4_dfeeb4ce",
+      "revId": "9032e6c1da78886cc68061401fb2ff127da76031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
