@@ -128,7 +128,8 @@ func makePCL(cl *changelist.CL) *prjpb.PCL {
 	deps := make([]*changelist.Dep, len(cl.Snapshot.GetDeps()))
 	copy(deps, cl.Snapshot.GetDeps())
 
-	tr := trigger.Find(cl.Snapshot.GetGerrit().GetInfo(), &cfgpb.ConfigGroup{})
+	// TODO(robertocn): Remove .Any() when PCL supports multiple triggers.
+	tr := trigger.Find(cl.Snapshot.GetGerrit().GetInfo(), &cfgpb.ConfigGroup{}).Any()
 	// Copy trigger email string for realism of allocations.
 	tr.Email = tr.Email + " "
 	return &prjpb.PCL{

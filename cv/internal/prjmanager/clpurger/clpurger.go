@@ -175,15 +175,16 @@ func needsPurging(ctx context.Context, cl *changelist.CL, task *prjpb.PurgeCLTas
 	// votes). But do a best effort check that Trigger's timestamp is still the
 	// same to the best of CV's knowledge. Note that this ignores potentially
 	// configured additional modes such as run.QuickDryRun.
-	switch t := trigger.Find(ci, &cfgpb.ConfigGroup{}); {
-	case t == nil:
+	clCQTrigger := trigger.Find(ci, &cfgpb.ConfigGroup{}).FirstInModes(run.CQVoteTriggers)
+	if clCQTrigger == nil {
 		logging.Debugf(ctx, "CL is no longer triggered")
 		return false
-	case !proto.Equal(t.GetTime(), task.GetTrigger().GetTime()):
+	}
+	if task.GetTrigger().GetTime().AsTime() != clCQTrigger.GetTime().AsTime() {
 		logging.Debugf(
 			ctx,
 			"CL has different trigger time \n%s\n, but expected\n %s",
-			t.GetTime().AsTime(),
+			clCQTrigger.GetTime().AsTime(),
 			task.GetTrigger().GetTime().AsTime(),
 		)
 		return false

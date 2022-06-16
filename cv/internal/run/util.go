@@ -20,8 +20,71 @@ import (
 	"sort"
 	"strconv"
 
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/gae/service/datastore"
 )
+
+// Triggers is a convenience type to provide Has method below.
+type Triggers []*Trigger
+
+// triggerModes is a special value type to make Has match a set of modes.
+type triggerModes map[Mode]struct{}
+
+var StandardCQTriggers triggerModes = triggerModes{
+	FullRun: struct{}{},
+	DryRun:  struct{}{},
+}
+
+var CQVoteTriggers triggerModes = triggerModes{
+	FullRun:     struct{}{},
+	DryRun:      struct{}{},
+	QuickDryRun: struct{}{},
+}
+
+func (ts Triggers) Any() *Trigger {
+	switch ts.Len() {
+	case 0:
+		return nil
+	case 1:
+		return ts[0]
+	default:
+		// If there's more than one trigger, return one that implies a vote on
+		// the commit-queue label for backwards-compatibility.
+		return ts.FirstInModes(CQVoteTriggers)
+	}
+}
+
+func (ts Triggers) Len() int {
+	return len(ts)
+}
+
+func (ts Triggers) FirstInModes(ms triggerModes) *Trigger {
+	for _, t := range ts {
+		if _, ok := ms[Mode(t.Mode)]; ok {
+			return t
+		}
+	}
+	return nil
+}
+
+func (ts Triggers) FirstInMode(m Mode) *Trigger {
+	return ts.FirstInModes(triggerModes{m: struct{}{}})
+}
+
+// Has checks whether the given Triggers contain a trigger in the specified
+// Mode or set of Modes or a trigger equal to the given trigger.
+//
+// returns the first Trigger that matches the condition.
+// returns nil if there's no match.
+func (ts Triggers) Has(target *Trigger) bool {
+	for _, t := range ts {
+		if proto.Equal(t, target) {
+			return true
+		}
+	}
+	return false
+}
 
 // runHeapKey facilitates heap-based merge of multiple consistently sorted
 // ranges of Datastore keys, each range identified by its index.
