@@ -22,6 +22,30 @@
       },
       "revId": "3c4cb0f911f3d0ba7878793accf986a2a9bd6cb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f16399e_bd67cacf",
+        "filename": "grpc/prpc/e2etest/endtoend_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-16T00:29:20Z",
+      "side": 1,
+      "message": "This test is fine either way, it should pass with or without EnableRequestCompression (if EnableRequestCompression is not broken).",
+      "parentUuid": "7124ef14_4e696047",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 8
+      },
+      "revId": "3c4cb0f911f3d0ba7878793accf986a2a9bd6cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
