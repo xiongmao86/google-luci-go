@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2329b232_3d84a404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-16T23:42:37Z",
+      "side": 1,
+      "message": "addressed the feedback, PTAL",
+      "revId": "cac220df6eb8b3224a932e2772ecae43fc3b1abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19786b7_ee47f0b8",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-16T23:42:37Z",
+      "side": 1,
+      "message": "It\u0027s also be called in a non-transactional flow in SyncBuild. So the Kind should be changed to FollowContext.",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "cac220df6eb8b3224a932e2772ecae43fc3b1abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b5f5f2_e6eea9a2",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-16T23:42:37Z",
+      "side": 1,
+      "message": "Added a transient tag. If it fails to set pb.Status_INFRA_FAILURE, tq should retry the entire flow, otherwise the build will be suspended there.",
+      "parentUuid": "fff2750e_6f9fd811",
+      "range": {
+        "startLine": 117,
+        "startChar": 12,
+        "endLine": 117,
+        "endChar": 13
+      },
+      "revId": "c4bbd9d6628847875ea958ad46371137a1f2b36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "116282f4_f1388124",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-16T04:56:58Z",
       "side": 1,
       "message": "Why Ignore? Why not Fatal? Same for other errors",
+      "range": {
+        "startLine": 137,
+        "startChar": 12,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "c4bbd9d6628847875ea958ad46371137a1f2b36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8f8fd3_ccdfd00a",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-16T23:42:37Z",
+      "side": 1,
+      "message": "hmm, yeah, Fatal looks better. I saw the doc says `Fatal` should be rarely used. But after double reading the comment `Fatal is an error tag used to indicate that the handler wants the task to be dropped due to unrecoverable failure.`, it should fit our scenario.",
+      "parentUuid": "116282f4_f1388124",
       "range": {
         "startLine": 137,
         "startChar": 12,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b34e21_7cbfaad7",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-16T23:42:37Z",
+      "side": 1,
+      "message": "That\u0027s for the case when the swarming returned err is not a googleapi.Error or it\u0027s googleapi Error but has nil err msg (In theory, it shouldn\u0027t happen, but it\u0027s swarming v1, I don\u0027t trust it too much. so adding checking nil first to be safe.) \n\nSwitching order may lead to apiErr.Code panic if apiErr is nil.",
+      "parentUuid": "ebdef177_c0dfe441",
+      "range": {
+        "startLine": 162,
+        "startChar": 42,
+        "endLine": 162,
+        "endChar": 77
+      },
+      "revId": "c4bbd9d6628847875ea958ad46371137a1f2b36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a486451f_415cf67a",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-06-16T04:56:58Z",
       "side": 1,
       "message": "Could be simplified to \n\nreturn datastore.Put(ctx, bld, infra)",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 12
+      },
+      "revId": "c4bbd9d6628847875ea958ad46371137a1f2b36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cfdb757_15534a94",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-16T23:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a486451f_415cf67a",
       "range": {
         "startLine": 192,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "234b3d5f_d1b62b71",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-16T23:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee98206f_35c6e26d",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 3
+      },
+      "revId": "c4bbd9d6628847875ea958ad46371137a1f2b36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1e8bc1d_372ba368",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-06-16T00:59:22Z",
       "side": 1,
       "message": "Curious: Are we doing these in bb py?",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 94
+      },
+      "revId": "c4bbd9d6628847875ea958ad46371137a1f2b36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc5ad40_2edcb3bf",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-16T23:42:37Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s here https://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/swarming.py;l\u003d1183;drc\u003d800fb2e4a25aadc097dde6a27d06382ca3f10964, which calls https://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/events.py;l\u003d51;drc\u003d857eb6089df56f58b091afed59dec9ee9779055f\n\nActually, I should extract them into a separate function as swarming-sync flow will also call it.",
+      "parentUuid": "f1e8bc1d_372ba368",
       "range": {
         "startLine": 233,
         "startChar": 0,
