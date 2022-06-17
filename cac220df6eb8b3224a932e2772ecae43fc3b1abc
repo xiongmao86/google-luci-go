@@ -18,6 +18,92 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62178dd_274269b6",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-17T01:00:39Z",
+      "side": 1,
+      "message": "no error is tagged with tq.Ignore now, right?",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "cac220df6eb8b3224a932e2772ecae43fc3b1abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27cc1dc1_40fadd23",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-17T01:00:39Z",
+      "side": 1,
+      "message": "In that case that \"created a task, but failed to update datastore with the error, then successfully enqueued a task to cancel that task\", what happens next? Should we retry to recreate a new task for the build? or close the build with INFRA_FAILURE?",
+      "revId": "cac220df6eb8b3224a932e2772ecae43fc3b1abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61eeb788_7fb5022c",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-17T01:00:39Z",
+      "side": 1,
+      "message": "nit: Completion?",
+      "range": {
+        "startLine": 243,
+        "startChar": 16,
+        "endLine": 243,
+        "endChar": 26
+      },
+      "revId": "cac220df6eb8b3224a932e2772ecae43fc3b1abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15eec078_5a049c9d",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-17T01:00:39Z",
+      "side": 1,
+      "message": "Nit: Maybe we don\u0027t need this func?",
+      "range": {
+        "startLine": 261,
+        "startChar": 5,
+        "endLine": 261,
+        "endChar": 25
+      },
+      "revId": "cac220df6eb8b3224a932e2772ecae43fc3b1abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c19786b7_ee47f0b8",
