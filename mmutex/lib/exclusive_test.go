@@ -138,7 +138,7 @@ func TestExclusive(t *testing.T) {
 		})
 
 		Convey("acts as a passthrough if lockFileDir is empty", func() {
-			So(RunExclusive(ctx, subcommands.Env{}, fnThatReturns(nil)), ShouldBeNil)
+			So(RunExclusive(ctx, subcommands.New(nil), fnThatReturns(nil)), ShouldBeNil)
 		})
 	})
 }
