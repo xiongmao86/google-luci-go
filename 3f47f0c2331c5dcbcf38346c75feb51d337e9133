@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2cd608_a9ee5db7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-17T23:16:06Z",
+      "side": 1,
+      "message": "GetEmpty is irrationally bothering me. Every time I see it I keep wondering what exactly is empty.",
+      "revId": "3f47f0c2331c5dcbcf38346c75feb51d337e9133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
