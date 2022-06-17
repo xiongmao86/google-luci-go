@@ -136,7 +136,7 @@ func TestShared(t *testing.T) {
 		})
 
 		Convey("acts as a passthrough if lockFileDir is empty", func() {
-			So(RunShared(ctx, subcommands.Env{}, fnThatReturns(nil)), ShouldBeNil)
+			So(RunShared(ctx, subcommands.New(nil), fnThatReturns(nil)), ShouldBeNil)
 		})
 	})
 }
