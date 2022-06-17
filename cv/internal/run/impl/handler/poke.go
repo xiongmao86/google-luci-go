@@ -21,15 +21,21 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg"
+	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 )
 
 const (
-	treeCheckInterval = time.Minute
-	clRefreshInterval = 10 * time.Minute
+	treeCheckInterval                   = time.Minute
+	clRefreshInterval                   = 10 * time.Minute
+	treeStatusFailureTransiencyTreshold = 10 * time.Minute
 )
 
 // Poke implements Handler interface.
@@ -38,8 +44,38 @@ func (impl *Impl) Poke(ctx context.Context, rs *state.RunState) (*Result, error)
 	if shouldCheckTree(ctx, rs.Status, rs.Submission) {
 		rs.Submission = proto.Clone(rs.Submission).(*run.Submission)
 		switch open, err := rs.CheckTree(ctx, impl.TreeClient); {
+		case err != nil && clock.Since(ctx, rs.Submission.TreeErrorSince.AsTime()) > treeStatusFailureTransiencyTreshold:
+			// fail the run
+			allCLIDs := common.MakeCLIDs(rs.Submission.GetCls()...)
+			allRunCLs, err := run.LoadRunCLs(ctx, rs.ID, allCLIDs)
+			if err != nil {
+				return nil, err
+			}
+			runCLExternalIDs := make([]changelist.ExternalID, len(allRunCLs))
+			for i, runCL := range allRunCLs {
+				runCLExternalIDs[i] = runCL.ExternalID
+			}
+			cg, err := prjcfg.GetConfigGroup(ctx, rs.ID.LUCIProject(), rs.ConfigGroupID)
+			if err != nil {
+				return nil, err
+			}
+			err = impl.cancelCLTriggers(ctx, rs.ID, allRunCLs, runCLExternalIDs, cg, reviewInputMeta{
+				notify: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
+				// Add the same set of group/people to the attention set.
+				addToAttention: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
+				reason:         submissionFailureAttentionReason,
+				message:        persistentTreeStatusAppFailure,
+			})
+			if err != nil {
+				return nil, err
+			}
+			return &Result{
+				State:        rs,
+				SideEffectFn: impl.endRun(ctx, rs, run.Status_FAILED),
+			}, nil
 		case err != nil:
-			return nil, err
+			logging.Warningf(ctx, "%s, retrying in 1 minute", err)
+			fallthrough
 		case !open:
 			if err := impl.RM.PokeAfter(ctx, rs.ID, treeCheckInterval); err != nil {
 				return nil, err
@@ -71,11 +107,16 @@ func (impl *Impl) Poke(ctx context.Context, rs *state.RunState) (*Result, error)
 }
 
 func shouldCheckTree(ctx context.Context, st run.Status, sub *run.Submission) bool {
-	return st == run.Status_WAITING_FOR_SUBMISSION &&
-		// Tree was closed during the last Tree check.
-		(sub.GetLastTreeCheckTime() != nil && !sub.GetTreeOpen()) &&
-		// Avoid too frequent refreshes of the Tree.
-		clock.Now(ctx).Sub(sub.GetLastTreeCheckTime().AsTime()) >= treeCheckInterval
+	switch {
+	case st != run.Status_WAITING_FOR_SUBMISSION:
+	case sub.GetLastTreeCheckTime() == nil:
+		return true
+	case sub.GetTreeErrorSince() != nil:
+		fallthrough
+	case !sub.GetTreeOpen():
+		return clock.Now(ctx).Sub(sub.GetLastTreeCheckTime().AsTime()) >= treeCheckInterval
+	}
+	return false
 }
 
 func shouldRefreshCLs(ctx context.Context, rs *state.RunState) bool {
