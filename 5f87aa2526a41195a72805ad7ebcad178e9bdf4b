@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9cd059d_9054f426",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-18T00:15:52Z",
+      "side": 1,
+      "message": "Yes. I\u0027ve replaced this with the much clearer IMO `return t.FirstInModes(run.CQVoteTriggers)` which I think makes the comment unnecessary. WDYT?",
+      "parentUuid": "d641ca4a_f0c684f7",
+      "range": {
+        "startLine": 120,
+        "startChar": 16,
+        "endLine": 120,
+        "endChar": 18
+      },
+      "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bd7d262_b7994739",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc7bd82a_adfac624",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-18T00:15:52Z",
+      "side": 1,
+      "message": "I don\u0027t think we have any feature in mind that would require this. Why?",
+      "parentUuid": "6bd7d262_b7994739",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7269ac59_a5470bea",
         "filename": "cv/internal/prjmanager/prjpb/util.go",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-15T21:10:49Z",
       "side": 1,
       "message": "Optionally, consider naming this GetCQLabelTrigger if you think it might make it clearer.",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77dbc50e_53802c2e",
+        "filename": "cv/internal/prjmanager/prjpb/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-18T00:15:52Z",
+      "side": 1,
+      "message": "Yep, it would. However, I just removed this method in favor of the .FirstByModes() method of run.Triggers\n\n (which is itself []*run.Trigger)",
+      "parentUuid": "7269ac59_a5470bea",
       "range": {
         "startLine": 21,
         "startChar": 22,
