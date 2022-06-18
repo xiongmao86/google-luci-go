@@ -175,25 +175,21 @@ func needsPurging(ctx context.Context, cl *changelist.CL, task *prjpb.PurgeCLTas
 	// votes). But do a best effort check that Trigger's timestamp is still the
 	// same to the best of CV's knowledge. Note that this ignores potentially
 	// configured additional modes such as run.QuickDryRun.
-	clTriggerTimes := trigger.Find(ci, &cfgpb.ConfigGroup{}).SortedTimestamps()
-	taskTriggers := run.Triggers(task.GetTriggers()).SortedTimestamps()
-	// Check that the task triggers still reflect the cl's triggers.
-	// if the storted timestamps of the CL triggers does not equal the sorted timestamps of the task's triggers:
-	// something has changed, don't purge.
-	if len(clTriggerTimes) != len(taskTriggers) {
-		logging.Debugf(ctx, "The CL and the Purging task have differing numbers of triggers: %d vs %d", len(clTriggerTimes), len(taskTriggers))
+	t := trigger.Find(ci, &cfgpb.ConfigGroup{}).FirstInModes(run.CQVoteTriggers)
+	if t == nil {
+		logging.Debugf(ctx, "CL is no longer triggered")
 		return false
 	}
-	for i := range clTriggerTimes {
-		if clTriggerTimes[i] != taskTriggers[i] {
-			logging.Debugf(
-				ctx,
-				"CL has different trigger time \n%s\n, but expected\n %s",
-				clTriggerTimes[i],
-				taskTriggers[i],
-			)
-			return false
-		}
+	taskTrigger := run.Triggers(task.GetTriggers()).FirstInModes(run.CQVoteTriggers)
+	switch {
+	case !proto.Equal(t.GetTime(), taskTrigger.GetTime()):
+		logging.Debugf(
+			ctx,
+			"CL has different trigger time \n%s\n, but expected\n %s",
+			t.GetTime().AsTime(),
+			taskTrigger.GetTime().AsTime(),
+		)
+		return false
 	}
 	return true
 }

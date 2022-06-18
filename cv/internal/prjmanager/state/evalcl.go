@@ -344,24 +344,21 @@ func (s *State) setTriggers(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
 	} else {
 		cg = &cfgpb.ConfigGroup{}
 	}
-	ts := trigger.Find(ci, cg)
-	if ts.Len() == 0 {
-		return
+	triggers := trigger.Find(ci, cg)
+	for _, t := range triggers {
+		switch mode := run.Mode(t.GetMode()); mode {
+		case "", run.DryRun, run.FullRun, run.QuickDryRun, run.NewPatchsetRun:
+		default:
+			pcl.Errors = append(pcl.Errors, &changelist.CLError{
+				Kind: &changelist.CLError_UnsupportedMode{UnsupportedMode: string(mode)},
+			})
+			return
+		}
+		// Project Manager doesn't care about email or Gerrit account.
+		t.Email = ""
+		t.GerritAccountId = 0
 	}
-	t := ts.FirstInModes(run.CQVoteTriggers)
-
-	switch mode := run.Mode(t.GetMode()); mode {
-	case "", run.DryRun, run.FullRun, run.QuickDryRun:
-	default:
-		pcl.Errors = append(pcl.Errors, &changelist.CLError{
-			Kind: &changelist.CLError_UnsupportedMode{UnsupportedMode: string(mode)},
-		})
-		return
-	}
-	// Project Manager doesn't care about email or Gerrit account.
-	t.Email = ""
-	t.GerritAccountId = 0
-	pcl.Triggers = ts
+	pcl.Triggers = triggers
 }
 
 // loadCLsForPCLs loads CLs from Datastore corresponding to PCLs.

@@ -391,7 +391,7 @@ func TestComponentsActions(t *testing.T) {
 					panic(err)
 				}
 				cl.EVersion = 1
-
+				triggers := trigger.Find(ci, cfgGroups[0].Content)
 				return &runcreator.Creator{
 					LUCIProject:   lProject,
 					ConfigGroupID: cfgGroups[0].ID,
@@ -403,7 +403,7 @@ func TestComponentsActions(t *testing.T) {
 						ID:               common.CLID(clid),
 						ExpectedEVersion: 1,
 						Snapshot:         cl.Snapshot,
-						TriggerInfo:      trigger.Find(ci, cfgGroups[0].Content)[0],
+						TriggerInfo:      triggers[0],
 					}},
 				}
 			}

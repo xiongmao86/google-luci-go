@@ -351,8 +351,8 @@ func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.Co
 	return &runcreator.Creator{
 		ConfigGroupID:            cg.ID,
 		LUCIProject:              cg.ProjectString(),
-		Mode:                     run.Mode(combo.latestTriggered.pcl.GetTriggers()[0].GetMode()),
-		CreateTime:               combo.latestTriggered.pcl.GetTriggers()[0].GetTime().AsTime(),
+		Mode:                     run.Mode(getCQTrigger(combo.latestTriggered.pcl.GetTriggers()).GetMode()),
+		CreateTime:               getCQTrigger(combo.latestTriggered.pcl.GetTriggers()).GetTime().AsTime(),
 		Owner:                    owner,
 		Options:                  opts,
 		ExpectedIncompleteRunIDs: nil, // no Run is expected
@@ -404,7 +404,7 @@ func (c combo) String() string {
 		sb.WriteRune(']')
 	}
 	if c.latestTriggered != nil {
-		fmt.Fprintf(&sb, " latestTriggered=%d at %s", c.latestTriggered.pcl.GetClid(), c.latestTriggered.pcl.GetTriggers()[0].GetTime().AsTime())
+		fmt.Fprintf(&sb, " latestTriggered=%d at %s", c.latestTriggered.pcl.GetClid(), getCQTrigger(c.latestTriggered.pcl.GetTriggers()).GetTime().AsTime())
 	}
 	sb.WriteRune(')')
 	return sb.String()
@@ -426,7 +426,7 @@ func (c *combo) add(info *clInfo) {
 		c.withNotYetLoadedDeps = info
 	}
 
-	if pb := info.pcl.GetTriggers()[0].GetTime(); pb != nil {
+	if pb := getCQTrigger(info.pcl.GetTriggers()).GetTime(); pb != nil {
 		t := pb.AsTime()
 		if c.maxTriggeredTime.IsZero() || t.After(c.maxTriggeredTime) {
 			c.maxTriggeredTime = t
