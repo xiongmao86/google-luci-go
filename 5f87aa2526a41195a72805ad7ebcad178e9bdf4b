@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b35751d_63e1327a",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-18T04:35:47Z",
+      "side": 1,
+      "message": "Yeah, I agree, that\u0027s better, and this looks good to me now that I\u0027ve been looking at it.\n\nAs a quick note, hypothetically if Find returned a struct that looked something like\n\n  type Triggers struct {\n      CQVoteTrigger\n      NewPatchsetTrigger\n  }\n\nthen this would be something like \n\n  if t :\u003d trigger.Find(resultCI, cg.Content); t.Len() !\u003d 0 {\n    return t.CQVoteTrigger\n  }",
+      "parentUuid": "b9cd059d_9054f426",
+      "range": {
+        "startLine": 120,
+        "startChar": 16,
+        "endLine": 120,
+        "endChar": 18
+      },
+      "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bd7d262_b7994739",
