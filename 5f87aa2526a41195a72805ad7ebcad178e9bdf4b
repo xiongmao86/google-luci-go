@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89ae349d_9685bd2a",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-18T04:23:07Z",
+      "side": 1,
+      "message": "I was just thinking that if it\u0027s expected to always be a slice of limited size (1 or 2), then it would be clearer and more explicit to use a struct for the return value.",
+      "parentUuid": "dc7bd82a_adfac624",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7269ac59_a5470bea",
         "filename": "cv/internal/prjmanager/prjpb/util.go",
         "patchSetId": 6

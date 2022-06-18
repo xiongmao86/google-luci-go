@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8956fe_1695f1ca",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-18T04:23:07Z",
+      "side": 1,
+      "message": "\u003e ST1003: var revisionTs should be revisionTS\n\nI think this suggestion is correct, since TS is an initialism that stands for timestamp, this can be revisionTS\n \nhttps://blog.devgenius.io/write-better-go-code-by-using-consistent-case-for-initials-in-variables-b84e862fd0ba",
+      "parentUuid": "f77ce00d_eb4eb443",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 0
+      },
+      "revId": "82e7d5f83a0e6a9acaa0c6cd3fd023366138b58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
