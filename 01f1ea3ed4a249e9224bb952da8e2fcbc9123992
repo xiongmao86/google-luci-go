@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde024f5_a587cbce",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T01:01:37Z",
+      "side": 1,
+      "message": "I thought kind is not required and gae lib will figure it out through tag?",
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c73db03a_4b5336f0",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T01:01:37Z",
+      "side": 1,
+      "message": "nit: maybe `\u0026\u0026 newGroup.Owners !\u003d AdminGroup` assuming AdminGroup is always valid?",
+      "range": {
+        "startLine": 334,
+        "startChar": 35,
+        "endLine": 334,
+        "endChar": 37
+      },
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892dbbff_2bd41904",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T01:01:37Z",
+      "side": 1,
+      "message": "Can you switch to use the clock lib[1]? It\u0027s generally a common pattern in luci-go code base to fetch the time so that the time is mockable in test by putting testclock in context.\n\n[1]: https://pkg.go.dev/github.com/luci/luci-go/common/clock#Now\n[2]: https://pkg.go.dev/github.com/luci/luci-go/common/clock/testclock",
+      "range": {
+        "startLine": 358,
+        "startChar": 15,
+        "endLine": 358,
+        "endChar": 31
+      },
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1915fd72_1e899af6",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T01:01:37Z",
+      "side": 1,
+      "message": "Del. Dup with previous `supplied`",
+      "range": {
+        "startLine": 534,
+        "startChar": 56,
+        "endLine": 534,
+        "endChar": 64
+      },
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5a0293_52e4aa6a",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T01:01:37Z",
+      "side": 1,
+      "message": "nit: I\u0027d rename to `GroupFromProto` or `AuthGroupFromProto` since golang doesn\u0027t support function overloading and I\u0027m afraid there\u0027ll be soon another type that requires this method.",
+      "range": {
+        "startLine": 535,
+        "startChar": 5,
+        "endLine": 535,
+        "endChar": 14
+      },
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86fffb54_20183b29",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T01:01:37Z",
+      "side": 1,
+      "message": "nit: this could be simplified to `So(err, ShouldErrLike, \"some referenced groups don\u0027t exist: baz, qux, bar\")`\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/testing/assertions/error_tests.go;l\u003d91;drc\u003db230359606a0b0b961d2be83684f88e5fc1869fc",
+      "range": {
+        "startLine": 283,
+        "startChar": 3,
+        "endLine": 284,
+        "endChar": 42
+      },
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
