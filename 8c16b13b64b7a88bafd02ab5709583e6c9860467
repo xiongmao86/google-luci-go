@@ -16,6 +16,24 @@
       "message": "Why not enforce right after calling `f`. For example, checking `state.AuthDBRev \u003d\u003d nextAuthDBRev`",
       "revId": "8c16b13b64b7a88bafd02ab5709583e6c9860467",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44a686ad_4248c78c",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-19T23:38:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure yet if I actually want to enforce an error on that. For example, when we implement the \"UpdateGroup\" RPC, maybe we don\u0027t actually want to record a change if the requested group details are identical to the existing details.\n\nHowever, I\u0027ve added an extra check so that if `state.AuthDBRev !\u003d nextAuthDBRev`, then we can exit the transaction early without writing the replication state again.",
+      "parentUuid": "6aeb44ba_2962e8b9",
+      "revId": "8c16b13b64b7a88bafd02ab5709583e6c9860467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
