@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e55390dd_db74cf35",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T17:27:23Z",
+      "side": 1,
+      "message": "Please change this to use long op as well for consistency. As a matter of fact, we should move all the in place trigger cancellation to use long op as it is more reliable.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 9
+      },
+      "revId": "1b564e020053b8d73f8e3ed7c7552e0ec36df125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438d4545_f24dbc6d",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T17:27:23Z",
+      "side": 1,
+      "message": "Update warning message here.",
+      "revId": "1b564e020053b8d73f8e3ed7c7552e0ec36df125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "328d5097_d1a821d4",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T17:27:23Z",
+      "side": 1,
+      "message": "hmmm.. This seems redundant now after you change the logic to always check on `GetLastTreeCheckTime() \u003d\u003d nil` and always populate TreeCheckTime.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 13
+      },
+      "revId": "1b564e020053b8d73f8e3ed7c7552e0ec36df125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb5579f_c9551dfa",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T17:27:23Z",
+      "side": 1,
+      "message": "nit-nit: actually, it\u0027d be a really great if the url to tree status app is included in the message. A TODO is fine.",
+      "range": {
+        "startLine": 110,
+        "startChar": 21,
+        "endLine": 110,
+        "endChar": 51
+      },
+      "revId": "1b564e020053b8d73f8e3ed7c7552e0ec36df125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7d90b4_914e934c",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T17:27:23Z",
+      "side": 1,
+      "message": "Del. It will cancel any long op scheduled. Run will be ended after the long op finish cancelling the trigger. \n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/common.go;l\u003d63-68;drc\u003d65a22745387a5482f8c73fd3f564b4c48cd44514",
+      "revId": "1b564e020053b8d73f8e3ed7c7552e0ec36df125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
