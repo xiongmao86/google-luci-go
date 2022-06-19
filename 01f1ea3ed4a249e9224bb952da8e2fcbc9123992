@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6ee250_1dd05f76",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-19T23:26:27Z",
+      "side": 1,
+      "message": "Maybe, but note that this func is used for three purposes:\n1. Constructing new AuthGroups to write to the datastore\n2. Constructing AuthGroups to be fetched and populated from the datastore\n3. Constructing AuthGroups to use as keys only, to see if they exist in the datastore\n\nIt might not matter from the gae datastore lib\u0027s point of view, but for the cases where we return an AuthGroup to the caller, I think it makes sense for Kind to be populated? All of the other funcs in this class populate Kind when creating an entity.",
+      "parentUuid": "bde024f5_a587cbce",
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c73db03a_4b5336f0",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-19T01:01:37Z",
       "side": 1,
       "message": "nit: maybe `\u0026\u0026 newGroup.Owners !\u003d AdminGroup` assuming AdminGroup is always valid?",
+      "range": {
+        "startLine": 334,
+        "startChar": 35,
+        "endLine": 334,
+        "endChar": 37
+      },
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7528a1ca_a1a3355d",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-19T23:26:27Z",
+      "side": 1,
+      "message": "AdminGroup may not exist in cases where we\u0027re bootstrapping from an empty Datastore (e.g. tests, or local dev against a Datastore emulator), which isn\u0027t a huge deal but I think I *slightly* prefer the correctness here over the optimization.\n\nThe extra check adds a little more complexity and doesn\u0027t buy us much. The only case where it saves a Datastore RPC is when someone creates a group with no explicit owners and no members; doesn\u0027t seem worth shaving a few ms off for that specific case.\n\nI admit it\u0027s marginal either way though.",
+      "parentUuid": "c73db03a_4b5336f0",
       "range": {
         "startLine": 334,
         "startChar": 35,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3de2921_27d42f12",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-19T23:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "892dbbff_2bd41904",
+      "range": {
+        "startLine": 358,
+        "startChar": 15,
+        "endLine": 358,
+        "endChar": 31
+      },
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1915fd72_1e899af6",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-06-19T01:01:37Z",
       "side": 1,
       "message": "Del. Dup with previous `supplied`",
+      "range": {
+        "startLine": 534,
+        "startChar": 56,
+        "endLine": 534,
+        "endChar": 64
+      },
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30145bd_e780d9cf",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-19T23:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1915fd72_1e899af6",
       "range": {
         "startLine": 534,
         "startChar": 56,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d39495_0b999be5",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-19T23:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f5a0293_52e4aa6a",
+      "range": {
+        "startLine": 535,
+        "startChar": 5,
+        "endLine": 535,
+        "endChar": 14
+      },
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86fffb54_20183b29",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-06-19T01:01:37Z",
       "side": 1,
       "message": "nit: this could be simplified to `So(err, ShouldErrLike, \"some referenced groups don\u0027t exist: baz, qux, bar\")`\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/testing/assertions/error_tests.go;l\u003d91;drc\u003db230359606a0b0b961d2be83684f88e5fc1869fc",
+      "range": {
+        "startLine": 283,
+        "startChar": 3,
+        "endLine": 284,
+        "endChar": 42
+      },
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f97dd0_d9e1fe4f",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-19T23:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86fffb54_20183b29",
       "range": {
         "startLine": 283,
         "startChar": 3,
