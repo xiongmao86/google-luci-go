@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aeb44ba_2962e8b9",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T01:17:05Z",
+      "side": 1,
+      "message": "Why not enforce right after calling `f`. For example, checking `state.AuthDBRev \u003d\u003d nextAuthDBRev`",
+      "revId": "8c16b13b64b7a88bafd02ab5709583e6c9860467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
