@@ -46,6 +46,30 @@
       },
       "revId": "d987ed81df76fb4b842a57d348062c4509d5c2ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6541e8_6bbd8293",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T22:04:41Z",
+      "side": 1,
+      "message": "hmmm... weird that it fails only on CQ. But fwiw, datastore truncates time to microsecond: https://pkg.go.dev/go.chromium.org/luci/gae/service/datastore#RoundTime",
+      "parentUuid": "44e7789a_38e2eba1",
+      "range": {
+        "startLine": 338,
+        "startChar": 29,
+        "endLine": 338,
+        "endChar": 40
+      },
+      "revId": "d987ed81df76fb4b842a57d348062c4509d5c2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
