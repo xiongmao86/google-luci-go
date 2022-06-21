@@ -49,6 +49,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72267d72_c2310ca7",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:23Z",
+      "side": 1,
+      "message": "I believe LUCI CV should have the ability to purge different triggers on a CL independently. The triggers also include the trigger for new patchset run. For example, if a CL is watched by multiple config groups and there\u0027s no CQ vote, CV should still purge the CL and notifies user that such error occurred, therefore, CV is not able to create a new patchset run. In a another example, If a CL has a CQ+2 vote but it has an open dep CL[1], the CQ+2 vote should be purged but new patchset run should be created fine.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/triager/deps.go;l\u003d194-202;drc\u003d0b78b30153b6f5ae788abc8984dabf81ab63a2f2\n\nThis creates the requirement to map error to specific trigger(s) and carefully pass them to PurgeCLTask. While most of the errors happens outside of the triager should be applicable to all known triggers. I believe inside triager, we need to figure out what error applies to CQVoteTrigger and what error applies to NewPatchsetTrigger.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 35
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f704bc_85a76302",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:23Z",
+      "side": 1,
+      "message": "`depsReady` is not enough. I think ultimately triagedCL should tell whether a CL is ready for creating a cq vote triggered run and whether it is ready for creating new patchset run. Before, ready for creating a cq vote triggered run \u003d\u003d deps is ready because the implicit assumption is that CL will have an active CQ trigger. But this is no longer the case because a CL could have just new patchset trigger.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f043e3c5_cad8420b",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:23Z",
+      "side": 1,
+      "message": "you can use `FirstInMode(run.NewPatchsetRun)`. \n\nAlso, as I pointed out in the earlier comment. having new patchset run trigger doesn\u0027t mean the cl is ready for creating a new patchset run. It is possible that CL has some error and new patchset trigger should be purged.",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 160,
+        "endChar": 3
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bbddcf8_84c25acc",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:23Z",
+      "side": 1,
+      "message": "!nt.IsZero()",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 20
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e13cf46_e8bdf1cc",
         "filename": "cv/internal/prjmanager/triager/runs.go",
         "patchSetId": 3
@@ -72,6 +164,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcff25b4_7164a7b0",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:23Z",
+      "side": 1,
+      "message": "This should be all concluded in `info.readyForCQVoteRun` and I\u0027d move all the remainings to another function like `rs.makeCQVoteRunCreators()`",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 13
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1d066c_b3066d94",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:23Z",
+      "side": 1,
+      "message": "This is where I said earlier it might be problematic because a dependent CL could be in the component due to new patchset trigger therefore it is not ready for cq vote triggered run. However, when we expand, we might unintentionally include them. Therefore, I think when we do reverse expands, we need to check whether the dependent CL has CQ vote trigger before adding it to the combo.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 37
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca786a5_828c0c1c",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:23Z",
+      "side": 1,
+      "message": "We can\u0027t blindly pick the first config group. For CQ vote triggered runs, CL will be purged with TooManyConfigGroup watching errors[1]. Therefore, if 1+ config groups are watching this CL, we can\u0027t create a newPatchsetRun assuming using the very first config group. We should do the purge as well even if there\u0027s no CQ vote available.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/usertext/cl_error.go;l\u003d96-104;drc\u003d670eefd28d376c6ea384cd00cc3ed0d21fc9545f",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 33
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c2b5e4_8701a3c2",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:23Z",
+      "side": 1,
+      "message": "hmm.. the owner of the CQ Run is the owner of the CL, I think we should be consistent.",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 37
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b7eb6ba_0fd985e4",
         "filename": "cv/internal/prjmanager/triager/runs.go",
         "patchSetId": 3
@@ -88,6 +272,53 @@
         "startChar": 0,
         "endLine": 349,
         "endChar": 81
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f30567b_9e64dce0",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:23Z",
+      "side": 1,
+      "message": "Maybe the solution is as simple as trigger.Find should stop returning the trigger if the opt-out footer is availabe.",
+      "parentUuid": "4b7eb6ba_0fd985e4",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 81
+      },
+      "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53447ee9_2ff69390",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:23Z",
+      "side": 1,
+      "message": "I believe this is the place where LUCI CV prevents duplicate new patchset run creation. However, I think LUCI CV will attempt to create new patchset run everytime when re-triaging. I\u0027m wondering if there could be a more systematic way to prevent that. I\u0027m thinking if we could record the latest patchset that new patchset run has been created for in the CL entity and in trigger.Find, LUCI CV can return new patchset run trigger only if the latest patchset is not equal to the recorded patchset. WDYT?",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 18
       },
       "revId": "dea261fc23add1ca3578b8e2b478d4223c5f404f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
