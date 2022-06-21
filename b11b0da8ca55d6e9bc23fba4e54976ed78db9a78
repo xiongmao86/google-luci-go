@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee0a5e8_bbf3ae45",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-21T23:32:42Z",
+      "side": 0,
+      "message": "I realized at least vpython code is copying ClientOptions and potentially reusing it across multiple instances of cipd.Client. Reusing plugin.Host that way is unsafe. Since there\u0027s actually only one implementation of this interface, I decided just to hardcode it in NewClient.",
+      "range": {
+        "startLine": 416,
+        "startChar": 1,
+        "endLine": 416,
+        "endChar": 23
+      },
+      "revId": "b11b0da8ca55d6e9bc23fba4e54976ed78db9a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
