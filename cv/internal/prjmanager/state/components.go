@@ -347,8 +347,8 @@ func (s *State) populatePurgeCLTasks(ctx context.Context, ts []*prjpb.PurgeCLTas
 		id := t.GetPurgingCl().GetClid()
 		pcl := s.PB.GetPcls()[s.pclIndex[common.CLID(id)]]
 
-		t.Triggers = []*run.Trigger{pcl.GetTrigger()}
-		t.Trigger = pcl.GetTrigger()
+		t.Triggers = pcl.GetTriggers()
+		t.Trigger = run.Triggers(pcl.GetTriggers()).CQVoteTrigger()
 		t.LuciProject = s.PB.GetLuciProject()
 		t.PurgingCl.Deadline = deadline
 		t.PurgingCl.OperationId = fmt.Sprintf("%d-%d", opInt, id)
