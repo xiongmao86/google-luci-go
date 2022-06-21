@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c74488f_6c8f049a",
+        "filename": "auth_service/impl/acl.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-06-21T17:52:29Z",
+      "side": 1,
+      "message": "Does this overrule the permission above for \"/auth.service.Groups/*\"?",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a4176b_15293346",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-06-21T17:52:29Z",
+      "side": 1,
+      "message": "nit: Consistent ctx naming for context",
+      "range": {
+        "startLine": 260,
+        "startChar": 19,
+        "endLine": 260,
+        "endChar": 20
+      },
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bde024f5_a587cbce",
         "filename": "auth_service/impl/model/model.go",
         "patchSetId": 11
