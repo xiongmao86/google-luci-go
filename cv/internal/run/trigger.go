@@ -16,6 +16,8 @@ package run
 
 import (
 	"fmt"
+	"sort"
+	"time"
 
 	"google.golang.org/protobuf/proto"
 )
@@ -92,4 +94,13 @@ func HasTriggerChanged(old *Trigger, triggers Triggers, clURL string) string {
 		// user is not taken into account during ID generation.
 		return ""
 	}
+}
+
+func (ts Triggers) SortedTimestamps() []time.Time {
+	ret := make([]time.Time, len(ts))
+	for i, t := range ts {
+		ret[i] = t.GetTime().AsTime()
+	}
+	sort.Slice(ret, func(i, j int) bool { return ret[i].Before(ret[j]) })
+	return ret
 }
