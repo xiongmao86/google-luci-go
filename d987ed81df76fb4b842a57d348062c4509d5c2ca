@@ -22,6 +22,30 @@
       },
       "revId": "d987ed81df76fb4b842a57d348062c4509d5c2ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e7789a_38e2eba1",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-21T21:51:13Z",
+      "side": 1,
+      "message": "Unfortunately `So(createdGroup.CreatedTS, ShouldEqual, testCreatedTS)` doesn\u0027t work. It passes locally but fails on CQ because the nanosecond precision gets truncated as it passes through the fake Datastore.\n\nI haven\u0027t looked into why this only happens on CQ, but anyway that\u0027s why I\u0027m not testing nanos.\n\nIt may not matter but I\u0027ll switch this to Unix(), since there\u0027s no need to test this at millis precision either.",
+      "parentUuid": "e3154206_a0ed3c22",
+      "range": {
+        "startLine": 338,
+        "startChar": 29,
+        "endLine": 338,
+        "endChar": 40
+      },
+      "revId": "d987ed81df76fb4b842a57d348062c4509d5c2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceabc765_2ca0565c",
+        "filename": "auth_service/impl/acl.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-21T21:51:13Z",
+      "side": 1,
+      "message": "Yes, rpcacl checks for an exact match first, then falls back to *:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/auth/rpcacl/rpcacl.go;l\u003d114-116;drc\u003d2aa2efd7d0f37fa11e7d30a6cdc08d757110877a",
+      "parentUuid": "1c74488f_6c8f049a",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "01f1ea3ed4a249e9224bb952da8e2fcbc9123992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19a4176b_15293346",
