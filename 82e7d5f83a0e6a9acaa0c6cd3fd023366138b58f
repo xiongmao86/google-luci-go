@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6388e738_8688676c",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:18Z",
+      "side": 1,
+      "message": "FirstInMode(run.FullRun)",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "82e7d5f83a0e6a9acaa0c6cd3fd023366138b58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551b0af2_3b00c672",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:18Z",
+      "side": 1,
+      "message": "FirstInMode(run.FullRun)",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "82e7d5f83a0e6a9acaa0c6cd3fd023366138b58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e81364e_be47c3ec",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:18Z",
+      "side": 1,
+      "message": "is*New*PatchsetRunTriggererable",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 7
+      },
+      "revId": "82e7d5f83a0e6a9acaa0c6cd3fd023366138b58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892e3064_25d4b94c",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:18Z",
+      "side": 1,
+      "message": "nit: I\u0027d dedent this by moving it out of else block.",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 3
+      },
+      "revId": "82e7d5f83a0e6a9acaa0c6cd3fd023366138b58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee8956fe_1695f1ca",
         "filename": "cv/internal/gerrit/trigger/trigger.go",
         "patchSetId": 7
@@ -20,6 +112,46 @@
         "startChar": 0,
         "endLine": 149,
         "endChar": 0
+      },
+      "revId": "82e7d5f83a0e6a9acaa0c6cd3fd023366138b58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d4ace1_070128f3",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:18Z",
+      "side": 1,
+      "message": "nit: I\u0027d just use `if` since there\u0027s only one case statement.",
+      "revId": "82e7d5f83a0e6a9acaa0c6cd3fd023366138b58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df109a65_f56187ec",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:18Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 1
       },
       "revId": "82e7d5f83a0e6a9acaa0c6cd3fd023366138b58f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

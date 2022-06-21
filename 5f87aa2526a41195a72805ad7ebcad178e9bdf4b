@@ -145,6 +145,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb6a3f6d_08ee87c8",
+        "filename": "cv/internal/prjmanager/prjpb/events.pb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:18Z",
+      "side": 1,
+      "message": "nit: please revert",
+      "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7269ac59_a5470bea",
         "filename": "cv/internal/prjmanager/prjpb/util.go",
         "patchSetId": 6
@@ -186,6 +203,40 @@
         "endLine": 21,
         "endChar": 34
       },
+      "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52de5e2_9e6b276a",
+        "filename": "cv/internal/prjmanager/prjpb/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:18Z",
+      "side": 1,
+      "message": "Consider making it a utility method for new `Triggers` type suggested in [1]. You can cast `[]*run.Triggers` to `Triggers`.\n\n[1]: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3671955/comments/c99135f7_01e7bf45",
+      "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0517e0b_5cfd01ac",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:18Z",
+      "side": 1,
+      "message": "please revert",
       "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
