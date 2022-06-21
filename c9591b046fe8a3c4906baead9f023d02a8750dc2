@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eccf3bbb_3b138cb5",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:09Z",
+      "side": 1,
+      "message": "Del, This is no longer true.",
+      "revId": "c9591b046fe8a3c4906baead9f023d02a8750dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac7f240f_3df1d709",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:09Z",
+      "side": 1,
+      "message": "I don\u0027t think you\u0027ll need to populate this anymore if purgeCLTask can handle both the old and the new fields.",
+      "revId": "c9591b046fe8a3c4906baead9f023d02a8750dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72ad576_91d0486a",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:09Z",
+      "side": 1,
+      "message": "please update the doc",
+      "revId": "c9591b046fe8a3c4906baead9f023d02a8750dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c0b9ee_a0964fc6",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:09Z",
+      "side": 1,
+      "message": "can you rename this to `lastCQVoteTriggered`?",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "c9591b046fe8a3c4906baead9f023d02a8750dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6589f9cd_71de130b",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:09Z",
+      "side": 1,
+      "message": "```\ncqTrigger :\u003d run.Triggers(combo.latestTriggered.pcl.GetTriggers()).FirstInModes(run.CQVoteTriggers)\nreturn \u0026runCreator.Creator{\n  //....\n  Mode: cqTrigger.GetMode(),\n  Create: cqTrigger.GetTime().AsTime(),\n}\n```",
+      "range": {
+        "startLine": 351,
+        "startChar": 1,
+        "endLine": 361,
+        "endChar": 7
+      },
+      "revId": "c9591b046fe8a3c4906baead9f023d02a8750dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733bb2f0_5108d0d2",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:09Z",
+      "side": 1,
+      "message": "FirstInModes(CQVoteTriggers)",
+      "range": {
+        "startLine": 407,
+        "startChar": 116,
+        "endLine": 407,
+        "endChar": 119
+      },
+      "revId": "c9591b046fe8a3c4906baead9f023d02a8750dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a35653e_a957cfa5",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:09Z",
+      "side": 1,
+      "message": "FirstInModes(CQVoteTriggers)",
+      "range": {
+        "startLine": 429,
+        "startChar": 32,
+        "endLine": 429,
+        "endChar": 35
+      },
+      "revId": "c9591b046fe8a3c4906baead9f023d02a8750dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4dfde24_81c4e4c0",
+        "filename": "cv/internal/prjmanager/triager/triage_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:09Z",
+      "side": 1,
+      "message": "So(trs.FirstInMode(mode), ShouldNotBeNil)",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 53
+      },
+      "revId": "c9591b046fe8a3c4906baead9f023d02a8750dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca6f29d1_8d133030",
+        "filename": "cv/internal/prjmanager/triager/triage_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:09Z",
+      "side": 1,
+      "message": "I\u0027d create a slice and deep copy every triggers instead.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 33
+      },
+      "revId": "c9591b046fe8a3c4906baead9f023d02a8750dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40fa8e99_93b85cc1",
+        "filename": "cv/internal/prjmanager/triager/triage_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:09Z",
+      "side": 1,
+      "message": "FirstInMode(run.FullRun)",
+      "range": {
+        "startLine": 367,
+        "startChar": 56,
+        "endLine": 367,
+        "endChar": 58
+      },
+      "revId": "c9591b046fe8a3c4906baead9f023d02a8750dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

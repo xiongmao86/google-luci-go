@@ -131,6 +131,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5fa5446_0e50fcf9",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:09Z",
+      "side": 1,
+      "message": "Good thinking on avoiding the assumption. My opinion is that if in the future, we no longer have this assumption, it\u0027s likely we will need something more sophisticated here instead of just picking the latest trigger in terms of time. To give you an example.\n\n* At T1, user vote CQ+2 and a Full Run is created\n* At T2(\u003eT1), another user vote CQ+1.\n\nIn the current logic, the latest trigger will the be trigger at T1 since trigger.Find will return Full Run trigger first. However, if we no longer have one CQ trigger rule, then the latest trigger would become trigger in T2 instead. I think it may need a lot of cascading changes. Therefore, I think it\u0027s probably better to assume at most one CQVoteTrigger at this moment until we know how to handle multiple CQVote triggers. For that reason, I think let\u0027s just keep the code simple and assume at most one CQVoteTrigger like all the other places. WDYT?",
+      "parentUuid": "da4ca440_5058dd84",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f079255e_475442a2",
