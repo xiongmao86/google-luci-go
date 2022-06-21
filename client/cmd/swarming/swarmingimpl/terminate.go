@@ -113,7 +113,9 @@ func (t *terminateRun) terminateBot(ctx context.Context, botID string, service s
 		}
 	}
 
-	fmt.Printf("Successfully terminated %s\n", botID)
+	if !t.defaultFlags.Quiet {
+		fmt.Printf("Successfully terminated %s\n", botID)
+	}
 
 	return nil
 
