@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4037105e_b0ba01da",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": "`.FirstInMode(run.FullRun)` or `.CQVoteTrigger()`",
+      "range": {
+        "startLine": 73,
+        "startChar": 13,
+        "endLine": 73,
+        "endChar": 16
+      },
+      "revId": "7bd47e91552b3ad894d33f2e8ab66f7ece908db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82fc9bd9_e72bb4d8",
+        "filename": "cv/internal/gerrit/trigger/trigger_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": "This is not necessary if you are comparing the slice directly on L90, since you implicitly assert the slice length already.",
+      "revId": "7bd47e91552b3ad894d33f2e8ab66f7ece908db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22620585_afba0d34",
+        "filename": "cv/internal/gerrit/trigger/trigger_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": "Triggers",
+      "range": {
+        "startLine": 90,
+        "startChar": 37,
+        "endLine": 90,
+        "endChar": 51
+      },
+      "revId": "7bd47e91552b3ad894d33f2e8ab66f7ece908db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e045288_55322c71",
+        "filename": "cv/internal/gerrit/trigger/trigger_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": "Please make it consistent with assertion on L90. Ditto for below",
+      "revId": "7bd47e91552b3ad894d33f2e8ab66f7ece908db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb417b9c_bf4966f3",
+        "filename": "cv/internal/gerrit/trigger/trigger_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": ".FirstInMode(run.QuickDryRun), ShouldNotBeNil. Ditto for below.",
+      "range": {
+        "startLine": 265,
+        "startChar": 15,
+        "endLine": 265,
+        "endChar": 58
+      },
+      "revId": "7bd47e91552b3ad894d33f2e8ab66f7ece908db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e87ac4_f0b3146b",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": "nit: change it back to switch..case..?",
+      "revId": "7bd47e91552b3ad894d33f2e8ab66f7ece908db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f04f20_46c9fae7",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": "Use Equal instead as `\u003d\u003d` is performing a struct comparison and it may returns false even if two time are the same. See doc in https://pkg.go.dev/time#Time",
+      "range": {
+        "startLine": 183,
+        "startChar": 40,
+        "endLine": 183,
+        "endChar": 44
+      },
+      "revId": "7bd47e91552b3ad894d33f2e8ab66f7ece908db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0dd075_575c3764",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": "`ts.Len()`",
+      "range": {
+        "startLine": 107,
+        "startChar": 5,
+        "endLine": 107,
+        "endChar": 7
+      },
+      "revId": "7bd47e91552b3ad894d33f2e8ab66f7ece908db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17dd1d9d_639f05bb",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": "Can you make sure all changes in this CL use the method like `CQVoteTrigger()` or FirstInMode` to access trigger instead of using the index?",
+      "range": {
+        "startLine": 116,
+        "startChar": 12,
+        "endLine": 116,
+        "endChar": 17
+      },
+      "revId": "7bd47e91552b3ad894d33f2e8ab66f7ece908db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620fdf15_f469b69b",
+        "filename": "cv/internal/run/impl/handler/cl_update_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": "`.Len(), ShouldEqual`",
+      "range": {
+        "startLine": 131,
+        "startChar": 14,
+        "endLine": 131,
+        "endChar": 32
+      },
+      "revId": "7bd47e91552b3ad894d33f2e8ab66f7ece908db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3348a5_8f225300",
+        "filename": "cv/internal/run/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": "nit: please update. Also all docs be low are either missing or stale. Please also update.",
+      "range": {
+        "startLine": 28,
+        "startChar": 37,
+        "endLine": 28,
+        "endChar": 62
+      },
+      "revId": "7bd47e91552b3ad894d33f2e8ab66f7ece908db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f39493_fcd63c56",
+        "filename": "cv/internal/run/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": "Will this be ever be used? I believe all of the codes should use CQVoteTriggers only.\n\nAlso, nit, imo, while `triggers.FirstInModes(run.CQVoteTriggers)` does allow lots of flexibility, I think at the end, it\u0027s more likely we only need two method i.e. CQVoteTrigger() and NewPatchsetTrigger(). Therefore, I\u0027d recommend we just expose CQVoteTrigger() instead of over-engineering this given that `.FirstInModes(run.CQVoteTrigger)` is more lengthy. We could keep FirstInModes unexported and leave it as an internal implementation. This way, if we need to expose such a general method in the future, it\u0027s also quite easy to do. Another advantage would be it is easier for us to put assumptions like \"only one CQVoteTrigger allowed\" in method specific to CQVoteTrigger rather than in a generic method like FirstInModes",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "7bd47e91552b3ad894d33f2e8ab66f7ece908db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465d1184_50cb01a9",
+        "filename": "cv/internal/run/util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": "I\u0027m curious when will this be called? Can\u0027t the caller be specific about what trigger it needs?",
+      "revId": "7bd47e91552b3ad894d33f2e8ab66f7ece908db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

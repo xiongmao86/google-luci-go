@@ -271,6 +271,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1da593_dee32c80",
+        "filename": "cv/internal/run/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T17:04:02Z",
+      "side": 1,
+      "message": "that\u0027s fine with me",
+      "parentUuid": "88b10d16_b7f646db",
+      "revId": "db84a96247de9827ec2e5343636b877d20a138f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c814a0b4_00b0c4a2",
