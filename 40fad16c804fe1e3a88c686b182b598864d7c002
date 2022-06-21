@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e786ba_498f0ef0",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-21T22:16:48Z",
+      "side": 1,
+      "message": "nit: just `e`\n\nreceiver names in Go are almost always very short, `entity` actually looks weird",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "40fad16c804fe1e3a88c686b182b598864d7c002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c710e558_c1f2cc2d",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-21T22:16:48Z",
+      "side": 1,
+      "message": "ctx",
+      "range": {
+        "startLine": 296,
+        "startChar": 21,
+        "endLine": 296,
+        "endChar": 22
+      },
+      "revId": "40fad16c804fe1e3a88c686b182b598864d7c002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7178a2_b27a5615",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-21T22:16:48Z",
+      "side": 1,
+      "message": "ctx\n\n(\u0027c\u0027 is non-transactional context here)",
+      "range": {
+        "startLine": 299,
+        "startChar": 37,
+        "endLine": 299,
+        "endChar": 38
+      },
+      "revId": "40fad16c804fe1e3a88c686b182b598864d7c002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
