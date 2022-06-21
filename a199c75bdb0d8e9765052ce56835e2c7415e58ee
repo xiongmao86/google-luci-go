@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10253bf4_8e3b9602",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-06-21T06:07:37Z",
+      "side": 1,
+      "message": "print ?",
+      "revId": "a199c75bdb0d8e9765052ce56835e2c7415e58ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5606eef_d1968fe2",
+        "filename": "client/cmd/swarming/swarmingimpl/terminate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-06-21T06:07:37Z",
+      "side": 1,
+      "message": "use subcommands.Application\u0027s GetOut() ?",
+      "revId": "a199c75bdb0d8e9765052ce56835e2c7415e58ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
