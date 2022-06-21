@@ -16,6 +16,24 @@
       "message": "Do we need this level of generic code?  Are we going to use this anywhere except the one batched call to Weetbix?\n\nPerhaps it would be better to write the one batched call and save this for later if we need it again.\n\nclass ClusterService {\n  queueCluster(...): Promise\u003c...\u003e {}\n  sendAll(): Promise\u003c...\u003e {}\n}\n\nI\u0027m ok with you submitting this instead as it seems like it should work, but please think about the complexity cost here.\n\nTreat this as optional, and just resolve it if you decide to proceed with this code.",
       "revId": "e6f3d8cd76a2aad5c0dacdb79277577af91c748b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f75f4b_0089a6dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-21T04:43:09Z",
+      "side": 1,
+      "message": "We won\u0027t use this elsewhere yet. But I still think it\u0027s nice to have.\n\nThis API is quite easy to understand, and more importantly, it doesn\u0027t require any explicit state management from the outside. This makes it easier to track the code and play very nicely with mobx.",
+      "parentUuid": "eb3869b5_a04c6248",
+      "revId": "e6f3d8cd76a2aad5c0dacdb79277577af91c748b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
