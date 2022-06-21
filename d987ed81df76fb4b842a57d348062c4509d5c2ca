@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3154206_a0ed3c22",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T18:29:31Z",
+      "side": 1,
+      "message": "just fyi, We\u0027ve seen multiple occurence of using `UnixMilli` breaking the GAE deployment because `UnixMilli` is only available since golang 1.17 but the GAE runtime only support 1.16 now. This one should be fine as it is in test.\n\nAlso, I believe `So(createdGroup.CreatedTS, ShouldEqual, testCreatedTS)` should just work because from [1], ShouldEqual will use `Equal` method for comparison and Time happens to have `Equal` method: https://pkg.go.dev/time#Time.Equal\n\n[1]: https://pkg.go.dev/github.com/smartystreets/assertions#ShouldEqual",
+      "range": {
+        "startLine": 338,
+        "startChar": 29,
+        "endLine": 338,
+        "endChar": 40
+      },
+      "revId": "d987ed81df76fb4b842a57d348062c4509d5c2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
