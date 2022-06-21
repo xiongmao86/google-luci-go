@@ -29,6 +29,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/server/auth"
 )
 
@@ -56,14 +57,67 @@ func (entity *AuthVersionedEntityMixin) recordChange(modifiedBy string, modified
 	entity.AuthDBRev = authDBRev
 }
 
+func (e *AuthVersionedEntityMixin) versionInfo() *AuthVersionedEntityMixin {
+	return e
+}
+
+// makeHistoricalCopy returns a PropertyLoadSaver that represents a historical
+// copy of the provided entity at its current revision, plus some metadata:
+//   * whether the entity was deleted at this revision
+//   * a comment describing the change that created this entity version
+//
+// The copy of the entity has all of the same fields as the original, except
+// the kind is modified to end in History (e.g. AuthGroup becomes AuthGroupHistory),
+// the parent key is modified to include the AuthDB revision number, and all
+// fields have indexes removed (they're not needed for this use case).
+func makeHistoricalCopy(c context.Context, entity versionedEntity, deleted bool, comment string) (datastore.PropertyLoadSaver, error) {
+	// Fetch all properties from the entity itself.
+	pls := datastore.GetPLS(entity)
+
+	props, err := pls.Save(true)
+	if err != nil {
+		return nil, errors.New("failed to save PropertyMap")
+	}
+
+	// Alter the Parent meta property so it specifies the current AuthDB revision.
+	props["$parent"] = datastore.MkPropertyNI(HistoricalRevisionKey(c, entity.versionInfo().AuthDBRev))
+
+	// Alter the Kind meta property to append the "History" suffix.
+	kind, ok := pls.GetMeta("kind")
+	if !ok {
+		return nil, errors.New("failed to get $kind when creating historical copy")
+	}
+	props["$kind"] = datastore.MkPropertyNI(kind.(string) + "History")
+
+	// Remove indexing for all fields.
+	for i, prop := range props {
+		copy := prop.Slice()
+		for _, p := range copy {
+			p.SetIndexSetting(datastore.NoIndex)
+		}
+		props[i] = copy
+	}
+
+	// Add historical metadata.
+	props["auth_db_deleted"] = datastore.MkPropertyNI(deleted)
+	props["auth_db_comment"] = datastore.MkPropertyNI(comment)
+	props["auth_db_app_version"] = datastore.MkPropertyNI(strings.SplitN(info.VersionID(c), ".", 2)[0])
+
+	return props, nil
+}
+
 // versionedEntity is an internal interface implemented by any struct
-// embedding AuthVersionedEntityMixin. It provides a convencience method for
+// embedding AuthVersionedEntityMixin. It provides a convenience method for
 // callers to update all of the version information on a versioned entity at
 // once.
 type versionedEntity interface {
 	// recordChange records a change to the versioned entity, updating its
 	// last-modified metadata.
 	recordChange(modifiedBy string, modifiedTS time.Time, authDBRev int64)
+
+	// versionInfo returns a pointer to the AuthVersionedEntityMixin embedded
+	// by the implementing struct.
+	versionInfo() *AuthVersionedEntityMixin
 }
 
 // AuthGlobalConfig is the root entity for auth models.
@@ -243,6 +297,12 @@ func RootKey(ctx context.Context) *datastore.Key {
 	return datastore.NewKey(ctx, "AuthGlobalConfig", "root", 0, nil)
 }
 
+// HistoricalRevisionKey gets the key for an entity subgroup that holds changes
+// done in a concrete revision.
+func HistoricalRevisionKey(ctx context.Context, authDBRev int64) *datastore.Key {
+	return datastore.NewKey(ctx, "Rev", "", authDBRev, RootKey(ctx))
+}
+
 // GetReplicationState fetches AuthReplicationState from the datastore.
 //
 // Returns datastore.ErrNoSuchEntity if it is missing.
@@ -288,7 +348,7 @@ func makeAuthGroup(c context.Context, id string) *AuthGroup {
 // recordEntityChange is a callback function signature that allows business logic
 // to record that an entity is being changed. It should be called by anything that updates
 // the AuthDB via the runAuthDBChange wrapper function.
-type recordEntityChange func(e versionedEntity, time time.Time, author identity.Identity)
+type recordEntityChange func(e versionedEntity, time time.Time, author identity.Identity) error
 
 // runAuthDBChange runs the provided function inside a Datastore transaction
 // and automatically handles all tasks that should be done every time the AuthDB
@@ -309,11 +369,12 @@ func runAuthDBChange(c context.Context, f func(context.Context, recordEntityChan
 			return err
 		}
 		nextAuthDBRev := state.AuthDBRev + 1
+		toCommit := []interface{}{state}
 
 		// Set up a function that callers can use to record a change to an entity.
 		// If this doesn't get called, the AuthDB revision won't get incremented.
 		// This should be called before datastore.Put(entity).
-		recordEntity := func(entity versionedEntity, t time.Time, author identity.Identity) {
+		recordEntity := func(entity versionedEntity, t time.Time, author identity.Identity) error {
 			// Record change on the entity itself.
 			entity.recordChange(string(author), t, nextAuthDBRev)
 
@@ -321,7 +382,13 @@ func runAuthDBChange(c context.Context, f func(context.Context, recordEntityChan
 			state.AuthDBRev = nextAuthDBRev
 			state.ModifiedTS = t
 
-			// TODO(jsca): Create a historical entity version to be written to the Datastore
+			// Make a historical copy of the entity.
+			historicalCopy, err := makeHistoricalCopy(c, entity, false, "Go pRPC API")
+			if err != nil {
+				return err
+			}
+			toCommit = append(toCommit, historicalCopy)
+			return nil
 		}
 
 		// Run the wrapped function.
@@ -334,9 +401,8 @@ func runAuthDBChange(c context.Context, f func(context.Context, recordEntityChan
 			return nil
 		}
 
-		// Commit the updated replication state.
-		// TODO(jsca): Commit the historical entities here in the same Put() call to save RPCs.
-		if err := datastore.Put(c, state); err != nil {
+		// Commit the updated replication state and any newly created historical entities.
+		if err := datastore.Put(c, toCommit); err != nil {
 			return err
 		}
 
@@ -441,7 +507,10 @@ func CreateAuthGroup(ctx context.Context, group *AuthGroup) (*AuthGroup, error) 
 		newGroup.CreatedBy = string(creator)
 
 		// Record the entity change to increment the AuthDB revision and trigger replication.
-		recordEntityChange(newGroup, createdTS, creator)
+		err = recordEntityChange(newGroup, createdTS, creator)
+		if err != nil {
+			return errors.Annotate(err, "failed to record entity change").Err()
+		}
 
 		// Write to the datastore.
 		return datastore.Put(ctx, newGroup)
