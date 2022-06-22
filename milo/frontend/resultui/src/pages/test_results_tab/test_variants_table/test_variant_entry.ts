@@ -17,15 +17,20 @@ import { MobxLitElement } from '@adobe/lit-mobx';
 import { css, customElement, html } from 'lit-element';
 import { repeat } from 'lit-html/directives/repeat';
 import { computed, observable } from 'mobx';
+import { fromPromise } from 'mobx-utils';
 
+import '../../../components/associated_bugs_badge';
 import '../../../components/expandable_entry';
 import '../../../components/copy_to_clipboard';
 import '../../../components/result_entry';
 import { AppState, consumeAppState } from '../../../context/app_state';
+import { consumeInvocationState, InvocationState } from '../../../context/invocation_state';
 import { VARIANT_STATUS_CLASS_MAP, VARIANT_STATUS_ICON_MAP } from '../../../libs/constants';
 import { lazyRendering, RenderPlaceHolder } from '../../../libs/observer_element';
 import { sanitizeHTML } from '../../../libs/sanitize_html';
+import { unwrapObservable } from '../../../libs/unwrap_observable';
 import { RESULT_LIMIT, TestVariant } from '../../../services/resultdb';
+import { AssociatedBug } from '../../../services/weetbix';
 import colorClasses from '../../../styles/color_classes.css';
 import commonStyle from '../../../styles/common_style.css';
 
@@ -40,6 +45,7 @@ const ORDERED_VARIANT_DEF_KEYS = Object.freeze(['bucket', 'builder', 'test_suite
 @lazyRendering
 export class TestVariantEntryElement extends MobxLitElement implements RenderPlaceHolder {
   @observable.ref @consumeAppState() appState!: AppState;
+  @observable.ref @consumeInvocationState() invState!: InvocationState;
 
   @observable.ref variant!: TestVariant;
   @observable.ref columnGetters: Array<(v: TestVariant) => unknown> = [];
@@ -78,6 +84,62 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
       return this.variant.testMetadata.name;
     }
     return this.variant.testId;
+  }
+
+  @computed
+  private get unexpectedResults() {
+    return this.variant.results?.filter((r) => !r.result.expected) || [];
+  }
+
+  @computed
+  private get associatedBugsByResultId$() {
+    if (!this.invState.project || !this.appState.clustersService) {
+      return fromPromise(Promise.race([]));
+    }
+
+    const results = this.unexpectedResults;
+    if (!results.length) {
+      return fromPromise(Promise.resolve([]));
+    }
+
+    return fromPromise(
+      this.appState.clustersService
+        .cluster(
+          {
+            project: this.invState.project,
+            testResults: results.map((r) => ({
+              testId: this.variant.testId,
+              failureReason: r.result.failureReason,
+            })),
+          },
+          { maxPendingMs: 1000 }
+        )
+        .then((res) => {
+          const bugsByResultId: Array<readonly [string, AssociatedBug[]]> = [];
+          for (const [i, ctr] of res.clusteredTestResults.entries()) {
+            const bugs = ctr.clusters.filter((c) => c.bug).map((c) => c.bug!);
+            if (bugs.length) {
+              bugsByResultId.push([results[i].result.resultId, bugs]);
+            }
+          }
+          return bugsByResultId;
+        })
+    );
+  }
+
+  @computed
+  private get associatedBugsByResultId(): ReadonlyArray<readonly [string, readonly AssociatedBug[]]> {
+    return unwrapObservable(this.associatedBugsByResultId$, []);
+  }
+
+  @computed
+  private get associatedBugs(): readonly AssociatedBug[] {
+    return this.associatedBugsByResultId.flatMap(([_, bugs]) => bugs);
+  }
+
+  @computed
+  private get associatedBugsMap(): ReadonlyMap<string, readonly AssociatedBug[]> {
+    return new Map(this.associatedBugsByResultId);
   }
 
   private genTestLink() {
@@ -188,6 +250,7 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
           <milo-result-entry
             .id=${i + 1}
             .testResult=${r.result}
+            .associatedBugs=${this.associatedBugsMap.get(r.result.resultId) || []}
             .expanded=${i === this.expandedResultIndex}
           ></milo-result-entry>
         `
@@ -209,6 +272,9 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
           ${this.columnValues.map((v) => html`<div title=${v}>${v}</div>`)}
           <div id="test-name">
             <span title=${this.longName}>${this.shortName}</span>
+            ${this.associatedBugs.length && !this.expanded
+              ? html`<milo-associated-bugs-badge .associatedBugs=${this.associatedBugs}></milo-associated-bugs-badge>`
+              : ''}
             <milo-copy-to-clipboard
               .textToCopy=${this.longName}
               @click=${(e: Event) => e.stopPropagation()}
@@ -316,6 +382,11 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
         padding: 5px;
         background-color: var(--warning-color);
         font-weight: 500;
+      }
+
+      milo-associated-bugs-badge {
+        max-width: 150px;
+        flex-shrink: 0;
       }
     `,
   ];

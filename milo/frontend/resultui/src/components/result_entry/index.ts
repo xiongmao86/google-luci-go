@@ -34,6 +34,7 @@ import { displayCompactDuration, parseProtoDuration } from '../../libs/time_util
 import { unwrapObservable } from '../../libs/unwrap_observable';
 import { getRawArtifactUrl, router } from '../../routes';
 import { Artifact, ListArtifactsResponse, parseTestResultName, Tag, TestResult } from '../../services/resultdb';
+import { AssociatedBug } from '../../services/weetbix';
 import colorClasses from '../../styles/color_classes.css';
 import commonStyle from '../../styles/common_style.css';
 
@@ -49,6 +50,7 @@ export class ResultEntryElement extends MobxLitElement {
 
   @observable.ref id = '';
   @observable.ref testResult!: TestResult;
+  @observable.ref associatedBugs: readonly AssociatedBug[] = [];
 
   @observable.ref private _expanded = false;
   @computed get expanded() {
@@ -308,6 +310,9 @@ export class ResultEntryElement extends MobxLitElement {
                 </a>
               `
             : ''}
+          ${this.associatedBugs.length
+            ? html`<milo-associated-bugs-badge .associatedBugs=${this.associatedBugs}></milo-associated-bugs-badge>`
+            : ''}
         </span>
         <div slot="content">${this.renderContent()}</div>
       </milo-expandable-entry>
@@ -380,6 +385,10 @@ export class ResultEntryElement extends MobxLitElement {
 
       #inv-artifacts-header {
         margin-top: 12px;
+      }
+
+      milo-associated-bugs-badge {
+        max-width: 300px;
       }
     `,
   ];
