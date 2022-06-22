@@ -72,7 +72,7 @@ func TestTriage(t *testing.T) {
 		pm.cgs, err = prjcfgtest.MustExist(ctx, lProject).GetConfigGroups(ctx)
 		So(err, ShouldBeNil)
 
-		dryRunInSlice := func(t time.Time) []*run.Trigger {
+		dryRun := func(t time.Time) []*run.Trigger {
 			return []*run.Trigger{{Mode: string(run.DryRun), Time: timestamppb.New(t)}}
 		}
 
@@ -150,7 +150,7 @@ func TestTriage(t *testing.T) {
 
 		Convey("Noops", func() {
 			pm.pb.Pcls = []*prjpb.PCL{
-				{Clid: 33, ConfigGroupIndexes: []int32{singIdx}, Triggers: dryRunInSlice(ct.Clock.Now())},
+				{Clid: 33, ConfigGroupIndexes: []int32{singIdx}, Triggers: dryRun(ct.Clock.Now())},
 			}
 			oldC := &prjpb.Component{
 				Clids: []int64{33},
@@ -169,7 +169,7 @@ func TestTriage(t *testing.T) {
 				{
 					Clid:               33,
 					ConfigGroupIndexes: nil, // modified below.
-					Triggers:           dryRunInSlice(ct.Clock.Now()),
+					Triggers:           dryRun(ct.Clock.Now()),
 					Errors: []*changelist.CLError{ // => must purge.
 						{Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true}},
 					},

@@ -50,6 +50,8 @@ message KickManageProjectTask {
 //
 // Queue: "purge-project-cl".
 message PurgeCLTask {
+  // Next field id: 8
+
   string luci_project = 1;
   PurgingCL purging_cl = 2;
 

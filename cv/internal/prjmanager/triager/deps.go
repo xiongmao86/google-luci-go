@@ -242,3 +242,12 @@ func (t *triagedDeps) iterateNotSubmitted(pcl *prjpb.PCL, clbk func(dep *changel
 		}
 	}
 }
+
+func getCQTrigger(ts []*run.Trigger) *run.Trigger {
+	for _, t := range ts {
+		if t.GetMode() != string(run.NewPatchsetRun) {
+			return t
+		}
+	}
+	return nil
+}

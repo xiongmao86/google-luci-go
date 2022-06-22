@@ -55,7 +55,7 @@ type clInfo struct {
 	triagedCL
 }
 
-// lastTriggered returns the last triggered time among this CL and its triggered
+// lastCQVoteTriggered returns the last triggered time among this CL and its triggered
 // deps. Can be zero time.Time if neither are triggered.
 func (info *clInfo) lastTriggered() time.Time {
 	thisPB := run.Triggers(info.pcl.GetTriggers()).CQVoteTrigger().GetTime()

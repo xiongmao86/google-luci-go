@@ -349,9 +349,6 @@ func (s *State) setTriggers(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
 		cg = &cfgpb.ConfigGroup{}
 	}
 	ts := trigger.Find(ci, cg)
-	if ts.Len() == 0 {
-		return
-	}
 	t := ts.CQVoteTrigger()
 
 	switch mode := run.Mode(t.GetMode()); mode {

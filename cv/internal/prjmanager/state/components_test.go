@@ -391,7 +391,6 @@ func TestComponentsActions(t *testing.T) {
 					panic(err)
 				}
 				cl.EVersion = 1
-
 				return &runcreator.Creator{
 					LUCIProject:   lProject,
 					ConfigGroupID: cfgGroups[0].ID,

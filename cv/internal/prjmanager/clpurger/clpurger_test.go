@@ -113,14 +113,13 @@ func TestPurgeCL(t *testing.T) {
 				Clid:        int64(clBefore.ID),
 				Deadline:    timestamppb.New(ct.Clock.Now().Add(10 * time.Minute)),
 			},
-			Trigger:  ts.CQVoteTrigger(),
 			Triggers: ts,
 			Reasons: []*changelist.CLError{
 				{Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true}},
 			},
 			ConfigGroups: []string{string(cfgMeta.ConfigGroupIDs[0])},
 		}
-		So(task.Trigger, ShouldNotBeNil)
+		So(task.Triggers, ShouldHaveLength, 1)
 
 		schedule := func() error {
 			return datastore.RunInTransaction(ctx, func(tCtx context.Context) error {
