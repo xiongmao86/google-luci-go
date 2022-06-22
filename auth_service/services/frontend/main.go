@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/auth_service/api/internalspb"
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl"
+	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/auth_service/impl/servers/accounts"
 	"go.chromium.org/luci/auth_service/impl/servers/allowlists"
 	"go.chromium.org/luci/auth_service/impl/servers/authdb"
@@ -87,6 +88,7 @@ func main() {
 		srv.PRPC.UnaryServerInterceptor = grpcutil.ChainUnaryServerInterceptors(
 			xsrf.Interceptor(prpcAuth),
 			impl.AuthorizeRPCAccess,
+			info.AddImageVersion(srv.Options.ImageVersion()),
 		)
 
 		authdbServer := &authdb.Server{}
