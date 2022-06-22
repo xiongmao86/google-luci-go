@@ -311,6 +311,7 @@ def gen_buildbucket_cfg(ctx):
             acls = _buildbucket_acls(get_bucket_acls(bucket)),
             swarming = _buildbucket_builders(bucket),
             shadow = _buildbucket_shadow(bucket),
+            constraints = _buildbucket_constraints(bucket),
         ))
 
 def _buildbucket_acls(elementary):
@@ -468,6 +469,19 @@ def _buildbucket_shadow(bucket):
             fail("multiple shadow buckets for one bucket are't allowed")
         shadow = node.props.shadow
     return shadow
+
+def _buildbucket_constraints(bucket):
+    """luci.bucket(...) node => buildbucket_pb.Constraints or None."""
+    pools = {}
+    service_accounts = {}
+    for node in graph.children(bucket.key, kinds.BUCKET_CONSTRAINTS):
+        for pool in node.props.pools:
+            pools[pool] = True
+        for sa in node.props.service_accounts:
+            service_accounts[sa] = True
+    if len(pools) == 0 and len(service_accounts) == 0:
+        return None
+    return buildbucket_pb.Constraints(pools = pools.keys(), service_accounts = service_accounts.keys())
 
 ################################################################################
 ## scheduler.cfg.
