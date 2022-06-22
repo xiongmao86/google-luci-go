@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a191544_9993f98c",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-22T20:55:00Z",
+      "side": 1,
+      "message": "That\u0027s a good Idea.\n\nWe anticipated doing that perhaps later, but I\u0027ve made a change to make it into a struct on this CL PTAL.",
+      "parentUuid": "89ae349d_9685bd2a",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb6a3f6d_08ee87c8",
@@ -156,6 +180,24 @@
       "writtenOn": "2022-06-21T17:04:18Z",
       "side": 1,
       "message": "nit: please revert",
+      "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ec2674_9d24cef5",
+        "filename": "cv/internal/prjmanager/prjpb/events.pb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-22T20:55:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb6a3f6d_08ee87c8",
       "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -224,6 +266,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3fe8db_e97685fd",
+        "filename": "cv/internal/prjmanager/prjpb/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-22T20:55:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b52de5e2_9e6b276a",
+      "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0517e0b_5cfd01ac",
@@ -237,6 +297,24 @@
       "writtenOn": "2022-06-21T17:04:18Z",
       "side": 1,
       "message": "please revert",
+      "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47fff9b0_f3cc3d4e",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-22T20:55:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0517e0b_5cfd01ac",
       "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
