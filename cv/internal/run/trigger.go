@@ -95,3 +95,13 @@ func (ts Triggers) SortedTimestamps() []time.Time {
 	sort.Slice(ret, func(i, j int) bool { return ret[i].Before(ret[j]) })
 	return ret
 }
+
+func (ts Triggers) MostRecent() *Trigger {
+	var ret *Trigger
+	for _, t := range ts {
+		if ret == nil || t.GetTime().AsTime().After(ret.GetTime().AsTime()) {
+			ret = t
+		}
+	}
+	return ret
+}
