@@ -1292,6 +1292,7 @@ luci.bucket(
     extends = None,
     bindings = None,
     shadows = None,
+    constraints = None,
 )
 ```
 
@@ -1309,7 +1310,8 @@ this bucket and all resources these builds produce. See [luci.realm(...)](#luci.
 * **acls**: list of [acl.entry(...)](#acl.entry) objects. Being gradually replaced by [luci.binding(...)](#luci.binding) in `bindings`.
 * **extends**: a reference or a list of references to realms to inherit permission from. Note that buckets themselves are realms for this purpose. Optional. Default (and implicit) is `@root`.
 * **bindings**: a list of [luci.binding(...)](#luci.binding) to add to the bucket's realm. Will eventually replace `acls`.
-* **shadows**: Name of the bucket that this bucket shadows.
+* **shadows**: name of the bucket that this bucket shadows.
+* **constraints**: a bucket_constraints to add to the bucket.
 
 
 
@@ -2544,6 +2546,56 @@ break CQ. This can be done by asking lucicfg to track only Tricium config:
 * **equivalent_builder_percentage**: a percentage expressing probability of the CQ triggering `equivalent_builder` instead of `builder`. A choice itself is made deterministically based on CL alone, hereby all CQ attempts on all patchsets of a given CL will trigger the same builder, assuming CQ config doesn't change in the mean time. Note that if `equivalent_builder_whitelist` is also specified, the choice over which of the two builders to trigger will be made only for CLs owned by the accounts in the whitelisted group. Defaults to 0, meaning the equivalent builder is never triggered by the CQ, but an existing build can be re-used.
 * **equivalent_builder_whitelist**: a group name with accounts to enable the equivalent builder substitution for. If set, only CLs that are owned by someone from this group have a chance to be verified by the equivalent builder. All other CLs are verified via the main builder.
 * **mode_allowlist**: a list of modes that CQ will trigger this verifier for. CQ supports `cq.MODE_DRY_RUN` and `cq.MODE_FULL_RUN` out of the box. Additional Run modes can be defined via `luci.cq_group(additional_modes=...)`.
+
+
+
+
+### luci.bucket_constraints {#luci.bucket-constraints}
+
+```python
+luci.bucket_constraints(bucket = None, pools = None, service_accounts = None)
+```
+
+
+
+Adds constraints to a bucket.
+
+Used inline in [luci.bucket(...)](#luci.bucket) declarations to provide `pools` and
+`service_accounts` constraints for a bucket. `bucket` argument can be
+omitted in this case:
+
+    luci.bucket(
+        name = 'try.shadow',
+        shadows='try',
+        ...
+        constraints = luci.bucket_constraints(
+            pools=['luci.project.shadow'],
+            service_accounts=[`shadow@chops-service-account.com`])),
+    )
+
+luci.builder function implicitly populates the constraints to the
+builder’s bucket. I.e.
+    luci.builder(
+        'builder',
+        bucket='ci',
+        service_account='ci-sa@service-account.com')
+
+adds 'ci-sa@service-account.com' to bucket ci’s constraints.
+
+Can also be used to add constraints to a bucket outside of
+the bucket declaration. In particular useful in functions. For example:
+
+    luci.bucket(name = 'ci')
+
+    def ci_builder(name, ...):
+      luci.builder(name = name, bucket='ci', ...)
+      luci.bucket_constraints(bucket='ci', pools=['pool'])
+
+#### Arguments {#luci.bucket-constraints-args}
+
+* **bucket**: name of the bucket to add the constrains.
+* **pools**: list of allowed swarming pools to add to the bucket's constraints.
+* **service_accounts**: list of allowed service accounts to add to the bucket's constraints.
 
 
 

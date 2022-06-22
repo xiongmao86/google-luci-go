@@ -29,7 +29,8 @@ def _bucket(
         acls = None,
         extends = None,
         bindings = None,
-        shadows = None):
+        shadows = None,
+        constraints = None):
     """Defines a bucket: a container for LUCI builds.
 
     This rule also implicitly defines the realm to use for the builds in this
@@ -46,7 +47,8 @@ def _bucket(
         purpose. Optional. Default (and implicit) is `@root`.
       bindings: a list of luci.binding(...) to add to the bucket's realm.
         Will eventually replace `acls`.
-      shadows:  Name of the bucket that this bucket shadows.
+      shadows: name of the bucket that this bucket shadows.
+      constraints: a bucket_constraints to add to the bucket.
     """
     name = validate.string("name", name)
     if name.startswith("luci."):
@@ -73,6 +75,10 @@ def _bucket(
         shadow_key = keys.unique(kinds.SHADOW, shadows)
         graph.add_node(shadow_key, props = {"shadow": name})
         graph.add_edge(shadowed_bucket_key, shadow_key)
+
+    # Add bucket constraints.
+    if constraints != None:
+        graph.add_edge(key, constraints.get(kinds.BUCKET_CONSTRAINTS))
 
     # Define the realm and grab its keyset.
     realm_ref = realm(
