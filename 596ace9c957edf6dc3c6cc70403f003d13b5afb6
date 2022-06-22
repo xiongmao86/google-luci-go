@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb857f8_90fd757d",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T21:15:50Z",
+      "side": 1,
+      "message": "nit: It reads quite awkward to me that `NewClientWithDefaults` still needs options as input. I feel like `NewClientFromEnv` would better describe this function.",
+      "range": {
+        "startLine": 512,
+        "startChar": 14,
+        "endLine": 512,
+        "endChar": 26
+      },
+      "revId": "596ace9c957edf6dc3c6cc70403f003d13b5afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
