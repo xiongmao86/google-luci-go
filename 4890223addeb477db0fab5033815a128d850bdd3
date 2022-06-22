@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4ca649_9a9f55c5",
+        "filename": "milo/frontend/resultui/src/components/associated_bugs_badge.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-22T02:40:50Z",
+      "side": 1,
+      "message": "Would it be better to set a max-width and do a CSS ellipsis?",
+      "revId": "4890223addeb477db0fab5033815a128d850bdd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

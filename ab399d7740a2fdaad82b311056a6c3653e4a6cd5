@@ -52,6 +52,24 @@
       "parentUuid": "4639ca62_611cbb96",
       "revId": "ab399d7740a2fdaad82b311056a6c3653e4a6cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1487a142_a961ee23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-22T02:40:50Z",
+      "side": 1,
+      "message": "The popover is an innovative idea, I like it.  It actually gives scope for putting more information though, so lets take advantage of that.\n\nI did a quick mockup: https://screenshot.googleplex.com/7zEmdTmMHR2wZwp\n\nThis can then be linked from a \"similar failures\" link next to history and source on each test result as well.\n\nWe may also (in the future) want to return some impact metrics with the cluster response to help the user judge whether it is worth clicking through to see the failures.",
+      "parentUuid": "73d1d5e8_7382c881",
+      "revId": "ab399d7740a2fdaad82b311056a6c3653e4a6cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
