@@ -57,6 +57,7 @@ load("@stdlib//internal/validate.star", "validate")
 #   luci.console_view_entry -> list.builder_ref
 #   luci.cq_verifiers_root -> [luci.cq_tryjob_verifier]
 #   luci.cq_group -> [luci.cq_tryjob_verifier]
+#   luci.cq_group -> luci.cq_user_quota_config
 #   luci.cq_tryjob_verifier -> luci.builder_ref
 #   luci.cq_tryjob_verifier -> luci.cq_equivalent_builder
 #   luci.cq_equivalent_builder -> luci.builder_ref
@@ -159,6 +160,7 @@ kinds = struct(
     CQ = "luci.cq",
     CQ_GROUP = "luci.cq_group",
     CQ_TRYJOB_VERIFIER = "luci.cq_tryjob_verifier",
+    CQ_USER_QUOTA_CONFIG = "luci.cq_user_quota_config",
     NOTIFY = "luci.notify",
     NOTIFIABLE = "luci.notifiable",  # either luci.notifier or luci.tree_closer
     NOTIFIER_TEMPLATE = "luci.notifier_template",

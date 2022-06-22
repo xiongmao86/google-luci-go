@@ -28,6 +28,7 @@ load("@stdlib//internal/luci/rules/console_view_entry.star", _console_view_entry
 load("@stdlib//internal/luci/rules/cq.star", _cq = "cq")
 load("@stdlib//internal/luci/rules/cq_group.star", _cq_group = "cq_group")
 load("@stdlib//internal/luci/rules/cq_tryjob_verifier.star", _cq_tryjob_verifier = "cq_tryjob_verifier")
+load("@stdlib//internal/luci/rules/cq_quota.star", _cq_user_quota_config = "cq_user_quota_config")
 load("@stdlib//internal/luci/rules/custom_role.star", _custom_role = "custom_role")
 load("@stdlib//internal/luci/rules/executable.star", _executable = "executable", _recipe = "recipe")
 load("@stdlib//internal/luci/rules/external_console_view.star", _external_console_view = "external_console_view")
@@ -89,6 +90,7 @@ luci = struct(
     cq = _cq,
     cq_group = _cq_group,
     cq_tryjob_verifier = _cq_tryjob_verifier,
+    cq_user_quota_config = _cq_user_quota_config,
 )
 acl = _acl
 resultdb = _resultdb

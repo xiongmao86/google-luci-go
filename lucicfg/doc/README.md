@@ -2546,6 +2546,44 @@ break CQ. This can be done by asking lucicfg to track only Tricium config:
 
 
 
+### luci.cq_user_quota_config {#luci.cq-user-quota-config}
+
+```python
+luci.cq_user_quota_config(
+    # Required arguments.
+    cq_group,
+
+    # Optional arguments.
+    policies = None,
+    payer = None,
+    include_optional = None,
+)
+```
+
+
+
+Defines UserQuotaConfig.
+
+UserQuotaConfig defines QuotaPolicy(s) for Gerrit users. A QuotaPolicy
+can be configured for specific Gerrit users or CrIA to apply the policy
+to all the members.
+
+If there are both user-specific and CrIA QuotaPolicy(s) for a given user,
+the user-specific QuotaPolicy is always applied.
+
+If there are more than one CrIA QuotaPolicy(s) for a given user, the first
+matching policy is applied.
+
+#### Arguments {#luci.cq-user-quota-config-args}
+
+* **cq_group**: the name of a CQ group to apply the quota config to. Required.
+* **policies**: a list of QuotaPolicy(s). If not specified, no quota policy is enforced.
+* **payer**: specifies who pays the quota cost. Must be either cq.PAYER_CL_OWNER or cq.PAYER_RUN_TRIGGERER.
+* **include_optional**: If True, optional tryjobs consume tryjob quotas. They don't, otherwise.
+
+
+
+
 
 
 ## ACLs
@@ -3267,6 +3305,40 @@ Some commonly used presents are available as `cq.RETRY_*` constants. See
 #### Returns  {#cq.retry-config-returns}
 
 cq.retry_config struct.
+
+
+
+### cq.quota_policy {#cq.quota-policy}
+
+```python
+cq.quota_policy(
+    # Optional arguments.
+    user = None,
+    cria_group = None,
+    max_active_runs = None,
+    max_active_tryjobs = None,
+)
+```
+
+
+
+Defines a QuotaPolicy for a given user or group.
+
+Used in `policies` field of luci.user_quota_config(...) to specify
+QuotaPolicy for a given Gerrit user or CrIA group.
+
+Only either user or cria_group must be set, not both.
+
+None limit implies unlimited runs/tryjobs, whereas 0 limit implies
+0 allowed runs/tryjobs. A limit value must be within [0, 2^63 - 1].
+
+#### Arguments {#cq.quota-policy-args}
+
+* **user**: email address of a Gerrit user to configure the quota policy for. Required, unless param cria_group is set. Cannot be set along with param cria_group.
+* **cria_group**: CrIA group to configure the quota policy for. Required, unless param user is set. Cannot be set along with param user.
+* **max_active_runs**: maximum number of active runs that the user can have at any moment.
+* **max_active_tryjobs**: maximum number of active tryjobs that the user can have at any moment.
+
 
 
 
