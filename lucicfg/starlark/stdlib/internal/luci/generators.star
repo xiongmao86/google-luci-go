@@ -980,6 +980,12 @@ def _cq_config_group(cq_group, project, triggering_map):
             fail("only Gerrit repos are supported")
         group_by_gob_host.setdefault(w.__gob_host, []).append(w)
 
+    # Construct UserQuotaConfig.
+    user_quota_config = None
+    qcfg = graph.children(cq_group.key, kind = kinds.CQ_USER_QUOTA_CONFIG)
+    if qcfg:
+        user_quota_config = _cq_user_quota_config(qcfg[0])
+
     return cq_pb.ConfigGroup(
         name = cq_group.key.id,
         gerrit = [
@@ -1005,6 +1011,7 @@ def _cq_config_group(cq_group, project, triggering_map):
             _cq_run_mode(m)
             for m in cq_group.props.additional_modes
         ] if cq_group.props.additional_modes else None,
+        user_quota_config = user_quota_config,
     )
 
 def _cq_retry_config(retry_config):
@@ -1148,6 +1155,35 @@ def _cq_visibility(val):
     if val == None:
         return cq_pb.COMMENT_LEVEL_UNSET
     return val
+
+def _cq_quota_policy(val):
+    """cq.quota_policy(...) => cq_pb.QuotaPolicy."""
+    return cq_pb.QuotaPolicy(
+        cria_group = val.cria_group,
+        max_active_runs = val.max_active_runs,
+        max_active_tryjobs = val.max_active_tryjobs,
+        user = val.user,
+    )
+
+def _cq_user_quota_payer(val):
+    """String|None => cq_pb.UserQuotaConfig_Payer."""
+    if val in [None, cq.PAYER_CL_OWNER]:
+        return cq_pb.UserQuotaConfig.PAYER_CL_OWNER
+    if val == cq.PAYER_RUN_TRIGGERER:
+        return cq_pb.UserQuotaConfig.PAYER_RUN_TRIGGERER
+    fail("invalid value %r for UserQuotaConfig_Payer" % val)
+
+def _cq_user_quota_config(qcfg):
+    """cq_user_quota_config(...) => cq_pb.UserQuotaConfig.
+
+    Args:
+      qcfg: luci.cq_user_quota_config node.
+    """
+    return cq_pb.UserQuotaConfig(
+        policies = [_cq_quota_policy(p) for p in qcfg.props.policies],
+        payer = _cq_user_quota_payer(qcfg.props.payer),
+        include_optional = qcfg.props.include_optional,
+    )
 
 ################################################################################
 ## notify.cfg.

@@ -2281,6 +2281,7 @@ luci.cq_group(
     cancel_stale_tryjobs = None,
     verifiers = None,
     additional_modes = None,
+    user_quota_config = None,
 )
 ```
 
@@ -2307,6 +2308,7 @@ See https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cv/#l
 * **cancel_stale_tryjobs**: unused anymore, but kept for backward compatibility.
 * **verifiers**: a list of [luci.cq_tryjob_verifier(...)](#luci.cq-tryjob-verifier) specifying what checks to run on a pending CL. See [luci.cq_tryjob_verifier(...)](#luci.cq-tryjob-verifier) for all details. As a shortcut, each entry can also either be a dict or a string. A dict is an alias for `luci.cq_tryjob_verifier(**entry)` and a string is an alias for `luci.cq_tryjob_verifier(builder = entry)`.
 * **additional_modes**: either a single [cq.run_mode(...)](#cq.run-mode) or a list of [cq.run_mode(...)](#cq.run-mode) defining additional run modes supported by this CQ group apart from standard DRY_RUN and FULL_RUN. If specified, CQ will create the Run with the first mode for which triggering conditions are fulfilled. If there is no such mode, CQ will fallback to standard DRY_RUN or FULL_RUN.
+* **user_quota_config**: cq.user_quota_config(...), which configures QuotaPolicy(s) for Gerrit users. If there is no QuotaPolicy for a given Gerrit user, no quota policy is enforced.
 
 
 
@@ -2542,6 +2544,42 @@ break CQ. This can be done by asking lucicfg to track only Tricium config:
 * **equivalent_builder_percentage**: a percentage expressing probability of the CQ triggering `equivalent_builder` instead of `builder`. A choice itself is made deterministically based on CL alone, hereby all CQ attempts on all patchsets of a given CL will trigger the same builder, assuming CQ config doesn't change in the mean time. Note that if `equivalent_builder_whitelist` is also specified, the choice over which of the two builders to trigger will be made only for CLs owned by the accounts in the whitelisted group. Defaults to 0, meaning the equivalent builder is never triggered by the CQ, but an existing build can be re-used.
 * **equivalent_builder_whitelist**: a group name with accounts to enable the equivalent builder substitution for. If set, only CLs that are owned by someone from this group have a chance to be verified by the equivalent builder. All other CLs are verified via the main builder.
 * **mode_allowlist**: a list of modes that CQ will trigger this verifier for. CQ supports `cq.MODE_DRY_RUN` and `cq.MODE_FULL_RUN` out of the box. Additional Run modes can be defined via `luci.cq_group(additional_modes=...)`.
+
+
+
+
+### luci.cq_user_quota_config {#luci.cq-user-quota-config}
+
+```python
+luci.cq_user_quota_config(
+    # Optional arguments.
+    cq_group = None,
+    policies = None,
+    payer = None,
+    include_optional = None,
+)
+```
+
+
+
+Defines UserQuotaConfig.
+
+iUserQuotaConfig can be given to a ConfigGroup to configure per-user
+QuotaPolicy(s) in the group.
+
+A QuotaPolicy can be configured for a Gerrit user or CrIA group. If there
+are more than one policies for a given user, the user dedicated QuotaPolicy
+is always chosen first, and then, the first matching group, otherwise.
+
+If there is no QuotaPolicy for a given user, no quota policy will be
+enforced.
+
+#### Arguments {#luci.cq-user-quota-config-args}
+
+* **cq_group**: a CQ group to apply the quota config to. Can be omitted if `cq_user_quota_config` is used inline inside a [luci.cq_group(...)](#luci.cq-group) declaration.
+* **policies**: a list of QuotaPolicy(s). If not specified, no quota policy is enforced.
+* **payer**: specifies who pays the quota cost. Must be either cq.PAYER_CL_OWNER or cq.PAYER_RUN_TRIGGERER.
+* **include_optional**: If True, optional tryjobs consume tryjob quotas. They don't, otherwise.
 
 
 
