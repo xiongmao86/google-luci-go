@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a65c504_9b999437",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-22T21:00:02Z",
+      "side": 1,
+      "message": "nit: either document that it must not be called concurrently, or use a mutex inside",
+      "range": {
+        "startLine": 357,
+        "startChar": 66,
+        "endLine": 357,
+        "endChar": 82
+      },
+      "revId": "08f84e862ac3575abd430f8c2a014e4416178cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55084a7_c2282e09",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-22T21:00:02Z",
+      "side": 1,
+      "message": "it would be simpler to just install it into the root server context:\n\n```\nsrv.Context \u003d info.SetImageVersion(srv.Context, srv.Options.ImageVersion())\n```\n\nThe root context gets inherited by everything.\n\n(I think I\u0027ll also add some API to expose server-global information in a more systematic way later...)",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 52
+      },
+      "revId": "08f84e862ac3575abd430f8c2a014e4416178cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
