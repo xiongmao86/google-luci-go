@@ -70,6 +70,24 @@
       "parentUuid": "73d1d5e8_7382c881",
       "revId": "ab399d7740a2fdaad82b311056a6c3653e4a6cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4949b3f_54ce5661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-22T23:14:42Z",
+      "side": 1,
+      "message": "Added a bit more details. But we still only display the badge when there\u0027s an associate bug. Otherwise the badges get noisy.\nWe probably need a different design if we want to display every cluster\n\nNew demo:\nhttps://11552-9747c2a-weiweilin-weetbix-integration-dot-luci-milo.appspot.com/ui/p/chromium/builders/ci/Win10%20Tests%20x64/68521/test-results",
+      "parentUuid": "1487a142_a961ee23",
+      "revId": "ab399d7740a2fdaad82b311056a6c3653e4a6cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
