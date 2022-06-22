@@ -72,8 +72,8 @@ func TestTriage(t *testing.T) {
 		pm.cgs, err = prjcfgtest.MustExist(ctx, lProject).GetConfigGroups(ctx)
 		So(err, ShouldBeNil)
 
-		dryRun := func(t time.Time) *run.Trigger {
-			return &run.Trigger{Mode: string(run.DryRun), Time: timestamppb.New(t)}
+		dryRunInSlice := func(t time.Time) []*run.Trigger {
+			return []*run.Trigger{{Mode: string(run.DryRun), Time: timestamppb.New(t)}}
 		}
 
 		triage := func(c *prjpb.Component) (itriager.Result, error) {
@@ -113,8 +113,8 @@ func TestTriage(t *testing.T) {
 				panic(fmt.Errorf("unsupported %s", mode))
 			}
 			ci := gf.CI(clid, mods...)
-			tr := trigger.Find(ci, nil).CQVoteTrigger()
-			So(tr.GetMode(), ShouldResemble, string(mode))
+			trs := trigger.Find(ci, nil)
+			So(trs.CQVoteTrigger().GetMode(), ShouldResemble, string(mode))
 			cl := &changelist.CL{
 				ID:       common.CLID(clid),
 				EVersion: 1,
@@ -130,22 +130,27 @@ func TestTriage(t *testing.T) {
 				})
 			}
 			So(datastore.Put(ctx, cl), ShouldBeNil)
-			pclTrigger := proto.Clone(tr).(*run.Trigger)
-			pclTrigger.Email = ""
-			pclTrigger.GerritAccountId = 0
+
+			var pclTriggers run.Triggers
+			for _, t := range trs {
+				copy := proto.Clone(t).(*run.Trigger)
+				copy.Email = ""
+				copy.GerritAccountId = 0
+				pclTriggers = append(pclTriggers, copy)
+			}
 			return cl, &prjpb.PCL{
 				Clid:               int64(clid),
 				Eversion:           1,
 				Status:             prjpb.PCL_OK,
 				ConfigGroupIndexes: []int32{grpIndex},
-				Trigger:            pclTrigger,
+				Triggers:           pclTriggers,
 				Deps:               cl.Snapshot.GetDeps(),
 			}
 		}
 
 		Convey("Noops", func() {
 			pm.pb.Pcls = []*prjpb.PCL{
-				{Clid: 33, ConfigGroupIndexes: []int32{singIdx}, Trigger: dryRun(ct.Clock.Now())},
+				{Clid: 33, ConfigGroupIndexes: []int32{singIdx}, Triggers: dryRunInSlice(ct.Clock.Now())},
 			}
 			oldC := &prjpb.Component{
 				Clids: []int64{33},
@@ -164,7 +169,7 @@ func TestTriage(t *testing.T) {
 				{
 					Clid:               33,
 					ConfigGroupIndexes: nil, // modified below.
-					Trigger:            dryRun(ct.Clock.Now()),
+					Triggers:           dryRunInSlice(ct.Clock.Now()),
 					Errors: []*changelist.CLError{ // => must purge.
 						{Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true}},
 					},
@@ -363,7 +368,7 @@ func TestTriage(t *testing.T) {
 					rc := res.RunsToCreate[0]
 					So(rc.ConfigGroupID.Name(), ShouldResemble, "combinable")
 					So(rc.Mode, ShouldResemble, run.FullRun)
-					So(rc.CreateTime, ShouldEqual, pcl33.GetTrigger().GetTime().AsTime())
+					So(rc.CreateTime, ShouldEqual, run.Triggers(pcl33.GetTriggers()).CQVoteTrigger().GetTime().AsTime())
 					So(rc.InputCLs, ShouldHaveLength, 3)
 				})
 
@@ -423,7 +428,7 @@ func TestTriage(t *testing.T) {
 
 					Convey("even if some CLs are no longer triggered", func() {
 						// Happens during Run abort due to, say, tryjob failure.
-						pcl31.Trigger = nil
+						pcl31.Triggers = nil
 						So(res.NewValue.GetTriageRequired(), ShouldBeFalse)
 						So(res.CLsToPurge, ShouldBeEmpty)
 						So(res.RunsToCreate, ShouldBeEmpty)
@@ -431,7 +436,7 @@ func TestTriage(t *testing.T) {
 
 					Convey("even if some CLs are already submitted", func() {
 						// Happens during Run submission.
-						pcl32.Trigger = nil
+						pcl32.Triggers = nil
 						pcl32.Submitted = true
 						So(res.NewValue.GetTriageRequired(), ShouldBeFalse)
 						So(res.CLsToPurge, ShouldBeEmpty)
@@ -480,11 +485,11 @@ func TestTriage(t *testing.T) {
 
 					Convey("multi-CL Run is being submitted", func() {
 						pcl31.Submitted = true
-						pcl31.Trigger = nil
+						pcl31.Triggers = nil
 						mustWaitForRM()
 					})
 					Convey("multi-CL Run is being canceled", func() {
-						pcl31.Trigger = nil
+						pcl31.Triggers = nil
 						mustWaitForRM()
 					})
 					Convey("multi-CL Run is no longer in the same ConfigGroup", func() {
@@ -494,7 +499,7 @@ func TestTriage(t *testing.T) {
 					Convey("multi-CL Run is no longer in the same LUCI project", func() {
 						pcl31.Status = prjpb.PCL_UNWATCHED
 						pcl31.ConfigGroupIndexes = nil
-						pcl31.Trigger = nil
+						pcl31.Triggers = nil
 						mustWaitForRM()
 					})
 				})
