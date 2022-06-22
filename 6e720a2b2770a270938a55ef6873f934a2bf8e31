@@ -155,6 +155,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9f6027_f327b4bd",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-22T01:21:58Z",
+      "side": 1,
+      "message": "SGTM. Done.",
+      "parentUuid": "a5fa5446_0e50fcf9",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f079255e_475442a2",
@@ -186,6 +210,24 @@
       "side": 1,
       "message": "Done. Added a new helper function for Triggers called .MostRecent(), that way I can chain it with the .FilterByModes() and find the most recent trigger by cq votes",
       "parentUuid": "f079255e_475442a2",
+      "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8da31775_9fef5ff7",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-22T01:21:58Z",
+      "side": 1,
+      "message": "Nevermind. Now we have the assumption that there\u0027ll only be one CQVoteTrigger so won\u0027t need those methods.",
+      "parentUuid": "a28b6065_92cbd72b",
       "revId": "6e720a2b2770a270938a55ef6873f934a2bf8e31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
