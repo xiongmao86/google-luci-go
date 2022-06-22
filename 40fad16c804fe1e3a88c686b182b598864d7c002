@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd764bee_212b2a5c",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-22T03:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68e786ba_498f0ef0",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "40fad16c804fe1e3a88c686b182b598864d7c002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c710e558_c1f2cc2d",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00835e85_d9f7a066",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-22T03:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c710e558_c1f2cc2d",
+      "range": {
+        "startLine": 296,
+        "startChar": 21,
+        "endLine": 296,
+        "endChar": 22
+      },
+      "revId": "40fad16c804fe1e3a88c686b182b598864d7c002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd7178a2_b27a5615",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-21T22:16:48Z",
       "side": 1,
       "message": "ctx\n\n(\u0027c\u0027 is non-transactional context here)",
+      "range": {
+        "startLine": 299,
+        "startChar": 37,
+        "endLine": 299,
+        "endChar": 38
+      },
+      "revId": "40fad16c804fe1e3a88c686b182b598864d7c002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f34bd1_3a0a0310",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-22T03:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd7178a2_b27a5615",
       "range": {
         "startLine": 299,
         "startChar": 37,
