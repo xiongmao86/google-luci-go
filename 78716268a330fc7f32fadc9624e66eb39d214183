@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d8bed4_71551c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T20:03:36Z",
+      "side": 1,
+      "message": "Roberto, I\u0027ve updated the CL based on your comment and PTAL.",
+      "revId": "78716268a330fc7f32fadc9624e66eb39d214183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
