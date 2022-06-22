@@ -96,6 +96,21 @@ luci.cq_group(
     watch = cq.refset(REPO_URL),
 )
 
+luci.cq_user_quota_config(
+    cq_group = "Main CQ",
+    policies = [
+        cq.quota_policy(
+            user = "ddoman@chromium.org",
+            max_active_runs = 30,
+        ),
+        cq.quota_policy(
+            cria_group = "troopers",
+            max_active_runs = 10,
+            max_active_tryjobs = 20,
+        ),
+    ],
+)
+
 # The gitiles poller: a source of commits that trigger CI builders.
 luci.gitiles_poller(
     name = "my-awesome-project-poller",
