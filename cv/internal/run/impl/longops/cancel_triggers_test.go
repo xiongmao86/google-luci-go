@@ -146,7 +146,7 @@ func TestCancelTriggers(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(host, ShouldEqual, gHost)
 			changeInfo := ct.GFake.GetChange(gHost, int(changeID)).Info
-			So(trigger.Find(changeInfo, cfg.GetConfigGroups()[0]), ShouldBeNil)
+			So(trigger.Find(changeInfo, cfg.GetConfigGroups()[0]).Empty(), ShouldBeTrue)
 		}
 
 		testHappyPath := func(prefix string, clCount, concurrency int) {

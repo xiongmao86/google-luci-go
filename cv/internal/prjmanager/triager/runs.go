@@ -336,7 +336,7 @@ func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.Co
 		// Restore email, which Project Manager doesn't track inside PCLs.
 		tr := trigger.Find(cl.Snapshot.GetGerrit().GetInfo(), cg.Content).CQVoteTrigger()
 
-		pclTrigger := run.Triggers(pcl.GetTriggers()).CQVoteTrigger()
+		pclTrigger := run.MakeTriggers(pcl.GetTriggers()).CQVoteTrigger()
 		if tr.GetMode() != pclTrigger.GetMode() {
 			panic(fmt.Errorf("inconsistent Trigger in PM (%s) vs freshly extracted (%s)", pclTrigger, tr))
 		}
@@ -348,7 +348,7 @@ func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.Co
 			Snapshot:         cl.Snapshot,
 		}
 	}
-	cqTrigger := run.Triggers(combo.latestTriggered.pcl.GetTriggers()).CQVoteTrigger()
+	cqTrigger := run.MakeTriggers(combo.latestTriggered.pcl.GetTriggers()).CQVoteTrigger()
 	return &runcreator.Creator{
 		ConfigGroupID:            cg.ID,
 		LUCIProject:              cg.ProjectString(),
@@ -405,7 +405,7 @@ func (c combo) String() string {
 		sb.WriteRune(']')
 	}
 	if c.latestTriggered != nil {
-		t := run.Triggers(c.latestTriggered.pcl.GetTriggers()).CQVoteTrigger()
+		t := run.MakeTriggers(c.latestTriggered.pcl.GetTriggers()).CQVoteTrigger()
 		fmt.Fprintf(&sb, " latestTriggered=%d at %s", c.latestTriggered.pcl.GetClid(), t.GetTime().AsTime())
 	}
 	sb.WriteRune(')')
@@ -428,7 +428,7 @@ func (c *combo) add(info *clInfo) {
 		c.withNotYetLoadedDeps = info
 	}
 
-	if pb := run.Triggers(info.pcl.GetTriggers()).CQVoteTrigger().GetTime(); pb != nil {
+	if pb := run.MakeTriggers(info.pcl.GetTriggers()).CQVoteTrigger().GetTime(); pb != nil {
 		t := pb.AsTime()
 		if c.maxTriggeredTime.IsZero() || t.After(c.maxTriggeredTime) {
 			c.maxTriggeredTime = t

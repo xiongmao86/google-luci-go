@@ -72,7 +72,7 @@ func TestTriage(t *testing.T) {
 		pm.cgs, err = prjcfgtest.MustExist(ctx, lProject).GetConfigGroups(ctx)
 		So(err, ShouldBeNil)
 
-		dryRunInSlice := func(t time.Time) []*run.Trigger {
+		dryRun := func(t time.Time) []*run.Trigger {
 			return []*run.Trigger{{Mode: string(run.DryRun), Time: timestamppb.New(t)}}
 		}
 
@@ -132,25 +132,25 @@ func TestTriage(t *testing.T) {
 			So(datastore.Put(ctx, cl), ShouldBeNil)
 
 			var pclTriggers run.Triggers
-			for _, t := range trs {
+			for _, t := range trs.All() {
 				copy := proto.Clone(t).(*run.Trigger)
 				copy.Email = ""
 				copy.GerritAccountId = 0
-				pclTriggers = append(pclTriggers, copy)
+				pclTriggers.Add(copy)
 			}
 			return cl, &prjpb.PCL{
 				Clid:               int64(clid),
 				Eversion:           1,
 				Status:             prjpb.PCL_OK,
 				ConfigGroupIndexes: []int32{grpIndex},
-				Triggers:           pclTriggers,
+				Triggers:           pclTriggers.All(),
 				Deps:               cl.Snapshot.GetDeps(),
 			}
 		}
 
 		Convey("Noops", func() {
 			pm.pb.Pcls = []*prjpb.PCL{
-				{Clid: 33, ConfigGroupIndexes: []int32{singIdx}, Triggers: dryRunInSlice(ct.Clock.Now())},
+				{Clid: 33, ConfigGroupIndexes: []int32{singIdx}, Triggers: dryRun(ct.Clock.Now())},
 			}
 			oldC := &prjpb.Component{
 				Clids: []int64{33},
@@ -169,7 +169,7 @@ func TestTriage(t *testing.T) {
 				{
 					Clid:               33,
 					ConfigGroupIndexes: nil, // modified below.
-					Triggers:           dryRunInSlice(ct.Clock.Now()),
+					Triggers:           dryRun(ct.Clock.Now()),
 					Errors: []*changelist.CLError{ // => must purge.
 						{Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true}},
 					},
@@ -368,7 +368,7 @@ func TestTriage(t *testing.T) {
 					rc := res.RunsToCreate[0]
 					So(rc.ConfigGroupID.Name(), ShouldResemble, "combinable")
 					So(rc.Mode, ShouldResemble, run.FullRun)
-					So(rc.CreateTime, ShouldEqual, run.Triggers(pcl33.GetTriggers()).CQVoteTrigger().GetTime().AsTime())
+					So(rc.CreateTime, ShouldEqual, run.MakeTriggers(pcl33.GetTriggers()).CQVoteTrigger().GetTime().AsTime())
 					So(rc.InputCLs, ShouldHaveLength, 3)
 				})
 

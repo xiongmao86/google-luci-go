@@ -277,7 +277,7 @@ func (s *State) makePCL(ctx context.Context, cl *changelist.CL) *prjpb.PCL {
 
 	// Check for "Commit: false" footer after setting Trigger, because this should
 	// only have an effect in the case of an attempted full run.
-	if hasCommitFalseFlag(cl.Snapshot.GetMetadata()) && run.Triggers(pcl.GetTriggers()).CQVoteTrigger().GetMode() == string(run.FullRun) {
+	if hasCommitFalseFlag(cl.Snapshot.GetMetadata()) && run.MakeTriggers(pcl.GetTriggers()).CQVoteTrigger().GetMode() == string(run.FullRun) {
 		pcl.Errors = append(pcl.Errors, &changelist.CLError{
 			Kind: &changelist.CLError_CommitBlocked{CommitBlocked: true},
 		})
@@ -349,9 +349,6 @@ func (s *State) setTriggers(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
 		cg = &cfgpb.ConfigGroup{}
 	}
 	ts := trigger.Find(ci, cg)
-	if ts.Len() == 0 {
-		return
-	}
 	t := ts.CQVoteTrigger()
 
 	switch mode := run.Mode(t.GetMode()); mode {
@@ -362,10 +359,13 @@ func (s *State) setTriggers(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
 		})
 		return
 	}
-	// Project Manager doesn't care about email or Gerrit account.
-	t.Email = ""
-	t.GerritAccountId = 0
-	pcl.Triggers = ts
+	if t != nil {
+		// Project Manager doesn't care about email or Gerrit account for
+		// triggers based on a vote on the `Commit-Queue` label.
+		t.Email = ""
+		t.GerritAccountId = 0
+	}
+	pcl.Triggers = ts.All()
 }
 
 // loadCLsForPCLs loads CLs from Datastore corresponding to PCLs.

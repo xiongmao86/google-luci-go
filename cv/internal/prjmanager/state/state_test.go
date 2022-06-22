@@ -1121,7 +1121,7 @@ func defaultPCL(cl *changelist.CL) *prjpb.PCL {
 	}
 	ci := cl.Snapshot.GetGerrit().GetInfo()
 	if ci != nil {
-		p.Triggers = trigger.Find(ci, &cfgpb.ConfigGroup{})
+		p.Triggers = trigger.Find(ci, &cfgpb.ConfigGroup{}).All()
 		for _, t := range p.Triggers {
 			t.Email = ""
 			t.GerritAccountId = 0

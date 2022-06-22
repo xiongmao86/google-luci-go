@@ -242,7 +242,7 @@ func TestOnCLsUpdated(t *testing.T) {
 		})
 		Convey("Cancels Run on removed trigger", func() {
 			newCI1 := gf.CI(gChange1, gf.PS(gPatchSet1), gf.CQ(0, triggerTime.Add(1*time.Minute), gf.U("foo")))
-			So(trigger.Find(newCI1, cfg.GetConfigGroups()[0]), ShouldBeNil)
+			So(trigger.Find(newCI1, cfg.GetConfigGroups()[0]).Empty(), ShouldBeTrue)
 			updateCL(1, newCI1, aplConfigOK, accessOK)
 			runAndVerifyCancelled("the FULL_RUN trigger on https://x-review.example.com/c/1 has been removed")
 		})

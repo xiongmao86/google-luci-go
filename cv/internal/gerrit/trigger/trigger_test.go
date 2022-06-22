@@ -66,18 +66,18 @@ func TestTrigger(t *testing.T) {
 
 		Convey("Abandoned CL", func() {
 			ci.Status = gerritpb.ChangeStatus_ABANDONED
-			So(Find(ci, cg), ShouldBeNil)
+			So(Find(ci, cg).Empty(), ShouldBeTrue)
 		})
 		Convey("Merged CL", func() {
 			ci.Status = gerritpb.ChangeStatus_MERGED
-			So(Find(ci, cg), ShouldBeNil)
+			So(Find(ci, cg).Empty(), ShouldBeTrue)
 		})
 		Convey("No votes", func() {
-			So(Find(ci, cg), ShouldBeNil)
+			So(Find(ci, cg).Empty(), ShouldBeTrue)
 		})
 		Convey("No Commit-Queue label info", func() {
 			ci.Labels = nil
-			So(Find(ci, cg), ShouldBeNil)
+			So(Find(ci, cg).Empty(), ShouldBeTrue)
 		})
 		Convey("Single vote", func() {
 			ci.Labels[CQLabelName].All = []*gerritpb.ApprovalInfo{{
@@ -85,7 +85,7 @@ func TestTrigger(t *testing.T) {
 				Value: dryRunVote,
 				Date:  timestamppb.New(now.Add(-15 * time.Minute)),
 			}}
-			So(Find(ci, cg), ShouldResembleProto, run.Triggers{{
+			So(Find(ci, cg).All(), ShouldResembleProto, []*run.Trigger{{
 				Time:            timestamppb.New(now.Add(-15 * time.Minute)),
 				Mode:            string(run.DryRun),
 				GerritAccountId: user1.GetAccountId(),
@@ -98,7 +98,7 @@ func TestTrigger(t *testing.T) {
 				Value: 3,
 				Date:  timestamppb.New(now.Add(-15 * time.Minute)),
 			}}
-			So(Find(ci, cg), ShouldResembleProto, run.Triggers{{
+			So(Find(ci, cg).All(), ShouldResembleProto, []*run.Trigger{{
 				Time:            timestamppb.New(now.Add(-15 * time.Minute)),
 				Mode:            string(run.FullRun),
 				GerritAccountId: user1.GetAccountId(),
@@ -118,7 +118,7 @@ func TestTrigger(t *testing.T) {
 					Date:  timestamppb.New(now.Add(-5 * time.Minute)),
 				},
 			}
-			So(Find(ci, cg), ShouldResembleProto, run.Triggers{{
+			So(Find(ci, cg).All(), ShouldResembleProto, []*run.Trigger{{
 				Time:            timestamppb.New(now.Add(-15 * time.Minute)),
 				Mode:            string(run.DryRun),
 				GerritAccountId: user1.GetAccountId(),
@@ -132,7 +132,7 @@ func TestTrigger(t *testing.T) {
 				})
 				So(err, ShouldBeNil)
 				ci.Messages = append(ci.Messages, &gerritpb.ChangeMessageInfo{Message: cancelMsg})
-				So(Find(ci, cg), ShouldResembleProto, run.Triggers{{
+				So(Find(ci, cg).All(), ShouldResembleProto, []*run.Trigger{{
 					Time:            timestamppb.New(now.Add(-5 * time.Minute)),
 					Mode:            string(run.DryRun),
 					GerritAccountId: user2.GetAccountId(),
@@ -163,7 +163,7 @@ func TestTrigger(t *testing.T) {
 					Date:  timestamppb.New(now.Add(-1 * time.Minute)),
 				},
 			}
-			So(Find(ci, cg), ShouldResembleProto, run.Triggers{{
+			So(Find(ci, cg).All(), ShouldResembleProto, []*run.Trigger{{
 				Time:            timestamppb.New(now.Add(-10 * time.Minute)),
 				Mode:            string(run.FullRun),
 				GerritAccountId: user2.GetAccountId(),
@@ -181,7 +181,7 @@ func TestTrigger(t *testing.T) {
 				Number:  3,
 				Created: timestamppb.New(now.Add(-10 * time.Minute)),
 			}
-			So(Find(ci, cg), ShouldResembleProto, run.Triggers{{
+			So(Find(ci, cg).All(), ShouldResembleProto, []*run.Trigger{{
 				Time:            timestamppb.New(now.Add(-10 * time.Minute)),
 				Mode:            string(run.FullRun),
 				GerritAccountId: user1.GetAccountId(),
@@ -213,7 +213,7 @@ func TestTrigger(t *testing.T) {
 				},
 			}}
 			Convey("Simplest possible QuickDryRun", func() {
-				So(Find(ci, cg), ShouldResembleProto, run.Triggers{{
+				So(Find(ci, cg).All(), ShouldResembleProto, []*run.Trigger{{
 					Time:            timestamppb.New(now.Add(-15 * time.Minute)),
 					Mode:            string(run.QuickDryRun),
 					GerritAccountId: user1.GetAccountId(),
@@ -250,7 +250,7 @@ func TestTrigger(t *testing.T) {
 			})
 			Convey("Custom mode", func() {
 				cg.AdditionalModes[0].Name = "CUSTOM_RUN"
-				So(Find(ci, cg), ShouldResembleProto, run.Triggers{{
+				So(Find(ci, cg).All(), ShouldResembleProto, []*run.Trigger{{
 					Time:            timestamppb.New(now.Add(-15 * time.Minute)),
 					Mode:            "CUSTOM_RUN",
 					GerritAccountId: user1.GetAccountId(),
