@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d8e5c2_64c9d01a",
+        "filename": "lucicfg/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-22T20:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8aa3dda_ffe8c574",
+      "revId": "ff08155b346e026832892e6133384615b941e468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "632ae2a2_205031ee",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-22T18:59:35Z",
       "side": 1,
       "message": "start",
+      "range": {
+        "startLine": 302,
+        "startChar": 65,
+        "endLine": 302,
+        "endChar": 69
+      },
+      "revId": "ff08155b346e026832892e6133384615b941e468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0abf25b6_87b5b97d",
+        "filename": "starlark/interpreter/interpreter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-22T20:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "632ae2a2_205031ee",
       "range": {
         "startLine": 302,
         "startChar": 65,
