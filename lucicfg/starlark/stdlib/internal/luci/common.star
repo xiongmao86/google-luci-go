@@ -162,6 +162,7 @@ kinds = struct(
     NOTIFY = "luci.notify",
     NOTIFIABLE = "luci.notifiable",  # either luci.notifier or luci.tree_closer
     NOTIFIER_TEMPLATE = "luci.notifier_template",
+    SHADOW = "luci.shadow",
 
     # Internal nodes (declared internally as dependency of other nodes).
     BUILDER_REF = "luci.builder_ref",
