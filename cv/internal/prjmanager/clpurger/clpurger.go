@@ -119,7 +119,7 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 		return nil
 	}
 
-	msg, err := usertext.SFormatCLErrors(ctx, task.GetReasons(), cl, run.Mode(task.GetTrigger().GetMode()))
+	msg, err := usertext.SFormatCLErrors(ctx, task.GetReasons(), cl, run.Mode(run.Triggers(task.GetTriggers()).CQVoteTrigger().GetMode()))
 	if err != nil {
 		return errors.Annotate(err, "CL %d of project %q", cl.ID, task.GetLuciProject()).Err()
 	}
@@ -133,7 +133,7 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 		AddToAttentionSet: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
 		AttentionReason:   "CV can't start a new Run as requested",
 		Requester:         "prjmanager/clpurger",
-		Trigger:           task.GetTrigger(),
+		Trigger:           run.Triggers(task.GetTriggers()).CQVoteTrigger(),
 		Message:           msg,
 		RunCLExternalIDs:  nil, // there is no Run.
 		ConfigGroups:      configGroups,
@@ -175,18 +175,25 @@ func needsPurging(ctx context.Context, cl *changelist.CL, task *prjpb.PurgeCLTas
 	// votes). But do a best effort check that Trigger's timestamp is still the
 	// same to the best of CV's knowledge. Note that this ignores potentially
 	// configured additional modes such as run.QuickDryRun.
-	switch t := trigger.Find(ci, &cfgpb.ConfigGroup{}).CQVoteTrigger(); {
-	case t == nil:
-		logging.Debugf(ctx, "CL is no longer triggered")
+	clTriggerTimes := trigger.Find(ci, &cfgpb.ConfigGroup{}).SortedTimestamps()
+	taskTriggers := run.Triggers(task.GetTriggers()).SortedTimestamps()
+	// Check that the task triggers still reflect the cl's triggers.
+	// if the storted timestamps of the CL triggers does not equal the sorted timestamps of the task's triggers:
+	// something has changed, don't purge.
+	if len(clTriggerTimes) != len(taskTriggers) {
+		logging.Debugf(ctx, "The CL and the Purging task have differing numbers of triggers: %d vs %d", len(clTriggerTimes), len(taskTriggers))
 		return false
-	case !proto.Equal(t.GetTime(), task.GetTrigger().GetTime()):
-		logging.Debugf(
-			ctx,
-			"CL has different trigger time \n%s\n, but expected\n %s",
-			t.GetTime().AsTime(),
-			task.GetTrigger().GetTime().AsTime(),
-		)
-		return false
+	}
+	for i := range clTriggerTimes {
+		if clTriggerTimes[i] != taskTriggers[i] {
+			logging.Debugf(
+				ctx,
+				"CL has different trigger time \n%s\n, but expected\n %s",
+				clTriggerTimes[i],
+				taskTriggers[i],
+			)
+			return false
+		}
 	}
 	return true
 }
