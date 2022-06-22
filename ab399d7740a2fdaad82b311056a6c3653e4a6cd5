@@ -16,6 +16,24 @@
       "message": "Demo (login required): https://11545-a6dbc65-weiweilin-weetbix-integration-dot-luci-milo.appspot.com/ui/p/chromium/builders/ci/Win10%20Tests%20x64/68521/test-results\n",
       "revId": "ab399d7740a2fdaad82b311056a6c3653e4a6cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4639ca62_611cbb96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-22T01:35:14Z",
+      "side": 1,
+      "message": "I get this error after trying to login:\n\n\"Error: Not Found\nThe requested URL /ui/auth-callback/auth-channel-0.8202820305608467 was not found on this server.\"\n\ncan you just post a screenshot instead?",
+      "parentUuid": "583ff5f5_e5c46246",
+      "revId": "ab399d7740a2fdaad82b311056a6c3653e4a6cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
