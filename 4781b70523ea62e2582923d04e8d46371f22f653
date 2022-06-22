@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe578658_df13c469",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T22:13:47Z",
+      "side": 1,
+      "message": "As discussed, PurgeCL may need to be significantly changed. I\u0027d keep the Trigger in PurgeCLTask singular for now so that this CL can be landed independently. So here, we can probably change it to `t.Trigger \u003d run.Triggers(pcl.GetTriggers()).CQVoteTrigger()` so that it remains backwards compatible",
+      "revId": "4781b70523ea62e2582923d04e8d46371f22f653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1c4ac2_52c10cd7",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T22:13:47Z",
+      "side": 1,
+      "message": "Should this be changed to a for loop that validates the mode and wipe out account info.",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 22
+      },
+      "revId": "4781b70523ea62e2582923d04e8d46371f22f653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ecef55e_f0b2d1db",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T22:13:47Z",
+      "side": 1,
+      "message": "I thought there\u0027s comment on renaming it to `lastTriggeredByCQVote`? Is it in a downstream CL? If so, please rename it here.",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 33
+      },
+      "revId": "4781b70523ea62e2582923d04e8d46371f22f653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fea5e0_cab42f8c",
+        "filename": "cv/internal/prjmanager/triager/deps_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T22:13:47Z",
+      "side": 1,
+      "message": "`run.Triggers(pcl33.Triggers).CQVoteTrigger().Mode`. Ditto for all index access below. This should make your future refactor a lot easier.",
+      "range": {
+        "startLine": 235,
+        "startChar": 4,
+        "endLine": 235,
+        "endChar": 26
+      },
+      "revId": "4781b70523ea62e2582923d04e8d46371f22f653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a1ddb3_f0d515b2",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T22:13:47Z",
+      "side": 1,
+      "message": "rename to latestTriggeredByCQVote",
+      "range": {
+        "startLine": 407,
+        "startChar": 6,
+        "endLine": 407,
+        "endChar": 21
+      },
+      "revId": "4781b70523ea62e2582923d04e8d46371f22f653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87064853_55c6a55e",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T22:13:47Z",
+      "side": 1,
+      "message": "I don\u0027t see it is used anywhere",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 1
+      },
+      "revId": "4781b70523ea62e2582923d04e8d46371f22f653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
