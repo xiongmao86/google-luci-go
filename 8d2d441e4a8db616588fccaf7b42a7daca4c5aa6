@@ -1,6 +1,183 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e491250_2112cf7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T23:24:07Z",
+      "side": 1,
+      "message": "Now that I read everything. I feel like maybe we should just create the `Triggers` proto message and also change the trigger in PCL. The reason is that the field name `triggers` has already been taken in https://crrev.com/c/3674716 and the struct name is also taken in the run package. Therefore, we need to invent something completely new next time we migrate. Also, we create some workaround in this CL like `MakeTriggers` and `All()` to convert from struct to proto back and forth and a lot of the tests rely on that where in a ideal world should just be `ShouldResembleProto`. Therefore, I think it\u0027s actually cleaner and more reasonable to change to proto message now rather than sometime in the future. WDYT?",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1200aeb2_7fa2c94e",
+        "filename": "cv/internal/cvtesting/benchmarks/cl_1k_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T23:24:07Z",
+      "side": 1,
+      "message": "nit: please cache the result. For example\n```\npcl :\u003d  \u0026prjpb.PCL{\n\t\tClid:               int64(cl.ID),\n\t\tEversion:           cl.EVersion,\n\t\tStatus:             prjpb.PCL_OK,\n\t\tSubmitted:          false,\n\t\tConfigGroupIndexes: []int32{0},\n\t\tDeps:               deps,\n\t\tTriggers:           trigger.Find(cl.Snapshot.GetGerrit().GetInfo(), \u0026cfgpb.ConfigGroup{}).All(),\n\t}\nfor _, tr :\u003d pcl.GetTriggers{\n\t\ttrEmail \u003d tr.Email+\"\"\n}",
+      "range": {
+        "startLine": 132,
+        "startChar": 20,
+        "endLine": 132,
+        "endChar": 29
+      },
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4804e3f0_63de27b3",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T23:24:07Z",
+      "side": 1,
+      "message": "nit: I would ensure the code to `return nil` if no single trigger found.",
+      "range": {
+        "startLine": 66,
+        "startChar": 58,
+        "endLine": 66,
+        "endChar": 71
+      },
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc86624_6d771ceb",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T23:24:07Z",
+      "side": 1,
+      "message": "Let\u0027s not changing anything on purger for now. let it work on a single trigger and assume the trigger is cqvote trigger.",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d79443_0932c9ae",
+        "filename": "cv/internal/prjmanager/prjpb/storage.pb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T23:24:07Z",
+      "side": 1,
+      "message": "please revert",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a330255e_9b1b799a",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T23:24:07Z",
+      "side": 1,
+      "message": "does new patchset upload run care about that?",
+      "range": {
+        "startLine": 364,
+        "startChar": 14,
+        "endLine": 364,
+        "endChar": 58
+      },
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fef91d5_291ab62f",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T23:24:07Z",
+      "side": 1,
+      "message": "Please update the doc",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b148c9_a8996e36",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T23:24:07Z",
+      "side": 1,
+      "message": "Should we make them exported so that caller can directly access and/or mutate triggers? Therefore, you don\u0027t really need method like `CQVoteTrigger` or `Add`.",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f9131b_7bf791c8",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T23:24:07Z",
+      "side": 1,
+      "message": "`return ts \u003d\u003d nil || (ts.cqVoteTrigger \u003d\u003d nil \u0026\u0026 ts.newPatchsetTrigger \u003d\u003d nil)`",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "454c2590_1eaf78e4",
@@ -37,6 +214,23 @@
         "endLine": 85,
         "endChar": 2
       },
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55a494e_114a893c",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-22T23:24:07Z",
+      "side": 1,
+      "message": "If we change Triggers to a struct, I think HasTriggerChanged should do a trigger to trigger comparison because the caller knows exactly what are the 2 triggers to compare. Therefore, I would just revert back to the old code where trigger is 1-to-1 compared.",
       "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
