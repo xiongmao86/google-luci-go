@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "454c2590_1eaf78e4",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-22T21:05:43Z",
+      "side": 1,
+      "message": "It says \"first trigger in the collection\" but as it is, there can be a maximum of one in the collection, so optionally just something like \"... returns the trigger in the collection that is caused by a vote on the `Commit-Queue` label, or nil if there is none.",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c53052_b92bd027",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-22T21:05:43Z",
+      "side": 1,
+      "message": "Nit: optionally use `len` because l sort of looks like 1",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 2
+      },
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1fe84cc_d1e4133c",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-22T21:05:43Z",
+      "side": 1,
+      "message": "Extra blank line?",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

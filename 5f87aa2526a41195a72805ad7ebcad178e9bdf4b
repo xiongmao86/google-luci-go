@@ -167,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78289420_25df5332",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-22T21:05:43Z",
+      "side": 1,
+      "message": "Looks good, thanks!",
+      "parentUuid": "7a191544_9993f98c",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "5f87aa2526a41195a72805ad7ebcad178e9bdf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb6a3f6d_08ee87c8",
