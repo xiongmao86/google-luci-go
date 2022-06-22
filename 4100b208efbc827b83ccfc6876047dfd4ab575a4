@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "406b3acc_8315a32c",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-22T04:38:12Z",
+      "side": 1,
+      "message": "Done. I injected it into the context using an interceptor, not sure if that\u0027s the best way to plumb it through?",
+      "parentUuid": "928b9968_e6e6060f",
+      "range": {
+        "startLine": 104,
+        "startChar": 70,
+        "endLine": 104,
+        "endChar": 87
+      },
+      "revId": "4100b208efbc827b83ccfc6876047dfd4ab575a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1c0f4f1_9f4b6bba",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-21T22:25:53Z",
       "side": 1,
       "message": "how about renaming this to \"commitAuthEntity\" and making it add `newGroup` to `toCommit` list as well, so in the end we have only one datastore.Put call (one multi-put RPC instead of two).",
+      "range": {
+        "startLine": 510,
+        "startChar": 8,
+        "endLine": 510,
+        "endChar": 26
+      },
+      "revId": "4100b208efbc827b83ccfc6876047dfd4ab575a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07884ee7_1f366980",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-22T04:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1c0f4f1_9f4b6bba",
       "range": {
         "startLine": 510,
         "startChar": 8,
