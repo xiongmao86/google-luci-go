@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5660ca0c_398b3b78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-22T03:33:11Z",
+      "side": 1,
+      "message": "Yup, I\u0027m going to submit this CL alongside the follow-ups that implement revision bumping and change logs.",
+      "parentUuid": "77576a23_a134ee2b",
+      "revId": "c1d66ba933c3d46db36deeac5b26ce1914657c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b452af3f_cc90e5be",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-21T22:06:16Z",
       "side": 1,
       "message": "errors.New is also fine to use https://pkg.go.dev/go.chromium.org/luci/common/errors#New",
+      "range": {
+        "startLine": 215,
+        "startChar": 20,
+        "endLine": 215,
+        "endChar": 33
+      },
+      "revId": "c1d66ba933c3d46db36deeac5b26ce1914657c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bb62a9a_20d51591",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-22T03:33:11Z",
+      "side": 1,
+      "message": "I didn\u0027t want to capture the stack when creating these globals, hence use of the stdlib one.",
+      "parentUuid": "b452af3f_cc90e5be",
       "range": {
         "startLine": 215,
         "startChar": 20,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b8515b_5d561863",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-22T03:33:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f172cbf1_4e4a1ad6",
+      "range": {
+        "startLine": 261,
+        "startChar": 19,
+        "endLine": 261,
+        "endChar": 20
+      },
+      "revId": "c1d66ba933c3d46db36deeac5b26ce1914657c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "defb0f81_405a7595",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-06-21T22:06:16Z",
       "side": 1,
       "message": "this needs to handle ErrInvalidReference and return it as codes.InvalidArgument or codes.FailedPrecondition or something (but NOT Internal).\n\nI think `errors.Is(...)` should work with annotated errors, but I\u0027m not 100% sure.",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 7
+      },
+      "revId": "c1d66ba933c3d46db36deeac5b26ce1914657c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5337af4e_8a38ab76",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-22T03:33:11Z",
+      "side": 1,
+      "message": "Good catch, done.",
+      "parentUuid": "defb0f81_405a7595",
       "range": {
         "startLine": 69,
         "startChar": 1,
