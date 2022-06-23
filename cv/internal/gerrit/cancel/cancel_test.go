@@ -70,7 +70,7 @@ func TestCancel(t *testing.T) {
 		)
 		triggers := trigger.Find(ci, &cfgpb.ConfigGroup{})
 		So(triggers.Len(), ShouldEqual, 1)
-		So(triggers.CQVoteTrigger().GerritAccountId, ShouldEqual, 100)
+		So(triggers.CQVoteTrigger.GerritAccountId, ShouldEqual, 100)
 		cl := &changelist.CL{
 			ID:         99999,
 			ExternalID: changelist.MustGobID(gHost, int64(changeNum)),
@@ -117,7 +117,7 @@ func TestCancel(t *testing.T) {
 		findTrigger := func(resultCI *gerritpb.ChangeInfo) *run.Trigger {
 			for _, cg := range input.ConfigGroups {
 				if t := trigger.Find(resultCI, cg.Content); t != nil {
-					return t.CQVoteTrigger()
+					return t.CQVoteTrigger
 				}
 			}
 			return nil

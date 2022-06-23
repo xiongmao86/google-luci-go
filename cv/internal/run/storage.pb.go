@@ -1109,6 +1109,68 @@ func (x *OngoingLongOps) GetOps() map[string]*OngoingLongOps_Op {
 	return nil
 }
 
+// Triggers contains up to two triggers associated with a CL.
+type Triggers struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// CQVoteTrigger is the trigger that corresponds to a vote on the
+	// `Commit-Queue` Gerrit label.
+	CQVoteTrigger *Trigger `protobuf:"bytes,1,opt,name=c_q_vote_trigger,json=cQVoteTrigger,proto3" json:"c_q_vote_trigger,omitempty"`
+	// NewPatchsetRunTrigger is the trigger that is created automatically by
+	// uploading a new patchset.
+	//
+	// This is only populated if the CL matches a configuration that allows this.
+	NewPatchsetRunTrigger *Trigger `protobuf:"bytes,2,opt,name=new_patchset_run_trigger,json=newPatchsetRunTrigger,proto3" json:"new_patchset_run_trigger,omitempty"`
+}
+
+func (x *Triggers) Reset() {
+	*x = Triggers{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[8]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *Triggers) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Triggers) ProtoMessage() {}
+
+func (x *Triggers) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[8]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Triggers.ProtoReflect.Descriptor instead.
+func (*Triggers) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_cv_internal_run_storage_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *Triggers) GetCQVoteTrigger() *Trigger {
+	if x != nil {
+		return x.CQVoteTrigger
+	}
+	return nil
+}
+
+func (x *Triggers) GetNewPatchsetRunTrigger() *Trigger {
+	if x != nil {
+		return x.NewPatchsetRunTrigger
+	}
+	return nil
+}
+
 type LogEntry_Created struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -1120,7 +1182,7 @@ type LogEntry_Created struct {
 func (x *LogEntry_Created) Reset() {
 	*x = LogEntry_Created{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[8]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[9]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1133,7 +1195,7 @@ func (x *LogEntry_Created) String() string {
 func (*LogEntry_Created) ProtoMessage() {}
 
 func (x *LogEntry_Created) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[8]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[9]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1165,7 +1227,7 @@ type LogEntry_Started struct {
 func (x *LogEntry_Started) Reset() {
 	*x = LogEntry_Started{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[9]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[10]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1178,7 +1240,7 @@ func (x *LogEntry_Started) String() string {
 func (*LogEntry_Started) ProtoMessage() {}
 
 func (x *LogEntry_Started) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[9]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[10]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1205,7 +1267,7 @@ type LogEntry_ConfigChanged struct {
 func (x *LogEntry_ConfigChanged) Reset() {
 	*x = LogEntry_ConfigChanged{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[10]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[11]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1218,7 +1280,7 @@ func (x *LogEntry_ConfigChanged) String() string {
 func (*LogEntry_ConfigChanged) ProtoMessage() {}
 
 func (x *LogEntry_ConfigChanged) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[10]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[11]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1250,7 +1312,7 @@ type LogEntry_TryjobsRequirementUpdated struct {
 func (x *LogEntry_TryjobsRequirementUpdated) Reset() {
 	*x = LogEntry_TryjobsRequirementUpdated{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[11]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[12]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1263,7 +1325,7 @@ func (x *LogEntry_TryjobsRequirementUpdated) String() string {
 func (*LogEntry_TryjobsRequirementUpdated) ProtoMessage() {}
 
 func (x *LogEntry_TryjobsRequirementUpdated) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[11]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[12]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1293,7 +1355,7 @@ type LogEntry_Info struct {
 func (x *LogEntry_Info) Reset() {
 	*x = LogEntry_Info{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[12]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[13]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1306,7 +1368,7 @@ func (x *LogEntry_Info) String() string {
 func (*LogEntry_Info) ProtoMessage() {}
 
 func (x *LogEntry_Info) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[12]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[13]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1348,7 +1410,7 @@ type LogEntry_TryjobsUpdated struct {
 func (x *LogEntry_TryjobsUpdated) Reset() {
 	*x = LogEntry_TryjobsUpdated{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[13]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[14]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1361,7 +1423,7 @@ func (x *LogEntry_TryjobsUpdated) String() string {
 func (*LogEntry_TryjobsUpdated) ProtoMessage() {}
 
 func (x *LogEntry_TryjobsUpdated) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[13]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[14]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1395,7 +1457,7 @@ type LogEntry_TreeChecked struct {
 func (x *LogEntry_TreeChecked) Reset() {
 	*x = LogEntry_TreeChecked{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[14]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[15]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1408,7 +1470,7 @@ func (x *LogEntry_TreeChecked) String() string {
 func (*LogEntry_TreeChecked) ProtoMessage() {}
 
 func (x *LogEntry_TreeChecked) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[14]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[15]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1440,7 +1502,7 @@ type LogEntry_Waitlisted struct {
 func (x *LogEntry_Waitlisted) Reset() {
 	*x = LogEntry_Waitlisted{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[15]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[16]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1453,7 +1515,7 @@ func (x *LogEntry_Waitlisted) String() string {
 func (*LogEntry_Waitlisted) ProtoMessage() {}
 
 func (x *LogEntry_Waitlisted) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[15]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[16]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1478,7 +1540,7 @@ type LogEntry_AcquiredSubmitQueue struct {
 func (x *LogEntry_AcquiredSubmitQueue) Reset() {
 	*x = LogEntry_AcquiredSubmitQueue{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[16]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[17]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1491,7 +1553,7 @@ func (x *LogEntry_AcquiredSubmitQueue) String() string {
 func (*LogEntry_AcquiredSubmitQueue) ProtoMessage() {}
 
 func (x *LogEntry_AcquiredSubmitQueue) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[16]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[17]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1516,7 +1578,7 @@ type LogEntry_ReleasedSubmitQueue struct {
 func (x *LogEntry_ReleasedSubmitQueue) Reset() {
 	*x = LogEntry_ReleasedSubmitQueue{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[17]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[18]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1529,7 +1591,7 @@ func (x *LogEntry_ReleasedSubmitQueue) String() string {
 func (*LogEntry_ReleasedSubmitQueue) ProtoMessage() {}
 
 func (x *LogEntry_ReleasedSubmitQueue) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[17]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[18]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1559,7 +1621,7 @@ type LogEntry_CLSubmitted struct {
 func (x *LogEntry_CLSubmitted) Reset() {
 	*x = LogEntry_CLSubmitted{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[18]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[19]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1572,7 +1634,7 @@ func (x *LogEntry_CLSubmitted) String() string {
 func (*LogEntry_CLSubmitted) ProtoMessage() {}
 
 func (x *LogEntry_CLSubmitted) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[18]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[19]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1613,7 +1675,7 @@ type LogEntry_SubmissionFailure struct {
 func (x *LogEntry_SubmissionFailure) Reset() {
 	*x = LogEntry_SubmissionFailure{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[19]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[20]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1626,7 +1688,7 @@ func (x *LogEntry_SubmissionFailure) String() string {
 func (*LogEntry_SubmissionFailure) ProtoMessage() {}
 
 func (x *LogEntry_SubmissionFailure) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[19]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[20]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1658,7 +1720,7 @@ type LogEntry_RunEnded struct {
 func (x *LogEntry_RunEnded) Reset() {
 	*x = LogEntry_RunEnded{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[20]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[21]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1671,7 +1733,7 @@ func (x *LogEntry_RunEnded) String() string {
 func (*LogEntry_RunEnded) ProtoMessage() {}
 
 func (x *LogEntry_RunEnded) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[20]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[21]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1709,7 +1771,7 @@ type OngoingLongOps_Op struct {
 func (x *OngoingLongOps_Op) Reset() {
 	*x = OngoingLongOps_Op{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[21]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[22]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1722,7 +1784,7 @@ func (x *OngoingLongOps_Op) String() string {
 func (*OngoingLongOps_Op) ProtoMessage() {}
 
 func (x *OngoingLongOps_Op) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[21]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[22]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1819,7 +1881,7 @@ type OngoingLongOps_Op_TriggersCancellation struct {
 func (x *OngoingLongOps_Op_TriggersCancellation) Reset() {
 	*x = OngoingLongOps_Op_TriggersCancellation{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[23]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[24]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1832,7 +1894,7 @@ func (x *OngoingLongOps_Op_TriggersCancellation) String() string {
 func (*OngoingLongOps_Op_TriggersCancellation) ProtoMessage() {}
 
 func (x *OngoingLongOps_Op_TriggersCancellation) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[23]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[24]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1883,7 +1945,7 @@ type OngoingLongOps_Op_TriggersCancellation_Request struct {
 func (x *OngoingLongOps_Op_TriggersCancellation_Request) Reset() {
 	*x = OngoingLongOps_Op_TriggersCancellation_Request{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[24]
+		mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[25]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1896,7 +1958,7 @@ func (x *OngoingLongOps_Op_TriggersCancellation_Request) String() string {
 func (*OngoingLongOps_Op_TriggersCancellation_Request) ProtoMessage() {}
 
 func (x *OngoingLongOps_Op_TriggersCancellation_Request) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[24]
+	mi := &file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[25]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2235,20 +2297,30 @@ var file_go_chromium_org_luci_cv_internal_run_storage_proto_rawDesc = []byte{
 	0x0b, 0x32, 0x22, 0x2e, 0x63, 0x76, 0x2e, 0x69, 0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c, 0x2e,
 	0x72, 0x75, 0x6e, 0x2e, 0x4f, 0x6e, 0x67, 0x6f, 0x69, 0x6e, 0x67, 0x4c, 0x6f, 0x6e, 0x67, 0x4f,
 	0x70, 0x73, 0x2e, 0x4f, 0x70, 0x52, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a, 0x02, 0x38, 0x01,
-	0x2a, 0xa0, 0x01, 0x0a, 0x06, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x12, 0x16, 0x0a, 0x12, 0x53,
-	0x54, 0x41, 0x54, 0x55, 0x53, 0x5f, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45,
-	0x44, 0x10, 0x00, 0x12, 0x0b, 0x0a, 0x07, 0x50, 0x45, 0x4e, 0x44, 0x49, 0x4e, 0x47, 0x10, 0x01,
-	0x12, 0x0b, 0x0a, 0x07, 0x52, 0x55, 0x4e, 0x4e, 0x49, 0x4e, 0x47, 0x10, 0x02, 0x12, 0x1a, 0x0a,
-	0x16, 0x57, 0x41, 0x49, 0x54, 0x49, 0x4e, 0x47, 0x5f, 0x46, 0x4f, 0x52, 0x5f, 0x53, 0x55, 0x42,
-	0x4d, 0x49, 0x53, 0x53, 0x49, 0x4f, 0x4e, 0x10, 0x04, 0x12, 0x0e, 0x0a, 0x0a, 0x53, 0x55, 0x42,
-	0x4d, 0x49, 0x54, 0x54, 0x49, 0x4e, 0x47, 0x10, 0x05, 0x12, 0x0e, 0x0a, 0x0a, 0x45, 0x4e, 0x44,
-	0x45, 0x44, 0x5f, 0x4d, 0x41, 0x53, 0x4b, 0x10, 0x40, 0x12, 0x0d, 0x0a, 0x09, 0x53, 0x55, 0x43,
-	0x43, 0x45, 0x45, 0x44, 0x45, 0x44, 0x10, 0x41, 0x12, 0x0a, 0x0a, 0x06, 0x46, 0x41, 0x49, 0x4c,
-	0x45, 0x44, 0x10, 0x42, 0x12, 0x0d, 0x0a, 0x09, 0x43, 0x41, 0x4e, 0x43, 0x45, 0x4c, 0x4c, 0x45,
-	0x44, 0x10, 0x43, 0x42, 0x2a, 0x5a, 0x28, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69,
-	0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x63, 0x76, 0x2f, 0x69,
-	0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c, 0x2f, 0x72, 0x75, 0x6e, 0x3b, 0x72, 0x75, 0x6e, 0x62,
-	0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x22, 0xa0, 0x01, 0x0a, 0x08, 0x54, 0x72, 0x69, 0x67, 0x67, 0x65, 0x72, 0x73, 0x12, 0x41, 0x0a,
+	0x10, 0x63, 0x5f, 0x71, 0x5f, 0x76, 0x6f, 0x74, 0x65, 0x5f, 0x74, 0x72, 0x69, 0x67, 0x67, 0x65,
+	0x72, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x18, 0x2e, 0x63, 0x76, 0x2e, 0x69, 0x6e, 0x74,
+	0x65, 0x72, 0x6e, 0x61, 0x6c, 0x2e, 0x72, 0x75, 0x6e, 0x2e, 0x54, 0x72, 0x69, 0x67, 0x67, 0x65,
+	0x72, 0x52, 0x0d, 0x63, 0x51, 0x56, 0x6f, 0x74, 0x65, 0x54, 0x72, 0x69, 0x67, 0x67, 0x65, 0x72,
+	0x12, 0x51, 0x0a, 0x18, 0x6e, 0x65, 0x77, 0x5f, 0x70, 0x61, 0x74, 0x63, 0x68, 0x73, 0x65, 0x74,
+	0x5f, 0x72, 0x75, 0x6e, 0x5f, 0x74, 0x72, 0x69, 0x67, 0x67, 0x65, 0x72, 0x18, 0x02, 0x20, 0x01,
+	0x28, 0x0b, 0x32, 0x18, 0x2e, 0x63, 0x76, 0x2e, 0x69, 0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c,
+	0x2e, 0x72, 0x75, 0x6e, 0x2e, 0x54, 0x72, 0x69, 0x67, 0x67, 0x65, 0x72, 0x52, 0x15, 0x6e, 0x65,
+	0x77, 0x50, 0x61, 0x74, 0x63, 0x68, 0x73, 0x65, 0x74, 0x52, 0x75, 0x6e, 0x54, 0x72, 0x69, 0x67,
+	0x67, 0x65, 0x72, 0x2a, 0xa0, 0x01, 0x0a, 0x06, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x12, 0x16,
+	0x0a, 0x12, 0x53, 0x54, 0x41, 0x54, 0x55, 0x53, 0x5f, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49,
+	0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x0b, 0x0a, 0x07, 0x50, 0x45, 0x4e, 0x44, 0x49, 0x4e,
+	0x47, 0x10, 0x01, 0x12, 0x0b, 0x0a, 0x07, 0x52, 0x55, 0x4e, 0x4e, 0x49, 0x4e, 0x47, 0x10, 0x02,
+	0x12, 0x1a, 0x0a, 0x16, 0x57, 0x41, 0x49, 0x54, 0x49, 0x4e, 0x47, 0x5f, 0x46, 0x4f, 0x52, 0x5f,
+	0x53, 0x55, 0x42, 0x4d, 0x49, 0x53, 0x53, 0x49, 0x4f, 0x4e, 0x10, 0x04, 0x12, 0x0e, 0x0a, 0x0a,
+	0x53, 0x55, 0x42, 0x4d, 0x49, 0x54, 0x54, 0x49, 0x4e, 0x47, 0x10, 0x05, 0x12, 0x0e, 0x0a, 0x0a,
+	0x45, 0x4e, 0x44, 0x45, 0x44, 0x5f, 0x4d, 0x41, 0x53, 0x4b, 0x10, 0x40, 0x12, 0x0d, 0x0a, 0x09,
+	0x53, 0x55, 0x43, 0x43, 0x45, 0x45, 0x44, 0x45, 0x44, 0x10, 0x41, 0x12, 0x0a, 0x0a, 0x06, 0x46,
+	0x41, 0x49, 0x4c, 0x45, 0x44, 0x10, 0x42, 0x12, 0x0d, 0x0a, 0x09, 0x43, 0x41, 0x4e, 0x43, 0x45,
+	0x4c, 0x4c, 0x45, 0x44, 0x10, 0x43, 0x42, 0x2a, 0x5a, 0x28, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72,
+	0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x63,
+	0x76, 0x2f, 0x69, 0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c, 0x2f, 0x72, 0x75, 0x6e, 0x3b, 0x72,
+	0x75, 0x6e, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -2264,7 +2336,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_rawDescGZIP() []byt
 }
 
 var file_go_chromium_org_luci_cv_internal_run_storage_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
+var file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
 var file_go_chromium_org_luci_cv_internal_run_storage_proto_goTypes = []interface{}{
 	(Status)(0), // 0: cv.internal.run.Status
 	(OngoingLongOps_Op_TriggersCancellation_Whom)(0), // 1: cv.internal.run.OngoingLongOps.Op.TriggersCancellation.Whom
@@ -2276,75 +2348,78 @@ var file_go_chromium_org_luci_cv_internal_run_storage_proto_goTypes = []interfac
 	(*Tryjobs)(nil),                                        // 7: cv.internal.run.Tryjobs
 	(*Tryjob)(nil),                                         // 8: cv.internal.run.Tryjob
 	(*OngoingLongOps)(nil),                                 // 9: cv.internal.run.OngoingLongOps
-	(*LogEntry_Created)(nil),                               // 10: cv.internal.run.LogEntry.Created
-	(*LogEntry_Started)(nil),                               // 11: cv.internal.run.LogEntry.Started
-	(*LogEntry_ConfigChanged)(nil),                         // 12: cv.internal.run.LogEntry.ConfigChanged
-	(*LogEntry_TryjobsRequirementUpdated)(nil),             // 13: cv.internal.run.LogEntry.TryjobsRequirementUpdated
-	(*LogEntry_Info)(nil),                                  // 14: cv.internal.run.LogEntry.Info
-	(*LogEntry_TryjobsUpdated)(nil),                        // 15: cv.internal.run.LogEntry.TryjobsUpdated
-	(*LogEntry_TreeChecked)(nil),                           // 16: cv.internal.run.LogEntry.TreeChecked
-	(*LogEntry_Waitlisted)(nil),                            // 17: cv.internal.run.LogEntry.Waitlisted
-	(*LogEntry_AcquiredSubmitQueue)(nil),                   // 18: cv.internal.run.LogEntry.AcquiredSubmitQueue
-	(*LogEntry_ReleasedSubmitQueue)(nil),                   // 19: cv.internal.run.LogEntry.ReleasedSubmitQueue
-	(*LogEntry_CLSubmitted)(nil),                           // 20: cv.internal.run.LogEntry.CLSubmitted
-	(*LogEntry_SubmissionFailure)(nil),                     // 21: cv.internal.run.LogEntry.SubmissionFailure
-	(*LogEntry_RunEnded)(nil),                              // 22: cv.internal.run.LogEntry.RunEnded
-	(*OngoingLongOps_Op)(nil),                              // 23: cv.internal.run.OngoingLongOps.Op
-	nil,                                                    // 24: cv.internal.run.OngoingLongOps.OpsEntry
-	(*OngoingLongOps_Op_TriggersCancellation)(nil),         // 25: cv.internal.run.OngoingLongOps.Op.TriggersCancellation
-	(*OngoingLongOps_Op_TriggersCancellation_Request)(nil), // 26: cv.internal.run.OngoingLongOps.Op.TriggersCancellation.Request
-	(*timestamppb.Timestamp)(nil),                          // 27: google.protobuf.Timestamp
-	(*tryjob.Requirement)(nil),                             // 28: cv.internal.tryjob.Requirement
-	(*tryjob.ExecutionState)(nil),                          // 29: cv.internal.tryjob.ExecutionState
-	(*tryjob.Definition)(nil),                              // 30: cv.internal.tryjob.Definition
-	(tryjob.Status)(0),                                     // 31: cv.internal.tryjob.Status
-	(*tryjob.Result)(nil),                                  // 32: cv.internal.tryjob.Result
-	(*eventpb.SubmissionCompleted)(nil),                    // 33: cv.internal.run.eventpb.SubmissionCompleted
-	(*tryjob.ExecuteTryjobsPayload)(nil),                   // 34: cv.internal.tryjob.ExecuteTryjobsPayload
+	(*Triggers)(nil),                                       // 10: cv.internal.run.Triggers
+	(*LogEntry_Created)(nil),                               // 11: cv.internal.run.LogEntry.Created
+	(*LogEntry_Started)(nil),                               // 12: cv.internal.run.LogEntry.Started
+	(*LogEntry_ConfigChanged)(nil),                         // 13: cv.internal.run.LogEntry.ConfigChanged
+	(*LogEntry_TryjobsRequirementUpdated)(nil),             // 14: cv.internal.run.LogEntry.TryjobsRequirementUpdated
+	(*LogEntry_Info)(nil),                                  // 15: cv.internal.run.LogEntry.Info
+	(*LogEntry_TryjobsUpdated)(nil),                        // 16: cv.internal.run.LogEntry.TryjobsUpdated
+	(*LogEntry_TreeChecked)(nil),                           // 17: cv.internal.run.LogEntry.TreeChecked
+	(*LogEntry_Waitlisted)(nil),                            // 18: cv.internal.run.LogEntry.Waitlisted
+	(*LogEntry_AcquiredSubmitQueue)(nil),                   // 19: cv.internal.run.LogEntry.AcquiredSubmitQueue
+	(*LogEntry_ReleasedSubmitQueue)(nil),                   // 20: cv.internal.run.LogEntry.ReleasedSubmitQueue
+	(*LogEntry_CLSubmitted)(nil),                           // 21: cv.internal.run.LogEntry.CLSubmitted
+	(*LogEntry_SubmissionFailure)(nil),                     // 22: cv.internal.run.LogEntry.SubmissionFailure
+	(*LogEntry_RunEnded)(nil),                              // 23: cv.internal.run.LogEntry.RunEnded
+	(*OngoingLongOps_Op)(nil),                              // 24: cv.internal.run.OngoingLongOps.Op
+	nil,                                                    // 25: cv.internal.run.OngoingLongOps.OpsEntry
+	(*OngoingLongOps_Op_TriggersCancellation)(nil),         // 26: cv.internal.run.OngoingLongOps.Op.TriggersCancellation
+	(*OngoingLongOps_Op_TriggersCancellation_Request)(nil), // 27: cv.internal.run.OngoingLongOps.Op.TriggersCancellation.Request
+	(*timestamppb.Timestamp)(nil),                          // 28: google.protobuf.Timestamp
+	(*tryjob.Requirement)(nil),                             // 29: cv.internal.tryjob.Requirement
+	(*tryjob.ExecutionState)(nil),                          // 30: cv.internal.tryjob.ExecutionState
+	(*tryjob.Definition)(nil),                              // 31: cv.internal.tryjob.Definition
+	(tryjob.Status)(0),                                     // 32: cv.internal.tryjob.Status
+	(*tryjob.Result)(nil),                                  // 33: cv.internal.tryjob.Result
+	(*eventpb.SubmissionCompleted)(nil),                    // 34: cv.internal.run.eventpb.SubmissionCompleted
+	(*tryjob.ExecuteTryjobsPayload)(nil),                   // 35: cv.internal.tryjob.ExecuteTryjobsPayload
 }
 var file_go_chromium_org_luci_cv_internal_run_storage_proto_depIdxs = []int32{
-	27, // 0: cv.internal.run.Trigger.time:type_name -> google.protobuf.Timestamp
-	27, // 1: cv.internal.run.Submission.deadline:type_name -> google.protobuf.Timestamp
-	27, // 2: cv.internal.run.Submission.last_tree_check_time:type_name -> google.protobuf.Timestamp
+	28, // 0: cv.internal.run.Trigger.time:type_name -> google.protobuf.Timestamp
+	28, // 1: cv.internal.run.Submission.deadline:type_name -> google.protobuf.Timestamp
+	28, // 2: cv.internal.run.Submission.last_tree_check_time:type_name -> google.protobuf.Timestamp
 	6,  // 3: cv.internal.run.LogEntries.entries:type_name -> cv.internal.run.LogEntry
-	27, // 4: cv.internal.run.LogEntry.time:type_name -> google.protobuf.Timestamp
-	10, // 5: cv.internal.run.LogEntry.created:type_name -> cv.internal.run.LogEntry.Created
-	11, // 6: cv.internal.run.LogEntry.started:type_name -> cv.internal.run.LogEntry.Started
-	12, // 7: cv.internal.run.LogEntry.config_changed:type_name -> cv.internal.run.LogEntry.ConfigChanged
-	13, // 8: cv.internal.run.LogEntry.tryjobs_requirement_updated:type_name -> cv.internal.run.LogEntry.TryjobsRequirementUpdated
-	15, // 9: cv.internal.run.LogEntry.tryjobs_updated:type_name -> cv.internal.run.LogEntry.TryjobsUpdated
-	14, // 10: cv.internal.run.LogEntry.info:type_name -> cv.internal.run.LogEntry.Info
-	16, // 11: cv.internal.run.LogEntry.tree_checked:type_name -> cv.internal.run.LogEntry.TreeChecked
-	17, // 12: cv.internal.run.LogEntry.waitlisted:type_name -> cv.internal.run.LogEntry.Waitlisted
-	18, // 13: cv.internal.run.LogEntry.acquired_submit_queue:type_name -> cv.internal.run.LogEntry.AcquiredSubmitQueue
-	19, // 14: cv.internal.run.LogEntry.released_submit_queue:type_name -> cv.internal.run.LogEntry.ReleasedSubmitQueue
-	20, // 15: cv.internal.run.LogEntry.cl_submitted:type_name -> cv.internal.run.LogEntry.CLSubmitted
-	21, // 16: cv.internal.run.LogEntry.submission_failure:type_name -> cv.internal.run.LogEntry.SubmissionFailure
-	22, // 17: cv.internal.run.LogEntry.run_ended:type_name -> cv.internal.run.LogEntry.RunEnded
-	28, // 18: cv.internal.run.Tryjobs.requirement:type_name -> cv.internal.tryjob.Requirement
-	28, // 19: cv.internal.run.Tryjobs.staging_requirement:type_name -> cv.internal.tryjob.Requirement
+	28, // 4: cv.internal.run.LogEntry.time:type_name -> google.protobuf.Timestamp
+	11, // 5: cv.internal.run.LogEntry.created:type_name -> cv.internal.run.LogEntry.Created
+	12, // 6: cv.internal.run.LogEntry.started:type_name -> cv.internal.run.LogEntry.Started
+	13, // 7: cv.internal.run.LogEntry.config_changed:type_name -> cv.internal.run.LogEntry.ConfigChanged
+	14, // 8: cv.internal.run.LogEntry.tryjobs_requirement_updated:type_name -> cv.internal.run.LogEntry.TryjobsRequirementUpdated
+	16, // 9: cv.internal.run.LogEntry.tryjobs_updated:type_name -> cv.internal.run.LogEntry.TryjobsUpdated
+	15, // 10: cv.internal.run.LogEntry.info:type_name -> cv.internal.run.LogEntry.Info
+	17, // 11: cv.internal.run.LogEntry.tree_checked:type_name -> cv.internal.run.LogEntry.TreeChecked
+	18, // 12: cv.internal.run.LogEntry.waitlisted:type_name -> cv.internal.run.LogEntry.Waitlisted
+	19, // 13: cv.internal.run.LogEntry.acquired_submit_queue:type_name -> cv.internal.run.LogEntry.AcquiredSubmitQueue
+	20, // 14: cv.internal.run.LogEntry.released_submit_queue:type_name -> cv.internal.run.LogEntry.ReleasedSubmitQueue
+	21, // 15: cv.internal.run.LogEntry.cl_submitted:type_name -> cv.internal.run.LogEntry.CLSubmitted
+	22, // 16: cv.internal.run.LogEntry.submission_failure:type_name -> cv.internal.run.LogEntry.SubmissionFailure
+	23, // 17: cv.internal.run.LogEntry.run_ended:type_name -> cv.internal.run.LogEntry.RunEnded
+	29, // 18: cv.internal.run.Tryjobs.requirement:type_name -> cv.internal.tryjob.Requirement
+	29, // 19: cv.internal.run.Tryjobs.staging_requirement:type_name -> cv.internal.tryjob.Requirement
 	8,  // 20: cv.internal.run.Tryjobs.tryjobs:type_name -> cv.internal.run.Tryjob
-	27, // 21: cv.internal.run.Tryjobs.cqd_update_time:type_name -> google.protobuf.Timestamp
-	29, // 22: cv.internal.run.Tryjobs.state:type_name -> cv.internal.tryjob.ExecutionState
-	30, // 23: cv.internal.run.Tryjob.definition:type_name -> cv.internal.tryjob.Definition
-	31, // 24: cv.internal.run.Tryjob.status:type_name -> cv.internal.tryjob.Status
-	32, // 25: cv.internal.run.Tryjob.result:type_name -> cv.internal.tryjob.Result
-	24, // 26: cv.internal.run.OngoingLongOps.ops:type_name -> cv.internal.run.OngoingLongOps.OpsEntry
-	8,  // 27: cv.internal.run.LogEntry.TryjobsUpdated.tryjobs:type_name -> cv.internal.run.Tryjob
-	33, // 28: cv.internal.run.LogEntry.SubmissionFailure.event:type_name -> cv.internal.run.eventpb.SubmissionCompleted
-	27, // 29: cv.internal.run.OngoingLongOps.Op.deadline:type_name -> google.protobuf.Timestamp
-	25, // 30: cv.internal.run.OngoingLongOps.Op.cancel_triggers:type_name -> cv.internal.run.OngoingLongOps.Op.TriggersCancellation
-	34, // 31: cv.internal.run.OngoingLongOps.Op.execute_tryjobs:type_name -> cv.internal.tryjob.ExecuteTryjobsPayload
-	23, // 32: cv.internal.run.OngoingLongOps.OpsEntry.value:type_name -> cv.internal.run.OngoingLongOps.Op
-	26, // 33: cv.internal.run.OngoingLongOps.Op.TriggersCancellation.requests:type_name -> cv.internal.run.OngoingLongOps.Op.TriggersCancellation.Request
-	0,  // 34: cv.internal.run.OngoingLongOps.Op.TriggersCancellation.run_status_if_succeeded:type_name -> cv.internal.run.Status
-	1,  // 35: cv.internal.run.OngoingLongOps.Op.TriggersCancellation.Request.notify:type_name -> cv.internal.run.OngoingLongOps.Op.TriggersCancellation.Whom
-	1,  // 36: cv.internal.run.OngoingLongOps.Op.TriggersCancellation.Request.add_to_attention:type_name -> cv.internal.run.OngoingLongOps.Op.TriggersCancellation.Whom
-	37, // [37:37] is the sub-list for method output_type
-	37, // [37:37] is the sub-list for method input_type
-	37, // [37:37] is the sub-list for extension type_name
-	37, // [37:37] is the sub-list for extension extendee
-	0,  // [0:37] is the sub-list for field type_name
+	28, // 21: cv.internal.run.Tryjobs.cqd_update_time:type_name -> google.protobuf.Timestamp
+	30, // 22: cv.internal.run.Tryjobs.state:type_name -> cv.internal.tryjob.ExecutionState
+	31, // 23: cv.internal.run.Tryjob.definition:type_name -> cv.internal.tryjob.Definition
+	32, // 24: cv.internal.run.Tryjob.status:type_name -> cv.internal.tryjob.Status
+	33, // 25: cv.internal.run.Tryjob.result:type_name -> cv.internal.tryjob.Result
+	25, // 26: cv.internal.run.OngoingLongOps.ops:type_name -> cv.internal.run.OngoingLongOps.OpsEntry
+	2,  // 27: cv.internal.run.Triggers.c_q_vote_trigger:type_name -> cv.internal.run.Trigger
+	2,  // 28: cv.internal.run.Triggers.new_patchset_run_trigger:type_name -> cv.internal.run.Trigger
+	8,  // 29: cv.internal.run.LogEntry.TryjobsUpdated.tryjobs:type_name -> cv.internal.run.Tryjob
+	34, // 30: cv.internal.run.LogEntry.SubmissionFailure.event:type_name -> cv.internal.run.eventpb.SubmissionCompleted
+	28, // 31: cv.internal.run.OngoingLongOps.Op.deadline:type_name -> google.protobuf.Timestamp
+	26, // 32: cv.internal.run.OngoingLongOps.Op.cancel_triggers:type_name -> cv.internal.run.OngoingLongOps.Op.TriggersCancellation
+	35, // 33: cv.internal.run.OngoingLongOps.Op.execute_tryjobs:type_name -> cv.internal.tryjob.ExecuteTryjobsPayload
+	24, // 34: cv.internal.run.OngoingLongOps.OpsEntry.value:type_name -> cv.internal.run.OngoingLongOps.Op
+	27, // 35: cv.internal.run.OngoingLongOps.Op.TriggersCancellation.requests:type_name -> cv.internal.run.OngoingLongOps.Op.TriggersCancellation.Request
+	0,  // 36: cv.internal.run.OngoingLongOps.Op.TriggersCancellation.run_status_if_succeeded:type_name -> cv.internal.run.Status
+	1,  // 37: cv.internal.run.OngoingLongOps.Op.TriggersCancellation.Request.notify:type_name -> cv.internal.run.OngoingLongOps.Op.TriggersCancellation.Whom
+	1,  // 38: cv.internal.run.OngoingLongOps.Op.TriggersCancellation.Request.add_to_attention:type_name -> cv.internal.run.OngoingLongOps.Op.TriggersCancellation.Whom
+	39, // [39:39] is the sub-list for method output_type
+	39, // [39:39] is the sub-list for method input_type
+	39, // [39:39] is the sub-list for extension type_name
+	39, // [39:39] is the sub-list for extension extendee
+	0,  // [0:39] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_cv_internal_run_storage_proto_init() }
@@ -2450,7 +2525,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LogEntry_Created); i {
+			switch v := v.(*Triggers); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -2462,7 +2537,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LogEntry_Started); i {
+			switch v := v.(*LogEntry_Created); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -2474,7 +2549,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LogEntry_ConfigChanged); i {
+			switch v := v.(*LogEntry_Started); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -2486,7 +2561,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LogEntry_TryjobsRequirementUpdated); i {
+			switch v := v.(*LogEntry_ConfigChanged); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -2498,7 +2573,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LogEntry_Info); i {
+			switch v := v.(*LogEntry_TryjobsRequirementUpdated); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -2510,7 +2585,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LogEntry_TryjobsUpdated); i {
+			switch v := v.(*LogEntry_Info); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -2522,7 +2597,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LogEntry_TreeChecked); i {
+			switch v := v.(*LogEntry_TryjobsUpdated); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -2534,7 +2609,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LogEntry_Waitlisted); i {
+			switch v := v.(*LogEntry_TreeChecked); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -2546,7 +2621,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LogEntry_AcquiredSubmitQueue); i {
+			switch v := v.(*LogEntry_Waitlisted); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -2558,7 +2633,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LogEntry_ReleasedSubmitQueue); i {
+			switch v := v.(*LogEntry_AcquiredSubmitQueue); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -2570,7 +2645,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LogEntry_CLSubmitted); i {
+			switch v := v.(*LogEntry_ReleasedSubmitQueue); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -2582,7 +2657,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LogEntry_SubmissionFailure); i {
+			switch v := v.(*LogEntry_CLSubmitted); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -2594,7 +2669,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[20].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LogEntry_RunEnded); i {
+			switch v := v.(*LogEntry_SubmissionFailure); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -2606,6 +2681,18 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[21].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*LogEntry_RunEnded); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[22].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*OngoingLongOps_Op); i {
 			case 0:
 				return &v.state
@@ -2617,7 +2704,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[23].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[24].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*OngoingLongOps_Op_TriggersCancellation); i {
 			case 0:
 				return &v.state
@@ -2629,7 +2716,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[24].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[25].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*OngoingLongOps_Op_TriggersCancellation_Request); i {
 			case 0:
 				return &v.state
@@ -2657,7 +2744,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 		(*LogEntry_SubmissionFailure_)(nil),
 		(*LogEntry_RunEnded_)(nil),
 	}
-	file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[21].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_cv_internal_run_storage_proto_msgTypes[22].OneofWrappers = []interface{}{
 		(*OngoingLongOps_Op_PostStartMessage)(nil),
 		(*OngoingLongOps_Op_CancelTriggers)(nil),
 		(*OngoingLongOps_Op_ExecuteTryjobs)(nil),
@@ -2668,7 +2755,7 @@ func file_go_chromium_org_luci_cv_internal_run_storage_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_cv_internal_run_storage_proto_rawDesc,
 			NumEnums:      2,
-			NumMessages:   25,
+			NumMessages:   26,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

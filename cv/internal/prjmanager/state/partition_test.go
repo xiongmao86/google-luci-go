@@ -360,7 +360,7 @@ func TestPartitionSpecialCases(t *testing.T) {
 						Clid: 10,
 						// ConfigGroupIndexes: []int32{0},
 						Status: prjpb.PCL_OK,
-						Triggers: []*run.Trigger{{
+						Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 							Time: timestamppb.New(epoch.Add(1 * time.Minute)),
 							Mode: string(run.DryRun),
 						}},
@@ -382,7 +382,7 @@ func TestPartitionSpecialCases(t *testing.T) {
 							{Clid: 11, Kind: changelist.DepKind_HARD},
 						},
 						Status: prjpb.PCL_OK,
-						Triggers: []*run.Trigger{{
+						Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 							Time: timestamppb.New(epoch.Add(2 * time.Minute)),
 							Mode: string(run.DryRun),
 						}},

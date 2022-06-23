@@ -175,7 +175,7 @@ func TestCancelTriggers(t *testing.T) {
 			Run:        datastore.MakeKey(ctx, run.RunKind, string(rid)),
 			ExternalID: cl.ExternalID,
 			Detail:     cl.Snapshot,
-			Trigger:    triggers.CQVoteTrigger(),
+			Trigger:    triggers.CQVoteTrigger,
 		}
 		So(datastore.Put(ctx, &cl, &rcl), ShouldBeNil)
 		// Simulate CL no longer existing in Gerrit (e.g. ct.GFake) 1 minute later,

@@ -72,8 +72,8 @@ func TestTriage(t *testing.T) {
 		pm.cgs, err = prjcfgtest.MustExist(ctx, lProject).GetConfigGroups(ctx)
 		So(err, ShouldBeNil)
 
-		dryRunInSlice := func(t time.Time) []*run.Trigger {
-			return []*run.Trigger{{Mode: string(run.DryRun), Time: timestamppb.New(t)}}
+		dryRun := func(t time.Time) *run.Triggers {
+			return &run.Triggers{CQVoteTrigger: &run.Trigger{Mode: string(run.DryRun), Time: timestamppb.New(t)}}
 		}
 
 		triage := func(c *prjpb.Component) (itriager.Result, error) {
@@ -114,7 +114,7 @@ func TestTriage(t *testing.T) {
 			}
 			ci := gf.CI(clid, mods...)
 			trs := trigger.Find(ci, nil)
-			So(trs.CQVoteTrigger().GetMode(), ShouldResemble, string(mode))
+			So(trs.CQVoteTrigger.GetMode(), ShouldResemble, string(mode))
 			cl := &changelist.CL{
 				ID:       common.CLID(clid),
 				EVersion: 1,
@@ -131,13 +131,10 @@ func TestTriage(t *testing.T) {
 			}
 			So(datastore.Put(ctx, cl), ShouldBeNil)
 
-			var pclTriggers run.Triggers
-			for _, t := range trs {
-				copy := proto.Clone(t).(*run.Trigger)
-				copy.Email = ""
-				copy.GerritAccountId = 0
-				pclTriggers = append(pclTriggers, copy)
-			}
+			pclTriggers := proto.Clone(trs).(*run.Triggers)
+			pclTriggers.CQVoteTrigger.Email = ""
+			pclTriggers.CQVoteTrigger.GerritAccountId = 0
+
 			return cl, &prjpb.PCL{
 				Clid:               int64(clid),
 				Eversion:           1,
@@ -150,7 +147,7 @@ func TestTriage(t *testing.T) {
 
 		Convey("Noops", func() {
 			pm.pb.Pcls = []*prjpb.PCL{
-				{Clid: 33, ConfigGroupIndexes: []int32{singIdx}, Triggers: dryRunInSlice(ct.Clock.Now())},
+				{Clid: 33, ConfigGroupIndexes: []int32{singIdx}, Triggers: dryRun(ct.Clock.Now())},
 			}
 			oldC := &prjpb.Component{
 				Clids: []int64{33},
@@ -169,7 +166,7 @@ func TestTriage(t *testing.T) {
 				{
 					Clid:               33,
 					ConfigGroupIndexes: nil, // modified below.
-					Triggers:           dryRunInSlice(ct.Clock.Now()),
+					Triggers:           dryRun(ct.Clock.Now()),
 					Errors: []*changelist.CLError{ // => must purge.
 						{Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true}},
 					},
@@ -368,7 +365,7 @@ func TestTriage(t *testing.T) {
 					rc := res.RunsToCreate[0]
 					So(rc.ConfigGroupID.Name(), ShouldResemble, "combinable")
 					So(rc.Mode, ShouldResemble, run.FullRun)
-					So(rc.CreateTime, ShouldEqual, run.Triggers(pcl33.GetTriggers()).CQVoteTrigger().GetTime().AsTime())
+					So(rc.CreateTime, ShouldEqual, pcl33.GetTriggers().CQVoteTrigger.GetTime().AsTime())
 					So(rc.InputCLs, ShouldHaveLength, 3)
 				})
 

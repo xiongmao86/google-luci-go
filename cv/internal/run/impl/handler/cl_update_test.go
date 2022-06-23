@@ -137,13 +137,13 @@ func TestOnCLsUpdated(t *testing.T) {
 				ID:      1,
 				Run:     datastore.MakeKey(ctx, run.RunKind, string(rs.ID)),
 				Detail:  cl1.Snapshot,
-				Trigger: triggers1.CQVoteTrigger(),
+				Trigger: triggers1.CQVoteTrigger,
 			},
 			{
 				ID:      2,
 				Run:     datastore.MakeKey(ctx, run.RunKind, string(rs.ID)),
 				Detail:  cl2.Snapshot,
-				Trigger: triggers2.CQVoteTrigger(),
+				Trigger: triggers2.CQVoteTrigger,
 			},
 		}
 		So(runCLs[0].Trigger, ShouldNotBeNil) // ensure trigger find is working fine.
@@ -248,7 +248,7 @@ func TestOnCLsUpdated(t *testing.T) {
 		})
 		Convey("Cancels Run on changed mode", func() {
 			updateCL(1, gf.CI(gChange1, gf.PS(gPatchSet1), gf.CQ(+1, triggerTime.Add(1*time.Minute), gf.U("foo"))), aplConfigOK, accessOK)
-			runAndVerifyCancelled("the FULL_RUN trigger on https://x-review.example.com/c/1 has been removed")
+			runAndVerifyCancelled("the triggering vote on https://x-review.example.com/c/1 has requested a different run mode: DRY_RUN")
 		})
 		Convey("Cancels Run on change of triggering time", func() {
 			updateCL(1, gf.CI(gChange1, gf.PS(gPatchSet1), gf.CQ(+2, triggerTime.Add(2*time.Minute), gf.U("foo"))), aplConfigOK, accessOK)

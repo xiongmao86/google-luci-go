@@ -20,43 +20,56 @@ import (
 	"time"
 
 	"google.golang.org/protobuf/proto"
-
-	"go.chromium.org/luci/common/data/stringset"
 )
 
-// Triggers is a convenience type to represent the collection of triggers that
-// can be present in a CL.
-type Triggers []*Trigger
+// MakeTriggers converts a slice of Trigger onto a Triggers proto.
+func MakeTriggers(vals []*Trigger) *Triggers {
+	ts := &Triggers{}
+	for _, v := range vals {
+		switch Mode(v.GetMode()) {
+		case NewPatchsetRun:
+			ts.NewPatchsetRunTrigger = v
+		case FullRun, DryRun, QuickDryRun:
+			ts.CQVoteTrigger = v
+		default:
+			// As of June '22 all additional modes are also `Commit-Queue` label
+			// modes.
+			ts.CQVoteTrigger = v
+		}
+	}
+	return ts
+}
 
-// cqVoteTriggers represent the set of modes that are triggered by a vote on
-// the `Commit-Queue` Gerrit label.
-var cqVoteTriggers = stringset.NewFromSlice(string(FullRun), string(DryRun), string(QuickDryRun))
-
-// CQVoteTrigger returns the first trigger in the collection that is triggered
-// by a vote on the `Commit-Queue` Gerrit label.
-func (ts Triggers) CQVoteTrigger() *Trigger {
-	return ts.firstInModes(cqVoteTriggers)
+// All returns all triggers in the collection as a slice.
+func (ts *Triggers) All() []*Trigger {
+	ret := make([]*Trigger, 0, ts.Len())
+	if ts.GetCQVoteTrigger() != nil {
+		ret = append(ret, ts.CQVoteTrigger)
+	}
+	if ts.GetNewPatchsetRunTrigger() != nil {
+		ret = append(ret, ts.NewPatchsetRunTrigger)
+	}
+	return ret
 }
 
 // Len returns the number of triggers in the collection.
-func (ts Triggers) Len() int {
-	return len(ts)
-}
-
-// firstInModes finds one trigger in the collection that matches any of the
-// given set of modes.
-func (ts Triggers) firstInModes(ms stringset.Set) *Trigger {
-	for _, t := range ts {
-		if ms.Has(t.Mode) {
-			return t
-		}
+func (ts *Triggers) Len() int {
+	length := 0
+	if ts.GetCQVoteTrigger() != nil {
+		length++
 	}
-	return nil
+	if ts.GetNewPatchsetRunTrigger() != nil {
+		length++
+	}
+	return length
 }
 
 // Has checks whether the collection has the given trigger.
-func (ts Triggers) Has(target *Trigger) bool {
-	for _, t := range ts {
+func (ts *Triggers) Has(target *Trigger) bool {
+	if ts == nil {
+		return false
+	}
+	for _, t := range ts.All() {
 		if proto.Equal(t, target) {
 			return true
 		}
@@ -68,14 +81,23 @@ func (ts Triggers) Has(target *Trigger) bool {
 //
 // A trigger is no longer valid if it is no longer present in the list of
 // triggers found in the CL.
-func HasTriggerChanged(old *Trigger, triggers Triggers, clURL string) string {
-	switch t := triggers.firstInModes(stringset.NewFromSlice(old.GetMode())); {
-	case triggers.Len() == 0 || t == nil:
+func HasTriggerChanged(old *Trigger, ts *Triggers, clURL string) string {
+	var cur *Trigger
+	switch old.GetMode() {
+	case string(NewPatchsetRun):
+		cur = ts.GetNewPatchsetRunTrigger()
+	default:
+		cur = ts.GetCQVoteTrigger()
+	}
+	switch {
+	case cur == nil:
 		return fmt.Sprintf("the %s trigger on %s has been removed", old.GetMode(), clURL)
-	case !old.GetTime().AsTime().Equal(t.GetTime().AsTime()):
+	case old.GetMode() != cur.GetMode():
+		return fmt.Sprintf("the triggering vote on %s has requested a different run mode: %s", clURL, cur.GetMode())
+	case !old.GetTime().AsTime().Equal(cur.GetTime().AsTime()):
 		return fmt.Sprintf(
 			"the timestamp of the triggering vote on %s has changed from %s to %s",
-			clURL, old.GetTime().AsTime(), t.GetTime().AsTime())
+			clURL, old.GetTime().AsTime(), cur.GetTime().AsTime())
 	default:
 		// Theoretically, if the triggering user changes, it should also be counted
 		// as changed trigger. However, checking whether triggering time has changed
@@ -87,18 +109,18 @@ func HasTriggerChanged(old *Trigger, triggers Triggers, clURL string) string {
 	}
 }
 
-func (ts Triggers) SortedTimestamps() []time.Time {
-	ret := make([]time.Time, len(ts))
-	for i, t := range ts {
-		ret[i] = t.GetTime().AsTime()
+func (ts *Triggers) SortedTimestamps() []time.Time {
+	ret := make([]time.Time, 0, 2)
+	for _, t := range ts.All() {
+		ret = append(ret, t.GetTime().AsTime())
 	}
 	sort.Slice(ret, func(i, j int) bool { return ret[i].Before(ret[j]) })
 	return ret
 }
 
-func (ts Triggers) MostRecent() *Trigger {
+func (ts *Triggers) MostRecent() *Trigger {
 	var ret *Trigger
-	for _, t := range ts {
+	for _, t := range ts.All() {
 		if ret == nil || t.GetTime().AsTime().After(ret.GetTime().AsTime()) {
 			ret = t
 		}

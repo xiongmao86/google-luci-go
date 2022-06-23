@@ -88,7 +88,7 @@ func TestCancelTriggers(t *testing.T) {
 					ID:         cl.ID,
 					ExternalID: cl.ExternalID,
 					IndexedID:  cl.ID,
-					Trigger:    triggers.CQVoteTrigger(),
+					Trigger:    triggers.CQVoteTrigger,
 					Run:        datastore.MakeKey(ctx, run.RunKind, string(runID)),
 					Detail:     cl.Snapshot,
 				}
