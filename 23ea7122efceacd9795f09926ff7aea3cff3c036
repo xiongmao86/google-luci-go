@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd3654e_d3c135cc",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-23T18:28:43Z",
+      "side": 1,
+      "message": "Oh, I see, yes, like in github.com. Missed the CL description.",
+      "parentUuid": "aecb2b6c_eb2ebbc7",
+      "revId": "23ea7122efceacd9795f09926ff7aea3cff3c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "026821e4_0ab31709",
