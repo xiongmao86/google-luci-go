@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "1531f4c2714f756d346a4ebb36e119160bb4cb8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22fcdf11_4761b8b2",
+        "filename": "cv/internal/tryjob/execute/reuse_internal.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-23T19:58:10Z",
+      "side": 1,
+      "message": "This is clever. (Not in a bad way). You are basically popping any already updated tryjobs without allocating any new space. Is that the purpose (of creating a new slice with the same underlying array)?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "revId": "1531f4c2714f756d346a4ebb36e119160bb4cb8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
