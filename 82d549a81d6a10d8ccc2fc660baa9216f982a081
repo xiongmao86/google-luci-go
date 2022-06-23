@@ -39,6 +39,30 @@
       },
       "revId": "82d549a81d6a10d8ccc2fc660baa9216f982a081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c527d8_f155a71d",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-23T17:32:52Z",
+      "side": 1,
+      "message": "vpython does some complicated shit with ClientOptions I didn\u0027t want to untangle.\n\nAlso in google3 land I\u0027d prefer to keep using NewClient and don\u0027t pick up any chrome infra defaults.",
+      "parentUuid": "77506be4_008ca442",
+      "range": {
+        "startLine": 546,
+        "startChar": 5,
+        "endLine": 546,
+        "endChar": 14
+      },
+      "revId": "82d549a81d6a10d8ccc2fc660baa9216f982a081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
