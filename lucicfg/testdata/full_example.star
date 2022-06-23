@@ -520,6 +520,32 @@ luci.cq_tryjob_verifier(
     mode_allowlist = [cq.MODE_ANALYZER_RUN, cq.MODE_FULL_RUN],
 )
 
+luci.cq_user_quota_config(
+    cq_group = "main-cq",
+    policies = [
+        cq.quota_policy(
+            user = "test@foo.com",
+            max_active_runs = 3,
+            max_active_tryjobs = 100,
+        ),
+        cq.quota_policy(
+            cria_group = "blocked-cq-users",
+            max_active_runs = 0,
+            max_active_tryjobs = 0,
+        ),
+        cq.quota_policy(
+            cria_group = "unlimited-cq-users",
+        ),
+        cq.quota_policy(
+            cria_group = "3rd-party-contributors",
+            max_active_runs = 1,
+            max_active_tryjobs = 40,
+        ),
+    ],
+    payer = cq.PAYER_RUN_TRIGGERER,
+    include_optional = True,
+)
+
 # Emitting arbitrary configs,
 
 lucicfg.emit(
@@ -634,6 +660,26 @@ lucicfg.emit(
 #     cq_label_value: 1
 #     triggering_label: "TEST_RUN_LABEL"
 #     triggering_value: 1
+#   }
+#   user_quota_config {
+#     policies {
+#       user: "test@foo.com"
+#       max_active_runs: 3
+#       max_active_tryjobs: 100
+#     }
+#     policies {
+#       cria_group: "blocked-cq-users"
+#     }
+#     policies {
+#       cria_group: "unlimited-cq-users"
+#     }
+#     policies {
+#       cria_group: "3rd-party-contributors"
+#       max_active_runs: 1
+#       max_active_tryjobs: 40
+#     }
+#     payer: PAYER_RUN_TRIGGERER
+#     include_optional: true
 #   }
 # }
 # ===
