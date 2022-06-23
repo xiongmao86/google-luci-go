@@ -40,6 +40,9 @@ _run_mode_ctor = __native__.genstruct("cq.run_mode")
 # A struct returned by cq.location_filter(...).
 _location_filter_ctor = __native__.genstruct("cq.location_filter")
 
+# A struct returned by cq.quota_policy(...).
+_quota_policy_ctor = __native__.genstruct("cq.quota_policy")
+
 def _refset(repo = None, *, refs = None, refs_exclude = None):
     """Defines a repository and a subset of its refs.
 
@@ -244,6 +247,67 @@ def _validate_location_filter(attr, val, *, default = None, required = True):
     """Validates location_filter."""
     return validate.struct(attr, val, _location_filter_ctor, default = default, required = required)
 
+def _quota_policy(
+        *,
+        user = None,
+        cria_group = None,
+        max_active_runs = None,
+        max_active_tryjobs = None):
+    """Defines a QuotaPolicy for a given user or group.
+
+    Used in `policies` field of luci.user_quota_config(...) to specify
+    QuotaPolicy for a given Gerrit user or CrIA group.
+
+    Only either user or cria_group can be set, not both.
+
+    A limit with None implies unlimited runs/tryjobs, whereas 0 implies
+    0 allowed runs/tryjobs. A limit must be within [0, 2^63 - 1].
+
+    Args:
+        user: email address of a Gerrit user to configure the quota policy
+          for. Required, unless param cria_group is set. Cannot be set along
+          with param cria_group.
+        cria_group: CrIA group to configure the quota policy for.
+          Required, unless param user is set. Cannot be set along with
+          param user.
+        max_active_runs: maximum number of active runs that the user can have
+          at any moment.
+        max_active_tryjobs: maximum number of active tryjobs that the user can
+          have at any moment.
+    """
+    user = validate.string("user", user, required = False)
+    cria_group = validate.string("cria_group", cria_group, required = False)
+    max_active_runs = validate.int(
+        "max_active_runs",
+        max_active_runs,
+        min = 0,
+        max = 9223372036854775807,
+        required = False,
+    )
+    max_active_tryjobs = validate.int(
+        "max_active_runs",
+        max_active_tryjobs,
+        min = 0,
+        max = 9223372036854775807,
+        required = False,
+    )
+
+    if user and cria_group:
+        fail("only either user or cria_group can be set, not both: %r %r" % (user, cria_group))
+    if not user and not cria_group:
+        fail("missing param: either user or cria_group must be set")
+
+    return _quota_policy_ctor(
+        user = user,
+        cria_group = cria_group,
+        max_active_runs = max_active_runs,
+        max_active_tryjobs = max_active_tryjobs,
+    )
+
+def _validate_quota_policy(attr, val, *, default = None, required = True):
+    """Validates that `val` was constructed via cq.quota_policy(...)."""
+    return validate.struct(attr, val, _quota_policy_ctor, default = default, required = required)
+
 # CQ module exposes structs and enums useful when defining luci.cq_group(...)
 # entities.
 #
@@ -295,6 +359,7 @@ def _validate_location_filter(attr, val, *, default = None, required = True):
 cq = struct(
     refset = _refset,
     retry_config = _retry_config,
+    quota_policy = _quota_policy,
     run_mode = _run_mode,
     location_filter = _location_filter,
     ACTION_NONE = cq_pb.Verifiers.GerritCQAbility.UNSET,
@@ -322,6 +387,8 @@ cq = struct(
     MODE_QUICK_DRY_RUN = "QUICK_DRY_RUN",
     MODE_FULL_RUN = "FULL_RUN",
     MODE_ANALYZER_RUN = "ANALYZER_RUN",
+    PAYER_CL_OWNER = "PAYER_CL_OWNER",
+    PAYER_RUN_TRIGGERER = "PAYER_RUN_TRIGGERER",
 )
 
 cqimpl = struct(
@@ -329,4 +396,5 @@ cqimpl = struct(
     validate_retry_config = _validate_retry_config,
     validate_run_mode = _validate_run_mode,
     validate_location_filter = _validate_location_filter,
+    validate_quota_policy = _validate_quota_policy,
 )
