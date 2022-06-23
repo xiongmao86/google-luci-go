@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "712407ea_41e83c23",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-23T22:33:29Z",
+      "side": 0,
+      "message": "removing this call to Slice() fixed #1",
+      "revId": "cd807c63a06a3b30e267f08147dc7f0ba95b8fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ae7a19_0e6f7447",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-23T22:33:29Z",
+      "side": 0,
+      "message": "bug #2 (indexing not working) was because this line sets NoIndex on `p`, which is a copy of the property rather than a pointer to it",
+      "revId": "cd807c63a06a3b30e267f08147dc7f0ba95b8fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

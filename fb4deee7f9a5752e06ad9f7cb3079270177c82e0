@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e587d6f_fc0363d7",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-23T22:33:29Z",
+      "side": 1,
+      "message": "this fixes #2",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 3
+      },
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5eb462e_784b7c01",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-23T22:33:29Z",
+      "side": 1,
+      "message": "I believe this line does nothing, but I\u0027ve just put it in for consistency. Happy to remove if you prefer",
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "511d4ace_2a37bd11",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-23T22:33:29Z",
+      "side": 1,
+      "message": "this indirectly tests #1 by making sure nothing is a slice if it\u0027s not expected to be",
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f42ec24_dd5ba4de",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-23T22:33:29Z",
+      "side": 1,
+      "message": "this tests #2",
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a5a930_0e1feeee",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-23T22:33:29Z",
+      "side": 1,
+      "message": "this tests #3",
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
