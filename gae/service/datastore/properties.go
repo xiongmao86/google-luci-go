@@ -363,6 +363,11 @@ func (p Property) Slice() PropertySlice { return PropertySlice{p} }
 // Clone implements the PropertyData interface.
 func (p Property) Clone() PropertyData { return p }
 
+// IsZero implements the PropertyData interface.
+func (p Property) IsZero() bool {
+	return reflect.ValueOf(p.Value()).IsZero()
+}
+
 func (p Property) String() string {
 	switch p.propType {
 	case PTString, PTBlobKey:
@@ -767,6 +772,19 @@ func (s PropertySlice) Slice() PropertySlice {
 	return append(make(PropertySlice, 0, len(s)), s...)
 }
 
+// IsZero implements the PropertyData interface.
+func (s PropertySlice) IsZero() bool {
+	return len(s) == 0
+}
+
+// SetIndexSetting sets whether or not the datastore should create indices for
+// this value.
+func (s PropertySlice) SetIndexSetting(is IndexSetting) {
+	for i := range s {
+		s[i].indexSetting = is
+	}
+}
+
 func (s PropertySlice) estimateSize() (v int64) {
 	for _, prop := range s {
 		// Use the public one so we don't have to copy.
@@ -878,6 +896,9 @@ type PropertyData interface {
 
 	// Clone creates a duplicate copy of this PropertyData.
 	Clone() PropertyData
+
+	// IsZero returns true if the property has the zero value or is an empty slice.
+	IsZero() bool
 }
 
 // PropertyMap represents the contents of a datastore entity in a generic way.

@@ -65,6 +65,7 @@ func (e *AuthVersionedEntityMixin) versionInfo() *AuthVersionedEntityMixin {
 // copy of the provided entity at its current revision, plus some metadata:
 //   * whether the entity was deleted at this revision
 //   * a comment describing the change that created this entity version
+//   * the app version with which the change was created
 //
 // The copy of the entity has all of the same fields as the original, except
 // the kind is modified to end in History (e.g. AuthGroup becomes AuthGroupHistory),
@@ -91,11 +92,18 @@ func makeHistoricalCopy(ctx context.Context, entity versionedEntity, deleted boo
 
 	// Remove indexing for all fields.
 	for i, prop := range props {
-		copy := prop.Slice()
-		for _, p := range copy {
-			p.SetIndexSetting(datastore.NoIndex)
+		if prop.IsZero() {
+			delete(props, i)
+			continue
 		}
-		props[i] = copy
+		switch v := prop.(type) {
+		case datastore.Property:
+			v.SetIndexSetting(datastore.NoIndex)
+			props[i] = v
+		case datastore.PropertySlice:
+			v.SetIndexSetting(datastore.NoIndex)
+			props[i] = v
+		}
 	}
 
 	// Add historical metadata.
