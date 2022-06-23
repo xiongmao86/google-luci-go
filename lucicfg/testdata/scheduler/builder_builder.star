@@ -51,6 +51,9 @@ luci.builder(
 #       }
 #     }
 #   }
+#   constraints {
+#     service_accounts: "noop@example.com"
+#   }
 # }
 # ===
 #

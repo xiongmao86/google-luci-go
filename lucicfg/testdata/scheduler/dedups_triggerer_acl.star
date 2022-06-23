@@ -68,6 +68,9 @@ luci.builder(
 #       }
 #     }
 #   }
+#   constraints {
+#     service_accounts: "account@example.com"
+#   }
 # }
 # ===
 #

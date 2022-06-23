@@ -229,6 +229,9 @@ one("builder-a")
 #       service_account: "noop@example.com"
 #     }
 #   }
+#   constraints {
+#     service_accounts: "noop@example.com"
+#   }
 # }
 # ===
 #

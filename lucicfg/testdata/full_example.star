@@ -863,6 +863,9 @@ lucicfg.emit(
 #       }
 #     }
 #   }
+#   constraints {
+#     service_accounts: "builder@example.com"
+#   }
 # }
 # buckets {
 #   name: "inline"
@@ -936,6 +939,9 @@ lucicfg.emit(
 #         '}'
 #       service_account: "builder@example.com"
 #     }
+#   }
+#   constraints {
+#     service_accounts: "builder@example.com"
 #   }
 # }
 # buckets {
