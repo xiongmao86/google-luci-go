@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3d1783_6bceffff",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/bucket.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-23T00:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8678a9f_3285dac8",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 106
+      },
+      "revId": "2c3aaf16de70821762db0316148c19d8edba3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a56e037_bab41914",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-22T22:43:58Z",
       "side": 1,
       "message": "It doesn\u0027t have to be unique. There\u0027s a value in it not to be unique. There\u0027s a constraint now that a bucket can have only one shadow. Instead of enforcing it manually in generators.star, we can make the graph structure enforce it by picking a key and using the fact that nodes aren\u0027t allowed to be double-defined by default. This has advantage of error messages pointing exactly to where the double definition happened (with stack traces).\n\nAnother concern when picking keys and relations is how error messages would look like. I think we\u0027d like\n\n```\nluci.bucket(name \u003d \"bucket\")\nluci.bucket(name \u003d \"shadow\", shadows \u003d \"undefined-bucket\")\n```\n\nto error with a message like \n\n```\nluci.bucket(\"shadow\") in \"shadows\" refers to undefined luci.bucket(\"undefined-bucket\")\n```\n\nFinally, we also need to support self-shadowing, so using edges directly between luci.bucket(...) nodes won\u0027t work (lucicfg graph forbids cycles).\n\nHere\u0027s what I propose:\n\n1. Declaring a bucket \u003cb\u003e also declares an empty node with a key (kinds.SHADOW_BUCKET, \u003cb\u003e). This will be used exclusively to make error messages prettier.\n\n2. Declaring that bucket \u003cs\u003e is a shadow of \u003cb\u003e results in:\n   a. Node (kinds.SHADOW_OF, \u003cb\u003e), props \u003d {\"shadow\": \u003cs\u003e)\n   b. Edge (kinds.BUCKET, \u003cs\u003e) \u003d\u003e (kinds.SHADOW_BUCKET, \u003cb\u003e)\n   \n2.a would ensure we get a double-shadow errors and 2.b ensure that typos in \"shadow\" result in nicer looking error messages.\n\nHere\u0027s the actual code:\n\n```\n# common.star\n\n    # Nodes used to declare shadow buckets.\n    SHADOWED_BUCKET \u003d \"luci.shadowed_bucket\",\n    SHADOW_OF \u003d \"luci.shadow_of\",\n\n...\n\n    # Nodes used to declare shadow buckets.\n    shadowed_bucket \u003d lambda bucket_key: _namespaced_key(kinds.SHADOWED_BUCKET, bucket_key.id),\n    shadow_of \u003d lambda bucket_key: _namespaced_key(kinds.SHADOW_OF, bucket_key.id),\n\n\n# bucket.star\n\n\n    # This node will be used by `shadows` relation below to represent the\n    # shadowed bucket. We can\u0027t use luci.bucket(...) node directly since buckets\n    # can be shadows of themselves and using luci.bucket(...) would introduce\n    # a forbidden dependency cycle.\n    graph.add_node(keys.shadowed_bucket(key))\n\n    if shadows !\u003d None:\n        shadows \u003d keys.bucket(shadows)\n        # Use a non-idempotent node to make sure we have only one shadow\n        # associated with `shadows`.\n        graph.add_node(keys.shadow_of(shadows), props \u003d {\"shadow\": name})\n        # Use an edge to make sure that `shadows` bucket is actually defined.\n        graph.add_edge(key, keys.shadowed_bucket(shadows), title\u003d\"shadows\")\n\n\n# generators.star\n\ndef _buildbucket_shadow(bucket):\n    \"\"\"luci.bucket(...) node \u003d\u003e buildbucket_pb.Shadow or None.\"\"\"\n    shadow \u003d graph.node(keys.shadow_of(bucket.key))\n    if shadow:\n        return shadow.props.shadow\n    return None\n\n```\n\n\nAnd here are error messages:\n\n```\n# Undefined reference:\n\nTraceback (most recent call last):\n  //testdata/misc/shadow_bucket.star:6:12: in \u003ctoplevel\u003e\n  \u003cbuiltin\u003e: in _bucket\n  @stdlib//internal/graph.star:172:28: in _add_edge\nError: luci.bucket(\"shadow\") in \"shadows\" refers to undefined luci.shadowed_bucket(\"unknown-bucket\")\n\n# Double shadows:\n\nTraceback (most recent call last):\n  //testdata/misc/shadow_bucket.star:7:12: in \u003ctoplevel\u003e\n  \u003cbuiltin\u003e: in _bucket\n  @stdlib//internal/graph.star:139:28: in _add_node\nError: luci.shadow_of(\"bucket\") is redeclared, previous declaration:\nTraceback (most recent call last):\n  //testdata/misc/shadow_bucket.star:6:12: in \u003ctoplevel\u003e\n  \u003cbuiltin\u003e: in _bucket\n  @stdlib//internal/graph.star:139:28: in _add_node\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 55
+      },
+      "revId": "2c3aaf16de70821762db0316148c19d8edba3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ea763f_210c9ed7",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/bucket.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-23T00:18:14Z",
+      "side": 1,
+      "message": "Thanks for the detailed comment!\n\nOne thing I want to confirm: for buckets shadow themselves, I assume you were worried about the case like luci.bucket(name\u003d\"bucket\" shadows\u003d[\"bucket\"]), right? Otherwise by default we consider a bucket to shadow itself if its shadow field is empty.",
+      "parentUuid": "5a56e037_bab41914",
       "range": {
         "startLine": 72,
         "startChar": 0,

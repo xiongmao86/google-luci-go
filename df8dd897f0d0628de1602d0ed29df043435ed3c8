@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e225ba9_4a10076c",
+        "filename": "lucicfg/doc/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-23T00:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eb45fbf_2f70ccef",
+      "range": {
+        "startLine": 1312,
+        "startChar": 51,
+        "endLine": 1312,
+        "endChar": 58
+      },
+      "revId": "df8dd897f0d0628de1602d0ed29df043435ed3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8845a9a6_764aeebf",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd2ff5f_328ffb73",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/bucket.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-23T00:18:14Z",
+      "side": 1,
+      "message": "Oh yeah originally we were thinking of limiting a bucket to only shadow one bucket. But with the current approach it shouldn\u0027t matter. Done.",
+      "parentUuid": "8845a9a6_764aeebf",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "revId": "df8dd897f0d0628de1602d0ed29df043435ed3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb0ce792_6fb0c003",
@@ -77,6 +125,24 @@
       "writtenOn": "2022-06-22T22:43:58Z",
       "side": 1,
       "message": "this needs more tests:\n\n1. Self-shadowing (is it allowed? if so, needs a test).\n2. Multiple buckets sharing the same single shadow bucket (how to define it right now without copy-pasting luci.bucket(...) definition twice?).\n3. Test for failure message when the shadowed bucket doesn\u0027t exist.\n3. Test for failure message when there are multiple shadows of a single bucket.\n\nTests for failures will have to be in their own files and look like this: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/testdata/errors/bucket_without_project.star (\"Expect errors like\").\n\nError message must return some information helping to identify what caused the error. E.g. right now \n\n```\nluci.bucket(name \u003d \"shadow_1\", shadows \u003d \"bucket\")\nluci.bucket(name \u003d \"shadow_2\", shadows \u003d \"bucket\")\n```\n\nresults in \n\n```\nError: multiple shadow buckets for one bucket are\u0027t allowed\n```\n\nwhich has no reference to any of the things. In large configs it might be very hard to identify what causes such errors.\n\nI proposed how to do it using graph structure in another comment. lucicfg code uses this pattern of (ab)using graph structure a lot to enforce relational constraints.",
+      "revId": "df8dd897f0d0628de1602d0ed29df043435ed3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44fdeec_0ca220ec",
+        "filename": "lucicfg/testdata/misc/shadow_bucket.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-23T00:18:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb0ce792_6fb0c003",
       "revId": "df8dd897f0d0628de1602d0ed29df043435ed3c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
