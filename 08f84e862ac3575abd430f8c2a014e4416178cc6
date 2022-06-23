@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe18bec_002c1c8c",
+        "filename": "auth_service/impl/info/info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-23T01:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "261dd06d_0b4249f2",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "08f84e862ac3575abd430f8c2a014e4416178cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a65c504_9b999437",
@@ -65,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1554bf7_1eaccccd",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-23T01:30:10Z",
+      "side": 1,
+      "message": "Added documentation.",
+      "parentUuid": "1a65c504_9b999437",
+      "range": {
+        "startLine": 357,
+        "startChar": 66,
+        "endLine": 357,
+        "endChar": 82
+      },
+      "revId": "08f84e862ac3575abd430f8c2a014e4416178cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d55084a7_c2282e09",
@@ -78,6 +126,30 @@
       "writtenOn": "2022-06-22T21:00:02Z",
       "side": 1,
       "message": "it would be simpler to just install it into the root server context:\n\n```\nsrv.Context \u003d info.SetImageVersion(srv.Context, srv.Options.ImageVersion())\n```\n\nThe root context gets inherited by everything.\n\n(I think I\u0027ll also add some API to expose server-global information in a more systematic way later...)",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 52
+      },
+      "revId": "08f84e862ac3575abd430f8c2a014e4416178cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f3b844_e8d51ced",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-23T01:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d55084a7_c2282e09",
       "range": {
         "startLine": 91,
         "startChar": 3,
