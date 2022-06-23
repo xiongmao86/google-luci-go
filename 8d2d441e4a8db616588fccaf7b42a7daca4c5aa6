@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38ec2fb_4e52cf58",
+        "filename": "cv/internal/cvtesting/benchmarks/cl_1k_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-23T23:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1200aeb2_7fa2c94e",
+      "range": {
+        "startLine": 132,
+        "startChar": 20,
+        "endLine": 132,
+        "endChar": 29
+      },
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4804e3f0_63de27b3",
@@ -54,6 +78,54 @@
       "writtenOn": "2022-06-22T23:24:07Z",
       "side": 1,
       "message": "nit: I would ensure the code to `return nil` if no single trigger found.",
+      "range": {
+        "startLine": 66,
+        "startChar": 58,
+        "endLine": 66,
+        "endChar": 71
+      },
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "553aac1e_b7e4a119",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-23T23:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4804e3f0_63de27b3",
+      "range": {
+        "startLine": 66,
+        "startChar": 58,
+        "endLine": 66,
+        "endChar": 71
+      },
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b804ff0e_d54e2860",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-23T23:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4804e3f0_63de27b3",
       "range": {
         "startLine": 66,
         "startChar": 58,
@@ -81,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9477b463_d877955d",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-23T23:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc86624_6d771ceb",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0d79443_0932c9ae",
@@ -94,6 +184,24 @@
       "writtenOn": "2022-06-22T23:24:07Z",
       "side": 1,
       "message": "please revert",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e19d37_b94244cc",
+        "filename": "cv/internal/prjmanager/prjpb/storage.pb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-23T23:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0d79443_0932c9ae",
       "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84afe509_eb417527",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-23T23:13:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8fef91d5_291ab62f",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3b148c9_a8996e36",
@@ -157,6 +289,24 @@
       "writtenOn": "2022-06-22T23:24:07Z",
       "side": 1,
       "message": "Should we make them exported so that caller can directly access and/or mutate triggers? Therefore, you don\u0027t really need method like `CQVoteTrigger` or `Add`.",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "747c0ac2_8ef6435a",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-23T23:13:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e3b148c9_a8996e36",
       "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -178,6 +328,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3baf3634_a4b613c3",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-23T23:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f9131b_7bf791c8",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "454c2590_1eaf78e4",
@@ -195,6 +363,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d1bdc9_a4be2a52",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-23T23:13:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "454c2590_1eaf78e4",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90c53052_b92bd027",
@@ -208,6 +394,30 @@
       "writtenOn": "2022-06-22T21:05:43Z",
       "side": 1,
       "message": "Nit: optionally use `len` because l sort of looks like 1",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 2
+      },
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3bc6656_7049ecc0",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-23T23:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90c53052_b92bd027",
       "range": {
         "startLine": 85,
         "startChar": 1,
@@ -237,6 +447,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3db2dd0_7ba8ce8b",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-23T23:13:10Z",
+      "side": 1,
+      "message": "How about now?\n\nI do think that switching on the kind of trigger should be done by this function, just in case we need to change something.",
+      "parentUuid": "c55a494e_114a893c",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1fe84cc_d1e4133c",
         "filename": "cv/internal/run/trigger.go",
         "patchSetId": 9
@@ -248,6 +476,24 @@
       "writtenOn": "2022-06-22T21:05:43Z",
       "side": 1,
       "message": "Extra blank line?",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f9177c_a94789fb",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-23T23:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1fe84cc_d1e4133c",
       "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
