@@ -38,26 +38,51 @@ var modeToVote = map[run.Mode]int32{
 	run.FullRun: 2,
 }
 
-// Find computes the latest trigger based on CQ+1 and CQ+2 votes.
+func isNewPatchsetRunTriggerable(cg *cfgpb.ConfigGroup) bool {
+	for _, b := range cg.GetVerifiers().GetTryjob().GetBuilders() {
+		for _, mode := range b.ModeAllowlist {
+			if mode == string(run.NewPatchsetRun) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// Find computes the triggers corresponding to a given CL.
 //
-// CQ+2 a.k.a. Full Run takes priority of CQ+1 a.k.a Dry Run,
-// even if CQ+1 vote is newer. Among several equal votes, the earliest is
-// selected as the *triggering* CQ vote.
+// It will return a trigger for the latest patchset uploaded; It will also
+// compute the highest priority trigger based on CQ+1 and CQ+2 votes.
+//
+// CQ+2 a.k.a. Full Run takes priority of CQ+1 a.k.a Dry Run, even if CQ+1 vote
+// is newer. Among several equal votes, the earliest is selected as the
+// *triggering* CQ vote.
 //
 // If the applicable ConfigGroup specifies additional modes AND user who voted
 // on the *triggering* CQ vote also voted on the additional label, then the
-// additional mode is selected instead of standard Dry/Full Run.
+// additional mode is selected instead of the standard Dry/Full Run.
 //
 // Returns up to one trigger based on a vote on the Commit-Queue label.
-func Find(ci *gerritpb.ChangeInfo, cg *cfgpb.ConfigGroup) run.Triggers {
+func Find(ci *gerritpb.ChangeInfo, cg *cfgpb.ConfigGroup) *run.Triggers {
 	if ci.GetStatus() != gerritpb.ChangeStatus_NEW {
 		return nil
 	}
+	var ret *run.Triggers
+	curRevision := ci.GetCurrentRevision()
+	if isNewPatchsetRunTriggerable(cg) {
+		ret = &run.Triggers{
+			NewPatchsetRunTrigger: &run.Trigger{
+				Mode:  string(run.NewPatchsetRun),
+				Email: ci.Revisions[curRevision].GetUploader().GetEmail(),
+				Time:  ci.Revisions[curRevision].GetCreated(),
+			},
+		}
+	}
+
 	li := ci.GetLabels()[CQLabelName]
 	if li == nil {
-		return nil
+		return ret
 	}
-	curRevision := ci.GetCurrentRevision()
 
 	// Check if there was a previous attempt that got canceled by means of a
 	// comment. Normally, CQDaemon would remove appropriate label, but in case
@@ -74,7 +99,7 @@ func Find(ci *gerritpb.ChangeInfo, cg *cfgpb.ConfigGroup) run.Triggers {
 
 	largest := int32(0)
 	var earliest time.Time
-	var ret *run.Trigger
+	var cqTrigger *run.Trigger
 	for _, ai := range li.GetAll() {
 		val := ai.GetValue()
 		switch {
@@ -101,19 +126,18 @@ func Find(ci *gerritpb.ChangeInfo, cg *cfgpb.ConfigGroup) run.Triggers {
 			// Equal timestamps shouldn't really ever happen.
 			continue
 		}
-		ret = &run.Trigger{
+		cqTrigger = &run.Trigger{
 			Mode:            string(voteToMode[val]),
 			GerritAccountId: ai.GetUser().GetAccountId(),
 			Time:            ai.GetDate(),
 			Email:           ai.GetUser().GetEmail(),
 		}
 	}
-	if ret == nil {
-		return nil
+	if cqTrigger == nil {
+		return ret
 	}
-
 	for _, mode := range cg.GetAdditionalModes() {
-		if applyAdditionalMode(ci, mode, ret) {
+		if applyAdditionalMode(ci, mode, cqTrigger) {
 			// first one wins
 			break
 		}
@@ -124,11 +148,15 @@ func Find(ci *gerritpb.ChangeInfo, cg *cfgpb.ConfigGroup) run.Triggers {
 	// and yet *this* CQ attempt started only when new patchset was created.
 	// So, attempt start is the latest of timestamps (CQ vote, this patchset
 	// creation).
-	revisionTs := ci.Revisions[curRevision].GetCreated()
-	if ret.GetTime().AsTime().Before(revisionTs.AsTime()) {
-		ret.Time = revisionTs
+	revisionTS := ci.Revisions[curRevision].GetCreated()
+	if cqTrigger.GetTime().AsTime().Before(revisionTS.AsTime()) {
+		cqTrigger.Time = revisionTS
 	}
-	return run.Triggers{ret}
+	if ret == nil {
+		ret = &run.Triggers{}
+	}
+	ret.CQVoteTrigger = cqTrigger
+	return ret
 }
 
 func applyAdditionalMode(ci *gerritpb.ChangeInfo, mode *cfgpb.Mode, res *run.Trigger) bool {

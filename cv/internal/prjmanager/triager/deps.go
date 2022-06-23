@@ -59,11 +59,12 @@ func triageDeps(pcl *prjpb.PCL, cgIndex int32, pm pmState) *triagedDeps {
 	for _, dep := range pcl.GetDeps() {
 		dPCL := pm.PCL(dep.GetClid())
 		res.categorize(pcl, cgIndex, cg, dPCL, dep)
-		cqTrigger := run.Triggers(dPCL.GetTriggers()).CQVoteTrigger()
-		if cqTrigger != nil {
-			if tPB := cqTrigger.GetTime(); tPB != nil {
-				if t := tPB.AsTime(); res.lastCQVoteTriggered.IsZero() || res.lastCQVoteTriggered.Before(t) {
-					res.lastCQVoteTriggered = t
+		if dTriggers := dPCL.GetTriggers(); dTriggers != nil {
+			if cqTrigger := dTriggers.CQVoteTrigger; cqTrigger != nil {
+				if tPB := cqTrigger.GetTime(); tPB != nil {
+					if t := tPB.AsTime(); res.lastCQVoteTriggered.IsZero() || res.lastCQVoteTriggered.Before(t) {
+						res.lastCQVoteTriggered = t
+					}
 				}
 			}
 		}
@@ -151,11 +152,16 @@ func (t *triagedDeps) categorize(pcl *prjpb.PCL, cgIndex int32, cg *cfgpb.Config
 		return
 	}
 
-	tr := run.Triggers(pcl.GetTriggers()).CQVoteTrigger()
+	var tr, dtr *run.Trigger
+	if trs := pcl.GetTriggers(); trs != nil {
+		tr = trs.CQVoteTrigger
+	}
 	if cg.GetCombineCls() == nil {
 		t.categorizeSingle(tr, dep, cg)
 	} else {
-		dtr := run.Triggers(dPCL.GetTriggers()).CQVoteTrigger()
+		if dtrs := dPCL.GetTriggers(); dtrs != nil {
+			dtr = dtrs.CQVoteTrigger
+		}
 		t.categorizeCombinable(tr, dtr, dep)
 	}
 }

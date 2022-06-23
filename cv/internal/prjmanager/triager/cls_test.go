@@ -114,7 +114,7 @@ func TestCLsTriage(t *testing.T) {
 				Clid:               1,
 				ConfigGroupIndexes: []int32{singIdx},
 				Status:             prjpb.PCL_OK,
-				Triggers:           []*run.Trigger{dryRun(epoch)},
+				Triggers:           &run.Triggers{CQVoteTrigger: dryRun(epoch)},
 				Submitted:          false,
 				Deps:               nil,
 			}}
@@ -239,7 +239,7 @@ func TestCLsTriage(t *testing.T) {
 					Clid:               1,
 					ConfigGroupIndexes: []int32{singIdx},
 					Status:             prjpb.PCL_OK,
-					Triggers:           []*run.Trigger{dryRun(epoch)},
+					Triggers:           &run.Triggers{CQVoteTrigger: dryRun(epoch)},
 					Submitted:          false,
 					Deps:               nil,
 				},
@@ -247,7 +247,7 @@ func TestCLsTriage(t *testing.T) {
 					Clid:               2,
 					ConfigGroupIndexes: []int32{singIdx},
 					Status:             prjpb.PCL_OK,
-					Triggers:           []*run.Trigger{dryRun(epoch)},
+					Triggers:           &run.Triggers{CQVoteTrigger: dryRun(epoch)},
 					Submitted:          false,
 					Deps:               []*changelist.Dep{{Clid: 1, Kind: changelist.DepKind_HARD}},
 				},
@@ -255,7 +255,7 @@ func TestCLsTriage(t *testing.T) {
 					Clid:               3,
 					ConfigGroupIndexes: []int32{singIdx},
 					Status:             prjpb.PCL_OK,
-					Triggers:           []*run.Trigger{dryRun(epoch)},
+					Triggers:           &run.Triggers{CQVoteTrigger: dryRun(epoch)},
 					Submitted:          false,
 					Deps:               []*changelist.Dep{{Clid: 1, Kind: changelist.DepKind_SOFT}, {Clid: 2, Kind: changelist.DepKind_HARD}},
 				},
@@ -272,7 +272,7 @@ func TestCLsTriage(t *testing.T) {
 			})
 
 			Convey("Full run at the bottom (CL1) and dry run elsewhere is also OK", func() {
-				sup.PCL(1).Triggers = []*run.Trigger{fullRun(epoch)}
+				sup.PCL(1).Triggers = &run.Triggers{CQVoteTrigger: fullRun(epoch)}
 				cls := do(&prjpb.Component{Clids: []int64{1, 2, 3}})
 				So(cls, ShouldHaveLength, 3)
 				for _, info := range cls {
@@ -282,7 +282,7 @@ func TestCLsTriage(t *testing.T) {
 			})
 
 			Convey("Full Run on #3 is purged if its deps aren't submitted", func() {
-				sup.PCL(3).Triggers = []*run.Trigger{fullRun(epoch)}
+				sup.PCL(3).Triggers = &run.Triggers{CQVoteTrigger: fullRun(epoch)}
 				cls := do(&prjpb.Component{Clids: []int64{1, 2, 3}})
 				So(cls[1].ready, ShouldBeTrue)
 				So(cls[2].ready, ShouldBeTrue)
@@ -313,7 +313,7 @@ func TestCLsTriage(t *testing.T) {
 				sup.PCL(1).Triggers = nil
 				sup.PCL(1).Submitted = true
 				// PCL(2) is still not submitted.
-				sup.PCL(3).Triggers = []*run.Trigger{fullRun(epoch)}
+				sup.PCL(3).Triggers = &run.Triggers{CQVoteTrigger: fullRun(epoch)}
 				cls := do(&prjpb.Component{
 					Clids: []int64{1, 2, 3},
 					Pruns: []*prjpb.PRun{{Id: "r1", Clids: []int64{1}}},
@@ -355,7 +355,7 @@ func TestCLsTriage(t *testing.T) {
 					Clid:               1,
 					ConfigGroupIndexes: []int32{combIdx},
 					Status:             prjpb.PCL_OK,
-					Triggers:           []*run.Trigger{dryRun(epoch)},
+					Triggers:           &run.Triggers{CQVoteTrigger: dryRun(epoch)},
 					Submitted:          false,
 					Deps:               []*changelist.Dep{{Clid: 2, Kind: changelist.DepKind_SOFT}},
 				},
@@ -363,7 +363,7 @@ func TestCLsTriage(t *testing.T) {
 					Clid:               2,
 					ConfigGroupIndexes: []int32{combIdx},
 					Status:             prjpb.PCL_OK,
-					Triggers:           []*run.Trigger{dryRun(epoch)},
+					Triggers:           &run.Triggers{CQVoteTrigger: dryRun(epoch)},
 					Submitted:          false,
 					Deps:               []*changelist.Dep{{Clid: 1, Kind: changelist.DepKind_SOFT}},
 				},
@@ -371,7 +371,7 @@ func TestCLsTriage(t *testing.T) {
 					Clid:               3,
 					ConfigGroupIndexes: []int32{combIdx},
 					Status:             prjpb.PCL_OK,
-					Triggers:           []*run.Trigger{dryRun(epoch)},
+					Triggers:           &run.Triggers{CQVoteTrigger: dryRun(epoch)},
 					Submitted:          false,
 					Deps:               []*changelist.Dep{{Clid: 1, Kind: changelist.DepKind_SOFT}, {Clid: 2, Kind: changelist.DepKind_SOFT}},
 				},
@@ -389,8 +389,8 @@ func TestCLsTriage(t *testing.T) {
 			Convey("Full Run on #1 and #2 can co-exist, but Dry run on #3 is purged", func() {
 				// This scenario documents current CQDaemon behavior. This isn't desired
 				// long term though.
-				sup.PCL(1).Triggers = []*run.Trigger{fullRun(epoch)}
-				sup.PCL(2).Triggers = []*run.Trigger{fullRun(epoch)}
+				sup.PCL(1).Triggers = &run.Triggers{CQVoteTrigger: fullRun(epoch)}
+				sup.PCL(2).Triggers = &run.Triggers{CQVoteTrigger: fullRun(epoch)}
 				cls := do(&prjpb.Component{Clids: []int64{1, 2, 3}})
 				So(cls[1].ready, ShouldBeTrue)
 				So(cls[2].ready, ShouldBeTrue)
@@ -457,7 +457,7 @@ func TestCLsTriage(t *testing.T) {
 					Clid:               2,
 					ConfigGroupIndexes: []int32{combIdx},
 					Status:             prjpb.PCL_OK,
-					Triggers:           []*run.Trigger{dryRun(epoch)},
+					Triggers:           &run.Triggers{CQVoteTrigger: dryRun(epoch)},
 					Deps:               []*changelist.Dep{{Clid: 1, Kind: changelist.DepKind_SOFT}},
 				},
 			}

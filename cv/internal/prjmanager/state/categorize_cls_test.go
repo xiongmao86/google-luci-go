@@ -258,7 +258,6 @@ func TestCategorizeAndLoadActiveIntoPCLs(t *testing.T) {
 					Eversion: cls[11].EVersion,
 					Status:   prjpb.PCL_UNWATCHED,
 					Deps:     nil, // not visible to this project
-					Triggers: nil, // not visible to this project
 				},
 			})
 			So(state.PB, ShouldResembleProto, pb)
@@ -383,7 +382,7 @@ func TestCategorizeAndLoadActiveIntoPCLs(t *testing.T) {
 					Eversion: 1,
 					Status:   prjpb.PCL_OK,
 					Deps:     deps,
-					Triggers: run.Triggers{{
+					Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 						GerritAccountId: 1,
 						Mode:            string(run.DryRun),
 						Time:            timestamppb.New(t),

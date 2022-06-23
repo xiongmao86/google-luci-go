@@ -60,7 +60,7 @@ func TestUpdateConfig(t *testing.T) {
 				Run:        datastore.MakeKey(ctx, run.RunKind, string(runID)),
 				ID:         common.CLID(ci.GetNumber()),
 				ExternalID: changelist.MustGobID(gHost, ci.GetNumber()),
-				Trigger:    triggers.CQVoteTrigger(),
+				Trigger:    triggers.CQVoteTrigger,
 				Detail: &changelist.Snapshot{
 					Patchset: ci.GetRevisions()[ci.GetCurrentRevision()].GetNumber(),
 					Kind: &changelist.Snapshot_Gerrit{

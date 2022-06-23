@@ -50,6 +50,8 @@ message KickManageProjectTask {
 //
 // Queue: "purge-project-cl".
 message PurgeCLTask {
+  // Next field id: 8
+
   string luci_project = 1;
   PurgingCL purging_cl = 2;
 
@@ -60,5 +62,5 @@ message PurgeCLTask {
   // Applicable config groups of this CL within the given LUCI Project.
   repeated string config_groups = 6;
 
-  repeated  cv.internal.run.Trigger triggers = 7;
+   cv.internal.run.Triggers triggers = 7;
 }
