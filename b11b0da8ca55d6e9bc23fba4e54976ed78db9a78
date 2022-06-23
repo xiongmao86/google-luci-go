@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "664e7d50_f8990790",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-23T17:30:30Z",
+      "side": 1,
+      "message": "lgtm, but ew (imo uuid format is useless... vadim we may want to relax this on swarming to be \"a string\" instead...)",
+      "revId": "b11b0da8ca55d6e9bc23fba4e54976ed78db9a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
