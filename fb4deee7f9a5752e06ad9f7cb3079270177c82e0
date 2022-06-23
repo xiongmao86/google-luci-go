@@ -3,6 +3,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0d1e1a6d_8d142c0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-23T22:51:16Z",
+      "side": 1,
+      "message": "+ Robbie for datastore PLS magic",
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79aaadf_2a640ad1",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-23T22:51:16Z",
+      "side": 1,
+      "message": "nit: `key`\n\n`i` is for integers",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 94,
+        "endChar": 6
+      },
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3e587d6f_fc0363d7",
         "filename": "auth_service/impl/model/model.go",
         "patchSetId": 1
@@ -37,6 +77,47 @@
       "writtenOn": "2022-06-23T22:33:29Z",
       "side": 1,
       "message": "I believe this line does nothing, but I\u0027ve just put it in for consistency. Happy to remove if you prefer",
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25da16e_cb111e4c",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-23T22:51:16Z",
+      "side": 1,
+      "message": "Please comment that in datastore.Property case, `v` is a value and we need to write it back to props[i] after mutating, but in datastore.PropertySlice\u0027s case, `v` is secretly a reference already. This is pretty confusing :( Maybe this should be moved to gae/datastore package to hide this confusion.",
+      "parentUuid": "e5eb462e_784b7c01",
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea4100b_ee87519d",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-23T22:51:16Z",
+      "side": 1,
+      "message": "```\ndefault:\n  panic(\"unexpected property type\") \n```\n\nor something",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 2
+      },
       "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
