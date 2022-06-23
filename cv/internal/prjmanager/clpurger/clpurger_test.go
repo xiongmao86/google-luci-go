@@ -35,7 +35,6 @@ import (
 	"go.chromium.org/luci/cv/internal/prjmanager"
 	"go.chromium.org/luci/cv/internal/prjmanager/pmtest"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
-	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
 	"go.chromium.org/luci/cv/internal/tryjob/tjcancel"
 
@@ -113,14 +112,13 @@ func TestPurgeCL(t *testing.T) {
 				Clid:        int64(clBefore.ID),
 				Deadline:    timestamppb.New(ct.Clock.Now().Add(10 * time.Minute)),
 			},
-			Trigger:  ts.CQVoteTrigger(),
 			Triggers: ts,
 			Reasons: []*changelist.CLError{
 				{Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true}},
 			},
 			ConfigGroups: []string{string(cfgMeta.ConfigGroupIDs[0])},
 		}
-		So(task.Trigger, ShouldNotBeNil)
+		So(task.Triggers.Len(), ShouldEqual, 1)
 
 		schedule := func() error {
 			return datastore.RunInTransaction(ctx, func(tCtx context.Context) error {
@@ -135,7 +133,7 @@ func TestPurgeCL(t *testing.T) {
 			ct.TQ.Run(ctx, tqtesting.StopAfterTask(prjpb.PurgeProjectCLTaskClass))
 
 			ciAfter := ct.GFake.GetChange(gHost, change).Info
-			So(trigger.Find(ciAfter, cfg.GetConfigGroups()[0]), ShouldBeNil)
+			So(trigger.Find(ciAfter, cfg.GetConfigGroups()[0]).Empty(), ShouldBeTrue)
 			So(ciAfter, gf.ShouldLastMessageContain, "owner doesn't have a preferred email")
 
 			So(fakeCLUpdater.scheduledTasks, ShouldHaveLength, 1)
@@ -180,7 +178,7 @@ func TestPurgeCL(t *testing.T) {
 				// Simulate old trigger for CQ+1, while snapshot contains CQ+2.
 				gf.CQ(+1, ct.Clock.Now().Add(-time.Hour), gf.U("user-1"))(ci)
 				task.Triggers = trigger.Find(ci, cfg.GetConfigGroups()[0])
-				task.Trigger = run.Triggers(task.Triggers).CQVoteTrigger()
+				task.Trigger = task.Triggers.CQVoteTrigger
 				So(schedule(), ShouldBeNil)
 				ct.TQ.Run(ctx, tqtesting.StopAfterTask(prjpb.PurgeProjectCLTaskClass))
 				So(loadCL().EVersion, ShouldEqual, clBefore.EVersion) // no changes.

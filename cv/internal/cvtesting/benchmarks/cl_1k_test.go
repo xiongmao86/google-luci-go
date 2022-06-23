@@ -129,7 +129,7 @@ func makePCL(cl *changelist.CL) *prjpb.PCL {
 	copy(deps, cl.Snapshot.GetDeps())
 
 	trs := trigger.Find(cl.Snapshot.GetGerrit().GetInfo(), &cfgpb.ConfigGroup{})
-	for _, tr := range trs {
+	for _, tr := range trs.All() {
 		// Copy trigger email string for realism of allocations.
 		tr.Email = tr.Email + " "
 	}

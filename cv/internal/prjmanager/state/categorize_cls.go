@@ -65,7 +65,7 @@ func isActiveStandalonePCL(pcl *prjpb.PCL, now time.Time) bool {
 	}
 	trs := pcl.GetTriggers()
 	cutoff := now.Add(-common.MaxTriggerAge)
-	for _, t := range trs {
+	for _, t := range trs.All() {
 		if t.GetTime().AsTime().After(cutoff) {
 			return true
 		}

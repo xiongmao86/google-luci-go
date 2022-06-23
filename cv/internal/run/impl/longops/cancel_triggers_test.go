@@ -88,7 +88,7 @@ func TestCancelTriggers(t *testing.T) {
 					ID:         cl.ID,
 					ExternalID: cl.ExternalID,
 					IndexedID:  cl.ID,
-					Trigger:    triggers.CQVoteTrigger(),
+					Trigger:    triggers.CQVoteTrigger,
 					Run:        datastore.MakeKey(ctx, run.RunKind, string(runID)),
 					Detail:     cl.Snapshot,
 				}
@@ -146,7 +146,7 @@ func TestCancelTriggers(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(host, ShouldEqual, gHost)
 			changeInfo := ct.GFake.GetChange(gHost, int(changeID)).Info
-			So(trigger.Find(changeInfo, cfg.GetConfigGroups()[0]), ShouldBeNil)
+			So(trigger.Find(changeInfo, cfg.GetConfigGroups()[0]).Empty(), ShouldBeTrue)
 		}
 
 		testHappyPath := func(prefix string, clCount, concurrency int) {

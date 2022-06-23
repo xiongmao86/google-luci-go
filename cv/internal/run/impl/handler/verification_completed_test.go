@@ -116,7 +116,7 @@ func TestOnVerificationCompleted(t *testing.T) {
 							},
 						},
 					},
-					Trigger: triggers.CQVoteTrigger(),
+					Trigger: triggers.CQVoteTrigger,
 				},
 				&changelist.CL{
 					ID:         1,

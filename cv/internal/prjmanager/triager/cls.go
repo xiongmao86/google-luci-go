@@ -20,7 +20,6 @@ import (
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
-	"go.chromium.org/luci/cv/internal/run"
 )
 
 // triageCLs decides whether individual CLs ought to be acted upon.
@@ -55,10 +54,10 @@ type clInfo struct {
 	triagedCL
 }
 
-// lastTriggered returns the last triggered time among this CL and its triggered
+// lastCQVoteTriggered returns the last triggered time among this CL and its triggered
 // deps. Can be zero time.Time if neither are triggered.
 func (info *clInfo) lastTriggered() time.Time {
-	thisPB := run.Triggers(info.pcl.GetTriggers()).CQVoteTrigger().GetTime()
+	thisPB := info.pcl.GetTriggers().CQVoteTrigger.GetTime()
 	switch {
 	case thisPB == nil && info.deps == nil:
 		return time.Time{}
@@ -121,7 +120,8 @@ func (info *clInfo) triageInRun(pm pmState) {
 		s == prjpb.PCL_UNWATCHED ||
 		s == prjpb.PCL_UNKNOWN ||
 		pcl.GetSubmitted() ||
-		len(pcl.GetTriggers()) == 0):
+		pcl.GetTriggers() == nil ||
+		pcl.GetTriggers().Empty()):
 		// This is expected while Run is being finalized iff PM sees updates to a
 		// CL before OnRunFinished event.
 		return
@@ -163,7 +163,7 @@ func (info *clInfo) triageInPurge(pm pmState) {
 	case pcl.GetSubmitted():
 		// Someone already submitted CL while purging was ongoing.
 		return
-	case len(pcl.GetTriggers()) == 0:
+	case pcl.GetTriggers().Empty():
 		// Likely purging effect is already visible.
 		return
 	}
@@ -196,7 +196,7 @@ func (info *clInfo) triageNew(pm pmState) {
 	switch {
 	case pcl.GetSubmitted():
 		panic(fmt.Errorf("PCL %d submitted %s", clid, assumption))
-	case len(pcl.GetTriggers()) == 0:
+	case pcl.GetTriggers().Empty():
 		panic(fmt.Errorf("PCL %d not triggered %s", clid, assumption))
 	case len(pcl.GetErrors()) > 0:
 		info.purgeReasons = pcl.GetErrors()

@@ -220,7 +220,7 @@ func TestUpdateConfig(t *testing.T) {
 						Eversion:           1,
 						ConfigGroupIndexes: []int32{0}, // g0
 						Status:             prjpb.PCL_OK,
-						Triggers: []*run.Trigger{{
+						Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 							Mode: string(run.FullRun),
 							Time: triggerTS,
 						}},
@@ -230,7 +230,7 @@ func TestUpdateConfig(t *testing.T) {
 						Eversion:           1,
 						ConfigGroupIndexes: []int32{1}, // g1
 						Status:             prjpb.PCL_OK,
-						Triggers: []*run.Trigger{{
+						Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 							Mode: string(run.DryRun),
 							Time: triggerTS,
 						}},
@@ -240,7 +240,7 @@ func TestUpdateConfig(t *testing.T) {
 						Eversion:           1,
 						ConfigGroupIndexes: []int32{1}, // g1
 						Status:             prjpb.PCL_OK,
-						Triggers: []*run.Trigger{{
+						Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 							Mode: string(run.DryRun),
 							Time: triggerTS,
 						}},
@@ -294,7 +294,7 @@ func TestUpdateConfig(t *testing.T) {
 							Eversion:           1,
 							ConfigGroupIndexes: []int32{0, 1}, // +g1, because g1 is no longer "fallback: YES"
 							Status:             prjpb.PCL_OK,
-							Triggers: []*run.Trigger{{
+							Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 								Mode: string(run.FullRun),
 								Time: triggerTS,
 							}},
@@ -408,7 +408,7 @@ func TestUpdateConfig(t *testing.T) {
 					Clid:               int64(cl101.ID),
 					Eversion:           cl101.EVersion,
 					ConfigGroupIndexes: []int32{0}, // g0
-					Triggers: []*run.Trigger{{
+					Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 						Mode: string(run.FullRun),
 						Time: triggerTS,
 					}},
@@ -422,17 +422,17 @@ func TestUpdateConfig(t *testing.T) {
 				})
 				Convey("not triggered CL", func() {
 					delete(cl101.Snapshot.GetGerrit().GetInfo().GetLabels(), trigger.CQLabelName)
-					expected.Triggers = nil
+					expected.Triggers = &run.Triggers{}
 					So(s1.makePCL(ctx, cl101), ShouldResembleProto, expected)
 				})
 				Convey("abandoned CL is not triggered even if it has CQ vote", func() {
 					cl101.Snapshot.GetGerrit().GetInfo().Status = gerritpb.ChangeStatus_ABANDONED
-					expected.Triggers = nil
+					expected.Triggers = &run.Triggers{}
 					So(s1.makePCL(ctx, cl101), ShouldResembleProto, expected)
 				})
 				Convey("Submitted CL is also not triggered even if it has CQ vote", func() {
 					cl101.Snapshot.GetGerrit().GetInfo().Status = gerritpb.ChangeStatus_MERGED
-					expected.Triggers = nil
+					expected.Triggers = &run.Triggers{}
 					expected.Submitted = true
 					So(s1.makePCL(ctx, cl101), ShouldResembleProto, expected)
 				})
@@ -444,6 +444,7 @@ func TestUpdateConfig(t *testing.T) {
 					Clid:     int64(cl101.ID),
 					Eversion: cl101.EVersion,
 					Status:   prjpb.PCL_UNKNOWN,
+					Triggers: &run.Triggers{},
 				})
 			})
 
@@ -453,6 +454,7 @@ func TestUpdateConfig(t *testing.T) {
 					Clid:     int64(cl101.ID),
 					Eversion: cl101.EVersion,
 					Status:   prjpb.PCL_UNKNOWN,
+					Triggers: &run.Triggers{},
 				})
 			})
 
@@ -462,6 +464,7 @@ func TestUpdateConfig(t *testing.T) {
 					Clid:     int64(cl101.ID),
 					Eversion: cl101.EVersion,
 					Status:   prjpb.PCL_UNWATCHED,
+					Triggers: &run.Triggers{},
 				})
 			})
 
@@ -477,7 +480,7 @@ func TestUpdateConfig(t *testing.T) {
 					Eversion:           cl101.EVersion,
 					Status:             prjpb.PCL_OK,
 					ConfigGroupIndexes: []int32{0}, // g0
-					Triggers: []*run.Trigger{{
+					Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 						Mode: string(run.FullRun),
 						Time: triggerTS,
 					}},
@@ -584,7 +587,7 @@ func TestOnCLsUpdated(t *testing.T) {
 					Eversion:           1,
 					ConfigGroupIndexes: []int32{0}, // g0
 					Status:             prjpb.PCL_OK,
-					Triggers: []*run.Trigger{{
+					Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 						Mode: string(run.FullRun),
 						Time: triggerTS,
 					}},
@@ -641,7 +644,7 @@ func TestOnCLsUpdated(t *testing.T) {
 						Eversion:           1,
 						ConfigGroupIndexes: []int32{1}, // g1
 						Status:             prjpb.PCL_OK,
-						Triggers: []*run.Trigger{{
+						Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 							Mode: string(run.DryRun),
 							Time: triggerTS,
 						}},
@@ -672,7 +675,7 @@ func TestOnCLsUpdated(t *testing.T) {
 				Eversion:           1,
 				ConfigGroupIndexes: []int32{0}, // g0
 				Status:             prjpb.PCL_OK,
-				Triggers: []*run.Trigger{{
+				Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 					Mode: string(run.FullRun),
 					Time: triggerTS,
 				}},
@@ -689,7 +692,7 @@ func TestOnCLsUpdated(t *testing.T) {
 						Eversion:           1,
 						ConfigGroupIndexes: []int32{1}, // g1
 						Status:             prjpb.PCL_OK,
-						Triggers: []*run.Trigger{{
+						Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 							Mode: string(run.DryRun),
 							Time: triggerTS,
 						}},
@@ -725,7 +728,7 @@ func TestOnCLsUpdated(t *testing.T) {
 						Eversion:           1,
 						ConfigGroupIndexes: []int32{1}, // g1
 						Status:             prjpb.PCL_OK,
-						Triggers: []*run.Trigger{{
+						Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 							Mode: string(run.DryRun),
 							Time: triggerTS,
 						}},
@@ -735,7 +738,7 @@ func TestOnCLsUpdated(t *testing.T) {
 						Eversion:           3,
 						ConfigGroupIndexes: []int32{1}, // g1
 						Status:             prjpb.PCL_OK,
-						Triggers: []*run.Trigger{{
+						Triggers: &run.Triggers{CQVoteTrigger: &run.Trigger{
 							Mode: string(run.DryRun),
 							Time: triggerTS,
 						}},
@@ -770,6 +773,7 @@ func TestOnCLsUpdated(t *testing.T) {
 				Eversion:           1,
 				ConfigGroupIndexes: []int32{},
 				Status:             prjpb.PCL_UNWATCHED,
+				Triggers:           &run.Triggers{},
 			})
 			pb1.RepartitionRequired = true
 			So(s1.PB, ShouldResembleProto, pb1)
@@ -1122,7 +1126,7 @@ func defaultPCL(cl *changelist.CL) *prjpb.PCL {
 	ci := cl.Snapshot.GetGerrit().GetInfo()
 	if ci != nil {
 		p.Triggers = trigger.Find(ci, &cfgpb.ConfigGroup{})
-		for _, t := range p.Triggers {
+		for _, t := range p.Triggers.All() {
 			t.Email = ""
 			t.GerritAccountId = 0
 		}
