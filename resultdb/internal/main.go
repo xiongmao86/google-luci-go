@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/luci/server/gerritauth"
 	"go.chromium.org/luci/server/limiter"
 	"go.chromium.org/luci/server/module"
+	"go.chromium.org/luci/server/quota"
 	"go.chromium.org/luci/server/redisconn"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/span"
@@ -32,6 +33,7 @@ func Main(init func(srv *server.Server) error) {
 		gerritauth.NewModuleFromFlags(),
 		limiter.NewModuleFromFlags(),
 		redisconn.NewModuleFromFlags(),
+		quota.NewModuleFromFlags(),
 		secrets.NewModuleFromFlags(),
 		span.NewModuleFromFlags(),
 		tq.NewModuleFromFlags(),
