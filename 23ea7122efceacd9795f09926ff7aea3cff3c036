@@ -71,6 +71,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cd322e1b_624af4b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-23T18:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d37d9f_1b613b6a",
+      "revId": "23ea7122efceacd9795f09926ff7aea3cff3c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9eadbf1_913505b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-23T18:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7764c3ed_c24c0cdf",
+      "revId": "23ea7122efceacd9795f09926ff7aea3cff3c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aecb2b6c_eb2ebbc7",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
         "patchSetId": 2
@@ -117,6 +153,30 @@
       "writtenOn": "2022-06-23T18:14:56Z",
       "side": 1,
       "message": "To keep the comment accurate: We could either update the comment to say \"matching only project or project and path\" (or there could be another block below separated out for the case of specifying project and path).",
+      "range": {
+        "startLine": 530,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 26
+      },
+      "revId": "23ea7122efceacd9795f09926ff7aea3cff3c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d185dcc1_87b66776",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-23T18:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "026821e4_0ab31709",
       "range": {
         "startLine": 530,
         "startChar": 0,
