@@ -22,12 +22,16 @@ import (
 
 	"google.golang.org/genproto/googleapis/bytestream"
 	sppb "google.golang.org/genproto/googleapis/spanner/v1"
+	"google.golang.org/grpc"
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gerritauth"
+	"go.chromium.org/luci/server/quota"
+	quotapb "go.chromium.org/luci/server/quota/proto"
+	"go.chromium.org/luci/server/quota/quotaconfig"
 
 	"go.chromium.org/luci/resultdb/internal"
 	"go.chromium.org/luci/resultdb/internal/artifactcontent"
@@ -108,6 +112,26 @@ func InitServer(srv *server.Server, opts Options) error {
 
 	srv.RegisterUnaryServerInterceptor(spanutil.SpannerDefaultsInterceptor(sppb.RequestOptions_PRIORITY_MEDIUM))
 	srv.RegisterUnaryServerInterceptor(rpcutil.IdentityKindCountingInterceptor())
+	quotacfg, err := quotaconfig.NewMemory(context.Background(), []*quotapb.Policy{
+		{
+			Name:          "rpc_10min/${user}",
+			Resources:     1200, // 10 minutes * 2 RPC/second
+			Replenishment: 2,    // per second
+		},
+		{
+			// TODO: this isn't a real identity, of course!
+			Name:          "rpc_10min/project:fuchsia",
+			Resources:     60000, // 10 minutes * 100 RPC/second
+			Replenishment: 100,   // per second
+		},
+	})
+	if err != nil {
+		return errors.Annotate(err, "failed to initialize quotaconfig").Err()
+	}
+	srv.RegisterUnaryServerInterceptor(func(ctx context.Context, req interface{}, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp interface{}, err error) {
+		ctx = quota.Use(ctx, quotacfg)
+		return handler(ctx, req)
+	})
 	return nil
 }
 
