@@ -57,6 +57,7 @@ load("@stdlib//internal/validate.star", "validate")
 #   luci.console_view_entry -> list.builder_ref
 #   luci.cq_verifiers_root -> [luci.cq_tryjob_verifier]
 #   luci.cq_group -> [luci.cq_tryjob_verifier]
+#   luci.cq_group -> luci.cq_user_quota_config
 #   luci.cq_tryjob_verifier -> luci.builder_ref
 #   luci.cq_tryjob_verifier -> luci.cq_equivalent_builder
 #   luci.cq_equivalent_builder -> luci.builder_ref
@@ -159,6 +160,7 @@ kinds = struct(
     CQ = "luci.cq",
     CQ_GROUP = "luci.cq_group",
     CQ_TRYJOB_VERIFIER = "luci.cq_tryjob_verifier",
+    CQ_USER_QUOTA_CONFIG = "luci.cq_user_quota_config",
     NOTIFY = "luci.notify",
     NOTIFIABLE = "luci.notifiable",  # either luci.notifier or luci.tree_closer
     NOTIFIER_TEMPLATE = "luci.notifier_template",
@@ -195,6 +197,7 @@ keys = struct(
     external_console_view = lambda ref: _project_scoped_key(kinds.EXTERNAL_CONSOLE_VIEW, "external_console_view", ref),
     cq = lambda: _namespaced_key(kinds.CQ, "..."),
     cq_group = lambda ref: _project_scoped_key(kinds.CQ_GROUP, "cq_group", ref),
+    cq_user_quota_config = lambda cq_group: _namespaced_key(kinds.CQ_USER_QUOTA_CONFIG, cq_group),
     notify = lambda: _namespaced_key(kinds.NOTIFY, "..."),
     notifiable = lambda ref: _project_scoped_key(kinds.NOTIFIABLE, "notifies", ref),
     notifier_template = lambda ref: _project_scoped_key(kinds.NOTIFIER_TEMPLATE, "template", ref),
