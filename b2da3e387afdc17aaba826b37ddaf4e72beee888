@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16bdf7f6_f87506b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-23T23:48:59Z",
+      "side": 1,
+      "message": "I\u0027ll land this CL now, since it\u0027s the same as in the proposal. Robbie, feel free to leave comments after it lands, I could address them in a follow-up.",
+      "revId": "b2da3e387afdc17aaba826b37ddaf4e72beee888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
