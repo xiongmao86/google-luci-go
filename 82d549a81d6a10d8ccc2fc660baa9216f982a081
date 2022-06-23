@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecaa6680_861b2c6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-23T17:14:59Z",
+      "side": 1,
+      "message": "belated lgtm with question",
+      "revId": "82d549a81d6a10d8ccc2fc660baa9216f982a081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77506be4_008ca442",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-23T17:14:59Z",
+      "side": 1,
+      "message": "out of curiousity, what\u0027s the remaining use case for this outside of cipd itself? Should this be named more aggressively (e.g. NewClientInternal, NewClientKWTD (know what to do), or something?)",
+      "range": {
+        "startLine": 546,
+        "startChar": 5,
+        "endLine": 546,
+        "endChar": 14
+      },
+      "revId": "82d549a81d6a10d8ccc2fc660baa9216f982a081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
