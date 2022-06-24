@@ -38,9 +38,9 @@ const maxAllowedDeps = 240
 // avoid unnecessary allocations in the most common case, but they do affect
 // the lastTriggered time.
 type triagedDeps struct {
-	// lastTriggered among *all* deps which are triggered. Can be Zero time if no
+	// lastCQVoteTriggered among *all* deps which are triggered. Can be Zero time if no
 	// dep is triggered.
-	lastTriggered time.Time
+	lastCQVoteTriggered time.Time
 
 	// submitted are already submitted deps watched by this project, though not
 	// necessarily the same config group as the dependent CL. These deps are OK.
@@ -59,9 +59,13 @@ func triageDeps(pcl *prjpb.PCL, cgIndex int32, pm pmState) *triagedDeps {
 	for _, dep := range pcl.GetDeps() {
 		dPCL := pm.PCL(dep.GetClid())
 		res.categorize(pcl, cgIndex, cg, dPCL, dep)
-		if tPB := dPCL.GetTrigger().GetTime(); tPB != nil {
-			if t := tPB.AsTime(); res.lastTriggered.IsZero() || res.lastTriggered.Before(t) {
-				res.lastTriggered = t
+		if dTriggers := dPCL.GetTriggers(); dTriggers != nil {
+			if cqTrigger := dTriggers.CQVoteTrigger; cqTrigger != nil {
+				if tPB := cqTrigger.GetTime(); tPB != nil {
+					if t := tPB.AsTime(); res.lastCQVoteTriggered.IsZero() || res.lastCQVoteTriggered.Before(t) {
+						res.lastCQVoteTriggered = t
+					}
+				}
 			}
 		}
 	}
@@ -148,10 +152,10 @@ func (t *triagedDeps) categorize(pcl *prjpb.PCL, cgIndex int32, cg *cfgpb.Config
 		return
 	}
 
-	tr := pcl.GetTrigger()
-	dtr := dPCL.GetTrigger()
+	tr := pcl.GetTriggers().GetCQVoteTrigger()
+	dtr := dPCL.GetTriggers().GetCQVoteTrigger()
 	if cg.GetCombineCls() == nil {
-		t.categorizeSingle(tr, dtr, dep, cg)
+		t.categorizeSingle(tr, dep, cg)
 	} else {
 		t.categorizeCombinable(tr, dtr, dep)
 	}
@@ -185,7 +189,7 @@ func (t *triagedDeps) categorizeCombinable(tr, dtr *run.Trigger, dep *changelist
 	}
 }
 
-func (t *triagedDeps) categorizeSingle(tr, dtr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
+func (t *triagedDeps) categorizeSingle(tr *run.Trigger, dep *changelist.Dep, cg *cfgpb.ConfigGroup) {
 	// dependent is guaranteed non-nil.
 	switch mode := run.Mode(tr.GetMode()); mode {
 	case run.DryRun, run.QuickDryRun:

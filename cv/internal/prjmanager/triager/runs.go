@@ -334,9 +334,10 @@ func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.Co
 		opts = run.MergeOptions(opts, run.ExtractOptions(cl.Snapshot))
 
 		// Restore email, which Project Manager doesn't track inside PCLs.
-		tr := trigger.Find(cl.Snapshot.GetGerrit().GetInfo(), cg.Content).CQVoteTrigger()
-		if tr.GetMode() != pcl.GetTrigger().GetMode() {
-			panic(fmt.Errorf("inconsistent Trigger in PM (%s) vs freshly extracted (%s)", pcl.GetTrigger(), tr))
+		tr := trigger.Find(cl.Snapshot.GetGerrit().GetInfo(), cg.Content).GetCQVoteTrigger()
+
+		if tr.GetMode() != pcl.GetTriggers().GetCQVoteTrigger().GetMode() {
+			panic(fmt.Errorf("inconsistent Trigger in PM (%s) vs freshly extracted (%s)", pcl.GetTriggers().GetCQVoteTrigger(), tr))
 		}
 
 		bcls[i] = runcreator.CL{
@@ -346,12 +347,12 @@ func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.Co
 			Snapshot:         cl.Snapshot,
 		}
 	}
-
+	cqTrigger := combo.latestTriggered.pcl.GetTriggers().GetCQVoteTrigger()
 	return &runcreator.Creator{
 		ConfigGroupID:            cg.ID,
 		LUCIProject:              cg.ProjectString(),
-		Mode:                     run.Mode(combo.latestTriggered.pcl.GetTrigger().GetMode()),
-		CreateTime:               combo.latestTriggered.pcl.GetTrigger().GetTime().AsTime(),
+		Mode:                     run.Mode(cqTrigger.GetMode()),
+		CreateTime:               cqTrigger.GetTime().AsTime(),
 		Owner:                    owner,
 		Options:                  opts,
 		ExpectedIncompleteRunIDs: nil, // no Run is expected
@@ -403,7 +404,8 @@ func (c combo) String() string {
 		sb.WriteRune(']')
 	}
 	if c.latestTriggered != nil {
-		fmt.Fprintf(&sb, " latestTriggered=%d at %s", c.latestTriggered.pcl.GetClid(), c.latestTriggered.pcl.GetTrigger().GetTime().AsTime())
+		t := c.latestTriggered.pcl.GetTriggers().GetCQVoteTrigger()
+		fmt.Fprintf(&sb, " latestTriggered=%d at %s", c.latestTriggered.pcl.GetClid(), t.GetTime().AsTime())
 	}
 	sb.WriteRune(')')
 	return sb.String()
@@ -425,7 +427,7 @@ func (c *combo) add(info *clInfo) {
 		c.withNotYetLoadedDeps = info
 	}
 
-	if pb := info.pcl.GetTrigger().GetTime(); pb != nil {
+	if pb := info.pcl.GetTriggers().GetCQVoteTrigger().GetTime(); pb != nil {
 		t := pb.AsTime()
 		if c.maxTriggeredTime.IsZero() || t.After(c.maxTriggeredTime) {
 			c.maxTriggeredTime = t
