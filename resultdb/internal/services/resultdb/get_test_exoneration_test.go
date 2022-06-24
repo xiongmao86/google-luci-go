@@ -46,6 +46,7 @@ func TestValidateGetTestExonerationRequest(t *testing.T) {
 func TestGetTestExoneration(t *testing.T) {
 	Convey(`GetTestExoneration`, t, func() {
 		ctx := testutil.SpannerTestContext(t)
+		ctx = testutil.DefaultQuotaContext(ctx, t)
 
 		srv := newTestResultDBService()
 

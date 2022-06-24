@@ -68,6 +68,7 @@ func TestGetTestResult(t *testing.T) {
 				{Realm: "testproject:testrealm", Permission: rdbperms.PermGetTestResult},
 			},
 		})
+		ctx = testutil.DefaultQuotaContext(ctx, t)
 
 		srv := newTestResultDBService()
 		test := func(ctx context.Context, name string, expected *pb.TestResult) {

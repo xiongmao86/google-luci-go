@@ -69,6 +69,7 @@ func TestQueryArtifacts(t *testing.T) {
 				{Realm: "testproject:testrealm", Permission: rdbperms.PermListArtifacts},
 			},
 		})
+		ctx = testutil.DefaultQuotaContext(ctx, t)
 
 		testutil.MustApply(
 			ctx,
