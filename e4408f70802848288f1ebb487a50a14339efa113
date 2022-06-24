@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7282a63_d938ba09",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-24T19:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96d1a3f3_e03a0810",
+      "revId": "e4408f70802848288f1ebb487a50a14339efa113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89122d6e_9033ac10",
@@ -81,6 +99,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a974e1_4c747270",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-24T19:24:06Z",
+      "side": 1,
+      "message": "It is documented in config.proto.\n\nAdded the comment to main.go as well.",
+      "parentUuid": "89122d6e_9033ac10",
+      "range": {
+        "startLine": 507,
+        "startChar": 21,
+        "endLine": 507,
+        "endChar": 22
+      },
+      "revId": "e4408f70802848288f1ebb487a50a14339efa113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94ffb10_89371cd4",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-24T19:24:06Z",
+      "side": 1,
+      "message": "Done. I did\u0027n want to use \"return nil\" since I expect this function will grow in the future and this early return might be missed.",
+      "parentUuid": "a942bf70_01a56a45",
+      "range": {
+        "startLine": 506,
+        "startChar": 1,
+        "endLine": 507,
+        "endChar": 25
+      },
+      "revId": "e4408f70802848288f1ebb487a50a14339efa113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "149cb6c0_b9cdbc95",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-06-24T03:14:14Z",
       "side": 1,
       "message": "nit: this is a proto2 thing... I can\u0027t imagine any scenario where this would have any effect at all 😄",
+      "range": {
+        "startLine": 562,
+        "startChar": 2,
+        "endLine": 562,
+        "endChar": 14
+      },
+      "revId": "e4408f70802848288f1ebb487a50a14339efa113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75c2007_9ef45a97",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-24T19:24:06Z",
+      "side": 1,
+      "message": "Fine.",
+      "parentUuid": "149cb6c0_b9cdbc95",
       "range": {
         "startLine": 562,
         "startChar": 2,
