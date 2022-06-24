@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0daf71e4_2eeac053",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-24T03:14:14Z",
+      "side": 1,
+      "message": "lgtm w/ questions",
+      "revId": "e4408f70802848288f1ebb487a50a14339efa113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d1a3f3_e03a0810",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-24T03:14:14Z",
+      "side": 1,
+      "message": "worth a comment on this; I\u0027m actually not sure what this is meant for?",
+      "revId": "e4408f70802848288f1ebb487a50a14339efa113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89122d6e_9033ac10",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-24T03:14:14Z",
+      "side": 1,
+      "message": "what is \"-\"?",
+      "range": {
+        "startLine": 507,
+        "startChar": 21,
+        "endLine": 507,
+        "endChar": 22
+      },
+      "revId": "e4408f70802848288f1ebb487a50a14339efa113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "149cb6c0_b9cdbc95",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-24T03:14:14Z",
+      "side": 1,
+      "message": "nit: this is a proto2 thing... I can\u0027t imagine any scenario where this would have any effect at all 😄",
+      "range": {
+        "startLine": 562,
+        "startChar": 2,
+        "endLine": 562,
+        "endChar": 14
+      },
+      "revId": "e4408f70802848288f1ebb487a50a14339efa113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd39871_d2508432",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-24T03:14:14Z",
+      "side": 1,
+      "message": "this good tho",
+      "range": {
+        "startLine": 563,
+        "startChar": 2,
+        "endLine": 563,
+        "endChar": 16
+      },
+      "revId": "e4408f70802848288f1ebb487a50a14339efa113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
