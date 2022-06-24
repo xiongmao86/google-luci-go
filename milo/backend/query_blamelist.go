@@ -34,6 +34,7 @@ import (
 	"go.chromium.org/luci/milo/git"
 	"go.chromium.org/luci/server/auth"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -44,8 +45,6 @@ var queryBlamelistPageSize = PageSizeLimiter{
 
 // QueryBlamelist implements milopb.MiloInternal service
 func (s *MiloInternalService) QueryBlamelist(ctx context.Context, req *milopb.QueryBlamelistRequest) (_ *milopb.QueryBlamelistResponse, err error) {
-	defer func() { err = appstatus.GRPCifyAndLog(ctx, err) }()
-
 	startRev, err := prepareQueryBlamelistRequest(req)
 	if err != nil {
 		return nil, appstatus.BadRequest(err)
@@ -72,7 +71,15 @@ func (s *MiloInternalService) QueryBlamelist(ctx context.Context, req *milopb.Qu
 		return nil, err
 	}
 	commits, err := gitClient.Log(ctx, req.GitilesCommit.Host, req.GitilesCommit.Project, startRev, opts)
-	if err != nil {
+	switch status, ok := status.FromError(err); {
+	case ok:
+		// continue
+	case status.Code() == codes.NotFound:
+		// Milo check the ACL based on an allowlist defined in its config.
+		// The config could be outdated and cause errors.
+		// See https://chromium.googlesource.com/infra/luci/luci-go/+/9d82e21ed1f6d46d9d01f19876a15f1d986edf59/milo/api/config/settings.proto#83
+		return nil, appstatus.Error(codes.InvalidArgument, "cannot access the repo. Please file a ticket to your infrastructure team if you believe this is due to a configuration error.")
+	default:
 		return nil, err
 	}
 
