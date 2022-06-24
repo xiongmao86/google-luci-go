@@ -69,6 +69,7 @@ func TestGetArtifact(t *testing.T) {
 				{Realm: "testproject:testrealm", Permission: rdbperms.PermGetArtifact},
 			},
 		})
+		ctx = testutil.DefaultQuotaContext(ctx, t)
 		srv := newTestResultDBService()
 
 		Convey(`Permission denied`, func() {

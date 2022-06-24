@@ -43,6 +43,7 @@ func TestQueryTestResultStatistics(t *testing.T) {
 				{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestResults},
 			},
 		})
+		ctx = testutil.DefaultQuotaContext(ctx, t)
 
 		incCount := func(invID invocations.ID, count int64) {
 			_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {

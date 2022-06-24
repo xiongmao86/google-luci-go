@@ -62,6 +62,7 @@ func TestListTestResults(t *testing.T) {
 				{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestResults},
 			},
 		})
+		ctx = testutil.DefaultQuotaContext(ctx, t)
 
 		// Insert some TestResults.
 		testutil.MustApply(ctx,

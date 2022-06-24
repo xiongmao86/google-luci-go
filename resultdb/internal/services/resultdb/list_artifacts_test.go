@@ -77,6 +77,7 @@ func TestListArtifacts(t *testing.T) {
 				{Realm: "testproject:testrealm", Permission: rdbperms.PermListArtifacts},
 			},
 		})
+		ctx = testutil.DefaultQuotaContext(ctx, t)
 
 		testutil.MustApply(ctx,
 			insert.Invocation("inv1", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "testproject:testrealm"}),
@@ -88,6 +89,7 @@ func TestListArtifacts(t *testing.T) {
 		}
 
 		srv := newTestResultDBService()
+
 
 		mustFetch := func(req *pb.ListArtifactsRequest) (arts []*pb.Artifact, token string) {
 			res, err := srv.ListArtifacts(ctx, req)

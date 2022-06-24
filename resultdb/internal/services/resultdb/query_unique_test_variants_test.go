@@ -81,6 +81,7 @@ func TestQueryUniqueTestVariants(t *testing.T) {
 					{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestResults},
 				},
 			})
+		ctx = testutil.DefaultQuotaContext(ctx, t)
 		srv := newTestResultDBService()
 
 		Convey(`Authorized`, func() {
