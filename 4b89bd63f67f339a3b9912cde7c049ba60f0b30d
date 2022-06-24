@@ -39,6 +39,30 @@
       },
       "revId": "4b89bd63f67f339a3b9912cde7c049ba60f0b30d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b98518a5_87b8a7f2",
+        "filename": "cipd/client/cipd/plugin/host/host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-24T05:22:33Z",
+      "side": 1,
+      "message": "\u003e Error return value of `lvl.Set` is not checked\n\nPlease fix.",
+      "parentUuid": "d42576cc_8fc07870",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 0
+      },
+      "revId": "4b89bd63f67f339a3b9912cde7c049ba60f0b30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
