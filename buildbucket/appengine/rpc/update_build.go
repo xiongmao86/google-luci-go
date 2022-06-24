@@ -346,23 +346,32 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, parentID in
 	var origStatus pb.Status
 	buildCanceled := false // Flag for if the cancel process starts for the build.
 
-	// Get parent at the outside of the transaction.
-	// Because if a build has too many children, we may hit "concurrent transaction"
-	// for all the children reading the parent within transactions concurrently.
-	var parent *model.Build
-	if parentID != 0 {
-		parent, _ = getBuild(ctx, parentID)
-	}
-
-	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		buildCanceled = false
-		var err error
-		b, err = getBuild(ctx, req.Build.Id)
+	checkErr := func(err error, msg string) error {
 		if err != nil {
 			if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
 				return err
 			}
-			return appstatus.Errorf(codes.Internal, "failed to get build %d: %s", req.Build.Id, err)
+			return appstatus.Errorf(codes.Internal, msg)
+		}
+		return nil
+	}
+
+	// Get parent at the outside of the transaction.
+	// Because if a build has too many children, we may hit "concurrent transaction"
+	// for all the children reading the parent within transactions concurrently.
+	var parent *model.Build
+	var err error
+	if parentID != 0 {
+		if parent, err = getBuild(ctx, parentID); err != nil {
+			return nil, checkErr(err, fmt.Sprintf("failed to get parent %d: %s", parentID, err))
+		}
+	}
+
+	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		buildCanceled = false
+		b, err = getBuild(ctx, req.Build.Id)
+		if err != nil {
+			return checkErr(err, fmt.Sprintf("failed to get build %d: %s", req.Build.Id, err))
 		}
 		if err = checkBuildForUpdate(updateMask, req, b); err != nil {
 			return err
