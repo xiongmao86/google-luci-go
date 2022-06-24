@@ -138,6 +138,11 @@ func NewAdmissionPlugin(ctx context.Context, host *Host, args []string) *Admissi
 	}
 }
 
+// Title is a title of this plugin for logs.
+func (p *AdmissionPlugin) Title() string {
+	return p.args[0]
+}
+
 // Close terminates the plugin (if it was running) and aborts all pending
 // checks.
 //

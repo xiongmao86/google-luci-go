@@ -449,7 +449,7 @@ func (s *hostServer) Log(ctx context.Context, req *protocol.LogRequest) (*emptyp
 	// context instead.
 	lvl := logging.Info
 	lvl.Set(req.Severity)
-	logging.Logf(plugin.ctx, lvl, "%s: %s", plugin.name, req.Message)
+	logging.Logf(plugin.ctx, lvl, "Plugin %q: %s", plugin.name, req.Message)
 
 	return &emptypb.Empty{}, nil
 }
