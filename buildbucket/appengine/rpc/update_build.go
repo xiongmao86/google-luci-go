@@ -350,8 +350,16 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, parentID in
 	// Because if a build has too many children, we may hit "concurrent transaction"
 	// for all the children reading the parent within transactions concurrently.
 	var parent *model.Build
+	var err error
 	if parentID != 0 {
-		parent, _ = getBuild(ctx, parentID)
+		if parent, err = getBuild(ctx, parentID); err != nil {
+			if err != nil {
+				if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
+					return nil, err
+				}
+				return nil, appstatus.Errorf(codes.Internal, "failed to get parent %d: %s", parentID, err)
+			}
+		}
 	}
 
 	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {

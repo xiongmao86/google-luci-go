@@ -1063,7 +1063,7 @@ func TestUpdateBuild(t *testing.T) {
 
 				})
 
-				Convey("start the cancel process if parent is missing", func() {
+				Convey("parent is missing", func() {
 					So(datastore.Put(ctx, &model.Build{
 						ID: 15,
 						Proto: &pb.Build{
@@ -1090,11 +1090,8 @@ func TestUpdateBuild(t *testing.T) {
 						},
 					}
 					build, err := srv.UpdateBuild(ctx, req)
-					So(err, ShouldBeRPCOK)
-					So(build.CancelTime.AsTime(), ShouldEqual, t0)
-					So(build.SummaryMarkdown, ShouldEqual, "canceled because its parent 3000000 is missing")
-					So(sch.Tasks(), ShouldHaveLength, 2)
-
+					So(err, ShouldNotBeNil)
+					So(build, ShouldBeNil)
 				})
 
 				Convey("build is being canceled", func() {
