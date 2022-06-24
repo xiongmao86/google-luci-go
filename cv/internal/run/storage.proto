@@ -385,3 +385,16 @@ message OngoingLongOps {
   // Ops map operation ID to details.
   map<string, Op> ops = 1;
 }
+
+// Triggers contains up to two triggers associated with a CL.
+message Triggers{
+  // CQVoteTrigger is the trigger that corresponds to a vote on the
+  // `Commit-Queue` Gerrit label.
+ Trigger c_q_vote_trigger = 1;
+
+ // NewPatchsetRunTrigger is the trigger that is created automatically by
+ // uploading a new patchset.
+ //
+ // This is only populated if the CL matches a configuration that allows this.
+ Trigger new_patchset_run_trigger = 2;
+}

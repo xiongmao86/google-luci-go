@@ -63,12 +63,9 @@ func isActiveStandalonePCL(pcl *prjpb.PCL, now time.Time) bool {
 	if pcl.GetStatus() != prjpb.PCL_OK {
 		return false
 	}
-	t := pcl.GetTrigger()
-	if t == nil {
-		return false
-	}
+	trs := pcl.GetTriggers()
 	cutoff := now.Add(-common.MaxTriggerAge)
-	return t.GetTime().AsTime().After(cutoff)
+	return trs.GetCQVoteTrigger().GetTime().AsTime().After(cutoff)
 }
 
 // categorizeCLs computes categorizedCLs based on current State.

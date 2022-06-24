@@ -86,7 +86,7 @@ func TestPostStartMessage(t *testing.T) {
 				ID:         cl.ID,
 				ExternalID: cl.ExternalID,
 				IndexedID:  cl.ID,
-				Trigger:    triggers.CQVoteTrigger(),
+				Trigger:    triggers.GetCQVoteTrigger(),
 				Run:        datastore.MakeKey(ctx, run.RunKind, string(runID)),
 				Detail: &changelist.Snapshot{
 					Kind: &changelist.Snapshot_Gerrit{Gerrit: &changelist.Gerrit{
