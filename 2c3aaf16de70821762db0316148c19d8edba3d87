@@ -117,6 +117,30 @@
       },
       "revId": "2c3aaf16de70821762db0316148c19d8edba3d87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da297f95_a80d54e0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/bucket.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-24T00:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c5c90ea_b340dce2",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 55
+      },
+      "revId": "2c3aaf16de70821762db0316148c19d8edba3d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

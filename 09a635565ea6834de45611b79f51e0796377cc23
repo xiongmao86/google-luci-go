@@ -24,6 +24,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e205711f_2046a5ad",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-24T00:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006909a1_ee6cc980",
+      "range": {
+        "startLine": 464,
+        "startChar": 32,
+        "endLine": 464,
+        "endChar": 53
+      },
+      "revId": "09a635565ea6834de45611b79f51e0796377cc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43f9b16_11eec216",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-24T00:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006909a1_ee6cc980",
+      "range": {
+        "startLine": 464,
+        "startChar": 32,
+        "endLine": 464,
+        "endChar": 53
+      },
+      "revId": "09a635565ea6834de45611b79f51e0796377cc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d2c51ac_1edbf027",
@@ -37,6 +85,30 @@
       "writtenOn": "2022-06-23T23:31:07Z",
       "side": 1,
       "message": "other parts of lucicfg already allow passing either a list of a single entry. I think we should do it here as well, since shadowing a single bucket will likely be the most important use case.\n\n```\nif shadows !\u003d None and type(shadows) !\u003d \"list\":\n  shadows \u003d [shadows]\n...\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "09a635565ea6834de45611b79f51e0796377cc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b33f42_e952bfc3",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/bucket.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-24T00:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d2c51ac_1edbf027",
       "range": {
         "startLine": 49,
         "startChar": 14,
@@ -70,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed460dd_60e88024",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/bucket.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-24T00:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f80c142b_994ce700",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "09a635565ea6834de45611b79f51e0796377cc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d9e68c3_e5475cbd",
@@ -83,6 +179,42 @@
       "writtenOn": "2022-06-23T23:31:07Z",
       "side": 1,
       "message": "nit: \\n before \"Expect ...\". I\u0027m not sure, but I believe the error parser might depend on this new line.",
+      "revId": "09a635565ea6834de45611b79f51e0796377cc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9efe94f_9e744b95",
+        "filename": "lucicfg/testdata/errors/shadow_bucket_multiple.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-24T00:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d9e68c3_e5475cbd",
+      "revId": "09a635565ea6834de45611b79f51e0796377cc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dbcc5ea_25700f0f",
+        "filename": "lucicfg/testdata/errors/shadow_bucket_multiple.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-24T00:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d9e68c3_e5475cbd",
       "revId": "09a635565ea6834de45611b79f51e0796377cc23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
