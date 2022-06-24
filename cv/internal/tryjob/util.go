@@ -60,3 +60,60 @@ func LoadTryjobsMapByIDs(ctx context.Context, ids []common.TryjobID) (map[common
 		return tryjobMap, nil
 	}
 }
+
+// SaveTryjobs save given tryjobs to the datastore.
+//
+// For newly created tryjob (i.e. Tryjob.ID == 0), this function will assign
+// an internal ID and associate it with the given external ID.
+//
+// Must called in a transaction.
+func SaveTryjobs(ctx context.Context, tryjobs []*Tryjob) error {
+	if datastore.CurrentTransaction(ctx) == nil {
+		panic("must be called in a transaction")
+	}
+
+	var newTryjobs []*Tryjob
+	for _, tj := range tryjobs {
+		if tj.ID == 0 {
+			newTryjobs = append(newTryjobs, tj)
+		}
+	}
+
+	if len(newTryjobs) == 0 { // handle all update cases
+		if err := datastore.Put(ctx, tryjobs); err != nil {
+			return errors.Annotate(err, "failed to save Tryjobs").Tag(transient.Tag).Err()
+		}
+	}
+
+	// ensure the external id of new tryjobs doesn't map to any existing internal
+	// ids.
+	eids := make([]ExternalID, len(newTryjobs))
+	for i, tj := range newTryjobs {
+		eids[i] = tj.ExternalID
+	}
+	ids, err := Resolve(ctx, eids...)
+	if err != nil {
+		return err
+	}
+	for i, id := range ids {
+		if id != 0 {
+			return errors.Reason("external tryjob id %q has already mapped to internal id %d", eids[i], ids[i]).Err()
+		}
+	}
+	// Assign new internal tryjob IDs and save.
+	if err := datastore.AllocateIDs(ctx, newTryjobs); err != nil {
+		return errors.Annotate(err, "allocating tryjob ids").Tag(transient.Tag).Err()
+	}
+	tjms := make([]*tryjobMap, len(newTryjobs))
+	for i, tj := range newTryjobs {
+		tjms[i] = &tryjobMap{
+			ExternalID: tj.ExternalID,
+			InternalID: tj.ID,
+		}
+	}
+
+	if err := datastore.Put(ctx, tryjobs, tjms); err != nil {
+		return errors.Annotate(err, "saving tryjobs and tryjobMaps").Tag(transient.Tag).Err()
+	}
+	return nil
+}
