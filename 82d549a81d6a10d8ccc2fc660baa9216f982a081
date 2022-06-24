@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1081b281_29b783ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-24T21:43:59Z",
+      "side": 1,
+      "message": "Seems to have broken building vpython?\n\ntools/vpython/main.go:85:27: cipdPackageLoader.Options.PluginsContext undefined (type \"go.chromium.org/luci/cipd/client/cipd\".ClientOptions has no field or method PluginsContext)\n",
+      "revId": "82d549a81d6a10d8ccc2fc660baa9216f982a081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77506be4_008ca442",
