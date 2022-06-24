@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a942bf70_01a56a45",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-24T05:19:06Z",
+      "side": 1,
+      "message": "The indentation got me. My initial read of this code is `if pathFromEnv \u003d\u003d \"-\"`, use the default config path. I think switch.. case.. would read better then nested if else. i.e.\n\n```\nswitch  pathFromEnv :\u003d env.Get(EnvConfigFile); pathFromEnv {\ncase \"-\":\n  return nil\ncase \"\":\n  // use default config path\ndefault:\n  // use env path\n}",
+      "range": {
+        "startLine": 506,
+        "startChar": 1,
+        "endLine": 507,
+        "endChar": 25
+      },
+      "revId": "e4408f70802848288f1ebb487a50a14339efa113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "149cb6c0_b9cdbc95",
         "filename": "cipd/client/cipd/client.go",
         "patchSetId": 3
