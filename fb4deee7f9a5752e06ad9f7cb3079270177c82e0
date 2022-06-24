@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dcd4cb5f_00878f84",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-24T20:35:00Z",
+      "side": 1,
+      "message": "canonical var name for this is \u0027pmap\u0027; I keep thinking this is a slice, but it\u0027s not.",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 6
+      },
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e79aaadf_2a640ad1",
         "filename": "auth_service/impl/model/model.go",
         "patchSetId": 1
@@ -95,6 +118,24 @@
       "side": 1,
       "message": "Please comment that in datastore.Property case, `v` is a value and we need to write it back to props[i] after mutating, but in datastore.PropertySlice\u0027s case, `v` is secretly a reference already. This is pretty confusing :( Maybe this should be moved to gae/datastore package to hide this confusion.",
       "parentUuid": "e5eb462e_784b7c01",
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d24004_edbc5abc",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-24T20:35:00Z",
+      "side": 1,
+      "message": "Ugh... this is because (Property) implements PropertyData instead of (*Property); Maybe we should just change this? I think initially the theory was that having the actual Property struct in the map value would be better... however now it\u0027s going through the PropertyData interface _anyway_ so I\u0027m not sure this is true any more.\n\nIf we did that, then this confusion would go away.",
+      "parentUuid": "a25da16e_cb111e4c",
       "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
