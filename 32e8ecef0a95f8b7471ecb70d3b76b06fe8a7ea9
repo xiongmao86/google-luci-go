@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a394dc_33785adc",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-24T22:48:45Z",
+      "side": 1,
+      "message": "Missing clear out existing bot_dimensions in sw. Otherwise we\u0027ll end up with many duplicates",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 2
+      },
+      "revId": "32e8ecef0a95f8b7471ecb70d3b76b06fe8a7ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37bc5fa2_e0ffe953",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-24T22:48:45Z",
+      "side": 1,
+      "message": "nit: declare now out of the switch",
+      "range": {
+        "startLine": 231,
+        "startChar": 22,
+        "endLine": 231,
+        "endChar": 36
+      },
+      "revId": "32e8ecef0a95f8b7471ecb70d3b76b06fe8a7ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f0cac2_e321d6ce",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-24T22:48:45Z",
+      "side": 1,
+      "message": "Why do we return here instead of using now? Same for below time handling.",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 140
+      },
+      "revId": "32e8ecef0a95f8b7471ecb70d3b76b06fe8a7ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b231d94_861c8095",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-24T22:48:45Z",
+      "side": 1,
+      "message": "I\u0027m wondering do we really need to apply the transient tag? I mean we only check tq.Fatal in SyncBuild",
+      "revId": "32e8ecef0a95f8b7471ecb70d3b76b06fe8a7ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
