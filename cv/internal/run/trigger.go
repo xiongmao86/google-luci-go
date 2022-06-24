@@ -16,17 +16,19 @@ package run
 
 import (
 	"fmt"
+	"sort"
+	"time"
 
 	"google.golang.org/protobuf/proto"
 )
-
-// TODO(robertocn): Add support for NewPatchsetRun trigger.
 
 // MakeTriggers converts a slice of Trigger onto a Triggers proto.
 func MakeTriggers(vals []*Trigger) *Triggers {
 	ts := &Triggers{}
 	for _, v := range vals {
 		switch Mode(v.GetMode()) {
+		case NewPatchsetRun:
+			ts.NewPatchsetRunTrigger = v
 		case FullRun, DryRun, QuickDryRun:
 			ts.CQVoteTrigger = v
 		default:
@@ -44,6 +46,9 @@ func (ts *Triggers) All() []*Trigger {
 	if ts.GetCQVoteTrigger() != nil {
 		ret = append(ret, ts.CQVoteTrigger)
 	}
+	if ts.GetNewPatchsetRunTrigger() != nil {
+		ret = append(ret, ts.NewPatchsetRunTrigger)
+	}
 	return ret
 }
 
@@ -51,6 +56,9 @@ func (ts *Triggers) All() []*Trigger {
 func (ts *Triggers) Len() int {
 	length := 0
 	if ts.GetCQVoteTrigger() != nil {
+		length++
+	}
+	if ts.GetNewPatchsetRunTrigger() != nil {
 		length++
 	}
 	return length
@@ -74,7 +82,13 @@ func (ts *Triggers) Has(target *Trigger) bool {
 // A trigger is no longer valid if it is no longer present in the list of
 // triggers found in the CL.
 func HasTriggerChanged(old *Trigger, ts *Triggers, clURL string) string {
-	cur := ts.GetCQVoteTrigger()
+	var cur *Trigger
+	switch old.GetMode() {
+	case string(NewPatchsetRun):
+		cur = ts.GetNewPatchsetRunTrigger()
+	default:
+		cur = ts.GetCQVoteTrigger()
+	}
 	switch {
 	case cur == nil:
 		return fmt.Sprintf("the %s trigger on %s has been removed", old.GetMode(), clURL)
@@ -93,4 +107,23 @@ func HasTriggerChanged(old *Trigger, ts *Triggers, clURL string) string {
 		// user is not taken into account during ID generation.
 		return ""
 	}
+}
+
+func (ts *Triggers) SortedTimestamps() []time.Time {
+	ret := make([]time.Time, 0, 2)
+	for _, t := range ts.All() {
+		ret = append(ret, t.GetTime().AsTime())
+	}
+	sort.Slice(ret, func(i, j int) bool { return ret[i].Before(ret[j]) })
+	return ret
+}
+
+func (ts *Triggers) MostRecent() *Trigger {
+	var ret *Trigger
+	for _, t := range ts.All() {
+		if ret == nil || t.GetTime().AsTime().After(ret.GetTime().AsTime()) {
+			ret = t
+		}
+	}
+	return ret
 }

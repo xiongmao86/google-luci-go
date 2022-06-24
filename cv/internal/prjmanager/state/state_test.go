@@ -1126,6 +1126,10 @@ func defaultPCL(cl *changelist.CL) *prjpb.PCL {
 			p.Triggers.CQVoteTrigger.Email = ""
 			p.Triggers.CQVoteTrigger.GerritAccountId = 0
 		}
+		if p.Triggers.GetNewPatchsetRunTrigger() != nil {
+			p.Triggers.NewPatchsetRunTrigger.Email = ""
+			p.Triggers.NewPatchsetRunTrigger.GerritAccountId = 0
+		}
 	}
 	return p
 }
