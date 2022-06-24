@@ -346,12 +346,25 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, parentID in
 	var origStatus pb.Status
 	buildCanceled := false // Flag for if the cancel process starts for the build.
 
+	checkErr := func(err error, msg string) error {
+		if err != nil {
+			if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
+				return err
+			}
+			return appstatus.Errorf(codes.Internal, msg, parentID, err)
+		}
+		return nil
+	}
+
 	// Get parent at the outside of the transaction.
 	// Because if a build has too many children, we may hit "concurrent transaction"
 	// for all the children reading the parent within transactions concurrently.
 	var parent *model.Build
+	var err error
 	if parentID != 0 {
-		parent, _ = getBuild(ctx, parentID)
+		if parent, err = getBuild(ctx, parentID); err != nil {
+			return nil, checkErr(err, "failed to get parent %d: %s")
+		}
 	}
 
 	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
@@ -359,10 +372,7 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, parentID in
 		var err error
 		b, err = getBuild(ctx, req.Build.Id)
 		if err != nil {
-			if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
-				return err
-			}
-			return appstatus.Errorf(codes.Internal, "failed to get build %d: %s", req.Build.Id, err)
+			return checkErr(err, "failed to get build %d: %s")
 		}
 		if err = checkBuildForUpdate(updateMask, req, b); err != nil {
 			return err
