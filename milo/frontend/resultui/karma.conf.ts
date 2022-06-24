@@ -21,6 +21,9 @@ import webpackConfig from './webpack.common';
 module.exports = (config: Config) => {
   const isDebug = process.argv.some((arg) => arg === '--debug');
   config.set({
+    protocol: 'https:',
+    httpsServerOptions: {},
+
     // base path that will be used to resolve all patterns (eg. files, exclude)
     basePath: '',
 
