@@ -33,6 +33,24 @@
       "message": "I think the \"err not found\" (i.e. where datastore tells us that the entity doesn\u0027t exist) is actually still fine to take the original code path on (note that getBuild still returns an error in this case: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/common.go;l\u003d164?q\u003dbuildbucket%20func%20getBuild\u0026ss\u003dchromium)\n\nI think it may be worth NOT using getBuild for this, because the function already isn\u0027t doing a lot, and you\u0027ll have ~same amount of code here to look at getBuild\u0027s error.",
       "revId": "808e03cbab5c10341a239197f0330676729c91cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f105e880_3e8c036e",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-24T22:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73df620c_5b0c5e64",
+      "revId": "808e03cbab5c10341a239197f0330676729c91cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
