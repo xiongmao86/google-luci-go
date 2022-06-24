@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23c4354_01cb513c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-24T22:23:11Z",
+      "side": 1,
+      "message": "I\u0027ve reworked this to the minimum possible change that makes Triggers onto a proto but does not touch the functionality. PTAL",
+      "revId": "6b19cdc3ec840b4757294162b4bfe019e95c20d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
