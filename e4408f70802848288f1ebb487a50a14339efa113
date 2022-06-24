@@ -102,6 +102,23 @@
       },
       "revId": "e4408f70802848288f1ebb487a50a14339efa113",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf1acd8_640c93dc",
+        "filename": "cipd/client/cipd/configpb/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-24T03:26:30Z",
+      "side": 1,
+      "message": "ah...",
+      "revId": "e4408f70802848288f1ebb487a50a14339efa113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
