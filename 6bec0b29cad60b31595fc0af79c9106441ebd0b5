@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "6bec0b29cad60b31595fc0af79c9106441ebd0b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fbeeff4_71c6b06a",
+        "filename": "buildbucket/appengine/rpc/synthesize_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-25T01:24:48Z",
+      "side": 1,
+      "message": "IIUC,  \n`led get-build` -\u003e Req1(template_build_id\u003dxxx)\n`led get-builder` -\u003e Req2(builder\u003dxxx)\n\n`get-build` cmd should get more rich build info since it\u0027s based on an actual build, while `get-builder` cmd will have less build info since it\u0027s construct from cfg without any specified info from user requests. \n\nHowever, in this synthesizeBuild with template_build_id flow, it just use the builder and lose other info like RequestedDimension, requested properties, etc...\nBecause in `buildFromScheduleRequest()` function call, it simply passes the schReq where only contain schReq. We should construct build from the existing build. \n\n(BTW, the above based on the understanding `led get-build` won\u0027t call GetBuild anymore. Actually, I\u0027m confused the reason why we don\u0027t use GetBuild?)",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "6bec0b29cad60b31595fc0af79c9106441ebd0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
