@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "be9d9fe0df1a42d425a279fccb99580d1948cb5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd12b7d_0af1b088",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-27T21:07:58Z",
+      "side": 1,
+      "message": "Does \"shouldn\u0027t normally happen\" mean\n -\u003e \"this is normal, but should be rare\" Or\n -\u003e \"this is abnormal, but is not a big deal\" ?\n\nShould we log anything?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "be9d9fe0df1a42d425a279fccb99580d1948cb5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18fd7bca_9ad7c801",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-27T21:07:58Z",
+      "side": 1,
+      "message": "nit: Del (I don\u0027t think it helps readability)",
+      "revId": "be9d9fe0df1a42d425a279fccb99580d1948cb5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
