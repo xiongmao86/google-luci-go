@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "254368ab1d093d2f884777b68b223047c3e7b6a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8a0a4e_726eb94f",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-27T20:49:36Z",
+      "side": 1,
+      "message": "Can there be an inconsistency between tryjobmap and Tryjob? like, there being a mapping between an externalID and some tryjobid, but the tryjobid not have a corresponding Tryjob entity?",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 86
+      },
+      "revId": "254368ab1d093d2f884777b68b223047c3e7b6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a95d1a_7df21059",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-27T20:49:36Z",
+      "side": 1,
+      "message": "How about this?\n\n\nSaveTryjobs saves given tryjobs to datastore.\n\nAssigns a new internal ID if not given, if an external ID is given it saves a mapping from it to this new internal ID.\n\nNote that if an external ID is given, it must not already map to another tryjob, or this function will fail.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 70
+      },
+      "revId": "254368ab1d093d2f884777b68b223047c3e7b6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23f014c_1a8bbec3",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-27T20:49:36Z",
+      "side": 1,
+      "message": "I think we need to rename either tjs or tryjobs, they are almost the same name and have the same datatype.",
+      "revId": "254368ab1d093d2f884777b68b223047c3e7b6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
