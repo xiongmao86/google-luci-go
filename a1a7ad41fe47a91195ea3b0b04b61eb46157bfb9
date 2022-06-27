@@ -1,0 +1,325 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d287d549_b757143c",
+        "filename": "cv/internal/gerrit/trigger/trigger_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "nit: GetCQVoteTrigger()\n\nditto for below.",
+      "range": {
+        "startLine": 265,
+        "startChar": 22,
+        "endLine": 265,
+        "endChar": 35
+      },
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ac2211_5e681265",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "I think we need to keep `trigger` in this CL, mark it as deprecated. remove it later. The reason is that all existing PCL stored in datastore only has `trigger` populated and they don\u0027t know anything about triggers`. I don\u0027t think every PCL is regenerated everytime LUCI CV wakes up, so if we remove `trigger` field right now, the PCL will immediately become triggerless and I think PM may behave weirdly (e.g. start cancelling runs).",
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8459e6ce_d7de26f8",
+        "filename": "cv/internal/prjmanager/state/categorize_cls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "```\nif trs \u003d\u003d nil {\n  // fallback to use pcl.GetTrigger\n}\n```",
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f7d1b3_46483364",
+        "filename": "cv/internal/prjmanager/state/categorize_cls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "This could be nil. In fact, L66 should probably check whether `pcl.GetTiggers().GetCQVoteTrigger()` instead.",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a86803b_6f862e7d",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "I\u0027m curious why it applies to CQ vote trigger only.",
+      "range": {
+        "startLine": 365,
+        "startChar": 54,
+        "endLine": 366,
+        "endChar": 57
+      },
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89d22da_b439f29c",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "Should also set `pcl.Trigger` for now.",
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9940b71_b4fa12ac",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "by CQ Vote",
+      "range": {
+        "startLine": 57,
+        "startChar": 54,
+        "endLine": 57,
+        "endChar": 55
+      },
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70047185_3ada0393",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "I think here, L165 and L198 should check whether `Triggers` is nil instead of CQTrigger is nil. Because if new_patchset_trigger is available, the code the triage should still run.",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a939706_d863e849",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "nit-nit: more than 80 words. move to next line",
+      "range": {
+        "startLine": 41,
+        "startChar": 79,
+        "endLine": 41,
+        "endChar": 84
+      },
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb21750_63e4d779",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "rename to latestTriggeredByCQVote",
+      "range": {
+        "startLine": 407,
+        "startChar": 9,
+        "endLine": 407,
+        "endChar": 24
+      },
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f624f221_1a8b68cd",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "nit: I\u0027d just say Triggers describes triggers associated with a CL. `contains up to two` is the current state but may be stale in the future.",
+      "range": {
+        "startLine": 389,
+        "startChar": 12,
+        "endLine": 389,
+        "endChar": 30
+      },
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c2a901_724d888f",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "nit-nit: I\u0027d move it to where `Trigger` is defined.",
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527d6b72_4d785be8",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "This is quite uncommon. IIUC, the intention is to generate a go struct named `CQVoteTrigger` instead of `CqVoteTrigger`. But I think this won\u0027t look great if we expose this proto in the future, for example, in python code, the code will be written as `cl.trigger.c_q_vote_trigger \u003d 1` and I think lots of people will read this as typo. Therefore, I would rather name it as `cq_vote_trigger` even though at the cost of the generated struct name `CqVoteTrigger`, but I think this is still very readable without any ambiguity. If you are really want capital \"Q\", consider \"commit_queue_vote_trigger\" or even \"commit_queue_vote\" because it must be a trigger in the context of Triggers message.",
+      "range": {
+        "startLine": 393,
+        "startChar": 9,
+        "endLine": 393,
+        "endChar": 12
+      },
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a004af80_29eeb1cd",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "config group",
+      "range": {
+        "startLine": 398,
+        "startChar": 47,
+        "endLine": 398,
+        "endChar": 60
+      },
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7407612_a77c8398",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:29:06Z",
+      "side": 1,
+      "message": "Are any of these used?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 1
+      },
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
