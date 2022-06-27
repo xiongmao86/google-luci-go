@@ -22,6 +22,30 @@
       },
       "revId": "3ce04828fdf8ed5272990e7a974b7b2e79e51699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4537bf4_e6756da1",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-27T20:24:05Z",
+      "side": 1,
+      "message": "This line is here in case datastore.RunInTransaction is retried",
+      "parentUuid": "7108f0fe_e7744e13",
+      "range": {
+        "startLine": 359,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 30
+      },
+      "revId": "3ce04828fdf8ed5272990e7a974b7b2e79e51699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
