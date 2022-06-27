@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "102b0202_c316b6c6",
+        "filename": "gae/service/datastore/pls_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-27T23:04:02Z",
+      "side": 1,
+      "message": "nit: a lot of these SetValue things probably could turn into MkProperty calls?",
+      "revId": "135c1ee187adf6fe24bc183a2445fbbda4014e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34306469_e00adda0",
         "filename": "gae/service/datastore/properties.go",
         "patchSetId": 1
@@ -31,6 +48,24 @@
       "writtenOn": "2022-06-27T19:05:36Z",
       "side": 1,
       "message": "why is this part of the change necessary?",
+      "revId": "135c1ee187adf6fe24bc183a2445fbbda4014e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6fc961_6ce8f308",
+        "filename": "gae/service/datastore/properties.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-27T23:04:02Z",
+      "side": 1,
+      "message": "discussed offline; summary is that MkProperty{,NI} return Property, which makes it really awkward to interact with PropertyMap (b/c you can\u0027t compose a PropertyMap out of the raw returned values from MkProperty if they return a value). Once you go through the pain of changing MkProperty{,NI}, PropertyConverter sticks out like a sore thumb, so it might as well flip all the way over to * everywhere.\n\nedit: I didn\u0027t realize that the noindex manipulation stuff was recently added; recommending using a helper function to clone the map w/o index values instead.",
+      "parentUuid": "34306469_e00adda0",
       "revId": "135c1ee187adf6fe24bc183a2445fbbda4014e60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
