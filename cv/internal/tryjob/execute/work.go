@@ -85,6 +85,15 @@ func (w *worker) makeBaseTryjob(ctx context.Context) *tryjob.Tryjob {
 	}
 }
 
+// makePendingTryjob makes a pending tryjob that is triggered by this Run.
+func (w *worker) makePendingTryjob(ctx context.Context, def *tryjob.Definition) *tryjob.Tryjob {
+	tj := w.makeBaseTryjob(ctx)
+	tj.Definition = def
+	tj.Status = tryjob.Status_PENDING
+	tj.TriggeredBy = w.run.ID
+	return tj
+}
+
 func (w *worker) start(ctx context.Context, definitions []*tryjob.Definition) ([]*tryjob.Tryjob, error) {
 	panic("implement")
 }
