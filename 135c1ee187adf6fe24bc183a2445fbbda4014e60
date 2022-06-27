@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34306469_e00adda0",
+        "filename": "gae/service/datastore/properties.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-27T19:05:36Z",
+      "side": 1,
+      "message": "why is this part of the change necessary?",
+      "revId": "135c1ee187adf6fe24bc183a2445fbbda4014e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
