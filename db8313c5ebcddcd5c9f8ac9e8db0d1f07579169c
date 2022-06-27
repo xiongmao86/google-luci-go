@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ab0cad_b3eefc6a",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-27T22:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68c743d0_e71fe85a",
+      "revId": "db8313c5ebcddcd5c9f8ac9e8db0d1f07579169c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b62d718d_6a0c07e4",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31621320_a66dd94b",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-27T22:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b62d718d_6a0c07e4",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 16
+      },
+      "revId": "db8313c5ebcddcd5c9f8ac9e8db0d1f07579169c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f8d4935_d09af5e4",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-06-27T21:45:10Z",
       "side": 1,
       "message": "I think this misses the security implication: Any users with led access will be able to do ANYTHING that this bucket\u0027s bots and service_accounts can do.",
+      "revId": "db8313c5ebcddcd5c9f8ac9e8db0d1f07579169c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b319043_741ce99a",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-27T22:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f8d4935_d09af5e4",
       "revId": "db8313c5ebcddcd5c9f8ac9e8db0d1f07579169c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
