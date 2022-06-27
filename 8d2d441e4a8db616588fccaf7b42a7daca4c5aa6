@@ -465,6 +465,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b16d5843_9a5b73ad",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T21:36:13Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "a3db2dd0_7ba8ce8b",
+      "revId": "8d2d441e4a8db616588fccaf7b42a7daca4c5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1fe84cc_d1e4133c",
         "filename": "cv/internal/run/trigger.go",
         "patchSetId": 9
