@@ -311,6 +311,7 @@ def gen_buildbucket_cfg(ctx):
             acls = _buildbucket_acls(get_bucket_acls(bucket)),
             swarming = _buildbucket_builders(bucket),
             shadow = _buildbucket_shadow(bucket),
+            constraints = _buildbucket_constraints(bucket),
         ))
 
 def _buildbucket_acls(elementary):
@@ -461,11 +462,24 @@ def _buildbucket_toggle(val):
     return buildbucket_pb.YES if val else buildbucket_pb.NO
 
 def _buildbucket_shadow(bucket):
-    """luci.bucket(...) node => str for buildbucket_pb.Shadow field."""
+    """luci.bucket(...) node => buildbucket_pb.Shadow or None."""
     shadow = graph.node(keys.shadow_of(bucket.key))
     if shadow:
         return shadow.props.shadow
     return None
+
+def _buildbucket_constraints(bucket):
+    """luci.bucket(...) node => buildbucket_pb.Constraints or None."""
+    pools = {}
+    service_accounts = {}
+    for node in graph.children(bucket.key, kinds.BUCKET_CONSTRAINTS):
+        for pool in node.props.pools:
+            pools[pool] = True
+        for sa in node.props.service_accounts:
+            service_accounts[sa] = True
+    if len(pools) == 0 and len(service_accounts) == 0:
+        return None
+    return buildbucket_pb.Constraints(pools = pools.keys(), service_accounts = service_accounts.keys())
 
 ################################################################################
 ## scheduler.cfg.
