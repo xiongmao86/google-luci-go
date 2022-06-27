@@ -33,6 +33,29 @@
       "message": "probably assert the tq task has been created as well?",
       "revId": "1151c75062c7e348fb4cf544fcaadcd2f52a6214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbbafdf9_7875fc41",
+        "filename": "auth_service/impl/servers/groups/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-27T22:38:35Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "1151c75062c7e348fb4cf544fcaadcd2f52a6214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
