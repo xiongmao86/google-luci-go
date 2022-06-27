@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7108f0fe_e7744e13",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-06-27T18:48:55Z",
+      "side": 1,
+      "message": "L348 already assigns it to false. I\u0027m wondering why it\u0027s assigned to false again?",
+      "range": {
+        "startLine": 359,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 30
+      },
+      "revId": "3ce04828fdf8ed5272990e7a974b7b2e79e51699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
