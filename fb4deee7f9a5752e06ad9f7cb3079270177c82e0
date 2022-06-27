@@ -206,6 +206,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81672b7c_6784065d",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-27T23:29:03Z",
+      "side": 1,
+      "message": "As discussed offline I\u0027m now avoiding all of these shenanigans by making Property publicly immutable again, and adding a TurnOffIdx() util method to PropertyMap.",
+      "parentUuid": "5d7da2a5_85016c88",
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ea4100b_ee87519d",

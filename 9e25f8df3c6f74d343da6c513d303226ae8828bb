@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a85802_8c99b59f",
+        "filename": "gae/service/datastore/properties_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-27T23:29:03Z",
+      "side": 1,
+      "message": "ignore this diff, it\u0027s just indentation",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 293,
+        "endChar": 4
+      },
+      "revId": "9e25f8df3c6f74d343da6c513d303226ae8828bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
