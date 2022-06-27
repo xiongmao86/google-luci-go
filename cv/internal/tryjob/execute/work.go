@@ -56,6 +56,7 @@ func (e *Executor) startTryjobs(ctx context.Context, r *run.Run, definitions []*
 		w.clPatchsets[i] = tryjob.MakeCLPatchset(cl.ID, cl.Detail.GetPatchset())
 	}
 	sort.Sort(w.clPatchsets)
+	w.findReuseFns = append(w.findReuseFns, w.findReuseInCV, w.findReuseInBackend)
 
 	return w.start(ctx, definitions)
 }
@@ -73,6 +74,8 @@ type worker struct {
 	clPatchsets tryjob.CLPatchsets
 	backend     TryjobBackend
 	rm          rm
+
+	findReuseFns []findReuseFn
 }
 
 func (w *worker) makeBaseTryjob(ctx context.Context) *tryjob.Tryjob {
@@ -96,5 +99,89 @@ func (w *worker) makePendingTryjob(ctx context.Context, def *tryjob.Definition) 
 }
 
 func (w *worker) start(ctx context.Context, definitions []*tryjob.Definition) ([]*tryjob.Tryjob, error) {
-	panic("implement")
+	reuse, err := w.findReuse(ctx, definitions)
+	if err != nil {
+		return nil, err
+	}
+	ret := make([]*tryjob.Tryjob, len(definitions))
+	tryjobsToLaunch := make([]*tryjob.Tryjob, 0, len(definitions))
+	for i, def := range definitions {
+		switch reuseTryjob, hasReuse := reuse[def]; {
+		case !hasReuse:
+			tryjobsToLaunch = append(tryjobsToLaunch, w.makePendingTryjob(ctx, def))
+		case reuseTryjob.TriggeredBy == w.run.ID && reuseTryjob.Status == tryjob.Status_PENDING:
+			// This typically happens when a previous task created the Tryjob entity
+			// but failed to launch the Tryjob at the backend. Such Tryjob entity will
+			// be surfaced again when searching for reusable Tryjob within CV.
+			// Therefore, try to launch the Tryjob again.
+			tryjobsToLaunch = append(tryjobsToLaunch, reuseTryjob)
+		default:
+			ret[i] = reuseTryjob
+		}
+	}
+
+	if len(tryjobsToLaunch) > 0 {
+		// Save the newly created tryjobs and ensure Tryjob IDs are populated.
+		var tryjobsWithoutInternalID []*tryjob.Tryjob
+		for _, tj := range tryjobsToLaunch {
+			if tj.ID == 0 {
+				tryjobsWithoutInternalID = append(tryjobsWithoutInternalID, tj)
+			}
+		}
+		if len(tryjobsWithoutInternalID) > 0 {
+			if err := tryjob.SaveTryjobs(ctx, tryjobsWithoutInternalID); err != nil {
+				return nil, err
+			}
+		}
+		tryjobsToLaunch, err = w.launchTryjobs(ctx, tryjobsToLaunch)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	// copy the launched tryjobs to the returned tryjobs at the corresponding
+	// location.
+	idx := 0
+	for i, tj := range ret {
+		if tj == nil {
+			ret[i] = tryjobsToLaunch[idx]
+			idx += 1
+		}
+	}
+	return ret, nil
+}
+
+type findReuseFn func(context.Context, []*tryjob.Definition) (map[*tryjob.Definition]*tryjob.Tryjob, error)
+
+func (w *worker) findReuse(ctx context.Context, definitions []*tryjob.Definition) (map[*tryjob.Definition]*tryjob.Tryjob, error) {
+	if len(w.findReuseFns) == 0 {
+		return nil, nil
+	}
+	ret := make(map[*tryjob.Definition]*tryjob.Tryjob, len(definitions))
+	remainingDefinitions := func() []*tryjob.Definition {
+		var remaining []*tryjob.Definition
+		for _, def := range definitions {
+			switch _, ok := ret[def]; {
+			case ok: // reuse already found
+			case def.GetDisableReuse():
+			default:
+				remaining = append(remaining, def)
+			}
+		}
+		return remaining
+	}
+
+	for _, fn := range w.findReuseFns {
+		reuse, err := fn(ctx, remainingDefinitions())
+		if err != nil {
+			return nil, err
+		}
+		for def, tj := range reuse {
+			ret[def] = tj
+		}
+		if len(ret) == len(definitions) {
+			break
+		}
+	}
+	return ret, nil
 }
