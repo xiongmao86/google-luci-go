@@ -145,6 +145,24 @@
       "parentUuid": "f23f014c_1a8bbec3",
       "revId": "254368ab1d093d2f884777b68b223047c3e7b6a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b257be55_b0f608c1",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-27T23:53:42Z",
+      "side": 1,
+      "message": "I like it.",
+      "parentUuid": "045b59cf_659cb6e2",
+      "revId": "254368ab1d093d2f884777b68b223047c3e7b6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
