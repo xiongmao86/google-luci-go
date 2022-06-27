@@ -343,6 +343,10 @@ luci.builder(
 #       }
 #     }
 #   }
+#   constraints {
+#     service_accounts: "default@example.com"
+#     service_accounts: "new@example.com"
+#   }
 # }
 # ===
 #

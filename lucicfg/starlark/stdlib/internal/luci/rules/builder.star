@@ -22,6 +22,7 @@ load("@stdlib//internal/luci/lib/resultdb.star", "resultdb", "resultdbimpl")
 load("@stdlib//internal/luci/lib/scheduler.star", "schedulerimpl")
 load("@stdlib//internal/luci/lib/swarming.star", "swarming")
 load("@stdlib//internal/luci/rules/binding.star", "binding")
+load("@stdlib//internal/luci/rules/bucket_constraints.star", "bucket_constraints")
 
 def _builder(
         ctx,  # @unused
@@ -349,6 +350,15 @@ def _builder(
             roles = "role/buildbucket.builderServiceAccount",
             users = props["service_account"],
         )
+
+    # Implicitly add constraints to this builder's bucket.
+    pools = []
+    for dim_key, dims in props["dimensions"].items():
+        if dim_key != "pool":
+            continue
+        pools.extend([dim.value for dim in dims])
+    if props["service_account"] or len(pools) > 0:
+        bucket_constraints(bucket = bucket_key.id, pools = pools, service_accounts = [props["service_account"]])
 
     return graph.keyset(builder_key, builder_ref_key, triggerer_key)
 

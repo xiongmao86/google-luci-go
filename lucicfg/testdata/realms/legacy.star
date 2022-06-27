@@ -144,6 +144,9 @@ luci.gitiles_poller(
 #       service_account: "builder@example.com"
 #     }
 #   }
+#   constraints {
+#     service_accounts: "builder@example.com"
+#   }
 # }
 # ===
 #

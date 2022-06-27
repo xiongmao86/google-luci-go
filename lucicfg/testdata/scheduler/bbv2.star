@@ -61,6 +61,10 @@ luci.builder(
 #       service_account: "b2@example.com"
 #     }
 #   }
+#   constraints {
+#     service_accounts: "b1@example.com"
+#     service_accounts: "b2@example.com"
+#   }
 # }
 # buckets {
 #   name: "buck2"
@@ -75,6 +79,9 @@ luci.builder(
 #       }
 #       service_account: "b3@example.com"
 #     }
+#   }
+#   constraints {
+#     service_accounts: "b3@example.com"
 #   }
 # }
 # ===
