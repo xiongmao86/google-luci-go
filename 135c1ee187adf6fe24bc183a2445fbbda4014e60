@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb6d026_385b3fee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-27T22:34:39Z",
+      "side": 1,
+      "message": "I defer to Robbie since I don\u0027t know luci/gae guts well.",
+      "revId": "135c1ee187adf6fe24bc183a2445fbbda4014e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34306469_e00adda0",
