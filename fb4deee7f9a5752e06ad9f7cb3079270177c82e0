@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c99787_dccf5d1e",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-27T00:15:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd4cb5f_00878f84",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 6
+      },
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e79aaadf_2a640ad1",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-23T22:51:16Z",
       "side": 1,
       "message": "nit: `key`\n\n`i` is for integers",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 94,
+        "endChar": 6
+      },
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05266e41_3ff53348",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-27T00:15:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e79aaadf_2a640ad1",
       "range": {
         "startLine": 94,
         "startChar": 5,
@@ -140,6 +188,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7da2a5_85016c88",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-27T00:15:23Z",
+      "side": 1,
+      "message": "I\u0027ve made *Property implement PropertyData in https://crrev.com/c/3722011. See what you think; I\u0027ll leave it up to you to decide whether you like that change better than this one.",
+      "parentUuid": "e2d24004_edbc5abc",
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ea4100b_ee87519d",
@@ -153,6 +219,30 @@
       "writtenOn": "2022-06-23T22:51:16Z",
       "side": 1,
       "message": "```\ndefault:\n  panic(\"unexpected property type\") \n```\n\nor something",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 2
+      },
+      "revId": "fb4deee7f9a5752e06ad9f7cb3079270177c82e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891c1960_d4caea0e",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-27T00:15:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ea4100b_ee87519d",
       "range": {
         "startLine": 106,
         "startChar": 1,
