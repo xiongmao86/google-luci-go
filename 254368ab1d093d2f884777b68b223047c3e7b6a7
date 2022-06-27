@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed109a0_6e67569a",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T23:45:08Z",
+      "side": 1,
+      "message": "I don\u0027t think this is possible unless tryjobmap and Tryjob entities are not preserved together in the transaction. In that case, if tryjobmap is successfully saved and Tryjob is not, then what you said is possible, However, the `SaveTryjobs` function introduced in the same CL effectively eliminate all inconsistencies by checking the mapping before saving and always save in a transaction.",
+      "parentUuid": "0c8a0a4e_726eb94f",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 86
+      },
+      "revId": "254368ab1d093d2f884777b68b223047c3e7b6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99a95d1a_7df21059",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "175e5362_38eed163",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T23:45:08Z",
+      "side": 1,
+      "message": "Way better! Thanks for the suggestion.",
+      "parentUuid": "99a95d1a_7df21059",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 70
+      },
+      "revId": "254368ab1d093d2f884777b68b223047c3e7b6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f23f014c_1a8bbec3",
@@ -77,6 +125,24 @@
       "writtenOn": "2022-06-27T20:49:36Z",
       "side": 1,
       "message": "I think we need to rename either tjs or tryjobs, they are almost the same name and have the same datatype.",
+      "revId": "254368ab1d093d2f884777b68b223047c3e7b6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "045b59cf_659cb6e2",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-27T23:45:08Z",
+      "side": 1,
+      "message": "I refactored a little bit. How does it look now?",
+      "parentUuid": "f23f014c_1a8bbec3",
       "revId": "254368ab1d093d2f884777b68b223047c3e7b6a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
