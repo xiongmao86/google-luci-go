@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1adbcde8_2a26eb32",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-27T23:00:25Z",
+      "side": 1,
+      "message": "did you mean `toBeLaunched[:0]` ? otherwise this seems a no-op.",
+      "range": {
+        "startLine": 74,
+        "startChar": 18,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "375979b6576c9e65c129b27d3811378660314971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d89a98a_7f2da909",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-27T23:00:25Z",
+      "side": 1,
+      "message": "Are there any codes we are purposely leaving out of this map? I ask as a casual reader wouldn\u0027t know why this is necessary.",
+      "revId": "375979b6576c9e65c129b27d3811378660314971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70afee93_a1bc8c51",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-27T23:00:25Z",
+      "side": 1,
+      "message": "I couldn\u0027t find where we take the watching runs of the `dropped` tryjobs and make sure they exist in the `found` tryjob.",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 43
+      },
+      "revId": "375979b6576c9e65c129b27d3811378660314971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
