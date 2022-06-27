@@ -28,7 +28,7 @@ import (
 var _ datastore.PropertyConverter = &Config{}
 
 // FromProperty implements datastore.PropertyConverter.
-func (cfg *Config) FromProperty(p datastore.Property) error {
+func (cfg *Config) FromProperty(p *datastore.Property) error {
 	if p.Value() == nil {
 		cfg = &Config{}
 		return nil
@@ -37,11 +37,11 @@ func (cfg *Config) FromProperty(p datastore.Property) error {
 }
 
 // ToProperty implements datastore.PropertyConverter.
-func (cfg *Config) ToProperty() (datastore.Property, error) {
-	p := datastore.Property{}
+func (cfg *Config) ToProperty() (*datastore.Property, error) {
+	p := &datastore.Property{}
 	bytes, err := proto.Marshal(cfg)
 	if err != nil {
-		return datastore.Property{}, err
+		return nil, err
 	}
 	// noindex is not respected in the tags in the model.
 	return p, p.SetValue(bytes, datastore.NoIndex)

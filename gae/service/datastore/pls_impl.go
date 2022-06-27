@@ -154,7 +154,7 @@ func (p *structPLS) resetBeforeLoad() {
 	reset(p.c, p.o)
 }
 
-func loadInner(codec *structCodec, structValue reflect.Value, index int, name string, p Property, requireSlice bool) string {
+func loadInner(codec *structCodec, structValue reflect.Value, index int, name string, p *Property, requireSlice bool) string {
 	var v reflect.Value
 	var protoOption protoOption
 	// Traverse a struct's struct-typed fields.
@@ -325,7 +325,7 @@ func (p *structPLS) save(propMap PropertyMap, prefix string, parentST *structTag
 			return err
 		}
 
-		prop := Property{}
+		prop := &Property{}
 		omit := false
 		switch st.convertMethod {
 		case convertProp:
@@ -465,7 +465,7 @@ func (p *structPLS) GetAllMeta() PropertyMap {
 	ret := make(PropertyMap, len(p.c.byMeta)+1)
 	for k, idx := range p.c.byMeta {
 		if val, ok := p.getMetaFor(idx); ok {
-			p := Property{}
+			p := &Property{}
 			if err := p.SetValue(val, NoIndex); err != nil {
 				continue
 			}

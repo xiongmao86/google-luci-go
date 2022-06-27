@@ -74,7 +74,7 @@ const compressionThreshold = 16 * 1024
 
 var errInvalidProtoPrefix = fmt.Errorf("invalid gae proto serialization or unrecognized compression scheme")
 
-func protoToProperty(pb proto.Message, opt protoOption) (prop Property, err error) {
+func protoToProperty(pb proto.Message, opt protoOption) (prop *Property, err error) {
 	// proto can't marshall to io.Writer, so might as well serialize it now,
 	// but leave first byte free for "nocompress" case.
 	blob := make([]byte, 1, 16)
@@ -110,7 +110,7 @@ func protoToProperty(pb proto.Message, opt protoOption) (prop Property, err erro
 	}
 }
 
-func protoFromProperty(field reflect.Value, prop Property, opt protoOption) error {
+func protoFromProperty(field reflect.Value, prop *Property, opt protoOption) error {
 	pm, _ := field.Interface().(proto.Message)
 	data, err := prop.Project(PTBytes)
 	if err != nil {

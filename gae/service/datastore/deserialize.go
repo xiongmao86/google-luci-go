@@ -160,11 +160,11 @@ func (d Deserializer) Time(buf cmpbin.ReadableBytesBuffer) (time.Time, error) {
 // Property reads a Property from the buffer. `context` and `kc` behave the
 // same way they do for Key, but only have an effect if the decoded property
 // has a Key value.
-func (d Deserializer) Property(buf cmpbin.ReadableBytesBuffer) (p Property, err error) {
+func (d Deserializer) Property(buf cmpbin.ReadableBytesBuffer) (*Property, error) {
 	val := interface{}(nil)
 	b, err := buf.ReadByte()
 	if err != nil {
-		return
+		return nil, err
 	}
 	is := ShouldIndex
 	if (b & 0x80) == 0 {
@@ -200,10 +200,11 @@ func (d Deserializer) Property(buf cmpbin.ReadableBytesBuffer) (p Property, err 
 	default:
 		err = fmt.Errorf("read: unknown type! %v", b)
 	}
+	p := &Property{}
 	if err == nil {
 		err = p.SetValue(val, is)
 	}
-	return
+	return p, err
 }
 
 // PropertyMap reads a PropertyMap from the buffer. `context` and
@@ -221,7 +222,7 @@ func (d Deserializer) PropertyMap(buf cmpbin.ReadableBytesBuffer) (pm PropertyMa
 
 	pm = make(PropertyMap, numRows)
 
-	name, prop := "", Property{}
+	name := ""
 	for i := uint64(0); i < numRows; i++ {
 		name, _, e = cmpbin.ReadString(buf)
 		panicIf(e)
@@ -231,7 +232,7 @@ func (d Deserializer) PropertyMap(buf cmpbin.ReadableBytesBuffer) (pm PropertyMa
 		switch {
 		case numProps < 0:
 			// Single property.
-			prop, err = d.Property(buf)
+			prop, err := d.Property(buf)
 			panicIf(err)
 			pm[name] = prop
 
@@ -242,7 +243,7 @@ func (d Deserializer) PropertyMap(buf cmpbin.ReadableBytesBuffer) (pm PropertyMa
 		default:
 			props := make(PropertySlice, 0, numProps)
 			for j := int64(0); j < numProps; j++ {
-				prop, err = d.Property(buf)
+				prop, err := d.Property(buf)
 				panicIf(err)
 				props = append(props, prop)
 			}

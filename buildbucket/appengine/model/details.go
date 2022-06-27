@@ -61,7 +61,7 @@ type DSStruct struct {
 
 // FromProperty deserializes structpb.Struct protos from the datastore.
 // Implements datastore.PropertyConverter.
-func (s *DSStruct) FromProperty(p datastore.Property) error {
+func (s *DSStruct) FromProperty(p *datastore.Property) error {
 	err := proto.Unmarshal(p.Value().([]byte), &s.Struct)
 	if err != nil {
 		return errors.Annotate(err, "error unmarshalling proto").Err()
@@ -72,8 +72,8 @@ func (s *DSStruct) FromProperty(p datastore.Property) error {
 
 // ToProperty serializes structpb.Struct protos to datastore format.
 // Implements datastore.PropertyConverter.
-func (s *DSStruct) ToProperty() (datastore.Property, error) {
-	p := datastore.Property{}
+func (s *DSStruct) ToProperty() (*datastore.Property, error) {
+	p := &datastore.Property{}
 	b, err := proto.Marshal(&s.Struct)
 	if err != nil {
 		return p, errors.Annotate(err, "failed to marshal proto").Err()

@@ -123,16 +123,16 @@ func TestProperties(t *testing.T) {
 				Convey("property map", func() {
 					pv := Property{}
 					So(pv.SetValue(PropertyMap{
-						"key": Property{
+						"key": &Property{
 							indexSetting: true,
 							propType:     PTString,
 							value:        stringByteSequence("val"),
 						},
-						"nested": Property{
+						"nested": &Property{
 							indexSetting: false,
 							propType:     PTPropertyMap,
 							value: PropertyMap{
-								"key": Property{
+								"key": &Property{
 									indexSetting: false,
 									propType:     PTInt,
 									value:        1,
@@ -141,16 +141,16 @@ func TestProperties(t *testing.T) {
 						},
 					}, NoIndex), ShouldBeNil)
 					So(pv.Value(), ShouldResemble, PropertyMap{
-						"key": Property{
+						"key": &Property{
 							indexSetting: true,
 							propType:     PTString,
 							value:        stringByteSequence("val"),
 						},
-						"nested": Property{
+						"nested": &Property{
 							indexSetting: false,
 							propType:     PTPropertyMap,
 							value: PropertyMap{
-								"key": Property{
+								"key": &Property{
 									indexSetting: false,
 									propType:     PTInt,
 									value:        1,
@@ -232,7 +232,7 @@ func TestProperties(t *testing.T) {
 			Convey(`A []byte property should equal a string property with the same value.`, func() {
 				a := MkProperty([]byte("ohaithere"))
 				b := MkProperty("ohaithere")
-				So(a.Equal(&b), ShouldBeTrue)
+				So(a.Equal(b), ShouldBeTrue)
 			})
 		})
 	})
@@ -244,9 +244,9 @@ func TestDSPropertyMapImpl(t *testing.T) {
 	Convey("PropertyMap load/save err conditions", t, func() {
 		Convey("empty", func() {
 			pm := PropertyMap{}
-			err := pm.Load(PropertyMap{"hello": Property{}})
+			err := pm.Load(PropertyMap{"hello": &Property{}})
 			So(err, ShouldBeNil)
-			So(pm, ShouldResemble, PropertyMap{"hello": Property{}})
+			So(pm, ShouldResemble, PropertyMap{"hello": &Property{}})
 
 			npm, _ := pm.Save(false)
 			So(npm, ShouldResemble, pm)

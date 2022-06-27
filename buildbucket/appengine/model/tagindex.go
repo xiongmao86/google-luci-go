@@ -42,7 +42,7 @@ type TagIndexEntry struct {
 
 // FromProperty deserializes TagIndexEntries from the datastore.
 // Implements datastore.PropertyConverter.
-func (e *TagIndexEntry) FromProperty(p datastore.Property) error {
+func (e *TagIndexEntry) FromProperty(p *datastore.Property) error {
 	for key, val := range p.Value().(datastore.PropertyMap) {
 		switch key {
 		case "build_id":
@@ -58,8 +58,8 @@ func (e *TagIndexEntry) FromProperty(p datastore.Property) error {
 
 // ToProperty serializes TagIndexEntries to datastore format.
 // Implements datastore.PropertyConverter.
-func (e *TagIndexEntry) ToProperty() (datastore.Property, error) {
-	p := datastore.Property{}
+func (e *TagIndexEntry) ToProperty() (*datastore.Property, error) {
+	p := &datastore.Property{}
 	err := p.SetValue(datastore.PropertyMap{
 		"build_id":     datastore.MkProperty(e.BuildID),
 		"bucket_id":    datastore.MkProperty(e.BucketID),

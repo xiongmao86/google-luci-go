@@ -45,7 +45,7 @@ func (k KeyTok) Special() bool {
 }
 
 // ID returns the 'active' id as a Property (either the StringID or the IntID).
-func (k KeyTok) ID() Property {
+func (k KeyTok) ID() *Property {
 	if k.StringID != "" {
 		return MkProperty(k.StringID)
 	}
@@ -60,7 +60,7 @@ func (k KeyTok) Less(other KeyTok) bool {
 		return false
 	}
 	a, b := k.ID(), other.ID()
-	return a.Less(&b)
+	return a.Less(b)
 }
 
 // KeyContext is the context in which a key is generated.

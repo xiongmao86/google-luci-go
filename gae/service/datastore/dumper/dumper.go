@@ -39,7 +39,7 @@ type Key struct {
 
 // A PropFilterMap maps from Kind+PropertyName tuples to a formatting function. You
 // may use this to specially format particular properties.
-type PropFilterMap map[Key]func(ds.Property) string
+type PropFilterMap map[Key]func(*ds.Property) string
 
 // KindFilterMap maps from a Kind to a formatting function. You may use this to
 // specially format particular Kinds. If this function returns an empty string,
@@ -80,7 +80,7 @@ func (cfg Config) Query(c context.Context, q *ds.Query) (n int, err error) {
 		out = os.Stdout
 	}
 
-	fmtVal := func(kind, name string, prop ds.Property) string {
+	fmtVal := func(kind, name string, prop *ds.Property) string {
 		if fn := cfg.PropFilters[Key{kind, name}]; fn != nil {
 			return fn(prop)
 		}
@@ -96,7 +96,7 @@ func (cfg Config) Query(c context.Context, q *ds.Query) (n int, err error) {
 
 	prop := func(kind, name string, pdata ds.PropertyData) (err error) {
 		switch t := pdata.(type) {
-		case ds.Property:
+		case *ds.Property:
 			return prnt("  %q: %s\n", name, fmtVal(kind, name, t))
 
 		case ds.PropertySlice:

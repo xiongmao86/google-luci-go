@@ -110,7 +110,7 @@ func maybeIndexValue(val interface{}) interface{} {
 	}
 }
 
-func dsR2FProp(in datastore.Property) (ds.Property, error) {
+func dsR2FProp(in datastore.Property) (*ds.Property, error) {
 	val := in.Value
 	switch x := val.(type) {
 	case datastore.ByteString:
@@ -136,7 +136,7 @@ func dsR2FProp(in datastore.Property) (ds.Property, error) {
 	default:
 		val = maybeIndexValue(val)
 	}
-	ret := ds.Property{}
+	ret := &ds.Property{}
 	is := ds.ShouldIndex
 	if in.NoIndex {
 		is = ds.NoIndex
@@ -145,7 +145,7 @@ func dsR2FProp(in datastore.Property) (ds.Property, error) {
 	return ret, err
 }
 
-func dsF2RProp(ctx context.Context, in ds.Property) (datastore.Property, error) {
+func dsF2RProp(ctx context.Context, in *ds.Property) (datastore.Property, error) {
 	err := error(nil)
 	ret := datastore.Property{
 		NoIndex: in.IndexSetting() == ds.NoIndex,
@@ -210,7 +210,7 @@ func (tf *typeFilter) Save() ([]datastore.Property, error) {
 			multiple bool
 		)
 		switch t := pdata.(type) {
-		case ds.Property:
+		case *ds.Property:
 			pslice = ds.PropertySlice{t}
 		case ds.PropertySlice:
 			pslice, multiple = t, true

@@ -293,7 +293,7 @@ func (bds *boundDatastore) prepareNativeQuery(fq *ds.FinalizedQuery) *datastore.
 	// nativeFilter translates a filter field. If the translation fails, we'll
 	// pass the result through to the underlying datastore and allow it to
 	// reject it.
-	nativeFilter := func(prop ds.Property) interface{} {
+	nativeFilter := func(prop *ds.Property) interface{} {
 		if np, err := bds.gaePropertyToNative("", prop); err == nil {
 			return np.Value
 		}
@@ -394,8 +394,8 @@ func (bds *boundDatastore) gaePropertyToNative(name string, pdata ds.PropertyDat
 	}
 
 	switch t := pdata.(type) {
-	case ds.Property:
-		if nativeProp.Value, err = convert(&t); err != nil {
+	case *ds.Property:
+		if nativeProp.Value, err = convert(t); err != nil {
 			return
 		}
 		nativeProp.NoIndex = (t.IndexSetting() != ds.ShouldIndex)
@@ -408,7 +408,7 @@ func (bds *boundDatastore) gaePropertyToNative(name string, pdata ds.PropertyDat
 		// Pack this into an interface{} so it is marked as a multi-value.
 		multiProp := make([]interface{}, len(t))
 		for i := range t {
-			prop := &t[i]
+			prop := t[i]
 			if multiProp[i], err = convert(prop); err != nil {
 				return
 			}
@@ -431,7 +431,7 @@ func (bds *boundDatastore) nativePropertyToGAE(nativeProp datastore.Property) (
 
 	name = nativeProp.Name
 
-	convert := func(nv interface{}, prop *ds.Property) error {
+	convert := func(nv interface{}) (*ds.Property, error) {
 		switch nvt := nv.(type) {
 		case nil:
 			nv = nil
@@ -460,15 +460,16 @@ func (bds *boundDatastore) nativePropertyToGAE(nativeProp datastore.Property) (
 			nv = bds.nativeEntityToGAE(nvt)
 
 		default:
-			return fmt.Errorf("unsupported datastore.Value type for %q: %T", name, nvt)
+			return nil, fmt.Errorf("unsupported datastore.Value type for %q: %T", name, nvt)
 		}
 
 		indexSetting := ds.ShouldIndex
 		if nativeProp.NoIndex {
 			indexSetting = ds.NoIndex
 		}
-		prop.SetValue(nv, indexSetting)
-		return nil
+		prop := &ds.Property{}
+		err = prop.SetValue(nv, indexSetting)
+		return prop, nil
 	}
 
 	// Slice of supported native type. Break this into a slice of datastore
@@ -481,7 +482,7 @@ func (bds *boundDatastore) nativePropertyToGAE(nativeProp datastore.Property) (
 		nativeValues := rv.Interface().([]interface{})
 		pslice := make(ds.PropertySlice, len(nativeValues))
 		for i, nv := range nativeValues {
-			if err = convert(nv, &pslice[i]); err != nil {
+			if pslice[i], err = convert(nv); err != nil {
 				return
 			}
 		}
@@ -489,8 +490,8 @@ func (bds *boundDatastore) nativePropertyToGAE(nativeProp datastore.Property) (
 		return
 	}
 
-	var prop ds.Property
-	if err = convert(nativeProp.Value, &prop); err != nil {
+	prop, err := convert(nativeProp.Value)
+	if err != nil {
 		return
 	}
 	pdata = prop
@@ -584,7 +585,7 @@ func (bds *boundDatastore) gaeEntityToNative(pm ds.PropertyMap) *datastore.Entit
 	for _, name := range keys {
 		// nativeEntityToGAE stores *datastore.Entity.Key as __key__.
 		if name == "__key__" {
-			prop := pm[name].(ds.Property)
+			prop := pm[name].(*ds.Property)
 			ent.Key = bds.gaeKeysToNative(prop.Value().(*ds.Key))[0]
 			continue
 		}

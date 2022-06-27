@@ -78,8 +78,8 @@ type PropertyConverter interface {
 	// could also cut down on the amount of reflection necessary when resolving
 	// a path in a struct (in the struct loading routine in helper).
 
-	ToProperty() (Property, error)
-	FromProperty(Property) error
+	ToProperty() (*Property, error)
+	FromProperty(*Property) error
 }
 
 // PropertyType is a single-byte representation of the type of data contained
@@ -208,8 +208,8 @@ type Property struct {
 // normally, use SetValue(..., ShouldIndex) instead.
 //
 // *indexed if val is not an unindexable type like []byte.
-func MkProperty(val interface{}) Property {
-	ret := Property{}
+func MkProperty(val interface{}) *Property {
+	ret := &Property{}
 	if err := ret.SetValue(val, ShouldIndex); err != nil {
 		panic(err)
 	}
@@ -219,8 +219,8 @@ func MkProperty(val interface{}) Property {
 // MkPropertyNI makes a new Property (with noindex set to true), and returns
 // it. If val is an invalid value, this panics (so don't do it). If you want to
 // handle the error normally, use SetValue(..., NoIndex) instead.
-func MkPropertyNI(val interface{}) Property {
-	ret := Property{}
+func MkPropertyNI(val interface{}) *Property {
+	ret := &Property{}
 	if err := ret.SetValue(val, NoIndex); err != nil {
 		panic(err)
 	}
@@ -353,17 +353,31 @@ func UpconvertUnderlyingType(o interface{}) interface{} {
 	return o
 }
 
-func (Property) isAPropertyData() {}
+func (*Property) isAPropertyData() {}
 
-func (p Property) estimateSize() int64 { return p.EstimateSize() }
+func (p *Property) estimateSize() int64 { return p.EstimateSize() }
 
 // Slice implements the PropertyData interface.
-func (p Property) Slice() PropertySlice { return PropertySlice{p} }
+func (p *Property) Slice() PropertySlice {
+	return PropertySlice{
+		&Property{
+			value:        p.value,
+			indexSetting: p.indexSetting,
+			propType:     p.propType,
+		},
+	}
+}
 
 // Clone implements the PropertyData interface.
-func (p Property) Clone() PropertyData { return p }
+func (p *Property) Clone() PropertyData {
+	return &Property{
+		value:        p.value,
+		indexSetting: p.indexSetting,
+		propType:     p.propType,
+	}
+}
 
-func (p Property) String() string {
+func (p *Property) String() string {
 	switch p.propType {
 	case PTString, PTBlobKey:
 		return fmt.Sprintf("%s(%q)", p.propType, p.Value())
@@ -752,7 +766,7 @@ func (p *Property) GQL() string {
 //
 // PropertySlice holds multiple Properties. Writing a PropertySlice to datastore
 // implicitly marks the property as "multiple", even if it only has one element.
-type PropertySlice []Property
+type PropertySlice []*Property
 
 func (PropertySlice) isAPropertyData() {}
 
@@ -777,7 +791,7 @@ func (s PropertySlice) estimateSize() (v int64) {
 
 func (s PropertySlice) Len() int           { return len(s) }
 func (s PropertySlice) Swap(i, j int)      { s[i], s[j] = s[j], s[i] }
-func (s PropertySlice) Less(i, j int) bool { return s[i].Less(&s[j]) }
+func (s PropertySlice) Less(i, j int) bool { return s[i].Less(s[j]) }
 
 // MetaGetter is a subinterface of PropertyLoadSaver, but is also used to
 // abstract the meta argument for RawInterface.GetMulti.
@@ -963,7 +977,7 @@ func (pm PropertyMap) GetAllMeta() PropertyMap {
 // SetMeta implements PropertyLoadSaver.SetMeta. It will only return an error
 // if `val` has an invalid type (e.g. not one supported by Property).
 func (pm PropertyMap) SetMeta(key string, val interface{}) bool {
-	prop := Property{}
+	prop := &Property{}
 	if err := prop.SetValue(val, NoIndex); err != nil {
 		return false
 	}

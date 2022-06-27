@@ -33,7 +33,7 @@ type ManifestLink struct {
 var _ ds.PropertyConverter = (*ManifestLink)(nil)
 
 // FromProperty implements ds.PropertyConverter
-func (m *ManifestLink) FromProperty(p ds.Property) (err error) {
+func (m *ManifestLink) FromProperty(p *ds.Property) (err error) {
 	val, err := p.Project(ds.PTBytes)
 	if err != nil {
 		return err
@@ -47,7 +47,7 @@ func (m *ManifestLink) FromProperty(p ds.Property) (err error) {
 }
 
 // ToProperty implements ds.PropertyConverter
-func (m *ManifestLink) ToProperty() (ds.Property, error) {
+func (m *ManifestLink) ToProperty() (*ds.Property, error) {
 	buf := bytes.NewBuffer(nil)
 	cmpbin.WriteString(buf, m.Name)
 	cmpbin.WriteBytes(buf, m.ID)

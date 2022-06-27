@@ -388,8 +388,7 @@ func TestSerializationReadMisc(t *testing.T) {
 			Convey("trunc 1", func() {
 				p, err := Deserialize.Property(buf)
 				So(err, ShouldEqual, io.EOF)
-				So(p.Type(), ShouldEqual, PTNull)
-				So(p.Value(), ShouldBeNil)
+				So(p, ShouldBeNil)
 			})
 			Convey("trunc (PTBytes)", func() {
 				die(buf.WriteByte(byte(PTBytes)))

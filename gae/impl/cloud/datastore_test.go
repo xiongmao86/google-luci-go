@@ -40,7 +40,7 @@ func mkProperties(index bool, forceMulti bool, vals ...interface{}) ds.PropertyD
 	}
 
 	if len(vals) == 1 && !forceMulti {
-		var prop ds.Property
+		prop := &ds.Property{}
 		prop.SetValue(vals[0], indexSetting)
 		return prop
 	}

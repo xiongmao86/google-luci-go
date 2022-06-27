@@ -28,20 +28,20 @@ import (
 var _ datastore.PropertyConverter = &VM{}
 
 // FromProperty implements datastore.PropertyConverter.
-func (v *VM) FromProperty(p datastore.Property) error {
+func (v *VM) FromProperty(p *datastore.Property) error {
 	if p.Value() == nil {
-		v = &VM{}
+		*v = VM{}
 		return nil
 	}
 	return proto.Unmarshal(p.Value().([]byte), v)
 }
 
 // ToProperty implements datastore.PropertyConverter.
-func (v *VM) ToProperty() (datastore.Property, error) {
-	p := datastore.Property{}
+func (v *VM) ToProperty() (*datastore.Property, error) {
+	p := &datastore.Property{}
 	bytes, err := proto.Marshal(v)
 	if err != nil {
-		return datastore.Property{}, err
+		return nil, err
 	}
 	// noindex is not respected in the tags in the model.
 	return p, p.SetValue(bytes, datastore.NoIndex)

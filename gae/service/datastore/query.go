@@ -74,10 +74,10 @@ type queryFields struct {
 	eqFilts map[string]PropertySlice
 
 	ineqFiltProp     string
-	ineqFiltLow      Property
+	ineqFiltLow      *Property
 	ineqFiltLowIncl  bool
 	ineqFiltLowSet   bool
-	ineqFiltHigh     Property
+	ineqFiltHigh     *Property
 	ineqFiltHighIncl bool
 	ineqFiltHighSet  bool
 
@@ -295,16 +295,16 @@ func (q *Query) Eq(field string, values ...interface{}) *Query {
 			}
 			s := q.eqFilts[field]
 			for _, value := range values {
-				p := Property{}
+				p := &Property{}
 				if q.err = p.SetValue(value, ShouldIndex); q.err != nil {
 					return
 				}
 				idx := sort.Search(len(s), func(i int) bool {
 					// s[i] >= p is the same as:
-					return s[i].Equal(&p) || p.Less(&s[i])
+					return s[i].Equal(p) || p.Less(s[i])
 				})
-				if idx == len(s) || !s[idx].Equal(&p) {
-					s = append(s, Property{})
+				if idx == len(s) || !s[idx].Equal(p) {
+					s = append(s, &Property{})
 					copy(s[idx+1:], s[idx:])
 					s[idx] = p
 				}
@@ -331,7 +331,7 @@ func (q *Query) reserved(field string) bool {
 	return false
 }
 
-func (q *Query) ineqOK(field string, value Property) bool {
+func (q *Query) ineqOK(field string, value *Property) bool {
 	if q.reserved(field) {
 		return false
 	}
@@ -356,13 +356,13 @@ func (q *Query) ineqOK(field string, value Property) bool {
 // So a query with `.Gt("thing", 5).Lt("thing", 10)` will only return entities
 // where the field "thing" has a single value where `5 < val < 10`.
 func (q *Query) Lt(field string, value interface{}) *Query {
-	p := Property{}
+	p := &Property{}
 	err := p.SetValue(value, ShouldIndex)
 
 	if err == nil && q.ineqFiltHighSet {
-		if q.ineqFiltHigh.Less(&p) {
+		if q.ineqFiltHigh.Less(p) {
 			return q
-		} else if q.ineqFiltHigh.Equal(&p) && !q.ineqFiltHighIncl {
+		} else if q.ineqFiltHigh.Equal(p) && !q.ineqFiltHighIncl {
 			return q
 		}
 	}
@@ -389,13 +389,13 @@ func (q *Query) Lt(field string, value interface{}) *Query {
 // So a query with `.Gt("thing", 5).Lt("thing", 10)` will only return entities
 // where the field "thing" has a single value where `5 < val < 10`.
 func (q *Query) Lte(field string, value interface{}) *Query {
-	p := Property{}
+	p := &Property{}
 	err := p.SetValue(value, ShouldIndex)
 
 	if err == nil && q.ineqFiltHighSet {
-		if q.ineqFiltHigh.Less(&p) {
+		if q.ineqFiltHigh.Less(p) {
 			return q
-		} else if q.ineqFiltHigh.Equal(&p) {
+		} else if q.ineqFiltHigh.Equal(p) {
 			return q
 		}
 	}
@@ -422,13 +422,13 @@ func (q *Query) Lte(field string, value interface{}) *Query {
 // So a query with `.Gt("thing", 5).Lt("thing", 10)` will only return entities
 // where the field "thing" has a single value where `5 < val < 10`.
 func (q *Query) Gt(field string, value interface{}) *Query {
-	p := Property{}
+	p := &Property{}
 	err := p.SetValue(value, ShouldIndex)
 
 	if err == nil && q.ineqFiltLowSet {
-		if p.Less(&q.ineqFiltLow) {
+		if p.Less(q.ineqFiltLow) {
 			return q
-		} else if p.Equal(&q.ineqFiltLow) && !q.ineqFiltLowIncl {
+		} else if p.Equal(q.ineqFiltLow) && !q.ineqFiltLowIncl {
 			return q
 		}
 	}
@@ -455,13 +455,13 @@ func (q *Query) Gt(field string, value interface{}) *Query {
 // So a query with `.Gt("thing", 5).Lt("thing", 10)` will only return entities
 // where the field "thing" has a single value where `5 < val < 10`.
 func (q *Query) Gte(field string, value interface{}) *Query {
-	p := Property{}
+	p := &Property{}
 	err := p.SetValue(value, ShouldIndex)
 
 	if err == nil && q.ineqFiltLowSet {
-		if p.Less(&q.ineqFiltLow) {
+		if p.Less(q.ineqFiltLow) {
 			return q
-		} else if p.Equal(&q.ineqFiltLow) {
+		} else if p.Equal(q.ineqFiltLow) {
 			return q
 		}
 	}
@@ -546,8 +546,8 @@ func (q *Query) finalizeImpl() (*FinalizedQuery, error) {
 					q.order[0].Property, q.ineqFiltProp)
 			}
 			if q.ineqFiltLowSet && q.ineqFiltHighSet {
-				if q.ineqFiltHigh.Less(&q.ineqFiltLow) ||
-					(q.ineqFiltHigh.Equal(&q.ineqFiltLow) &&
+				if q.ineqFiltHigh.Less(q.ineqFiltLow) ||
+					(q.ineqFiltHigh.Equal(q.ineqFiltLow) &&
 						(!q.ineqFiltLowIncl || !q.ineqFiltHighIncl)) {
 					return ErrNullQuery
 				}

@@ -30,17 +30,18 @@ var _ datastore.PropertyConverter = (*Manifest)(nil)
 // ToProperty implements datastore.PropertyConverter. It causes an embedded
 // 'Manifest' to serialize to an unindexed '[]byte' when used with the
 // "go.chromium.org/luci/gae" library.
-func (p *Manifest) ToProperty() (prop datastore.Property, err error) {
+func (p *Manifest) ToProperty() (*datastore.Property, error) {
+	prop := &datastore.Property{}
 	data, err := proto.Marshal(p)
 	if err == nil {
-		prop.SetValue(data, datastore.NoIndex)
+		err = prop.SetValue(data, datastore.NoIndex)
 	}
-	return
+	return prop, err
 }
 
 // FromProperty implements datastore.PropertyConverter. It parses a '[]byte'
 // into an embedded 'Manifest' when used with the "go.chromium.org/luci/gae" library.
-func (p *Manifest) FromProperty(prop datastore.Property) error {
+func (p *Manifest) FromProperty(prop *datastore.Property) error {
 	data, err := prop.Project(datastore.PTBytes)
 	if err != nil {
 		return err
@@ -53,17 +54,18 @@ var _ datastore.PropertyConverter = (*ManifestDiff)(nil)
 // ToProperty implements datastore.PropertyConverter. It causes an embedded
 // 'ManifestDiff' to serialize to an unindexed '[]byte' when used with the
 // "go.chromium.org/luci/gae" library.
-func (p *ManifestDiff) ToProperty() (prop datastore.Property, err error) {
+func (p *ManifestDiff) ToProperty() (*datastore.Property, error) {
+	prop := &datastore.Property{}
 	data, err := proto.Marshal(p)
 	if err == nil {
-		prop.SetValue(data, datastore.NoIndex)
+		err = prop.SetValue(data, datastore.NoIndex)
 	}
-	return
+	return prop, err
 }
 
 // FromProperty implements datastore.PropertyConverter. It parses a '[]byte'
 // into an embedded 'ManifestDiff' when used with the "go.chromium.org/luci/gae" library.
-func (p *ManifestDiff) FromProperty(prop datastore.Property) error {
+func (p *ManifestDiff) FromProperty(prop *datastore.Property) error {
 	data, err := prop.Project(datastore.PTBytes)
 	if err != nil {
 		return err

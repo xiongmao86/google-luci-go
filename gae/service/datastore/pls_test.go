@@ -403,8 +403,8 @@ func (d *Doubler) Save(withMeta bool) (PropertyMap, error) {
 
 	// Edit that map and send it on.
 	for k, v := range propMap {
-		if prop, ok := v.(Property); ok {
-			double(&prop)
+		if prop, ok := v.(*Property); ok {
+			double(prop)
 			propMap[k] = prop
 		}
 	}
@@ -478,16 +478,17 @@ type Convertable []int64
 
 var _ PropertyConverter = (*Convertable)(nil)
 
-func (c *Convertable) ToProperty() (ret Property, err error) {
+func (c *Convertable) ToProperty() (*Property, error) {
+	prop := &Property{}
 	buf := make([]string, len(*c))
 	for i, v := range *c {
 		buf[i] = strconv.FormatInt(v, 10)
 	}
-	err = ret.SetValue(strings.Join(buf, ","), NoIndex)
-	return
+	err := prop.SetValue(strings.Join(buf, ","), NoIndex)
+	return prop, err
 }
 
-func (c *Convertable) FromProperty(pv Property) error {
+func (c *Convertable) FromProperty(pv *Property) error {
 	if sval, ok := pv.Value().(string); ok {
 		for _, t := range strings.Split(sval, ",") {
 			ival, err := strconv.ParseInt(t, 10, 64)
@@ -514,12 +515,13 @@ type Convertable2 struct {
 	Exploded []string
 }
 
-func (c *Convertable2) ToProperty() (ret Property, err error) {
-	err = ret.SetValue(c.Data, ShouldIndex)
-	return
+func (c *Convertable2) ToProperty() (*Property, error) {
+	prop := &Property{}
+	err := prop.SetValue(c.Data, ShouldIndex)
+	return prop, err
 }
 
-func (c *Convertable2) FromProperty(pv Property) error {
+func (c *Convertable2) FromProperty(pv *Property) error {
 	if sval, ok := pv.Value().(string); ok {
 		c.Data = sval
 		c.Exploded = []string{"turn", "down", "for", "what"}
@@ -540,16 +542,17 @@ type JSONKVProp map[string]interface{}
 
 var _ PropertyConverter = (*JSONKVProp)(nil)
 
-func (j *JSONKVProp) ToProperty() (ret Property, err error) {
+func (j *JSONKVProp) ToProperty() (*Property, error) {
 	data, err := json.Marshal(map[string]interface{}(*j))
 	if err != nil {
-		return
+		return nil, err
 	}
-	err = ret.SetValue(data, NoIndex)
-	return
+	prop := &Property{}
+	err = prop.SetValue(data, NoIndex)
+	return prop, err
 }
 
-func (j *JSONKVProp) FromProperty(pv Property) error {
+func (j *JSONKVProp) FromProperty(pv *Property) error {
 	if bval, ok := pv.Value().([]byte); ok {
 		dec := json.NewDecoder(bytes.NewBuffer(bval))
 		dec.UseNumber()
@@ -566,16 +569,17 @@ type Complex complex128
 
 var _ PropertyConverter = (*Complex)(nil)
 
-func (c *Complex) ToProperty() (ret Property, err error) {
+func (c *Complex) ToProperty() (*Property, error) {
+	prop := &Property{}
 	// cheat hardkore and usurp GeoPoint so datastore will index these suckers
 	// (note that this won't REALLY work, since GeoPoints are limited to a very
 	// limited range of values, but it's nice to pretend ;)). You'd probably
 	// really end up with a packed binary representation.
-	err = ret.SetValue(GeoPoint{Lat: real(*c), Lng: imag(*c)}, ShouldIndex)
-	return
+	err := prop.SetValue(GeoPoint{Lat: real(*c), Lng: imag(*c)}, ShouldIndex)
+	return prop, err
 }
 
-func (c *Complex) FromProperty(p Property) error {
+func (c *Complex) FromProperty(p *Property) error {
 	if gval, ok := p.Value().(GeoPoint); ok {
 		*c = Complex(complex(gval.Lat, gval.Lng))
 		return nil
@@ -680,11 +684,11 @@ type EmbeddedID struct {
 
 var _ PropertyConverter = (*EmbeddedID)(nil)
 
-func (e *EmbeddedID) ToProperty() (ret Property, err error) {
+func (e *EmbeddedID) ToProperty() (*Property, error) {
 	return mpNI(fmt.Sprintf("%s|%d", e.Thing, e.Val)), nil
 }
 
-func (e *EmbeddedID) FromProperty(val Property) error {
+func (e *EmbeddedID) FromProperty(val *Property) error {
 	if val.Type() != PTString {
 		return fmt.Errorf("gotta have a string")
 	}
@@ -2094,10 +2098,10 @@ func TestRoundTrip(t *testing.T) {
 					var err error
 					pls, err = getPLSErr(tc.src)
 					if tc.plsErr != "" {
-						So(err, ShouldErrLike, tc.plsErr)
+						SoMsg(tc.desc, err, ShouldErrLike, tc.plsErr)
 						return
 					}
-					So(err, ShouldBeNil)
+					SoMsg("JOEY FAIL:"+tc.desc, err, ShouldBeNil)
 				}
 				So(pls, ShouldNotBeNil)
 

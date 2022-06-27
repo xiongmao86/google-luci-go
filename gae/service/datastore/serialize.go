@@ -123,15 +123,15 @@ func (s Serializer) Time(buf cmpbin.WriteableBytesBuffer, t time.Time) error {
 // Property writes a Property to the buffer. `context` behaves the same
 // way that it does for WriteKey, but only has an effect if `p` contains a
 // Key as its IndexValue.
-func (s Serializer) Property(buf cmpbin.WriteableBytesBuffer, p Property) error {
-	return s.propertyImpl(buf, &p, false)
+func (s Serializer) Property(buf cmpbin.WriteableBytesBuffer, p *Property) error {
+	return s.propertyImpl(buf, p, false)
 }
 
 // IndexProperty writes a Property to the buffer as its native index type.
 // `context` behaves the same way that it does for WriteKey, but only has an
 // effect if `p` contains a Key as its IndexValue.
-func (s Serializer) IndexProperty(buf cmpbin.WriteableBytesBuffer, p Property) error {
-	return s.propertyImpl(buf, &p, true)
+func (s Serializer) IndexProperty(buf cmpbin.WriteableBytesBuffer, p *Property) error {
+	return s.propertyImpl(buf, p, true)
 }
 
 // propertyImpl is an implementation of WriteProperty and
@@ -206,7 +206,7 @@ func (s Serializer) PropertyMap(buf cmpbin.WriteableBytesBuffer, pm PropertyMap)
 		panicIf(e)
 
 		switch t := pdata.(type) {
-		case Property:
+		case *Property:
 			_, e = cmpbin.WriteInt(tmpBuf, -1)
 			panicIf(e)
 			panicIf(s.Property(tmpBuf, t))
@@ -345,7 +345,7 @@ func (s Serializer) ToBytesErr(i interface{}) (ret []byte, err error) {
 	case KeyTok:
 		err = s.KeyTok(&buf, t)
 
-	case Property:
+	case *Property:
 		err = s.IndexProperty(&buf, t)
 
 	case PropertyMap:

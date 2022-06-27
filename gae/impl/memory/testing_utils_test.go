@@ -73,7 +73,7 @@ func pmap(stuff ...interface{}) ds.PropertyMap {
 	for len(stuff) > 0 {
 		pname, toks, multi := nom()
 
-		var mp func(interface{}) ds.Property
+		var mp func(interface{}) *ds.Property
 		if pname[0] == '$' || (strings.HasPrefix(pname, "__") && strings.HasSuffix(pname, "__")) {
 			mp = propNI
 		} else {
@@ -165,7 +165,7 @@ func cat(bytethings ...interface{}) []byte {
 			err = ds.Serialize.Key(buf, x)
 		case *ds.IndexDefinition:
 			err = ds.Serialize.IndexDefinition(buf, *x)
-		case ds.Property:
+		case *ds.Property:
 			err = ds.Serialize.Property(buf, x)
 		default:
 			panic(fmt.Errorf("I don't know how to deal with %T: %#v", thing, thing))

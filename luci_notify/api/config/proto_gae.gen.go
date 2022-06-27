@@ -30,17 +30,18 @@ var _ datastore.PropertyConverter = (*GitilesCommits)(nil)
 // ToProperty implements datastore.PropertyConverter. It causes an embedded
 // 'GitilesCommits' to serialize to an unindexed '[]byte' when used with the
 // "go.chromium.org/luci/gae" library.
-func (p *GitilesCommits) ToProperty() (prop datastore.Property, err error) {
+func (p *GitilesCommits) ToProperty() (*datastore.Property, error) {
+	prop := &datastore.Property{}
 	data, err := proto.Marshal(p)
 	if err == nil {
-		prop.SetValue(data, datastore.NoIndex)
+		err = prop.SetValue(data, datastore.NoIndex)
 	}
-	return
+	return prop, err
 }
 
 // FromProperty implements datastore.PropertyConverter. It parses a '[]byte'
 // into an embedded 'GitilesCommits' when used with the "go.chromium.org/luci/gae" library.
-func (p *GitilesCommits) FromProperty(prop datastore.Property) error {
+func (p *GitilesCommits) FromProperty(prop *datastore.Property) error {
 	data, err := prop.Project(datastore.PTBytes)
 	if err != nil {
 		return err
@@ -53,17 +54,18 @@ var _ datastore.PropertyConverter = (*Notifications)(nil)
 // ToProperty implements datastore.PropertyConverter. It causes an embedded
 // 'Notifications' to serialize to an unindexed '[]byte' when used with the
 // "go.chromium.org/luci/gae" library.
-func (p *Notifications) ToProperty() (prop datastore.Property, err error) {
+func (p *Notifications) ToProperty() (*datastore.Property, error) {
+	prop := &datastore.Property{}
 	data, err := proto.Marshal(p)
 	if err == nil {
-		prop.SetValue(data, datastore.NoIndex)
+		err = prop.SetValue(data, datastore.NoIndex)
 	}
-	return
+	return prop, err
 }
 
 // FromProperty implements datastore.PropertyConverter. It parses a '[]byte'
 // into an embedded 'Notifications' when used with the "go.chromium.org/luci/gae" library.
-func (p *Notifications) FromProperty(prop datastore.Property) error {
+func (p *Notifications) FromProperty(prop *datastore.Property) error {
 	data, err := prop.Project(datastore.PTBytes)
 	if err != nil {
 		return err
@@ -76,17 +78,18 @@ var _ datastore.PropertyConverter = (*TreeCloser)(nil)
 // ToProperty implements datastore.PropertyConverter. It causes an embedded
 // 'TreeCloser' to serialize to an unindexed '[]byte' when used with the
 // "go.chromium.org/luci/gae" library.
-func (p *TreeCloser) ToProperty() (prop datastore.Property, err error) {
+func (p *TreeCloser) ToProperty() (*datastore.Property, error) {
+	prop := &datastore.Property{}
 	data, err := proto.Marshal(p)
 	if err == nil {
-		prop.SetValue(data, datastore.NoIndex)
+		err = prop.SetValue(data, datastore.NoIndex)
 	}
-	return
+	return prop, err
 }
 
 // FromProperty implements datastore.PropertyConverter. It parses a '[]byte'
 // into an embedded 'TreeCloser' when used with the "go.chromium.org/luci/gae" library.
-func (p *TreeCloser) FromProperty(prop datastore.Property) error {
+func (p *TreeCloser) FromProperty(prop *datastore.Property) error {
 	data, err := prop.Project(datastore.PTBytes)
 	if err != nil {
 		return err

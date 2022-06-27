@@ -45,10 +45,10 @@ type FinalizedQuery struct {
 	eqFilts map[string]PropertySlice
 
 	ineqFiltProp     string
-	ineqFiltLow      Property
+	ineqFiltLow      *Property
 	ineqFiltLowIncl  bool
 	ineqFiltLowSet   bool
-	ineqFiltHigh     Property
+	ineqFiltHigh     *Property
 	ineqFiltHighIncl bool
 	ineqFiltHighSet  bool
 }
@@ -166,7 +166,7 @@ func (q *FinalizedQuery) IneqFilterProp() string {
 // no lower inequality bound on this query.
 //
 // If field is non-empty, op may have the values ">" or ">=".
-func (q *FinalizedQuery) IneqFilterLow() (field, op string, val Property) {
+func (q *FinalizedQuery) IneqFilterLow() (field, op string, val *Property) {
 	if q.ineqFiltLowSet {
 		field = q.ineqFiltProp
 		val = q.ineqFiltLow
@@ -183,7 +183,7 @@ func (q *FinalizedQuery) IneqFilterLow() (field, op string, val Property) {
 // no upper inequality bound on this query.
 //
 // If field is non-empty, op may have the values "<" or "<=".
-func (q *FinalizedQuery) IneqFilterHigh() (field, op string, val Property) {
+func (q *FinalizedQuery) IneqFilterHigh() (field, op string, val *Property) {
 	if q.ineqFiltHighSet {
 		field = q.ineqFiltProp
 		val = q.ineqFiltHigh
@@ -261,7 +261,7 @@ func (q *FinalizedQuery) GQL() string {
 	}
 
 	filts := []string(nil)
-	anc := Property{}
+	anc := &Property{}
 	if len(q.eqFilts) > 0 {
 		eqProps := make([]string, 0, len(q.eqFilts))
 		for k, v := range q.eqFilts {
@@ -285,7 +285,7 @@ func (q *FinalizedQuery) GQL() string {
 		}
 	}
 	if q.ineqFiltProp != "" {
-		for _, f := range [](func() (p, op string, v Property)){q.IneqFilterLow, q.IneqFilterHigh} {
+		for _, f := range [](func() (p, op string, v *Property)){q.IneqFilterLow, q.IneqFilterHigh} {
 			prop, op, v := f()
 			if prop != "" {
 				filts = append(filts, fmt.Sprintf("%s %s %s", gqlQuoteName(prop), op, v.GQL()))

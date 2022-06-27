@@ -51,7 +51,7 @@ func ExampleConfig_Query() {
 
 	_, err := Config{
 		PropFilters: PropFilterMap{
-			{"Example", "HexNumber"}: func(p ds.Property) string {
+			{"Example", "HexNumber"}: func(p *ds.Property) string {
 				return fmt.Sprintf("0x%04x", p.Value())
 			},
 		},

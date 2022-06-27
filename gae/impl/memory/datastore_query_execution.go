@@ -32,7 +32,7 @@ type queryStrategy interface {
 	//   - key is the decoded Key from the index row (the last item in rawData and
 	//     decodedProps)
 	//   - gc is the getCursor function to be passed to the user's callback
-	handle(rawData [][]byte, decodedProps []ds.Property, key *ds.Key, gc func() (ds.Cursor, error)) error
+	handle(rawData [][]byte, decodedProps []*ds.Property, key *ds.Key, gc func() (ds.Cursor, error)) error
 }
 
 type projectionLookup struct {
@@ -70,7 +70,7 @@ func newProjectionStrategy(fq *ds.FinalizedQuery, rq *reducedQuery, cb ds.RawRun
 	return ret
 }
 
-func (s *projectionStrategy) handle(rawData [][]byte, decodedProps []ds.Property, key *ds.Key, gc func() (ds.Cursor, error)) error {
+func (s *projectionStrategy) handle(rawData [][]byte, decodedProps []*ds.Property, key *ds.Key, gc func() (ds.Cursor, error)) error {
 	projectedRaw := [][]byte(nil)
 	if s.distinct != nil {
 		projectedRaw = make([][]byte, len(decodedProps))
@@ -96,7 +96,7 @@ type keysOnlyStrategy struct {
 	dedup stringset.Set
 }
 
-func (s *keysOnlyStrategy) handle(rawData [][]byte, _ []ds.Property, key *ds.Key, gc func() (ds.Cursor, error)) error {
+func (s *keysOnlyStrategy) handle(rawData [][]byte, _ []*ds.Property, key *ds.Key, gc func() (ds.Cursor, error)) error {
 	if !s.dedup.Add(string(rawData[len(rawData)-1])) {
 		return nil
 	}
@@ -119,7 +119,7 @@ func newNormalStrategy(kc ds.KeyContext, cb ds.RawRunCB, head memStore) queryStr
 	return &normalStrategy{cb, kc, coll, stringset.New(0)}
 }
 
-func (s *normalStrategy) handle(rawData [][]byte, _ []ds.Property, key *ds.Key, gc func() (ds.Cursor, error)) error {
+func (s *normalStrategy) handle(rawData [][]byte, _ []*ds.Property, key *ds.Key, gc func() (ds.Cursor, error)) error {
 	rawKey := rawData[len(rawData)-1]
 	if !s.dedup.Add(string(rawKey)) {
 		return nil
@@ -146,9 +146,9 @@ func pickQueryStrategy(fq *ds.FinalizedQuery, rq *reducedQuery, cb ds.RawRunCB, 
 	return newNormalStrategy(rq.kc, cb, head)
 }
 
-func parseSuffix(aid, ns string, suffixFormat []ds.IndexColumn, suffix []byte, count int) (raw [][]byte, decoded []ds.Property) {
+func parseSuffix(aid, ns string, suffixFormat []ds.IndexColumn, suffix []byte, count int) (raw [][]byte, decoded []*ds.Property) {
 	buf := cmpbin.Invertible(bytes.NewBuffer(suffix))
-	decoded = make([]ds.Property, len(suffixFormat))
+	decoded = make([]*ds.Property, len(suffixFormat))
 	raw = make([][]byte, len(suffixFormat))
 
 	err := error(nil)
