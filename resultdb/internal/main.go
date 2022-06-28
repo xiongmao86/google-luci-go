@@ -15,11 +15,13 @@
 package internal
 
 import (
+	"go.chromium.org/luci/resultdb/internal/rpcquota"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/gerritauth"
 	"go.chromium.org/luci/server/limiter"
 	"go.chromium.org/luci/server/module"
+	"go.chromium.org/luci/server/quota"
 	"go.chromium.org/luci/server/redisconn"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/span"
@@ -32,9 +34,13 @@ func Main(init func(srv *server.Server) error) {
 		gerritauth.NewModuleFromFlags(),
 		limiter.NewModuleFromFlags(),
 		redisconn.NewModuleFromFlags(),
+		// TODO: cfgmodule.NewModuleFromFlags(),  ?  quota and/or quotaconfig need this.
+		quota.NewModuleFromFlags(),
 		secrets.NewModuleFromFlags(),
 		span.NewModuleFromFlags(),
 		tq.NewModuleFromFlags(),
+		// TODO: only resultdb & recorder need rpcquota.
+		rpcquota.NewModuleFromFlags(),
 	}
 	server.Main(nil, modules, func(srv *server.Server) error {
 		srv.PRPC.Authenticator = &auth.Authenticator{
