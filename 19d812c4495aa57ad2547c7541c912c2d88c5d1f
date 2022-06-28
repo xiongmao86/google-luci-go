@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb057553_0279dff2",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/bucket.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-28T08:23:52Z",
+      "side": 1,
+      "message": "luci.bucket_constraints?",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 39
+      },
+      "revId": "19d812c4495aa57ad2547c7541c912c2d88c5d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e643786_9b91b6e5",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/bucket_constraints.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-28T08:23:52Z",
+      "side": 1,
+      "message": "maybe make this more realistic like:\n\n```\ndef ci_builder(name, ..., shadow_pool\u003dNone):\n  luci.builder(name \u003d name, bucket\u003d\u0027ci\u0027, ...)\n  if shadow_pool:\n    luci.bucket_constraints(bucket\u003d\u0027ci.shadow\u0027, pools\u003d[shadow_pool])\n```",
+      "revId": "19d812c4495aa57ad2547c7541c912c2d88c5d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
