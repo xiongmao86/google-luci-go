@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f51dc80_5fb25338",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-28T00:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70b24a10_a7f18721",
+      "revId": "1151c75062c7e348fb4cf544fcaadcd2f52a6214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4372a31_9eb7bd4b",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea51e00_03dca146",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-28T00:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4372a31_9eb7bd4b",
+      "revId": "1151c75062c7e348fb4cf544fcaadcd2f52a6214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbbafdf9_7875fc41",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-06-27T22:38:35Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "1151c75062c7e348fb4cf544fcaadcd2f52a6214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81f4c4d_10de1eb5",
+        "filename": "auth_service/impl/servers/groups/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-06-28T00:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbbafdf9_7875fc41",
       "range": {
         "startLine": 34,
         "startChar": 1,
