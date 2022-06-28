@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8597162_d372303c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-28T23:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c20c3fd9_675d1517",
+      "revId": "ea436bcc5a05f383c21005cb52dcd0fb00c93773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad2a77d6_cc6fe30d",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-28T08:28:08Z",
       "side": 1,
       "message": "couldn\u0027t this be\n\n  pools \u003d props[\u0027dimensions\u0027].get(\u0027pool\u0027, [])\n\n?",
+      "revId": "ea436bcc5a05f383c21005cb52dcd0fb00c93773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de7ded36_2cd9f713",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-28T23:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2a77d6_cc6fe30d",
       "revId": "ea436bcc5a05f383c21005cb52dcd0fb00c93773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
