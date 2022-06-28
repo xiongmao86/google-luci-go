@@ -167,6 +167,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "83559c26_bc82f349",
+        "filename": "cv/internal/prjmanager/state/categorize_cls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-28T23:37:43Z",
+      "side": 1,
+      "message": "It\u0027s technically correct, but I think it\u0027s probably better to be explicit here so that the code avoid doing all the time conversion and comparison.",
+      "parentUuid": "add434ae_99f266c4",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8a86803b_6f862e7d",
         "filename": "cv/internal/prjmanager/state/evalcl.go",
         "patchSetId": 2
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "Unlike CQ vote runs, the creator of the NewPatchsetRun is the uploader of the patchset, which is the email account of the new patchset trigger.",
       "parentUuid": "8a86803b_6f862e7d",
+      "range": {
+        "startLine": 365,
+        "startChar": 54,
+        "endLine": 366,
+        "endChar": 57
+      },
+      "revId": "a1a7ad41fe47a91195ea3b0b04b61eb46157bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22563adc_a327d91c",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-28T23:37:43Z",
+      "side": 1,
+      "message": "\u003e Unlike CQ vote runs, the creator of the NewPatchsetRun is the uploader of the patchset, which is the email account of the new patchset trigger.\n\nI thought when creating the run, CV will load the CL entity to restore all info[1]. I believe clearing email and account is just intend to reduce the size of PCL.\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/prjmanager/triager/runs.go;l\u003d336-337;drc\u003d005f0a0f09891d4ada04a949eaa032d4e4da50ef",
+      "parentUuid": "cdcd2fd8_b4aca54c",
       "range": {
         "startLine": 365,
         "startChar": 54,
