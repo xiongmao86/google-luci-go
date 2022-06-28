@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6c0f03_d2cea5c1",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-28T00:25:53Z",
+      "side": 1,
+      "message": "phew.. glad you catch it. Though it won\u0027t be too bad because buildbucket will dedupe, but we will be basically wasting resource for nothing.",
+      "parentUuid": "1adbcde8_2a26eb32",
+      "range": {
+        "startLine": 74,
+        "startChar": 18,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "375979b6576c9e65c129b27d3811378660314971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d89a98a_7f2da909",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1abeeca0_575081cc",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-28T00:25:53Z",
+      "side": 1,
+      "message": "I think codes like `InvalidArgument`, `PermissionDenied`, `FailedPrecondition` are common non-retriable error. Normally, those are not gonna recover by itself so retry is useless.",
+      "parentUuid": "4d89a98a_7f2da909",
+      "revId": "375979b6576c9e65c129b27d3811378660314971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70afee93_a1bc8c51",
         "filename": "cv/internal/tryjob/execute/launch.go",
         "patchSetId": 2
@@ -54,6 +96,30 @@
       "writtenOn": "2022-06-27T23:00:25Z",
       "side": 1,
       "message": "I couldn\u0027t find where we take the watching runs of the `dropped` tryjobs and make sure they exist in the `found` tryjob.",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 43
+      },
+      "revId": "375979b6576c9e65c129b27d3811378660314971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982a0a03_ed4a9513",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-28T00:25:53Z",
+      "side": 1,
+      "message": "Can you explain a bit more on your question? Basically, this code is saying if I\u0027m given tryjob(ID\u003dA) with definition X, I launched a Tryjob in the backend system successfully. But I found the returned external ID already maps to an existing Tryjob(ID\u003dB). In that case, this Run will now use Tryjob(ID\u003dB) and for every Run that is watching Tryjob(ID\u003dA) (which may only happen during race condition), I notify them to that Tryjob has been UnTriggered so go ahead and launch your own if necessary.",
+      "parentUuid": "70afee93_a1bc8c51",
       "range": {
         "startLine": 179,
         "startChar": 1,
