@@ -58,6 +58,7 @@ func TestListTestExonerations(t *testing.T) {
 				{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestExonerations},
 			},
 		})
+		ctx = testutil.DefaultQuotaContext(ctx, t)
 
 		// Insert some TestExonerations.
 		invID := invocations.ID("inv")

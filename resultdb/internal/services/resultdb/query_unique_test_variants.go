@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/resultdb/internal/pagination"
+	"go.chromium.org/luci/resultdb/internal/rpcutil"
 	"go.chromium.org/luci/resultdb/internal/uniquetestvariants"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
@@ -35,6 +36,9 @@ func (s *resultDBServer) QueryUniqueTestVariants(
 	ctx context.Context,
 	in *pb.QueryUniqueTestVariantsRequest,
 ) (res *pb.QueryUniqueTestVariantsResponse, err error) {
+	if err := rpcutil.UpdateUserQuota(ctx, "rpc_10min/", 1); err != nil {
+		return nil, err
+	}
 	switch allowed, err := auth.HasPermission(ctx, rdbperms.PermListTestResults, in.Realm, nil); {
 	case err != nil:
 		return nil, err

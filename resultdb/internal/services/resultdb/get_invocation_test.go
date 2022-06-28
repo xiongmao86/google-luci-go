@@ -64,6 +64,7 @@ func TestGetInvocation(t *testing.T) {
 				{Realm: "testproject:testrealm", Permission: rdbperms.PermGetInvocation},
 			},
 		})
+		ctx = testutil.DefaultQuotaContext(ctx, t)
 		ct := testclock.TestRecentTimeUTC
 		deadline := ct.Add(time.Hour)
 		srv := newTestResultDBService()
