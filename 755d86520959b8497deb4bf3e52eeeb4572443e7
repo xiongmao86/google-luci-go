@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a552c25_d015854e",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-28T08:12:03Z",
+      "side": 1,
+      "message": "hm; I\u0027m guessing that this is how python does it, but numbers in JSON are dangerous because javascript uses doubles for all its numbers (including JSON decoding by default), meaning that numbers \u003e 2**52 lose data.\n\nSome implementations like python will always use infinite precision though. Go, on the other hand, will happily decode to a double (unless you use special decoder settings). JSONPB avoids this by allowing numbers to be encoded in strings.",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "755d86520959b8497deb4bf3e52eeeb4572443e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34db67f8_7bcbcb82",
         "filename": "buildbucket/appengine/tasks/swarming.go",
         "patchSetId": 5
