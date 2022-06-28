@@ -20,10 +20,12 @@ import (
 	"go.chromium.org/luci/server/gerritauth"
 	"go.chromium.org/luci/server/limiter"
 	"go.chromium.org/luci/server/module"
+	"go.chromium.org/luci/server/quota"
 	"go.chromium.org/luci/server/redisconn"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tq"
+	"go.chromium.org/luci/resultdb/internal/rpcquota"
 )
 
 // Main registers all dependencies and runs a service.
@@ -32,9 +34,12 @@ func Main(init func(srv *server.Server) error) {
 		gerritauth.NewModuleFromFlags(),
 		limiter.NewModuleFromFlags(),
 		redisconn.NewModuleFromFlags(),
+		// TODO: cfgmodule.NewModuleFromFlags(),  ?  quota and/or quotaconfig need this.
+		quota.NewModuleFromFlags(),
 		secrets.NewModuleFromFlags(),
 		span.NewModuleFromFlags(),
 		tq.NewModuleFromFlags(),
+		rpcquota.NewModuleFromFlags(),
 	}
 	server.Main(nil, modules, func(srv *server.Server) error {
 		srv.PRPC.Authenticator = &auth.Authenticator{
