@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cdfaf2a_80892b3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-28T08:30:34Z",
+      "side": 1,
+      "message": "any way to test this?",
+      "revId": "b0d8f363075bb2775834b3525bfa8cb931d33eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1833501f_0f291f92",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-28T08:30:34Z",
+      "side": 1,
+      "message": "drop comment?",
+      "range": {
+        "startLine": 354,
+        "startChar": 16,
+        "endLine": 354,
+        "endChar": 24
+      },
+      "revId": "b0d8f363075bb2775834b3525bfa8cb931d33eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e0b87f_e8b1bdc4",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-28T08:30:34Z",
+      "side": 1,
+      "message": "imo:\n\n```\nswitch err {\n  case nil:\n  case datastore.ErrNoSuchEntity:\n    parent \u003d nil\n  default:\n    return nil, errors.Annotate(err, ...).Err()\n}\n```",
+      "revId": "b0d8f363075bb2775834b3525bfa8cb931d33eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
