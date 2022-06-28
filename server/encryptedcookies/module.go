@@ -62,6 +62,22 @@ type ModuleOptions struct {
 
 	// SessionStoreNamespace can be used to namespace sessions in the store.
 	SessionStoreNamespace string
+
+	// AdditionalScopes is a list of require OAuth scopes in addition to the
+	// default scopes (openid email profile) for making OAuth authorization
+	// request.
+	AdditionalScopes additionalScopesFlags
+}
+
+type additionalScopesFlags []string
+
+func (i *additionalScopesFlags) String() string {
+	return "additional-scopes"
+}
+
+func (i *additionalScopesFlags) Set(value string) error {
+	*i = append(*i, value)
+	return nil
 }
 
 // Register registers the command line flags.
@@ -108,6 +124,11 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 		"encrypted-cookies-session-store-namespace",
 		o.SessionStoreNamespace,
 		`Namespace for the sessions in the store.`,
+	)
+	f.Var(
+		&o.AdditionalScopes,
+		`additional-scopes`, `Required OAuth Scopes in addition to the default `+
+			`scopes (openid email profile)`,
 	)
 }
 
@@ -207,10 +228,11 @@ func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts mo
 
 	// Have enough configuration to create the AuthMethod.
 	method := &AuthMethod{
-		OpenIDConfig: func(context.Context) (*OpenIDConfig, error) { return cfg.Load().(*OpenIDConfig), nil },
-		AEADProvider: func(context.Context) tink.AEAD { return aead.Unwrap() },
-		Sessions:     sessions,
-		Insecure:     !opts.Prod,
+		OpenIDConfig:     func(context.Context) (*OpenIDConfig, error) { return cfg.Load().(*OpenIDConfig), nil },
+		AEADProvider:     func(context.Context) tink.AEAD { return aead.Unwrap() },
+		Sessions:         sessions,
+		Insecure:         !opts.Prod,
+		AdditionalScopes: m.opts.AdditionalScopes,
 	}
 
 	// Register it with the server guts.

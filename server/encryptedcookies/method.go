@@ -19,6 +19,7 @@ import (
 	"encoding/base64"
 	"net/http"
 	"net/url"
+	"strings"
 	"sync"
 
 	"github.com/google/tink/go/tink"
@@ -103,6 +104,11 @@ type AuthMethod struct {
 	// the session cookie. It is useful to get rid of cookies from previously used
 	// authentication methods.
 	IncompatibleCookies []string
+
+	// AdditionalScopes is a list of require OAuth scopes in addition to the
+	// default scopes (openid email profile) for making OAuth authorization
+	// request.
+	AdditionalScopes []string
 }
 
 var _ interface {
@@ -335,7 +341,7 @@ func (m *AuthMethod) loginHandler(ctx *router.Context) {
 		// Prepare parameters for the OpenID Connect authorization endpoint.
 		v := url.Values{
 			"response_type":         {"code"},
-			"scope":                 {"openid email profile"},
+			"scope":                 {"openid email profile " + strings.Join(m.AdditionalScopes, " ")},
 			"access_type":           {"offline"}, // want a refresh token
 			"prompt":                {"consent"}, // want a NEW refresh token
 			"client_id":             {cfg.ClientID},
