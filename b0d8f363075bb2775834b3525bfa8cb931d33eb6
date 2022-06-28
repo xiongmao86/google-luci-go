@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3722619c_b7b17268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-28T17:25:49Z",
+      "side": 1,
+      "message": "There\u0027s a test for canceling the current build if parent is missing. I don\u0027t have a good idea on testing non ErrNoSuchEntity errors though.",
+      "parentUuid": "1cdfaf2a_80892b3d",
+      "revId": "b0d8f363075bb2775834b3525bfa8cb931d33eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1833501f_0f291f92",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c8c46f_44e501f2",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-28T17:25:49Z",
+      "side": 1,
+      "message": "Oops, done",
+      "parentUuid": "1833501f_0f291f92",
+      "range": {
+        "startLine": 354,
+        "startChar": 16,
+        "endLine": 354,
+        "endChar": 24
+      },
+      "revId": "b0d8f363075bb2775834b3525bfa8cb931d33eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6e0b87f_e8b1bdc4",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-06-28T08:30:34Z",
       "side": 1,
       "message": "imo:\n\n```\nswitch err {\n  case nil:\n  case datastore.ErrNoSuchEntity:\n    parent \u003d nil\n  default:\n    return nil, errors.Annotate(err, ...).Err()\n}\n```",
+      "revId": "b0d8f363075bb2775834b3525bfa8cb931d33eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c77ec6cf_7ad664db",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-28T17:25:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e0b87f_e8b1bdc4",
       "revId": "b0d8f363075bb2775834b3525bfa8cb931d33eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
