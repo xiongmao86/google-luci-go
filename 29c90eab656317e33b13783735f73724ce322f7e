@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "29c90eab656317e33b13783735f73724ce322f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a544c1_0e328ae2",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-28T21:00:28Z",
+      "side": 1,
+      "message": "Out of curiosity: Why?",
+      "revId": "29c90eab656317e33b13783735f73724ce322f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b275ad7a_2bde834d",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-28T21:00:28Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s a bit confusing that this function is called enqueueTryjobsUpdatedTask, but what it actually enqueues is an ExecuteTryjobs long op.",
+      "revId": "29c90eab656317e33b13783735f73724ce322f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
