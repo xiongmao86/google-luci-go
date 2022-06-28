@@ -84,6 +84,7 @@ func TestQueryTestResults(t *testing.T) {
 				{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestResults},
 			},
 		})
+		ctx = testutil.DefaultQuotaContext(ctx, t)
 
 		insertInv := insert.FinalizedInvocationWithInclusions
 		insertTRs := insert.TestResults

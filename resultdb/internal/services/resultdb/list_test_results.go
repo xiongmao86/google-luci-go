@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/pagination"
 	"go.chromium.org/luci/resultdb/internal/permissions"
+	"go.chromium.org/luci/resultdb/internal/rpcutil"
 	"go.chromium.org/luci/resultdb/internal/testresults"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
@@ -54,6 +55,10 @@ func (s *resultDBServer) ListTestResults(ctx context.Context, in *pb.ListTestRes
 	readMask, err := testresults.ListMask(in.GetReadMask())
 	if err != nil {
 		return nil, appstatus.BadRequest(err)
+	}
+
+	if err := rpcutil.UpdateUserQuota(ctx, "rpc_10min/", 1); err != nil {
+		return nil, err
 	}
 
 	ctx, cancel := span.ReadOnlyTransaction(ctx)

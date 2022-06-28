@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/pagination"
 	"go.chromium.org/luci/resultdb/internal/permissions"
+	"go.chromium.org/luci/resultdb/internal/rpcutil"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
@@ -49,6 +50,9 @@ func (s *resultDBServer) ListTestExonerations(ctx context.Context, in *pb.ListTe
 
 	if err := validateListTestExonerationsRequest(in); err != nil {
 		return nil, appstatus.BadRequest(err)
+	}
+	if err := rpcutil.UpdateUserQuota(ctx, "rpc_10min/", 1); err != nil {
+		return nil, err
 	}
 
 	q := exonerations.Query{
