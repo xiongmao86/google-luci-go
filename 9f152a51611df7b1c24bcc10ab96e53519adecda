@@ -39,6 +39,30 @@
       },
       "revId": "9f152a51611df7b1c24bcc10ab96e53519adecda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c7eb6a_10c4560d",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-28T23:56:27Z",
+      "side": 1,
+      "message": "SynthesizeBuild is closer to ScheduleBuild than GetBuild, and ScheduleBuild doesn\u0027t require template_build_id and builder to be mutually exclusive.\n\nAfter all, SynthesizeBuild only generates a Build proto. nothing more.\n\n(I\u0027ll respond to the second part in the second CL)",
+      "parentUuid": "f16d62bd_23c6d91d",
+      "range": {
+        "startLine": 504,
+        "startChar": 8,
+        "endLine": 504,
+        "endChar": 30
+      },
+      "revId": "9f152a51611df7b1c24bcc10ab96e53519adecda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
