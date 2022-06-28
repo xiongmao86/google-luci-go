@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0c4808_6aa2bd4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-28T04:25:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91cfd086_9602c604",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "fbb23f176f948d3f998be12f3f0e5525d8c30051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a9f25a_ef2dea24",
@@ -49,6 +73,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cfd5957b_ed89bcf3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-28T04:25:50Z",
+      "side": 1,
+      "message": "fixed. `to use gitiles client directly instead of via milo/git`",
+      "parentUuid": "97a9f25a_ef2dea24",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 55
+      },
+      "revId": "fbb23f176f948d3f998be12f3f0e5525d8c30051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "36b39df8_3a153e77",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -60,6 +108,24 @@
       "writtenOn": "2022-06-28T00:26:40Z",
       "side": 1,
       "message": "This is a bit iffy. I assume QueryBlamelist is the only way to hit this functionality in Milo? There are no cron jobs? Milo API are not being called by anything other than Milo\u0027s web frontend?\n\nAnother big concern is caching. Is blamelist cached? If so, the cache entry now has to be per-user (which makes this cache not super useful).",
+      "revId": "fbb23f176f948d3f998be12f3f0e5525d8c30051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f16868b_93cda5e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-28T04:25:50Z",
+      "side": 1,
+      "message": "\u003eI assume QueryBlamelist is the only way to hit this functionality in Milo\nYes.\n\n\u003e There are no cron jobs? \nNo.\n\n\u003e Milo API are not being called by anything other than Milo\u0027s web frontend?\nKinda no. The QueryBlamelist is also called when serving blamelist in the old build page (which is server-side rendered). In that case, AsSessionUser will be used instead.\n\n\u003e Is blamelist cached?\nNo. But this should be fine. Because blamelist usually is not the first page user will see when visiting a build page. If the rendering time is a concern, we could implement pre-fetching on the client side.\nThe console page still uses the milo/git package, where the cache is shared across all users and the ACL is check against the config. The error triggered by the outdated config is less of a concern because console pages are less likely to add new repos.",
+      "parentUuid": "36b39df8_3a153e77",
       "revId": "fbb23f176f948d3f998be12f3f0e5525d8c30051",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +167,30 @@
       "side": 1,
       "message": "Yes, that sounds reasonable. I think we can add an integer `epoch` field to https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/server/encryptedcookies/internal/encryptedcookiespb/cookie.proto#25 and a module-level option for the current epoch and a range of min and max accepted epochs (with some sane defaults for most common case). That would allow to do careful rollouts and rollbacks of cookie changes, where multiple cookie formats are allowed to coexist for a while (for folks who care about careful rollouts and rollbacks).\n\nFor the same reason we\u0027ll likely need to propagate AdditionalScopes to Session proto https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/server/encryptedcookies/session/sessionpb/sessions.proto#31, so the services can introspect parameters with which the token was created (again, for careful staged rollouts, for folks who care about careful staged rollouts).",
       "parentUuid": "a8853fc8_d972aa04",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 26
+      },
+      "revId": "fbb23f176f948d3f998be12f3f0e5525d8c30051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76b0579e_f610a891",
+        "filename": "server/encryptedcookies/method.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-28T04:25:50Z",
+      "side": 1,
+      "message": "Moved this to a separate CL. Let\u0027s discuss it there.",
+      "parentUuid": "fab71619_1aee8770",
       "range": {
         "startLine": 111,
         "startChar": 1,
