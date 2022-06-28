@@ -124,6 +124,24 @@
       "parentUuid": "00e95e54_41362cba",
       "revId": "ab399d7740a2fdaad82b311056a6c3653e4a6cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fee8078_450fac57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-28T03:19:48Z",
+      "side": 1,
+      "message": "Updated the design according to our discussion in the chat.\nhttps://11569-9f9adcc-weiweilin-weetbix-integration-dot-luci-milo.appspot.com\n\nAlso added a test case to ensure that we are not calling the cluster RPC on pass/skip results.\nPTAL",
+      "parentUuid": "081cc0e3_b84cbf59",
+      "revId": "ab399d7740a2fdaad82b311056a6c3653e4a6cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
