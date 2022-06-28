@@ -39,6 +39,30 @@
       },
       "revId": "b3dcac0f8d95a46485f32358fc26a6c39b6d4dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debd651d_64baf710",
+        "filename": "auth_service/services/frontend/static/js/change_log.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2022-06-28T00:45:05Z",
+      "side": 1,
+      "message": "I think so, since I\u0027ll still need the li tag?",
+      "parentUuid": "c54ec014_d720f03c",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 42
+      },
+      "revId": "b3dcac0f8d95a46485f32358fc26a6c39b6d4dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
