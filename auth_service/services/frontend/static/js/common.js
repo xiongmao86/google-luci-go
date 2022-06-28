@@ -52,5 +52,15 @@ var common = (function () {
     return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
   };
 
+  // Escapes HTML characters.
+  exports.escapeHTML = (text) => {
+    return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
   return exports;
 })();
