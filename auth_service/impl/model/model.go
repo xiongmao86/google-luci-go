@@ -294,6 +294,8 @@ var (
 	ErrInvalidName = stderrors.New("invalid entity name")
 	// ErrInvalidReference is returned when a referenced entity name is invalid.
 	ErrInvalidReference = stderrors.New("invalid reference")
+	// ErrInvalidIdentity is returned when a referenced identity or glob is invalid.
+	ErrInvalidIdentity = stderrors.New("invalid identity")
 )
 
 // RootKey gets the root key of the entity group with all AuthDB entities.
@@ -450,6 +452,32 @@ func GetAllAuthGroups(ctx context.Context) ([]*AuthGroup, error) {
 	return authGroups, nil
 }
 
+// validateIdentities validates that all strings in a slice are parseable as valid identities.
+func validateIdentities(ids []string) ([]string, error) {
+	errs := errors.MultiError{}
+	for _, val := range ids {
+		_, err := identity.MakeIdentity(val)
+		errs.MaybeAdd(err)
+	}
+	if len(errs) > 0 {
+		return nil, errs
+	}
+	return ids, nil
+}
+
+// validateGlobs validates that all strings in a slice are parseable as valid identity globs.
+func validateGlobs(globs []string) ([]string, error) {
+	errs := errors.MultiError{}
+	for _, val := range globs {
+		_, err := identity.MakeGlob(val)
+		errs.MaybeAdd(err)
+	}
+	if len(errs) > 0 {
+		return nil, errs
+	}
+	return globs, nil
+}
+
 // CreateAuthGroup creates a new AuthGroup and writes it to the datastore.
 // Only the following fields will be read from the input:
 // ID, Description, Owners, Members, Globs, Nested.
@@ -476,8 +504,14 @@ func CreateAuthGroup(ctx context.Context, group *AuthGroup) (*AuthGroup, error) 
 		// Copy in all user-settable fields.
 		newGroup.Description = group.Description
 		newGroup.Owners = group.Owners
-		newGroup.Members = group.Members
-		newGroup.Globs = group.Globs
+		newGroup.Members, err = validateIdentities(group.Members)
+		if err != nil {
+			return errors.Annotate(ErrInvalidIdentity, err.Error()).Err()
+		}
+		newGroup.Globs, err = validateGlobs(group.Globs)
+		if err != nil {
+			return errors.Annotate(ErrInvalidIdentity, err.Error()).Err()
+		}
 		newGroup.Nested = group.Nested
 
 		// Check that all referenced groups (owning group, nested groups) exist.
