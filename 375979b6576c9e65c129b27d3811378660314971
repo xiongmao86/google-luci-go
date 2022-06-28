@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3b8455_ddf21939",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-28T23:03:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1abeeca0_575081cc",
+      "revId": "375979b6576c9e65c129b27d3811378660314971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70afee93_a1bc8c51",
@@ -120,6 +138,30 @@
       "side": 1,
       "message": "Can you explain a bit more on your question? Basically, this code is saying if I\u0027m given tryjob(ID\u003dA) with definition X, I launched a Tryjob in the backend system successfully. But I found the returned external ID already maps to an existing Tryjob(ID\u003dB). In that case, this Run will now use Tryjob(ID\u003dB) and for every Run that is watching Tryjob(ID\u003dA) (which may only happen during race condition), I notify them to that Tryjob has been UnTriggered so go ahead and launch your own if necessary.",
       "parentUuid": "70afee93_a1bc8c51",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 43
+      },
+      "revId": "375979b6576c9e65c129b27d3811378660314971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575b6cf6_9c9b5da9",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-28T23:03:29Z",
+      "side": 1,
+      "message": "I think I understand now. My concern was that maybe Tryjob B didn\u0027t have the current run in its list of watching runs, but I guess the TryjobsUpdatedEvents will handle any changes. So, NVM",
+      "parentUuid": "982a0a03_ed4a9513",
       "range": {
         "startLine": 179,
         "startChar": 1,
