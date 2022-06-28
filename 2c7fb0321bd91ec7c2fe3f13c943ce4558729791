@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e959e972_79901155",
+        "filename": "cv/internal/tryjob/execute/work.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-28T23:41:42Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this live inside the if clause above?\n\nAlso, should we assert that we have as many nils in ret as we have launched tryjobs (as a sanity check)?",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 2
+      },
+      "revId": "2c7fb0321bd91ec7c2fe3f13c943ce4558729791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7755f6e6_4a71e319",
+        "filename": "cv/internal/tryjob/execute/work.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-28T23:41:42Z",
+      "side": 1,
+      "message": "I was wondering if instead of traversing this every time we could instead change findReuseFn to accept a map from definition to tryjob (initially with all definitions present in the map but mapping to nil) and let the findReuseFn update the map then only return an int (the number of definitions with no reusable tryjobs found) and an error.\n\nThat way this function will only traverse the definition slice once, adding them to the map, and then call each resuseFn once with the map (also returning early if the number of unmatched definitions is zero)\n\nThe instances of findReuseFns would then simply range over the map and if the value for any key is nil, then attempt finding the reusable tryjob (and counting each time a reusable tryjob is not found)",
+      "range": {
+        "startLine": 161,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 18
+      },
+      "revId": "2c7fb0321bd91ec7c2fe3f13c943ce4558729791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
