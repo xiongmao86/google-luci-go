@@ -94,3 +94,4 @@ entrypoint: >
   -redis-addr ${REDIS_ADDR}
   -ds-cache ${DS_CACHE}
   -analytics-id ${ANALYTICS_ID}
+  -additional-scopes https://www.googleapis.com/auth/gerritcodereview
