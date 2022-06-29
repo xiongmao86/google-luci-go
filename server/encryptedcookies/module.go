@@ -62,6 +62,27 @@ type ModuleOptions struct {
 
 	// SessionStoreNamespace can be used to namespace sessions in the store.
 	SessionStoreNamespace string
+
+	// OptionalScopes is a list of require OAuth scopes in addition to the
+	// default scopes (openid email profile) for making OAuth authorization
+	// request.
+	OptionalScopes scopesFlags
+
+	// OptionalScopes is a list of require OAuth scopes in addition to the
+	// default scopes (openid email profile) for making OAuth authorization
+	// request.
+	RequiredScopes scopesFlags
+}
+
+type scopesFlags []string
+
+func (i *scopesFlags) String() string {
+	return "additional-scopes"
+}
+
+func (i *scopesFlags) Set(value string) error {
+	*i = append(*i, value)
+	return nil
 }
 
 // Register registers the command line flags.
@@ -108,6 +129,16 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 		"encrypted-cookies-session-store-namespace",
 		o.SessionStoreNamespace,
 		`Namespace for the sessions in the store.`,
+	)
+	f.Var(
+		&o.OptionalScopes,
+		`optional-scopes`, `Required OAuth Scopes in addition to the default `+
+			`scopes (openid email profile)`,
+	)
+	f.Var(
+		&o.RequiredScopes,
+		`required-scopes`, `Required OAuth Scopes in addition to the default `+
+			`scopes (openid email profile)`,
 	)
 }
 
@@ -207,10 +238,12 @@ func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts mo
 
 	// Have enough configuration to create the AuthMethod.
 	method := &AuthMethod{
-		OpenIDConfig: func(context.Context) (*OpenIDConfig, error) { return cfg.Load().(*OpenIDConfig), nil },
-		AEADProvider: func(context.Context) tink.AEAD { return aead.Unwrap() },
-		Sessions:     sessions,
-		Insecure:     !opts.Prod,
+		OpenIDConfig:   func(context.Context) (*OpenIDConfig, error) { return cfg.Load().(*OpenIDConfig), nil },
+		AEADProvider:   func(context.Context) tink.AEAD { return aead.Unwrap() },
+		Sessions:       sessions,
+		Insecure:       !opts.Prod,
+		OptionalScopes: m.opts.OptionalScopes,
+		RequiredScopes: m.opts.RequiredScopes,
 	}
 
 	// Register it with the server guts.
