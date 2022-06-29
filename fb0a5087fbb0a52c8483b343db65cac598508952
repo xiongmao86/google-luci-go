@@ -16,6 +16,63 @@
       "message": "PTAL",
       "revId": "fb0a5087fbb0a52c8483b343db65cac598508952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9970b727_8bca257e",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-29T22:51:09Z",
+      "side": 1,
+      "message": "I think annotating the error here is redundant. LoadExecutionState already tags the error as transient, and annotates with \"failed to load tryjob execution state of run %q\"",
+      "revId": "fb0a5087fbb0a52c8483b343db65cac598508952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1fcc5ba_64b34649",
+        "filename": "cv/internal/run/impl/handler/tryjobs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-29T22:51:09Z",
+      "side": 1,
+      "message": "Do we not want a default clause in this switch? i.e. panic if the execution status is unknown.",
+      "revId": "fb0a5087fbb0a52c8483b343db65cac598508952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b6701b3_d9458fd4",
+        "filename": "cv/internal/run/impl/handler/tryjobs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-29T22:51:09Z",
+      "side": 1,
+      "message": "Del.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 9
+      },
+      "revId": "fb0a5087fbb0a52c8483b343db65cac598508952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
