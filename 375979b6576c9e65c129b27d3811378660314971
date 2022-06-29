@@ -170,6 +170,30 @@
       },
       "revId": "375979b6576c9e65c129b27d3811378660314971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7418f47_83912c73",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-29T17:44:48Z",
+      "side": 1,
+      "message": "That\u0027s a very good concern even though I doubt it may happen. But TryjobsUpdatedEvent won\u0027t be able to handle this as the Tryjob is not known to this Run. I\u0027ve added a check to add the current run to Tryjob B.",
+      "parentUuid": "575b6cf6_9c9b5da9",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 43
+      },
+      "revId": "375979b6576c9e65c129b27d3811378660314971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
