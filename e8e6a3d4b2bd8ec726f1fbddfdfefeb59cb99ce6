@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03de7043_faf10edd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T01:02:27Z",
+      "side": 1,
+      "message": "(CR-1 to block CQ)",
+      "revId": "e8e6a3d4b2bd8ec726f1fbddfdfefeb59cb99ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5c7b9b5_f1eff245",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T01:02:27Z",
+      "side": 1,
+      "message": "errors.Annotate(..., \"%s\", err.Error())\n\nIf err.Error() has a \"%s\" (or any other string formating stuff) inside, this would end up being very wrong.\n\nerrors.Annotate(..., \"%s\", err) should also work",
+      "range": {
+        "startLine": 486,
+        "startChar": 50,
+        "endLine": 486,
+        "endChar": 61
+      },
+      "revId": "e8e6a3d4b2bd8ec726f1fbddfdfefeb59cb99ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba41181b_6e356c3f",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T01:02:27Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 80,
+        "startChar": 51,
+        "endLine": 80,
+        "endChar": 62
+      },
+      "revId": "e8e6a3d4b2bd8ec726f1fbddfdfefeb59cb99ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
