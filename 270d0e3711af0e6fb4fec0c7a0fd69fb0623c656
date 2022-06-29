@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a681fe_230e01bd",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T21:33:29Z",
+      "side": 1,
+      "message": "just `pools` doesn\u0027t work?",
+      "range": {
+        "startLine": 362,
+        "startChar": 39,
+        "endLine": 362,
+        "endChar": 54
+      },
+      "revId": "270d0e3711af0e6fb4fec0c7a0fd69fb0623c656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416001b6_e08d4a94",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T21:33:29Z",
+      "side": 1,
+      "message": "Will this work if `pools` is not empty, but `service_account` is? it will end up being `bucket_constraints(..., pools, service_accounts \u003d [\"\"])` which is not very nice.",
+      "range": {
+        "startLine": 363,
+        "startChar": 12,
+        "endLine": 363,
+        "endChar": 116
+      },
+      "revId": "270d0e3711af0e6fb4fec0c7a0fd69fb0623c656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
