@@ -222,6 +222,30 @@
       },
       "revId": "c4343a84f907b5ce2a957a234e6482e5a21fde9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d4cf0e_03f21a34",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-29T16:54:03Z",
+      "side": 1,
+      "message": "I see. I wonder now that Triggers is no longer a slice, asserting length might be kinda weird. We can easily perform the assertion by `So(Triggers, ShouldResembleProto, \u0026run.Triggers{...}) and it implicitly assert the triggers contain CQVoteTrigger only.\n\nI\u0027d okay with landing this CL as is and do it in a follow up CL.",
+      "parentUuid": "79056159_6e2467ec",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "c4343a84f907b5ce2a957a234e6482e5a21fde9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
