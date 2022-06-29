@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b946e7f6_e7748c65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T21:01:19Z",
+      "side": 1,
+      "message": "Looks great overall.",
+      "revId": "ae9c8b8c49ca585eca767422e1fbf25b64978c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed37a2f_9c69dfd2",
+        "filename": "server/encryptedcookies/method.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T21:01:19Z",
+      "side": 1,
+      "message": "not enough arguments (missing m.RequiredScopes)",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 140
+      },
+      "revId": "ae9c8b8c49ca585eca767422e1fbf25b64978c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d164f78_7993d8ca",
+        "filename": "server/encryptedcookies/method.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T21:01:19Z",
+      "side": 1,
+      "message": "let\u0027s normalize it just in case using stringset:\n\n```\nscopesSet :\u003d stringset.New(len(...) + len(...))\nscopesSet.AddAll(...)\nscopesSet.AddAll(...)\nadditionalScopes :\u003d scopesSet.ToSortedSlice()\n```",
+      "range": {
+        "startLine": 347,
+        "startChar": 2,
+        "endLine": 349,
+        "endChar": 66
+      },
+      "revId": "ae9c8b8c49ca585eca767422e1fbf25b64978c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffecfe8b_50d31e98",
+        "filename": "server/encryptedcookies/method.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T21:01:19Z",
+      "side": 1,
+      "message": "Strictly speaking we can get scopes from the response here https://developers.google.com/identity/protocols/oauth2/openid-connect#exchangecode (see \"scope\" field) instead of passing them via OpenIDState. The only complication is that OpenID provider can replace scopes with their aliases or add other scopes. So using OpenIDState is probably safer. The only downside it will make URLs larger.",
+      "range": {
+        "startLine": 489,
+        "startChar": 31,
+        "endLine": 489,
+        "endChar": 47
+      },
+      "revId": "ae9c8b8c49ca585eca767422e1fbf25b64978c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d267caee_a6ba2a5b",
+        "filename": "server/encryptedcookies/module.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T21:01:19Z",
+      "side": 1,
+      "message": "https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20220629011246-e644941f595c/common/flag/stringsetflag or https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20220629011246-e644941f595c/common/flag/stringlistflag",
+      "range": {
+        "startLine": 74,
+        "startChar": 16,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "ae9c8b8c49ca585eca767422e1fbf25b64978c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7159f8fd_7791c461",
+        "filename": "server/encryptedcookies/module.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T21:01:19Z",
+      "side": 1,
+      "message": "encrypted-cookies-required-scopes and same below\n\na server generally exposes a ton of flags, namespacing them based on what module defined there is useful",
+      "range": {
+        "startLine": 144,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 18
+      },
+      "revId": "ae9c8b8c49ca585eca767422e1fbf25b64978c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d9bf5e_1c4811dd",
+        "filename": "server/encryptedcookies/module.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T21:01:19Z",
+      "side": 1,
+      "message": "nit: capitalize R to be consistent with other flags",
+      "range": {
+        "startLine": 144,
+        "startChar": 22,
+        "endLine": 144,
+        "endChar": 23
+      },
+      "revId": "ae9c8b8c49ca585eca767422e1fbf25b64978c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
