@@ -130,6 +130,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc09a93_d82f18bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T21:05:57Z",
+      "side": 1,
+      "message": "\u003e The console page still uses the milo/git package, where the cache is shared across all users and the ACL is check against the config\n\nOh, bummer. I hoped the goal is to get rid of this config. If we have to maintain it anyway, I\u0027m not sure the added complexity of supporting another authentication method is worth it. But it\u0027s your call.",
+      "parentUuid": "0f16868b_93cda5e2",
+      "revId": "fbb23f176f948d3f998be12f3f0e5525d8c30051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8853fc8_d972aa04",
