@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4f970aa_b6c35cd6",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-29T01:03:20Z",
+      "side": 1,
+      "message": "Related commit https://chromium.googlesource.com/infra/luci/luci-go/+/6e16f1d673878b492f2cdbf73dfdcd8f6efb33a9",
+      "parentUuid": "a5c7b9b5_f1eff245",
+      "range": {
+        "startLine": 486,
+        "startChar": 50,
+        "endLine": 486,
+        "endChar": 61
+      },
+      "revId": "e8e6a3d4b2bd8ec726f1fbddfdfefeb59cb99ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba41181b_6e356c3f",
         "filename": "auth_service/impl/servers/groups/server.go",
         "patchSetId": 4
