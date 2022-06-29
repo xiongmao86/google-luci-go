@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38cce315_d60a04ee",
+        "filename": "cv/internal/tryjob/execute/work.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-29T23:57:16Z",
+      "side": 1,
+      "message": "Good suggestion. Done.",
+      "parentUuid": "e959e972_79901155",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 2
+      },
+      "revId": "2c7fb0321bd91ec7c2fe3f13c943ce4558729791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7755f6e6_4a71e319",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-28T23:41:42Z",
       "side": 1,
       "message": "I was wondering if instead of traversing this every time we could instead change findReuseFn to accept a map from definition to tryjob (initially with all definitions present in the map but mapping to nil) and let the findReuseFn update the map then only return an int (the number of definitions with no reusable tryjobs found) and an error.\n\nThat way this function will only traverse the definition slice once, adding them to the map, and then call each resuseFn once with the map (also returning early if the number of unmatched definitions is zero)\n\nThe instances of findReuseFns would then simply range over the map and if the value for any key is nil, then attempt finding the reusable tryjob (and counting each time a reusable tryjob is not found)",
+      "range": {
+        "startLine": 161,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 18
+      },
+      "revId": "2c7fb0321bd91ec7c2fe3f13c943ce4558729791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf130f6d_e73fe4ce",
+        "filename": "cv/internal/tryjob/execute/work.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-29T23:57:16Z",
+      "side": 1,
+      "message": "Good thinking and I believe I started with something similar to what you\u0027ve suggested above. The reason I prefer not to implement that way is that I think it\u0027s generally considered a best practice to not modify the input. \"Given a slice of definitions to work on and returned only the portion that has found reuse Tryjob\" sounds like a better and cleaner interface than \"every reuseFn aggregates on the same map\".\n\nAlso, the time complexity is actually the same iiuc because in your suggestion, every reuseFn will need to iterate in their own implementation while the current way is just doing iteration upfront.\n\nIf your concern is about traversing and creating a new slice everytime. I\u0027ve optimized the algo a little bit to make it more efficient time and memory wise. PTAL.",
+      "parentUuid": "7755f6e6_4a71e319",
       "range": {
         "startLine": 161,
         "startChar": 1,
