@@ -109,7 +109,7 @@ func TestPokeRecheckTree(t *testing.T) {
 		So(triggers.Len(), ShouldEqual, 1)
 		rcl := &run.RunCL{
 			ID:      gChange,
-			Run:     datastore.MakeKey(ctx, run.RunKind, string(rid)),
+			Run:     datastore.MakeKey(ctx, common.RunKind, string(rid)),
 			Detail:  cl.Snapshot,
 			Trigger: triggers.CQVoteTrigger(),
 		}
