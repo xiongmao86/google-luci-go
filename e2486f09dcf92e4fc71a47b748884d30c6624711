@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9841671_a712089d",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-29T22:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a147e54_30f6a1e0",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 30
+      },
+      "revId": "e2486f09dcf92e4fc71a47b748884d30c6624711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ad5173c_385924bc",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-29T21:22:41Z",
       "side": 1,
       "message": "luci.bucket_constraints(...)\n\n(with dots)\n\nthe documentation generator would recognize it as a reference to a symbol and would convert it into a link",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 44
+      },
+      "revId": "e2486f09dcf92e4fc71a47b748884d30c6624711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4b5e02_7aae72a1",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/bucket.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-29T22:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ad5173c_385924bc",
       "range": {
         "startLine": 57,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "420fa343_e9f9ada1",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/bucket_constraints.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-29T22:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df327f52_951e4f9e",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 72
+      },
+      "revId": "e2486f09dcf92e4fc71a47b748884d30c6624711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "715f5903_66f921f6",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9cb87be_ad79c6ef",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/bucket_constraints.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-29T22:49:19Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "715f5903_66f921f6",
+      "revId": "e2486f09dcf92e4fc71a47b748884d30c6624711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a0c50fa_3f834c2b",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-06-29T21:22:41Z",
       "side": 1,
       "message": "nit: please format it as a multi-line statement, it is hard to read",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 134
+      },
+      "revId": "e2486f09dcf92e4fc71a47b748884d30c6624711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40bfdaaf_09a6fff3",
+        "filename": "lucicfg/testdata/misc/bucket_constraints.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-29T22:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a0c50fa_3f834c2b",
       "range": {
         "startLine": 9,
         "startChar": 4,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd64168f_6827d9a3",
+        "filename": "lucicfg/testdata/misc/bucket_constraints.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-29T22:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87c844af_7d3f3cff",
+      "range": {
+        "startLine": 13,
+        "startChar": 55,
+        "endLine": 13,
+        "endChar": 73
+      },
+      "revId": "e2486f09dcf92e4fc71a47b748884d30c6624711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b32cee3_7116ae6d",
@@ -146,6 +284,24 @@
       "writtenOn": "2022-06-29T21:22:41Z",
       "side": 1,
       "message": "what if \u0027bucket\u0027 is undefined?\nwhat if \u0027bucket\u0027 is omitted in the unreferenced top-level definition, e.g.\n\n```\nluci.bucket_constraints(pools \u003d [...])\n```\n\nwhat will happen in:\n\n```\nluci.bucket(\n   name \u003d \"bucket-a\",\n   constaints \u003d luci.bucket_constraints(\n      bucket \u003d \"bucket-b\",\n      pools \u003d [...],\n   ),\n)\n```\n\nAll these cases should end up with error messages.",
+      "revId": "e2486f09dcf92e4fc71a47b748884d30c6624711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4838ac_14926270",
+        "filename": "lucicfg/testdata/misc/bucket_constraints.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-06-29T22:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b32cee3_7116ae6d",
       "revId": "e2486f09dcf92e4fc71a47b748884d30c6624711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
