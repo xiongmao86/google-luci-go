@@ -246,6 +246,30 @@
       },
       "revId": "c4343a84f907b5ce2a957a234e6482e5a21fde9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "626ec9c4_e0014045",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-29T21:15:51Z",
+      "side": 1,
+      "message": "Might as well fix it now, it would touch the same number of files.\n\nPTAL. I used ShouldResembleProto where we know what to expect, and ShouldNotBeNil everywhere else.",
+      "parentUuid": "43d4cf0e_03f21a34",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "c4343a84f907b5ce2a957a234e6482e5a21fde9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
