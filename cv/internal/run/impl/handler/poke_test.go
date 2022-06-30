@@ -105,13 +105,11 @@ func TestPokeRecheckTree(t *testing.T) {
 				},
 			},
 		}
-		triggers := trigger.Find(ci, cfg.GetConfigGroups()[0])
-		So(triggers.Len(), ShouldEqual, 1)
 		rcl := &run.RunCL{
 			ID:      gChange,
 			Run:     datastore.MakeKey(ctx, common.RunKind, string(rid)),
 			Detail:  cl.Snapshot,
-			Trigger: triggers.CQVoteTrigger(),
+			Trigger: trigger.Find(ci, cfg.GetConfigGroups()[0]),
 		}
 		So(datastore.Put(ctx, cl, rcl), ShouldBeNil)
 
