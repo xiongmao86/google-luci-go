@@ -180,7 +180,13 @@ func (b *bqExporter) queryTextArtifacts(ctx context.Context, exportedID invocati
 
 	contentTypeRegexp := bqExport.GetTextArtifacts().GetPredicate().GetContentTypeRegexp()
 	if contentTypeRegexp == "" {
-		contentTypeRegexp = "text/.*"
+		if bqExport.Project == "chrome-luci-data" && bqExport.Dataset == "chromium" && bqExport.Table == "ci_text_artifacts" {
+			// Hotfix for crbug/1340700
+			// TODO: remove this as soon as the immediate issue clears
+			contentTypeRegexp = "snippets"
+		} else {
+			contentTypeRegexp = "text/.*"
+		}
 	}
 	q := artifacts.Query{
 		InvocationIDs:       invIDs,
