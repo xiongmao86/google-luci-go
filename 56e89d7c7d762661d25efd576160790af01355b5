@@ -69,6 +69,24 @@
       "parentUuid": "865414d0_e010201a",
       "revId": "56e89d7c7d762661d25efd576160790af01355b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10fcbbe5_5e37f7c7",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-30T00:44:09Z",
+      "side": 1,
+      "message": "Done. I decided to use string math to be on a safer side since who knows what kind of errors the library returns...",
+      "parentUuid": "e265f731_d5b3b6c6",
+      "revId": "56e89d7c7d762661d25efd576160790af01355b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
