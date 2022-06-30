@@ -39,6 +39,30 @@
       },
       "revId": "a448421563481df05d4f52eed08c566fdd60f007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9de289_39e148a6",
+        "filename": "resultdb/internal/services/bqexporter/text_artifact_row.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-06-30T03:01:53Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "b3971005_28505f4c",
+      "range": {
+        "startLine": 183,
+        "startChar": 100,
+        "endLine": 183,
+        "endChar": 117
+      },
+      "revId": "a448421563481df05d4f52eed08c566fdd60f007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
