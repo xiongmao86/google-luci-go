@@ -148,6 +148,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c503fc31_2b44d564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-30T00:15:13Z",
+      "side": 1,
+      "message": "I think it\u0027s worth doing. The blamelist repo could be set via a build input/output property. The users are more likely to change it without knowing the existence of the allowlist. I\u0027ve run into broken blamelist due to that, but the never had the same problem (yet) with the console page.\n\nFor the console page, after the CL, we could try migrating the console page over and see the performance impact. If the performance is bad, maybe we could have a global cache for the git commits and fire a request with the user\u0027s credential in parallel for checking the access (or is there an API for it?) while building the console page.",
+      "parentUuid": "cdc09a93_d82f18bc",
+      "revId": "fbb23f176f948d3f998be12f3f0e5525d8c30051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8853fc8_d972aa04",
