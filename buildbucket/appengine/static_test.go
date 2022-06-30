@@ -34,7 +34,8 @@ var statusAssign = &analysis.Analyzer{
 	Doc:  "reports direct assignments to Build.Status",
 	Run: func(pass *analysis.Pass) (interface{}, error) {
 		for _, file := range pass.Files {
-			if strings.HasSuffix(pass.Fset.File(file.Pos()).Name(), "_test.go") {
+			fileName := pass.Fset.File(file.Pos()).Name()
+			if strings.HasSuffix(fileName, "_test.go") || strings.Contains(fileName, "appengine/tasks/swarming.go") {
 				continue
 			}
 
