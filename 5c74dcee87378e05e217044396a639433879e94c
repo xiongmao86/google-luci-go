@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fe2a1c_ecb35543",
+        "filename": "resultdb/internal/services/bqexporter/text_artifact_row.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-30T03:03:40Z",
+      "side": 1,
+      "message": "Don\u0027t we need to return out of here? This is only printing a warning message.",
+      "revId": "5c74dcee87378e05e217044396a639433879e94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
