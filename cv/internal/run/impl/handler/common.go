@@ -52,8 +52,8 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status)
 	}
 
 	rs.Status = st
-	now := clock.Now(ctx)
-	rs.EndTime = now.UTC()
+	now := clock.Now(ctx).UTC()
+	rs.EndTime = now
 	rs.LogEntries = append(rs.LogEntries, &run.LogEntry{
 		Time: timestamppb.New(now),
 		Kind: &run.LogEntry_RunEnded_{
