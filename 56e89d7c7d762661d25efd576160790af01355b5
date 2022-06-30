@@ -34,6 +34,24 @@
       "parentUuid": "31528d3b_6b07e2c6",
       "revId": "56e89d7c7d762661d25efd576160790af01355b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e265f731_d5b3b6c6",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-30T00:06:58Z",
+      "side": 1,
+      "message": "maybe just filter ResourceExhausted and let the others fly?",
+      "parentUuid": "865414d0_e010201a",
+      "revId": "56e89d7c7d762661d25efd576160790af01355b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
