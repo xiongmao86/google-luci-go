@@ -16,6 +16,23 @@
       "message": "I could not reproduce \n  \n  go.info.crypto/rand.altGetRandom: relocation target go.info.func([]uint8) bool not defined\n  \nlocally though, which make me kind of worried there\u0027s some cache somewhere and Go is not clearing it or something between version switches.",
       "revId": "8e004f1758b8e5906b835cae377a48948ee7fb3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061baf51_1cd2f6bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-30T23:31:58Z",
+      "side": 1,
+      "message": "Super confusing. Builders fail as expected, yet all combinations of signatures work for me locally. Maybe it depends on a linker or something? or cgo...",
+      "revId": "8e004f1758b8e5906b835cae377a48948ee7fb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
