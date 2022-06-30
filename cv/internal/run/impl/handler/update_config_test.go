@@ -55,12 +55,12 @@ func TestUpdateConfig(t *testing.T) {
 
 		putRunCL := func(ci *gerritpb.ChangeInfo, cg *cfgpb.ConfigGroup) {
 			triggers := trigger.Find(ci, cg)
-			So(triggers.GetCqVoteTrigger(), ShouldNotBeNil)
+			So(triggers.Len(), ShouldEqual, 1)
 			rcl := run.RunCL{
 				Run:        datastore.MakeKey(ctx, run.RunKind, string(runID)),
 				ID:         common.CLID(ci.GetNumber()),
 				ExternalID: changelist.MustGobID(gHost, ci.GetNumber()),
-				Trigger:    triggers.GetCqVoteTrigger(),
+				Trigger:    triggers.CQVoteTrigger(),
 				Detail: &changelist.Snapshot{
 					Patchset: ci.GetRevisions()[ci.GetCurrentRevision()].GetNumber(),
 					Kind: &changelist.Snapshot_Gerrit{
