@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e03ea49_8990c33e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-06-30T23:52:31Z",
+      "side": 1,
+      "message": "PTAL. PS1 is the raw reland, PS2 adds the fixes and tests",
+      "revId": "38390060fd834dfa64676948329d0b7c2a8f11fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
