@@ -16,6 +16,29 @@
       "message": "See https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1340700#c3",
       "revId": "a448421563481df05d4f52eed08c566fdd60f007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3971005_28505f4c",
+        "filename": "resultdb/internal/services/bqexporter/text_artifact_row.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-30T02:49:08Z",
+      "side": 1,
+      "message": "what about try_text_artifacts?",
+      "range": {
+        "startLine": 183,
+        "startChar": 100,
+        "endLine": 183,
+        "endChar": 117
+      },
+      "revId": "a448421563481df05d4f52eed08c566fdd60f007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
