@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "039330a3_2f1c055c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-06-30T00:10:30Z",
+      "side": 1,
+      "message": "Thanks, this has been a constant minor nuisance!",
+      "revId": "56e89d7c7d762661d25efd576160790af01355b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31528d3b_6b07e2c6",
