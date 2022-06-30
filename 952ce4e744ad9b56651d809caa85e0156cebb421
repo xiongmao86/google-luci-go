@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0b7ed2_8c0986e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-30T17:56:34Z",
+      "side": 1,
+      "message": "I think it should still be fine to use the library method? Why can\u0027t it be used? If there\u0027s another valid transform, can we add that as another library method?",
+      "revId": "952ce4e744ad9b56651d809caa85e0156cebb421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
