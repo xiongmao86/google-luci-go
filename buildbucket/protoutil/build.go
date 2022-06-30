@@ -88,5 +88,11 @@ func SetStatus(now time.Time, b *pb.Build, st pb.Status) {
 		if b.EndTime == nil {
 			b.EndTime = nowPb
 		}
+		// If a build status becomes ended without being changed to started first
+		// (start time is unset), it means some unexpected things happened. Setting
+		// start_time == end_time to yield a duration of 0 (end_time - start_time).
+		if b.StartTime == nil {
+			b.StartTime = b.EndTime
+		}
 	}
 }

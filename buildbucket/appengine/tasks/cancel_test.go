@@ -75,6 +75,7 @@ func TestCancelBuild(t *testing.T) {
 					Builder: "builder",
 				},
 				UpdateTime: timestamppb.New(now),
+				StartTime:  timestamppb.New(now),
 				EndTime:    timestamppb.New(now),
 				Status:     pb.Status_CANCELED,
 			})
@@ -137,6 +138,7 @@ func TestCancelBuild(t *testing.T) {
 					Builder: "builder",
 				},
 				UpdateTime: timestamppb.New(now),
+				StartTime: timestamppb.New(now),
 				EndTime:    timestamppb.New(now),
 				Status:     pb.Status_CANCELED,
 			})
@@ -173,6 +175,7 @@ func TestCancelBuild(t *testing.T) {
 					Builder: "builder",
 				},
 				UpdateTime: timestamppb.New(now),
+				StartTime:  timestamppb.New(now),
 				EndTime:    timestamppb.New(now),
 				Status:     pb.Status_CANCELED,
 			})

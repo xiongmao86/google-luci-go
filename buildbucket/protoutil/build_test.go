@@ -76,6 +76,7 @@ func TestSetStatus(t *testing.T) {
 			So(build, ShouldResembleProto, &pb.Build{
 				Status:     pb.Status_CANCELED,
 				UpdateTime: timestamppb.New(now),
+				StartTime: timestamppb.New(now),
 				EndTime:    timestamppb.New(now),
 			})
 		})
