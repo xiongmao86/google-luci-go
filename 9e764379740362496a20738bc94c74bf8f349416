@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bbbdd8d_8b5e518f",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-30T19:03:48Z",
+      "side": 0,
+      "message": "This may cause nil pointer error if RunOption is nil.",
+      "range": {
+        "startLine": 363,
+        "startChar": 20,
+        "endLine": 363,
+        "endChar": 31
+      },
+      "revId": "9e764379740362496a20738bc94c74bf8f349416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
