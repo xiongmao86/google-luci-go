@@ -16,6 +16,23 @@
       "message": "PTAL. PS1 is the raw reland, PS2 adds the fixes and tests",
       "revId": "38390060fd834dfa64676948329d0b7c2a8f11fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddbdb823_eeadaed2",
+        "filename": "cv/internal/prjmanager/triager/triage_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-01T16:43:40Z",
+      "side": 1,
+      "message": "Should this `pcl31.Trigger \u003d nil`? I\u0027ve seen multiple instead like this. maybe we should use a helper method like `clearTriggers(pcl)` which sets both Trigger and Triggers to nil.",
+      "revId": "38390060fd834dfa64676948329d0b7c2a8f11fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
