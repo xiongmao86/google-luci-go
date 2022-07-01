@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3a00e57_e8202f89",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-01T21:02:31Z",
+      "side": 1,
+      "message": "This is a bug I accidently spotted.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 4
+      },
+      "revId": "dc62ba223c64cec57fcbf5d28adbf4290462ee50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
