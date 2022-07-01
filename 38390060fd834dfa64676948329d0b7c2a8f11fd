@@ -33,6 +33,24 @@
       "message": "Should this `pcl31.Trigger \u003d nil`? I\u0027ve seen multiple instead like this. maybe we should use a helper method like `clearTriggers(pcl)` which sets both Trigger and Triggers to nil.",
       "revId": "38390060fd834dfa64676948329d0b7c2a8f11fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aad159b_b0a30069",
+        "filename": "cv/internal/prjmanager/triager/triage_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-01T19:13:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddbdb823_eeadaed2",
+      "revId": "38390060fd834dfa64676948329d0b7c2a8f11fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
