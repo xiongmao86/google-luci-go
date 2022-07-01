@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bfbbd3c_13c063d3",
+        "filename": "cv/internal/migration/migrationcfg/cfg.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-01T19:56:47Z",
+      "side": 1,
+      "message": "nit: none",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 6
+      },
+      "revId": "84b6e80da70ee2d2ed7f8135e57fa3e9d286f848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0983e866_cc59e278",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-01T19:56:47Z",
+      "side": 1,
+      "message": "Just checking: this is not implemented in this CL, right?",
+      "range": {
+        "startLine": 123,
+        "startChar": 53,
+        "endLine": 127,
+        "endChar": 76
+      },
+      "revId": "84b6e80da70ee2d2ed7f8135e57fa3e9d286f848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb55480_b2d1b69e",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-01T19:56:47Z",
+      "side": 1,
+      "message": "at",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "84b6e80da70ee2d2ed7f8135e57fa3e9d286f848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
