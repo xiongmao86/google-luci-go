@@ -90,3 +90,28 @@ func SetStatus(now time.Time, b *pb.Build, st pb.Status) {
 		}
 	}
 }
+
+// SetEndedStatus sets an ended status on `b`, and also correctly adjusts
+// StartTime and EndTime if they are unset and the give times are non-zero.
+//
+// Will set UpdateTime iff `st` is an ended status and different from `b.Status`.
+//
+// Note, use this function with extra cautious. The only known valid use case is
+// in swarming-build-sync flow which has to adjust start_time according to the
+// swarming task start time under certain situations.
+func SetEndedStatus(now time.Time, b *pb.Build, st pb.Status, startTime time.Time) {
+	if b.Status == st || !IsEnded(st){
+		return
+	}
+	b.Status = st
+
+	nowPb := timestamppb.New(now.UTC())
+
+	b.UpdateTime = nowPb
+	if b.EndTime == nil {
+		b.EndTime = nowPb
+	}
+	if b.StartTime == nil && !startTime.IsZero() {
+		b.StartTime = timestamppb.New(startTime)
+	}
+}

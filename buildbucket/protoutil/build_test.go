@@ -81,3 +81,47 @@ func TestSetStatus(t *testing.T) {
 		})
 	})
 }
+
+func TestSetEndedStatus(t *testing.T) {
+	t.Parallel()
+
+	Convey("SetEndedStatus", t, func() {
+		build := &pb.Build{}
+		now := testclock.TestRecentTimeUTC
+
+		Convey("non ended", func() {
+			SetEndedStatus(now, build, pb.Status_STARTED, time.Time{})
+			So(build, ShouldResembleProto, &pb.Build{})
+
+			Convey("same status", func() {
+				build.Status = pb.Status_SUCCESS
+				SetEndedStatus(now, build,  pb.Status_SUCCESS, time.Time{})
+				So(build, ShouldResembleProto, &pb.Build{
+					Status:     pb.Status_SUCCESS,
+				})
+			})
+		})
+
+		Convey("change status and correct start time", func() {
+			SetEndedStatus(now, build, pb.Status_INFRA_FAILURE, now.Add(-time.Minute))
+			So(build, ShouldResembleProto, &pb.Build{
+				Status:     pb.Status_INFRA_FAILURE,
+				StartTime: timestamppb.New(now.Add(-time.Minute)),
+				UpdateTime: timestamppb.New(now),
+				EndTime:    timestamppb.New(now),
+			})
+		})
+
+
+		Convey("change status and not correct start time", func() {
+			build.StartTime = timestamppb.New(now)
+			SetEndedStatus(now, build, pb.Status_INFRA_FAILURE, now.Add(-time.Minute))
+			So(build, ShouldResembleProto, &pb.Build{
+				Status:     pb.Status_INFRA_FAILURE,
+				StartTime: timestamppb.New(now),
+				UpdateTime: timestamppb.New(now),
+				EndTime:    timestamppb.New(now),
+			})
+		})
+	})
+}
