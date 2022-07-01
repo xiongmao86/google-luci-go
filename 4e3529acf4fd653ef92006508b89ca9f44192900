@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "800b0b77_23cc4b5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-07-01T01:44:07Z",
+      "side": 1,
+      "message": "After thinking twice, I think we should accept correcting start_time. When the build changes to ended status but build.StartTime is unset, build.StartTime should be corrected if the swarmingTaskResult.start_ts is there. This is how Python code does and we should keep the consistency when migrating to Go. \n\nNote. swarming-build-sync flow is a backup flow in case bbagent process fails to update Build status. \nFor example, if bbagent fails to send UpdateBuild(status\u003dSTARTED) after several reties, bbagent will quit. Then Swarming will mark the task as a failure. Then swarming-build-sync flow will set Build to FAILURE status and it should update the Build.StartTime to according to task.start_ts.\n\n\nI\u0027ll change this CL to add a new function which is especially for setting the ended status and correct startTime if applicable.",
+      "revId": "4e3529acf4fd653ef92006508b89ca9f44192900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
