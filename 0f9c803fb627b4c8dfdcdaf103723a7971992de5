@@ -16,6 +16,57 @@
       "message": "PTAL, thanks",
       "revId": "0f9c803fb627b4c8dfdcdaf103723a7971992de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ec9af3_b9017f93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-01T04:15:49Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "0f9c803fb627b4c8dfdcdaf103723a7971992de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec7f46a_2091be71",
+        "filename": "buildbucket/protoutil/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-01T04:15:49Z",
+      "side": 1,
+      "message": "We should also check IsEnded(b.Status), i.e. if b has already ended, we shouldn\u0027t update it anymore\n\nI wonder if we need to add the check to SetStatus as well",
+      "revId": "0f9c803fb627b4c8dfdcdaf103723a7971992de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1c9411_580a1beb",
+        "filename": "buildbucket/protoutil/build_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-01T04:15:49Z",
+      "side": 1,
+      "message": "nit: add the new line back",
+      "revId": "0f9c803fb627b4c8dfdcdaf103723a7971992de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
