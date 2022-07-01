@@ -63,6 +63,8 @@ type cmdEditRecipeBundle struct {
 	propertyOnly bool
 
 	overrides stringmapflag.Value
+
+	recipeCAS string
 }
 
 func (c *cmdEditRecipeBundle) initFlags(opts cmdBaseOptions) {
@@ -71,17 +73,20 @@ func (c *cmdEditRecipeBundle) initFlags(opts cmdBaseOptions) {
 
 	c.Flags.DurationVar(&c.debugSleep, "debug-sleep", 0,
 		"Injects an extra 'sleep' time into the recipe shim which will sleep for the "+
-			"designated amount of time after the recipe completes to allow SSH "+
-			"debugging of failed recipe state. This accepts a duration like `2h`. "+
-			"Valid units are 's', 'm', or 'h'.")
+				"designated amount of time after the recipe completes to allow SSH "+
+				"debugging of failed recipe state. This accepts a duration like `2h`. "+
+				"Valid units are 's', 'm', or 'h'.")
 
 	c.Flags.BoolVar(&c.propertyOnly, "property-only", false,
 		fmt.Sprintf("Pass the CAS blob information as JSON via the %q property and "+
-			"preserve the executable of the input job rather than overwriting it. This "+
-			"is useful for when `exe` is actually a bootstrap program that you don't "+
-			"want to change. The same behavior can be enabled for a build without this "+
-			"flag by setting the \"led_builder_is_bootstrapped\" property to true.",
+				"preserve the executable of the input job rather than overwriting it. This "+
+				"is useful for when `exe` is actually a bootstrap program that you don't "+
+				"want to change. The same behavior can be enabled for a build without this "+
+				"flag by setting the \"led_builder_is_bootstrapped\" property to true.",
 			ledcmd.CASRecipeBundleProperty))
+
+	c.Flags.StringVar(&c.recipeCAS, "rbh", "",
+		"Provide the CAS reference of the recipe bundle for led to use.")
 
 	c.cmdBase.initFlags(opts)
 }
@@ -134,6 +139,7 @@ func (c *cmdEditRecipeBundle) execute(ctx context.Context, _ *http.Client, authO
 		Overrides:    c.overrides,
 		DebugSleep:   c.debugSleep,
 		PropertyOnly: c.propertyOnly,
+		RecipeCAS:    c.recipeCAS,
 	})
 }
 

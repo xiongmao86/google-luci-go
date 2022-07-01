@@ -29,6 +29,7 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	apipb "go.chromium.org/luci/swarming/proto/api"
 
 	"go.chromium.org/luci/led/job"
 )
@@ -61,6 +62,10 @@ type EditRecipeBundleOpts struct {
 	// as a property and preserve the executable and payload of the input job
 	// rather than overwriting it.
 	PropertyOnly bool
+
+	// Below three options provides bundled recipe for the led build to use directly.
+	// RecipeCAS is the CAS reference of the bundled recipe.
+	RecipeCAS string
 }
 
 const (
@@ -115,33 +120,22 @@ func EditRecipeBundle(ctx context.Context, authOpts auth.Options, jd *job.Defini
 		opts = &EditRecipeBundleOpts{}
 	}
 
-	recipesPy, err := findRecipesPy(ctx, opts.RepoDir)
-	if err != nil {
-		return err
-	}
-	logging.Debugf(ctx, "using recipes.py: %q", recipesPy)
-
 	extraProperties := make(map[string]string)
 	setRecipeBundleProperty := opts.PropertyOnly || jd.GetBuildbucket().GetBbagentArgs().GetBuild().GetInput().GetProperties().GetFields()[LEDBuilderIsBootstrappedProperty].GetBoolValue()
 	if setRecipeBundleProperty {
 		// In property-only mode, we want to leave the original payload as is
 		// and just upload the recipe bundle as a brand new independent CAS
 		// archive for the job's executable to download.
-		bundlePath, err := ioutil.TempDir("", "led-recipe-bundle")
-		if err != nil {
-			return errors.Annotate(err, "creating temporary recipe bundle directory").Err()
-		}
-		if err := opts.prepBundle(ctx, opts.RepoDir, recipesPy, bundlePath); err != nil {
-			return err
-		}
-		logging.Infof(ctx, "isolating recipes")
-		casClient, err := newCASClient(ctx, authOpts, jd)
-		if err != nil {
-			return err
-		}
-		casRef, err := uploadToCas(ctx, casClient, bundlePath)
-		if err != nil {
-			return err
+		var casRef *apipb.CASReference
+		var err error
+		if opts.RecipeCAS != "" {
+			if casRef, err = reuseRecipeBundleForBootstrapped(ctx, jd, opts); err != nil {
+				return err
+			}
+		} else {
+			if casRef, err = bundleRecipeForBootstrapped(ctx, authOpts, jd, opts); err != nil {
+				return err
+			}
 		}
 		m := &jsonpb.Marshaler{OrigName: true}
 		jsonCASRef, err := m.MarshalToString(casRef)
@@ -150,17 +144,14 @@ func EditRecipeBundle(ctx context.Context, authOpts auth.Options, jd *job.Defini
 		}
 		extraProperties[CASRecipeBundleProperty] = jsonCASRef
 	} else {
-		if err := EditIsolated(ctx, authOpts, jd, func(ctx context.Context, dir string) error {
-			bundlePath := filepath.Join(dir, RecipeDirectory)
-			// Remove existing bundled recipes, if any. Ignore the error.
-			os.RemoveAll(bundlePath)
-			if err := opts.prepBundle(ctx, opts.RepoDir, recipesPy, bundlePath); err != nil {
+		if opts.RecipeCAS != "" {
+			if err := reuseRecipeBundle(ctx, jd, opts); err != nil {
 				return err
 			}
-			logging.Infof(ctx, "isolating recipes")
-			return nil
-		}); err != nil {
-			return err
+		} else {
+			if err := bundleRecipe(ctx, authOpts, jd, opts); err != nil {
+				return err
+			}
 		}
 	}
 
@@ -176,6 +167,80 @@ func EditRecipeBundle(ctx context.Context, authOpts auth.Options, jd *job.Defini
 				"RECIPES_DEBUG_SLEEP": fmt.Sprintf("%f", opts.DebugSleep.Seconds()),
 			})
 		}
+	})
+}
+
+func reuseRecipeBundleForBootstrapped(ctx context.Context, jd *job.Definition, opts *EditRecipeBundleOpts) (*apipb.CASReference, error) {
+	if opts.RecipeCAS == "" {
+		return nil, nil
+	}
+	logging.Infof(ctx, "using recipe bundle from: %s", opts.RecipeCAS)
+
+	casRef := &apipb.CASReference{}
+	var err error
+	if casRef.CasInstance, err = getCASInstance(jd); err != nil {
+		return nil, err
+	}
+	if casRef.Digest, err = job.ToCasDigest(opts.RecipeCAS); err != nil {
+		return nil, err
+	}
+	return casRef, nil
+}
+
+func bundleRecipeForBootstrapped(ctx context.Context, authOpts auth.Options, jd *job.Definition, opts *EditRecipeBundleOpts) (*apipb.CASReference, error) {
+	recipesPy, err := findRecipesPy(ctx, opts.RepoDir)
+	if err != nil {
+		return nil, err
+	}
+	logging.Debugf(ctx, "using recipes.py: %q", recipesPy)
+
+	bundlePath, err := ioutil.TempDir("", "led-recipe-bundle")
+	if err != nil {
+		return nil, errors.Annotate(err, "creating temporary recipe bundle directory").Err()
+	}
+	if err := opts.prepBundle(ctx, opts.RepoDir, recipesPy, bundlePath); err != nil {
+		return nil, err
+	}
+	logging.Infof(ctx, "isolating recipes")
+	casClient, err := newCASClient(ctx, authOpts, jd)
+	if err != nil {
+		return nil, err
+	}
+	return uploadToCas(ctx, casClient, bundlePath)
+}
+
+func reuseRecipeBundle(ctx context.Context, jd *job.Definition, opts *EditRecipeBundleOpts) error {
+	casRef, err := reuseRecipeBundleForBootstrapped(ctx, jd, opts)
+	if err != nil {
+		return err
+	}
+
+	err = jd.Edit(func(je job.Editor) {
+		je.ClearCurrentIsolated()
+	})
+	if err != nil {
+		return err
+	}
+	jd.CasUserPayload = casRef
+	return nil
+}
+
+func bundleRecipe(ctx context.Context, authOpts auth.Options, jd *job.Definition, opts *EditRecipeBundleOpts) error {
+	recipesPy, err := findRecipesPy(ctx, opts.RepoDir)
+	if err != nil {
+		return err
+	}
+	logging.Debugf(ctx, "using recipes.py: %q", recipesPy)
+
+	return EditIsolated(ctx, authOpts, jd, func(ctx context.Context, dir string) error {
+		bundlePath := filepath.Join(dir, RecipeDirectory)
+		// Remove existing bundled recipes, if any. Ignore the error.
+		os.RemoveAll(bundlePath)
+		if err := opts.prepBundle(ctx, opts.RepoDir, recipesPy, bundlePath); err != nil {
+			return err
+		}
+		logging.Infof(ctx, "isolating recipes")
+		return nil
 	})
 }
 
@@ -243,9 +308,9 @@ func (opts *EditRecipeBundleOpts) prepBundle(ctx context.Context, inDir, recipes
 }
 
 // findRecipesPy locates the current repo's `recipes.py`. It does this by:
-//   * invoking git to find the repo root
-//   * loading the recipes.cfg at infra/config/recipes.cfg
-//   * stat'ing the recipes.py implied by the recipes_path in that cfg file.
+//   - invoking git to find the repo root
+//   - loading the recipes.cfg at infra/config/recipes.cfg
+//   - stat'ing the recipes.py implied by the recipes_path in that cfg file.
 //
 // Failure will return an error.
 //

@@ -17,8 +17,6 @@ package ledcli
 import (
 	"context"
 	"net/http"
-	"strconv"
-	"strings"
 
 	"github.com/maruel/subcommands"
 
@@ -175,16 +173,11 @@ func (c *cmdEdit) execute(ctx context.Context, _ *http.Client, _ auth.Options, i
 				} else {
 					pkg = ""
 					ver = ""
-					switch strs := strings.Split(c.recipeIsolate, "/"); {
-					case len(strs) == 2:
-						inJob.CasUserPayload.Digest = &apipb.Digest{Hash: strs[0]}
-						if inJob.CasUserPayload.Digest.SizeBytes, err = strconv.ParseInt(strs[1], 10, 64); err != nil {
-							return
-						}
-					default:
-						err = errors.Reason("Invalid recipe bundle hash(rbh) %s", c.recipeIsolate).Err()
+					var digest *apipb.Digest
+					if digest, err = job.ToCasDigest(c.recipeIsolate); err != nil {
 						return
 					}
+					inJob.CasUserPayload.Digest = digest
 				}
 				je.TaskPayloadSource(pkg, ver)
 			}
