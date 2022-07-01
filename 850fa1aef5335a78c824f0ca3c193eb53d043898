@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebbc1018_ee51223d",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-01T21:07:57Z",
+      "side": 1,
+      "message": "Strictly speaking yes, in some form (e.g. using an etag instead of modification timestamp). It will be even more important for UpdateGroup.\n\nIt is an optimistic concurrency control. Imagine two users A and B with two browsers both editing the same group. Without etag/exected_ts, following is possible:\n\n1. Both A and B load the group with members {m1, m2, m3} in the browser UI.\n2. A adds {m4} to the group in the browser UI and clicks Save (calling UpdateGroup({m1, m2, m3, m4}). It succeeds.\n3. B adds {m5} to the group in the browser UI and clicks Save (calling UpdateGroup({m1, m2, m3, m5}). It also succeeds.\n4. A\u0027s modifications are silently lost.\n\nWith Etag/If-Unmodified-Since, step (3) would fail with \"Group was modified by someone else\" prompting B to reload the group and see A\u0027s changes.\n\nFor deletes it is less useful, but still has some sense. It ensures the user doesn\u0027t accidentally \"overwrite\" someone else\u0027s changes by deleting the group completely.\n\nPython code was using a timestamp to be RESTy and rely on If-Unmodified-Since header. In gRPC protos etags are much more common though. I think we should add etags to proto API here (they still can be generated from modified_ts, perhaps obfuscated a bit). Etags in proto APIs semantically work like the corresponding header (https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag), but just stored as an explicit field in the proto message. I think https://google.aip.dev/154 is authoritative, but some decisions there are weird...",
+      "range": {
+        "startLine": 594,
+        "startChar": 2,
+        "endLine": 595,
+        "endChar": 34
+      },
+      "revId": "850fa1aef5335a78c824f0ca3c193eb53d043898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
