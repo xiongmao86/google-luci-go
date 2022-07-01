@@ -38,11 +38,22 @@ var modeToVote = map[run.Mode]int32{
 	run.FullRun: 2,
 }
 
+func isNewPatchsetRunTriggerable(cg *cfgpb.ConfigGroup) bool {
+	for _, b := range cg.GetVerifiers().GetTryjob().GetBuilders() {
+		for _, mode := range b.ModeAllowlist {
+			if mode == string(run.NewPatchsetRun) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // Find computes the triggers corresponding to a given CL.
 //
 // It will return the highest priority trigger based on CQ+1 and CQ+2 votes,
-// and in the future it will optionally return an additional trigger for the
-// most recently uploaded patchset.
+// and it will optionally return an additional trigger for the most recently
+// uploaded patchset, if the config allows it.
 //
 // CQ+2 a.k.a. Full Run takes priority of CQ+1 a.k.a Dry Run, even if CQ+1 vote
 // is newer. Among several equal votes, the earliest is selected as the
@@ -57,11 +68,22 @@ func Find(ci *gerritpb.ChangeInfo, cg *cfgpb.ConfigGroup) *run.Triggers {
 	if ci.GetStatus() != gerritpb.ChangeStatus_NEW {
 		return nil
 	}
+	var ret *run.Triggers
+	curRevision := ci.GetCurrentRevision()
+	if isNewPatchsetRunTriggerable(cg) {
+		ret = &run.Triggers{
+			NewPatchsetRunTrigger: &run.Trigger{
+				Mode:  string(run.NewPatchsetRun),
+				Email: ci.Revisions[curRevision].GetUploader().GetEmail(),
+				Time:  ci.Revisions[curRevision].GetCreated(),
+			},
+		}
+	}
+
 	li := ci.GetLabels()[CQLabelName]
 	if li == nil {
-		return nil
+		return ret
 	}
-	curRevision := ci.GetCurrentRevision()
 
 	// Check if there was a previous attempt that got canceled by means of a
 	// comment. Normally, CQDaemon would remove appropriate label, but in case
@@ -113,7 +135,7 @@ func Find(ci *gerritpb.ChangeInfo, cg *cfgpb.ConfigGroup) *run.Triggers {
 		}
 	}
 	if cqTrigger == nil {
-		return nil
+		return ret
 	}
 	for _, mode := range cg.GetAdditionalModes() {
 		if applyAdditionalMode(ci, mode, cqTrigger) {
@@ -131,7 +153,11 @@ func Find(ci *gerritpb.ChangeInfo, cg *cfgpb.ConfigGroup) *run.Triggers {
 	if cqTrigger.GetTime().AsTime().Before(revisionTS.AsTime()) {
 		cqTrigger.Time = revisionTS
 	}
-	return &run.Triggers{CqVoteTrigger: cqTrigger}
+	if ret == nil {
+		ret = &run.Triggers{}
+	}
+	ret.CqVoteTrigger = cqTrigger
+	return ret
 }
 
 func applyAdditionalMode(ci *gerritpb.ChangeInfo, mode *cfgpb.Mode, res *run.Trigger) bool {

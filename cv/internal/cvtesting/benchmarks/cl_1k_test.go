@@ -132,7 +132,7 @@ func makePCL(cl *changelist.CL) *prjpb.PCL {
 	// Copy trigger email string for realism of allocations.
 	tr := trs.GetCqVoteTrigger()
 	tr.Email = tr.Email + " "
-	return &prjpb.PCL{
+	pcl := &prjpb.PCL{
 		Clid:               int64(cl.ID),
 		Eversion:           cl.EVersion,
 		Status:             prjpb.PCL_OK,
@@ -140,8 +140,17 @@ func makePCL(cl *changelist.CL) *prjpb.PCL {
 		ConfigGroupIndexes: []int32{0},
 		Deps:               deps,
 		Triggers:           trs,
-		Trigger:            trs.GetCqVoteTrigger(),
+		Trigger:            tr,
 	}
+
+	// Copy trigger email string for realism of allocations.
+	if pcl.Triggers.GetCqVoteTrigger() != nil {
+		pcl.Triggers.CqVoteTrigger.Email += " "
+	}
+	if pcl.Triggers.GetNewPatchsetRunTrigger() != nil {
+		pcl.Triggers.NewPatchsetRunTrigger.Email += " "
+	}
+	return pcl
 }
 
 func makeCL(ci *gerritpb.ChangeInfo) *changelist.CL {
