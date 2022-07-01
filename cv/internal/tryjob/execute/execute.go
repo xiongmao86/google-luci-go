@@ -139,8 +139,8 @@ func prepExecutionPlan(ctx context.Context, execState *tryjob.ExecutionState, r 
 		return nil, nil
 	case reqmtChanged:
 		curReqmt, targetReqmt := execState.GetRequirement(), r.Tryjobs.GetRequirement()
-		if targetReqmt.GetVersion() <= curReqmt.GetVersion() {
-			logging.Errorf(ctx, "Tryjob executor is executing requirement that is either later or equal to the requested requirement version. current: %d, got: %d ", targetReqmt.GetVersion(), curReqmt.GetVersion())
+		if r.Tryjobs.GetRequirementVersion() <= execState.GetRequirementVersion() {
+			logging.Errorf(ctx, "Tryjob executor is executing requirement that is either later or equal to the requested requirement version. current: %d, got: %d ", r.Tryjobs.GetRequirementVersion(), execState.GetRequirementVersion())
 			return nil, nil
 		}
 		return handleRequirementChange(curReqmt, targetReqmt, execState)
