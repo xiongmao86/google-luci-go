@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f336f5a_62c92500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-01T00:43:25Z",
+      "side": 1,
+      "message": "Have tested with below led jobs:\n- bootstrapped, use CAS reference \"3147cb0c9756a34f3b835c57d22c4af8ef4d181e660867a2fea183a7f92cadd9/1016\": https://chromium-swarm.appspot.com/task?id\u003d5bcfc561c798e610\n- bootstrapped, normal edit-recipe-bundle: https://chromium-swarm.appspot.com/task?id\u003d5bcff573c910c810\n- vanilla recipe, use CAS reference \"59a0ee8f1842ea4c51b417453dd918d15da42067b9d79736ae1ca2c17a21ea96/91\": https://chromium-swarm.appspot.com/task?id\u003d5bcffdb395460910\n- vanilla recipe, normal edit-recipe-bundle: https://chromium-swarm.appspot.com/task?id\u003d5bcffc52af77c710\n\n",
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
