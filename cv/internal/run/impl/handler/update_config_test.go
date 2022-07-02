@@ -54,7 +54,7 @@ func TestUpdateConfig(t *testing.T) {
 		runID := common.MakeRunID(lProject, ct.Clock.Now(), 1, []byte("deadbeef"))
 
 		putRunCL := func(ci *gerritpb.ChangeInfo, cg *cfgpb.ConfigGroup) {
-			triggers := trigger.Find(ci, cg)
+			triggers := trigger.Find(&trigger.FindInput{ChangeInfo: ci, ConfigGroup: cg})
 			So(triggers.GetCqVoteTrigger(), ShouldNotBeNil)
 			rcl := run.RunCL{
 				Run:        datastore.MakeKey(ctx, common.RunKind, string(runID)),
