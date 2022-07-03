@@ -16,6 +16,24 @@
       "message": "lgtm, though this is pretty bad; I would definitely file a bug on github detailing this regression, including, exactly, WHY vpython needs the old behavior; AFAIK the \"new feature\" doesn\u0027t have any allowance to enable the old behavior directly.\n\nI\u0027m disappointed in the Go release notes here; Adding a new feature shouldn\u0027t break backwards compatibility this way (it should at LEAST document the breakage, if it\u0027s really unavoidable) 😞",
       "revId": "7875151f48b8618a2e46fd288893c49fa94f4fd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58fd7158_f186c03f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-03T00:28:31Z",
+      "side": 1,
+      "message": "Thanks Robbie. I filed  but could use some help clarifying the issue there. https://github.com/golang/go/issues/53652",
+      "tag": "mailMessageId\u003d\u003cCAK8VFA-jfd3rgGS\u003dg0nVPjA7a2CgAATWCpzx8E3N-39aanHSEA@mail.gmail.com\u003e",
+      "revId": "7875151f48b8618a2e46fd288893c49fa94f4fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
