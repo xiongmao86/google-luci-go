@@ -16,6 +16,149 @@
       "message": "Have tested with below led jobs:\n- bootstrapped, use CAS reference \"3147cb0c9756a34f3b835c57d22c4af8ef4d181e660867a2fea183a7f92cadd9/1016\": https://chromium-swarm.appspot.com/task?id\u003d5bcfc561c798e610\n- bootstrapped, normal edit-recipe-bundle: https://chromium-swarm.appspot.com/task?id\u003d5bcff573c910c810\n- vanilla recipe, use CAS reference \"59a0ee8f1842ea4c51b417453dd918d15da42067b9d79736ae1ca2c17a21ea96/91\": https://chromium-swarm.appspot.com/task?id\u003d5bcffdb395460910\n- vanilla recipe, normal edit-recipe-bundle: https://chromium-swarm.appspot.com/task?id\u003d5bcffc52af77c710\n\n",
       "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e366026b_66d3d4c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-03T00:45:15Z",
+      "side": 1,
+      "message": "I wonder if edit-recipe-bundle is really the best subcommand to extend.\n\nMaybe it would be better to add a new subcommand like `led edit-payload` like:\n  * led edit-payload -set-exe -cipd pkg:version\n  * led edit-payload -set-exe -cas  dead...beef/23456789\n  * led edit-payload -set-exe -recipe-bundle-from-cwd\n  * led edit-payload -set-bootstrap-property (-cipd|-cas|-recipe-bundle-from-cwd)\n\n? I think this could have much clearer semantics than the current stuff... wdyt?",
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb14d110_43c6fa11",
+        "filename": "led/job/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-03T00:45:15Z",
+      "side": 1,
+      "message": "I would document the form it\u0027s looking for, just as a reference\n\n```\ndeadbee...f/1234567890\n```\n\nActually... it seems like this function should already exist somewhere more central (like under `cas` or something in luci-go)?\n\n\nedit: ah, I see this is refactored from below... I think my comments still apply tho :p",
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b38079_b75c50aa",
+        "filename": "led/ledcli/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-03T00:45:15Z",
+      "side": 1,
+      "message": "note that \u0027rbh\u0027 kind of made sense on edit (recipe-bundle-hash), but is still not a great flag name. Maybe this could be \u0027-cas-ref\u0027?",
+      "range": {
+        "startLine": 88,
+        "startChar": 34,
+        "endLine": 88,
+        "endChar": 37
+      },
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea5d3d2e_89c27702",
+        "filename": "led/ledcli/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-03T00:45:15Z",
+      "side": 1,
+      "message": "Maybe elaborate: \n  * CAS-\u003eRBE-CAS\n  * Emphasize that if this option is provided, it\u0027s used INSTEAD of generating a new bundle.\n\nFor reference I\u0027d also provide an example hash `dead...beef/123456789`",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 67
+      },
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cea4d1b_b4294a84",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-03T00:45:15Z",
+      "side": 1,
+      "message": "what three options?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 82
+      },
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eccc6c08_25ab5a1d",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-03T00:45:15Z",
+      "side": 1,
+      "message": "why not parse it higher up the stack? This would let you give better feedback to the CLI user, too.",
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c5955c_d84c1a16",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-03T00:45:15Z",
+      "side": 1,
+      "message": "I would remove \u0027bootstrapped\u0027 terminology (chrome specific, seems to come out of nowhere) and focus on propertyOnly terminology (matches other verbiage in here)?\n\nI think it\u0027s probably also a good idea to have docstrings on all of these for the next person to figure out what they\u0027re all supposed to do.",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 37
+      },
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
