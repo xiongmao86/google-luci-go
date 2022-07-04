@@ -109,7 +109,10 @@ export function attachTags<T extends object>(target: T, ...tags: unknown[]): T {
  *
  * See the documentation for `InnerTag` for the recursive rule.
  */
-export function hasTags(target: object | InnerTag, ...tags: unknown[]): boolean {
+export function hasTags(target: unknown, ...tags: unknown[]): boolean {
+  if (!(target instanceof Object)) {
+    return false;
+  }
   const missingTags = tags.filter((tag) => !tagMap.get(target)?.has(tag));
   if (missingTags.length === 0) {
     return true;

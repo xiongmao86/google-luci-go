@@ -70,6 +70,7 @@ export function reportError<T extends unknown[], V>(
       return fn(...params);
     } catch (e) {
       const err = toError(e);
+      console.error(err);
       ele.dispatchEvent(
         new ErrorEvent('error', {
           error: err,
