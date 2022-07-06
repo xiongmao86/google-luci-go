@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18076e86_efa8cff2",
+        "filename": "provenance/reporter/reporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-07-06T19:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "869f80e3_da2a649f",
+      "range": {
+        "startLine": 154,
+        "startChar": 37,
+        "endLine": 154,
+        "endChar": 38
+      },
+      "revId": "57defa3af0ac168b1f5f294a216e1adf15edeb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bf00091_15e721e4",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-06T18:18:46Z",
       "side": 1,
       "message": "that",
+      "range": {
+        "startLine": 156,
+        "startChar": 39,
+        "endLine": 156,
+        "endChar": 40
+      },
+      "revId": "57defa3af0ac168b1f5f294a216e1adf15edeb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8950306_273805fa",
+        "filename": "provenance/reporter/reporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-07-06T19:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf00091_15e721e4",
       "range": {
         "startLine": 156,
         "startChar": 39,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eab7ff7_94e4065a",
+        "filename": "provenance/reporter/reporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-07-06T19:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e22ae668_d5b163b6",
+      "range": {
+        "startLine": 163,
+        "startChar": 28,
+        "endLine": 163,
+        "endChar": 31
+      },
+      "revId": "57defa3af0ac168b1f5f294a216e1adf15edeb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5631dd2_0a812045",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e3b56c_ba221ffa",
+        "filename": "provenance/reporter/reporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-07-06T19:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5631dd2_0a812045",
+      "range": {
+        "startLine": 183,
+        "startChar": 22,
+        "endLine": 183,
+        "endChar": 29
+      },
+      "revId": "57defa3af0ac168b1f5f294a216e1adf15edeb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d44626a_15735de0",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-07-06T18:18:46Z",
       "side": 1,
       "message": "?",
+      "range": {
+        "startLine": 187,
+        "startChar": 9,
+        "endLine": 187,
+        "endChar": 13
+      },
+      "revId": "57defa3af0ac168b1f5f294a216e1adf15edeb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b26a7a_0801ffb3",
+        "filename": "provenance/reporter/reporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-07-06T19:11:22Z",
+      "side": 1,
+      "message": "This was one of the request from Foundation to recognize this as a valid out when provenance service is out.\n\nThis essentially means, self report mechanism is a non-blocker if service is unavailable to provide flexibility to users.",
+      "parentUuid": "5d44626a_15735de0",
       "range": {
         "startLine": 187,
         "startChar": 9,
