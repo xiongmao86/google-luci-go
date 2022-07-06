@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869f80e3_da2a649f",
+        "filename": "provenance/reporter/reporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-07-06T18:18:46Z",
+      "side": 1,
+      "message": "Line wrapping",
+      "range": {
+        "startLine": 154,
+        "startChar": 37,
+        "endLine": 154,
+        "endChar": 38
+      },
+      "revId": "57defa3af0ac168b1f5f294a216e1adf15edeb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf00091_15e721e4",
+        "filename": "provenance/reporter/reporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-07-06T18:18:46Z",
+      "side": 1,
+      "message": "that",
+      "range": {
+        "startLine": 156,
+        "startChar": 39,
+        "endLine": 156,
+        "endChar": 40
+      },
+      "revId": "57defa3af0ac168b1f5f294a216e1adf15edeb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22ae668_d5b163b6",
+        "filename": "provenance/reporter/reporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-07-06T18:18:46Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 163,
+        "startChar": 28,
+        "endLine": 163,
+        "endChar": 31
+      },
+      "revId": "57defa3af0ac168b1f5f294a216e1adf15edeb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5631dd2_0a812045",
+        "filename": "provenance/reporter/reporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-07-06T18:18:46Z",
+      "side": 1,
+      "message": "succeeded",
+      "range": {
+        "startLine": 183,
+        "startChar": 22,
+        "endLine": 183,
+        "endChar": 29
+      },
+      "revId": "57defa3af0ac168b1f5f294a216e1adf15edeb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d44626a_15735de0",
+        "filename": "provenance/reporter/reporter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-07-06T18:18:46Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 187,
+        "startChar": 9,
+        "endLine": 187,
+        "endChar": 13
+      },
+      "revId": "57defa3af0ac168b1f5f294a216e1adf15edeb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
