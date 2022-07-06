@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c177ad50_5d4f48cb",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-06T18:20:55Z",
+      "side": 1,
+      "message": "Can we explicitly note that over-quota conditions don\u0027t change this lookup; If a user matches 1 and 2, they\u0027ll only select the single matching policy from 1, even if that policy is currently out of quota?",
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d90d31da_bb8e4105",
         "filename": "cv/api/config/v2/config.proto",
         "patchSetId": 1
@@ -37,6 +54,30 @@
       "writtenOn": "2022-07-06T17:45:23Z",
       "side": 1,
       "message": "nit: I\u0027d make this part of 3).",
+      "range": {
+        "startLine": 181,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 74
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e496e69_b36c6f5a",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-06T18:20:55Z",
+      "side": 1,
+      "message": "(I would note that this is only fail-open for transition purposes, but we intend to change it to be fail-closed in the medium term)",
+      "parentUuid": "86471714_d8132614",
       "range": {
         "startLine": 181,
         "startChar": 5,
@@ -95,6 +136,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a7b5ab8_295185e1",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-06T18:20:55Z",
+      "side": 1,
+      "message": "(I would propose something like `[-a-z0-9.@+]+` to start)",
+      "parentUuid": "22819761_19536c85",
+      "range": {
+        "startLine": 784,
+        "startChar": 28,
+        "endLine": 784,
+        "endChar": 29
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1dc16df_add5a1ea",
         "filename": "cv/api/config/v2/config.proto",
         "patchSetId": 1
@@ -112,6 +177,64 @@
         "endLine": 793,
         "endChar": 59
       },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fd8dc2_a3f0565b",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-06T18:20:55Z",
+      "side": 1,
+      "message": "Technically this is actually \"Maximum number of active runs that THIS POLICY can have active at any moment\" (because multiple users can map to the same policy)",
+      "parentUuid": "c1dc16df_add5a1ea",
+      "range": {
+        "startLine": 793,
+        "startChar": 46,
+        "endLine": 793,
+        "endChar": 59
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa26ab5f_aad908cf",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-06T18:20:55Z",
+      "side": 1,
+      "message": "yeah we COULD do this with -1.... but why not just have an explicit boolean? It will make the code much clearer:\n\n```\nif run_limits.unlimited || run_limits.max_active \u003e 0 {\n  ...\n}\n```\n\n(you could do this with a oneof, too, if you want to be extra-clear)",
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f438bc9f_af70d38e",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-06T18:20:55Z",
+      "side": 1,
+      "message": "same",
       "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
