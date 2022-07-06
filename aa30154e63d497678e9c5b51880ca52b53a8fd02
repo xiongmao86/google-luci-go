@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d90d31da_bb8e4105",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-06T17:45:23Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 181,
+        "startChar": 59,
+        "endLine": 181,
+        "endChar": 60
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86471714_d8132614",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-06T17:45:23Z",
+      "side": 1,
+      "message": "nit: I\u0027d make this part of 3).",
+      "range": {
+        "startLine": 181,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 74
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ffe64d_08d69f44",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-06T17:45:23Z",
+      "side": 1,
+      "message": "I thought we agreed that we are not gonna add this in the first cut due to YAGNI as we expect most users would be happy about the default values.",
+      "range": {
+        "startLine": 655,
+        "startChar": 0,
+        "endLine": 664,
+        "endChar": 49
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22819761_19536c85",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-06T17:45:23Z",
+      "side": 1,
+      "message": "nit: \n\n1) Include the information about whether this is a required attribute\n2) Consider limiting the character set to ascii or alphanumeric.",
+      "range": {
+        "startLine": 784,
+        "startChar": 28,
+        "endLine": 784,
+        "endChar": 29
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1dc16df_add5a1ea",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-06T17:45:23Z",
+      "side": 1,
+      "message": "just `a user`",
+      "range": {
+        "startLine": 793,
+        "startChar": 46,
+        "endLine": 793,
+        "endChar": 59
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e48c996_3d54af42",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-06T17:45:23Z",
+      "side": 1,
+      "message": "Nice, I like this.",
+      "range": {
+        "startLine": 820,
+        "startChar": 0,
+        "endLine": 821,
+        "endChar": 35
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
