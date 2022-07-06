@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0179cc9a_b212a99f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-06T17:59:36Z",
+      "side": 1,
+      "message": "Technically speaking, This is enforced iff it is provided in the RPC. Is this for backwards compatibility reason?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "dba8aa0cb9e13f6e0ff67effc8bf475dc8b82e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f772255_dc51c3c1",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-06T17:59:36Z",
+      "side": 1,
+      "message": "nit: Should we also add a test case for not matching etag?",
+      "revId": "dba8aa0cb9e13f6e0ff67effc8bf475dc8b82e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
