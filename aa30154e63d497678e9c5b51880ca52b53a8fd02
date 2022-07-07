@@ -321,6 +321,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44752a8f_bd827cac",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-07T20:51:13Z",
+      "side": 1,
+      "message": "Wait, let me clarify a little bit. You are saying for a policy like\n```\npolicy {\n  principles \"user: a@example.com\"\n  principles \"user: b@example.com\"\n  run_limits {\n    max_active  10\n  }\n}\n```\n\nat any moment, # of active runs that `user a` has triggered + # of active runs that `user b` has triggered should be \u003c\u003d 10?\n\nMy initial understanding is, at any moment,\n  * # of active runs that `user a` has triggered \u003c\u003d10\n  * # of active runs that `user b` has triggered \u003c\u003d10",
+      "parentUuid": "d0fd8dc2_a3f0565b",
+      "range": {
+        "startLine": 793,
+        "startChar": 46,
+        "endLine": 793,
+        "endChar": 59
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa26ab5f_aad908cf",
         "filename": "cv/api/config/v2/config.proto",
         "patchSetId": 1
@@ -402,6 +426,30 @@
       "writtenOn": "2022-07-06T17:45:23Z",
       "side": 1,
       "message": "Nice, I like this.",
+      "range": {
+        "startLine": 820,
+        "startChar": 0,
+        "endLine": 821,
+        "endChar": 35
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2fadd5_8264c171",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-07T20:51:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e48c996_3d54af42",
       "range": {
         "startLine": 820,
         "startChar": 0,
