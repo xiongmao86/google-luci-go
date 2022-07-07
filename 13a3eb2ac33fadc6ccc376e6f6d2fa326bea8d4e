@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "13a3eb2ac33fadc6ccc376e6f6d2fa326bea8d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34a0f85_ae8119d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-07T19:10:37Z",
+      "side": 1,
+      "message": "Move robertocn@ to CC as he\u0027s OOO for the rest of this week.\n\nddoman@ PTAL this CL.",
+      "revId": "13a3eb2ac33fadc6ccc376e6f6d2fa326bea8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
