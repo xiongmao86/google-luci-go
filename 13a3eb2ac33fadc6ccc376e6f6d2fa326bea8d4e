@@ -80,6 +80,30 @@
       },
       "revId": "13a3eb2ac33fadc6ccc376e6f6d2fa326bea8d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc01439d_6d2e6e02",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T23:26:27Z",
+      "side": 1,
+      "message": "I see. thanks for explanation; resolving.",
+      "parentUuid": "e1a41c7f_ab6acce7",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "13a3eb2ac33fadc6ccc376e6f6d2fa326bea8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
