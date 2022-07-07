@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282a4599_ac879a96",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T23:38:09Z",
+      "side": 1,
+      "message": "revert I think?",
+      "revId": "a65a4cf05d43723a9f298091cfba90ac3d6a3289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
