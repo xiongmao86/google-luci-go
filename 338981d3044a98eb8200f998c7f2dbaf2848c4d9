@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbebc7c_3723433d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-07T20:39:51Z",
+      "side": 1,
+      "message": "Could you explain this a little bit more in the CL description? (What is an untriggered tryjobs updated event, and what was the bug?)",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "338981d3044a98eb8200f998c7f2dbaf2848c4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "02bbe5d6_d29ae0e2",
@@ -14,6 +37,138 @@
       "writtenOn": "2022-07-07T19:13:01Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "338981d3044a98eb8200f998c7f2dbaf2848c4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9325225_bb248671",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-07T20:39:51Z",
+      "side": 1,
+      "message": "Quick question and a few minor nits",
+      "revId": "338981d3044a98eb8200f998c7f2dbaf2848c4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f638f7_2dee9ccb",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-07T20:39:51Z",
+      "side": 1,
+      "message": "Other logs start with a capital letter, e.g. on line 144 \"Tryjob executor ...\".",
+      "range": {
+        "startLine": 71,
+        "startChar": 25,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "338981d3044a98eb8200f998c7f2dbaf2848c4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "497158be_709891c2",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-07T20:39:51Z",
+      "side": 1,
+      "message": "Intentional space?",
+      "range": {
+        "startLine": 71,
+        "startChar": 77,
+        "endLine": 71,
+        "endChar": 78
+      },
+      "revId": "338981d3044a98eb8200f998c7f2dbaf2848c4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9f641a_217110ef",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-07T20:39:51Z",
+      "side": 1,
+      "message": "Nit: space. Potentially this could be done in this CL if it\u0027s quick.",
+      "range": {
+        "startLine": 193,
+        "startChar": 21,
+        "endLine": 193,
+        "endChar": 22
+      },
+      "revId": "338981d3044a98eb8200f998c7f2dbaf2848c4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2135aee7_3a3f0ee1",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-07T20:39:51Z",
+      "side": 1,
+      "message": "fails",
+      "range": {
+        "startLine": 204,
+        "startChar": 27,
+        "endLine": 204,
+        "endChar": 31
+      },
+      "revId": "338981d3044a98eb8200f998c7f2dbaf2848c4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6877908b_61e66ed4",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-07T20:39:51Z",
+      "side": 1,
+      "message": "Maybe \"should have failed\"?",
+      "range": {
+        "startLine": 204,
+        "startChar": 57,
+        "endLine": 204,
+        "endChar": 68
+      },
       "revId": "338981d3044a98eb8200f998c7f2dbaf2848c4d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
