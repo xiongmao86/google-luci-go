@@ -33,6 +33,29 @@
       "message": "Move robertocn@ to CC as he\u0027s OOO for the rest of this week.\n\nddoman@ PTAL this CL.",
       "revId": "13a3eb2ac33fadc6ccc376e6f6d2fa326bea8d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30a94257_2b4dcf40",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T22:41:37Z",
+      "side": 1,
+      "message": "So...this implies that\n1) CV will not change rs.UseCVTryjobExecutor from false to true, once the Run started, whereas\n2) CV may change rs.UseCVTryjobExecutor from true to false, even after the Run started?\n\nI guess this describes how CV should handle already-started ongoing CV Runs when a new migration config is imported. Why would CV change the state in (2)? How would CQD cooperate with the tryjobs that were already triggered by CV, if CV changes the state from true to false?",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "13a3eb2ac33fadc6ccc376e6f6d2fa326bea8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
