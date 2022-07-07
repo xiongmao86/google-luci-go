@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bbc4e29_01e0af34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T19:33:13Z",
+      "side": 1,
+      "message": "nit; missing trailing s.",
+      "range": {
+        "startLine": 9,
+        "startChar": 35,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "b63c4134b62a5795707afa8fe872ad42bed9f859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fcad4913_4df76bd6",
@@ -14,6 +37,29 @@
       "writtenOn": "2022-07-07T19:09:00Z",
       "side": 1,
       "message": "Move robertocn@ to CC as he\u0027s OOO for the rest of this week.\n\nddoman@ PTAL this CL.",
+      "revId": "b63c4134b62a5795707afa8fe872ad42bed9f859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "260b0fe7_e373acaa",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T19:33:13Z",
+      "side": 1,
+      "message": "nit; move this statement to L146",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 81
+      },
       "revId": "b63c4134b62a5795707afa8fe872ad42bed9f859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
