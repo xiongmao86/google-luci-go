@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d417e0ff_95ffb077",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-07T02:47:50Z",
+      "side": 1,
+      "message": "The Python version offers the ability to delete unconditionally (by not specifying the If-Unmodified-Since header), so I\u0027ve maintained that in the Go version.\n\nMaybe Vadim can comment on whether that\u0027s necessary or not. It seems fine either way to me.",
+      "parentUuid": "0179cc9a_b212a99f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "dba8aa0cb9e13f6e0ff67effc8bf475dc8b82e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f772255_dc51c3c1",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-07-06T17:59:36Z",
       "side": 1,
       "message": "nit: Should we also add a test case for not matching etag?",
+      "revId": "dba8aa0cb9e13f6e0ff67effc8bf475dc8b82e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "546dda33_ba5457ea",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-07T02:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f772255_dc51c3c1",
       "revId": "dba8aa0cb9e13f6e0ff67effc8bf475dc8b82e76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
