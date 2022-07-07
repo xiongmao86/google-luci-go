@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75e1edc_bfb2f701",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T19:49:05Z",
+      "side": 1,
+      "message": "Done. PTAL",
+      "parentUuid": "c177ad50_5d4f48cb",
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d90d31da_bb8e4105",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-06T17:45:23Z",
       "side": 1,
       "message": "Del",
+      "range": {
+        "startLine": 181,
+        "startChar": 59,
+        "endLine": 181,
+        "endChar": 60
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa21ba24_86a51987",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T19:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90d31da_bb8e4105",
       "range": {
         "startLine": 181,
         "startChar": 59,
@@ -88,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf5b65c_639ba15f",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T19:49:05Z",
+      "side": 1,
+      "message": "done. PTAL",
+      "parentUuid": "2e496e69_b36c6f5a",
+      "range": {
+        "startLine": 181,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 74
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8ffe64d_08d69f44",
@@ -101,6 +167,30 @@
       "writtenOn": "2022-07-06T17:45:23Z",
       "side": 1,
       "message": "I thought we agreed that we are not gonna add this in the first cut due to YAGNI as we expect most users would be happy about the default values.",
+      "range": {
+        "startLine": 655,
+        "startChar": 0,
+        "endLine": 664,
+        "endChar": 49
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65a73ef_5c0d29a6",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T19:49:05Z",
+      "side": 1,
+      "message": "Removed, and added a section under \"considered, but not included in this proposal\" in go/cv-user-quota.",
+      "parentUuid": "f8ffe64d_08d69f44",
       "range": {
         "startLine": 655,
         "startChar": 0,
@@ -148,6 +238,30 @@
       "side": 1,
       "message": "(I would propose something like `[-a-z0-9.@+]+` to start)",
       "parentUuid": "22819761_19536c85",
+      "range": {
+        "startLine": 784,
+        "startChar": 28,
+        "endLine": 784,
+        "endChar": 29
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185a8080_0f51208f",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T19:49:05Z",
+      "side": 1,
+      "message": "done with slight modifications. PTAL",
+      "parentUuid": "9a7b5ab8_295185e1",
       "range": {
         "startLine": 784,
         "startChar": 28,
@@ -218,6 +332,24 @@
       "writtenOn": "2022-07-06T18:20:55Z",
       "side": 1,
       "message": "yeah we COULD do this with -1.... but why not just have an explicit boolean? It will make the code much clearer:\n\n```\nif run_limits.unlimited || run_limits.max_active \u003e 0 {\n  ...\n}\n```\n\n(you could do this with a oneof, too, if you want to be extra-clear)",
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e4fe3d_ceb7c755",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T19:49:05Z",
+      "side": 1,
+      "message": "run_limits.unlimited enforces all or none of the policies under run_limits to be unlimited together.\n\nFor example, let\u0027s say that message RunLimits defines max_run_1 and max_run_2. How can a LUCI project owner configure max_run_2 only for user:foo?\n\nRunLimits { max_run_1: INT64_MAX, max_run_2: 123 }",
+      "parentUuid": "aa26ab5f_aad908cf",
       "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
