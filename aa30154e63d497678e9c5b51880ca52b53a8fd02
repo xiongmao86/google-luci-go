@@ -356,6 +356,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d73d461_35d755b1",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T20:19:07Z",
+      "side": 1,
+      "message": "How about letting 0 mean unlimited? I feel that zero quota (no run is allowed, for example) will be YAGNI. Even if there is a need, there would be only a small number of cases.\n\nBy letting 0 mean unlimited, most quota configs would be as simple as below, when RunLimits defines more than one policies.\n\ne.g.,\n\nRunLimits { max_run_1: 100 }\nRunLimits { max_run_2: 123 }\n\nIf we find needs for blocking CV usages, then it can consider giving special meaning to -1 later.",
+      "parentUuid": "b9e4fe3d_ceb7c755",
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f438bc9f_af70d38e",
         "filename": "cv/api/config/v2/config.proto",
         "patchSetId": 1
