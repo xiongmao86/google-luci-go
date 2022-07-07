@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "00c1ea81_70a6ef4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-07T23:01:32Z",
+      "side": 1,
+      "message": "Explained a bit more detail in the commit message.",
+      "parentUuid": "8dbebc7c_3723433d",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "338981d3044a98eb8200f998c7f2dbaf2848c4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "02bbe5d6_d29ae0e2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -104,6 +128,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4b014f_1d6a200b",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-07T23:01:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "497158be_709891c2",
+      "range": {
+        "startLine": 71,
+        "startChar": 77,
+        "endLine": 71,
+        "endChar": 78
+      },
+      "revId": "338981d3044a98eb8200f998c7f2dbaf2848c4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01090801_e163fb87",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-07T23:01:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f638f7_2dee9ccb",
+      "range": {
+        "startLine": 71,
+        "startChar": 25,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "338981d3044a98eb8200f998c7f2dbaf2848c4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce9f641a_217110ef",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-07-07T20:39:51Z",
       "side": 1,
       "message": "Nit: space. Potentially this could be done in this CL if it\u0027s quick.",
+      "range": {
+        "startLine": 193,
+        "startChar": 21,
+        "endLine": 193,
+        "endChar": 22
+      },
+      "revId": "338981d3044a98eb8200f998c7f2dbaf2848c4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a697194a_2966f604",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-07T23:01:32Z",
+      "side": 1,
+      "message": "Removed the space and unfortunately, this can\u0027t be done in this CL quickly because this and lots of other logs are talking about a RunLog-like thing for Tryjob executor instead of a normal `logging.Infof(...)`",
+      "parentUuid": "ce9f641a_217110ef",
       "range": {
         "startLine": 193,
         "startChar": 21,
