@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84072d5_be132551",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-07T18:18:41Z",
+      "side": 1,
+      "message": "performance-nit: I believe those queries can be paralleled.",
+      "range": {
+        "startLine": 612,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 2
+      },
+      "revId": "3f887262aff11c4e2d18ce23feb60101f3d1f818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
