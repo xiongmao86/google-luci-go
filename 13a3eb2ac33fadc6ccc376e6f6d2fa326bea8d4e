@@ -56,6 +56,30 @@
       },
       "revId": "13a3eb2ac33fadc6ccc376e6f6d2fa326bea8d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a41c7f_ab6acce7",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-07T23:01:19Z",
+      "side": 1,
+      "message": "\u003e Why would CV change the state in (2)?\nThis is to prevent any buggy code in Tryjob execution that is affecting the ongoing Runs. It effectively allow us to rollback immediately by handing the control back to CQDaemon.\n\n\u003e How would CQD cooperate with the tryjobs that were already triggered by CV, if CV changes the state from true to false?\n\nLUCI CV will no longer track those Tryjobs. When CQDaemon starts to work on the Run, it will notice the Tryjobs launched by LUCI CV and reuse those Tryjobs (if I code the launching Tryjob functionality correctly that tryjobs are launched with correct tags :P)",
+      "parentUuid": "30a94257_2b4dcf40",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "13a3eb2ac33fadc6ccc376e6f6d2fa326bea8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
