@@ -68,7 +68,7 @@ export class WeetbixClustersBadgeElement extends MiloBaseElement {
     return html`
       <div
         class="badge"
-        @mouseover=${(e: MouseEvent) => {
+        @mouseover=${() => {
           const tooltip = document.createElement('div');
           render(this.renderTooltip(), tooltip);
 
@@ -76,7 +76,7 @@ export class WeetbixClustersBadgeElement extends MiloBaseElement {
             new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
               detail: {
                 tooltip,
-                targetRect: (e.target as HTMLElement).getBoundingClientRect(),
+                targetRect: this.getBoundingClientRect(),
                 gapSize: 2,
               },
             })
@@ -86,7 +86,15 @@ export class WeetbixClustersBadgeElement extends MiloBaseElement {
           window.dispatchEvent(new CustomEvent<HideTooltipEventDetail>('hide-tooltip', { detail: { delay: 50 } }));
         }}
       >
-        ${this.uniqueBugs.map((b) => b.linkText).join(', ')}
+        ${this.uniqueBugs.map(
+          (b, i) =>
+            html` ${i !== 0 ? ',' : ' '}<a
+                href=${b.url}
+                target="_blank"
+                @click=${(e: Event) => e.stopImmediatePropagation()}
+                >${b.linkText}</a
+              >`
+        )}
       </div>
     `;
   }
@@ -103,6 +111,10 @@ export class WeetbixClustersBadgeElement extends MiloBaseElement {
         overflow: hidden;
         text-overflow: ellipsis;
         vertical-align: sub;
+      }
+
+      .badge > a {
+        color: white;
       }
     `,
   ];
