@@ -345,6 +345,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62637199_98b05f6d",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T23:05:51Z",
+      "side": 1,
+      "message": "QuotaPolicy{} itself doesn\u0027t define how the quota balances are maintained. L186 defines `user_quotas` as repeated QuotaPolicy, and claims that it\u0027s applied to each user separately.\n\nFor example, it\u0027s possible that shared_quotas could be declared additionally in ConfigGroup, and the QuotaPolicy(s) would be interpreted differently. I guess this is what Robbie meant?\n\ne.g.,\n```\nmessage ConfigGroup {\n  // Per-User quota policies.\n  // \n  // At the time of a Run creation, CV will look for a quota policy\n  // for the user in the following sequence.\n  // ...\n  repeated QuotaPolicy user_quotas \u003d 123;\n  // Group quota policies.\n  // \n  // Group quota policies are quotas that can be shared among all the principals.\n  // For example, this could be used to manage the overall quota across\n  // a group of users. ....\n  repeated QuotaPolicy group_quotas \u003d 456;\n}\n```",
+      "parentUuid": "44752a8f_bd827cac",
+      "range": {
+        "startLine": 793,
+        "startChar": 46,
+        "endLine": 793,
+        "endChar": 59
+      },
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa26ab5f_aad908cf",
         "filename": "cv/api/config/v2/config.proto",
         "patchSetId": 1
