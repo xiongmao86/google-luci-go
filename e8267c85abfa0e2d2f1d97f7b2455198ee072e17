@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ef9cb1_8bead5b7",
+        "filename": "milo/frontend/resultui/src/components/associated_bugs_badge.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-07T03:52:05Z",
+      "side": 1,
+      "message": "I\u0027m ok with this, but worth noting that after this there is no way to get to the popup on a touch device.",
+      "revId": "e8267c85abfa0e2d2f1d97f7b2455198ee072e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
