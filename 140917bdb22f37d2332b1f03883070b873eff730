@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1eeaee6_8080f434",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-07T22:33:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c229b20_98457134",
+      "range": {
+        "startLine": 68,
+        "startChar": 21,
+        "endLine": 68,
+        "endChar": 74
+      },
+      "revId": "140917bdb22f37d2332b1f03883070b873eff730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41afbcc0_1d84b91e",
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0bc9181a_7a30bdd2",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-07T22:33:41Z",
+      "side": 1,
+      "message": "not necessarily. I think the point is more for task are submitted transactionally along with saving Tryjob entities. The Run entity is not involved at all.",
+      "parentUuid": "41afbcc0_1d84b91e",
+      "revId": "140917bdb22f37d2332b1f03883070b873eff730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d96ec86_3ce9561b",
         "filename": "cv/internal/tryjob/util.go",
         "patchSetId": 3
@@ -71,6 +113,24 @@
       "writtenOn": "2022-07-07T22:07:38Z",
       "side": 1,
       "message": "Nit: SaveTryjobs is a fairly long function, is there any part that could be extracted to a helper function (or potentially any comments that could be added to explain differenet parts?)",
+      "revId": "140917bdb22f37d2332b1f03883070b873eff730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6755b350_9d8a5891",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-07T22:33:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d96ec86_3ce9561b",
       "revId": "140917bdb22f37d2332b1f03883070b873eff730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
