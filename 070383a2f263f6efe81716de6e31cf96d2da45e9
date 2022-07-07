@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17556e5_a4c3e10d",
+        "filename": "common/proto/protowalk/doc.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "413abf73_c114aea4",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1918c443_34d93c5f",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-07T01:03:53Z",
       "side": 1,
       "message": "Consider making it a separate kind or entity or something, since this method operates on a different category of objects and has a lot of restrictions that would be nice to enforce via types somehow. \n\nFor example,\n\n```\nfunc init() {\n  protowalk.RegisterProcessor(\u0026DeprecatedProcessor{}, func(field ...) ProcessAttr {\n     ...\n  })\n}\n```\n\nThis makes it clear it is \"a class method\" and there\u0027s no \"this\" which can incorrectly be referenced in the implementation (in exchange for init() shit).\n\nI\u0027m not insisting, asking to consider.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 62
+      },
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b294867d_23e30569",
+        "filename": "common/proto/protowalk/field_processor.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1918c443_34d93c5f",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab3bc64_6f6a61b7",
+        "filename": "common/proto/protowalk/field_processor.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0449aebd_9b814986",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7150521_28f119d6",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-06-07T01:03:53Z",
       "side": 1,
       "message": "considering all request handlers will be calling this, possibly multiple times, it may make sense to optimize this a little bit:\n\n1. Calculate the key outside of any locks.\n2. Use RWLock to avoid blocking on a single global section.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 43
+      },
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b8acb32_36d64213",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right; At first I thought it would be fast enough that the calculation wouldn\u0027t matter... but I neglected to factor in that making this a mutex will serialize things unnecessarily (even if lookup is very fast) 😐. Done.",
+      "parentUuid": "a7150521_28f119d6",
       "range": {
         "startLine": 154,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4129c81f_1711d0bd",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95b1e05b_fb155be0",
+      "range": {
+        "startLine": 177,
+        "startChar": 62,
+        "endLine": 177,
+        "endChar": 65
+      },
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a43a16c8_316a2c45",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8ed9fb_3b135c48",
+        "filename": "common/proto/protowalk/processor_deprecated.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a43a16c8_316a2c45",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b2696ed_7dd92cae",
@@ -169,6 +313,24 @@
       "writtenOn": "2022-06-07T01:03:53Z",
       "side": 1,
       "message": "nit: early exit if num\u003d\u003d0 to avoid allocating empty slice",
+      "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "121ff52b_1a7d961f",
+        "filename": "common/proto/protowalk/result.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b2696ed_7dd92cae",
       "revId": "070383a2f263f6efe81716de6e31cf96d2da45e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

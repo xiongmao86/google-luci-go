@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80dc3992_829f1f72",
+        "filename": "common/proto/protowalk/attributes.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "Yes, though this is incidental; I\u0027ll separate them to make it cleaner (saving a bit doesn\u0027t do much).",
+      "parentUuid": "f0d7fee3_91fdda43",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f3e5842_e8501c95",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-04T01:22:31Z",
       "side": 1,
       "message": "I think \"set\" is a slightly better name than \"update (or \"setOrMatch\" to be more clear). \n\nAnd the docstring could be something like\n\"\n// set will set `a` with other, if `a` is empty and other has a non-empty value.\n//\n// Returns true if `a` is set to other, or `a` and `other` match.\n//\n// Panics ...\n\"",
+      "range": {
+        "startLine": 77,
+        "startChar": 22,
+        "endLine": 77,
+        "endChar": 28
+      },
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5fef8e8_659dba63",
+        "filename": "common/proto/protowalk/attributes.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f3e5842_e8501c95",
       "range": {
         "startLine": 77,
         "startChar": 22,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e4330b_eca61372",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b6c5f97_f9c70cb3",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e990c6fd_ea0c044f",
@@ -100,6 +172,24 @@
       "writtenOn": "2022-06-04T01:22:31Z",
       "side": 1,
       "message": "nit: separate import group?",
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "845f8d1a_a62f122f",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e990c6fd_ea0c044f",
       "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fcac09e_058ef41a",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "653ccec9_ecfea1e5",
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2eac978e_433d83cd",
@@ -138,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ad2a19_62854a31",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "because refactoring made this code more obvious and I didn\u0027t even realize 😄",
+      "parentUuid": "2eac978e_433d83cd",
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad9bb674_05c99290",
@@ -151,6 +277,30 @@
       "writtenOn": "2022-06-04T01:22:31Z",
       "side": 1,
       "message": "But why do we need to cap the path?",
+      "range": {
+        "startLine": 182,
+        "startChar": 45,
+        "endLine": 182,
+        "endChar": 47
+      },
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d0141a_7d82a99d",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-07T06:16:51Z",
+      "side": 1,
+      "message": "It\u0027s not a cap, it\u0027s just pre-allocating 32 items; If the path is \u003c\u003d32 then this will never reallocate on append. If it exceeds 32, it will reallocate.",
+      "parentUuid": "ad9bb674_05c99290",
       "range": {
         "startLine": 182,
         "startChar": 45,
