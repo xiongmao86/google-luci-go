@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac76639_bde7c2df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-07-07T01:50:01Z",
+      "side": 1,
+      "message": "It was reverted so I could get a fix to prod without getting this change out.\nNow the prod has been fixed. Reland this CL. PTAL.",
+      "revId": "32b319d69118b0d58d6a3f3c8079779b1c48d933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
