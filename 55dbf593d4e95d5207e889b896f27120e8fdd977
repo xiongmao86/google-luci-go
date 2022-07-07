@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea88754_5863bd77",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T21:01:24Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 31
+      },
+      "revId": "55dbf593d4e95d5207e889b896f27120e8fdd977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd31f7a_0258e297",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T21:01:24Z",
+      "side": 1,
+      "message": "this can be default.",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "55dbf593d4e95d5207e889b896f27120e8fdd977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
