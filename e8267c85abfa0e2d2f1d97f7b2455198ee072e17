@@ -16,6 +16,42 @@
       "message": "I\u0027m ok with this, but worth noting that after this there is no way to get to the popup on a touch device.",
       "revId": "e8267c85abfa0e2d2f1d97f7b2455198ee072e17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67789635_d6b2beb2",
+        "filename": "milo/frontend/resultui/src/components/associated_bugs_badge.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-07-07T05:50:03Z",
+      "side": 1,
+      "message": "I think this is Ok. Milo doesn\u0027t work well for mobile users anyway.",
+      "parentUuid": "01ef9cb1_8bead5b7",
+      "revId": "e8267c85abfa0e2d2f1d97f7b2455198ee072e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4e2ca6_cfa2ac94",
+        "filename": "milo/frontend/resultui/src/components/associated_bugs_badge.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-07-07T05:50:03Z",
+      "side": 1,
+      "message": "I think the main problem with the current implementation is that\nthe badge will disappear when the user clicks on it. Because the parent entry is expanded and the badge is split into multiple result entries.\nConverted this back to a link and added a handler to prevent the parent test variant entry from expanding, so the badge won\u0027t disappear at least.",
+      "parentUuid": "01ef9cb1_8bead5b7",
+      "revId": "e8267c85abfa0e2d2f1d97f7b2455198ee072e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
