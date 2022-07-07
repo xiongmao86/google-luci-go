@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6d797f_644497a6",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T20:38:05Z",
+      "side": 1,
+      "message": "It may look cleaner to catch !rs.UseCVTryjobExeutor.\n\n```\nswitch result, err :\u003d ...; {\n    case err !\u003d nil:\n        return ...\n    case !rs.UseTryjobExector:\n        // let CQD handle it.\n    case !result.OK():\n        ..\n        scheduleTriggersCancellation(...)\n        rs.LogInfof(...)\n        return \u0026Result{State: rs}, nil\n    default:\n        enqueueRequirementChangedTask(...)\n}\n```",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 0
+      },
+      "revId": "4a07b47ac2b6f052c1482aa69504f9d13835d464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be6f7cf_7c332bae",
+        "filename": "cv/internal/run/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-07T20:38:05Z",
+      "side": 1,
+      "message": "nit; to turn",
+      "range": {
+        "startLine": 131,
+        "startChar": 47,
+        "endLine": 131,
+        "endChar": 52
+      },
+      "revId": "4a07b47ac2b6f052c1482aa69504f9d13835d464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
