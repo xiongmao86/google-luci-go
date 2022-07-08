@@ -16,6 +16,24 @@
       "message": "revert I think?",
       "revId": "a65a4cf05d43723a9f298091cfba90ac3d6a3289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "901327c2_4f811956",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-08T03:02:10Z",
+      "side": 1,
+      "message": "updated to 16. The original was stale already.\n\nPersonally, I don\u0027t find the value of manually tracking the next field number. Whether we manually note down this number or not, the reviewer has to scan all the existing field numbers and check if the number is correct or not, because we(reviewer) cannot trust this manually updated field number.",
+      "parentUuid": "282a4599_ac879a96",
+      "revId": "a65a4cf05d43723a9f298091cfba90ac3d6a3289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

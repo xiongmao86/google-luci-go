@@ -440,6 +440,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb24e6f0_21c09dac",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-08T03:02:10Z",
+      "side": 1,
+      "message": "RunLimits{} is a message. If the intent was to set unlimited in all kinds of run_limits, then QuotaPolicy.run_limits can be set with nil.\n\nThat said, I see your point of type clarity to prevent accidentally granted unlimited quotas by arithmetic operations.\n\nHow about these?\n\n1) If QuotaPolicy.run_limits \u003d\u003d nil, unlimited quotas in run_limits.*\n2) Type QuotaPolicy.run_limits.$field as Limit{}\n```\nmessage Unlimited {}\n\noneof Limit {\n    int64 value;\n    Unlimited unlimited;\n}\n```\n3) Type QuotaPolicy.$field as google.protobuf.WellKnownTypes.Int64Value{}\nQuotaPolicy.$field \u003d\u003d nil, unlimited.\n\n\nMy choices would be (1) and (2)? WDYT?",
+      "parentUuid": "50dda41f_3022878d",
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f438bc9f_af70d38e",
         "filename": "cv/api/config/v2/config.proto",
         "patchSetId": 1
