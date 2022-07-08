@@ -1,0 +1,6 @@
+{
+	"job_ref": {
+		"project": "infra",
+		"job": "publish_tarball"
+	}
+}
