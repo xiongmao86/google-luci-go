@@ -518,6 +518,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f25698c_7bf38149",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-08T21:37:13Z",
+      "side": 1,
+      "message": "\u003e\u003e How does  google.protobuf.Int64Value  solve the \"accidentally granted unlimited quotas\" problem?\n\nI forgot to add \"a quota value must be \u003e 0\" in the in-line comment. 0 no longer means unlimited quota. I don\u0027t think nil can be made accidentally by arithmetic operations. That said, I realized that it can still happen by unexpected message reset or unintended initialization.\n\nDisallowing nil in all QuotaPolicy.$field sounds good to me. I will change it to the message Limit{}, as you suggested.",
+      "parentUuid": "dee234b1_0adf26eb",
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f438bc9f_af70d38e",
         "filename": "cv/api/config/v2/config.proto",
         "patchSetId": 1
