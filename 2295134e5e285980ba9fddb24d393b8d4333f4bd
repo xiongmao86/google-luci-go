@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9eac733_4ff29569",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-08T23:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11e43726_862d79d6",
+      "revId": "2295134e5e285980ba9fddb24d393b8d4333f4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbff7d0a_6e188bb2",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-07-08T23:23:11Z",
       "side": 1,
       "message": "Indentation is off.",
+      "revId": "2295134e5e285980ba9fddb24d393b8d4333f4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "219a271f_0f2922bc",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-08T23:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbff7d0a_6e188bb2",
       "revId": "2295134e5e285980ba9fddb24d393b8d4333f4bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
