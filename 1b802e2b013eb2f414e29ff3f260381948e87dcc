@@ -16,6 +16,24 @@
       "message": "I believe we agreed that this is YAGNI?",
       "revId": "1b802e2b013eb2f414e29ff3f260381948e87dcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af582c9_b5193f87",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-08T22:27:03Z",
+      "side": 1,
+      "message": "I thought we agreed that max_active_runs alone will probably be enough to cover the targeted cases, mentioned in the browser infra\u0027s doc, but let\u0027s add this count-based policy as planned and then a time-based policy later if it turns out that max_active_runs alone is not enough, and max_active_tryjobs could cover all the cases we care about.\n\nI\u0027d still like to add a quota policy for tryjobs, so that we can collect data and justify later if we need the policy or not. I expect that the implementation for max_active_tryjobs would be simple enough.",
+      "parentUuid": "1eae9a80_b98f24a8",
+      "revId": "1b802e2b013eb2f414e29ff3f260381948e87dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
