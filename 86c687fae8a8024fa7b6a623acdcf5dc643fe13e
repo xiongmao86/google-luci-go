@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c73245d6_3453471e",
+        "filename": "buildbucket/proto/step.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-08T23:02:16Z",
+      "side": 1,
+      "message": "Removing this in this CL, will add in CL that implements this.",
+      "parentUuid": "0d2f7514_072f8261",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db7fe3d2_8f584858",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-07T00:09:40Z",
       "side": 1,
       "message": "move to next line. more than 80 characters.",
+      "range": {
+        "startLine": 257,
+        "startChar": 79,
+        "endLine": 257,
+        "endChar": 83
+      },
+      "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c7aa17_ee15f388",
+        "filename": "luciexe/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-08T23:02:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db7fe3d2_8f584858",
       "range": {
         "startLine": 257,
         "startChar": 79,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb069b49_d2eb8064",
+        "filename": "luciexe/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-08T23:02:16Z",
+      "side": 1,
+      "message": "So to recap:\n  * in kitchen mode, the recipe engine passed-through stdout/stderr of annotator processes. The @@@ annotations from the CrOS scripts would directly update the global state of the build, even though the recipe itself could also modify the global state of the build.\n  * we added support in recipes so that in luciexe/bbagent mode, when a step indicates that it has subannotations, we wrap it with an `annotee` binary. This binary implements the luciexe protocol, and emits the scripts\u0027 steps/output/etc. as children of the parent step. The recipe can also copy the \u0027sub build\u0027s outputs (properties and such) to the top level build _when the build completes_\n\nHowever, previously unknown to us, CrOS builders have a cyclical dependency between the parent and child builds; the parent expects to view the child build\u0027s output properties _as the build runs_ (or vice versa... I forget exactly which). So, copying the properties when the sub-build completes is insufficient, and so we need a way to \"un-namespace\" sub-builds of this nature.",
+      "parentUuid": "51724f49_a03a75ed",
+      "range": {
+        "startLine": 296,
+        "startChar": 57,
+        "endLine": 297,
+        "endChar": 64
+      },
+      "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "399d23dd_707eba14",
@@ -83,6 +155,24 @@
       "writtenOn": "2022-06-07T00:09:40Z",
       "side": 1,
       "message": "I assume the support for copying over output to global namespace will be added later?",
+      "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abfb6044_475a5afa",
+        "filename": "luciexe/host/buildmerge/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-08T23:02:16Z",
+      "side": 1,
+      "message": "Yes, this is just moving the message; In fact I\u0027ll remove the copy option from this CL too.",
+      "parentUuid": "399d23dd_707eba14",
       "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b35c241_8284ab14",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-08T23:02:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3a64653_80d2253d",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 76
+      },
+      "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "839ed609_8c2b9ed7",
@@ -123,6 +237,24 @@
       "writtenOn": "2022-06-07T00:09:40Z",
       "side": 1,
       "message": "I don\u0027t recall this is ever used. Maybe we can switch to MergeBuild directly?",
+      "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3b8be7_2e716f14",
+        "filename": "luciexe/invoke/options.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-08T23:02:16Z",
+      "side": 1,
+      "message": "Maybe; I\u0027d rather be safe than sorry. I need to do this in phases anyway.",
+      "parentUuid": "839ed609_8c2b9ed7",
       "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
