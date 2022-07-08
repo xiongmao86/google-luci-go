@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "308e6f35_45fe4a8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-08T23:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e4beb11_aa16cd88",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "b09e03bad14fa5065025091ad2143aa39f97cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0c2887be_e0cb671d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf07c207_89ba4306",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-08T23:48:34Z",
+      "side": 1,
+      "message": "yep. Because LUCI CV needs to retry failed tryjobs, So attempt here means an attempt to trigger a tryjob for a given tryjob definition (a.k.a builder).",
+      "parentUuid": "c63189ef_7352cd91",
+      "range": {
+        "startLine": 316,
+        "startChar": 22,
+        "endLine": 316,
+        "endChar": 29
+      },
+      "revId": "b09e03bad14fa5065025091ad2143aa39f97cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45cc9a76_41b8e2b9",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-07-08T17:57:36Z",
       "side": 1,
       "message": "IMO ideally these Convey test case strings should also tell you what is expected to happen in different conditions, e.g. \"new tryjobs aren\u0027t triggered when tryjobs can be reused\", \"new tryjobs are triggered when there are none to reuse\", \"an error is returned on tryjob launch failure\", or something.",
+      "range": {
+        "startLine": 391,
+        "startChar": 11,
+        "endLine": 391,
+        "endChar": 17
+      },
+      "revId": "b09e03bad14fa5065025091ad2143aa39f97cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5242ff01_3a7e1ac6",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-08T23:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45cc9a76_41b8e2b9",
       "range": {
         "startLine": 391,
         "startChar": 11,
