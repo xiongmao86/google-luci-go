@@ -29,10 +29,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/trace"
+	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/server/redisconn"
 	"go.chromium.org/luci/server/span"
-
-	"go.chromium.org/luci/resultdb/internal/spanutil"
 )
 
 // MaxNodes is the maximum number of invocation nodes that ResultDB
@@ -78,10 +77,22 @@ var TooManyTag = errors.BoolTag{
 }
 
 // Reachable returns all invocations reachable from roots along the inclusion
-// edges.
+// edges.  Will return an error if there are more than MaxNodes invocations.
 // May return an appstatus-annotated error.
 func Reachable(ctx context.Context, roots IDSet) (IDSet, error) {
 	return reachable(ctx, roots, true)
+}
+
+// BatchedReachable calls the processor for batches of all invocations reachable
+// from roots along the inclusion edges.  Using this function avoids the MaxNodes
+// limitation.
+// May return an appstatus-annotated error.
+func BatchedReachable(ctx context.Context, roots IDSet, processor func(context.Context, IDSet) error) error {
+	invIDs, err := reachable(ctx, roots, true)
+	if err != nil {
+		return err
+	}
+	return processor(ctx, invIDs)
 }
 
 // ReachableSkipRootCache is similar to Reachable, but it ignores cache
