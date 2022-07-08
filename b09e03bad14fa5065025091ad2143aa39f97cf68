@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4beb11_aa16cd88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-08T17:57:36Z",
+      "side": 1,
+      "message": "(and change it to return state)",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "b09e03bad14fa5065025091ad2143aa39f97cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0c2887be_e0cb671d",
@@ -14,6 +37,69 @@
       "writtenOn": "2022-07-08T16:50:52Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "b09e03bad14fa5065025091ad2143aa39f97cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39967a9_902f7d28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-08T17:57:36Z",
+      "side": 1,
+      "message": "LGTM; with suggestion (ideally be more verbose in test comments and strings) and question",
+      "revId": "b09e03bad14fa5065025091ad2143aa39f97cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63189ef_7352cd91",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-08T17:57:36Z",
+      "side": 1,
+      "message": "Does attempt mean an attempt at triggering tryjobs? It\u0027s not the same as run, right?",
+      "range": {
+        "startLine": 316,
+        "startChar": 22,
+        "endLine": 316,
+        "endChar": 29
+      },
+      "revId": "b09e03bad14fa5065025091ad2143aa39f97cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45cc9a76_41b8e2b9",
+        "filename": "cv/internal/tryjob/execute/execute_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-08T17:57:36Z",
+      "side": 1,
+      "message": "IMO ideally these Convey test case strings should also tell you what is expected to happen in different conditions, e.g. \"new tryjobs aren\u0027t triggered when tryjobs can be reused\", \"new tryjobs are triggered when there are none to reuse\", \"an error is returned on tryjob launch failure\", or something.",
+      "range": {
+        "startLine": 391,
+        "startChar": 11,
+        "endLine": 391,
+        "endChar": 17
+      },
       "revId": "b09e03bad14fa5065025091ad2143aa39f97cf68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
