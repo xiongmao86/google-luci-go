@@ -34,6 +34,24 @@
       "parentUuid": "1eae9a80_b98f24a8",
       "revId": "1b802e2b013eb2f414e29ff3f260381948e87dcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "025b481b_ce35ce60",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-08T23:23:11Z",
+      "side": 1,
+      "message": "SGTM. My feeling is that `max_active_tryjobs` won\u0027t provide too much value other than covering the edge cases discussed in go/cv-user-quota#bookmark\u003did.4c2achhoyan0 .  But it would provide much more value if it can cover the child Tryjobs launched by orchestrator Tryjob which is a great selling point to CrOS. But I\u0027d expect the effort is non-trivial for supporting orchestrator pattern.",
+      "parentUuid": "0af582c9_b5193f87",
+      "revId": "1b802e2b013eb2f414e29ff3f260381948e87dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
