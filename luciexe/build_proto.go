@@ -40,12 +40,16 @@ const (
 	BuildProtoStreamSuffix = "build.proto"
 )
 
-// IsMergeStep returns true iff the given step is identified as a 'merge step'.
+// GetMergeBuildStream returns the relative logdog stream to do build merging
+// from, if set, otherwise "".
 //
 // See "Recursive Invocation" in the doc for this package.
-func IsMergeStep(s *bbpb.Step) bool {
-	if len(s.GetLogs()) >= 1 && s.Logs[0].Name == BuildProtoLogName {
-		return true
+func GetMergeBuildStream(s *bbpb.Step) string {
+	if lds := s.GetMergeBuild().GetFromLogdogStream(); lds != "" {
+		return lds
 	}
-	return false
+	if len(s.GetLogs()) >= 1 && s.Logs[0].Name == BuildProtoLogName {
+		return s.Logs[0].Url
+	}
+	return ""
 }
