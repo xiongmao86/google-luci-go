@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f6765f_2876b660",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-08T16:26:11Z",
+      "side": 1,
+      "message": "Ack, thanks",
+      "parentUuid": "0bc9181a_7a30bdd2",
+      "revId": "140917bdb22f37d2332b1f03883070b873eff730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d96ec86_3ce9561b",
