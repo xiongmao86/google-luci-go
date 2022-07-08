@@ -16,6 +16,23 @@
       "message": "Quinten does this change lgtu?",
       "revId": "1b59e25a9513c1996a76b1d59869d06987497863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e17dc23_5b3ea9f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-08T21:07:01Z",
+      "side": 1,
+      "message": "LGTM, thanks for explanation in the CL description.",
+      "revId": "1b59e25a9513c1996a76b1d59869d06987497863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
