@@ -500,6 +500,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dee234b1_0adf26eb",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-08T21:26:42Z",
+      "side": 1,
+      "message": "How does `google.protobuf.Int64Value` solve the \"accidentally granted unlimited quotas\" problem? I\u0027d imagine in lucicfg, we will still operates on the primitive type (int) rather than the wrapper proto message since it will add unnecessary complexity. Therefore, the config would still be accidently set to zero.\n\nI agree that type clarity is a valid concern. I purpose go with (2) with slight modification\n\n```\nLimit max_active  \u003d 1\n\nmessage Limit {\n  oneof limit {\n    // must be must be positive value.\n    // We could allow 0 in the future if needed if our customer really want allow no run feature (which imo should use ACL instead).\n    int64 value \u003d 1; \n    bool unlimited \u003d 2;\n  }\n}\n```\n\nWe could make lucicfg always populate max_active and enforce it in the config validation logic (for CV, the validation will be run twice, once when luci config ingest the new config and once when CV ingest the new config from LUCI Config). Therefore, in the code, the logic could be as simple as\n\n```\nif maxActiveRuns :\u003d runLimit.GetMaxActive(); !maxActiveRuns.GetUnlimited() {\n  limit :\u003d maxActiveRuns.GetValue()\n  // enforce\n}\n```",
+      "parentUuid": "12f2a7b1_b3c71f25",
+      "revId": "aa30154e63d497678e9c5b51880ca52b53a8fd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f438bc9f_af70d38e",
         "filename": "cv/api/config/v2/config.proto",
         "patchSetId": 1

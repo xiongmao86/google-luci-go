@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eae9a80_b98f24a8",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-08T21:26:42Z",
+      "side": 1,
+      "message": "I believe we agreed that this is YAGNI?",
+      "revId": "1b802e2b013eb2f414e29ff3f260381948e87dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
