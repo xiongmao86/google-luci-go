@@ -56,6 +56,30 @@
       },
       "revId": "e3c7c319be60efc275879c4b6fbb11ddf136d0a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1998f1d8_9dabc385",
+        "filename": "cv/internal/rpc/v0/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-10T16:45:17Z",
+      "side": 1,
+      "message": "oops.. it used to load Tryjobs from datastore and later on I figured it\u0027s not needed.",
+      "parentUuid": "b9d07787_0bfe5bed",
+      "range": {
+        "startLine": 111,
+        "startChar": 75,
+        "endLine": 111,
+        "endChar": 80
+      },
+      "revId": "e3c7c319be60efc275879c4b6fbb11ddf136d0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
