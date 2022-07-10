@@ -18,6 +18,9 @@ import (
 	"sort"
 )
 
+// TryjobKind is the Datastore entity kind for Tryjob.
+const TryjobKind = "Tryjob"
+
 // TryjobID is a unique ID of a Tryjob used internally in CV.
 //
 // This ID is not a Buildbucket Build ID.

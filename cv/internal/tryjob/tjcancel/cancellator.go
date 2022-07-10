@@ -79,7 +79,7 @@ func (c *Cancellator) handleTask(ctx context.Context, task *tryjob.CancelStaleTr
 	}
 	atOrAfter := tryjob.MakeCLPatchset(common.CLID(task.GetClid()), task.GetPreviousMinEquivPatchset())
 	before := tryjob.MakeCLPatchset(common.CLID(task.GetClid()), task.GetCurrentMinEquivPatchset())
-	q := datastore.NewQuery(tryjob.TryjobKind).Gte("CLPatchsets", atOrAfter).Lt("CLPatchsets", before)
+	q := datastore.NewQuery(common.TryjobKind).Gte("CLPatchsets", atOrAfter).Lt("CLPatchsets", before)
 
 	toCancel := make([]*tryjob.Tryjob, 0)
 	// The task should be safe to re-run even if it makes partial progress.

@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/tryjob"
 )
 
@@ -73,7 +74,7 @@ func (w *worker) findReuseInCV(ctx context.Context, definitions []*tryjob.Defini
 }
 
 func (w *worker) queryForCandidates(ctx context.Context, definitions []*tryjob.Definition) (map[*tryjob.Definition]*tryjob.Tryjob, error) {
-	q := datastore.NewQuery(tryjob.TryjobKind).Eq("ReuseKey", w.reuseKey)
+	q := datastore.NewQuery(common.TryjobKind).Eq("ReuseKey", w.reuseKey)
 	luciProject := w.run.ID.LUCIProject()
 	mode := w.run.Mode
 	candidates := make(map[*tryjob.Definition]*tryjob.Tryjob)

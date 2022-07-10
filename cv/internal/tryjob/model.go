@@ -27,8 +27,7 @@ import (
 )
 
 const (
-	// TryjobKind is the Datastore entity kind for Tryjob.
-	TryjobKind = "Tryjob"
+	ExecutionLogKind = "TryjobExecutionLog"
 )
 
 // Tryjob is an entity tracking CV Tryjobs.
@@ -123,6 +122,23 @@ type Tryjob struct {
 
 	// UntriggeredReason is the reason why LUCI CV doesn't trigger the Tryjob.
 	UntriggeredReason string
+}
+
+// ExecutionLog is an immutable record for changes to Tryjob execution state.
+type ExecutionLog struct {
+	_kind string `gae:"$kind,TryjobExecutionLog"`
+
+	// ID is the value TryjobExecutionState.EVersion which was saved
+	// transactionally with the creation of the ExecutionLog entity.
+	//
+	// Thus, ordering by ID (default Datastore ordering) will automatically
+	// provide semantically chronological order.
+	ID  int64          `gae:"$id"`
+	Run *datastore.Key `gae:"$parent"`
+	// Entries record what happened to the Run.
+	//
+	// Ordered from logically oldest to newest.
+	Entries *ExecutionLogEntries
 }
 
 // tryjobMap is intended to quickly determine if a given ExternalID is
