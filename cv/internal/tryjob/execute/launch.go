@@ -23,6 +23,7 @@ import (
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
@@ -90,6 +91,7 @@ func (w *worker) launchTryjobs(ctx context.Context, tryjobs []*tryjob.Tryjob) ([
 		logging.Warningf(ctx, sb.String())
 	})
 
+	var tryjobsLaunchFailedLogEntries []*tryjob.ExecutionLogEntry_TryjobLaunchFailed
 	for _, tj := range tryjobs {
 		if err, ok := launchFailures[tj]; ok {
 			tj.Status = tryjob.Status_UNTRIGGERED
@@ -104,28 +106,70 @@ func (w *worker) launchTryjobs(ctx context.Context, tryjobs []*tryjob.Tryjob) ([
 					tj.UntriggeredReason += ". message: " + msg
 				}
 			}
+			tryjobsLaunchFailedLogEntries = append(tryjobsLaunchFailedLogEntries, &tryjob.ExecutionLogEntry_TryjobLaunchFailed{
+				Definition: tj.Definition,
+				Reason:     tj.UntriggeredReason,
+			})
 		}
 		tj.EVersion += 1
 		tj.EntityUpdateTime = datastore.RoundTime(clock.Now(ctx).UTC())
+	}
+	if len(tryjobsLaunchFailedLogEntries) > 0 {
+		w.logEntries = append(w.logEntries, &tryjob.ExecutionLogEntry{
+			Time: timestamppb.New(clock.Now(ctx).UTC()),
+			Kind: &tryjob.ExecutionLogEntry_TryjobsLaunchFailed_{
+				TryjobsLaunchFailed: &tryjob.ExecutionLogEntry_TryjobsLaunchFailed{
+					Tryjobs: tryjobsLaunchFailedLogEntries,
+				},
+			},
+		})
 	}
 	return w.saveLaunchedTryjobs(ctx, tryjobs)
 }
 
 func (w *worker) tryLaunchTryjobsOnce(ctx context.Context, tryjobs []*tryjob.Tryjob) (failures map[*tryjob.Tryjob]error, hasFatal bool) {
+	var tryjobsLaunchedLogEntries []*tryjob.ExecutionLogEntry_TryjobLaunched
 	err := w.backend.Launch(ctx, tryjobs, w.run, w.cls)
-	if err == nil {
-		return nil, false
-	}
-	for i, err := range err.(errors.MultiError) {
-		if err != nil {
-			if failures == nil {
-				failures = make(map[*tryjob.Tryjob]error, 1)
-			}
-			failures[tryjobs[i]] = err
-			if !canRetryBackendError(err) {
-				hasFatal = true
+	switch merrs, ok := err.(errors.MultiError); {
+	case err == nil:
+		for _, tj := range tryjobs {
+			tryjobsLaunchedLogEntries = append(tryjobsLaunchedLogEntries, &tryjob.ExecutionLogEntry_TryjobLaunched{
+				Definition: tj.Definition,
+				TryjobId:   int64(tj.ID),
+				ExternalId: string(tj.ExternalID),
+			})
+		}
+	case !ok:
+		panic(fmt.Errorf("impossible; backend.Launch must return multi errors, got %s", err))
+	default:
+		for i, err := range merrs {
+			if err != nil {
+				if failures == nil {
+					failures = make(map[*tryjob.Tryjob]error, 1)
+				}
+				failures[tryjobs[i]] = err
+				if !canRetryBackendError(err) {
+					hasFatal = true
+				}
+			} else {
+				tryjobsLaunchedLogEntries = append(tryjobsLaunchedLogEntries, &tryjob.ExecutionLogEntry_TryjobLaunched{
+					Definition: tryjobs[i].Definition,
+					TryjobId:   int64(tryjobs[i].ID),
+					ExternalId: string(tryjobs[i].ExternalID),
+				})
 			}
 		}
+	}
+
+	if len(tryjobsLaunchedLogEntries) > 0 {
+		w.logEntries = append(w.logEntries, &tryjob.ExecutionLogEntry{
+			Time: timestamppb.New(clock.Now(ctx).UTC()),
+			Kind: &tryjob.ExecutionLogEntry_TryjobsLaunched_{
+				TryjobsLaunched: &tryjob.ExecutionLogEntry_TryjobsLaunched{
+					Tryjobs: tryjobsLaunchedLogEntries,
+				},
+			},
+		})
 	}
 	return failures, hasFatal
 }
