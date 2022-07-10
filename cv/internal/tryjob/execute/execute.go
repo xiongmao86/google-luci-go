@@ -41,6 +41,8 @@ type Executor struct {
 	RM rm
 	// ShouldStop is returns whether executor should stop the execution.
 	ShouldStop func() bool
+	// logEntries records what has happened during the execution.
+	logEntries []*tryjob.ExecutionLogEntry
 }
 
 // TryjobBackend encapsulates the interactions with a Tryjob backend.
@@ -87,7 +89,7 @@ func (e *Executor) Do(ctx context.Context, r *run.Run, payload *tryjob.ExecuteTr
 	var innerErr error
 	err = datastore.RunInTransaction(ctx, func(ctx context.Context) (err error) {
 		defer func() { innerErr = err }()
-		return tryjob.SaveExecutionState(ctx, r.ID, execState, stateVer)
+		return tryjob.SaveExecutionState(ctx, r.ID, execState, stateVer, e.logEntries)
 	}, nil)
 
 	switch {
@@ -97,6 +99,22 @@ func (e *Executor) Do(ctx context.Context, r *run.Run, payload *tryjob.ExecuteTr
 		return errors.Annotate(err, "failed to commit transaction").Tag(transient.Tag).Err()
 	default:
 		return nil
+	}
+}
+
+// Log adds a new execution log entry.
+func (e *Executor) Log(entry *tryjob.ExecutionLogEntry) {
+	if entry.GetTime() == nil {
+		panic(fmt.Errorf("log entry must provide time; got %s", entry))
+	}
+	// add the entry the end first and then move to the right location to ensure
+	// logEntries are ordered from oldest to newest.
+	e.logEntries = append(e.logEntries, entry)
+	for i := len(e.logEntries) - 1; i > 0; i-- {
+		if e.logEntries[i].GetTime().AsTime().After(e.logEntries[i-1].GetTime().AsTime()) {
+			return // found the right spot.
+		}
+		e.logEntries[i], e.logEntries[i-1] = e.logEntries[i-1], e.logEntries[i]
 	}
 }
 
