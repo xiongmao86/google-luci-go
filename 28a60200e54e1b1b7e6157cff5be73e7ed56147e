@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38f3fa0_a9f59881",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-11T16:08:50Z",
+      "side": 1,
+      "message": "Is this still accurate?\n\nAlso, what is the purpose of returning the execState? I can\u0027t figure it out from this change alone. Is it only to make the execState nil on the caller side if there\u0027s an error?",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 17
+      },
+      "revId": "28a60200e54e1b1b7e6157cff5be73e7ed56147e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
