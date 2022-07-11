@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09605751_bdcb7377",
+        "filename": "client/cmd/cas/casimpl/download.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-11T19:32:28Z",
+      "side": 1,
+      "message": "note that we\u0027ll see this log line a LOT; the tree structure is recursive. I\u0027m also not sure if this function is called in parallel? It would be great if we could log the path context here, I think?\n\nAre we actually seeing the various Infof lines in this file already?",
+      "revId": "ff0044936862598074cbf930bdbe6d709e4a9120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
