@@ -46,6 +46,30 @@
       },
       "revId": "3f887262aff11c4e2d18ce23feb60101f3d1f818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63a4b4d_e1d2cb2f",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-11T16:58:42Z",
+      "side": 1,
+      "message": "This is fine. Another common pattern I\u0027ve been is using is errgroup[1]. e.g.\n\n```\neg, ectx :\u003d errgroup.WithContext(ctx)\neg.Go(func() (err error) {\n  nestingGroups, err \u003d findGroupsWithFieldEq(ectx, \"nested\", groupName)\n  return \n}\neg.Go(func() (err error) {\n  ownedGroups, err \u003d findGroupsWithFieldEq(ectx, \"owners\", groupName)\n  return \n}\nif err :\u003d eg.Wait(); err !\u003d nil {\n  return nil, errors.Annotate(err, \"error fetching referencing groups\").Err()\n}\n```\n\nThe advantage over `FanOutIn` is that error in any goroutine will cancel the other goroutine. This fits perfectly here because if any query fails quickly, you\u0027d want to return immediately rather than wait for the other one. But it\u0027s anyway trivial, I\u0027m fine with the existing code here.\n\n[1]: https://pkg.go.dev/golang.org/x/sync/errgroup",
+      "parentUuid": "b6e388f1_af5756d5",
+      "range": {
+        "startLine": 612,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 2
+      },
+      "revId": "3f887262aff11c4e2d18ce23feb60101f3d1f818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
