@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "59cc3b21b186bb2b5c4d9974c513b763acd3350b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd35c9ac_44aecd1c",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-11T22:51:43Z",
+      "side": 1,
+      "message": "nit; micro optimization\ntryjobsLaunchFailedLogEntries :\u003d make([]*tryjob.Ex..., 0, len(launchFailures))\n\nAlso, This is a local var, and I\u0027d remove \"tryjobs\" from the var name to shorten the name. Likewise, launchFailures at L65 doesn\u0027t have the prefix either.\ne.g., launchFailureLogs",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 81
+      },
+      "revId": "59cc3b21b186bb2b5c4d9974c513b763acd3350b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a058d11_314d1a75",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-11T22:51:43Z",
+      "side": 1,
+      "message": "nit; shorter (and micro-level cheaper)\n\nhasFatal \u003d hasFatal || !canRetryBackendError(err)",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 5
+      },
+      "revId": "59cc3b21b186bb2b5c4d9974c513b763acd3350b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5f8023_4f81628e",
+        "filename": "cv/internal/tryjob/execute/work.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-11T22:51:43Z",
+      "side": 1,
+      "message": "This assumes that w.start() and all the functions called inside w.start() append entries only on success. However, at this level of abstraction, it doesn\u0027t seem clear that logs are for success only.\n\nCould it be done unconditionally? worker may add error logs in the future.\ni.e.,\n```\nret, err :\u003d w.start(...)\nfor _, le :\u003d range w.logEntries {\n    e.log(le)\n}\nif err !\u003d nil {\n    return nil, err\n}\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 1
+      },
+      "revId": "59cc3b21b186bb2b5c4d9974c513b763acd3350b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
