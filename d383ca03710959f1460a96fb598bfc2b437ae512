@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f0a5c4a_cd6fe868",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-11T17:53:31Z",
+      "side": 1,
+      "message": "LGTM, but some nits.",
+      "revId": "d383ca03710959f1460a96fb598bfc2b437ae512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38e39b1_1a777d65",
+        "filename": "cv/internal/tryjob/execute/log.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-11T17:53:31Z",
+      "side": 1,
+      "message": "add the entry *at* the end first",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "d383ca03710959f1460a96fb598bfc2b437ae512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72dd971_5a81477e",
+        "filename": "cv/internal/tryjob/execute/log.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-11T17:53:31Z",
+      "side": 1,
+      "message": "move *it* to the right ...",
+      "range": {
+        "startLine": 28,
+        "startChar": 41,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "d383ca03710959f1460a96fb598bfc2b437ae512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0de8593_7094b1c6",
+        "filename": "cv/internal/tryjob/execute/log.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-11T17:53:31Z",
+      "side": 1,
+      "message": "nit; I\u0027d use !Before() to keep the relative order of equal elements? At this level of abstraction, the call site determines the time of each log entry, and it may be a fixed value, like tryjob.CreateTime or something.\n\nThen, it\u0027d be better to keep the order of log() function calls.",
+      "range": {
+        "startLine": 32,
+        "startChar": 40,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "d383ca03710959f1460a96fb598bfc2b437ae512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4ded8b_829c2094",
+        "filename": "cv/internal/tryjob/execution.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-11T17:53:31Z",
+      "side": 1,
+      "message": "nit; this could reduce one datastore.Put() call?\n\ne.g.,\n```\ntoSave \u003d []interface{}{\n    \u0026executionState{....},\n}\nif len(logEntries) \u003e 0 {\n    toSave \u003d append(toSave, \u0026executionLog{...})\n}\nif err :\u003d datastore.Put(ctx, toSave...); err !\u003d nil {\n    ....\n}\n```",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 4
+      },
+      "revId": "d383ca03710959f1460a96fb598bfc2b437ae512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
