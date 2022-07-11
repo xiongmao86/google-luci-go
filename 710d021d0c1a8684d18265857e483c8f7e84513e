@@ -309,6 +309,30 @@
       },
       "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50ef395_96a20bd1",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-11T22:40:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "02d0141a_7d82a99d",
+      "range": {
+        "startLine": 182,
+        "startChar": 45,
+        "endLine": 182,
+        "endChar": 47
+      },
+      "revId": "710d021d0c1a8684d18265857e483c8f7e84513e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
