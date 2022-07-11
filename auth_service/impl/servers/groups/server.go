@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/impl/model/graph"
+	"go.chromium.org/luci/common/proto/mask"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 )
@@ -84,6 +85,37 @@ func (*Server) CreateGroup(ctx context.Context, request *rpcpb.CreateGroupReques
 	}
 }
 
+// UpdateGroup implements the corresponding RPC method.
+func (*Server) UpdateGroup(ctx context.Context, request *rpcpb.UpdateGroupRequest) (*rpcpb.AuthGroup, error) {
+	groupUpdate := model.AuthGroupFromProto(ctx, request.GetGroup())
+	var updateMask *mask.Mask
+	if request.GetUpdateMask() == nil {
+		updateMask = model.AuthGroupAllFields
+	} else {
+		var err error
+		updateMask, err = mask.FromFieldMask(request.GetUpdateMask(), request.GetGroup(), false, true)
+		if err != nil {
+			return nil, status.Errorf(codes.InvalidArgument, "%s", err)
+		}
+	}
+	switch updatedGroup, err := model.UpdateAuthGroup(ctx, groupUpdate, updateMask, request.GetGroup().GetEtag()); {
+	case err == nil:
+		return updatedGroup.ToProto(true), nil
+	case errors.Is(err, datastore.ErrNoSuchEntity):
+		return nil, status.Errorf(codes.NotFound, "no such group %q", groupUpdate.ID)
+	case errors.Is(err, model.ErrPermissionDenied):
+		return nil, status.Errorf(codes.PermissionDenied, "%s does not have permission to update group %q", auth.CurrentIdentity(ctx), groupUpdate.ID)
+	case errors.Is(err, model.ErrConcurrentModification):
+		return nil, status.Error(codes.Aborted, err.Error())
+	case errors.Is(err, model.ErrInvalidReference):
+		return nil, status.Errorf(codes.InvalidArgument, "invalid group reference: %s", err)
+	case errors.Is(err, model.ErrInvalidIdentity):
+		return nil, status.Errorf(codes.InvalidArgument, "%s", err)
+	default:
+		return nil, status.Errorf(codes.Internal, "failed to update group %q: %s", request.GetGroup().GetName(), err)
+	}
+}
+
 // DeleteGroup implements the corresponding RPC method.
 func (*Server) DeleteGroup(ctx context.Context, request *rpcpb.DeleteGroupRequest) (*emptypb.Empty, error) {
 	name := request.GetName()
@@ -93,7 +125,7 @@ func (*Server) DeleteGroup(ctx context.Context, request *rpcpb.DeleteGroupReques
 	case errors.Is(err, datastore.ErrNoSuchEntity):
 		return nil, status.Errorf(codes.NotFound, "no such group %q", name)
 	case errors.Is(err, model.ErrPermissionDenied):
-		return nil, status.Errorf(codes.PermissionDenied, "%s has no permission to delete group %q", auth.CurrentIdentity(ctx), name)
+		return nil, status.Errorf(codes.PermissionDenied, "%s does not have permission to delete group %q", auth.CurrentIdentity(ctx), name)
 	case errors.Is(err, model.ErrConcurrentModification):
 		return nil, status.Error(codes.Aborted, err.Error())
 	case errors.Is(err, model.ErrReferencedEntity):
