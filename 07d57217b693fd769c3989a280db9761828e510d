@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c728fd6f_bb5e0004",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-11T16:32:50Z",
+      "side": 1,
+      "message": "If the provided `notifyFn` is nil, notify nothing.",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 46
+      },
+      "revId": "07d57217b693fd769c3989a280db9761828e510d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141fc266_271bd517",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-11T16:32:50Z",
+      "side": 1,
+      "message": "return notifyRuns(ctx, tryjobs, notifyFn)\n\nThe if clause seems unnecessary.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 12
+      },
+      "revId": "07d57217b693fd769c3989a280db9761828e510d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
