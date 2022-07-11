@@ -70,6 +70,30 @@
       },
       "revId": "3f887262aff11c4e2d18ce23feb60101f3d1f818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1616deb_265391e9",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-11T23:48:06Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll keep in mind for next time.",
+      "parentUuid": "d63a4b4d_e1d2cb2f",
+      "range": {
+        "startLine": 612,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 2
+      },
+      "revId": "3f887262aff11c4e2d18ce23feb60101f3d1f818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
