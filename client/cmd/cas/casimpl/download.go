@@ -343,6 +343,16 @@ func (r *downloadRun) doDownload(ctx context.Context) (rerr error) {
 		return errors.Annotate(err, "failed to call FlattenTree").Err()
 	}
 
+	var likelyTotalSize int64
+	var likelyTotalFileCnt int64
+	for _, output := range outputs {
+		if !output.IsEmptyDirectory && output.SymlinkTarget == "" {
+			likelyTotalFileCnt += 1
+			likelyTotalSize += output.Digest.Size
+		}
+	}
+	logger.Infof("total file counts: %d; total size: %d Bytes", likelyTotalFileCnt, likelyTotalSize)
+
 	to := make(map[digest.Digest]*client.TreeOutput)
 
 	var diskcache *cache.Cache
