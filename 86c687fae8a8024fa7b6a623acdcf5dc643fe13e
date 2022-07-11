@@ -144,6 +144,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "52df7530_9e1f0c60",
+        "filename": "luciexe/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-11T19:25:42Z",
+      "side": 1,
+      "message": "Got it. Thanks",
+      "parentUuid": "fb069b49_d2eb8064",
+      "range": {
+        "startLine": 296,
+        "startChar": 57,
+        "endLine": 297,
+        "endChar": 64
+      },
+      "revId": "86c687fae8a8024fa7b6a623acdcf5dc643fe13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "399d23dd_707eba14",
         "filename": "luciexe/host/buildmerge/agent.go",
         "patchSetId": 2
