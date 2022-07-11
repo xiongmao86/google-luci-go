@@ -22,6 +22,30 @@
       },
       "revId": "3f887262aff11c4e2d18ce23feb60101f3d1f818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e388f1_af5756d5",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-11T00:20:03Z",
+      "side": 1,
+      "message": "Done, PTAL at the way I did this: is the style OK? I haven\u0027t written a lot of parallel code in Golang yet. (e.g. not sure if I should have used a channel instead to collate the results)",
+      "parentUuid": "c84072d5_be132551",
+      "range": {
+        "startLine": 612,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 2
+      },
+      "revId": "3f887262aff11c4e2d18ce23feb60101f3d1f818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
