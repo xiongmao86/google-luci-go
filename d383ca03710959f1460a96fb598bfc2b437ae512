@@ -180,6 +180,30 @@
       },
       "revId": "d383ca03710959f1460a96fb598bfc2b437ae512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b730fe_713539c1",
+        "filename": "cv/internal/tryjob/execution.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-12T18:59:00Z",
+      "side": 1,
+      "message": "Done. but I didn\u0027t use the extra slice as you proposed but used `if.. else ..` instead",
+      "parentUuid": "4d4ded8b_829c2094",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 4
+      },
+      "revId": "d383ca03710959f1460a96fb598bfc2b437ae512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
