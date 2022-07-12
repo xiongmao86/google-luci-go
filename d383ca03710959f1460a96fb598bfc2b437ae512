@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8990e83_14558532",
+        "filename": "cv/internal/tryjob/execute/log.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-12T18:53:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c38e39b1_1a777d65",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "d383ca03710959f1460a96fb598bfc2b437ae512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15f714e_5ed67eb4",
+        "filename": "cv/internal/tryjob/execute/log.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-12T18:53:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e72dd971_5a81477e",
+      "range": {
+        "startLine": 28,
+        "startChar": 41,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "d383ca03710959f1460a96fb598bfc2b437ae512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0de8593_7094b1c6",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-11T17:53:31Z",
       "side": 1,
       "message": "nit; I\u0027d use !Before() to keep the relative order of equal elements? At this level of abstraction, the call site determines the time of each log entry, and it may be a fixed value, like tryjob.CreateTime or something.\n\nThen, it\u0027d be better to keep the order of log() function calls.",
+      "range": {
+        "startLine": 32,
+        "startChar": 40,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "d383ca03710959f1460a96fb598bfc2b437ae512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d68dad92_5aff06f3",
+        "filename": "cv/internal/tryjob/execute/log.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-12T18:53:51Z",
+      "side": 1,
+      "message": "Good call. I thought of the same while code this up. I feel like !Before() is not as intuitive as After() when reading the code so I just go with After() although !Before is definitely the right way to go. With that saying, I really wish there\u0027s a OnOrAfter() utility method.",
+      "parentUuid": "d0de8593_7094b1c6",
       "range": {
         "startLine": 32,
         "startChar": 40,
