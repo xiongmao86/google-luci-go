@@ -16,6 +16,24 @@
       "message": "note that we\u0027ll see this log line a LOT; the tree structure is recursive. I\u0027m also not sure if this function is called in parallel? It would be great if we could log the path context here, I think?\n\nAre we actually seeing the various Infof lines in this file already?",
       "revId": "ff0044936862598074cbf930bdbe6d709e4a9120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9f6621_148d2f36",
+        "filename": "client/cmd/cas/casimpl/download.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-12T18:43:29Z",
+      "side": 1,
+      "message": "Disclaimer: This is just a hack I did to quickly get the tree size from root without actually downloading so I don\u0027t expect this to be a productionized solution. But I can develop a more proper logging if I have time.\n\n\n\u003e note that we\u0027ll see this log line a LOT; the tree structure is recursive. I\u0027m also not sure if this function is called in parallel? It would be great if we could log the path context here, I think?\n\nSo this method is not the one being used to recurse to download trees. All the recursive tree downloading happen in `DownloadFiles` method from cas client lib at L474. This method is only called once to download from the root tree and I\u0027m just compute the stats derived from the metadata of flattend root tree which should include the metadata of all the descendant files and directories according to the doc.",
+      "parentUuid": "09605751_bdcb7377",
+      "revId": "ff0044936862598074cbf930bdbe6d709e4a9120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
