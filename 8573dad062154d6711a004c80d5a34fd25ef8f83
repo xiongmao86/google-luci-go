@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6ce101_68e0d5d4",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-12T20:11:18Z",
+      "side": 1,
+      "message": "not really recommend but I think it depends. In this case, all codes are passing the pointer around so I was wondering why not just using pointer directly instead of referencing the struct using `\u0026`",
+      "parentUuid": "c4c73f00_82de5fbd",
+      "revId": "8573dad062154d6711a004c80d5a34fd25ef8f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2cbc3ca_1007afa2",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-07-11T22:42:02Z",
       "side": 1,
       "message": "I forget, is there a bug or something to link to about this?",
+      "range": {
+        "startLine": 228,
+        "startChar": 6,
+        "endLine": 228,
+        "endChar": 29
+      },
+      "revId": "8573dad062154d6711a004c80d5a34fd25ef8f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3223af98_62ad8c65",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-12T20:11:18Z",
+      "side": 1,
+      "message": "I added the bug link but I think the bug is just mostly repeating what is described earlier in this paragraph.",
+      "parentUuid": "d2cbc3ca_1007afa2",
       "range": {
         "startLine": 228,
         "startChar": 6,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b0ce92_56108c5e",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-12T20:11:18Z",
+      "side": 1,
+      "message": "CC: ddoman@\n\nyeah. In fact, after ddoman@ port the create ACL from CQDaemon to CV, we already have a regression that \"UNAPPROVED\" and \"PERMISSION_DENIED\" substatus will never be sent (We don\u0027t hear any complaints so I guess nobody cares that much about substatus). This CL already partially mitigate the regression even though it is not accurate enough.",
+      "parentUuid": "3c41c00a_9e0b20b7",
+      "range": {
+        "startLine": 240,
+        "startChar": 34,
+        "endLine": 240,
+        "endChar": 57
+      },
+      "revId": "8573dad062154d6711a004c80d5a34fd25ef8f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acb8b317_b881dd20",
@@ -94,6 +160,24 @@
       "writtenOn": "2022-07-11T22:42:02Z",
       "side": 1,
       "message": "Naming nit: this test case uses `cl` `cl1`, `cl2`. To make this clearer: consider not reusing `cl` from way up above (if it\u0027s too verbose consider a helper method for constructing CLs); also consider other names for cl1 and cl2 if applicable.",
+      "revId": "8573dad062154d6711a004c80d5a34fd25ef8f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9147a2e_7405e61a",
+        "filename": "cv/internal/run/bq/bq_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-12T20:11:18Z",
+      "side": 1,
+      "message": "How does it look now?",
+      "parentUuid": "acb8b317_b881dd20",
       "revId": "8573dad062154d6711a004c80d5a34fd25ef8f83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
