@@ -22,6 +22,30 @@
       },
       "revId": "28a60200e54e1b1b7e6157cff5be73e7ed56147e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0d3cd9_42d8b2e4",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-12T18:29:16Z",
+      "side": 1,
+      "message": "Oops, this is stale. Fixed in https://crrev.com/c/3758944\n\n\u003e Also, what is the purpose of returning the execState? I can\u0027t figure it out from this change alone. Is it only to make the execState nil on the caller side if there\u0027s an error?\n\nI think the intention to make the function signature clear that the state has changed. It\u0027s normally considered as bad practice to modify the input argument. So ideally in this case, I should clone the `execState` and modify the cloned state. Since it\u0027s mostly internal code so I don\u0027t really bother as it\u0027s non-trivial to clone the entire state.",
+      "parentUuid": "e38f3fa0_a9f59881",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 17
+      },
+      "revId": "28a60200e54e1b1b7e6157cff5be73e7ed56147e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
