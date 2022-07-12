@@ -72,6 +72,10 @@ type CL struct {
 	//
 	// It's updated transactionally with the Run being modified.
 	IncompleteRuns common.RunIDs `gae:",noindex"`
+
+	// LastNewPatchsetRun indicates the highest patchset number for which a
+	// new patchset run has been completed.
+	LastNewPatchsetRun int
 }
 
 // clMap is CLMap entity in Datastore which ensures strict 1:1 mapping
