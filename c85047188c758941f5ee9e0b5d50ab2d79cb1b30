@@ -22,6 +22,30 @@
       },
       "revId": "c85047188c758941f5ee9e0b5d50ab2d79cb1b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd8d84a_8740aa21",
+        "filename": "cv/internal/run/storage.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-12T18:29:09Z",
+      "side": 1,
+      "message": "Done, PTAL: https://crrev.com/c/3758944",
+      "parentUuid": "e8210d19_34276a1b",
+      "range": {
+        "startLine": 276,
+        "startChar": 28,
+        "endLine": 276,
+        "endChar": 50
+      },
+      "revId": "c85047188c758941f5ee9e0b5d50ab2d79cb1b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
