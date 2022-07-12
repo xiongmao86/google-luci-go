@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de45bb28_b26ab251",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-12T18:29:21Z",
+      "side": 1,
+      "message": "Done, PTAL https://crrev.com/c/3758944",
+      "parentUuid": "c728fd6f_bb5e0004",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 46
+      },
+      "revId": "07d57217b693fd769c3989a280db9761828e510d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "141fc266_271bd517",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-11T16:32:50Z",
       "side": 1,
       "message": "return notifyRuns(ctx, tryjobs, notifyFn)\n\nThe if clause seems unnecessary.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 12
+      },
+      "revId": "07d57217b693fd769c3989a280db9761828e510d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999a788b_b06fb7cc",
+        "filename": "cv/internal/tryjob/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-12T18:29:21Z",
+      "side": 1,
+      "message": "You are right. I guess I have written too much `if err :\u003d ...; err !\u003dnil {return err}` so I get used to it.\n\nPTAL https://crrev.com/c/3758944",
+      "parentUuid": "141fc266_271bd517",
       "range": {
         "startLine": 93,
         "startChar": 2,
