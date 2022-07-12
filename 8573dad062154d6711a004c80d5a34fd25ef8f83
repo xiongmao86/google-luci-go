@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a64fe0_242296a8",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-12T22:15:48Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "3223af98_62ad8c65",
+      "range": {
+        "startLine": 228,
+        "startChar": 6,
+        "endLine": 228,
+        "endChar": 29
+      },
+      "revId": "8573dad062154d6711a004c80d5a34fd25ef8f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c41c00a_9e0b20b7",
