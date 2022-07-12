@@ -21,6 +21,7 @@ import (
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/gerrit/botdata"
 	"go.chromium.org/luci/cv/internal/run"
 )
@@ -43,6 +44,7 @@ var modeToVote = map[run.Mode]int32{
 type FindInput struct {
 	ChangeInfo  *gerritpb.ChangeInfo
 	ConfigGroup *cfgpb.ConfigGroup
+	CLEntity    *changelist.CL
 }
 
 // Find computes the triggers corresponding to a given CL.
@@ -61,6 +63,42 @@ type FindInput struct {
 //
 // Returns up to one trigger based on a vote on the Commit-Queue label.
 func Find(input *FindInput) *run.Triggers {
+	ret := &run.Triggers{
+		CqVoteTrigger:         findCQTrigger(input),
+		NewPatchsetRunTrigger: findNewPatchsetRunTrigger(input),
+	}
+	if ret.CqVoteTrigger != nil || ret.NewPatchsetRunTrigger != nil {
+		return ret
+	}
+	return nil
+}
+
+func isNewPatchsetRunTriggerable(cg *cfgpb.ConfigGroup) bool {
+	for _, b := range cg.GetVerifiers().GetTryjob().GetBuilders() {
+		for _, mode := range b.ModeAllowlist {
+			if mode == string(run.NewPatchsetRun) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func findNewPatchsetRunTrigger(input *FindInput) *run.Trigger {
+	switch currentCI := input.ChangeInfo.Revisions[input.ChangeInfo.CurrentRevision]; {
+	case !isNewPatchsetRunTriggerable(input.ConfigGroup):
+	case input.CLEntity.LastNewPatchsetRun >= int(currentCI.Number):
+	default:
+		return &run.Trigger{
+			Mode:  string(run.NewPatchsetRun),
+			Email: currentCI.GetUploader().GetEmail(),
+			Time:  currentCI.GetCreated(),
+		}
+	}
+	return nil
+}
+
+func findCQTrigger(input *FindInput) *run.Trigger {
 	if input.ChangeInfo.GetStatus() != gerritpb.ChangeStatus_NEW {
 		return nil
 	}
@@ -138,7 +176,7 @@ func Find(input *FindInput) *run.Triggers {
 	if cqTrigger.GetTime().AsTime().Before(revisionTS.AsTime()) {
 		cqTrigger.Time = revisionTS
 	}
-	return &run.Triggers{CqVoteTrigger: cqTrigger}
+	return cqTrigger
 }
 
 func applyAdditionalMode(ci *gerritpb.ChangeInfo, mode *cfgpb.Mode, res *run.Trigger) bool {
