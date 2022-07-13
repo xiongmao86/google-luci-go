@@ -149,3 +149,43 @@ func updateBaseFromUserBuild(base, build *bbpb.Build) {
 		base.Output = output
 	}
 }
+
+// Implements MergeBuild.legacy_global_namespace.
+//
+// Only used for legacy CrOS builders, see crbug.com/1310155.
+//
+// Merges:
+//   * properties will be 'merged' by replacing top-level keys. If the
+//   parent build and this sub-build both write in the same top-level keys
+//   the sub-build value wins.
+//   * the sub-build's summary_markdown will be appended to the parent
+//   build's summary_markdown with a divider.
+//
+// The following fields COULD be merged, but arent, because this
+// functionality is legacy, and we're not trying to make it do
+// anything more than is necessary:
+//   * gitiles_commit will NOT be merged
+//   * the sub-build's output.logs will NOT be merged.
+func updateBuildFromGlobalSubBuild(parent, subBuild *bbpb.Build) {
+	subOut := subBuild.GetOutput()
+	if subP := subOut.GetProperties(); subP != nil {
+		if parent.Output == nil {
+			parent.Output = &bbpb.Build_Output{Properties: subP}
+		} else if parent.Output.Properties == nil {
+			parent.Output.Properties = subP
+		} else {
+			for key, item := range subOut.Properties.GetFields() {
+				parent.Output.Properties.Fields[key] = item
+			}
+		}
+	}
+
+	if subSummary := subBuild.SummaryMarkdown; subSummary != "" {
+		if parent.SummaryMarkdown == "" {
+			parent.SummaryMarkdown = subSummary
+		} else {
+			parent.SummaryMarkdown = fmt.Sprintf(
+				"%s\n---\n%s", parent.SummaryMarkdown, subSummary)
+		}
+	}
+}
