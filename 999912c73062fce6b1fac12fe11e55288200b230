@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db64106d_220c96f3",
+        "filename": "cipd/api/cipd/v1/verification_log.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-13T21:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dcfb4dc_f1f66612",
+      "revId": "999912c73062fce6b1fac12fe11e55288200b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d76082ab_d4c1f247",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-07-13T21:25:52Z",
       "side": 1,
       "message": "this is the name of the appengine server process instance?",
+      "revId": "999912c73062fce6b1fac12fe11e55288200b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e75349_f6d4ae96",
+        "filename": "cipd/api/cipd/v1/verification_log.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-13T21:43:19Z",
+      "side": 1,
+      "message": "Not really, it is derived from it. It is just some opaque label with no well-defined structure, it can only be compared to other such labels to check if operations happened in the same process.",
+      "parentUuid": "d76082ab_d4c1f247",
       "revId": "999912c73062fce6b1fac12fe11e55288200b230",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b7f382_d03fde3c",
+        "filename": "cipd/api/cipd/v1/verification_log.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-13T21:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff810b31_b4208254",
+      "revId": "999912c73062fce6b1fac12fe11e55288200b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eee59b4f_a2218936",
@@ -82,6 +136,30 @@
       "writtenOn": "2022-07-13T21:25:52Z",
       "side": 1,
       "message": "it would be nice if this value could match the value recorded to datastore?",
+      "range": {
+        "startLine": 471,
+        "startChar": 24,
+        "endLine": 471,
+        "endChar": 27
+      },
+      "revId": "999912c73062fce6b1fac12fe11e55288200b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3b37b7_782a95e4",
+        "filename": "cipd/appengine/impl/cas/cas.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-13T21:43:19Z",
+      "side": 1,
+      "message": "It is not recorded to the datastore at all though. I can add a new field to UploadOperation entity, but nothing will be using it anyway, so why bother.",
+      "parentUuid": "eee59b4f_a2218936",
       "range": {
         "startLine": 471,
         "startChar": 24,
