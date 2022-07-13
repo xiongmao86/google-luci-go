@@ -16,6 +16,207 @@
       "message": "PTAL",
       "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de3f905_41e932b7",
+        "filename": "cv/internal/changelist/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T00:25:15Z",
+      "side": 1,
+      "message": "1. use int32 to make it consistent with https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/storage.proto;l\u003d46;drc\u003d07315228cc4d752d07183f6392a911777df4a8a2\n2. don\u0027t index this field",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af58770_2be8c8c7",
+        "filename": "cv/internal/changelist/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T00:25:15Z",
+      "side": 1,
+      "message": "This name might not be accurate cause it\u0027s also possible we purge the trigger without actually starting the Run. I\u0027d consider rename it to `TriggerNewPatchsetRunAfterPS`",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f497858c_b9bb664a",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T00:25:15Z",
+      "side": 1,
+      "message": "TBH, if we are really passing CLEntity, we should not pass ChangeInfo as it\u0027s available in the the CLEntity. I agree passing CLEntity is the future as this function should work for any other review backend system CV will support in the future. However, I\u0027d expect lots of test need to be fixed. Therefore, I\u0027m okay with just passing the patchset number in as an intermediate solution and leave a todo.",
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e510daee_ba897370",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T00:25:15Z",
+      "side": 1,
+      "message": "nit: to avoid creating unnecessary object. I\u0027d refactor it to \n\n```\ncqTrigger :\u003d findCQTrigger(input)\nnprTrigger :\u003d findNewPatchsetRunTrigger(input)\n\nif cqTrigger \u003d\u003d nil \u0026\u0026 nprTrigger \u003d\u003d nil{\n  return nil\n}\nreturn  \u0026run.Triggers{\n  CqVoteTrigger: cqTrigger,\n  NewPatchsetRunTrigger: nprTrigger,\n}\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c54b2fdf_3bd52c6e",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T00:25:15Z",
+      "side": 1,
+      "message": "GetCurrentRevision",
+      "range": {
+        "startLine": 88,
+        "startChar": 65,
+        "endLine": 88,
+        "endChar": 80
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318ff303_44accf44",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T00:25:15Z",
+      "side": 1,
+      "message": "nit: currentRev is more accurate",
+      "range": {
+        "startLine": 88,
+        "startChar": 8,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5b4695_f7a97940",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T00:25:15Z",
+      "side": 1,
+      "message": "GetRevisions to avoid potential nil pointer.",
+      "range": {
+        "startLine": 88,
+        "startChar": 38,
+        "endLine": 88,
+        "endChar": 47
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f1a41a_ce17c7a5",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T00:25:15Z",
+      "side": 1,
+      "message": "GetNumber",
+      "range": {
+        "startLine": 90,
+        "startChar": 57,
+        "endLine": 90,
+        "endChar": 63
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f860f9_240e7c02",
+        "filename": "cv/internal/gerrit/trigger/trigger_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T00:25:15Z",
+      "side": 1,
+      "message": "the mapping seems off as `deadbeef~1` maps to patchset 2 while deadbeef~2` maps to patchset 1.",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 16
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
