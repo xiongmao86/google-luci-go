@@ -16,6 +16,80 @@
       "message": "PTAL",
       "revId": "999912c73062fce6b1fac12fe11e55288200b230",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dcfb4dc_f1f66612",
+        "filename": "cipd/api/cipd/v1/verification_log.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-13T21:25:52Z",
+      "side": 1,
+      "message": "an `e.g. \"something-something\"` would be useful here, I think",
+      "revId": "999912c73062fce6b1fac12fe11e55288200b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76082ab_d4c1f247",
+        "filename": "cipd/api/cipd/v1/verification_log.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-13T21:25:52Z",
+      "side": 1,
+      "message": "this is the name of the appengine server process instance?",
+      "revId": "999912c73062fce6b1fac12fe11e55288200b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff810b31_b4208254",
+        "filename": "cipd/api/cipd/v1/verification_log.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-13T21:25:52Z",
+      "side": 1,
+      "message": "maybe `trace_id` or `request_trace_id`?",
+      "revId": "999912c73062fce6b1fac12fe11e55288200b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee59b4f_a2218936",
+        "filename": "cipd/appengine/impl/cas/cas.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-13T21:25:52Z",
+      "side": 1,
+      "message": "it would be nice if this value could match the value recorded to datastore?",
+      "range": {
+        "startLine": 471,
+        "startChar": 24,
+        "endLine": 471,
+        "endChar": 27
+      },
+      "revId": "999912c73062fce6b1fac12fe11e55288200b230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
