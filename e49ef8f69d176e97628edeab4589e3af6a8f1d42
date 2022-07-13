@@ -39,6 +39,30 @@
       },
       "revId": "e49ef8f69d176e97628edeab4589e3af6a8f1d42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60fbda0_48980bba",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-13T16:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41bbb174_e2ae3d15",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 31
+      },
+      "revId": "e49ef8f69d176e97628edeab4589e3af6a8f1d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
