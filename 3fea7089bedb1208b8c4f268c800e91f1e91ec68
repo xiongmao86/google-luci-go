@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92fd40f5_93b1a0df",
+        "filename": "buildbucket/proto/step.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-13T19:28:37Z",
+      "side": 1,
+      "message": "It doesn\u0027t, but it was possible to set the build summary... I think? Actually now I\u0027m not sure. Maybe we can skip this too. I\u0027ll check.",
+      "parentUuid": "2cbca5db_324bce4b",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "3fea7089bedb1208b8c4f268c800e91f1e91ec68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9108146_b34de7ad",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af9dd376_7fafb5e2",
+        "filename": "luciexe/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-13T19:28:37Z",
+      "side": 1,
+      "message": "Ah, yeah I\u0027ll find/replace these",
+      "parentUuid": "f9108146_b34de7ad",
+      "range": {
+        "startLine": 295,
+        "startChar": 53,
+        "endLine": 295,
+        "endChar": 72
+      },
+      "revId": "3fea7089bedb1208b8c4f268c800e91f1e91ec68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2817733_46c9151c",
         "filename": "luciexe/doc.go",
         "patchSetId": 3
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-13T18:22:45Z",
       "side": 1,
       "message": "to be more precise, it\u0027s just properties and summary down right? `steps` are somewhat tricky because it may or may not end up in the top level build namespace.",
+      "range": {
+        "startLine": 299,
+        "startChar": 34,
+        "endLine": 299,
+        "endChar": 55
+      },
+      "revId": "3fea7089bedb1208b8c4f268c800e91f1e91ec68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a08028b_7b0670c0",
+        "filename": "luciexe/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-13T19:28:37Z",
+      "side": 1,
+      "message": "I do actually de-namespace the steps too",
+      "parentUuid": "e2817733_46c9151c",
       "range": {
         "startLine": 299,
         "startChar": 34,
@@ -106,6 +178,30 @@
       "writtenOn": "2022-07-13T18:22:45Z",
       "side": 1,
       "message": "nit: subP\n\nbut seriously how about just one line `proto.Merge(parent.Output.Properties, subP)`?",
+      "range": {
+        "startLine": 177,
+        "startChar": 26,
+        "endLine": 177,
+        "endChar": 43
+      },
+      "revId": "3fea7089bedb1208b8c4f268c800e91f1e91ec68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfacdc1_5d9a9543",
+        "filename": "luciexe/host/buildmerge/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-13T19:28:37Z",
+      "side": 1,
+      "message": "I\u0027m not sure proto.Merge will work correctly here; Won\u0027t it do things inside properties, too?",
+      "parentUuid": "28bd1af4_f3cac7e9",
       "range": {
         "startLine": 177,
         "startChar": 26,
