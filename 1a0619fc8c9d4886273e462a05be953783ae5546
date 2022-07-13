@@ -16,6 +16,24 @@
       "message": "lgtm, but I\u0027m not sure we should be encouraging this",
       "revId": "1a0619fc8c9d4886273e462a05be953783ae5546",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f0aa6d_4c75365d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-13T22:18:48Z",
+      "side": 1,
+      "message": "Would you mind discussing more your concerns? go install is really awesome, and now that go.chromium.org/luci is a proper Go module, it shall just work forever. In practice there\u0027s no compatibility guarantee and this doesn\u0027t change anything about that. That\u0027s what git tags are for and there\u0027s none.\n\nI thought about adding a line describing how to install an executable at a specific version, especially for people less versed into Go. Would this help your concern?\n\nOr is it more about the raw list of all the executables?",
+      "parentUuid": "53fae64e_4fb240a8",
+      "revId": "1a0619fc8c9d4886273e462a05be953783ae5546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
