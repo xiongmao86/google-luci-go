@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b88a532_c45551ce",
+        "filename": "luciexe/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T19:33:43Z",
+      "side": 1,
+      "message": "right, but it really depends on whether the step containing mergeBuild has a parent step right? If it has a parent step, the steps from the mergeBuild will still be namespaced by that parent namespace.",
+      "parentUuid": "5a08028b_7b0670c0",
+      "range": {
+        "startLine": 299,
+        "startChar": 34,
+        "endLine": 299,
+        "endChar": 55
+      },
+      "revId": "3fea7089bedb1208b8c4f268c800e91f1e91ec68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8229e335_0ed85d5b",
         "filename": "luciexe/host/buildmerge/build.go",
         "patchSetId": 3
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "I\u0027m not sure proto.Merge will work correctly here; Won\u0027t it do things inside properties, too?",
       "parentUuid": "28bd1af4_f3cac7e9",
+      "range": {
+        "startLine": 177,
+        "startChar": 26,
+        "endLine": 177,
+        "endChar": 43
+      },
+      "revId": "3fea7089bedb1208b8c4f268c800e91f1e91ec68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c337c00_80f5e1e6",
+        "filename": "luciexe/host/buildmerge/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T19:33:43Z",
+      "side": 1,
+      "message": "oh well, true. That may make things even worse. nvm about this proto.Merge suggestion.",
+      "parentUuid": "cbfacdc1_5d9a9543",
       "range": {
         "startLine": 177,
         "startChar": 26,
