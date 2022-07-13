@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74581d6f_528bf3e2",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-13T19:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e55390dd_db74cf35",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 9
+      },
+      "revId": "1b564e020053b8d73f8e3ed7c7552e0ec36df125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "438d4545_f24dbc6d",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de053a76_c1848a51",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-13T19:44:47Z",
+      "side": 1,
+      "message": "I am not following. What should I update?",
+      "parentUuid": "438d4545_f24dbc6d",
+      "revId": "1b564e020053b8d73f8e3ed7c7552e0ec36df125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "328d5097_d1a821d4",
         "filename": "cv/internal/run/impl/handler/poke.go",
         "patchSetId": 3
@@ -54,6 +96,30 @@
       "writtenOn": "2022-06-19T17:27:23Z",
       "side": 1,
       "message": "hmmm.. This seems redundant now after you change the logic to always check on `GetLastTreeCheckTime() \u003d\u003d nil` and always populate TreeCheckTime.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 13
+      },
+      "revId": "1b564e020053b8d73f8e3ed7c7552e0ec36df125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80fd3a97_b475cab1",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-13T19:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "328d5097_d1a821d4",
       "range": {
         "startLine": 114,
         "startChar": 0,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15341d83_76b2ca10",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-13T19:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeb5579f_c9551dfa",
+      "range": {
+        "startLine": 110,
+        "startChar": 21,
+        "endLine": 110,
+        "endChar": 51
+      },
+      "revId": "1b564e020053b8d73f8e3ed7c7552e0ec36df125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad7d90b4_914e934c",
@@ -100,6 +190,24 @@
       "writtenOn": "2022-06-19T17:27:23Z",
       "side": 1,
       "message": "Del. It will cancel any long op scheduled. Run will be ended after the long op finish cancelling the trigger. \n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/common.go;l\u003d63-68;drc\u003d65a22745387a5482f8c73fd3f564b4c48cd44514",
+      "revId": "1b564e020053b8d73f8e3ed7c7552e0ec36df125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b4fb5a_a59e7477",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-13T19:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad7d90b4_914e934c",
       "revId": "1b564e020053b8d73f8e3ed7c7552e0ec36df125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
