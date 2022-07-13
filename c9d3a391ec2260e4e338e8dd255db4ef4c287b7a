@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d3b3f8_517cbc4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T01:03:21Z",
+      "side": 1,
+      "message": "Scott, icymi, I added you to CC because I want make sure you are aware of this comment: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3750845/comments/3c41c00a_9e0b20b7",
+      "revId": "c9d3a391ec2260e4e338e8dd255db4ef4c287b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

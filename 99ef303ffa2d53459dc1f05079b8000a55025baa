@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2445490e_0a067241",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T01:03:21Z",
+      "side": 1,
+      "message": "I moved the code for early return. Note that once everything switch to LUCI CV for tryjob execution, we no longer need config group in `computeAttemptBuilds` so it should no longer returns error.",
+      "parentUuid": "81445855_7ea7a631",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 2
+      },
+      "revId": "99ef303ffa2d53459dc1f05079b8000a55025baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6f83c1f_5f8963ec",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-12T21:37:30Z",
       "side": 1,
       "message": "styling-nit-nit; the following might be easier to follow, mainly because we can see what fields are set in the Build{} together.\n\n```\nfor _, executionAttempt :\u003d range ... {\n    host, id, err :\u003d tryjob.ExternalID(...)\n    if err !\u003d nil {\n        return nil, err\n    }\n    origin :\u003d cvqpb.Build_NOT_REUSED\n    switch {\n      ....\n    }\n    ret \u003d append(ret, \u0026cvbqpb.Build{\n        Id: id,\n        Host: host,\n        Critical: definition.GetCritical(),\n        Origin: origin,\n    })\n```",
+      "range": {
+        "startLine": 259,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 5
+      },
+      "revId": "99ef303ffa2d53459dc1f05079b8000a55025baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c27941_0a524911",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T01:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6f83c1f_5f8963ec",
       "range": {
         "startLine": 259,
         "startChar": 4,
