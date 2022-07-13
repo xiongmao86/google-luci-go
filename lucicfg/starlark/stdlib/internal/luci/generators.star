@@ -923,7 +923,10 @@ def gen_cq_cfg(ctx):
     ]
 
 def _cq_check_connections():
-    """Ensures all cq_tryjob_verifier are connected to one and only one group."""
+    """Checks connections cq_tryjob_verifier(s) and cq_quota_policy(s)."""
+
+    # Ensure that all cq_tryjob_verifier(s) are connected to one and only one
+    # group.
     for v in graph.children(keys.cq_verifiers_root()):
         groups = graph.parents(v.key, kind = kinds.CQ_GROUP)
         if len(groups) == 0:
@@ -934,6 +937,12 @@ def _cq_check_connections():
                 (v, ", ".join([str(g) for g in groups])),
                 trace = v.trace,
             )
+
+    # Ensure that all cq_quota_policy(s) are connected to at least one group.
+    for v in graph.children(keys.cq_quota_policies_root()):
+        groups = graph.parents(v.key, kind = kinds.CQ_GROUP)
+        if len(groups) == 0:
+            error("%s is not added to any cq_group, either remove or comment it out" % v, trace = v.trace)
 
 def _cq_config_group(cq_group, project, triggering_map):
     """Given a cq_group node returns cq_pb.ConfigGroup."""
@@ -988,6 +997,25 @@ def _cq_config_group(cq_group, project, triggering_map):
             fail("only Gerrit repos are supported")
         group_by_gob_host.setdefault(w.__gob_host, []).append(w)
 
+    # Populate `user_quotas`.
+    quota_policies = {
+        p.props.name: p
+        for p in graph.children(cq_group.key, kind = kinds.CQ_QUOTA_POLICY)
+    }
+    user_quotas = []
+    for name in cq_group.props.user_quotas:
+        policy = _cq_quota_policy(quota_policies[name])
+        if len(policy.principals) == 0:
+          error("user_quotas: policy '%s' has empty `principals`" % name)
+        user_quotas.append(policy)
+
+    user_quota_default = cq_group.props.user_quota_default
+    if user_quota_default != None:
+        user_quota_default = _cq_quota_policy(quota_policies[user_quota_default])
+        if len(user_quota_default.principals) > 0:
+            error("cq_quota_policy '%s' is used as `user_quota_default`, but has `principals`"
+                  % cq_group.props.user_quota_default)
+
     return cq_pb.ConfigGroup(
         name = cq_group.key.id,
         gerrit = [
@@ -1013,6 +1041,8 @@ def _cq_config_group(cq_group, project, triggering_map):
             _cq_run_mode(m)
             for m in cq_group.props.additional_modes
         ] if cq_group.props.additional_modes else None,
+        user_quotas = user_quotas,
+        user_quota_default = user_quota_default,
     )
 
 def _cq_retry_config(retry_config):
@@ -1156,6 +1186,13 @@ def _cq_visibility(val):
     if val == None:
         return cq_pb.COMMENT_LEVEL_UNSET
     return val
+
+def _cq_quota_policy(node):
+    """luci.cq_quota_policy(...) => cq_pb.QuotaPolicy."""
+    return cq_pb.QuotaPolicy(
+        name = node.props.name,
+        principals = node.props.principals,
+    )
 
 ################################################################################
 ## notify.cfg.
