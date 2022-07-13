@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47e1faa_92f8df19",
+        "filename": "led/job/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-13T23:59:19Z",
+      "side": 1,
+      "message": "I couldn\u0027t find an existing one for this function... I\u0027ll keep it here for now, and we could consider moving it around when there\u0027s more usage.",
+      "parentUuid": "fb14d110_43c6fa11",
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3b38079_b75c50aa",
@@ -83,6 +101,30 @@
       "writtenOn": "2022-07-03T00:45:15Z",
       "side": 1,
       "message": "note that \u0027rbh\u0027 kind of made sense on edit (recipe-bundle-hash), but is still not a great flag name. Maybe this could be \u0027-cas-ref\u0027?",
+      "range": {
+        "startLine": 88,
+        "startChar": 34,
+        "endLine": 88,
+        "endChar": 37
+      },
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6451d16b_47474039",
+        "filename": "led/ledcli/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-13T23:59:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3b38079_b75c50aa",
       "range": {
         "startLine": 88,
         "startChar": 34,
@@ -116,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "220f7fee_c05a3520",
+        "filename": "led/ledcli/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-13T23:59:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea5d3d2e_89c27702",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 67
+      },
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cea4d1b_b4294a84",
@@ -129,6 +195,30 @@
       "writtenOn": "2022-07-03T00:45:15Z",
       "side": 1,
       "message": "what three options?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 82
+      },
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27bf80a2_798164d7",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-13T23:59:19Z",
+      "side": 1,
+      "message": "Ah I was planning to also add cipd package and version in this CL too but then changed my mind. Removed this comment.",
+      "parentUuid": "2cea4d1b_b4294a84",
       "range": {
         "startLine": 66,
         "startChar": 4,
@@ -156,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e8e9c4_f9c8a1ab",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-13T23:59:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eccc6c08_25ab5a1d",
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5c5955c_d84c1a16",
@@ -169,6 +277,30 @@
       "writtenOn": "2022-07-03T00:45:15Z",
       "side": 1,
       "message": "I would remove \u0027bootstrapped\u0027 terminology (chrome specific, seems to come out of nowhere) and focus on propertyOnly terminology (matches other verbiage in here)?\n\nI think it\u0027s probably also a good idea to have docstrings on all of these for the next person to figure out what they\u0027re all supposed to do.",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 37
+      },
+      "revId": "2f5d04abbe9a446004253a9194bda6bc7ea49220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81941f5_390c2b6c",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-13T23:59:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5c5955c_d84c1a16",
       "range": {
         "startLine": 173,
         "startChar": 5,
