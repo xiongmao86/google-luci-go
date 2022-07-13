@@ -323,7 +323,15 @@ func TestActuationEndOp(t *testing.T) {
 						Message: "status boom",
 					},
 				})
+
+				// Stored the historical record with correct ConsecutiveFailures
+				// counter.
 				So(assets["apps/app1"].ConsecutiveFailures, ShouldEqual, 112)
+				So(assets["apps/app1"].LastHistoryID, ShouldEqual, 124)
+				So(assets["apps/app1"].HistoryEntry.ConsecutiveFailures, ShouldEqual, 112)
+				rec := AssetHistory{ID: 124, Parent: datastore.KeyForObj(ctx, assets["apps/app1"])}
+				So(datastore.Get(ctx, &rec), ShouldBeNil)
+				So(rec.Entry, ShouldResembleProto, assets["apps/app1"].HistoryEntry)
 
 				// Wasn't touched.
 				So(assets["apps/app2"].Asset, ShouldResembleProto, &modelpb.Asset{

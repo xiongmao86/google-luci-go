@@ -62,6 +62,7 @@ func (a *Asset) finalizeHistoryEntry() *modelpb.AssetHistory {
 		panic("not recording a history entry")
 	}
 	a.LastHistoryID = a.HistoryEntry.HistoryId
+	a.HistoryEntry.ConsecutiveFailures = a.ConsecutiveFailures
 	return a.HistoryEntry
 }
 
