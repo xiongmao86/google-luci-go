@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57eea962_58fd7553",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T01:22:45Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 650,
+        "startChar": 35,
+        "endLine": 650,
+        "endChar": 40
+      },
+      "revId": "8ce92cf0da90d035cd7821e062c3088cd7ea3801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24818ad_89953fc5",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T01:22:45Z",
+      "side": 1,
+      "message": "I think mask is likely an overkill given that the AuthGroup structure is relatively simple. I would just use plain fieldmaskpb[1] and change L682-L720 to something like\n\n```\nfor _, field :\u003d range mask.GetPaths() {\n  switch field {\n  case \"members\":\n    //...\n  case \"globs\":\n    //...\n  // other cases\n  default:\n    panic(fmt.Errorf(\"unknown fields: %s\", field))\n  }\n}\n````\n\n\n[1]: https://pkg.go.dev/google.golang.org/protobuf/types/known/fieldmaskpb",
+      "range": {
+        "startLine": 657,
+        "startChar": 78,
+        "endLine": 657,
+        "endChar": 87
+      },
+      "revId": "8ce92cf0da90d035cd7821e062c3088cd7ea3801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0618613c_36fc36e9",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-13T01:22:45Z",
+      "side": 1,
+      "message": "nit: can this type of validation be done before starting the transaction to update?",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 4
+      },
+      "revId": "8ce92cf0da90d035cd7821e062c3088cd7ea3801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
