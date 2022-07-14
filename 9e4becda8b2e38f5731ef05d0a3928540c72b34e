@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81942669_0595b1a5",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T19:35:32Z",
+      "side": 1,
+      "message": "I see why you implemented it this way as user_quotas could refer to the policy by name in the following CL. I like the convenience it brings but it also worries me about user may falsely believe that different groups would share the same policy (i.e. quota) because they are referring to the same node. At this stage, I\u0027m leaning towards making it a cq rule to avoid unnecessary confusion. WDYT?",
+      "parentUuid": "cb23200a_d0602253",
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8c51672_3f14e269",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
         "patchSetId": 5
