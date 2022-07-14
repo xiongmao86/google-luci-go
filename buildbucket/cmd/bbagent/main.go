@@ -92,15 +92,15 @@ func (c *closeOnceCh) close() {
 	c.once.Do(func() { close(c.ch) })
 }
 
+func check(ctx context.Context, err error) {
+	if err != nil {
+		logging.Errorf(ctx, err.Error())
+		os.Exit(1)
+	}
+}
+
 func mainImpl() int {
 	ctx := logging.SetLevel(gologger.StdConfig.Use(context.Background()), logging.Info)
-
-	check := func(err error) {
-		if err != nil {
-			logging.Errorf(ctx, err.Error())
-			os.Exit(1)
-		}
-	}
 
 	hostname := flag.String("host", "", "Buildbucket server hostname")
 	buildID := flag.Int64("build-id", 0, "Buildbucket build ID")
@@ -121,7 +121,7 @@ func mainImpl() int {
 			ExposeSystemAccount: true,
 		}
 		err := authCtx.Launch(ctx, "")
-		check(errors.Annotate(err, "failed launch the local LUCI auth context").Err())
+		check(ctx, errors.Annotate(err, "failed launch the local LUCI auth context").Err())
 		defer authCtx.Close(ctx)
 
 		// Switch the default auth in the context to the one we just setup.
@@ -138,13 +138,13 @@ func mainImpl() int {
 		// TODO(crbug/1219018): Remove CLI BBAgentArgs mode in favor of -host + -build-id.
 		logging.Debugf(ctx, "parsing BBAgentArgs")
 		input, err = bbinput.Parse(args[0])
-		check(errors.Annotate(err, "could not unmarshal BBAgentArgs").Err())
+		check(ctx, errors.Annotate(err, "could not unmarshal BBAgentArgs").Err())
 		bbclient, secrets, err = newBuildsClient(ctx, input.Build.Infra.Buildbucket.GetHostname(), retry.Default)
-		check(errors.Annotate(err, "could not connect to Buildbucket").Err())
+		check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
 	case *hostname != "" && *buildID > 0:
 		logging.Debugf(ctx, "fetching build %d", *buildID)
 		bbclient, secrets, err = newBuildsClient(ctx, *hostname, defaultRetryStrategy)
-		check(errors.Annotate(err, "could not connect to Buildbucket").Err())
+		check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
 		// Get everything from the build.
 		// Here we use UpdateBuild instead of GetBuild, so that
 		// * bbagent can always get the build because of the build token.
@@ -166,7 +166,7 @@ func mainImpl() int {
 				},
 			})
 
-		check(errors.Annotate(err, "failed to fetch build").Err())
+		check(ctx, errors.Annotate(err, "failed to fetch build").Err())
 		input = &bbpb.BBAgentArgs{
 			Build:                  build,
 			CacheDir:               build.Infra.Bbagent.CacheDir,
@@ -174,7 +174,7 @@ func mainImpl() int {
 			PayloadPath:            build.Infra.Bbagent.PayloadPath,
 		}
 	default:
-		check(errors.Reason("-host and -build-id are required").Err())
+		check(ctx, errors.Reason("-host and -build-id are required").Err())
 	}
 
 	// Set `buildbucket` in the context.
@@ -204,7 +204,7 @@ func mainImpl() int {
 	}
 
 	logdogOutput, err := mkLogdogOutput(ctx, input.Build.Infra.Logdog)
-	check(errors.Annotate(err, "could not create logdog output").Err())
+	check(ctx, errors.Annotate(err, "could not create logdog output").Err())
 
 	var (
 		cctx   context.Context
@@ -231,7 +231,7 @@ func mainImpl() int {
 			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status"}},
 			Mask:       readMask,
 		})
-	check(errors.Annotate(err, "failed to report status STARTED to Buildbucket").Err())
+	check(ctx, errors.Annotate(err, "failed to report status STARTED to Buildbucket").Err())
 	// The build has been canceled, bail out early.
 	if updatedBuild.CancelTime != nil {
 		return cancelBuild(ctx, bbclient, updatedBuild)
@@ -239,7 +239,7 @@ func mainImpl() int {
 
 	// from this point forward we want to try to report errors to buildbucket,
 	// too.
-	check = func(err error) {
+	checkReport := func(err error) {
 		if err != nil {
 			logging.Errorf(cctx, err.Error())
 			if _, bbErr := bbclient.UpdateBuild(
@@ -290,13 +290,13 @@ func mainImpl() int {
 		ExeAuth:      host.DefaultExeAuth("bbagent", input.KnownPublicGerritHosts),
 	}
 	cwd, err := os.Getwd()
-	check(errors.Annotate(err, "getting cwd").Err())
+	checkReport(errors.Annotate(err, "getting cwd").Err())
 	opts.BaseDir = filepath.Join(cwd, "x")
 
 	initialJSONPB, err := (&jsonpb.Marshaler{
 		OrigName: true, Indent: "  ",
 	}).MarshalToString(input)
-	check(errors.Annotate(err, "marshalling input args").Err())
+	checkReport(errors.Annotate(err, "marshalling input args").Err())
 	logging.Infof(ctx, "Input args:\n%s", initialJSONPB)
 
 	// Downloading cipd packages if any.
@@ -304,7 +304,7 @@ func mainImpl() int {
 		// Most likely happens in `led get-build` process where it creates from an old build
 		// before new Agent field was there. This new feature shouldn't work for those builds.
 		if input.Build.Infra.Buildbucket.Agent == nil {
-			check(errors.New("Cannot enable downloading cipd pkgs feature; Build Agent field is not set"))
+			checkReport(errors.New("Cannot enable downloading cipd pkgs feature; Build Agent field is not set"))
 		}
 
 		agent := input.Build.Infra.Buildbucket.Agent
@@ -381,7 +381,7 @@ func mainImpl() int {
 		}
 	}
 
-	exeArgs := processExeArgs(input, check)
+	exeArgs := processExeArgs(input, checkReport)
 	dispatcherOpts, dispatcherErrCh := channelOpts(cctx)
 	canceledBuildCh := newCloseOnceCh()
 	invokeErr := make(chan error)
@@ -389,10 +389,10 @@ func mainImpl() int {
 	// dispatcher.Channel will handle retries instead.
 	bbclientForDispatcher, _, err := newBuildsClient(cctx, input.Build.Infra.Buildbucket.GetHostname(), func() retry.Iterator { return nil })
 	if err != nil {
-		check(errors.Annotate(err, "could not connect to Buildbucket").Err())
+		checkReport(errors.Annotate(err, "could not connect to Buildbucket").Err())
 	}
 	buildsCh, err := dispatcher.NewChannel(cctx, dispatcherOpts, mkSendFn(cctx, bbclientForDispatcher, input.Build.Id, canceledBuildCh))
-	check(errors.Annotate(err, "could not create builds dispatcher channel").Err())
+	checkReport(errors.Annotate(err, "could not create builds dispatcher channel").Err())
 	defer buildsCh.CloseAndDrain(cctx)
 
 	shutdownCh := newCloseOnceCh()
@@ -438,7 +438,7 @@ func mainImpl() int {
 		statusDetails = build.StatusDetails
 	})
 	if err != nil {
-		check(errors.Annotate(err, "could not start luciexe host environment").Err())
+		checkReport(errors.Annotate(err, "could not start luciexe host environment").Err())
 	}
 
 	var (
@@ -458,7 +458,7 @@ func mainImpl() int {
 		for {
 			select {
 			case err := <-invokeErr:
-				check(errors.Annotate(err, "could not invoke luciexe").Err())
+				checkReport(errors.Annotate(err, "could not invoke luciexe").Err())
 			case err := <-dispatcherErrCh:
 				if !stopped && grpcutil.Code(err) == codes.InvalidArgument {
 					shutdownCh.close()
