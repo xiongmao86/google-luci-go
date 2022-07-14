@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1be9881_fb113efb",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-14T23:21:52Z",
+      "side": 1,
+      "message": "First of all, I wanted to make each policy name unique across all cq groups within a LUCI project. Node is an easy way to implement the duplicate checks.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/config/v2/config.proto;l\u003d776\n\nThe policy name is intended for humans. It will be used as an ID in metrics, logs, and APIs responses. I think it\u0027s reasonable to enforce all policy names to be unique within a LUCI project.\n\n\u003e\u003e  user may falsely believe that different groups would share the same policy (i.e. quota) because they are referring to the same node\n\nYes, that\u0027s why I added L39-L41. However, the possibility of the misunderstanding would be whether a QuotaPolicy can be referenced or inlined.\n\nFor example, if cq_group.user_quotas only accepts the returned value of cq_quota_policy(...) only, then there wouldn\u0027t be such confusion whether cq_quota_policy(...) is a rule or cq_lib.\n\ne.g.\n\n```\nluci.cq_group(\n    ....,\n    # neither of the following statements would cause the confusion\n    # for the shared quota storage to users, because they cannot be\n    # referenced in a different cq_group.\n    user_quotas \u003d luci.cq_quota_policy(...), # rule\n    user_quotas \u003d cq.quota_policy(...),      # lib\n    ...\n)\n```\n\nI thought that it\u0027d be convenient for users, if it allows QuotaPolicy(s) to be declared outside of cq_group(..).\n\ne.g.,\n\n```\nluci.quota_policy(\n    name \u003d \"policy_for_googlers\",\n    principals \u003d [...],\n    ...,\n)\n\nluci.cq_group(\n    ....,\n    user_quotas \u003d [\"policy_for_googlers\", ...],\n) \n```\n\nIf the convenience would likely cause users to misbelieve about the quota storage, and the doc strings are not enough, then I can update cq_group() to disallow string (policy_name) in user_quotas. However, I don\u0027t believe that this concern is related to node vs lib.",
+      "parentUuid": "81942669_0595b1a5",
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8c51672_3f14e269",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
         "patchSetId": 5
@@ -49,6 +67,30 @@
       "writtenOn": "2022-07-14T18:53:09Z",
       "side": 1,
       "message": "imo, this should be in the docstring of cq_group. If I read the doc for cq_quota_polciy only, I have no idea what user_quotas or user_quota_default are.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 61
+      },
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795003f3_8612ee41",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-14T23:21:52Z",
+      "side": 1,
+      "message": "good point. moved.",
+      "parentUuid": "f8c51672_3f14e269",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -72,6 +114,30 @@
       "writtenOn": "2022-07-14T18:53:09Z",
       "side": 1,
       "message": "I think it\u0027s better to expose users and groups separately instead of asking for identity string. The advantage is that it\u0027s not possible to provide an invalid identity string because you construct it inside this function. Also, if we are changing the format of identity string, we can change it behind the scene without engaging our customer. This is same for realm as it doesn\u0027t request for identity string directly. See https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#luci.binding",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a0274e4_ef077340",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-14T23:21:52Z",
+      "side": 1,
+      "message": "good point. I will make the change.",
+      "parentUuid": "26465399_d559f49f",
       "range": {
         "startLine": 53,
         "startChar": 0,
