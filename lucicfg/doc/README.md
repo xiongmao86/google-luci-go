@@ -2550,6 +2550,52 @@ break CQ. This can be done by asking lucicfg to track only Tricium config:
 
 
 
+### luci.cq_quota_policy {#luci.cq-quota-policy}
+
+```python
+luci.cq_quota_policy(
+    # Required arguments.
+    name,
+
+    # Optional arguments.
+    principals = None,
+    run_limits = None,
+    tryjob_limits = None,
+)
+```
+
+
+
+Defines a quota policy with run and tryjob limits for users and groups.
+
+When CV creates a Run and triggers tryjobs, it looks up the QuotaPolicy
+applicable for the Run and blocks processing the Run or triggering
+the tryjobs.
+
+cq_quota_policy(...) can be passed onto cq_group(...), and
+the interpretation could differ, depending on to which cq_group param it was
+given. Find cq_group(...) for more details.
+
+A cq_quota_policy(...) can be used in multiple cq_group(s), but can be
+given only one time in each config group. However, it doesn't mean that
+the quota usages and balances are shared across all the cq_group(s).
+A cq_quota_policy is just a template, and each cq_group maintains an own
+storage for the quota usages and balances.
+
+A cq_quota_policy is identified by the name, and cannot be used more than
+once in each cq_group. For example, a cq_quota_policy can only be set in
+either `user_quotas` or `user_quota_default`, not both.
+
+#### Arguments {#luci.cq-quota-policy-args}
+
+* **name**: the name of the policy to configure. Must be unqiue in the LUCI project. Must match regex '^[0-9A-Za-z][0-9A-Za-z\.\-@_+]{0,511}$'. Required.
+* **principals**: a list of principals to apply the QuotaPolicy to. Each entry can be either an identity string "user:<email>" or a LUCI group reference "group:<name>".
+* **run_limits**: Run limits to apply. See cq.run_limits(...) for more details. If omitted, unlimited run quotas are granted to the principals.
+* **tryjob_limits**: Tryjob limits to apply. See cq.tryjob_limits(...) for more details. If omitted, unlimited tryjob quotas are granted to the principals.
+
+
+
+
 
 
 ## ACLs
