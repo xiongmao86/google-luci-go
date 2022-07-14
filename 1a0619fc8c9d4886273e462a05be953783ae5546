@@ -34,6 +34,24 @@
       "parentUuid": "53fae64e_4fb240a8",
       "revId": "1a0619fc8c9d4886273e462a05be953783ae5546",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609454c4_9b77b5e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-14T00:00:30Z",
+      "side": 1,
+      "message": "I don\u0027t think we want folks relying on this, and this edit seems to tacitly support this. i.e. when this breaks for someone, and they ask/file a bug, and I reply \"we don\u0027t support this\", then their reaction will probably be one of confusion about why this is in the README in the first place.",
+      "parentUuid": "79f0aa6d_4c75365d",
+      "revId": "1a0619fc8c9d4886273e462a05be953783ae5546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
