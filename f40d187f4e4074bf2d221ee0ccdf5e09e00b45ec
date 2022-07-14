@@ -16,6 +16,23 @@
       "message": "Hi Yiwei!\n\nWe\u0027re looking to get our bots adding unresolved comments to our Gerrit CLs. It looks like the way to do this is to set either file or patchset level unresolved comments using the `comments` input in the SetReview api, but currently the comments input is getting dropped in the marshal, so this CL is aiming to add the Comments field using the new CommentInput definition so that they\u0027re passed through to the api properly.\n\nFeel free to add anyone else as a reviewer to this CL if they\u0027re better suited to it, I just used the \"Recommend Owner\" functionality.",
       "revId": "f40d187f4e4074bf2d221ee0ccdf5e09e00b45ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4742e4_8f81c3f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549012
+      },
+      "writtenOn": "2022-07-14T20:22:33Z",
+      "side": 1,
+      "message": "Thank you, Yiwei!",
+      "revId": "f40d187f4e4074bf2d221ee0ccdf5e09e00b45ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
