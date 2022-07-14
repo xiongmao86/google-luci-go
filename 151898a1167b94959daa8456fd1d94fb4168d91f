@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18beb777_ba69d9b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T19:19:30Z",
+      "side": 1,
+      "message": "Please also update the version lucicfg version and add test",
+      "revId": "151898a1167b94959daa8456fd1d94fb4168d91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f78e90f6_0aae98e5",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T19:19:30Z",
+      "side": 1,
+      "message": "I\u0027 change it to:\n\n```\nThis is controlled by `location_filter`. \n\nAdd a paragraph to explain how location_filter matching works.\n\nNote that `location_regexp` and `location_regexp_exclude` is the deprecated way to perform filtering. You may continue to use them but they are mutually exclusive with `location_filter`.\n\n* If `location_regexp` is specified and  ....\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "151898a1167b94959daa8456fd1d94fb4168d91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b17153_c6296c48",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T19:19:30Z",
+      "side": 1,
+      "message": "Del",
+      "revId": "151898a1167b94959daa8456fd1d94fb4168d91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce4d011_e50c33a0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T19:19:30Z",
+      "side": 1,
+      "message": "I\u0027d delete this, just mention a list of cq.location_filter(...). \n\nThe reader should refer to the doc of location_filter to understand what each filter contans.",
+      "range": {
+        "startLine": 291,
+        "startChar": 44,
+        "endLine": 292,
+        "endChar": 79
+      },
+      "revId": "151898a1167b94959daa8456fd1d94fb4168d91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
