@@ -103,6 +103,30 @@
       },
       "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "800f0b0f_ae8e3cc4",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T19:39:46Z",
+      "side": 1,
+      "message": "nvm. the default quota will have principle as empty.",
+      "parentUuid": "cf0fcdb8_0e9ea4de",
+      "range": {
+        "startLine": 68,
+        "startChar": 68,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
