@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80f45844_0add392e",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T23:46:30Z",
+      "side": 1,
+      "message": "\u003e Yes, that\u0027s why I added L39-L41. However, the possibility of the misunderstanding would be whether a QuotaPolicy can be referenced or inlined.\n\nYep, I saw that and it is good except that it\u0027s a docstring :( that means we are betting on user will read them. imo, I\u0027d prefer an api that is intuitive by itself to an api that requires doc to eliminate ambiguity if the trade off isn\u0027t too large.\n\nNow, let\u0027s talk about tradeoffs.\nFor convenience, I believe even if you define it in cq lib, you can still achieve the similar effect. e.g.\n\ngoogler_policy \u003d cq.quota_policy(\n  name \u003d \"policy_for_googlers\",\n  ....\n)\n\nluci.cq_group(\n  ...,\n  user_quotas \u003d [googler_policy, ...]\n  ...\n)\n```\n\nFor uniqueness, you can still guarantee it in the generator by iterating over all policies in all config groups.\n\nSo my argument is that, if defining the policy in the lib can achieve both convenience and uniqueness, I\u0027m not seeing a compelling reason to define policy as a node since it may introduce illusion in the api.",
+      "parentUuid": "e1be9881_fb113efb",
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8c51672_3f14e269",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
         "patchSetId": 5
