@@ -34,7 +34,9 @@ def _cq_group(
         retry_config = None,
         cancel_stale_tryjobs = None,  # @unused
         verifiers = None,
-        additional_modes = None):
+        additional_modes = None,
+        user_quotas = None,
+        user_quota_default = None):
     """Defines a set of refs to watch and a set of verifier to run.
 
     The CQ will run given verifiers whenever there's a pending approved CL for
@@ -92,6 +94,17 @@ def _cq_group(
         create the Run with the first mode for which triggering conditions are
         fulfilled. If there is no such mode, CQ will fallback to standard
         DRY_RUN or FULL_RUN.
+      user_quotas: a list of either quota policy names (string) or
+        luci.cq_quota_policy(...). They specify per-user quota policies for
+        the given principals. At the time of a Run creation, CV looks up and
+        picks the first matching quota policy for the CL owner, and apply it to
+        the Run. If no matching policy is found for the user, then
+        `user_quota_default` will be applied to the Run. All policies in
+        `user_quotas` must have one or more principals.
+      user_quota_default: a quota policy name (string) or
+        luci.cq_quota_policy(...). If None, the users who don't have
+        a policy in `user_quotas` will be granted unlimited quotas.
+        Must not have `principals`.
     """
     key = keys.cq_group(validate.string("name", name))
 
@@ -109,6 +122,26 @@ def _cq_group(
         validate.list("additional_modes", additional_modes, required = False)
         for m in additional_modes:
             cqimpl.validate_run_mode("run_mode", m)
+
+    # user_quotas can be either [string] or [luci.cq_quota_policy(...)].
+    # If latter, find the policy names and add them into the prop.
+    user_quota_names = []
+    for q in validate.list("user_quotas", user_quotas, required = False):
+        name = _user_quota_policy_name(q)
+        if name == None:
+            fail("invalid value (type %s) in user_quotas", type(q))
+        if name in user_quota_names:
+            fail("user_quotas: duplicate policy '%s'" % name)
+        user_quota_names.append(name)
+
+    user_quota_default_name = None
+    if user_quota_default != None:
+        name = _user_quota_policy_name(user_quota_default)
+        if name == None:
+            fail("invalid value (type %s) for in user_quota_default", type(user_quota_default))
+        if name in user_quota_names:
+            fail("user_quota_default: '%s' already used in user_quotas" % name)
+        user_quota_default_name = name
 
     # TODO(vadimsh): Convert `acls` to luci.binding(...). Need to figure out
     # what realm to use for them. This probably depends on a design of
@@ -136,6 +169,8 @@ def _cq_group(
             required = False,
         ),
         "additional_modes": additional_modes,
+        "user_quotas": user_quota_names,
+        "user_quota_default": user_quota_default_name,
     })
     graph.add_edge(keys.project(), key)
 
@@ -148,6 +183,25 @@ def _cq_group(
             v = cq_tryjob_verifier(builder = v)
         graph.add_edge(key, v.get(kinds.CQ_TRYJOB_VERIFIER))
 
+    # Add all the QuotaPolicy(s) to ensure that all the following conditions are
+    # met.
+    # 1) A QuotaPolicy can be given to a cq_group only once.
+    # e.g., all the policies in `user_quotas` must be unique, and the quota
+    # policy set in `user_quota_default` must not be listed in `user_quotas`.
+    # 2) No orphan nodes.
+    # All QuotaPolicy(s) must be given to at least one cq_group.
+    for n in user_quota_names:
+        graph.add_edge(key, keys.cq_quota_policy(n))
+    if user_quota_default != None:
+        graph.add_edge(key, keys.cq_quota_policy(user_quota_default_name))
+
     return graph.keyset(key)
+
+def _user_quota_policy_name(v):
+    if type(v) == "string":
+        return v
+    if graph.is_keyset(v) and v.has(kinds.CQ_QUOTA_POLICY):
+        return v.get(kinds.CQ_QUOTA_POLICY).id
+    fail("invalid type %s for user_quota_policy")
 
 cq_group = lucicfg.rule(impl = _cq_group)
