@@ -2285,6 +2285,8 @@ luci.cq_group(
     cancel_stale_tryjobs = None,
     verifiers = None,
     additional_modes = None,
+    user_quotas = None,
+    user_quota_default = None,
 )
 ```
 
@@ -2311,6 +2313,8 @@ See https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cv/#l
 * **cancel_stale_tryjobs**: unused anymore, but kept for backward compatibility.
 * **verifiers**: a list of [luci.cq_tryjob_verifier(...)](#luci.cq-tryjob-verifier) specifying what checks to run on a pending CL. See [luci.cq_tryjob_verifier(...)](#luci.cq-tryjob-verifier) for all details. As a shortcut, each entry can also either be a dict or a string. A dict is an alias for `luci.cq_tryjob_verifier(**entry)` and a string is an alias for `luci.cq_tryjob_verifier(builder = entry)`.
 * **additional_modes**: either a single [cq.run_mode(...)](#cq.run-mode) or a list of [cq.run_mode(...)](#cq.run-mode) defining additional run modes supported by this CQ group apart from standard DRY_RUN and FULL_RUN. If specified, CQ will create the Run with the first mode for which triggering conditions are fulfilled. If there is no such mode, CQ will fallback to standard DRY_RUN or FULL_RUN.
+* **user_quotas**: a list of either quota policy names (string) or [luci.cq_quota_policy(...)](#luci.cq-quota-policy). They specify per-user quota policies for the given principals. At the time of a Run creation, CV looks up and picks the first matching quota policy for the CL owner, and apply it to the Run. If no matching policy is found for the user, then `user_quota_default` will be applied to the Run. All policies in `user_quotas` must have one or more principals.
+* **user_quota_default**: a quota policy name (string) or [luci.cq_quota_policy(...)](#luci.cq-quota-policy). If None, the users who don't have a policy in `user_quotas` will be granted unlimited quotas. Must not have `principals`.
 
 
 
