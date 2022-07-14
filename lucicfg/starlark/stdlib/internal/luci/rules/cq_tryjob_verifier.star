@@ -19,7 +19,7 @@ load("@stdlib//internal/lucicfg.star", "lucicfg")
 load("@stdlib//internal/re.star", "re")
 load("@stdlib//internal/validate.star", "validate")
 load("@stdlib//internal/luci/common.star", "keys", "kinds")
-load("@stdlib//internal/luci/lib/cq.star", "cq")
+load("@stdlib//internal/luci/lib/cq.star", "cq", "cqimpl")
 
 def _cq_tryjob_verifier(
         ctx,  # @unused
@@ -33,6 +33,7 @@ def _cq_tryjob_verifier(
         experiment_percentage = None,
         location_regexp = None,
         location_regexp_exclude = None,
+        location_filters = None,
         owner_whitelist = None,
         equivalent_builder = None,
         equivalent_builder_percentage = None,
@@ -56,7 +57,7 @@ def _cq_tryjob_verifier(
     verifier. Touching a file means either adding, modifying or removing it.
 
     This is controlled by the `location_regexp` and `location_regexp_exclude`
-    fields:
+    fields, or the `location_filters` field, but not both.
 
       * If `location_regexp` is specified and no file in a CL matches any of the
         `location_regexp`, then the CQ will not care about this verifier.
@@ -83,7 +84,7 @@ def _cq_tryjob_verifier(
 
       * For verifiers in CQ groups with `allow_submit_with_open_deps = True`.
 
-    NOTE: location_regexp and location_regexp_exclude are deprecated in favor
+    location_regexp and location_regexp_exclude are deprecated in favor
     of location_filters.
     TODO(crbug.com/1171945): Update this after location_filters is used.
 
@@ -91,12 +92,23 @@ def _cq_tryjob_verifier(
 
     ##### Examples
 
-    Enable the verifier for all CLs touching any file in `third_party/WebKit`
-    directory of the `chromium/src` repo, but not directory itself:
+    Enable the verifier for all CLs touching any file in `third_party/blink`
+    directory of the `chromium/src` repo, but not the directory itself:
 
         luci.cq_tryjob_verifier(
             location_regexp = [
-                'https://chromium-review.googlesource.com/chromium/src/[+]/third_party/WebKit/.+',
+                'https://chromium-review.googlesource.com/chromium/src/[+]/third_party/blink/.+',
+            ],
+        )
+
+        OR:
+
+        luci.cq_tryjob_verifier(
+            location_filters = [
+                cq.location_filter(
+                    gerrit_host_regexp = 'chromium-review.googlesource.com',
+                    gerrit_project_regexp = 'chromium/src'
+                    path_regexp = 'third_party/blink/.+')
             ],
         )
 
@@ -275,6 +287,11 @@ def _cq_tryjob_verifier(
       location_regexp_exclude: a list of regexps that define a set of files to
         completely skip when evaluating whether the verifier should be applied
         to a CL or not. See the explanation above for all details.
+      location_filters: a list of filters that define a set of files whose
+        modification trigger this verifier. Each filter includes regexes for
+        host, project and path, and whether it is an exclude or include filter.
+        This will replace location_regexp and location_regexp_exclude (see
+        crbug.com/1171945), and its use is mutually exclusive with those fields.
       owner_whitelist: a list of groups with accounts of CL owners to enable
         this builder for. If set, only CLs owned by someone from any one of
         these groups will be verified by this builder.
@@ -309,6 +326,10 @@ def _cq_tryjob_verifier(
     location_regexp_exclude = validate.list("location_regexp_exclude", location_regexp_exclude)
     for r in location_regexp_exclude:
         validate.string("location_regexp_exclude", r)
+
+    location_filters = validate.list("location_filters", location_filters)
+    for lf in location_filters:
+        cqimpl.validate_location_filter("location_filters", lf)
 
     # Note: CQ does this itself implicitly, but we want configs to be explicit.
     if location_regexp_exclude and not location_regexp:
@@ -405,13 +426,17 @@ def _cq_tryjob_verifier(
         if location_regexp_exclude:
             fail('"analyzer currently can not be used together with  "location_regexp_exclude"')
 
+    if len(location_filters) > 0 and len(location_regexp) + len(location_regexp_exclude) > 0:
+        fail('"location_filters" can not be used with "location_regexp" or location_regexpp_exclude"')
+
     # Fill location_filters in based on location_regexp and
-    # location_regexp_exclude.
-    location_filters = []
-    for r in location_regexp:
-        location_filters.append(_make_location_filter(r, exclude = False))
-    for r in location_regexp_exclude:
-        location_filters.append(_make_location_filter(r, exclude = True))
+    # location_regexp_exclude, if they are specified.
+    if len(location_filters) == 0:
+        location_filters = []
+        for r in location_regexp:
+            location_filters.append(_make_location_filter(r, exclude = False))
+        for r in location_regexp_exclude:
+            location_filters.append(_make_location_filter(r, exclude = True))
 
     if not equivalent_builder:
         if equivalent_builder_percentage != None:
