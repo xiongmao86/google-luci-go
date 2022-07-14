@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22f5401_d2eaeb53",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-14T18:17:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de053a76_c1848a51",
+      "revId": "1b564e020053b8d73f8e3ed7c7552e0ec36df125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "328d5097_d1a821d4",
