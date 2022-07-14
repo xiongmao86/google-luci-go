@@ -28,23 +28,21 @@ def _cq_quota_policy(
         tryjob_limits = None):
     """Defines a quota policy with run and tryjob limits for users and groups.
 
-    When CV creates a Run and triggers tryjobs, it looks up the QuotaPolicy
-    applicable for the Run and blocks processing the Run or triggering
-    the tryjobs.
+    When CV creates a Run it looks up an applicable quota policy, and blocks
+    processing the Run or triggering tryjobs, if the reamining quota balance
+    is insufficient.
 
-    cq_quota_policy(...) can be passed onto cq_group(...), and
-    the interpretation could differ, depending on to which cq_group param it was
-    given. Find cq_group(...) for more details.
+    cq_quota_policy(...) constructs a QuotaPolicy which specifies run and tryjob
+    limits for given principals. It can be specified in cq_group(s). Find
+    cq_group(...) for more details.
 
-    A cq_quota_policy(...) can be used in multiple cq_group(s), but can be
-    given only one time in each config group. However, it doesn't mean that
-    the quota usages and balances are shared across all the cq_group(s).
-    A cq_quota_policy is just a template, and each cq_group maintains an own
-    storage for the quota usages and balances.
+    A QuotaPolicy can be specified in multiple cq_group(s), but it doesn't mean
+    that the quota usages and balances are shared across all the cq_group(s).
+    Each cq_group maintains an own storage for the quota balances.
 
-    A cq_quota_policy is identified by the name, and cannot be used more than
-    once in each cq_group. For example, a cq_quota_policy can only be set in
-    either `user_quotas` or `user_quota_default`, not both.
+    A cq_quota_policy is identified by the name, and cannot be specified more
+    than once in each cq_group. For example, a cq_quota_policy can only be set
+    in either `user_quotas` or `user_quota_default`, not both.
 
     Args:
       ctx: the implicit rule context, see lucicfg.rule(...).
