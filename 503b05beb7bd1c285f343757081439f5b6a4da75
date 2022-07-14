@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a4e393_2a1153f8",
+        "filename": "cv/internal/common/tree/treetest/fake.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T23:29:18Z",
+      "side": 1,
+      "message": "nit: move it before mu so that exported fields are together.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "503b05beb7bd1c285f343757081439f5b6a4da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b102b3d_2e427e2a",
+        "filename": "cv/internal/cvtesting/e2e/submit_tree_checks_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T23:29:18Z",
+      "side": 1,
+      "message": "Can these be moved right after L37 so that you don\u0027t need to define them again in other Convey.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "503b05beb7bd1c285f343757081439f5b6a4da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5302fc6_0f50c678",
+        "filename": "cv/internal/cvtesting/e2e/submit_tree_checks_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T23:29:18Z",
+      "side": 1,
+      "message": "Del. You are injecting error in the next line so the state isn\u0027t really important?",
+      "revId": "503b05beb7bd1c285f343757081439f5b6a4da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06252ab3_7bc739ca",
+        "filename": "cv/internal/cvtesting/e2e/submit_tree_checks_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T23:29:18Z",
+      "side": 1,
+      "message": "I\u0027d also assert the last message of this CL contains tree failure related message and also vote is removed.",
+      "revId": "503b05beb7bd1c285f343757081439f5b6a4da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f075b9ed_8ed933a7",
+        "filename": "cv/internal/cvtesting/e2e/submit_tree_checks_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T23:29:18Z",
+      "side": 1,
+      "message": "`var expectedErr error` is more readable",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 29
+      },
+      "revId": "503b05beb7bd1c285f343757081439f5b6a4da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c88f169_879a375a",
+        "filename": "cv/internal/cvtesting/e2e/submit_tree_checks_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T23:29:18Z",
+      "side": 1,
+      "message": "same here. Del.",
+      "revId": "503b05beb7bd1c285f343757081439f5b6a4da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8792241_9b0bb013",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T23:29:18Z",
+      "side": 1,
+      "message": "optimization nit: `, len(rs.CLs))`",
+      "range": {
+        "startLine": 103,
+        "startChar": 47,
+        "endLine": 103,
+        "endChar": 48
+      },
+      "revId": "503b05beb7bd1c285f343757081439f5b6a4da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c27f7c_e1010df9",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T23:29:18Z",
+      "side": 1,
+      "message": "I\u0027d use `rs.CLs`",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 65
+      },
+      "revId": "503b05beb7bd1c285f343757081439f5b6a4da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
