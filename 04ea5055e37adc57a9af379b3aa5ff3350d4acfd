@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d5549b_f3d9332c",
+        "filename": "cv/internal/changelist/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-14T19:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5af58770_2be8c8c7",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5810614_59bd1990",
+        "filename": "cv/internal/changelist/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-14T19:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6de3f905_41e932b7",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f497858c_b9bb664a",
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b690a182_9c50623d",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-14T19:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f497858c_b9bb664a",
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e510daee_ba897370",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-07-13T00:25:15Z",
       "side": 1,
       "message": "nit: to avoid creating unnecessary object. I\u0027d refactor it to \n\n```\ncqTrigger :\u003d findCQTrigger(input)\nnprTrigger :\u003d findNewPatchsetRunTrigger(input)\n\nif cqTrigger \u003d\u003d nil \u0026\u0026 nprTrigger \u003d\u003d nil{\n  return nil\n}\nreturn  \u0026run.Triggers{\n  CqVoteTrigger: cqTrigger,\n  NewPatchsetRunTrigger: nprTrigger,\n}\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66dbe4c_28ad5ec8",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-14T19:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e510daee_ba897370",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -173,6 +263,78 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5190f5b3_1d155639",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-14T19:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a5b4695_f7a97940",
+      "range": {
+        "startLine": 88,
+        "startChar": 38,
+        "endLine": 88,
+        "endChar": 47
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d346eb18_f5ca955f",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-14T19:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54b2fdf_3bd52c6e",
+      "range": {
+        "startLine": 88,
+        "startChar": 65,
+        "endLine": 88,
+        "endChar": 80
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba3effa_236ad947",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-14T19:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318ff303_44accf44",
+      "range": {
+        "startLine": 88,
+        "startChar": 8,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97f1a41a_ce17c7a5",
@@ -196,6 +358,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f36b0ab_6cc35cb5",
+        "filename": "cv/internal/gerrit/trigger/trigger.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-14T19:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97f1a41a_ce17c7a5",
+      "range": {
+        "startLine": 90,
+        "startChar": 57,
+        "endLine": 90,
+        "endChar": 63
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75f860f9_240e7c02",
@@ -209,6 +395,30 @@
       "writtenOn": "2022-07-13T00:25:15Z",
       "side": 1,
       "message": "the mapping seems off as `deadbeef~1` maps to patchset 2 while deadbeef~2` maps to patchset 1.",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 16
+      },
+      "revId": "04ea5055e37adc57a9af379b3aa5ff3350d4acfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5eb4d23_4941b41c",
+        "filename": "cv/internal/gerrit/trigger/trigger_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-14T19:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75f860f9_240e7c02",
       "range": {
         "startLine": 321,
         "startChar": 0,
