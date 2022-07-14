@@ -16,6 +16,24 @@
       "message": "do we still need this? Or can we make Context() which returns Request.Context? Hopefully no one else assigns to this...",
       "revId": "07256b07707ba3bfac15b24fbdf2b23ac61c4548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "770d5a64_48daa78a",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-14T22:56:29Z",
+      "side": 1,
+      "message": "I left TODO for this in the previous CL. Changing it will touch A LOT of files. Don\u0027t want to do it now. I think we should get rid of router.Context and custom Handler interface in favor of standard http.Handler(*http.Request, http.ResponseWriter), and grab httprouter.Params from the context.",
+      "parentUuid": "3bd91667_6605d207",
+      "revId": "07256b07707ba3bfac15b24fbdf2b23ac61c4548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
