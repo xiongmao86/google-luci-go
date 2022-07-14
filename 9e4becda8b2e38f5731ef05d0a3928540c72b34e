@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f981ede_56f17b27",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-14T23:57:07Z",
+      "side": 1,
+      "message": "```\ngoogler_policy \u003d cq.quota_policy(\n  name \u003d \"policy_for_googlers\",\n  ....\n)\n\nluci.cq_group(\n  ...,\n  user_quotas \u003d [googler_policy, ...]\n  ...\n)\n```\nIn the above example, cq_quota_policy() returns a struct, and the struct can be passed onto multiple luci.cq_group(...). How does it remove the ambiguity of \"quota balances being shared across multiple cq_groups, when a single quota policy struct/rule is referenced to multiple cq_group?\"",
+      "parentUuid": "80f45844_0add392e",
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8c51672_3f14e269",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
         "patchSetId": 5
