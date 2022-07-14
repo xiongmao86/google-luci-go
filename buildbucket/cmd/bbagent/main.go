@@ -99,13 +99,11 @@ func check(ctx context.Context, err error) {
 	}
 }
 
-func mainImpl() int {
-	ctx := logging.SetLevel(gologger.StdConfig.Use(context.Background()), logging.Info)
-
-	hostname := flag.String("host", "", "Buildbucket server hostname")
+func parseBbArgs(ctx context.Context) (bbclient BuildsClient, hostname *string, input *bbpb.BBAgentArgs, outputFile *luciexe.OutputFlag, secrets *bbpb.BuildSecrets) {
+	hostname = flag.String("host", "", "Buildbucket server hostname")
 	buildID := flag.Int64("build-id", 0, "Buildbucket build ID")
 	useGCEAccount := flag.Bool("use-gce-account", false, "Use GCE metadata service account for all calls")
-	outputFile := luciexe.AddOutputFlagToSet(flag.CommandLine)
+	outputFile = luciexe.AddOutputFlagToSet(flag.CommandLine)
 
 	flag.Parse()
 	args := flag.Args()
@@ -128,9 +126,6 @@ func mainImpl() int {
 		ctx = authCtx.SetLocalAuth(ctx)
 	}
 
-	var input *bbpb.BBAgentArgs
-	var bbclient BuildsClient
-	var secrets *bbpb.BuildSecrets
 	var err error
 
 	switch {
@@ -177,6 +172,10 @@ func mainImpl() int {
 		check(ctx, errors.Reason("-host and -build-id are required").Err())
 	}
 
+	return bbclient, hostname, input, outputFile, secrets
+}
+
+func populateContext(ctx context.Context, input *bbpb.BBAgentArgs, hostname *string, secrets *bbpb.BuildSecrets) context.Context {
 	// Set `buildbucket` in the context.
 	bbCtx := lucictx.GetBuildbucket(ctx)
 	if bbCtx == nil || bbCtx.Hostname != *hostname || bbCtx.ScheduleBuildToken != secrets.BuildToken {
@@ -202,6 +201,18 @@ func mainImpl() int {
 			logging.Warningf(ctx, "Bad BuilderID in the build proto: %s", input.Build.Builder)
 		}
 	}
+
+	ctx = setResultDBContext(ctx, input.Build, secrets)
+
+	return ctx
+
+}
+
+func mainImpl() int {
+	ctx := logging.SetLevel(gologger.StdConfig.Use(context.Background()), logging.Info)
+
+	bbclient, hostname, input, outputFile, secrets := parseBbArgs(ctx)
+	ctx = populateContext(ctx, input, hostname, secrets)
 
 	logdogOutput, err := mkLogdogOutput(ctx, input.Build.Infra.Logdog)
 	check(ctx, errors.Annotate(err, "could not create logdog output").Err())
@@ -258,7 +269,6 @@ func mainImpl() int {
 		}
 	}
 
-	cctx = setResultDBContext(cctx, input.Build, secrets)
 	prepareInputBuild(cctx, input.Build)
 
 	// TODO(crbug.com/1211789) - As part of adding 'dry_run' functionality
