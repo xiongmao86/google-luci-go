@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb23200a_d0602253",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T18:53:09Z",
+      "side": 1,
+      "message": "I\u0027m wondering if there is any advantage of making it a top-level rule instead of a cq rule (like refset or retry_config)?",
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c51672_3f14e269",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T18:53:09Z",
+      "side": 1,
+      "message": "imo, this should be in the docstring of cq_group. If I read the doc for cq_quota_polciy only, I have no idea what user_quotas or user_quota_default are.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 61
+      },
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26465399_d559f49f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T18:53:09Z",
+      "side": 1,
+      "message": "I think it\u0027s better to expose users and groups separately instead of asking for identity string. The advantage is that it\u0027s not possible to provide an invalid identity string because you construct it inside this function. Also, if we are changing the format of identity string, we can change it behind the scene without engaging our customer. This is same for realm as it doesn\u0027t request for identity string directly. See https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#luci.binding",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf0fcdb8_0e9ea4de",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-14T18:53:09Z",
+      "side": 1,
+      "message": "should this be true? I don\u0027t think we should support a quota policy without any priciples.",
+      "range": {
+        "startLine": 68,
+        "startChar": 68,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
