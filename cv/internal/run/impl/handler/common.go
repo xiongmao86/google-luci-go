@@ -147,19 +147,28 @@ func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCa
 		for i := range toCancel {
 			i := i
 			work <- func() error {
-				err := cancel.Cancel(ctx, impl.GFactory, cancel.Input{
-					CL:                cls[i],
-					Trigger:           toCancel[i].Trigger,
-					LUCIProject:       luciProject,
-					Message:           meta.message,
-					Requester:         "Run Manager",
-					Notify:            meta.notify,
-					LeaseDuration:     time.Minute,
-					ConfigGroups:      []*prjcfg.ConfigGroup{cg},
-					RunCLExternalIDs:  runCLExternalIDs,
-					AddToAttentionSet: meta.addToAttention,
-					AttentionReason:   meta.reason,
-				})
+				var err error
+				switch toCancel[i].Trigger.Mode {
+				case string(run.NewPatchsetRun):
+					_, err = impl.CLMutator.Update(ctx, luciProject, toCancel[i].ID, func(cl *changelist.CL) error {
+						cl.TriggerNewPatchsetRunAfterPS = toCancel[i].Detail.GetPatchset()
+						return nil
+					})
+				default:
+					err = cancel.Cancel(ctx, impl.GFactory, cancel.Input{
+						CL:                cls[i],
+						Trigger:           toCancel[i].Trigger,
+						LUCIProject:       luciProject,
+						Message:           meta.message,
+						Requester:         "Run Manager",
+						Notify:            meta.notify,
+						LeaseDuration:     time.Minute,
+						ConfigGroups:      []*prjcfg.ConfigGroup{cg},
+						RunCLExternalIDs:  runCLExternalIDs,
+						AddToAttentionSet: meta.addToAttention,
+						AttentionReason:   meta.reason,
+					})
+				}
 				switch {
 				case err == nil:
 					return nil
