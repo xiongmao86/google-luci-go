@@ -94,6 +94,27 @@ luci.list_view(
 luci.cq_group(
     name = "Main CQ",
     watch = cq.refset(REPO_URL),
+    user_quotas = [
+        luci.cq_quota_policy(
+            name = "user_quotas_for_foo_and_bar",
+            principals = ["user:foo@test.com", "group:bar"],
+        ),
+        luci.cq_quota_policy(
+            name = "user_quotas_for_committers",
+            principals = ["group:committers"],
+        ),
+        luci.cq_quota_policy(
+            name = "user_quotas_for_third_party_devs",
+            principals = [
+                "user:partner_1@test.com",
+                "user:partnet_2@test.com",
+                "group:third_party_devs_all",
+            ],
+        ),
+    ],
+    user_quota_default = luci.cq_quota_policy(
+        name = "default_user_quota",
+    ),
 )
 
 # The gitiles poller: a source of commits that trigger CI builders.
