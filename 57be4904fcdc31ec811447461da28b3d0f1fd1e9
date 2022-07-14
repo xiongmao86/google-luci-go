@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce69dd5_4256c1f1",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-14T23:16:23Z",
+      "side": 1,
+      "message": "In Python code there\u0027s a notion of \"external\" groups. It is groups that have name \"\u003csystem\u003e/\u003cname\u003e\", e.g. \"mdb/chrome-troopers\". Such groups should be non-updatable via the API (also non-creatable and non-deletable). The only way they change is via the group import mechanism (which will mutate datastore state directly bypassing pRPC layer).",
+      "range": {
+        "startLine": 659,
+        "startChar": 5,
+        "endLine": 659,
+        "endChar": 20
+      },
+      "revId": "57be4904fcdc31ec811447461da28b3d0f1fd1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
