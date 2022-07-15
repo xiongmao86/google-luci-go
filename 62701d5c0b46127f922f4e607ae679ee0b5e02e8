@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef70eb7_e2fac1a3",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-15T00:11:22Z",
+      "side": 1,
+      "message": "bah, automated refactoring tools *shakes fist*",
+      "parentUuid": "5b3eed0b_d5ff00e1",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "62701d5c0b46127f922f4e607ae679ee0b5e02e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17a842a8_71348e64",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-11T22:40:55Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "62701d5c0b46127f922f4e607ae679ee0b5e02e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f98c7f16_92d01c8a",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-15T00:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17a842a8_71348e64",
       "range": {
         "startLine": 43,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32790ae5_e6da319d",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-15T00:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6ec5d30_603d5cfa",
+      "range": {
+        "startLine": 109,
+        "startChar": 41,
+        "endLine": 109,
+        "endChar": 45
+      },
+      "revId": "62701d5c0b46127f922f4e607ae679ee0b5e02e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef8d56e4_efa55bf6",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-11T22:40:55Z",
       "side": 1,
       "message": "Do we need the lock when read?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 41
+      },
+      "revId": "62701d5c0b46127f922f4e607ae679ee0b5e02e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a7443b_fa424dfb",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-15T00:11:22Z",
+      "side": 1,
+      "message": "made it a RWMutex",
+      "parentUuid": "ef8d56e4_efa55bf6",
       "range": {
         "startLine": 112,
         "startChar": 0,
