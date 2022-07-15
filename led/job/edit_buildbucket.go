@@ -19,12 +19,10 @@ import (
 	"sort"
 	"time"
 
-	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
 	"google.golang.org/protobuf/types/known/durationpb"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	api "go.chromium.org/luci/swarming/proto/api"
 )
@@ -33,6 +31,7 @@ type buildbucketEditor struct {
 	jd             *Definition
 	bb             *Buildbucket
 	casUserPayload *api.CASReference
+	be             *BuildEditor
 
 	err error
 }
@@ -46,7 +45,8 @@ func newBuildbucketEditor(jd *Definition) *buildbucketEditor {
 	}
 	bb.EnsureBasics()
 
-	return &buildbucketEditor{jd, bb, jd.CasUserPayload, nil}
+	be := NewBuildEditor(bb.BbagentArgs.Build)
+	return &buildbucketEditor{jd, bb, jd.CasUserPayload, be, nil}
 }
 
 func (bbe *buildbucketEditor) Close() error {
@@ -75,40 +75,23 @@ func (bbe *buildbucketEditor) Tags(values []string) {
 
 func (bbe *buildbucketEditor) TaskPayloadSource(cipdPkg, cipdVers string) {
 	bbe.tweak(func() error {
-		exe := bbe.bb.BbagentArgs.Build.Exe
-		if cipdPkg != "" {
-			exe.CipdPackage = cipdPkg
-			if cipdVers == "" {
-				exe.CipdVersion = "latest"
-			} else {
-				exe.CipdVersion = cipdVers
-			}
-		} else if cipdPkg == "" && cipdVers == "" {
-			exe.CipdPackage = ""
-			exe.CipdVersion = ""
-		} else {
-			return errors.Reason(
-				"cipdPkg and cipdVers must both be set or both be empty: cipdPkg=%q cipdVers=%q",
-				cipdPkg, cipdVers).Err()
-		}
-		return nil
+		bbe.be.TaskPayloadSource(cipdPkg, cipdVers)
+		return bbe.be.err
 	})
 }
 
 func (bbe *buildbucketEditor) TaskPayloadPath(path string) {
 	bbe.tweak(func() error {
 		bbe.bb.BbagentArgs.PayloadPath = path
-		return nil
+		bbe.be.TaskPayloadPath(path)
+		return bbe.be.err
 	})
 }
 
 func (bbe *buildbucketEditor) TaskPayloadCmd(args []string) {
 	bbe.tweak(func() error {
-		if len(args) == 0 {
-			args = []string{"luciexe"}
-		}
-		bbe.bb.BbagentArgs.Build.Exe.Cmd = args
-		return nil
+		bbe.be.TaskPayloadCmd(args)
+		return bbe.be.err
 	})
 }
 
@@ -116,14 +99,15 @@ func (bbe *buildbucketEditor) ClearCurrentIsolated() {
 	bbe.tweak(func() error {
 		bbe.casUserPayload = nil
 		bbe.jd.CasUserPayload = nil
-		return nil
+		bbe.be.ClearCurrentIsolated()
+		return bbe.be.err
 	})
 }
 
 func (bbe *buildbucketEditor) ClearDimensions() {
 	bbe.tweak(func() error {
-		bbe.bb.BbagentArgs.Build.Infra.Swarming.TaskDimensions = nil
-		return nil
+		bbe.be.ClearDimensions()
+		return bbe.be.err
 	})
 }
 
@@ -202,12 +186,8 @@ func (bbe *buildbucketEditor) Env(env map[string]string) {
 
 func (bbe *buildbucketEditor) Priority(priority int32) {
 	bbe.tweak(func() error {
-		if priority < 0 {
-			return errors.Reason("negative Priority argument: %d", priority).Err()
-		}
-
-		bbe.bb.BbagentArgs.Build.Infra.Swarming.Priority = priority
-		return nil
+		bbe.be.Priority(priority)
+		return bbe.be.err
 	})
 }
 
@@ -247,12 +227,8 @@ func (bbe *buildbucketEditor) CIPDPkgs(cipdPkgs CIPDPkgs) {
 
 func (bbe *buildbucketEditor) SwarmingHostname(host string) {
 	bbe.tweak(func() (err error) {
-		if host == "" {
-			return errors.New("empty SwarmingHostname")
-		}
-
-		bbe.bb.BbagentArgs.Build.Infra.Swarming.Hostname = host
-		return
+		bbe.be.SwarmingHostname(host)
+		return bbe.be.err
 	})
 }
 
@@ -265,23 +241,15 @@ func (bbe *buildbucketEditor) TaskName(name string) {
 
 func (bbe *buildbucketEditor) Experimental(isExperimental bool) {
 	bbe.tweak(func() error {
-		bbe.bb.BbagentArgs.Build.Input.Experimental = isExperimental
-		return nil
+		bbe.be.Experimental(isExperimental)
+		return bbe.be.err
 	})
 }
 
 func (bbe *buildbucketEditor) Experiments(exps map[string]bool) {
 	bbe.tweak(func() error {
-		enabled := stringset.NewFromSlice(bbe.bb.BbagentArgs.Build.Input.Experiments...)
-		for k, v := range exps {
-			if v {
-				enabled.Add(k)
-			} else {
-				enabled.Del(k)
-			}
-		}
-		bbe.bb.BbagentArgs.Build.Input.Experiments = enabled.ToSortedSlice()
-		return nil
+		bbe.be.Experiments(exps)
+		return bbe.be.err
 	})
 }
 
@@ -298,8 +266,8 @@ func (bbe *buildbucketEditor) PrefixPathEnv(values []string) {
 
 func (bbe *buildbucketEditor) ClearGerritChanges() {
 	bbe.tweak(func() error {
-		bbe.bb.BbagentArgs.Build.Input.GerritChanges = nil
-		return nil
+		bbe.be.ClearGerritChanges()
+		return bbe.be.err
 	})
 }
 
@@ -309,14 +277,8 @@ func (bbe *buildbucketEditor) AddGerritChange(cl *bbpb.GerritChange) {
 	}
 
 	bbe.tweak(func() error {
-		gc := &bbe.bb.BbagentArgs.Build.Input.GerritChanges
-		for _, change := range *gc {
-			if proto.Equal(change, cl) {
-				return nil
-			}
-		}
-		*gc = append(*gc, cl)
-		return nil
+		bbe.be.AddGerritChange(cl)
+		return bbe.be.err
 	})
 }
 
@@ -326,20 +288,14 @@ func (bbe *buildbucketEditor) RemoveGerritChange(cl *bbpb.GerritChange) {
 	}
 
 	bbe.tweak(func() error {
-		gc := &bbe.bb.BbagentArgs.Build.Input.GerritChanges
-		for idx, change := range *gc {
-			if proto.Equal(change, cl) {
-				*gc = append((*gc)[:idx], (*gc)[idx+1:]...)
-				return nil
-			}
-		}
-		return nil
+		bbe.be.RemoveGerritChange(cl)
+		return bbe.be.err
 	})
 }
 
 func (bbe *buildbucketEditor) GitilesCommit(commit *bbpb.GitilesCommit) {
 	bbe.tweak(func() error {
-		bbe.bb.BbagentArgs.Build.Input.GitilesCommit = commit
-		return nil
+		bbe.be.GitilesCommit(commit)
+		return bbe.be.err
 	})
 }
