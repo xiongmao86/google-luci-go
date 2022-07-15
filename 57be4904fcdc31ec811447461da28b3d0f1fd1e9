@@ -22,6 +22,30 @@
       },
       "revId": "57be4904fcdc31ec811447461da28b3d0f1fd1e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b67ae3_e0561e63",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-15T01:36:53Z",
+      "side": 1,
+      "message": "Thanks, added in follow-up: https://crrev.com/c/3765020",
+      "parentUuid": "9ce69dd5_4256c1f1",
+      "range": {
+        "startLine": 659,
+        "startChar": 5,
+        "endLine": 659,
+        "endChar": 20
+      },
+      "revId": "57be4904fcdc31ec811447461da28b3d0f1fd1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
