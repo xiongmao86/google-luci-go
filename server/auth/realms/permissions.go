@@ -70,11 +70,13 @@ func (p Permission) String() string {
 
 // AddFlags appends given flags to a registered permission.
 //
-// Intended to be called during init() time, but may be called later too.
-//
 // Permissions are usually defined in shared packages used by multiple services.
 // Flags that makes sense for one service do not always make sense for another.
 // For that reason RegisterPermission and AddFlags are two separate functions.
+//
+// Must to be called during init() time. If called when the process is already
+// serving requests, flags will be recognized only after internal caches expire,
+// which can take unknown amount of time.
 func (p Permission) AddFlags(flags PermissionFlags) {
 	mu.Lock()
 	defer mu.Unlock()
@@ -93,7 +95,9 @@ func clearPermissions() {
 //
 // Panics if the permission name doesn't look like "<service>.<subject>.<verb>".
 //
-// Intended to be called during init() time, but may be called later too.
+// Must to be called during init() time. If called when the process is already
+// serving requests, new permissions will be recognized only after internal
+// caches expire, which can take unknown amount of time.
 func RegisterPermission(name string) Permission {
 	mu.Lock()
 	defer mu.Unlock()
