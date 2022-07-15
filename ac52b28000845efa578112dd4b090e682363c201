@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "ac52b28000845efa578112dd4b090e682363c201",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0001e33_df951f37",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-15T01:56:39Z",
+      "side": 1,
+      "message": "What if it was aborted by CV, shouldn\u0027t it be still reported as AttemptSTATUS_ABORTED?",
+      "range": {
+        "startLine": 261,
+        "startChar": 8,
+        "endLine": 261,
+        "endChar": 45
+      },
+      "revId": "ac52b28000845efa578112dd4b090e682363c201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
