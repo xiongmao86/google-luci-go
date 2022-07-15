@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb89e25a_d29a8428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-15T20:59:55Z",
+      "side": 1,
+      "message": "After skimming again, I didn\u0027t see anything else to comment on here; is this ready to submit after comments are resolved etc.?",
+      "revId": "256a214bcd348881beb6c58aef7b4c840f543d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
