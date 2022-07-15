@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3887dfc_c971c922",
+        "filename": "common/proto/protowalk/doc.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-15T22:07:36Z",
+      "side": 1,
+      "message": "L32 uses a future tense. \"Fields will then generate ...\", whereas this uses the present tense, \"Fields then generates ...\". Use the same tense?",
+      "range": {
+        "startLine": 41,
+        "startChar": 53,
+        "endLine": 41,
+        "endChar": 62
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06b9f1f6_6cea8728",
         "filename": "common/proto/protowalk/field_processor.go",
         "patchSetId": 16
@@ -66,6 +89,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86d07b93_952c48cc",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-15T22:07:36Z",
+      "side": 1,
+      "message": "nit; seems short enough to be embedded in L123?\n\nif len(setCacheEntry(...)) \u003e 0 {",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "029ce849_7654d6c9",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-15T22:07:36Z",
+      "side": 1,
+      "message": "shouldn\u0027t it be \u0026\u0026? (i.e., if ProcessNever, it should not be processed whichever resurseAttr is?)",
+      "range": {
+        "startLine": 132,
+        "startChar": 39,
+        "endLine": 132,
+        "endChar": 41
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1bbcc5_7a7222ed",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-15T22:07:36Z",
+      "side": 1,
+      "message": "nit; early return with nil if len(processors) \u003d\u003d 0?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c9b0398_73861f68",
         "filename": "common/proto/protowalk/fields.go",
         "patchSetId": 16
@@ -82,6 +174,29 @@
         "startChar": 45,
         "endLine": 127,
         "endChar": 59
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e96654_ea7a7c37",
+        "filename": "common/proto/protowalk/fields_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-15T22:07:36Z",
+      "side": 1,
+      "message": "remove or uncomment?",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 16
       },
       "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
