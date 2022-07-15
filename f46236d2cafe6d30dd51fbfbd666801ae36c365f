@@ -16,6 +16,213 @@
       "message": "PTAL; I think this one is quite ripe at this point...",
       "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b9f1f6_6cea8728",
+        "filename": "common/proto/protowalk/field_processor.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-15T20:56:30Z",
+      "side": 1,
+      "message": "looks like a stale comment",
+      "range": {
+        "startLine": 66,
+        "startChar": 48,
+        "endLine": 66,
+        "endChar": 61
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9699087_84784b20",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-15T20:56:30Z",
+      "side": 1,
+      "message": "this looks fragile and platform-dependent (especially padding), I think it is overkill to check this.",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 54,
+        "endChar": 89
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9b0398_73861f68",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-15T20:56:30Z",
+      "side": 1,
+      "message": "is it ok/expected for FieldProcessor to be stateful? Will its method be called sequentially (non-concurrently)?",
+      "range": {
+        "startLine": 127,
+        "startChar": 45,
+        "endLine": 127,
+        "endChar": 59
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0a29fc_91f98e17",
+        "filename": "common/proto/protowalk/fields_test.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-15T20:56:30Z",
+      "side": 1,
+      "message": "but why? also why mix tabs and spaces",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48972f25_2573c7c8",
+        "filename": "common/proto/protowalk/fields_test.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-15T20:56:30Z",
+      "side": 1,
+      "message": "nit: this is technically unnecessary",
+      "range": {
+        "startLine": 24,
+        "startChar": 64,
+        "endLine": 24,
+        "endChar": 74
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b74b31a_c2d0a5a0",
+        "filename": "common/proto/protowalk/fields_test.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-15T20:56:30Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e30172_49c1538b",
+        "filename": "common/proto/protowalk/fields_test.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-15T20:56:30Z",
+      "side": 1,
+      "message": "spaces\n\nbad",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47edd74_a2bd5580",
+        "filename": "common/proto/protowalk/processor_deprecated.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-15T20:56:30Z",
+      "side": 1,
+      "message": "would it make sense to add end-to-end tests for all \"built-in\" processors?",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a52103a_73d393af",
+        "filename": "common/proto/protowalk/result.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-15T20:56:30Z",
+      "side": 1,
+      "message": "please don\u0027t abuse embedding, it is rarely a good idea, it just leads to hard to read code (\"wtf this field come from?\")",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
