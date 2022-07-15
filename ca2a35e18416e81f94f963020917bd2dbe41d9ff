@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca721550_9a50b5ea",
+        "filename": "server/auth/authdb/db.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-15T21:50:08Z",
+      "side": 1,
+      "message": "for some things like bq, we may already have a project restriction; maybe worth allowing a restriction in this API?",
+      "range": {
+        "startLine": 78,
+        "startChar": 42,
+        "endLine": 78,
+        "endChar": 61
+      },
+      "revId": "ca2a35e18416e81f94f963020917bd2dbe41d9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
