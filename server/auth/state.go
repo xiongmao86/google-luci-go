@@ -229,6 +229,28 @@ func (dr HasPermissionDryRun) Execute(c context.Context, perm realms.Permission,
 	}
 }
 
+// QueryRealms returns a list of realms (across all projects) where the current
+// caller has the given permission.
+//
+// Semantically it is equivalent to visiting all explicitly defined realms
+// (plus "<project>:@root" and "<project>:@legacy"), and calling
+// HasPermission(perm, realm, attr) for each of them.
+//
+// The permission `perm` should be flagged in the process with
+// UsedInQueryRealms flag, which lets the runtime know it must prepare indexes
+// for the corresponding QueryRealms call.
+//
+// The list of realms is returned in some arbitrary order.
+//
+// Returns an error only if the check itself failed due to a misconfiguration
+// or transient issues. This should usually result in an Internal error.
+func QueryRealms(ctx context.Context, id identity.Identity, perm realms.Permission, attrs realms.Attrs) ([]string, error) {
+	if s := GetState(ctx); s != nil {
+		return s.DB().QueryRealms(ctx, s.User().Identity, perm, attrs)
+	}
+	return nil, ErrNotConfigured
+}
+
 // ShouldEnforceRealmACL is true if the service should enforce the realm's ACLs.
 //
 // Based on `enforce_in_service` realm data. Exists temporarily during the
