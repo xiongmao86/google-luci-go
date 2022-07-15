@@ -16,6 +16,23 @@
       "message": "Extremely important CL.",
       "revId": "61bcaf8d52bbfae05188db96a738b70f3dec4816",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfa6852_5b74fbcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-15T22:09:12Z",
+      "side": 1,
+      "message": "ping",
+      "revId": "61bcaf8d52bbfae05188db96a738b70f3dec4816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
