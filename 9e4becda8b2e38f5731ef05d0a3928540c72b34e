@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7472a15_8ff64c79",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-15T00:12:54Z",
+      "side": 1,
+      "message": "If you think of the return struct as the value and name of the policy as pointer, this is effectively a passing by value vs passing by pointer situation. As a starlark writer, it\u0027s clear to me `googler_policy` is just a local variable and has no meaning outside of starlark file. But by providing the ability to reference a policy by its name, I think it\u0027s reasonable to imply that a policy is a singleton and if two cq-group refers to the same singleton, they should be sharing this singleton.",
+      "parentUuid": "0f981ede_56f17b27",
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8c51672_3f14e269",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
         "patchSetId": 5
