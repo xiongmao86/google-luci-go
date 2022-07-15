@@ -52,6 +52,24 @@
       "parentUuid": "79f0aa6d_4c75365d",
       "revId": "1a0619fc8c9d4886273e462a05be953783ae5546",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23f4b8b_881dccf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-07-15T16:25:29Z",
+      "side": 1,
+      "message": "The only times it\u0027ll break is:\n\n- go.mod contains a replace statement\n- the path of a tool changes\n\nThe later is trivial. The former hopefully will not be a problem anymore now that GAEv1 is out of the picture.\n\nI\u0027ll still commit, we can remove, revert or refactor later on.",
+      "parentUuid": "609454c4_9b77b5e6",
+      "revId": "1a0619fc8c9d4886273e462a05be953783ae5546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
