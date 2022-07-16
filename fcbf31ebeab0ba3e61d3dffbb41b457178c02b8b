@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1072416d_40fe6ef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:12:48Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "fcbf31ebeab0ba3e61d3dffbb41b457178c02b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70acd6f_6005283f",
+        "filename": "server/auth/realms/permissions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:12:48Z",
+      "side": 1,
+      "message": "nit; it would be great if this could:\n  * set a bit once one of the non-Register functions is called\n  * panic on RegisterPermission if the bit is set\n  \nTo avoid spooky stuff where early calls to the observer functions return different stuff than later calls...",
+      "revId": "fcbf31ebeab0ba3e61d3dffbb41b457178c02b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
