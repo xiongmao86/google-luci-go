@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d843ea67_428db7e1",
+        "filename": "common/proto/protowalk/doc.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "reworked this doc",
+      "parentUuid": "e3887dfc_c971c922",
+      "range": {
+        "startLine": 41,
+        "startChar": 53,
+        "endLine": 41,
+        "endChar": 62
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06b9f1f6_6cea8728",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-15T20:56:30Z",
       "side": 1,
       "message": "looks like a stale comment",
+      "range": {
+        "startLine": 66,
+        "startChar": 48,
+        "endLine": 66,
+        "endChar": 61
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d712c3ab_404d70de",
+        "filename": "common/proto/protowalk/field_processor.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06b9f1f6_6cea8728",
       "range": {
         "startLine": 66,
         "startChar": 48,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1002accc_22f9d8e3",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9699087_84784b20",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 54,
+        "endChar": 89
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86d07b93_952c48cc",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-07-15T22:07:36Z",
       "side": 1,
       "message": "nit; seems short enough to be embedded in L123?\n\nif len(setCacheEntry(...)) \u003e 0 {",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76130282_b910f366",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86d07b93_952c48cc",
       "range": {
         "startLine": 122,
         "startChar": 14,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95a7d66c_a8b584b2",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "no, this is correct; Consider:\n\n```\nmessage A {\n  B b \u003d 1;\n}\n\nmessage B {\n  string field \u003d 1 [(mything).process \u003d true];\n}\n```\n\nThe entry for `A.b` would look like `ProcessNever + RecurseOne`, that is, when processing A, we need to recurse into `b`, even though we don\u0027t directly process `b`.\n\nAdded comment.",
+      "parentUuid": "029ce849_7654d6c9",
+      "range": {
+        "startLine": 132,
+        "startChar": 39,
+        "endLine": 132,
+        "endChar": 41
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f1bbcc5_7a7222ed",
         "filename": "common/proto/protowalk/fields.go",
         "patchSetId": 16
@@ -146,6 +266,30 @@
       "writtenOn": "2022-07-15T22:07:36Z",
       "side": 1,
       "message": "nit; early return with nil if len(processors) \u003d\u003d 0?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a778c60c_6b8cda07",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "done in Fields",
+      "parentUuid": "3f1bbcc5_7a7222ed",
       "range": {
         "startLine": 30,
         "startChar": 1,
@@ -169,6 +313,30 @@
       "writtenOn": "2022-07-15T20:56:30Z",
       "side": 1,
       "message": "is it ok/expected for FieldProcessor to be stateful? Will its method be called sequentially (non-concurrently)?",
+      "range": {
+        "startLine": 127,
+        "startChar": 45,
+        "endLine": 127,
+        "endChar": 59
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f71af66_3b75ce71",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "I\u0027ve updated docs on FieldProcessor itself to indicate the expectation.",
+      "parentUuid": "7c9b0398_73861f68",
       "range": {
         "startLine": 127,
         "startChar": 45,
@@ -204,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "967d6c9f_80c187ba",
+        "filename": "common/proto/protowalk/fields_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "This is a convention we (or, at least, I 😊) use to indicate:\n  * I thought about turning Parallel on here, but\n  * I can\u0027t, for the commented reason above.",
+      "parentUuid": "40e96654_ea7a7c37",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f0a29fc_91f98e17",
         "filename": "common/proto/protowalk/fields_test.proto",
         "patchSetId": 16
@@ -215,6 +407,30 @@
       "writtenOn": "2022-07-15T20:56:30Z",
       "side": 1,
       "message": "but why? also why mix tabs and spaces",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a996b4_f4275157",
+        "filename": "common/proto/protowalk/fields_test.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "this is copypasted from another proto in the repo... I didn\u0027t even notice it.",
+      "parentUuid": "6f0a29fc_91f98e17",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -248,6 +464,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c260bce_c95424f0",
+        "filename": "common/proto/protowalk/fields_test.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48972f25_2573c7c8",
+      "range": {
+        "startLine": 24,
+        "startChar": 64,
+        "endLine": 24,
+        "endChar": 74
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b74b31a_c2d0a5a0",
@@ -261,6 +501,30 @@
       "writtenOn": "2022-07-15T20:56:30Z",
       "side": 1,
       "message": "tab",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee731db5_31941971",
+        "filename": "common/proto/protowalk/fields_test.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b74b31a_c2d0a5a0",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -294,6 +558,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded5b02d_02c7f124",
+        "filename": "common/proto/protowalk/fields_test.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9e30172_49c1538b",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b47edd74_a2bd5580",
@@ -317,6 +605,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbbce21_697abab9",
+        "filename": "common/proto/protowalk/processor_deprecated.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "They exist, just not in separate test files; I\u0027ve moved them to their own files.",
+      "parentUuid": "b47edd74_a2bd5580",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a52103a_73d393af",
@@ -330,6 +642,30 @@
       "writtenOn": "2022-07-15T20:56:30Z",
       "side": 1,
       "message": "please don\u0027t abuse embedding, it is rarely a good idea, it just leads to hard to read code (\"wtf this field come from?\")",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d993e8f_47b13281",
+        "filename": "common/proto/protowalk/result.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-16T00:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a52103a_73d393af",
       "range": {
         "startLine": 37,
         "startChar": 1,
