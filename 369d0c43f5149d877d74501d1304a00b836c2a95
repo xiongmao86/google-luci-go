@@ -16,6 +16,23 @@
       "message": "PTAL. This is the replacement of https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3739389 \n\nHave tested with below led jobs:\n- bootstrapped, use CAS reference \"3147cb0c9756a34f3b835c57d22c4af8ef4d181e660867a2fea183a7f92cadd9/1016\": https://chromium-swarm.appspot.com/task?id\u003d5c129b1a9b977810\n\n- vanilla recipe, use CAS reference \"59a0ee8f1842ea4c51b417453dd918d15da42067b9d79736ae1ca2c17a21ea96/91\": https://chromium-swarm.appspot.com/task?id\u003d5c129c049c4c4810\n\n- vanilla recipe, use CIPD version \"git_revision:c56b8ca6c7d047ebdba0865ec54c9eeb66741b7d\"\nhttps://chromium-swarm.appspot.com/task?id\u003d5c129c98149c3710",
       "revId": "369d0c43f5149d877d74501d1304a00b836c2a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1661e2e2_01a2d634",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2022-07-18T18:14:15Z",
+      "side": 1,
+      "message": "Hi friendly ping on this",
+      "revId": "369d0c43f5149d877d74501d1304a00b836c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
