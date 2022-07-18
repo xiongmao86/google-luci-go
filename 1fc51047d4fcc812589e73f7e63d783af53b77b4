@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bddd5090_36d0bbb7",
+        "filename": "deploy/api/modelpb/asset.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-18T23:00:47Z",
+      "side": 1,
+      "message": "so...if a failure happens for the first time, the consecutive failure value would be 0? any reason to exclude the current failure? It can mislead readers of the information in UI/messages/logs/etc, if consecutive failure \u003d\u003d 0 means either 0 or 1 failure? maybe, this could be named as previous_consecutive_failures or last_consecutive_failures, so that it\u0027d be easier to remember the meaning of this var when you name labels in ui/msgs/logs/etc for UX?",
+      "range": {
+        "startLine": 162,
+        "startChar": 36,
+        "endLine": 162,
+        "endChar": 78
+      },
+      "revId": "1fc51047d4fcc812589e73f7e63d783af53b77b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36da169_02f055db",
+        "filename": "deploy/service/model/history.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-18T23:00:47Z",
+      "side": 1,
+      "message": "I\u0027d name it as recordAndNotify().",
+      "range": {
+        "startLine": 75,
+        "startChar": 26,
+        "endLine": 75,
+        "endChar": 41
+      },
+      "revId": "1fc51047d4fcc812589e73f7e63d783af53b77b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
