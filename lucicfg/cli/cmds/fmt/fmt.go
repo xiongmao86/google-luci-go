@@ -21,6 +21,7 @@ import (
 	"fmt"
 	"io/ioutil"
 	"os"
+	"path/filepath"
 	"sync"
 
 	"github.com/bazelbuild/buildtools/build"
@@ -32,6 +33,9 @@ import (
 	"go.chromium.org/luci/lucicfg/buildifier"
 	"go.chromium.org/luci/lucicfg/cli/base"
 )
+
+var configExt = ".txt"
+var folderToConfigMap = make(map[string]string)
 
 // Cmd is 'fmt' subcommand.
 func Cmd(params base.Parameters) *subcommands.Command {
@@ -112,8 +116,14 @@ func (fr *fmtRun) run(ctx context.Context, inputs []string) (*fmtResult, error) 
 		l.Unlock()
 	}
 
+	// The visit method will all the .star files within the directory
 	errs := buildifier.Visit(base.PathLoader, files, func(path string, body []byte, f *build.File) errors.MultiError {
+		// fmt.Println(f.Path)
+		var config = findStarlarkConfig(f)
+		fmt.Printf("This is the config found - %s for file %s \n", config, f.Path)
+		// Code to find the cfg file. If found, use it, else dont pass it through to build.format
 		formatted := build.Format(f)
+		// fmt.Print("after rewrite")
 		if bytes.Equal(body, formatted) {
 			outcome(path, outcomeGood, nil)
 			return nil
@@ -156,4 +166,38 @@ func (fr *fmtRun) run(ctx context.Context, inputs []string) (*fmtResult, error) 
 		return &res, errs
 	}
 	return &res, nil
+}
+
+func findStarlarkConfig(f *build.File) string {
+
+	parent := filepath.Dir(f.Path)
+	// fmt.Println(parent)
+
+	// Traverse starting from current file location upwards until config file is found
+	for parent != "/usr/local/google/home/rgw/chromium/src/infra/config/subprojects/chromium/ci" {
+		filesWithinDirectory, _ := ioutil.ReadDir(parent)
+
+		for _, fileName := range filesWithinDirectory {
+			// If we have seen config for this folder already, return it
+			if config, ok := folderToConfigMap[parent]; ok {
+				fmt.Printf("Found config for %s\n", parent)
+				return config
+			}
+			// Return config if found
+			if filepath.Ext(fileName.Name()) == configExt {
+				folderToConfigMap[parent] = fileName.Name()
+				return fileName.Name()
+			}
+		}
+		parent = filepath.Dir(parent)
+		// fmt.Println(parent)
+	}
+
+	return ""
+	// Get parent directory
+	// Get all files within that directory
+	// If there is a config file
+	// Load it for that file, return the configuration for it
+	// Go into next parent directory do logic again
+
 }

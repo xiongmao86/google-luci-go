@@ -93,6 +93,7 @@ func (f *Finding) Format() string {
 // Returns all findings and a non-nil error (usually a MultiError) if some
 // findings are blocking.
 func Lint(loader interpreter.Loader, paths []string, lintChecks []string) (findings []*Finding, err error) {
+	fmt.Println("Doing lint")
 	checks, err := normalizeLintChecks(lintChecks)
 	if err != nil {
 		return nil, err
@@ -143,6 +144,7 @@ func Lint(loader interpreter.Loader, paths []string, lintChecks []string) (findi
 			}
 		}
 		if checkFmt && !bytes.Equal(build.Format(f), body) {
+			fmt.Println(f.Path)
 			merr = append(merr, &Finding{
 				Path:       path,
 				Category:   formattingCategory,
@@ -152,6 +154,12 @@ func Lint(loader interpreter.Loader, paths []string, lintChecks []string) (findi
 		}
 		return merr
 	})
+	luci := LucicfgFmtConfig{
+		ArgumentNameOrdering: []string{
+			"test.123",
+		},
+	}
+	fmt.Println(luci)
 	if len(errs) == 0 {
 		return findings, nil
 	}
@@ -189,6 +197,7 @@ type Visitor func(path string, body []byte, f *build.File) errors.MultiError
 //
 // Collects all errors from all callbacks in a single joint multi-error.
 func Visit(loader interpreter.Loader, paths []string, v Visitor) errors.MultiError {
+	fmt.Println(paths)
 	initTables()
 
 	m := sync.Mutex{}
