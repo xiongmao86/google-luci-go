@@ -33,6 +33,24 @@
       "message": "nit; it would be great if this could:\n  * set a bit once one of the non-Register functions is called\n  * panic on RegisterPermission if the bit is set\n  \nTo avoid spooky stuff where early calls to the observer functions return different stuff than later calls...",
       "revId": "fcbf31ebeab0ba3e61d3dffbb41b457178c02b8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f3d069_b7e1e97f",
+        "filename": "server/auth/realms/permissions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-18T17:38:05Z",
+      "side": 1,
+      "message": "Done. I was initially trying to avoid that to make tests simpler to write, but I converted tests to register permission in init() anyway, so whatever.",
+      "parentUuid": "c70acd6f_6005283f",
+      "revId": "fcbf31ebeab0ba3e61d3dffbb41b457178c02b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
