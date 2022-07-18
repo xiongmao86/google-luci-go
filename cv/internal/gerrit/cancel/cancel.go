@@ -131,8 +131,12 @@ func (in *Input) panicIfInvalid() {
 	}
 }
 
-// Cancel removes or "deactivates" CQ-triggering votes on a CL and posts the
-// given message.
+// Cancel removes or "deactivates" the trigger that made CV start processing the
+// current run, whether by removing votes on a CL and posting the given message,
+// or by updating the datastore entity associated with the CL; this, depending
+// on the RunMode of the Run.
+//
+// For vote-removal-based cancellations:
 //
 // Returns error tagged with `ErrPreconditionFailedTag` if one of the
 // following conditions is matched.
@@ -151,7 +155,14 @@ func (in *Input) panicIfInvalid() {
 //   * reason for abnormality,
 //   * special `botdata.BotData` which ensures CV won't consider previously
 //     triggering votes as triggering in the future.
-func Cancel(ctx context.Context, gFactory gerrit.Factory, in Input) error {
+//
+// Alternatively, in the case of a new patchset run:
+//
+// Updates the CLEntity to record that CV is not to create new patchset runs
+// with the current patchset or lower. This prevents trigger.Find() from
+// continuing to return a trigger for this patchset, analog to the effect of
+// removing a cq vote on gerrit.
+func Cancel(ctx context.Context, gFactory gerrit.Factory, clm *changelist.Mutator, in Input) error {
 	in.panicIfInvalid()
 	if in.CL.AccessKindFromCodeReviewSite(ctx, in.LUCIProject) != changelist.AccessGranted {
 		return errors.New("failed to cancel trigger because CV lost access to this CL", ErrPreconditionFailedTag)
@@ -160,8 +171,10 @@ func Cancel(ctx context.Context, gFactory gerrit.Factory, in Input) error {
 		logging.Warningf(ctx, "FIXME Cancel was given empty in AttentionReason.")
 		in.AttentionReason = usertext.StoppedRun
 	}
-	if err := ensurePSLatestInCV(ctx, in.CL); err != nil {
-		return err
+	if in.Trigger.Mode != string(run.NewPatchsetRun) {
+		if err := ensurePSLatestInCV(ctx, in.CL); err != nil {
+			return err
+		}
 	}
 
 	c := change{
@@ -184,7 +197,38 @@ func Cancel(ctx context.Context, gFactory gerrit.Factory, in Input) error {
 		return err
 	}
 	defer close()
-	return cancelLeased(leaseCtx, &c, &in)
+	switch in.Trigger.Mode {
+	case string(run.NewPatchsetRun):
+		if err := cancelByUpdatingCLEntity(ctx, clm, in); err != nil {
+			return err
+		}
+		return c.postCancelMessage(
+			ctx,
+			in.CL.Snapshot.GetGerrit().GetInfo(),
+			fmt.Sprintf("%s\n\n", in.Message),
+			in.Trigger,
+			in.RunCLExternalIDs,
+			in.Notify,
+			in.AddToAttentionSet,
+			in.AttentionReason,
+		)
+
+	default:
+		return cancelLeased(leaseCtx, &c, &in)
+	}
+}
+
+func cancelByUpdatingCLEntity(ctx context.Context, clm *changelist.Mutator, in Input) error {
+	_, err := clm.Update(ctx, in.LUCIProject, in.CL.ID, func(cl *changelist.CL) error {
+		switch {
+		case cl.TriggerNewPatchsetRunAfterPS < in.CL.Snapshot.Patchset:
+			cl.TriggerNewPatchsetRunAfterPS = in.CL.Snapshot.Patchset
+		default:
+			logging.Warningf(ctx, "cl.TriggerNewPatchsetRunAfterPS has already been updated, race?")
+		}
+		return nil
+	})
+	return err
 }
 
 // TODO(tandrii): merge with prjmanager/purger's error messages.

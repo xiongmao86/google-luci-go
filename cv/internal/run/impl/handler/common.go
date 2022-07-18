@@ -147,7 +147,7 @@ func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCa
 		for i := range toCancel {
 			i := i
 			work <- func() error {
-				err := cancel.Cancel(ctx, impl.GFactory, cancel.Input{
+				err := cancel.Cancel(ctx, impl.GFactory, impl.CLMutator, cancel.Input{
 					CL:                cls[i],
 					Trigger:           toCancel[i].Trigger,
 					LUCIProject:       luciProject,
