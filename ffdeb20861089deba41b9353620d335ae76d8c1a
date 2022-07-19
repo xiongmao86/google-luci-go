@@ -16,6 +16,52 @@
       "message": "PTAL, thanks.",
       "revId": "ffdeb20861089deba41b9353620d335ae76d8c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356a2417_f1dd19ef",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-19T20:26:14Z",
+      "side": 1,
+      "message": "Nit: move this check to the beginning, so we could save the parse if we don\u0027t have to.",
+      "range": {
+        "startLine": 230,
+        "startChar": 91,
+        "endLine": 230,
+        "endChar": 117
+      },
+      "revId": "ffdeb20861089deba41b9353620d335ae76d8c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36bbe97a_1045a35c",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-19T20:26:14Z",
+      "side": 1,
+      "message": "Need to make sure !IsEnded(b.Status).\n\nOr as I mentioned in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3738973/comments/eec7f46a_2091be71, we need to add the check of IsEnded(b.Status) to protoutil.SetStatus().",
+      "range": {
+        "startLine": 230,
+        "startChar": 91,
+        "endLine": 230,
+        "endChar": 110
+      },
+      "revId": "ffdeb20861089deba41b9353620d335ae76d8c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
