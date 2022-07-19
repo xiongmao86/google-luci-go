@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5f7013_ea1472a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-19T18:32:04Z",
+      "side": 1,
+      "message": "Thanks Yiwei, I will make a follow-up to update test + comment",
+      "revId": "3499dd2f830db0e71c40d8eefa3da9fb8e611308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b07ee79_47050d2a",
@@ -18,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b116a6dc_bfc04ee1",
+        "filename": "lucicfg/testdata/cq/location_filter_direct.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-19T18:32:04Z",
+      "side": 1,
+      "message": "Putting it in full_example.star SGTM, the main reason why I didn\u0027t change full_example.star in this change is that outputting location_filters is still under (version-dependent) \"experiment\", i.e. lucicfg outputs locatin_filters in version 1.31.1 onwards, so enabling it in tests requires enabling that experiment, until the experiment conditional is removed (which should be done after 100% of configs are migrated).",
+      "parentUuid": "9b07ee79_47050d2a",
+      "revId": "3499dd2f830db0e71c40d8eefa3da9fb8e611308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e766cc8e_6ff9ba17",
@@ -31,6 +66,30 @@
       "writtenOn": "2022-07-19T17:24:09Z",
       "side": 1,
       "message": "This comment doesn\u0027t sound correct to me.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 10
+      },
+      "revId": "3499dd2f830db0e71c40d8eefa3da9fb8e611308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a943ce_9180af65",
+        "filename": "lucicfg/testdata/cq/location_filter_direct.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-19T18:32:04Z",
+      "side": 1,
+      "message": "Thanks for noting this, this was copied and accidentally not changed.",
+      "parentUuid": "e766cc8e_6ff9ba17",
       "range": {
         "startLine": 1,
         "startChar": 0,
