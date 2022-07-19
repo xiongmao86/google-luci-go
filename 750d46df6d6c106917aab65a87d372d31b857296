@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b57d5e_80158b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-19T20:18:18Z",
+      "side": 1,
+      "message": "(drive-by lgtm)",
+      "revId": "750d46df6d6c106917aab65a87d372d31b857296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d38228_53320a0e",
+        "filename": "lucicfg/doc/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-19T20:18:18Z",
+      "side": 1,
+      "message": "looks like this is slipping in from another CL? Probably worth landing this part separately?\n\n(I thought we had presubmit to catch this...)",
+      "revId": "750d46df6d6c106917aab65a87d372d31b857296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae85a16_732c3882",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-19T20:18:18Z",
+      "side": 1,
+      "message": "nit: apply",
+      "range": {
+        "startLine": 277,
+        "startChar": 57,
+        "endLine": 277,
+        "endChar": 63
+      },
+      "revId": "750d46df6d6c106917aab65a87d372d31b857296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
