@@ -33,6 +33,86 @@
       "message": "Hi friendly ping on this",
       "revId": "369d0c43f5149d877d74501d1304a00b836c2a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fea8a8a_b6910608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-19T19:32:21Z",
+      "side": 1,
+      "message": "lgtm w/ suggestions (possibly for followup)",
+      "revId": "369d0c43f5149d877d74501d1304a00b836c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26d274b_e0af04d6",
+        "filename": "led/ledcli/edit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-19T19:32:21Z",
+      "side": 1,
+      "message": "probably these should be marked deprecated?",
+      "revId": "369d0c43f5149d877d74501d1304a00b836c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee76cc27_ed117af5",
+        "filename": "led/ledcli/edit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-19T19:32:21Z",
+      "side": 1,
+      "message": "it would be great if the r* options could be implemented via edit-payload, though maybe this isn\u0027t easy to do?",
+      "range": {
+        "startLine": 177,
+        "startChar": 26,
+        "endLine": 177,
+        "endChar": 37
+      },
+      "revId": "369d0c43f5149d877d74501d1304a00b836c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e28d4c_1207b928",
+        "filename": "led/ledcmd/edit_payload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-19T19:32:21Z",
+      "side": 1,
+      "message": "I would consider moving this behavior into HighLevelEditor; then `edit` and `edit-payload` would both back into the same code",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "369d0c43f5149d877d74501d1304a00b836c2a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
