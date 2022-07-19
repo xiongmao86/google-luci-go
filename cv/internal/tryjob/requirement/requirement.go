@@ -415,31 +415,38 @@ func shouldInclude(ctx context.Context, in Input, er *rand.Rand, b *cfgpb.Verifi
 	// Check for LocationRegexp match to decide whether to skip the builder.
 	// Also evaluate with LocationFilter (if it is set) to assess the
 	// correctness of LocationFilter matching.
-	matched, err := locationMatch(ctx, b.LocationRegexp, b.LocationRegexpExclude, in.CLs)
+	locationRegexpMatched, err := locationMatch(ctx, b.LocationRegexp, b.LocationRegexpExclude, in.CLs)
 	if err != nil {
-
+		return skipBuilder, nil, err
+	}
+	locationFilterMatched, err := locationFilterMatch(ctx, b.LocationFilters, in.CLs)
+	if err != nil {
 		return skipBuilder, nil, err
 	}
 
-	if len(b.LocationFilters) > 0 {
-		locationFilterMatched, err := locationFilterMatch(ctx, b.LocationFilters, in.CLs)
-		if err != nil {
-			return skipBuilder, nil, err
-		} else if matched != locationFilterMatched {
-			// If the result using LocationRegexp is not the same as LocationFilter,
-			// we want to know about it because this means that locationFilterMatch
-			// is not correct.
-			logging.Fields{
-				"location_regexp":         b.LocationRegexp,
-				"location_regexp_exclude": b.LocationRegexpExclude,
-				"location_filters":        b.LocationFilters,
-				"location_regexp result":  matched,
-				"location_filters result": locationFilterMatched,
-			}.Errorf(ctx, "LocationFilters and LocationRegexp did not give the same result.")
+	// If only LocationFilters was specified, use it as the source of truth.
+	if len(b.LocationRegexp)+len(b.LocationRegexpExclude) == 0 && len(b.LocationFilters) > 0 {
+		if !locationFilterMatched {
+			return skipBuilder, nil, nil
 		}
 	}
 
-	if !matched {
+	// If LocationRegexp was specified, then use that as the source of truth,
+	// and log differences with LocationFilters.
+	if len(b.LocationFilters) > 0 && len(b.LocationRegexp)+len(b.LocationRegexpExclude) > 0 &&
+		locationRegexpMatched != locationFilterMatched {
+		// If the result using LocationRegexp is not the same as LocationFilter,
+		// we want to know about it because this means that locationFilterMatch
+		// is not correct.
+		logging.Fields{
+			"location_regexp":         b.LocationRegexp,
+			"location_regexp_exclude": b.LocationRegexpExclude,
+			"location_filters":        b.LocationFilters,
+			"location_regexp result":  locationRegexpMatched,
+			"location_filters result": locationFilterMatched,
+		}.Errorf(ctx, "LocationFilters and LocationRegexp did not give the same result.")
+	}
+	if len(b.LocationRegexp)+len(b.LocationRegexpExclude) > 0 && !locationRegexpMatched {
 		return skipBuilder, nil, nil
 	}
 
