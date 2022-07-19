@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec41d2d_62861601",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-19T18:46:15Z",
+      "side": 1,
+      "message": "We could also hold off on changing full_example.star until the experiment is removed; I would also be OK with that.",
+      "revId": "8bb902b2939965c45ef576801e62a8f31c3d32df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e418d7_d9521840",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-19T18:46:15Z",
+      "side": 1,
+      "message": "I could potentially do this change in this CL, or a separate CL.",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 45
+      },
+      "revId": "8bb902b2939965c45ef576801e62a8f31c3d32df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
