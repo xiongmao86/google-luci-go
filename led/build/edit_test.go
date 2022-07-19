@@ -108,5 +108,38 @@ func TestEdit(t *testing.T) {
 				So(len(b.Input.GerritChanges), ShouldEqual, 0)
 			})
 		})
+
+		Convey(`CIPDPkgs`, func() {
+			b.Input.GerritChanges = []*bbpb.GerritChange{
+				{
+					Host:     "host",
+					Project:  "project",
+					Change:   1,
+					Patchset: 1,
+				},
+			}
+
+			Convey(`remove wrong cl`, func() {
+				e.RemoveGerritChange(&bbpb.GerritChange{
+					Host:     "host",
+					Project:  "project",
+					Change:   2,
+					Patchset: 1,
+				})
+				So(e.Err(), ShouldBeNil)
+				So(len(b.Input.GerritChanges), ShouldEqual, 1)
+			})
+
+			Convey(`works`, func() {
+				e.RemoveGerritChange(&bbpb.GerritChange{
+					Host:     "host",
+					Project:  "project",
+					Change:   1,
+					Patchset: 1,
+				})
+				So(e.Err(), ShouldBeNil)
+				So(len(b.Input.GerritChanges), ShouldEqual, 0)
+			})
+		})
 	})
 }

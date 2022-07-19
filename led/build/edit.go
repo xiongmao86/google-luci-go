@@ -16,6 +16,7 @@ package build
 
 import (
 	"encoding/json"
+	"strings"
 
 	"github.com/golang/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
@@ -41,7 +42,9 @@ func ensureBuildBasic(b *bbpb.Build) {
 			Properties: &structpb.Struct{},
 		},
 		Infra: &bbpb.BuildInfra{
-			Buildbucket: &bbpb.BuildInfra_Buildbucket{},
+			Buildbucket: &bbpb.BuildInfra_Buildbucket{
+				Agent: &
+			},
 			Swarming:    &bbpb.BuildInfra_Swarming{},
 			Logdog:      &bbpb.BuildInfra_LogDog{},
 		},
@@ -140,6 +143,19 @@ func (e *Editor) Properties(props map[string]string, auto bool) {
 			panic(errors.Annotate(err, "impossible").Err())
 		}
 
+		return nil
+	})
+}
+
+func (e *Editor) CIPDPkgs(cipdPkgs map[string]string) {
+	if len(cipdPkgs) == 0 {
+		return
+	}
+	e.tweak(func() error {
+
+		currentPkgs := fromBuildbucketAgentInputData(e.b.Infra.Buildbucket.Agent.Input.Data)
+		updatedPkgs := updateCIPDPkgs(currentPkgs, cipdPkgs)
+		e.b.Infra.Buildbucket.Agent.Input.Data = toBuildbucketAgentInputData(updatedPkgs)
 		return nil
 	})
 }
