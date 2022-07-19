@@ -55,6 +55,10 @@ var (
 	unknownPerm = realms.RegisterPermission("luci.dev.unknown")
 )
 
+func init() {
+	perm1.AddFlags(realms.UsedInQueryRealms)
+}
+
 func TestSnapshotDB(t *testing.T) {
 	c := context.Background()
 
@@ -253,6 +257,15 @@ func TestSnapshotDB(t *testing.T) {
 						},
 					},
 					{
+						Name: "another:realm",
+						Bindings: []*protocol.Binding{
+							{
+								Permissions: []uint32{0},
+								Principals:  []string{"user:realm@example.com"},
+							},
+						},
+					},
+					{
 						Name: "proj:empty",
 					},
 				},
@@ -321,6 +334,43 @@ func TestSnapshotDB(t *testing.T) {
 			ok, err = db.HasPermission(c, "user:cond@example.com", perm2, "proj:some/realm", realms.Attrs{"a": "ok_1"})
 			So(err, ShouldBeNil)
 			So(ok, ShouldBeFalse)
+		})
+
+		Convey("QueryRealms works", func() {
+			// A direct hit.
+			r, err := db.QueryRealms(c, "user:realm@example.com", perm1, "", nil)
+			sort.Strings(r)
+			So(err, ShouldBeNil)
+			So(r, ShouldResemble, []string{"another:realm", "proj:some/realm"})
+
+			// Filtering by project.
+			r, err = db.QueryRealms(c, "user:realm@example.com", perm1, "proj", nil)
+			So(err, ShouldBeNil)
+			So(r, ShouldResemble, []string{"proj:some/realm"})
+
+			// A hit through a group.
+			r, err = db.QueryRealms(c, "user:abc@example.com", perm1, "", nil)
+			So(err, ShouldBeNil)
+			So(r, ShouldResemble, []string{"proj:some/realm"})
+		})
+
+		Convey("QueryRealms with conditional bindings", func() {
+			r, err := db.QueryRealms(c, "user:cond@example.com", perm1, "", nil)
+			So(err, ShouldBeNil)
+			So(r, ShouldBeEmpty)
+
+			r, err = db.QueryRealms(c, "user:cond@example.com", perm1, "", realms.Attrs{"a": "ok_1"})
+			So(err, ShouldBeNil)
+			So(r, ShouldResemble, []string{"proj:some/realm"})
+
+			r, err = db.QueryRealms(c, "user:cond@example.com", perm1, "", realms.Attrs{"a": "???"})
+			So(err, ShouldBeNil)
+			So(r, ShouldBeEmpty)
+		})
+
+		Convey("QueryRealms with unindexed permission", func() {
+			_, err := db.QueryRealms(c, "user:realm@example.com", perm2, "", nil)
+			So(err, ShouldErrLike, "permission luci.dev.testing2 cannot be used in QueryRealms")
 		})
 
 		Convey("GetRealmData works", func() {
