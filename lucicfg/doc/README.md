@@ -2313,8 +2313,8 @@ See https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cv/#l
 * **cancel_stale_tryjobs**: unused anymore, but kept for backward compatibility.
 * **verifiers**: a list of [luci.cq_tryjob_verifier(...)](#luci.cq-tryjob-verifier) specifying what checks to run on a pending CL. See [luci.cq_tryjob_verifier(...)](#luci.cq-tryjob-verifier) for all details. As a shortcut, each entry can also either be a dict or a string. A dict is an alias for `luci.cq_tryjob_verifier(**entry)` and a string is an alias for `luci.cq_tryjob_verifier(builder = entry)`.
 * **additional_modes**: either a single [cq.run_mode(...)](#cq.run-mode) or a list of [cq.run_mode(...)](#cq.run-mode) defining additional run modes supported by this CQ group apart from standard DRY_RUN and FULL_RUN. If specified, CQ will create the Run with the first mode for which triggering conditions are fulfilled. If there is no such mode, CQ will fallback to standard DRY_RUN or FULL_RUN.
-* **user_quotas**: a list of [cq.quota_policy(...)](#cq.quota-policy) or None. They specify per-user quota policies for users and groups. At the time of a Run creation, CV looks up and picks the first matching quota policy for the CL owner, and applies the policy to the Run. If no matching policy is found, then `user_quota_default` will be applied to the Run. Each policy must have at least one user or group.
-* **user_quota_default**: [cq.quota_policy(...)](#cq.quota-policy) or None. If None, the users who don't have a policy in `user_quotas` will be granted unlimited quotas. The policy must have empty users and groups.
+* **user_quotas**: a list of [cq.quota_policy(...)](#cq.quota-policy) or None. They specify per-user quota policies for given users or groups. At the time of Run creation, CV looks up and picks the first matching quota policy for the CL owner, and applies the policy to the Run. If no matching policy is found, then `user_quota_default` will be applied to the Run. Each policy must specify at least one user or group.
+* **user_quota_default**: [cq.quota_policy(...)](#cq.quota-policy) or None. If None, the users who don't have a policy in `user_quotas` will be granted unlimited quotas. The policy must not specify users and groups.
 
 
 
@@ -3402,8 +3402,36 @@ find how quota policies are used in cq_group(...).
 * **name**: the name of the policy to configure. Must be unqiue in the ConfigGroup. Must match regex '^[0-9A-Za-z][0-9A-Za-z\.\-@_+]{0,511}$'. Required.
 * **users**: a list of user identities, which is an email typically, to apply the quota policy to.
 * **groups**: a list of chrome infra auth group names to appliy the quota policy to.
-* **run_limits**: Run limits to apply. See cq.run_limits(...) for more details. If omitted, unlimited run quotas are granted to the users and groups.
-* **tryjob_limits**: Tryjob limits to apply. See cq.tryjob_limits(...) for more details. If omitted, unlimited tryjob quotas are granted to the users and groups.
+* **run_limits**: Run limits to apply. See [cq.run_limits(...)](#cq.run-limits) for more details. If omitted, unlimited run quotas are granted to the users and groups.
+* **tryjob_limits**: Tryjob limits to apply. See [cq.tryjob_limits(...)](#cq.tryjob-limits) for more details. If omitted, unlimited tryjob quotas are granted to the users and groups.
+
+
+
+
+### cq.run_limits {#cq.run-limits}
+
+```python
+cq.run_limits()
+```
+
+
+
+
+
+
+
+
+
+### cq.tryjob_limits {#cq.tryjob-limits}
+
+```python
+cq.tryjob_limits()
+```
+
+
+
+
+
 
 
 
