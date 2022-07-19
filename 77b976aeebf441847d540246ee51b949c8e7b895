@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b597b4_4036b746",
+        "filename": "deploy/api/modelpb/asset.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-19T20:11:57Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 162,
+        "startChar": 67,
+        "endLine": 162,
+        "endChar": 69
+      },
+      "revId": "77b976aeebf441847d540246ee51b949c8e7b895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
