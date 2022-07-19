@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f271834_358affd5",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-19T17:12:29Z",
+      "side": 1,
+      "message": "The previous code was correct. This version will produce unexpected results if the error message has `%` in it.",
+      "range": {
+        "startLine": 102,
+        "startChar": 50,
+        "endLine": 102,
+        "endChar": 60
+      },
+      "revId": "eebf6fb09fbc1445fc59004f26e9c440cd1d551e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
