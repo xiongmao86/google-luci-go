@@ -16,6 +16,24 @@
       "message": "WDYT of the plan that lands all the config with location_filter re-generated and let the diffing logic run for a week, simplify the code here to \n1. Use location_filter when it is present\n2. otherwise, fallback to location_regexp (and log error, because no one is supposed to pass location_regexp only)\n3. remove the logging for diffing the locationRegexpMatched and locationFilterMatched.",
       "revId": "968aa050d530156d74c1eaa4e5473a5ac7365f8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858888a5_5b0bb454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-19T18:26:00Z",
+      "side": 1,
+      "message": "I believe that this is a safe immediate step that would not change behavior in the current case (either either both fields are specified or only location_regexp), but also allows CV to act reasonably in the case that only location_filters is specified.\n\nI agree that the next step is to change CV to use location_filters; and also remove the diffing logic after 100% of configs are migrated.",
+      "parentUuid": "e1edc2de_79962b86",
+      "revId": "968aa050d530156d74c1eaa4e5473a5ac7365f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
