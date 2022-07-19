@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfd7a75_6aca952e",
+        "filename": "tokenserver/api/machine_token.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-19T18:03:56Z",
+      "side": 1,
+      "message": "nit: this usually goes at the top of the message:\n\n```\nmessage MachineTokenBody {\n  reserved 6;\n  \n  ...\n}\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "7018a1e67f3c3191d4820eb0ff6797a60d217fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81ca46e_619333af",
+        "filename": "tokenserver/appengine/impl/machinetoken/machinetoken.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-19T18:03:56Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 13
+      },
+      "revId": "7018a1e67f3c3191d4820eb0ff6797a60d217fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
