@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3855d17b_b7018f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-19T18:28:57Z",
+      "side": 1,
+      "message": "Sorry for many review rounds, I keep noticing stuff :)",
+      "revId": "863491ad861a1d75274e326381ce27e111646366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55988b6f_146e360d",
+        "filename": "tokenserver/appengine/impl/machinetoken/machinetoken.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-19T18:28:57Z",
+      "side": 1,
+      "message": "del, this is no longer correct",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 51
+      },
+      "revId": "863491ad861a1d75274e326381ce27e111646366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
