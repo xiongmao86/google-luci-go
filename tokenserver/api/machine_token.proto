@@ -52,13 +52,15 @@ message MachineTokenBody {
   // These IDs are defined in token server config (via unique_id field).
   int64 ca_id = 5;
 
+  reserved 6;
+
   // Serial number of the machine certificate used to make this token.
   //
   // ca_id and cert_sn together uniquely identify the certificate, and can be
   // used to check for certificate revocation (by asking token server whether
   // the given certificate is in CRL). Revocation checks are optional, most
   // callers can rely on expiration checks only.
-  uint64 cert_sn = 6;
+  bytes cert_sn = 7;
 }
 
 
