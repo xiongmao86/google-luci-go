@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc6d7cf_ddae20db",
+        "filename": "lucicfg/doc/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-19T20:59:03Z",
+      "side": 1,
+      "message": "Done in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3774435\n\nIt implies that the presubmit doesn\u0027t check `fmt-lint.sh` and `go generate ./...`? I feel that this would be a good fit for 4B/Q, Hence, crbug.com/1345773",
+      "parentUuid": "e0d38228_53320a0e",
+      "revId": "750d46df6d6c106917aab65a87d372d31b857296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aae85a16_732c3882",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-07-19T20:18:18Z",
       "side": 1,
       "message": "nit: apply",
+      "range": {
+        "startLine": 277,
+        "startChar": 57,
+        "endLine": 277,
+        "endChar": 63
+      },
+      "revId": "750d46df6d6c106917aab65a87d372d31b857296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f528555_625555b0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-19T20:59:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aae85a16_732c3882",
       "range": {
         "startLine": 277,
         "startChar": 57,
