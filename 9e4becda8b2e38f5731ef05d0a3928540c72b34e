@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d5e12a9_3b315e27",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-19T16:34:25Z",
+      "side": 1,
+      "message": "Had offline chats, and agreed to move it to lib/cq with the following changes.\n- referencing a policy by the policy name (string) should be disallowed to avoid the confusion\n- a policy name doesn\u0027t have to be unique across all cq_group(s), as long as it\u0027s unique within the cq_group(s).\n\nPTAL; the changes were made",
+      "parentUuid": "b7472a15_8ff64c79",
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8c51672_3f14e269",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
         "patchSetId": 5
@@ -192,6 +210,30 @@
       "side": 1,
       "message": "good point. I will make the change.",
       "parentUuid": "26465399_d559f49f",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "9e4becda8b2e38f5731ef05d0a3928540c72b34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f25ee307_e4b00055",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_quota.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-19T16:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a0274e4_ef077340",
       "range": {
         "startLine": 53,
         "startChar": 0,
