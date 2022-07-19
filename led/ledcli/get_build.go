@@ -23,6 +23,7 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/auth"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/led/job"
 	"go.chromium.org/luci/led/ledcmd"
@@ -51,6 +52,7 @@ type cmdGetBuild struct {
 	bbHost       string
 	pinBotID     bool
 	priorityDiff int
+	buildFormat  bool
 
 	buildID int64
 }
@@ -64,6 +66,9 @@ func (c *cmdGetBuild) initFlags(opts cmdBaseOptions) {
 
 	c.Flags.IntVar(&c.priorityDiff, "adjust-priority", 10,
 		"Increase or decrease the priority of the generated job. Note: priority works like Unix 'niceness'; Higher values indicate lower priority.")
+
+	c.Flags.BoolVar(&c.buildFormat, "build", false,
+		"Make led operate on Build proto, instead of JobDefinition.")
 
 	c.cmdBase.initFlags(opts)
 }
@@ -85,7 +90,7 @@ func (c *cmdGetBuild) validateFlags(ctx context.Context, positionals []string, e
 	return errors.Annotate(err, "bad <buildbucket_build_id>").Err()
 }
 
-func (c *cmdGetBuild) execute(ctx context.Context, authClient *http.Client, _ auth.Options, inJob *job.Definition) (out interface{}, err error) {
+func (c *cmdGetBuild) execute(ctx context.Context, authClient *http.Client, _ auth.Options, inJob *job.Definition, inBuild *bbpb.Build) (out interface{}, err error) {
 	return ledcmd.GetBuild(ctx, authClient, ledcmd.GetBuildOpts{
 		BuildbucketHost: c.bbHost,
 		BuildID:         c.buildID,

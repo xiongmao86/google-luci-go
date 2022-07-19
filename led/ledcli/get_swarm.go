@@ -22,6 +22,7 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/auth"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/led/job"
 	"go.chromium.org/luci/led/ledcmd"
@@ -71,7 +72,7 @@ func (c *cmdGetSwarm) validateFlags(ctx context.Context, positionals []string, e
 	return errors.Annotate(pingHost(c.swarmingHost), "swarming host").Err()
 }
 
-func (c *cmdGetSwarm) execute(ctx context.Context, authClient *http.Client, _ auth.Options, inJob *job.Definition) (out interface{}, err error) {
+func (c *cmdGetSwarm) execute(ctx context.Context, authClient *http.Client, _ auth.Options, inJob *job.Definition, inBuild *bbpb.Build) (out interface{}, err error) {
 	return ledcmd.GetFromSwarmingTask(ctx, authClient, nil, ledcmd.GetFromSwarmingTaskOpts{
 		Name:         fmt.Sprintf("led get-swarm %s", c.taskID),
 		PinBotID:     c.pinBotID,

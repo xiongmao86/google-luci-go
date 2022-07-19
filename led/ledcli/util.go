@@ -15,6 +15,7 @@
 package ledcli
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -26,8 +27,10 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
+
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
@@ -46,7 +49,7 @@ type command interface {
 	positionalRange() (min, max int)
 
 	validateFlags(ctx context.Context, positionals []string, env subcommands.Env) error
-	execute(ctx context.Context, authClient *http.Client, authOpts auth.Options, inJob *job.Definition) (output interface{}, err error)
+	execute(ctx context.Context, authClient *http.Client, authOpts auth.Options, inJob *job.Definition, inBuild *bbpb.Build) (output interface{}, err error)
 }
 
 type cmdBaseOptions struct {
@@ -72,13 +75,25 @@ func (c *cmdBase) initFlags(opts cmdBaseOptions) {
 	c.authFlags.Register(&c.Flags, opts.authOpts)
 }
 
-func readJobDefinition(ctx context.Context) (*job.Definition, error) {
+func readJobInput(ctx context.Context) (*job.Definition, *bbpb.Build, error) {
 	readErr := make(chan error)
 
 	jd := &job.Definition{}
+	var bld *bbpb.Build
 	go func() {
 		defer close(readErr)
-		readErr <- jsonpb.Unmarshal(os.Stdin, jd)
+		buf := &bytes.Buffer{}
+		if _, err := buf.ReadFrom(os.Stdin); err != nil {
+			readErr <- err
+			return
+		}
+
+		if err := jsonpb.Unmarshal(bytes.NewReader(buf.Bytes()), jd); err != nil {
+			bld = &bbpb.Build{}
+			readErr <- jsonpb.Unmarshal(bytes.NewReader(buf.Bytes()), bld)
+		} else {
+			readErr <- nil
+		}
 	}()
 
 	var err error
@@ -90,7 +105,7 @@ func readJobDefinition(ctx context.Context) (*job.Definition, error) {
 		err = <-readErr
 	}
 
-	return jd, errors.Annotate(err, "decoding job Definition").Err()
+	return jd, bld, errors.Annotate(err, "decoding job Definition").Err()
 }
 
 func (c *cmdBase) doContextExecute(a subcommands.Application, cmd command, args []string, env subcommands.Env) int {
@@ -132,14 +147,14 @@ func (c *cmdBase) doContextExecute(a subcommands.Application, cmd command, args 
 	}
 
 	var inJob *job.Definition
+	var inBuild *bbpb.Build
 	if cmd.jobInput() {
-		if inJob, err = readJobDefinition(ctx); err != nil {
+		if inJob, inBuild, err = readJobInput(ctx); err != nil {
 			errors.Log(ctx, err)
 			return 1
 		}
 	}
-
-	output, err := cmd.execute(ctx, authClient, authOpts, inJob)
+	output, err := cmd.execute(ctx, authClient, authOpts, inJob, inBuild)
 	if err != nil {
 		errors.Log(ctx, err)
 		return 1

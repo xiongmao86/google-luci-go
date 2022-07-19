@@ -21,6 +21,7 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/auth"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/flag/stringlistflag"
 	"go.chromium.org/luci/common/flag/stringmapflag"
 	"go.chromium.org/luci/led/job"
@@ -77,7 +78,7 @@ func (c *cmdEditSystem) validateFlags(ctx context.Context, _ []string, _ subcomm
 	return
 }
 
-func (c *cmdEditSystem) execute(ctx context.Context, _ *http.Client, _ auth.Options, inJob *job.Definition) (out interface{}, err error) {
+func (c *cmdEditSystem) execute(ctx context.Context, _ *http.Client, _ auth.Options, inJob *job.Definition, inBuild *bbpb.Build) (out interface{}, err error) {
 	return inJob, inJob.Edit(func(je job.Editor) {
 		je.Env(c.environment)
 		je.CIPDPkgs(job.CIPDPkgs(c.cipdPackages))

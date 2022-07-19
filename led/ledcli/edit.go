@@ -23,6 +23,7 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/auth"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/flag/stringlistflag"
 	"go.chromium.org/luci/common/flag/stringmapflag"
@@ -146,7 +147,11 @@ func (c *cmdEdit) validateFlags(ctx context.Context, _ []string, _ subcommands.E
 	return
 }
 
-func (c *cmdEdit) execute(ctx context.Context, _ *http.Client, _ auth.Options, inJob *job.Definition) (out interface{}, err error) {
+func (c *cmdEdit) execute(ctx context.Context, _ *http.Client, _ auth.Options, inJob *job.Definition, inBuild *bbpb.Build) (out interface{}, err error) {
+	if inBuild != nil {
+		return inBuild, nil
+	}
+
 	err = inJob.Edit(func(je job.Editor) {
 		je.EditDimensions(c.processedDimensions)
 		if host := c.swarmingHost; host != "" {

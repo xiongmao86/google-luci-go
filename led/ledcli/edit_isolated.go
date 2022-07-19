@@ -21,6 +21,7 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/auth"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/led/job"
 	"go.chromium.org/luci/led/ledcmd"
 )
@@ -67,7 +68,7 @@ func (c *cmdEditIsolated) validateFlags(ctx context.Context, positionals []strin
 	return nil
 }
 
-func (c *cmdEditIsolated) execute(ctx context.Context, _ *http.Client, authOpts auth.Options, inJob *job.Definition) (output interface{}, err error) {
+func (c *cmdEditIsolated) execute(ctx context.Context, _ *http.Client, authOpts auth.Options, inJob *job.Definition, inBuild *bbpb.Build) (output interface{}, err error) {
 	var xform ledcmd.IsolatedTransformer
 	if len(c.transformProgram) == 0 {
 		xform = ledcmd.PromptIsolatedTransformer()
