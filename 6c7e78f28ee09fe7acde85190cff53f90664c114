@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6daab1d_83d44ad3",
+        "filename": "server/auth/authdb/internal/graph/graph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-19T21:31:47Z",
+      "side": 1,
+      "message": "maybe MembershipsQueryCache? It wasn\u0027t obvious at first what the difference was.",
+      "range": {
+        "startLine": 384,
+        "startChar": 5,
+        "endLine": 384,
+        "endChar": 21
+      },
+      "revId": "6c7e78f28ee09fe7acde85190cff53f90664c114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce744df_4c247265",
+        "filename": "server/auth/authdb/internal/graph/graph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-19T21:31:47Z",
+      "side": 1,
+      "message": "nit: as discussed, could skip this bool (and populate memberships in QueryableGraph.MembershipsQuery). or not, up to you 😊",
+      "revId": "6c7e78f28ee09fe7acde85190cff53f90664c114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
