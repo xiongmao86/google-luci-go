@@ -94,6 +94,30 @@
       },
       "revId": "7e9dd8ea80eb995bd8e935a0df7740ab83277c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e184a82_4fd0f047",
+        "filename": "tokenserver/api/machine_token.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-07-19T18:43:02Z",
+      "side": 1,
+      "message": "Apart from luci-py, is this CL safe to submit or to minimize outage time should I atleast prepare things we expect to break?",
+      "parentUuid": "b047a324_6a0e9731",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "7e9dd8ea80eb995bd8e935a0df7740ab83277c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
