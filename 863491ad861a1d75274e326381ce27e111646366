@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c1d255_5862b55c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-07-19T18:35:06Z",
+      "side": 1,
+      "message": "oh no, I am the one who missed them in the first place :p",
+      "parentUuid": "3855d17b_b7018f24",
+      "revId": "863491ad861a1d75274e326381ce27e111646366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55988b6f_146e360d",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-19T18:28:57Z",
       "side": 1,
       "message": "del, this is no longer correct",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 51
+      },
+      "revId": "863491ad861a1d75274e326381ce27e111646366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64779cae_62db54f0",
+        "filename": "tokenserver/appengine/impl/machinetoken/machinetoken.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-07-19T18:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55988b6f_146e360d",
       "range": {
         "startLine": 123,
         "startChar": 4,
