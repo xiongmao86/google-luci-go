@@ -134,6 +134,23 @@
       },
       "revId": "ffdeb20861089deba41b9353620d335ae76d8c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1599b1a_2ac651c6",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-19T23:39:03Z",
+      "side": 1,
+      "message": "I think this is actually INFRA_FAILURE:\n  * the only CIPD package we use in a task is bbagent (ours)\n  * we don\u0027t use any cas things yet (but when we do we can maybe use the sub-error-code to differentiate this)",
+      "revId": "ffdeb20861089deba41b9353620d335ae76d8c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
