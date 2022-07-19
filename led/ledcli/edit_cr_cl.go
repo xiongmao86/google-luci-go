@@ -31,6 +31,7 @@ import (
 	gerritapi "go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/errors"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	"go.chromium.org/luci/led/build"
 	"go.chromium.org/luci/led/job"
 )
 
@@ -193,7 +194,7 @@ func (c *cmdEditCl) validateFlags(ctx context.Context, positionals []string, _ s
 	return errors.Annotate(err, "invalid URL_TO_CHANGESET").Err()
 }
 
-func (c *cmdEditCl) execute(ctx context.Context, _ *http.Client, _ auth.Options, inJob *job.Definition, inBuild *bbpb.Build) (out interface{}, err error) {
+func (c *cmdEditCl) editJobDefinition(inJob *job.Definition, propsToClear map[string]string) (out interface{}, err error) {
 	return inJob, inJob.HighLevelEdit(func(je job.HighLevelEditor) {
 		if c.remove {
 			je.RemoveGerritChange(c.gerritChange)
@@ -205,22 +206,42 @@ func (c *cmdEditCl) execute(ctx context.Context, _ *http.Client, _ auth.Options,
 		}
 
 		// wipe out all the old properties
-		je.Properties(map[string]string{
-			"blamelist":            "",
-			"buildbucket":          "",
-			"issue":                "",
-			"patch_gerrit_url":     "",
-			"patch_issue":          "",
-			"patch_project":        "",
-			"patch_ref":            "",
-			"patch_repository_url": "",
-			"patch_set":            "",
-			"patch_storage":        "",
-			"patchset":             "",
-			"repository":           "",
-			"rietveld":             "",
-		}, true)
+		je.Properties(propsToClear, true)
 	})
+}
+
+func (c *cmdEditCl) execute(ctx context.Context, _ *http.Client, _ auth.Options, inJob *job.Definition, inBuild *bbpb.Build) (out interface{}, err error) {
+	propsToClear := map[string]string{
+		"blamelist":            "",
+		"buildbucket":          "",
+		"issue":                "",
+		"patch_gerrit_url":     "",
+		"patch_issue":          "",
+		"patch_project":        "",
+		"patch_ref":            "",
+		"patch_repository_url": "",
+		"patch_set":            "",
+		"patch_storage":        "",
+		"patchset":             "",
+		"repository":           "",
+		"rietveld":             "",
+	}
+	if inJob != nil {
+		return c.editJobDefinition(inJob, propsToClear)
+	}
+	be := build.NewEditor(inBuild)
+	if c.remove {
+		be.RemoveGerritChange(c.gerritChange)
+	} else {
+		if !c.noImplicitClear {
+			be.ClearGerritChanges()
+		}
+		be.AddGerritChange(c.gerritChange)
+	}
+
+	// wipe out all the old properties
+	be.Properties(propsToClear, true)
+	return inBuild, be.Err()
 }
 
 func (c *cmdEditCl) Run(a subcommands.Application, args []string, env subcommands.Env) int {
