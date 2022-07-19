@@ -1061,6 +1061,10 @@ def _cq_tryjob_builder(verifier, cq_group, project, seen):
     seen[name] = verifier
 
     location_filters = None
+
+    # TODO(crbug.com/1171945): Remove this conditional (and remove the
+    # experiment) after 100% of projects that specify location_regexp use
+    # lucicfg version 1.31.1.
     if _cq_generate_location_filters.is_enabled():
         location_filters = [_cq_location_filter(n) for n in verifier.props.location_filters]
 

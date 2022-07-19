@@ -2,6 +2,11 @@ lucicfg.config(config_dir = ".output")
 lucicfg.config(tracked_files = ["*.cfg"])
 lucicfg.config(fail_on_warnings = True)
 
+# Enable generation of location_filters.
+# TODO(crbug.com/1171945): Remove this after the experiment is removed and this
+# becomes default behavior.
+lucicfg.enable_experiment("crbug.com/1171945")
+
 luci.project(
     name = "infra",
     buildbucket = "cr-buildbucket.appspot.com",
@@ -454,13 +459,24 @@ luci.cq_group(
             builder = "linux try builder",
             cancel_stale = False,
             result_visibility = cq.COMMENT_LEVEL_RESTRICTED,
-            location_regexp_exclude = ["https://example.com/repo/[+]/all/one.txt"],
+            location_filters = [
+                cq.location_filter(
+                    gerrit_host_regexp = "example.com",
+                    gerrit_project_regexp = "repo",
+                    path_regexp = "all/one.txt"),
+            ],
             mode_allowlist = [cq.MODE_DRY_RUN, cq.MODE_QUICK_DRY_RUN],
         ),
-        # An experimental verifier with location_regexp_exclude.
+        # An experimental verifier with location_filters.
         luci.cq_tryjob_verifier(
             builder = "linux try builder 2",
-            location_regexp_exclude = ["https://example.com/repo/[+]/all/two.txt"],
+            location_filters = [
+                cq.location_filter(
+                    gerrit_host_regexp = "example.com",
+                    gerrit_project_regexp = "repo",
+                    path_regexp = "all/two.txt",
+                    exclude = True),
+            ],
             experiment_percentage = 50,
         ),
         # An alias for luci.cq_tryjob_verifier(**{...}).
@@ -516,6 +532,8 @@ luci.cq_tryjob_verifier(
 luci.cq_tryjob_verifier(
     builder = "another-project:analyzer/format checker",
     cq_group = "main-cq",
+    # TODO(crbug.com/1171945): Change this example to use location_filters
+    # after Tricium config is also generated from location_filters.
     location_regexp = [r".+\.py", r".+\.go"],
     owner_whitelist = ["project-contributor"],
     mode_allowlist = [cq.MODE_ANALYZER_RUN, cq.MODE_FULL_RUN],
@@ -569,6 +587,16 @@ lucicfg.emit(
 #         name: "another-project/analyzer/format checker"
 #         location_regexp: ".+\\.py"
 #         location_regexp: ".+\\.go"
+#         location_filters {
+#           gerrit_host_regexp: ".*"
+#           gerrit_project_regexp: ".*"
+#           path_regexp: ".+\\.py"
+#         }
+#         location_filters {
+#           gerrit_host_regexp: ".*"
+#           gerrit_project_regexp: ".*"
+#           path_regexp: ".+\\.go"
+#         }
 #         owner_whitelist_group: "project-contributor"
 #         mode_allowlist: "ANALYZER_RUN"
 #         mode_allowlist: "FULL_RUN"
@@ -597,16 +625,23 @@ lucicfg.emit(
 #         name: "infra/try/linux try builder"
 #         result_visibility: COMMENT_LEVEL_RESTRICTED
 #         cancel_stale: NO
-#         location_regexp: ".*"
-#         location_regexp_exclude: "https://example.com/repo/[+]/all/one.txt"
+#         location_filters {
+#           gerrit_host_regexp: "example.com"
+#           gerrit_project_regexp: "repo"
+#           path_regexp: "all/one.txt"
+#         }
 #         mode_allowlist: "DRY_RUN"
 #         mode_allowlist: "QUICK_DRY_RUN"
 #       }
 #       builders {
 #         name: "infra/try/linux try builder 2"
 #         experiment_percentage: 50
-#         location_regexp: ".*"
-#         location_regexp_exclude: "https://example.com/repo/[+]/all/two.txt"
+#         location_filters {
+#           gerrit_host_regexp: "example.com"
+#           gerrit_project_regexp: "repo"
+#           path_regexp: "all/two.txt"
+#           exclude: true
+#         }
 #       }
 #       builders {
 #         name: "infra/try/main cq builder"
