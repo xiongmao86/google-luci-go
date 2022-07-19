@@ -22,6 +22,30 @@
       },
       "revId": "eebf6fb09fbc1445fc59004f26e9c440cd1d551e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0499e84b_d17013fb",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-19T22:02:26Z",
+      "side": 1,
+      "message": "This is status.Error, not status.Errorf.\n\nI don\u0027t mind using Errorf everywhere for consistency if you think it\u0027s easier to read, though. Thoughts?",
+      "parentUuid": "3f271834_358affd5",
+      "range": {
+        "startLine": 102,
+        "startChar": 50,
+        "endLine": 102,
+        "endChar": 60
+      },
+      "revId": "eebf6fb09fbc1445fc59004f26e9c440cd1d551e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
