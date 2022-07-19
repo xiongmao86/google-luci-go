@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3c5820_1b75a299",
+        "filename": "server/auth/authdb/internal/realmset/realmset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-19T23:36:27Z",
+      "side": 1,
+      "message": "I really wish that go had `const` 😞",
+      "range": {
+        "startLine": 169,
+        "startChar": 54,
+        "endLine": 169,
+        "endChar": 57
+      },
+      "revId": "f5a0610701ebbe2da54293aea61f65065fb4bc8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ea546b_68a27833",
+        "filename": "server/auth/authdb/snapshot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-19T23:36:27Z",
+      "side": 1,
+      "message": "nit: should we have these attributes in a library w/ comments somewhere?",
+      "range": {
+        "startLine": 264,
+        "startChar": 17,
+        "endLine": 264,
+        "endChar": 34
+      },
+      "revId": "f5a0610701ebbe2da54293aea61f65065fb4bc8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
