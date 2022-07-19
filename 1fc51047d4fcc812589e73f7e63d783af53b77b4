@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3a8296_c4d5106e",
+        "filename": "deploy/api/modelpb/asset.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-19T19:21:21Z",
+      "side": 1,
+      "message": "\u003e any reason to exclude the current failure?\n\nYes. There\u0027s FIXED notification which is emitted on success after N previous consecutive failures. If `consecutive_failures` is counting number of failures including the current event, it will be 0 (since success is not a failure), and we couldn\u0027t implement FIXED notification.\n\nConversely, knowing previous consecutive_failures, and the current AssetHistory entry, it is relatively trivial to calculate the number of consecutive failures including the current event (it is either consecutive_failures+1 or 0, depending on actuation.state field). \n\nThus I chose to record the number of **prior** consecutive failures excluding the current event.\n\nRenamed to `prior_consecutive_failures`.",
+      "parentUuid": "bddd5090_36d0bbb7",
+      "range": {
+        "startLine": 162,
+        "startChar": 36,
+        "endLine": 162,
+        "endChar": 78
+      },
+      "revId": "1fc51047d4fcc812589e73f7e63d783af53b77b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d36da169_02f055db",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-18T23:00:47Z",
       "side": 1,
       "message": "I\u0027d name it as recordAndNotify().",
+      "range": {
+        "startLine": 75,
+        "startChar": 26,
+        "endLine": 75,
+        "endChar": 41
+      },
+      "revId": "1fc51047d4fcc812589e73f7e63d783af53b77b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48616f13_7b14cd2d",
+        "filename": "deploy/service/model/history.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-19T19:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d36da169_02f055db",
       "range": {
         "startLine": 75,
         "startChar": 26,
