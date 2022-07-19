@@ -22,6 +22,30 @@
       },
       "revId": "7e9dd8ea80eb995bd8e935a0df7740ab83277c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5cd32a_a99f1978",
+        "filename": "tokenserver/api/machine_token.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-07-19T17:44:54Z",
+      "side": 1,
+      "message": "Right, I was a bit unsure what I needed to preserve as I wanted to keep the field name (to avoid updating to a bunch of places) but for backward compatibility, I should probaby rename?",
+      "parentUuid": "c22f5ed1_446aaa6a",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "7e9dd8ea80eb995bd8e935a0df7740ab83277c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
