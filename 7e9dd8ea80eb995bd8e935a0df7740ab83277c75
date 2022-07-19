@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22f5ed1_446aaa6a",
+        "filename": "tokenserver/api/machine_token.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-19T17:26:25Z",
+      "side": 1,
+      "message": "this should be a new proto field with new tag number 7, and tag number 6 be reserved using \"reserved 6;\" to indicate it must not be reused\n\nexisting code expects uint64 at tag 6, it will not work correctly if there\u0027s `bytes` there",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "7e9dd8ea80eb995bd8e935a0df7740ab83277c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
