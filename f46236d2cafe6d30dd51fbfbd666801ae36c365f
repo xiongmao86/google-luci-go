@@ -253,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f54f24a_b2cd288c",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-19T18:52:12Z",
+      "side": 1,
+      "message": "Ack; closing",
+      "parentUuid": "95a7d66c_a8b584b2",
+      "range": {
+        "startLine": 132,
+        "startChar": 39,
+        "endLine": 132,
+        "endChar": 41
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f1bbcc5_7a7222ed",
@@ -384,6 +408,30 @@
       "side": 1,
       "message": "This is a convention we (or, at least, I 😊) use to indicate:\n  * I thought about turning Parallel on here, but\n  * I can\u0027t, for the commented reason above.",
       "parentUuid": "40e96654_ea7a7c37",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "f46236d2cafe6d30dd51fbfbd666801ae36c365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c4da8ec_61de89ea",
+        "filename": "common/proto/protowalk/fields_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-19T18:52:12Z",
+      "side": 1,
+      "message": "nit; it\u0027d be nicer if it has the following additional description.\n\n// These test interacts with globalFieldProcessCatche.\n// Hence, no t.Parallel()",
+      "parentUuid": "967d6c9f_80c187ba",
       "range": {
         "startLine": 55,
         "startChar": 1,
