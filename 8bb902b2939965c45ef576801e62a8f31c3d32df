@@ -39,6 +39,30 @@
       },
       "revId": "8bb902b2939965c45ef576801e62a8f31c3d32df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ca7a0d_9be355b3",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-19T20:49:05Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3774435 included the changes by fmt-lint.sh. If you rebase this CL, then this CL would look good to include this highlighted change, I think.",
+      "parentUuid": "e4e418d7_d9521840",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 45
+      },
+      "revId": "8bb902b2939965c45ef576801e62a8f31c3d32df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
