@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b07ee79_47050d2a",
+        "filename": "lucicfg/testdata/cq/location_filter_direct.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-19T17:24:09Z",
+      "side": 1,
+      "message": "I\u0027d say just change the full example to use location filter? WDYT?\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/lucicfg/testdata/full_example.star",
+      "revId": "3499dd2f830db0e71c40d8eefa3da9fb8e611308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e766cc8e_6ff9ba17",
+        "filename": "lucicfg/testdata/cq/location_filter_direct.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-19T17:24:09Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t sound correct to me.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 10
+      },
+      "revId": "3499dd2f830db0e71c40d8eefa3da9fb8e611308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
