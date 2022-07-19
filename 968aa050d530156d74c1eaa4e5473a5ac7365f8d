@@ -34,6 +34,23 @@
       "parentUuid": "e1edc2de_79962b86",
       "revId": "968aa050d530156d74c1eaa4e5473a5ac7365f8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4473f9_8d059b40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-19T23:29:23Z",
+      "side": 1,
+      "message": "Note: Despite rolling back the change in lucicfg, I think it\u0027s still OK to review/land this CL (possibly with changes, e.g. logging?) so that CV is ready for the possibility of only location_filters later",
+      "revId": "968aa050d530156d74c1eaa4e5473a5ac7365f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
