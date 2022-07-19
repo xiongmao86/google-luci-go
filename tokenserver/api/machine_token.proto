@@ -58,7 +58,7 @@ message MachineTokenBody {
   // used to check for certificate revocation (by asking token server whether
   // the given certificate is in CRL). Revocation checks are optional, most
   // callers can rely on expiration checks only.
-  uint64 cert_sn = 6;
+  bytes cert_sn = 6;
 }
 
 
