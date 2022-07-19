@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb262ba_9375e005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-19T23:22:48Z",
+      "side": 1,
+      "message": "After landing the change yesterday and releasing, I realized that it\u0027s not safe yet for projects to specify only location_filters and not location_regexp; since CQDaemon still triggers tryjobs and doesn\u0027t have logic to handle location_filters.\n\nSince I released lucicfg yesterday, I expect nobody has actually used 1.31.6 to regenerate configs, and certainly nobody has yet removed location_regexp from project configs.\n\nShall I increment version patch number (to 1.31.7) and make another release? -- OR revert so that version number is again 1.31.5, and revert the changes to depot_tools and cr-buildbucket?",
+      "revId": "03ee00a083a6480d045b6b48102ccd087d80b005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
