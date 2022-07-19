@@ -63,6 +63,30 @@
       },
       "revId": "9f152a51611df7b1c24bcc10ab96e53519adecda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fd8e5b_efde9195",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-19T23:44:40Z",
+      "side": 1,
+      "message": "\u003e SynthesizeBuild is closer to ScheduleBuild than GetBuild, and ScheduleBuild doesn\u0027t require template_build_id and builder to be mutually exclusive.\n\u003e \n\nReally? That sounds like a bug to me... How would that work? The `builder` field is ignored? Or it overwrites the new builder name on top of the template build?",
+      "parentUuid": "05c7eb6a_10c4560d",
+      "range": {
+        "startLine": 504,
+        "startChar": 8,
+        "endLine": 504,
+        "endChar": 30
+      },
+      "revId": "9f152a51611df7b1c24bcc10ab96e53519adecda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
