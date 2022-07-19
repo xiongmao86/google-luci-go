@@ -166,6 +166,30 @@
       },
       "revId": "7e9dd8ea80eb995bd8e935a0df7740ab83277c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16f70a7_bfba49af",
+        "filename": "tokenserver/api/machine_token.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-07-19T20:02:06Z",
+      "side": 1,
+      "message": "Verified everything is working as expected, BQ can also store the long serial numbers 😊\n\nNext we can update the luci-py deps, I believe you mean https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/components/components/auth module?",
+      "parentUuid": "477f7ff1_3765bab0",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "7e9dd8ea80eb995bd8e935a0df7740ab83277c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
