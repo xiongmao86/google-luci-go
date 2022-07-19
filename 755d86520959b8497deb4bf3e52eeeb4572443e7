@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7154906_059752ef",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-07-19T21:43:21Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s what BB Py code does. TIL, javascript will lose precision on big number.\n\n\nBut in our case, it should be fine to leave it as number. The subscriber in BB Py code[1] parses the number correctly. In future, we\u0027ll use `tq` lib in Go side, where we gonna define a task message proto and `tq` use JSONPB for task payload. So should be able to correctly parse it. But I\u0027ll keep an eye on it when doing e2e testing.\n\n\n[1]https://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/swarming.py;l\u003d1016;drc\u003d800fb2e4a25aadc097dde6a27d06382ca3f10964",
+      "parentUuid": "0a552c25_d015854e",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "755d86520959b8497deb4bf3e52eeeb4572443e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34db67f8_7bcbcb82",
