@@ -110,6 +110,30 @@
       },
       "revId": "ffdeb20861089deba41b9353620d335ae76d8c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e647fa_2b5094da",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-19T22:38:03Z",
+      "side": 1,
+      "message": "Ah OK.\n\nIt still doesn\u0027t hurt to add that check to protoutil.SetStatus() though. But I agree here it\u0027s fine.",
+      "parentUuid": "ef62c137_92f81b02",
+      "range": {
+        "startLine": 230,
+        "startChar": 91,
+        "endLine": 230,
+        "endChar": 110
+      },
+      "revId": "ffdeb20861089deba41b9353620d335ae76d8c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
