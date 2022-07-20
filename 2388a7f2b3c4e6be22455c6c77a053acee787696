@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ecb0465_8161f6ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-20T23:19:00Z",
+      "side": 1,
+      "message": "I think parseBbArgs is still too big. I\u0027d suggest to break it down to smaller pieces.",
+      "revId": "2388a7f2b3c4e6be22455c6c77a053acee787696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a606a10b_53d5570e",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-20T23:19:00Z",
+      "side": 1,
+      "message": "These lines are preparing flags so they should not be in parseBbArgs.\n\nFor now I think you could keep them in mainImpl().",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "2388a7f2b3c4e6be22455c6c77a053acee787696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176065cb_145fc4ed",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-20T23:19:00Z",
+      "side": 1,
+      "message": "And this block may worth a separate function (setLocalAuth or some other name)",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 2
+      },
+      "revId": "2388a7f2b3c4e6be22455c6c77a053acee787696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0099bae9_b4ab3fd7",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-20T23:19:00Z",
+      "side": 1,
+      "message": "I would suggest to create separate functions for each case",
+      "revId": "2388a7f2b3c4e6be22455c6c77a053acee787696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
