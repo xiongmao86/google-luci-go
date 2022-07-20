@@ -45,6 +45,30 @@
       },
       "revId": "f5a0610701ebbe2da54293aea61f65065fb4bc8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68a65f19_6618f9ac",
+        "filename": "server/auth/authdb/snapshot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-20T00:17:01Z",
+      "side": 1,
+      "message": "nah, nothing is referencing them, they are just FYI when eyeballing traces in Cloud Trace",
+      "parentUuid": "67ea546b_68a27833",
+      "range": {
+        "startLine": 264,
+        "startChar": 17,
+        "endLine": 264,
+        "endChar": 34
+      },
+      "revId": "f5a0610701ebbe2da54293aea61f65065fb4bc8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
