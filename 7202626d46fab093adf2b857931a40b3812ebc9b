@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0400d4cd_c7e84eea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T01:09:59Z",
+      "side": 1,
+      "message": "Should we also add an example in https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/lucicfg/testdata/full_example.star ?",
+      "revId": "7202626d46fab093adf2b857931a40b3812ebc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f40daa_131add2f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T01:09:59Z",
+      "side": 1,
+      "message": "Should we also add a warning that this feature is not currently supported in LUCI CV and it\u0027s no-op even if some define this property?",
+      "revId": "7202626d46fab093adf2b857931a40b3812ebc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a054a40_60ed661f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T01:09:59Z",
+      "side": 1,
+      "message": "Can you create a bug and TODO to enforce the default?",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 24
+      },
+      "revId": "7202626d46fab093adf2b857931a40b3812ebc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1c997b_930d9dfd",
+        "filename": "lucicfg/testdata/cq/user_quotas.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T01:09:59Z",
+      "side": 1,
+      "message": "nit: I\u0027d rename p1 -\u003e user_policy, p2 -\u003e group_policy, p3 -\u003e no_principle_policy for better readability",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "7202626d46fab093adf2b857931a40b3812ebc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
