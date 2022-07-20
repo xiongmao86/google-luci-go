@@ -16,6 +16,24 @@
       "message": "I finally understood what you are implementing. Correct me if I\u0027m wrong:\n1. Builds upload stuff to GCS into some existing buckets.\n2. You want to allow ResultDB results to point to such existing stuff in GCS by their GCS paths.\n3. If a LUCI user has permission to see a ResultDB result, they should be able to fetch all associated GCS artifacts as well.\n\nFor (3) you plan to use GCS signed URLs.\n\nIf so, you\u0027ll need to use go/chops-foundation-project-scoped-service-accounts for actually accessing GCS. Just allow-listing prefixes in the LUCI is not enough. LUCI projects don\u0027t trust one another. A hostile project can easily allow-list ChromeOS prefixes. Project-scoped accounts is a way to establish trust between external non-LUCI resources and administrators of a particular LUCI project. GCS buckets will be configured to allow reading by chromeos-scoped@luci-project-accounts.iam.gserviceaccount.com, and this means \"we allow administrators of chromeos LUCI project to access our resources via LUCI\".\n\nI mention all that primarily because currently there\u0027s no supported way to sign blobs using project-scoped accounts. The only supported API now is to authenticate calls using OAuth2 or ID tokens: https://source.chromium.org/search?q\u003d%22auth.AsProject%22\u0026sq\u003d\u0026ss\u003dchromium.\n\nI see two potential solutions:\n1. Grant all project-scoped accounts \"Service Account Token Creator\" role in themselves and then use SignBlob IAM Credentials API to sign stuff.\n2. Teach LUCI Token Server to sign blobs using project-scoped accounts (it already knows how to do it internally, it is just not exposed as an RPC).\n\n(1) is faster to implement, but strictly speaking it will require moving all project-scoped accounts into Terraform, so we can consistently modify their permissions (we need to start using some automation for them anyway). I\u0027m also worried it might not be possible to use OAuth2 tokens from LUCI Token Server to call SignBlob IAM Credentials API: they are themselves are produced via IAM Credentials API and I\u0027ve seen some mentions of a protection against \"extending\" lifetime of such tokens via repeated calls to Credentials API.\n\n(2) will take some larger time to implemented.",
       "revId": "cc0336e90cf384574d3e4d2e9ef7b816a65eda10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60df7bcb_1bb895e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-07-20T02:13:23Z",
+      "side": 1,
+      "message": "Thanks Vadim, your understanding of what we\u0027re planning to implement is accurate. This is the proposal in case you\u0027re interested go/resultdb-gcs-proposal.\n\nReading the above, we are leaning towards (1) but we can discuss it some more in the meeting to understand the details and implications of each of the options above.",
+      "parentUuid": "be7f64d4_bf39a596",
+      "revId": "cc0336e90cf384574d3e4d2e9ef7b816a65eda10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
