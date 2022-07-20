@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ad9900_d300d2bb",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T20:36:55Z",
+      "side": 1,
+      "message": "nit: I would explicitly enumerate all the cq vote based run modes and panic for unknown modes.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "5ca721e3b6ebf1456e48d77f92368d8e7623a417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
