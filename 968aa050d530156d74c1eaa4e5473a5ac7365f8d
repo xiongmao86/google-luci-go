@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00cdcb4_2ad24d37",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-20T20:58:09Z",
+      "side": 1,
+      "message": "Thanks! That\u0027s better.",
+      "parentUuid": "9c7d1f40_40b8d967",
+      "revId": "968aa050d530156d74c1eaa4e5473a5ac7365f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72f6b0f5_aa204778",
@@ -87,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb3adfda_7d44079d",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-20T20:58:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72f6b0f5_aa204778",
+      "revId": "968aa050d530156d74c1eaa4e5473a5ac7365f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eefc8341_19c8e53c",
@@ -100,6 +136,24 @@
       "writtenOn": "2022-07-20T18:20:21Z",
       "side": 1,
       "message": "update the test name",
+      "revId": "968aa050d530156d74c1eaa4e5473a5ac7365f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07fd24eb_cbd1a32d",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-20T20:58:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eefc8341_19c8e53c",
       "revId": "968aa050d530156d74c1eaa4e5473a5ac7365f8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
