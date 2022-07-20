@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c29c66ad_58a205b5",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T20:35:47Z",
+      "side": 1,
+      "message": "Should we just throw both of them in the input to avoid any breaking change in the future?",
+      "range": {
+        "startLine": 165,
+        "startChar": 33,
+        "endLine": 165,
+        "endChar": 81
+      },
+      "revId": "6153a2e1ddd8e853bb32885004a481b8ec6c6d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35108089_b125a0a5",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T20:35:47Z",
+      "side": 1,
+      "message": "imo, all of these apply to cancelling cq trigger only (except for lease maybe). So I\u0027d refactor the code to\n```\nswitch run.Mode(in.Trigger.Mode) {\ncase run.NewPatchsetRun:\n  // cancel new patchset run trigger\ncase run.DryRun, run.FullRun, run.QuickDryRun:\n  // cancel cq vote based trigger\ndefault:\n  panic for unknown trigger\n}\n```",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 14
+      },
+      "revId": "6153a2e1ddd8e853bb32885004a481b8ec6c6d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84bff9a5_38456e93",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T20:35:47Z",
+      "side": 1,
+      "message": "I\u0027d also skip posting if message is empty.",
+      "revId": "6153a2e1ddd8e853bb32885004a481b8ec6c6d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36dceb27_04c6e14b",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T20:35:47Z",
+      "side": 1,
+      "message": "postGerritMessage would be enough, I don\u0027t think we need to append botData for this message.",
+      "range": {
+        "startLine": 205,
+        "startChar": 11,
+        "endLine": 205,
+        "endChar": 28
+      },
+      "revId": "6153a2e1ddd8e853bb32885004a481b8ec6c6d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71bd3fe5_4bdbd7b1",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T20:35:47Z",
+      "side": 1,
+      "message": "do we really need this?",
+      "range": {
+        "startLine": 208,
+        "startChar": 18,
+        "endLine": 208,
+        "endChar": 22
+      },
+      "revId": "6153a2e1ddd8e853bb32885004a481b8ec6c6d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a28ccb50_6acff03e",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T20:35:47Z",
+      "side": 1,
+      "message": "I would pass this cl info to postGerritMessage as it should be the fresh enough.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 2
+      },
+      "revId": "6153a2e1ddd8e853bb32885004a481b8ec6c6d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336841fb_bd270cea",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T20:35:47Z",
+      "side": 1,
+      "message": "GetPatchset()",
+      "range": {
+        "startLine": 224,
+        "startChar": 56,
+        "endLine": 224,
+        "endChar": 64
+      },
+      "revId": "6153a2e1ddd8e853bb32885004a481b8ec6c6d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3385b445_7592245b",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T20:35:47Z",
+      "side": 1,
+      "message": "`return changelist.ErrStopMutation` for this case.",
+      "revId": "6153a2e1ddd8e853bb32885004a481b8ec6c6d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
