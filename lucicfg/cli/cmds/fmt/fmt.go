@@ -21,6 +21,8 @@ import (
 	"fmt"
 	"io/ioutil"
 	"os"
+	"path/filepath"
+	"reflect"
 	"sync"
 
 	"github.com/bazelbuild/buildtools/build"
@@ -32,6 +34,11 @@ import (
 	"go.chromium.org/luci/lucicfg/buildifier"
 	"go.chromium.org/luci/lucicfg/cli/base"
 )
+
+var configExt = ".lucicfgfmtrc"
+var folderToConfigMap = make(map[string]build.Rewriter)
+var directoriesWithoutConfig = make(map[string]bool)
+var emptyRewriter build.Rewriter
 
 // Cmd is 'fmt' subcommand.
 func Cmd(params base.Parameters) *subcommands.Command {
@@ -112,8 +119,20 @@ func (fr *fmtRun) run(ctx context.Context, inputs []string) (*fmtResult, error) 
 		l.Unlock()
 	}
 
+	// The visit method will all the .star files within the directory
 	errs := buildifier.Visit(base.PathLoader, files, func(path string, body []byte, f *build.File) errors.MultiError {
-		formatted := build.Format(f)
+		// Code to find the cfg file. If found, use it, else dont pass it through to build.format
+
+		var rewriter = findStarlarkConfig(f)
+		var formatted []byte
+
+		//If starlark is
+		if reflect.DeepEqual(rewriter, emptyRewriter) {
+			formatted = build.Format(f)
+		} else {
+			formatted = build.FormatWithRewriter(&rewriter, f)
+		}
+
 		if bytes.Equal(body, formatted) {
 			outcome(path, outcomeGood, nil)
 			return nil
@@ -156,4 +175,37 @@ func (fr *fmtRun) run(ctx context.Context, inputs []string) (*fmtResult, error) 
 		return &res, errs
 	}
 	return &res, nil
+}
+
+func findStarlarkConfig(f *build.File) build.Rewriter {
+	parent := filepath.Dir(f.Path)
+
+	// Save pointer to possible folder without config. We will use this later to reduce amount of searches
+	var tempParent = parent
+
+	// Traverse starting from current file location upwards until config file is found
+	for parent != "/" {
+		// If we have seen config for this folder already, return it
+		if config, ok := folderToConfigMap[parent]; ok {
+			return config
+		}
+
+		// If we processed this folder and have not found a parent, return ""
+		if _, ok := directoriesWithoutConfig[parent]; ok {
+			return build.Rewriter{}
+		}
+
+		filesWithinDirectory, _ := ioutil.ReadDir(parent)
+		for _, fileName := range filesWithinDirectory {
+			// Return config if found
+			if filepath.Ext(fileName.Name()) == configExt {
+				folderToConfigMap[parent] = getRewriterFromFile(parent + "/" + fileName.Name())
+				return folderToConfigMap[parent]
+			}
+		}
+		parent = filepath.Dir(parent)
+	}
+	// Save path that was traversed and not found so we don't have to look for this in the future
+	directoriesWithoutConfig[tempParent] = true
+	return build.Rewriter{}
 }
