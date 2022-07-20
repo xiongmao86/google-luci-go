@@ -51,6 +51,57 @@
       "message": "Note: Despite rolling back the change in lucicfg, I think it\u0027s still OK to review/land this CL (possibly with changes, e.g. logging?) so that CV is ready for the possibility of only location_filters later",
       "revId": "968aa050d530156d74c1eaa4e5473a5ac7365f8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7d1f40_40b8d967",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T18:20:21Z",
+      "side": 1,
+      "message": "it would be a lot easier to read if you refactor to\n\n```\nlocationFilterSpecified :\u003d len(b.LocationFilters) \u003e 0\nlocationRegexpSpecified :\u003d len(b.LocationRegexp)+len(b.LocationRegexpExclude) \u003e 0\nswitch {\ncase locationRegexpSpecified \u0026\u0026 locationFilterSpecified:\n  // logging the diff\n  fallthrough\ncase locationRegexpSpecified:\n  if !locationRegexpMatched {\n    return skipBuilder, nil, nil\n  }\ncase locationFilterSpecified:\n  // If only LocationFilters was specified, use it as the source of truth.\n  if !locationFilterMatched {\n    return skipBuilder, nil, nil\n  }\n}",
+      "revId": "968aa050d530156d74c1eaa4e5473a5ac7365f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f6b0f5_aa204778",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T18:20:21Z",
+      "side": 1,
+      "message": "update the test name",
+      "revId": "968aa050d530156d74c1eaa4e5473a5ac7365f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eefc8341_19c8e53c",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T18:20:21Z",
+      "side": 1,
+      "message": "update the test name",
+      "revId": "968aa050d530156d74c1eaa4e5473a5ac7365f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
