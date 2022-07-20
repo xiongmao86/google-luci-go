@@ -16,6 +16,70 @@
       "message": "PTAL.\n\nAlso, to test this: should we temporarily config dev with the wrong url for tree status and try to land something in cq-test after this is landed and deployed to dev?",
       "revId": "12563dc58310b9e215a332d7f1b7eb7afe9f09fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e9e3aa_3b890b81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T20:46:50Z",
+      "side": 1,
+      "message": "yeah, I think that\u0027s the best way, though this is blocked by my testing for tryjob support as the Run will never enter submission phase :P. You can revert the migration config once you are ready to test this change.",
+      "parentUuid": "ffac995f_aad72b8f",
+      "revId": "12563dc58310b9e215a332d7f1b7eb7afe9f09fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566ecc69_6e6d50f9",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T20:46:50Z",
+      "side": 1,
+      "message": ", len(rs.CLs))",
+      "range": {
+        "startLine": 55,
+        "startChar": 47,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "12563dc58310b9e215a332d7f1b7eb7afe9f09fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbc0836_f6409cce",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-20T20:46:50Z",
+      "side": 1,
+      "message": "rs.CLs",
+      "range": {
+        "startLine": 56,
+        "startChar": 23,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "revId": "12563dc58310b9e215a332d7f1b7eb7afe9f09fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
