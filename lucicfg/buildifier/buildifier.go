@@ -152,6 +152,7 @@ func Lint(loader interpreter.Loader, paths []string, lintChecks []string) (findi
 		}
 		return merr
 	})
+
 	if len(errs) == 0 {
 		return findings, nil
 	}
