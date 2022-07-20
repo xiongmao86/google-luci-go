@@ -376,66 +376,10 @@ def _cq_tryjob_verifier(
         validate.string("mode_allowlist", m)
 
     if cq.MODE_ANALYZER_RUN in mode_allowlist:
-        # TODO(crbug/1202952): Remove all following restrictions after Tricium
-        # is folded into CV.
-        if location_regexp:
-            re_for_gerrit_url_re = r"https://([a-z\-]+)\-review\.googlesource\.com/([a-z0-9_\-/]+)+/\[\+\]/"
-            re_for_extension_re = r"\\\.[a-z]+"
-            re_for_location_re = r"^(%s)?\.\+(%s)?$" % (re_for_gerrit_url_re, re_for_extension_re)
-            ext_to_gerrit_urls = {}
-            all_gerrit_urls = []
-            for r in location_regexp:
-                groups = re.submatches(re_for_location_re, r)
-                if not groups:
-                    fail(r'"location_regexp" of an analyzer MUST either be in ' +
-                         r'the format of ".+\.extension" (e.g. ".+\.py) ' +
-                         r'or "https://host-review.googlesource.com/project/[+]/.+\.extension" ' +
-                         r'(e.g. "https://chromium-review.googlesource.com/infra/infra/[+]/.+\.py"). Extension is optional.')
-                gerrit_url, ext = groups[1].rstrip("[+]"), groups[4].lstrip(r"\.")
-                if ext not in ext_to_gerrit_urls:
-                    ext_to_gerrit_urls[ext] = []
-                if ((gerrit_url and "" in all_gerrit_urls) or (
-                    gerrit_url == "" and any(all_gerrit_urls)
-                )):
-                    fail(r'"location_regexp" of an analyzer MUST NOT mix ' +
-                         r'two different formats (i.e. ".+\.extension" ' +
-                         r'and "https://host-review.googlesource.com/project/[+]/.+\.extension"). Got %s.' % location_regexp)
-                ext_to_gerrit_urls[ext].append(gerrit_url)
-                all_gerrit_urls.append(gerrit_url)
-
-            # Since all analyzers in a Tricium config are watching the same set
-            # of Gerrit repos, we need to make sure that for each extension
-            # this analyzer is watching, it MUST specify the same set of Gerrit
-            # repos it is watching. This allows lucicfg to derive a homogeneous
-            # set of watching Gerrit repos when generating Tricium config
-            # later.
-            #
-            # For example, location_rexgep values like:
-            #
-            #   https://example-review.googlesource.com/repo1/[+]/.+\.go
-            #   https://example-review.googlesource.com/repo2/[+]/.+\.go
-            #   https://example-review.googlesource.com/repo1/[+]/.+\.py
-            #
-            # are not allowed, because the generated Tricium config has to
-            # watch both repo1 and repo2. If we allow it, Tricium will
-            # implicitly run for Python files in repo2 which is not what
-            # user intended. Therefore, user MUST provide
-            # https://example-review.googlesource.com/repo2/[+]/.+\.py here
-            # as well.
-            ref_ext, ref_gerrit_urls = ext_to_gerrit_urls.popitem()
-            ref_gerrit_urls = sorted(ref_gerrit_urls)
-            for ext, gerrit_urls in ext_to_gerrit_urls.items():
-                if sorted(gerrit_urls) != ref_gerrit_urls:
-                    fail('each extension specified in "location_regexp" of an ' +
-                         "analyzer MUST have the same set of gerrit URLs; got " +
-                         "%s for extension %s, but %s for extension %s." % (
-                             sorted(gerrit_urls),
-                             ext,
-                             ref_gerrit_urls,
-                             ref_ext,
-                         ))
+        # TODO(crbug/1202952): Remove these restrictions after Tricium is folded into CV.
+        _validate_analyzer_location(location_regexp, location_filters)
         if location_regexp_exclude:
-            fail('"analyzer currently can not be used together with  "location_regexp_exclude"')
+            fail('"analyzer currently can not be used together with "location_regexp_exclude"')
 
     if len(location_filters) > 0 and len(location_regexp) + len(location_regexp_exclude) > 0:
         fail('"location_filters" can not be used together with "location_regexp" or "location_regexp_exclude"')
@@ -460,6 +404,8 @@ def _cq_tryjob_verifier(
             fail('"includable_only" can not be used together with "location_regexp"')
         if location_regexp_exclude:
             fail('"includable_only" can not be used together with "location_regexp_exclude"')
+        if location_filters:
+            fail('"includable_only" can not be used together with "location_filters"')
         if experiment_percentage:
             fail('"includable_only" can not be used together with "experiment_percentage"')
         if mode_allowlist:
@@ -520,6 +466,99 @@ def _cq_tryjob_verifier(
     graph.add_edge(parent = keys.cq_verifiers_root(), child = key)
 
     return graph.keyset(key)
+
+def _validate_analyzer_location(location_regexp, location_filters):
+    """Validates location_regexp/location_filters for analyzers.
+
+    Some parts of Tricium config is generated from location_regexp (or
+    location_filters). But because of the way that Tricium watches one set of
+    repos per config and uses glob path filters which (in practice) are used
+    for file extensions, not all location filters are valid.
+
+    Specifically: Since all analyzers in a Tricium config are watching the same
+    set of Gerrit repos, we need to make sure that for each extension this
+    analyzer is watching, it MUST specify the same set of Gerrit repos it is
+    watching. This allows lucicfg to derive a homogeneous set of watching
+    Gerrit repos when generating Tricium config later.
+
+    For example, location_rexgep values like:
+
+      https://example-review.googlesource.com/repo1/[+]/.+\\.go
+      https://example-review.googlesource.com/repo2/[+]/.+\\.go
+      https://example-review.googlesource.com/repo1/[+]/.+\\.py
+
+    are not allowed, because the generated Tricium config has to
+    watch both repo1 and repo2. If we allow it, Tricium will
+    implicitly run for Python files in repo2 which is not what
+    user intended. Therefore, user MUST provide
+    https://example-review.googlesource.com/repo2/[+]/.+\\.py here
+    as well.
+    """
+    re_for_extension_re = r"\\\.[a-z]+"
+    re_for_gerrit_host_re = r"([a-z\-]+)\-review\.googlesource\.com"
+    re_for_gerrit_project_re = r"([a-z0-9\.\-/]+)"
+    re_for_gerrit_url_re = r"https://%s/%s/\[\+\]/" % (re_for_gerrit_host_re, re_for_gerrit_project_re)
+    re_for_location_re = r"^(%s)?\.\+(%s)?$" % (re_for_gerrit_url_re, re_for_extension_re)
+
+    ext_to_gerrit_urls = {}
+    all_gerrit_urls = []
+
+    if location_regexp:
+        for r in location_regexp:
+            groups = re.submatches(re_for_location_re, r)
+            if not groups:
+                fail(r'"location_regexp" of an analyzer MUST either be in ' +
+                     r'the format of ".+\.extension" (e.g. ".+\.py) ' +
+                     r'or "https://host-review.googlesource.com/project/[+]/.+\.extension" ' +
+                     r'(e.g. "https://chromium-review.googlesource.com/infra/infra/[+]/.+\.py"). Extension is optional.')
+            gerrit_url, ext = groups[1].rstrip("[+]"), groups[4].lstrip(r"\.")
+            if ext not in ext_to_gerrit_urls:
+                ext_to_gerrit_urls[ext] = []
+            if ((gerrit_url and "" in all_gerrit_urls) or (
+                gerrit_url == "" and any(all_gerrit_urls)
+            )):
+                fail(r'"location_regexp" of an analyzer MUST NOT mix ' +
+                     r'two different formats (i.e. ".+\.extension" ' +
+                     r'and "https://host-review.googlesource.com/project/[+]/.+\.extension"). Got %s.' % location_regexp)
+            ext_to_gerrit_urls[ext].append(gerrit_url)
+            all_gerrit_urls.append(gerrit_url)
+
+    if location_filters:
+        for f in location_filters:
+            if f.path_regexp not in (".*", "") and re.submatches(re_for_extension_re, f.path_regexp):
+                fail(r'"location_filter" of an analyzer MUST have a path_regexp ' +
+                     r'that matches everything, OR a path_regexp like ".+\.py"; got "%s"' % f.path_regexp)
+
+            gerrit_url = ""
+            if f.gerrit_host_filter not in (".*", "") and f.gerrit_project_regexp not in (".*", ""):
+                gerrit_url = f.gerrit_host_regexp + "/" + f.gerrit_project_regexp
+
+            if gerrit_url and not (
+                re.submatches(re_for_gerrit_host_re, f.gerrit_host_regexp) and
+                re.submatches(re_for_gerrit_project_re, f.gerrit_project_re)
+            ):
+                fail(r'"location_filter" of an analyzer MUST have either gerrit host and project ' +
+                     r'or neither. Got "%s", "%s"' % (f.gerrit_host_regexp, f.gerrit_project_regexp))
+
+            ext = ""
+            if re.submatches(re_for_extension_re, f.path_regexp):
+                ext = f.path_regexp.lstrip(r"\.")
+
+            ext_to_gerrit_urls[ext].append(gerrit_url)
+            all_gerrit_urls.append(gerrit_url)
+
+    ref_ext, ref_gerrit_urls = ext_to_gerrit_urls.popitem()
+    ref_gerrit_urls = sorted(ref_gerrit_urls)
+    for ext, gerrit_urls in ext_to_gerrit_urls.items():
+        if sorted(gerrit_urls) != ref_gerrit_urls:
+            fail('each extension specified in "location_regexp" or ' +
+                 '"location_filters" of an analyzer MUST have the same set ' +
+                 "of gerrit URLs; got %s for extension %s, but %s for extension %s." % (
+                     sorted(gerrit_urls),
+                     ext,
+                     ref_gerrit_urls,
+                     ref_ext,
+                 ))
 
 def _make_location_filter(regexp, exclude = False):
     """Helper method to convert a location regexp to a location filter.
