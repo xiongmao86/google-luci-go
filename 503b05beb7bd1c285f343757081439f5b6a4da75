@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1cbe020_6d1fd9ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-20T17:47:21Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "503b05beb7bd1c285f343757081439f5b6a4da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35a4e393_2a1153f8",
@@ -123,6 +140,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "744cc72c_7c693cb6",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-20T17:47:21Z",
+      "side": 1,
+      "message": "Potential name idea:\n\nRather than \"transiency threshold\", maybe \"time limit\" is simpler, with about the same meaning?\nAlso, if you use \"threshold\", remember to add an \"h\" after the \"t\".",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "503b05beb7bd1c285f343757081439f5b6a4da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8792241_9b0bb013",
         "filename": "cv/internal/run/impl/handler/submit.go",
         "patchSetId": 5
@@ -163,6 +203,23 @@
         "endLine": 108,
         "endChar": 65
       },
+      "revId": "503b05beb7bd1c285f343757081439f5b6a4da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13511109_9c55f3ec",
+        "filename": "cv/internal/run/impl/handler/submit_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-20T17:47:21Z",
+      "side": 1,
+      "message": "Here (and above), maybe \"The Run must not occupy the Submit Queue.\", or \"The failed Run should no longer be in the Submit Queue.\"?",
       "revId": "503b05beb7bd1c285f343757081439f5b6a4da75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
