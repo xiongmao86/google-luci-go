@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35534571_370ea8c5",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-20T22:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "566ecc69_6e6d50f9",
+      "range": {
+        "startLine": 55,
+        "startChar": 47,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "12563dc58310b9e215a332d7f1b7eb7afe9f09fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bbc0836_f6409cce",
@@ -72,6 +96,30 @@
       "writtenOn": "2022-07-20T20:46:50Z",
       "side": 1,
       "message": "rs.CLs",
+      "range": {
+        "startLine": 56,
+        "startChar": 23,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "revId": "12563dc58310b9e215a332d7f1b7eb7afe9f09fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbf8f4b_3c6688bc",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-20T22:01:54Z",
+      "side": 1,
+      "message": "Good catch! Done.",
+      "parentUuid": "2bbc0836_f6409cce",
       "range": {
         "startLine": 56,
         "startChar": 23,
