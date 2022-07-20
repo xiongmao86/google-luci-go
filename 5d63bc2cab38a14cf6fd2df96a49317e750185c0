@@ -530,6 +530,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75919d00_62e9712e",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-20T19:58:33Z",
+      "side": 1,
+      "message": "The directory that the function is looking at. filepath.Dir(root) will return root.",
+      "parentUuid": "90388c39_81fb782e",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 18
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cc01511_4a02f601",
         "filename": "lucicfg/cli/cmds/fmt/fmt.go",
         "patchSetId": 4
