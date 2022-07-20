@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d163ee_55e446a0",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-20T19:51:36Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "202e03b3_ab747bf7",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 0
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d579e11d_db81efe8",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-07-20T19:03:03Z",
       "side": 1,
       "message": "Sorry, this was duplicated in the document, this can be removed.",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925ef35c_1f00ddf1",
+        "filename": "lucicfg/cli/cmds/fmt/LucicfgFmtConfig.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-20T19:51:36Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d579e11d_db81efe8",
       "range": {
         "startLine": 19,
         "startChar": 5,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94c6fd9d_92d0d144",
+        "filename": "lucicfg/cli/cmds/fmt/LucicfgFmtConfig.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-20T19:51:36Z",
+      "side": 1,
+      "message": "Looks like it is already flowed to 80. (I\u0027m assuming this means to get as close to 80 characters a line?)",
+      "parentUuid": "4b6f1084_37677fd5",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bccf010e_b2f40cc7",
         "filename": "lucicfg/cli/cmds/fmt/callordering.go",
         "patchSetId": 4
@@ -117,6 +189,30 @@
       "writtenOn": "2022-07-20T19:03:03Z",
       "side": 1,
       "message": "Generally, libraries shouldn\u0027t exit, they should return errors that get propagated up to top-level code, so this function should be changed to return (*build.Rewriter, error) and return some error here (with a nil rewriter).",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82ef4e6_ec755215",
+        "filename": "lucicfg/cli/cmds/fmt/callordering.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-20T19:51:36Z",
+      "side": 1,
+      "message": "Question - Does a nil rewriter mean an empty rewriter struct",
+      "parentUuid": "bccf010e_b2f40cc7",
       "range": {
         "startLine": 32,
         "startChar": 0,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a8dbfa_8333836c",
+        "filename": "lucicfg/cli/cmds/fmt/callordering.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-20T19:51:36Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "1f56d721_9bdd4d3d",
+      "range": {
+        "startLine": 57,
+        "startChar": 19,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74f6440f_a25d6bfb",
@@ -163,6 +283,30 @@
       "writtenOn": "2022-07-20T19:03:03Z",
       "side": 1,
       "message": "This can be const.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 3
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8867d0dc_0bf8fba8",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-20T19:51:36Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "74f6440f_a25d6bfb",
       "range": {
         "startLine": 38,
         "startChar": 0,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed42ba66_10021ecf",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-20T19:51:36Z",
+      "side": 1,
+      "message": "Changed into function variable",
+      "parentUuid": "ad0a3775_207520a4",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85341ae1_98359f02",
@@ -219,6 +387,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba8952a_88c9cecd",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-20T19:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85341ae1_98359f02",
+      "range": {
+        "startLine": 122,
+        "startChar": 26,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea92e72f_9310dd01",
@@ -232,6 +424,30 @@
       "writtenOn": "2022-07-20T19:03:03Z",
       "side": 1,
       "message": "This shouldn\u0027t be doing anything different for an empty rewriter than it does for a non-empty rewriter",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 10
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e77927_a0dcc1ce",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-20T19:51:36Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "ea92e72f_9310dd01",
       "range": {
         "startLine": 130,
         "startChar": 0,
@@ -290,6 +506,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90388c39_81fb782e",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-20T19:51:36Z",
+      "side": 1,
+      "message": "What does the directory refer to? For example if we were to run this on a different repository for whatever reason the directory would be different from where fmt is being called.",
+      "parentUuid": "176e6b54_cd24f746",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 18
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cc01511_4a02f601",
         "filename": "lucicfg/cli/cmds/fmt/fmt.go",
         "patchSetId": 4
@@ -324,6 +564,30 @@
       "writtenOn": "2022-07-20T19:03:03Z",
       "side": 1,
       "message": "This shouldn\u0027t be looking for a file with .lucicfgfmtrc extension, it should be looking for a file named .lucicfgfmtrc.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 3
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97d6fe5_da2b47a9",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-20T19:51:36Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d5bfeaa8_311e5285",
       "range": {
         "startLine": 197,
         "startChar": 0,
