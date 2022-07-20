@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f338deb_d02ee998",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-20T17:42:41Z",
+      "side": 1,
+      "message": "Sending out a first draft for reviews, I have manually tested the run locally while connecting to the local changes I have made on Bazel side. \nRewriter errors are there because Bazel side has not been updated yet. ",
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
