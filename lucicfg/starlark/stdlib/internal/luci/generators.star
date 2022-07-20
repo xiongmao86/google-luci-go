@@ -1358,7 +1358,7 @@ def gen_tricium_cfg(ctx):
         elif result == None:
             result = struct(cfg = tricium_config, mapping_cq_group = cq_group)
         elif result.cfg != tricium_config:
-            # if multiple config groups have defined Tricium analyzers, they
+            # If multiple config groups have defined Tricium analyzers, they
             # MUST generate the same Tricium project config.
             error(
                 "%s is watching different set of Gerrit repos or defining different analyzers from %s" % (cq_group, result.mapping_cq_group),
@@ -1388,7 +1388,19 @@ def _tricium_config(verifiers, cq_group, project):
             continue
         recipe = _tricium_recipe(verifier, project)
         func_name = _compute_func_name(recipe)
-        gerrit_projs, exts = _parse_location_regexp_from_tricium(verifier.props.location_regexp)
+
+        # Extract gerrit projects and path filters from the location filters in
+        # verifier properties. While migrating from location_regexp to
+        # location_filters, either may be used.
+        # TODO(crbug.com/1171945): Remove support for location_regexp once all
+        # configs use location_filters.
+
+        gerrit_projs, exts = [], []
+        if len(verifier.props.location_regexp) > 0:
+            gerrit_projs, exts = _parse_location_regexp_for_tricium(verifier.props.location_regexp)
+        elif len(verifier.props.location_filters) > 0:
+            gerrit_projs, exts = _parse_location_filters_for_tricium(verifier.props.location_filters)
+
         if watching_gerrit_projects == None:
             watching_gerrit_projects = gerrit_projs
         elif watching_gerrit_projects != gerrit_projs:
@@ -1470,11 +1482,11 @@ def _compute_func_name(recipe):
         normalize(recipe.builder),
     ])
 
-def _parse_location_regexp_from_tricium(location_regexps):
-    """Returns the Gerrit projects and extensions the location_regexps watches.
+def _parse_location_regexp_for_tricium(location_regexps):
+    """Returns Gerrit projects and path filters based on location_regexps.
 
-    This SHOULD ONLY be used for generating config only which extracts watching
-    Gerrit reposfrom location_regexp. The result watching projects and/or
+    This SHOULD ONLY be used for generating config only which extracts watched
+    Gerrit repos from location_regexp. The returned watched projects and/or
     extensions may be empty.
     """
     host_and_projs = []
@@ -1489,4 +1501,28 @@ def _parse_location_regexp_from_tricium(location_regexps):
             host_and_projs.append((host, proj))
         if ext:
             exts.append(ext)
+    return sorted(set(host_and_projs)), sorted(set(exts))
+
+def _parse_location_filters_for_tricium(location_regexps):
+    """Returns Gerrit projects and path filters based on location_filters.
+
+    This SHOULD ONLY be used for generating config only which extracts watched
+    Gerrit repos from location_filters. The returned watched projects and/or
+    extensions may be empty.
+
+    If the host and project are specified and the host is in the expected format,
+    then both are assumed to be literal strings. If they are not in the expected
+    format, then no Gerrit hosts/projects are returned.
+    """
+    host_and_projs = []
+    exts = []
+    for f in location_regexps:
+        if f.gerrit_host_regexp.endswith("-review.googlesource.com") and f.gerrit_project_regexp:
+            host = f.gerrit_host_regexp[:-len("-review.googlesource.com")]
+            proj = f.gerrit_project_regexp
+            host_and_projs.append((host, proj))
+        extension_re = r"\\\.[a-z]+"
+        groups = re.submatches(extension_re, f.path_regexp)
+        if groups:
+            exts.append(groups[0].lstrip(r"\."))
     return sorted(set(host_and_projs)), sorted(set(exts))
