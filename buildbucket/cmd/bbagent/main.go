@@ -196,7 +196,7 @@ func parseBbArgs(ctx context.Context) (bbclient BuildsClient, hostname *string, 
 	return bbclient, hostname, input, outputFile, secrets
 }
 
-func populateContext(ctx context.Context, input *bbpb.BBAgentArgs, hostname *string, secrets *bbpb.BuildSecrets) context.Context {
+func populateContext(ctx context.Context, input *bbpb.BBAgentArgs, hostname *string, secrets *bbpb.BuildSecrets) (context.Context, func()) {
 	// Set `buildbucket` in the context.
 	bbCtx := lucictx.GetBuildbucket(ctx)
 	if bbCtx == nil || bbCtx.Hostname != *hostname || bbCtx.ScheduleBuildToken != secrets.BuildToken {
@@ -225,7 +225,20 @@ func populateContext(ctx context.Context, input *bbpb.BBAgentArgs, hostname *str
 
 	ctx = setResultDBContext(ctx, input.Build, secrets)
 
-	return ctx
+	var (
+		cctx   context.Context
+		cancel func()
+	)
+
+	if dl := lucictx.GetDeadline(ctx); dl.GetSoftDeadline() != 0 {
+		softDeadline := dl.SoftDeadlineTime()
+		gracePeriod := time.Duration(dl.GetGracePeriod() * float64(time.Second))
+		cctx, cancel = context.WithDeadline(ctx, softDeadline.Add(gracePeriod))
+	} else {
+		cctx, cancel = context.WithCancel(ctx)
+	}
+
+	return cctx, cancel
 
 }
 
@@ -317,28 +330,16 @@ func mainImpl() int {
 	ctx := logging.SetLevel(gologger.StdConfig.Use(context.Background()), logging.Info)
 
 	bbclient, hostname, input, outputFile, secrets := parseBbArgs(ctx)
-	ctx = populateContext(ctx, input, hostname, secrets)
+	ctx, cancel := populateContext(ctx, input, hostname, secrets)
+	defer cancel()
 
 	logdogOutput, err := mkLogdogOutput(ctx, input.Build.Infra.Logdog)
 	check(ctx, errors.Annotate(err, "could not create logdog output").Err())
 
-	var (
-		cctx   context.Context
-		cancel func()
-	)
-	if dl := lucictx.GetDeadline(ctx); dl.GetSoftDeadline() != 0 {
-		softDeadline := dl.SoftDeadlineTime()
-		gracePeriod := time.Duration(dl.GetGracePeriod() * float64(time.Second))
-		cctx, cancel = context.WithDeadline(ctx, softDeadline.Add(gracePeriod))
-	} else {
-		cctx, cancel = context.WithCancel(ctx)
-	}
-	defer cancel()
-
 	// We send a single status=STARTED here, and will send the final build status
 	// after the user executable completes.
 	updatedBuild, err := bbclient.UpdateBuild(
-		cctx,
+		ctx,
 		&bbpb.UpdateBuildRequest{
 			Build: &bbpb.Build{
 				Id:     input.Build.Id,
@@ -353,7 +354,7 @@ func mainImpl() int {
 		return cancelBuild(ctx, bbclient, updatedBuild)
 	}
 
-	prepareInputBuild(cctx, input.Build)
+	prepareInputBuild(ctx, input.Build)
 
 	// TODO(crbug.com/1211789) - As part of adding 'dry_run' functionality
 	// to ScheduleBuild, it was necessary to start saving `tags` in the
@@ -397,23 +398,23 @@ func mainImpl() int {
 	downloadCipdPackages(ctx, cwd, input, bbclient)
 
 	exeArgs := processExeArgs(ctx, bbclient, input)
-	dispatcherOpts, dispatcherErrCh := channelOpts(cctx)
+	dispatcherOpts, dispatcherErrCh := channelOpts(ctx)
 	canceledBuildCh := newCloseOnceCh()
 	invokeErr := make(chan error)
 	// Use a dedicated BuildsClient for dispatcher, which turns off retries.
 	// dispatcher.Channel will handle retries instead.
-	bbclientForDispatcher, _, err := newBuildsClient(cctx, input.Build.Infra.Buildbucket.GetHostname(), func() retry.Iterator { return nil })
+	bbclientForDispatcher, _, err := newBuildsClient(ctx, input.Build.Infra.Buildbucket.GetHostname(), func() retry.Iterator { return nil })
 	if err != nil {
 		checkReport(ctx, bbclient, input, errors.Annotate(err, "could not connect to Buildbucket").Err())
 	}
-	buildsCh, err := dispatcher.NewChannel(cctx, dispatcherOpts, mkSendFn(cctx, bbclientForDispatcher, input.Build.Id, canceledBuildCh))
+	buildsCh, err := dispatcher.NewChannel(ctx, dispatcherOpts, mkSendFn(ctx, bbclientForDispatcher, input.Build.Id, canceledBuildCh))
 	checkReport(ctx, bbclient, input, errors.Annotate(err, "could not create builds dispatcher channel").Err())
-	defer buildsCh.CloseAndDrain(cctx)
+	defer buildsCh.CloseAndDrain(ctx)
 
 	shutdownCh := newCloseOnceCh()
 	var statusDetails *bbpb.StatusDetails
 	var subprocErr error
-	builds, err := host.Run(cctx, opts, func(ctx context.Context, hostOpts host.Options) {
+	builds, err := host.Run(ctx, opts, func(ctx context.Context, hostOpts host.Options) {
 		logging.Infof(ctx, "running luciexe: %q", exeArgs)
 		logging.Infof(ctx, "  (cache dir): %q", input.CacheDir)
 		invokeOpts := &invoke.Options{
@@ -483,7 +484,7 @@ func mainImpl() int {
 			case <-canceledBuildCh.ch:
 				// The build has been canceled, bail out early.
 				shutdownCh.close()
-			case <-cctx.Done():
+			case <-ctx.Done():
 				return
 			}
 		}
@@ -497,7 +498,13 @@ func mainImpl() int {
 			finalBuild = build
 		}
 	}
-	buildsCh.CloseAndDrain(cctx)
+	buildsCh.CloseAndDrain(ctx)
+
+	return finalizeRetcode(ctx, bbclient, finalBuild, fatalUpdateBuildErrorSlot, outputFile, statusDetails, subprocErr, err)
+}
+
+func finalizeRetcode(ctx context.Context, bbclient BuildsClient, finalBuild *bbpb.Build, fatalUpdateBuildErrorSlot atomic.Value, outputFile *luciexe.OutputFlag, statusDetails *bbpb.StatusDetails,
+	subprocErr error, err error) int {
 
 	// Now that the builds channel has been closed, update bb directly.
 	updateMask := []string{
@@ -505,8 +512,8 @@ func mainImpl() int {
 		"build.status_details",
 		"build.summary_markdown",
 	}
-	var retcode int
 
+	var retcode int
 	fatalUpdateBuildErr, _ := fatalUpdateBuildErrorSlot.Load().(error)
 	if finalizeBuild(ctx, finalBuild, fatalUpdateBuildErr, statusDetails, outputFile) {
 		updateMask = append(updateMask, "build.steps", "build.output")
@@ -518,13 +525,13 @@ func mainImpl() int {
 	// No need to check the returned build here because it's already finalizing
 	// the build.
 	_, bbErr := bbclient.UpdateBuild(
-		cctx,
+		ctx,
 		&bbpb.UpdateBuildRequest{
 			Build:      finalBuild,
 			UpdateMask: &fieldmaskpb.FieldMask{Paths: updateMask},
 		})
 	if bbErr != nil {
-		logging.Errorf(cctx, "Failed to report error %s to Buildbucket due to %s", err, bbErr)
+		logging.Errorf(ctx, "Failed to report error %s to Buildbucket due to %s", err, bbErr)
 		retcode = 2
 	}
 
@@ -533,16 +540,15 @@ func mainImpl() int {
 			exit, ok := err.(*exec.ExitError)
 			if ok {
 				retcode = exit.ExitCode()
-				logging.Infof(cctx, "Returning exit code from user subprocess: %d", retcode)
+				logging.Infof(ctx, "Returning exit code from user subprocess: %d", retcode)
 			}
 			return !ok
 		})
 		if retcode == 0 {
 			retcode = 3
-			logging.Errorf(cctx, "Non retcode-containing error from user subprocess: %s", subprocErr)
+			logging.Errorf(ctx, "Non retcode-containing error from user subprocess: %s", subprocErr)
 		}
 	}
-
 	return retcode
 }
 
