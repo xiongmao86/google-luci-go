@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "9e890af252edc3d51980e5191c785600b6c40d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15322927_78c56bc3",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-21T20:39:32Z",
+      "side": 1,
+      "message": "This function is called by prepExecutionPlan(), and L87 calls executePlan() with the prepared plan. Is this to set the intended outcome? Wouldn\u0027t it be better to set the execution state if executePlan() succeeded? i.e., why planning set the status of an execution plan?",
+      "range": {
+        "startLine": 317,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 2
+      },
+      "revId": "9e890af252edc3d51980e5191c785600b6c40d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
