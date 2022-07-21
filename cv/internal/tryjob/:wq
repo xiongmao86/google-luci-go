@@ -1,0 +1,9 @@
+# Enter a description of the change.
+# This will be displayed on the codereview site.
+# The first line will also be used as the subject of the review.
+#--------------------This line is 72 characters long--------------------
+cv: add tryjob execution log for retry denial
+
+R=robertocn
+
+Bug: 1312255
