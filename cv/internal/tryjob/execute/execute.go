@@ -83,20 +83,18 @@ func (e *Executor) Do(ctx context.Context, r *run.Run, payload *tryjob.ExecuteTr
 	switch {
 	case err != nil:
 		return err
-	case plan.isEmpty():
-		return nil
+	case !plan.isEmpty():
+		execState, err = e.executePlan(ctx, plan, r, execState)
+		if err != nil {
+			return err
+		}
 	}
 
-	execState, err = e.executePlan(ctx, plan, r, execState)
-	if err != nil {
-		return err
-	}
 	var innerErr error
 	err = datastore.RunInTransaction(ctx, func(ctx context.Context) (err error) {
 		defer func() { innerErr = err }()
 		return tryjob.SaveExecutionState(ctx, r.ID, execState, stateVer, e.logEntries)
 	}, nil)
-
 	switch {
 	case innerErr != nil:
 		return innerErr
@@ -178,9 +176,7 @@ func (e *Executor) handleUpdatedTryjobs(ctx context.Context, tryjobs []int64, ex
 		definition := execState.GetRequirement().GetDefinitions()[i]
 		switch latestAttemptEnded := hasLatestAttemptEnded(exec); {
 		case !latestAttemptEnded:
-			if !hasNonEndedCriticalTryjob {
-				hasNonEndedCriticalTryjob = definition.GetCritical()
-			}
+			hasNonEndedCriticalTryjob = hasNonEndedCriticalTryjob || definition.GetCritical()
 			continue
 		case !updated:
 			continue
