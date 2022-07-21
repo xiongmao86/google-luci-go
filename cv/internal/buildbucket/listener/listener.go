@@ -41,7 +41,7 @@ const SubscriptionID = "buildbucket-builds"
 // This interface is implemented by tryjob.Updater, but can be mocked in this
 // package for testing.
 type scheduler interface {
-	Schedule(context.Context, common.TryjobID, tryjob.ExternalID) error
+	ScheduleUpdate(context.Context, common.TryjobID, tryjob.ExternalID) error
 }
 
 // New creates a pulling batch processor that pulls Buildbucket build
@@ -95,7 +95,7 @@ func processNotificationsBatch(ctx context.Context, updater scheduler, msgs []no
 				continue
 			}
 			work <- func() error {
-				switch err := updater.Schedule(ctx, ids[i], eids[i]); {
+				switch err := updater.ScheduleUpdate(ctx, ids[i], eids[i]); {
 				case err == nil:
 					remainingMessages[i].Ack()
 				case transient.Tag.In(err):
