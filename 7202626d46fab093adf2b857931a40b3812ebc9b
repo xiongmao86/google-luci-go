@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef1ffab_6d4ff941",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-21T00:49:41Z",
+      "side": 1,
+      "message": "done with \"please contact luci-eng@ before using this param.\"",
+      "parentUuid": "d3f40daa_131add2f",
+      "revId": "7202626d46fab093adf2b857931a40b3812ebc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a054a40_60ed661f",
@@ -76,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1754255_85ee70a6",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-21T00:49:41Z",
+      "side": 1,
+      "message": "added a TODO below. I don\u0027t think we need to include the TODO in the doc string and README.md",
+      "parentUuid": "3a054a40_60ed661f",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 24
+      },
+      "revId": "7202626d46fab093adf2b857931a40b3812ebc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd1c997b_930d9dfd",
@@ -89,6 +131,30 @@
       "writtenOn": "2022-07-20T01:09:59Z",
       "side": 1,
       "message": "nit: I\u0027d rename p1 -\u003e user_policy, p2 -\u003e group_policy, p3 -\u003e no_principle_policy for better readability",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "7202626d46fab093adf2b857931a40b3812ebc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ece8ea_2bdba1c2",
+        "filename": "lucicfg/testdata/cq/user_quotas.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-21T00:49:41Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "dd1c997b_930d9dfd",
       "range": {
         "startLine": 3,
         "startChar": 0,
