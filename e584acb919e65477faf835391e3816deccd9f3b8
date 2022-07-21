@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "e584acb919e65477faf835391e3816deccd9f3b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c663b270_d64e1d04",
+        "filename": "cv/internal/run/impl/handler/poke_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-21T20:51:06Z",
+      "side": 1,
+      "message": "nit-nit: `the second (and later) time`",
+      "range": {
+        "startLine": 377,
+        "startChar": 16,
+        "endLine": 377,
+        "endChar": 33
+      },
+      "revId": "e584acb919e65477faf835391e3816deccd9f3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
