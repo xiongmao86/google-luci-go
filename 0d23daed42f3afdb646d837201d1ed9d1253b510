@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "354e45ad_df098801",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-21T20:51:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23358918_22c688a7",
+      "range": {
+        "startLine": 1179,
+        "startChar": 0,
+        "endLine": 1181,
+        "endChar": 24
+      },
+      "revId": "0d23daed42f3afdb646d837201d1ed9d1253b510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97c1111f_863e3811",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-20T01:22:41Z",
       "side": 1,
       "message": "I think we should have doc to explain what None stands for and the constraint on the value provided. Same for tryjob.",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 27
+      },
+      "revId": "0d23daed42f3afdb646d837201d1ed9d1253b510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb645fd9_160aba57",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-21T20:51:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97c1111f_863e3811",
       "range": {
         "startLine": 325,
         "startChar": 0,
