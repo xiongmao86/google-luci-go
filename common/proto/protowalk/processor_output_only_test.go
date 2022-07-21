@@ -17,7 +17,10 @@ package protowalk
 import (
 	"testing"
 
+	"google.golang.org/protobuf/types/known/structpb"
+
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestOutputOnly(t *testing.T) {
@@ -29,11 +32,31 @@ func TestOutputOnly(t *testing.T) {
 			OutputInner: &Inner{
 				Regular: "a bunch of stuff",
 				Output:  "ignored because output_inner is cleared",
+				Struct: &structpb.Struct{
+					Fields: map[string]*structpb.Value{
+						"input": {
+							Kind: &structpb.Value_StringValue{
+								StringValue: "inner struct",
+							},
+						},
+					},
+				},
+			},
+			Struct: &structpb.Struct{
+				Fields: map[string]*structpb.Value{
+					"input": {
+						Kind: &structpb.Value_StringValue{
+							StringValue: "outer struct",
+						},
+					},
+				},
 			},
 		}
 		So(Fields(msg, &OutputOnlyProcessor{}).Strings(), ShouldResemble, []string{
 			`.output: cleared OUTPUT_ONLY field`,
 			`.output_inner: cleared OUTPUT_ONLY field`,
+			`.struct: cleared OUTPUT_ONLY field`,
 		})
+		So(msg, ShouldResembleProto, &Outer{})
 	})
 }

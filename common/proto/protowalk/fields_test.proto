@@ -18,6 +18,7 @@ package protowalk;
 
 import "google/api/field_behavior.proto";
 import "google/protobuf/descriptor.proto";
+import "google/protobuf/struct.proto";
 
 option go_package = "go.chromium.org/luci/common/proto/protowalk";
 
@@ -49,6 +50,7 @@ message Inner {
   Embedded single_embed = 6;
   repeated Embedded multi_embed = 7;
   map<string,Embedded> map_embed = 8;
+  google.protobuf.Struct struct = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
 message Outer {
@@ -68,4 +70,6 @@ message Outer {
   map<int32,Inner> int_map_inner = 10;
 
   Inner output_inner = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  google.protobuf.Struct struct = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
