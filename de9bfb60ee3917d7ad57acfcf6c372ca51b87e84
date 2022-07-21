@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ea2d8f_0f9f0c4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-21T00:01:46Z",
+      "side": 1,
+      "message": "This CL won\u0027t be submittable until we support directly specifying only location_filters, but feel free to review any time :-)",
+      "revId": "de9bfb60ee3917d7ad57acfcf6c372ca51b87e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
