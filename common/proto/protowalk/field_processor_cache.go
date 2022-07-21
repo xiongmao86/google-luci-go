@@ -108,7 +108,8 @@ func generateCacheEntry(msg protoreflect.MessageDescriptor, processor *procBundl
 					}
 				}
 			}
-		} else if field.Kind() == protoreflect.MessageKind {
+		} else if field.Kind() == protoreflect.MessageKind && field.Message().FullName() != "google.protobuf.Struct" {
+			// Walking structpb.Struct will introduce an infinite loop. Treat it as an atomic field.
 			if len(setCacheEntry(field.Message(), processor)) > 0 {
 				if field.IsList() {
 					value.recurseAttr = recurseRepeated
