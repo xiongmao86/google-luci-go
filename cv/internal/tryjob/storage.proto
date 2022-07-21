@@ -272,6 +272,7 @@ message ExecutionLogEntry {
     TryjobsReused tryjobs_reused = 5;
     TryjobEnded tryjob_ended = 6;
     TryjobDiscarded tryjob_discarded = 7;
+    RetryDenied retry_denied = 8;
   }
 
   message RequirementChanged {
@@ -313,11 +314,16 @@ message ExecutionLogEntry {
     int64 tryjob_id = 2;
   }
 
-  message TryjobDiscarded{
+  message TryjobDiscarded {
     Definition definition = 1;
     int64 tryjob_id = 2;
     string external_id = 3;
     string reason = 4;
+  }
+
+  message RetryDenied {
+    repeated int64 tryjob_ids =1;
+    string reason = 3;
   }
 }
 

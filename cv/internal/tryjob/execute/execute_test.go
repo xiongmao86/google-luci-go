@@ -147,6 +147,17 @@ func TestPrepExecutionPlan(t *testing.T) {
 							makeAttempt(tjID, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY),
 						})
 						So(execState.Status, ShouldEqual, tryjob.ExecutionState_RUNNING)
+						So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
+							{
+								Time: timestamppb.New(ct.Clock.Now().UTC()),
+								Kind: &tryjob.ExecutionLogEntry_TryjobEnded_{
+									TryjobEnded: &tryjob.ExecutionLogEntry_TryjobEnded{
+										Definition: def,
+										TryjobId:   tjID,
+									},
+								},
+							},
+						})
 					})
 					Convey("Critical and can NOT retry", func() {
 						// Quota doesn't allow retrying permanent failure
@@ -158,6 +169,26 @@ func TestPrepExecutionPlan(t *testing.T) {
 						})
 						So(execState.Status, ShouldEqual, tryjob.ExecutionState_FAILED)
 						So(execState.FailureReason, ShouldContainSubstring, "Failed Tryjobs")
+						So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
+							{
+								Time: timestamppb.New(ct.Clock.Now().UTC()),
+								Kind: &tryjob.ExecutionLogEntry_TryjobEnded_{
+									TryjobEnded: &tryjob.ExecutionLogEntry_TryjobEnded{
+										Definition: def,
+										TryjobId:   tjID,
+									},
+								},
+							},
+							{
+								Time: timestamppb.New(ct.Clock.Now().UTC()),
+								Kind: &tryjob.ExecutionLogEntry_RetryDenied_{
+									RetryDenied: &tryjob.ExecutionLogEntry_RetryDenied{
+										TryjobIds: []int64{tjID},
+										Reason:    "insufficient quota",
+									},
+								},
+							},
+						})
 					})
 					Convey("Tryjob is not critical", func() {
 						ensureTryjob(ctx, tjID, tryjob.Status_ENDED, tryjob.Result_FAILED_PERMANENTLY)
@@ -170,17 +201,17 @@ func TestPrepExecutionPlan(t *testing.T) {
 						// Still consider execution as succeeded even though non-critical
 						// tryjob has failed.
 						So(execState.Status, ShouldEqual, tryjob.ExecutionState_SUCCEEDED)
-					})
-					So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
-						{
-							Time: timestamppb.New(ct.Clock.Now().UTC()),
-							Kind: &tryjob.ExecutionLogEntry_TryjobEnded_{
-								TryjobEnded: &tryjob.ExecutionLogEntry_TryjobEnded{
-									Definition: def,
-									TryjobId:   tjID,
+						So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
+							{
+								Time: timestamppb.New(ct.Clock.Now().UTC()),
+								Kind: &tryjob.ExecutionLogEntry_TryjobEnded_{
+									TryjobEnded: &tryjob.ExecutionLogEntry_TryjobEnded{
+										Definition: def,
+										TryjobId:   tjID,
+									},
 								},
 							},
-						},
+						})
 					})
 				})
 
