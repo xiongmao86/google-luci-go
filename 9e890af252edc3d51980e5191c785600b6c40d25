@@ -39,6 +39,30 @@
       },
       "revId": "9e890af252edc3d51980e5191c785600b6c40d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2c5890_e9033916",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-21T23:08:11Z",
+      "side": 1,
+      "message": "I guess the confusion is from the naming of plan. So \"prepExecutionPlan\" is intended to update the execution state based on the new information and computes a \"plan\". The \"plan\" is essentially telling what extra work to do (like triggering new tryjob or cancel existing). executePlan is basically executing the \"plan\". Maybe I should rename it to something else (maybe ActionItems?). The function can be called `updateStateAndComputeActionItems` and `executeActionItems`? WDYT?",
+      "parentUuid": "15322927_78c56bc3",
+      "range": {
+        "startLine": 317,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 2
+      },
+      "revId": "9e890af252edc3d51980e5191c785600b6c40d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
