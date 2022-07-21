@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/impl/model/graph"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
 )
 
@@ -124,17 +125,18 @@ func (*Server) DeleteGroup(ctx context.Context, request *rpcpb.DeleteGroupReques
 	case errors.Is(err, model.ErrReferencedEntity):
 		return nil, status.Error(codes.FailedPrecondition, err.Error())
 	default:
-		return nil, status.Errorf(codes.Internal, "failed to delete group %q: %s", name, err)
+		return nil, appstatus.GRPCifyAndLog(ctx, err)
 	}
 }
 
 // GetSubgraph implements the corresponding RPC method.
 //
 // Possible Errors:
-//  Internal error for datastore access issues.
-//  NotFound error wrapping a graph.ErrNoSuchGroup if group is not present in groups graph.
-//  InvalidArgument error if the PrincipalKind is unspecified.
-//  Annotated error if the subgraph building fails, this may be an InvalidArgument or NotFound error.
+//
+//	Internal error for datastore access issues.
+//	NotFound error wrapping a graph.ErrNoSuchGroup if group is not present in groups graph.
+//	InvalidArgument error if the PrincipalKind is unspecified.
+//	Annotated error if the subgraph building fails, this may be an InvalidArgument or NotFound error.
 func (*Server) GetSubgraph(ctx context.Context, request *rpcpb.GetSubgraphRequest) (*rpcpb.Subgraph, error) {
 	// Get groups from datastore.
 	groups, err := model.GetAllAuthGroups(ctx)

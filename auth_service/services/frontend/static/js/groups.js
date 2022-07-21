@@ -28,6 +28,48 @@ const trimGroupDescription = (desc) => {
   return firstLine;
 }
 
+// Wrapper around a REST API call that originated from some form.
+// Locks UI while call is running, refreshes a list of groups once it completes.
+const waitForResult = (defer, groupChooser, form) => {
+  // Deferred triggered when update is finished (successfully or not). Return
+  // values of this function.
+  const done = new Promise(() => {
+      // Lock UI while running the request, unlock once it finishes.
+      // groupChooser.setInteractionDisabled(true);
+      // form.setInteractionDisabled(true);
+      // done.always(function() {
+      //   groupChooser.setInteractionDisabled(false);
+      //   form.setInteractionDisabled(false);
+      // });
+
+      // Hide previous error message (if any).
+      // form.hideMessage();
+
+      // Wait for request to finish, refetch the list of groups and trigger |done|.
+      defer.then(() => {
+        // Call succeeded: refetch the list of groups and return the result.
+        location.reload()
+        groupChooser.refetchGroups()
+          .then(() => {
+            return jumpToCurrentGroup(true);
+          })
+          .catch((error) => {
+            // Show page-wide error message, since without the list of groups the page
+            // is useless.
+            // common.presentError(error.text);
+            console.log(error.text)
+          });
+      })
+      .catch((error) => {
+        // Show error message on the form, since it's local error with the request.
+        form.showMessage('error', 'Oh snap!', error.text);
+        reject(error);
+      });
+  });
+
+  return done
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 // GroupChooser is a scrollable list containing the auth service groups.
 class GroupChooser {
@@ -128,6 +170,7 @@ class GroupForm {
     this.groupName = groupName;
     // Template to use: (new or edit).
     this.template = document.querySelector(template);
+
   }
 
 }
@@ -141,6 +184,8 @@ class EditGroupForm extends GroupForm {
     super('#group-content', groupName, '#edit-group-form-template');
     // Name of the group this form operates on.
     this.groupName = groupName;
+
+    this.onDeleteGroup = null;
   }
 
   // Get group response and build the form.
@@ -181,6 +226,7 @@ class EditGroupForm extends GroupForm {
       var owners = clone.querySelector('#owners-box');
       var membersAndGlobs = clone.querySelector('#membersAndGlobs');
       var nested = clone.querySelector('#nested');
+      var deleteBtn = clone.querySelector('#delete-btn');
 
       // Clear any previous html.
       this.element.innerHTML = '';
@@ -197,8 +243,15 @@ class EditGroupForm extends GroupForm {
       // HTML template element is not supported.
       console.error('Unable to load HTML template element, not supported.')
     }
-  }
 
+    deleteBtn.addEventListener('click', () => {
+      let result = confirm(`Are you sure you want to delete ${group.name}?`)
+      if (result) {
+        console.log("deleting group...");
+        this.onDeleteGroup(group.name, group.etag);
+      }
+    })
+  }
 }
 
 window.onload = () => {
@@ -207,6 +260,23 @@ window.onload = () => {
 
   const startEditGroupFlow = (groupName) => {
     let form = new EditGroupForm(groupName);
+    form.onDeleteGroup = (groupName, etag) => {
+      // let request = api.groupDelete(groupName, etag);
+
+      api.groupDelete(groupName, etag)
+        .then(() => {
+          return groupChooser.refetchGroups().then(() => {
+            location.reload()
+          })
+        })
+      // waitForResult(request, groupChooser, form)
+      //   .then(() => {
+      //     console.log("successful deletion")
+      //   })
+      //   .catch((error) => {
+      //     console.log("oh snap!", error)
+      //   })
+    };
     form.load();
   };
 
