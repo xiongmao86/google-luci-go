@@ -22,6 +22,7 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/tryjob"
 )
 
@@ -61,6 +62,18 @@ func (e *Executor) logTryjobDiscarded(ctx context.Context, def *tryjob.Definitio
 				TryjobId:   latestAttempt.GetTryjobId(),
 				ExternalId: latestAttempt.GetExternalId(),
 				Reason:     reason,
+			},
+		},
+	})
+}
+
+func (e *Executor) logRetryDenied(ctx context.Context, ids common.TryjobIDs, reason string) {
+	e.log(&tryjob.ExecutionLogEntry{
+		Time: timestamppb.New(clock.Now(ctx).UTC()),
+		Kind: &tryjob.ExecutionLogEntry_RetryDenied_{
+			RetryDenied: &tryjob.ExecutionLogEntry_RetryDenied{
+				TryjobIds: ids.ToInt64(),
+				Reason:    reason,
 			},
 		},
 	})
