@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d65184_367fed5c",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-22T23:15:24Z",
+      "side": 1,
+      "message": "I just intuitively think that the context and cancel are tightly bound to mainImpl, so moving this piece out is a bit weird. But I don\u0027t have a strong opinion as well...",
+      "parentUuid": "d7d9e371_c790a4f5",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 20
+      },
+      "revId": "86e816c7af0ee06c647c3b147a03aa16ffbfd03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e17a4a10_352404db",
