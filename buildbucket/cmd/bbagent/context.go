@@ -16,8 +16,11 @@ package main
 
 import (
 	"context"
+	"fmt"
+	"time"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/lucictx"
 )
 
@@ -45,4 +48,51 @@ func setResultDBContext(ctx context.Context, buildProto *bbpb.Build, secrets *bb
 		return ctx
 	}
 	return ctx
+}
+
+func setBuildbucketContext(ctx context.Context, hostname *string, secrets *bbpb.BuildSecrets) context.Context {
+	// Set `buildbucket` in the context.
+	bbCtx := lucictx.GetBuildbucket(ctx)
+	if bbCtx == nil || bbCtx.Hostname != *hostname || bbCtx.ScheduleBuildToken != secrets.BuildToken {
+		ctx = lucictx.SetBuildbucket(ctx, &lucictx.Buildbucket{
+			Hostname:           *hostname,
+			ScheduleBuildToken: secrets.BuildToken,
+		})
+		if bbCtx != nil {
+			logging.Warningf(ctx, "buildbucket context is overwritten.")
+		}
+	}
+	return ctx
+}
+
+func setRealmContext(ctx context.Context, input *bbpb.BBAgentArgs) context.Context {
+	// Populate `realm` in the context based on the build's bucket if there's no
+	// realm there already.
+	if lucictx.GetRealm(ctx).GetName() == "" {
+		project := input.Build.Builder.Project
+		bucket := input.Build.Builder.Bucket
+		if project != "" && bucket != "" {
+			ctx = lucictx.SetRealm(ctx, &lucictx.Realm{
+				Name: fmt.Sprintf("%s:%s", project, bucket),
+			})
+		} else {
+			logging.Warningf(ctx, "Bad BuilderID in the build proto: %s", input.Build.Builder)
+		}
+	}
+	return ctx
+}
+
+func contextDeadline(ctx context.Context) (context.Context, func()) {
+	var (
+		cctx   context.Context
+		cancel func()
+	)
+	if dl := lucictx.GetDeadline(ctx); dl.GetSoftDeadline() != 0 {
+		softDeadline := dl.SoftDeadlineTime()
+		gracePeriod := time.Duration(dl.GetGracePeriod() * float64(time.Second))
+		cctx, cancel = context.WithDeadline(ctx, softDeadline.Add(gracePeriod))
+	} else {
+		cctx, cancel = context.WithCancel(ctx)
+	}
+	return cctx, cancel
 }

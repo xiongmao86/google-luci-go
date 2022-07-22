@@ -343,47 +343,15 @@ func mainImpl() int {
 		check(ctx, errors.Reason("-host and -build-id are required").Err())
 	}
 
-	// Set `buildbucket` in the context.
-	bbCtx := lucictx.GetBuildbucket(ctx)
-	if bbCtx == nil || bbCtx.Hostname != *hostname || bbCtx.ScheduleBuildToken != secrets.BuildToken {
-		ctx = lucictx.SetBuildbucket(ctx, &lucictx.Buildbucket{
-			Hostname:           *hostname,
-			ScheduleBuildToken: secrets.BuildToken,
-		})
-		if bbCtx != nil {
-			logging.Warningf(ctx, "buildbucket context is overwritten.")
-		}
-	}
-
-	// Populate `realm` in the context based on the build's bucket if there's no
-	// realm there already.
-	if lucictx.GetRealm(ctx).GetName() == "" {
-		project := input.Build.Builder.Project
-		bucket := input.Build.Builder.Bucket
-		if project != "" && bucket != "" {
-			ctx = lucictx.SetRealm(ctx, &lucictx.Realm{
-				Name: fmt.Sprintf("%s:%s", project, bucket),
-			})
-		} else {
-			logging.Warningf(ctx, "Bad BuilderID in the build proto: %s", input.Build.Builder)
-		}
-	}
+	// Manipulate the context and obtain a context with cancel
+	ctx = setBuildbucketContext(ctx, hostname, secrets)
+	ctx = setRealmContext(ctx, input)
+	cctx, cancel := contextDeadline(ctx)
+	defer cancel()
+	cctx = setResultDBContext(cctx, input.Build, secrets)
 
 	logdogOutput, err := mkLogdogOutput(ctx, input.Build.Infra.Logdog)
 	check(ctx, errors.Annotate(err, "could not create logdog output").Err())
-
-	var (
-		cctx   context.Context
-		cancel func()
-	)
-	if dl := lucictx.GetDeadline(ctx); dl.GetSoftDeadline() != 0 {
-		softDeadline := dl.SoftDeadlineTime()
-		gracePeriod := time.Duration(dl.GetGracePeriod() * float64(time.Second))
-		cctx, cancel = context.WithDeadline(ctx, softDeadline.Add(gracePeriod))
-	} else {
-		cctx, cancel = context.WithCancel(ctx)
-	}
-	defer cancel()
 
 	// We send a single status=STARTED here, and will send the final build status
 	// after the user executable completes.
@@ -424,7 +392,6 @@ func mainImpl() int {
 		}
 	}
 
-	cctx = setResultDBContext(cctx, input.Build, secrets)
 	prepareInputBuild(cctx, input.Build)
 
 	// TODO(crbug.com/1211789) - As part of adding 'dry_run' functionality
