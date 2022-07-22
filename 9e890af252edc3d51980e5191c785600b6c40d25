@@ -111,6 +111,30 @@
       },
       "revId": "9e890af252edc3d51980e5191c785600b6c40d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31ee75b_3ca694ad",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-22T18:22:24Z",
+      "side": 1,
+      "message": "Ack. sgtm",
+      "parentUuid": "cf9e214b_e98effa4",
+      "range": {
+        "startLine": 317,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 2
+      },
+      "revId": "9e890af252edc3d51980e5191c785600b6c40d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
