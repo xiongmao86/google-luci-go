@@ -49,6 +49,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bef46047_0c915cab",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-22T18:09:20Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move mainImpl() either to the beginning or the end of this file, so that it can be easily located.",
+      "revId": "e782fabe7b5ab976e93c578490ca8bf2a871d45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fa385d7_89695ad5",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 2
