@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d9e371_c790a4f5",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-07-22T22:46:14Z",
+      "side": 1,
+      "message": "I agree that it is not the same as the functions manipulating lucictx, but conceptually is still context manipulation hence potentially pulling it out into context.go? No strong opinion though.",
+      "parentUuid": "25417cf1_58adce84",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 20
+      },
+      "revId": "86e816c7af0ee06c647c3b147a03aa16ffbfd03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e17a4a10_352404db",
