@@ -111,6 +111,30 @@
       },
       "revId": "9f152a51611df7b1c24bcc10ab96e53519adecda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0073cf_7628a941",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-22T00:32:12Z",
+      "side": 1,
+      "message": "Now think it again, it doesn\u0027t hurt to make template_build_id and template_build_id mutually exclusive. \n\nWe could probably update ScheduleBuild as well. But I\u0027d not bother for now",
+      "parentUuid": "263b36b9_05600345",
+      "range": {
+        "startLine": 504,
+        "startChar": 8,
+        "endLine": 504,
+        "endChar": 30
+      },
+      "revId": "9f152a51611df7b1c24bcc10ab96e53519adecda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
