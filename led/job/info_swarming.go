@@ -26,6 +26,8 @@ import (
 
 type swInfo struct {
 	*Swarming
+	// TODO(crbug.com/1345722): remove casUserPayload after
+	// led operates on Build instead of Buildbucket.
 	casUserPayload *swarmingpb.CASReference
 }
 
@@ -41,7 +43,9 @@ func (s swInfo) TaskName() string {
 
 func (s swInfo) CurrentIsolated() (*swarmingpb.CASReference, error) {
 	casOptions := map[string]*swarmingpb.CASReference{}
-	if p := s.casUserPayload; p.GetDigest().GetHash() != "" {
+	if p := s.GetCasUserPayload(); p.GetDigest().GetHash() != "" {
+		casOptions[p.Digest.Hash] = p
+	} else if p := s.casUserPayload; p.GetDigest().GetHash() != "" {
 		casOptions[p.Digest.Hash] = p
 	}
 
