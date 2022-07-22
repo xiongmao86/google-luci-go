@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3319200_f680e24a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-22T18:52:05Z",
+      "side": 1,
+      "message": "Hi! I think this is a version of the CL similar to what you suggested, WDYT?",
+      "revId": "de724ab274153252bcd536e51be8672216f9286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
