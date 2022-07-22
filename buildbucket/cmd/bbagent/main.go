@@ -92,20 +92,39 @@ func (c *closeOnceCh) close() {
 	c.once.Do(func() { close(c.ch) })
 }
 
-func mainImpl() int {
-	ctx := logging.SetLevel(gologger.StdConfig.Use(context.Background()), logging.Info)
-
-	check := func(err error) {
-		if err != nil {
-			logging.Errorf(ctx, err.Error())
-			os.Exit(1)
-		}
+func check(ctx context.Context, err error) {
+	if err != nil {
+		logging.Errorf(ctx, err.Error())
+		os.Exit(1)
 	}
+}
 
-	hostname := flag.String("host", "", "Buildbucket server hostname")
+// from this point forward we want to try to report errors to buildbucket,
+// too.
+func checkReport(ctx context.Context, bbclient BuildsClient, input *bbpb.BBAgentArgs, err error) {
+	if err != nil {
+		logging.Errorf(ctx, err.Error())
+		if _, bbErr := bbclient.UpdateBuild(
+			ctx,
+			&bbpb.UpdateBuildRequest{
+				Build: &bbpb.Build{
+					Id:              input.Build.Id,
+					Status:          bbpb.Status_INFRA_FAILURE,
+					SummaryMarkdown: fmt.Sprintf("fatal error in startup: %s", err),
+				},
+				UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status", "build.summary_markdown"}},
+			}); bbErr != nil {
+			logging.Errorf(ctx, "Failed to report INFRA_FAILURE status to Buildbucket: %s", bbErr)
+		}
+		os.Exit(1)
+	}
+}
+
+func parseBbArgs(ctx context.Context) (bbclient BuildsClient, hostname *string, input *bbpb.BBAgentArgs, outputFile *luciexe.OutputFlag, secrets *bbpb.BuildSecrets) {
+	hostname = flag.String("host", "", "Buildbucket server hostname")
 	buildID := flag.Int64("build-id", 0, "Buildbucket build ID")
 	useGCEAccount := flag.Bool("use-gce-account", false, "Use GCE metadata service account for all calls")
-	outputFile := luciexe.AddOutputFlagToSet(flag.CommandLine)
+	outputFile = luciexe.AddOutputFlagToSet(flag.CommandLine)
 
 	flag.Parse()
 	args := flag.Args()
@@ -121,16 +140,13 @@ func mainImpl() int {
 			ExposeSystemAccount: true,
 		}
 		err := authCtx.Launch(ctx, "")
-		check(errors.Annotate(err, "failed launch the local LUCI auth context").Err())
+		check(ctx, errors.Annotate(err, "failed launch the local LUCI auth context").Err())
 		defer authCtx.Close(ctx)
 
 		// Switch the default auth in the context to the one we just setup.
 		ctx = authCtx.SetLocalAuth(ctx)
 	}
 
-	var input *bbpb.BBAgentArgs
-	var bbclient BuildsClient
-	var secrets *bbpb.BuildSecrets
 	var err error
 
 	switch {
@@ -138,13 +154,13 @@ func mainImpl() int {
 		// TODO(crbug/1219018): Remove CLI BBAgentArgs mode in favor of -host + -build-id.
 		logging.Debugf(ctx, "parsing BBAgentArgs")
 		input, err = bbinput.Parse(args[0])
-		check(errors.Annotate(err, "could not unmarshal BBAgentArgs").Err())
+		check(ctx, errors.Annotate(err, "could not unmarshal BBAgentArgs").Err())
 		bbclient, secrets, err = newBuildsClient(ctx, input.Build.Infra.Buildbucket.GetHostname(), retry.Default)
-		check(errors.Annotate(err, "could not connect to Buildbucket").Err())
+		check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
 	case *hostname != "" && *buildID > 0:
 		logging.Debugf(ctx, "fetching build %d", *buildID)
 		bbclient, secrets, err = newBuildsClient(ctx, *hostname, defaultRetryStrategy)
-		check(errors.Annotate(err, "could not connect to Buildbucket").Err())
+		check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
 		// Get everything from the build.
 		// Here we use UpdateBuild instead of GetBuild, so that
 		// * bbagent can always get the build because of the build token.
@@ -166,7 +182,7 @@ func mainImpl() int {
 				},
 			})
 
-		check(errors.Annotate(err, "failed to fetch build").Err())
+		check(ctx, errors.Annotate(err, "failed to fetch build").Err())
 		input = &bbpb.BBAgentArgs{
 			Build:                  build,
 			CacheDir:               build.Infra.Bbagent.CacheDir,
@@ -174,9 +190,13 @@ func mainImpl() int {
 			PayloadPath:            build.Infra.Bbagent.PayloadPath,
 		}
 	default:
-		check(errors.Reason("-host and -build-id are required").Err())
+		check(ctx, errors.Reason("-host and -build-id are required").Err())
 	}
 
+	return bbclient, hostname, input, outputFile, secrets
+}
+
+func populateContext(ctx context.Context, input *bbpb.BBAgentArgs, hostname *string, secrets *bbpb.BuildSecrets) (context.Context, func()) {
 	// Set `buildbucket` in the context.
 	bbCtx := lucictx.GetBuildbucket(ctx)
 	if bbCtx == nil || bbCtx.Hostname != *hostname || bbCtx.ScheduleBuildToken != secrets.BuildToken {
@@ -203,13 +223,13 @@ func mainImpl() int {
 		}
 	}
 
-	logdogOutput, err := mkLogdogOutput(ctx, input.Build.Infra.Logdog)
-	check(errors.Annotate(err, "could not create logdog output").Err())
+	ctx = setResultDBContext(ctx, input.Build, secrets)
 
 	var (
 		cctx   context.Context
 		cancel func()
 	)
+
 	if dl := lucictx.GetDeadline(ctx); dl.GetSoftDeadline() != 0 {
 		softDeadline := dl.SoftDeadlineTime()
 		gracePeriod := time.Duration(dl.GetGracePeriod() * float64(time.Second))
@@ -217,94 +237,17 @@ func mainImpl() int {
 	} else {
 		cctx, cancel = context.WithCancel(ctx)
 	}
-	defer cancel()
 
-	// We send a single status=STARTED here, and will send the final build status
-	// after the user executable completes.
-	updatedBuild, err := bbclient.UpdateBuild(
-		cctx,
-		&bbpb.UpdateBuildRequest{
-			Build: &bbpb.Build{
-				Id:     input.Build.Id,
-				Status: bbpb.Status_STARTED,
-			},
-			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status"}},
-			Mask:       readMask,
-		})
-	check(errors.Annotate(err, "failed to report status STARTED to Buildbucket").Err())
-	// The build has been canceled, bail out early.
-	if updatedBuild.CancelTime != nil {
-		return cancelBuild(ctx, bbclient, updatedBuild)
-	}
+	return cctx, cancel
 
-	// from this point forward we want to try to report errors to buildbucket,
-	// too.
-	check = func(err error) {
-		if err != nil {
-			logging.Errorf(cctx, err.Error())
-			if _, bbErr := bbclient.UpdateBuild(
-				cctx,
-				&bbpb.UpdateBuildRequest{
-					Build: &bbpb.Build{
-						Id:              input.Build.Id,
-						Status:          bbpb.Status_INFRA_FAILURE,
-						SummaryMarkdown: fmt.Sprintf("fatal error in startup: %s", err),
-					},
-					UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status", "build.summary_markdown"}},
-				}); bbErr != nil {
-				logging.Errorf(cctx, "Failed to report INFRA_FAILURE status to Buildbucket: %s", bbErr)
-			}
-			os.Exit(1)
-		}
-	}
+}
 
-	cctx = setResultDBContext(cctx, input.Build, secrets)
-	prepareInputBuild(cctx, input.Build)
-
-	// TODO(crbug.com/1211789) - As part of adding 'dry_run' functionality
-	// to ScheduleBuild, it was necessary to start saving `tags` in the
-	// Build message (previously they were ephemeral in the datastore model).
-	// This had the side effect that setting host.Options.BaseBuild = input.Build
-	// would cause bbagent to regurgitate input tags back to Buildbucket.
-	//
-	// Normally this would be fine (Buildbucket would deduplicate them),
-	// except in the case of some special tags (like "buildset").
-	//
-	// We strip the input tags here just for host.Options.BaseBuild to
-	// avoid this scenario; however it has the side effect that led tasks
-	// which are scheduled directly on Swarming will not show the tags on
-	// the Milo UI. When led jobs eventually become "real" buildbucket jobs
-	// this discrepancy would go away (and it may also make sense to remove
-	// BaseBuild from host.Options, since it really only needs to carry the
-	// user-code-generated-delta at that point).
-	hostOptionsBaseBuild := proto.Clone(input.Build).(*bbpb.Build)
-	hostOptionsBaseBuild.Tags = nil
-
-	opts := &host.Options{
-		BaseBuild:      hostOptionsBaseBuild,
-		ButlerLogLevel: logging.Warning,
-		// TODO(crbug.com/1219086) - generate a correct URL for LED tasks.
-		ViewerURL: fmt.Sprintf("https://%s/build/%d",
-			input.Build.Infra.Buildbucket.Hostname, input.Build.Id),
-		LogdogOutput: logdogOutput,
-		ExeAuth:      host.DefaultExeAuth("bbagent", input.KnownPublicGerritHosts),
-	}
-	cwd, err := os.Getwd()
-	check(errors.Annotate(err, "getting cwd").Err())
-	opts.BaseDir = filepath.Join(cwd, "x")
-
-	initialJSONPB, err := (&jsonpb.Marshaler{
-		OrigName: true, Indent: "  ",
-	}).MarshalToString(input)
-	check(errors.Annotate(err, "marshalling input args").Err())
-	logging.Infof(ctx, "Input args:\n%s", initialJSONPB)
-
-	// Downloading cipd packages if any.
+func downloadCipdPackages(ctx context.Context, cwd string, input *bbpb.BBAgentArgs, bbclient BuildsClient) int {
 	if stringset.NewFromSlice(input.Build.Input.Experiments...).Has(buildbucket.ExperimentBBAgentDownloadCipd) {
 		// Most likely happens in `led get-build` process where it creates from an old build
 		// before new Agent field was there. This new feature shouldn't work for those builds.
 		if input.Build.Infra.Buildbucket.Agent == nil {
-			check(errors.New("Cannot enable downloading cipd pkgs feature; Build Agent field is not set"))
+			checkReport(ctx, bbclient, input, errors.New("Cannot enable downloading cipd pkgs feature; Build Agent field is not set"))
 		}
 
 		agent := input.Build.Infra.Buildbucket.Agent
@@ -323,14 +266,14 @@ func mainImpl() int {
 			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.infra.buildbucket.agent.output"}},
 			Mask:       readMask,
 		}
-		bldStartCipd, err := bbclient.UpdateBuild(cctx, updateReq)
+		bldStartCipd, err := bbclient.UpdateBuild(ctx, updateReq)
 		if err != nil {
 			// Carry on and bear the non-fatal update failure.
 			logging.Warningf(ctx, "Failed to report build agent STARTED status: %s", err)
 		}
 		// The build has been canceled, bail out early.
 		if bldStartCipd.CancelTime != nil {
-			return cancelBuild(cctx, bbclient, bldStartCipd)
+			return cancelBuild(ctx, bbclient, bldStartCipd)
 		}
 
 		agent.Output.AgentPlatform = platform.CurrentPlatform()
@@ -368,7 +311,7 @@ func mainImpl() int {
 			}
 		}
 
-		bldCompleteCipd, bbErr := bbclient.UpdateBuild(cctx, updateReq)
+		bldCompleteCipd, bbErr := bbclient.UpdateBuild(ctx, updateReq)
 		if bbErr != nil {
 			logging.Warningf(ctx, "Failed to report build agent output status: %s", bbErr)
 		}
@@ -377,28 +320,126 @@ func mainImpl() int {
 		}
 		// The build has been canceled, bail out early.
 		if bldCompleteCipd.CancelTime != nil {
-			return cancelBuild(cctx, bbclient, bldCompleteCipd)
+			return cancelBuild(ctx, bbclient, bldCompleteCipd)
 		}
 	}
+	return 0
+}
 
-	exeArgs := processExeArgs(input, check)
-	dispatcherOpts, dispatcherErrCh := channelOpts(cctx)
+func mainImpl() int {
+	// set the log level in the context
+	ctx := logging.SetLevel(gologger.StdConfig.Use(context.Background()), logging.Info)
+
+	// parse the input
+	bbclient, hostname, input, outputFile, secrets := parseBbArgs(ctx)
+
+	// do literally all of the context setup
+	ctx, cancel := populateContext(ctx, input, hostname, secrets)
+	defer cancel()
+
+	// We send a single status=STARTED here, and will send the final build status
+	// after the user executable completes.
+	updatedBuild, err := bbclient.UpdateBuild(
+		ctx,
+		&bbpb.UpdateBuildRequest{
+			Build: &bbpb.Build{
+				Id:     input.Build.Id,
+				Status: bbpb.Status_STARTED,
+			},
+			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status"}},
+			Mask:       readMask,
+		})
+	check(ctx, errors.Annotate(err, "failed to report status STARTED to Buildbucket").Err())
+	// The build has been canceled, bail out early.
+	if updatedBuild.CancelTime != nil {
+		return cancelBuild(ctx, bbclient, updatedBuild)
+	}
+
+	// takes a pointer to input build and sets START status, update/start times, logs, populates things from Swarming by calling populateSwarmingInfo
+	prepareInputBuild(ctx, input.Build)
+
+	// TODO(crbug.com/1211789) - As part of adding 'dry_run' functionality
+	// to ScheduleBuild, it was necessary to start saving `tags` in the
+	// Build message (previously they were ephemeral in the datastore model).
+	// This had the side effect that setting host.Options.BaseBuild = input.Build
+	// would cause bbagent to regurgitate input tags back to Buildbucket.
+	//
+	// Normally this would be fine (Buildbucket would deduplicate them),
+	// except in the case of some special tags (like "buildset").
+	//
+	// We strip the input tags here just for host.Options.BaseBuild to
+	// avoid this scenario; however it has the side effect that led tasks
+	// which are scheduled directly on Swarming will not show the tags on
+	// the Milo UI. When led jobs eventually become "real" buildbucket jobs
+	// this discrepancy would go away (and it may also make sense to remove
+	// BaseBuild from host.Options, since it really only needs to carry the
+	// user-code-generated-delta at that point).
+	hostOptionsBaseBuild := proto.Clone(input.Build).(*bbpb.Build)
+	hostOptionsBaseBuild.Tags = nil
+
+	// things needed for host.Options
+	cwd, err := os.Getwd()
+	checkReport(ctx, bbclient, input, errors.Annotate(err, "getting cwd").Err())
+	// set up the logdog output used in host.Options later
+	logdogOutput, err := mkLogdogOutput(ctx, input.Build.Infra.Logdog)
+	check(ctx, errors.Annotate(err, "could not create logdog output").Err())
+
+	// let's construct host.Options (to be used on host.Run later)
+	opts := &host.Options{
+		BaseBuild:      hostOptionsBaseBuild,
+		BaseDir:        filepath.Join(cwd, "x"),
+		ButlerLogLevel: logging.Warning,
+		// TODO(crbug.com/1219086) - generate a correct URL for LED tasks.
+		ViewerURL: fmt.Sprintf("https://%s/build/%d",
+			input.Build.Infra.Buildbucket.Hostname, input.Build.Id),
+		LogdogOutput: logdogOutput,
+		ExeAuth:      host.DefaultExeAuth("bbagent", input.KnownPublicGerritHosts),
+	}
+
+	// Is the only point of this to marshal to string for.... logging? I'm otherwise unsure why this exists.
+	initialJSONPB, err := (&jsonpb.Marshaler{
+		OrigName: true, Indent: "  ",
+	}).MarshalToString(input)
+
+	checkReport(ctx, bbclient, input, errors.Annotate(err, "marshalling input args").Err())
+	logging.Infof(ctx, "Input args:\n%s", initialJSONPB)
+
+	// Downloading cipd packages if any.
+	downloadCipdPackages(ctx, cwd, input, bbclient)
+
+	// figure out the string of command that's actually going to be run: this is used in invoke.Start
+	exeArgs := processExeArgs(ctx, bbclient, input)
+
+	// set up a bunch of channels for communication
+
+	// the dispatcher sends updated build protos to bb
+	dispatcherOpts, dispatcherErrCh := channelOpts(ctx)
 	canceledBuildCh := newCloseOnceCh()
+
+	// channel for error in *starting* the subprocesses
+
 	invokeErr := make(chan error)
 	// Use a dedicated BuildsClient for dispatcher, which turns off retries.
 	// dispatcher.Channel will handle retries instead.
-	bbclientForDispatcher, _, err := newBuildsClient(cctx, input.Build.Infra.Buildbucket.GetHostname(), func() retry.Iterator { return nil })
+	bbclientForDispatcher, _, err := newBuildsClient(ctx, input.Build.Infra.Buildbucket.GetHostname(), func() retry.Iterator { return nil })
 	if err != nil {
-		check(errors.Annotate(err, "could not connect to Buildbucket").Err())
+		checkReport(ctx, bbclient, input, errors.Annotate(err, "could not connect to Buildbucket").Err())
 	}
-	buildsCh, err := dispatcher.NewChannel(cctx, dispatcherOpts, mkSendFn(cctx, bbclientForDispatcher, input.Build.Id, canceledBuildCh))
-	check(errors.Annotate(err, "could not create builds dispatcher channel").Err())
-	defer buildsCh.CloseAndDrain(cctx)
 
+	// buffered channel used for sending updated build protos to bb
+	buildsCh, err := dispatcher.NewChannel(ctx, dispatcherOpts, mkSendFn(ctx, bbclientForDispatcher, input.Build.Id, canceledBuildCh))
+	checkReport(ctx, bbclient, input, errors.Annotate(err, "could not create builds dispatcher channel").Err())
+	defer buildsCh.CloseAndDrain(ctx)
+
+	// used to shut down the build, seems to be used for if there's a grpc error code coming from the dispatcherErr channel
 	shutdownCh := newCloseOnceCh()
 	var statusDetails *bbpb.StatusDetails
+
+	// error from the Wait() part of the subprocess
 	var subprocErr error
-	builds, err := host.Run(cctx, opts, func(ctx context.Context, hostOpts host.Options) {
+
+	// yay let's run the thing!
+	builds, err := host.Run(ctx, opts, func(ctx context.Context, hostOpts host.Options) {
 		logging.Infof(ctx, "running luciexe: %q", exeArgs)
 		logging.Infof(ctx, "  (cache dir): %q", input.CacheDir)
 		invokeOpts := &invoke.Options{
@@ -437,8 +478,9 @@ func mainImpl() int {
 		build, subprocErr = subp.Wait()
 		statusDetails = build.StatusDetails
 	})
+
 	if err != nil {
-		check(errors.Annotate(err, "could not start luciexe host environment").Err())
+		checkReport(ctx, bbclient, input, errors.Annotate(err, "could not start luciexe host environment").Err())
 	}
 
 	var (
@@ -446,33 +488,8 @@ func mainImpl() int {
 		fatalUpdateBuildErrorSlot atomic.Value
 	)
 
-	go func() {
-		// Monitors events that cause the build to stop.
-		// * Monitors the `dispatcherErrCh` and checks for fatal error.
-		//   * Stops the build shuttling and shuts down the luciexe if a fatal error
-		//     is received.
-		// * Monitors the returned build from UpdateBuild rpcs and checks if the
-		//   build has been canceled.
-		//   * Shuts down the luciexe if the build is canceled.
-		stopped := false
-		for {
-			select {
-			case err := <-invokeErr:
-				check(errors.Annotate(err, "could not invoke luciexe").Err())
-			case err := <-dispatcherErrCh:
-				if !stopped && grpcutil.Code(err) == codes.InvalidArgument {
-					shutdownCh.close()
-					fatalUpdateBuildErrorSlot.Store(err)
-					stopped = true
-				}
-			case <-canceledBuildCh.ch:
-				// The build has been canceled, bail out early.
-				shutdownCh.close()
-			case <-cctx.Done():
-				return
-			}
-		}
-	}()
+	// keep track of things that might stop the build
+	go stopEvents(ctx, invokeErr, bbclient, input, shutdownCh, canceledBuildCh, dispatcherErrCh, fatalUpdateBuildErrorSlot)
 
 	// Now all we do is shuttle builds through to the buildbucket client channel
 	// until there are no more builds to shuttle.
@@ -482,7 +499,41 @@ func mainImpl() int {
 			finalBuild = build
 		}
 	}
-	buildsCh.CloseAndDrain(cctx)
+	buildsCh.CloseAndDrain(ctx)
+
+	return finalizeRetcode(ctx, bbclient, finalBuild, fatalUpdateBuildErrorSlot, outputFile, statusDetails, subprocErr, err)
+}
+
+func stopEvents(ctx context.Context, invokeErr chan error, bbclient BuildsClient, input *bbpb.BBAgentArgs, shutdownCh *closeOnceCh, canceledBuildCh *closeOnceCh, dispatcherErrCh <-chan error, fatalUpdateBuildErrorSlot atomic.Value) {
+	// Monitors events that cause the build to stop.
+	// * Monitors the `dispatcherErrCh` and checks for fatal error.
+	//   * Stops the build shuttling and shuts down the luciexe if a fatal error
+	//     is received.
+	// * Monitors the returned build from UpdateBuild rpcs and checks if the
+	//   build has been canceled.
+	//   * Shuts down the luciexe if the build is canceled.
+	stopped := false
+	for {
+		select {
+		case err := <-invokeErr:
+			checkReport(ctx, bbclient, input, errors.Annotate(err, "could not invoke luciexe").Err())
+		case err := <-dispatcherErrCh:
+			if !stopped && grpcutil.Code(err) == codes.InvalidArgument {
+				shutdownCh.close()
+				fatalUpdateBuildErrorSlot.Store(err)
+				stopped = true
+			}
+		case <-canceledBuildCh.ch:
+			// The build has been canceled, bail out early.
+			shutdownCh.close()
+		case <-ctx.Done():
+			return
+		}
+	}
+}
+
+func finalizeRetcode(ctx context.Context, bbclient BuildsClient, finalBuild *bbpb.Build, fatalUpdateBuildErrorSlot atomic.Value, outputFile *luciexe.OutputFlag, statusDetails *bbpb.StatusDetails,
+	subprocErr error, err error) int {
 
 	// Now that the builds channel has been closed, update bb directly.
 	updateMask := []string{
@@ -490,8 +541,8 @@ func mainImpl() int {
 		"build.status_details",
 		"build.summary_markdown",
 	}
-	var retcode int
 
+	var retcode int
 	fatalUpdateBuildErr, _ := fatalUpdateBuildErrorSlot.Load().(error)
 	if finalizeBuild(ctx, finalBuild, fatalUpdateBuildErr, statusDetails, outputFile) {
 		updateMask = append(updateMask, "build.steps", "build.output")
@@ -503,13 +554,13 @@ func mainImpl() int {
 	// No need to check the returned build here because it's already finalizing
 	// the build.
 	_, bbErr := bbclient.UpdateBuild(
-		cctx,
+		ctx,
 		&bbpb.UpdateBuildRequest{
 			Build:      finalBuild,
 			UpdateMask: &fieldmaskpb.FieldMask{Paths: updateMask},
 		})
 	if bbErr != nil {
-		logging.Errorf(cctx, "Failed to report error %s to Buildbucket due to %s", err, bbErr)
+		logging.Errorf(ctx, "Failed to report error %s to Buildbucket due to %s", err, bbErr)
 		retcode = 2
 	}
 
@@ -518,16 +569,15 @@ func mainImpl() int {
 			exit, ok := err.(*exec.ExitError)
 			if ok {
 				retcode = exit.ExitCode()
-				logging.Infof(cctx, "Returning exit code from user subprocess: %d", retcode)
+				logging.Infof(ctx, "Returning exit code from user subprocess: %d", retcode)
 			}
 			return !ok
 		})
 		if retcode == 0 {
 			retcode = 3
-			logging.Errorf(cctx, "Non retcode-containing error from user subprocess: %s", subprocErr)
+			logging.Errorf(ctx, "Non retcode-containing error from user subprocess: %s", subprocErr)
 		}
 	}
-
 	return retcode
 }
 
@@ -631,7 +681,7 @@ func processCmd(path, cmd string) (string, error) {
 //
 // This includes resolving paths relative to the current working directory
 // (expected to be the task's root).
-func processExeArgs(input *bbpb.BBAgentArgs, check func(err error)) []string {
+func processExeArgs(ctx context.Context, bbclient BuildsClient, input *bbpb.BBAgentArgs) []string {
 	exeArgs := make([]string, 0, len(input.Build.Exe.Wrapper)+len(input.Build.Exe.Cmd)+1)
 
 	if len(input.Build.Exe.Wrapper) != 0 {
@@ -640,12 +690,12 @@ func processExeArgs(input *bbpb.BBAgentArgs, check func(err error)) []string {
 
 		if strings.Contains(exeArgs[0], "/") || strings.Contains(exeArgs[0], "\\") {
 			absPath, err := filepath.Abs(exeArgs[0])
-			check(errors.Annotate(err, "absoluting wrapper path: %q", exeArgs[0]).Err())
+			checkReport(ctx, bbclient, input, errors.Annotate(err, "absoluting wrapper path: %q", exeArgs[0]).Err())
 			exeArgs[0] = absPath
 		}
 
 		cmdPath, err := exec.LookPath(exeArgs[0])
-		check(errors.Annotate(err, "wrapper not found: %q", exeArgs[0]).Err())
+		checkReport(ctx, bbclient, input, errors.Annotate(err, "wrapper not found: %q", exeArgs[0]).Err())
 		exeArgs[0] = cmdPath
 	}
 
@@ -663,7 +713,7 @@ func processExeArgs(input *bbpb.BBAgentArgs, check func(err error)) []string {
 		}
 	}
 	exePath, err := processCmd(payloadPath, exeCmd)
-	check(err)
+	checkReport(ctx, bbclient, input, err)
 	exeArgs = append(exeArgs, exePath)
 	exeArgs = append(exeArgs, input.Build.Exe.Cmd[1:]...)
 
