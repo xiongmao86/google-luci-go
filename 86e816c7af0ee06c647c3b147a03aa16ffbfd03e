@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ec8792_af68ecb1",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-22T22:21:45Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "86e816c7af0ee06c647c3b147a03aa16ffbfd03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419c21e3_18c719f1",
+        "filename": "buildbucket/cmd/bbagent/context.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-22T22:21:45Z",
+      "side": 1,
+      "message": "As mentioned in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3781317/comments/921f964d_6d97de18, I think we could keep this piece of code in mainImpl()",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 20
+      },
+      "revId": "86e816c7af0ee06c647c3b147a03aa16ffbfd03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17a4a10_352404db",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-22T22:21:45Z",
+      "side": 1,
+      "message": "keep these lines after L354?",
+      "range": {
+        "startLine": 349,
+        "startChar": 1,
+        "endLine": 350,
+        "endChar": 15
+      },
+      "revId": "86e816c7af0ee06c647c3b147a03aa16ffbfd03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
