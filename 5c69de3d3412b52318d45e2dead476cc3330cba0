@@ -16,6 +16,24 @@
       "message": "Could you move this function after L93?\n\nI vaguely remember that there\u0027s a convention of structuring the file as \n\nconst\nstruct definition and their methods\nfunction\n\nbut I cannot find the document...",
       "revId": "5c69de3d3412b52318d45e2dead476cc3330cba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d2a59a_f3e55df1",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-07-22T21:29:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c76c097a_da63e550",
+      "revId": "5c69de3d3412b52318d45e2dead476cc3330cba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
