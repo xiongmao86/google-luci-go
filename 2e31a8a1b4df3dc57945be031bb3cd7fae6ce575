@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586b6d0a_4b1c1d6a",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-22T22:57:14Z",
+      "side": 1,
+      "message": "so, this will prevent the crash (infinite recursion), but it doesn\u0027t result in a correct cache entry. Consider:\n\n```\nmessage List {\n  string value \u003d 1 [deprecated \u003d true];\n  List next \u003d 2;\n}\n```\n\nIn this case, I think:\n\n```\nlist {\n  value: \"checked\"\n  list {\n    value: \"not checked\"\n  }\n}\n```\n\nRight?",
+      "revId": "2e31a8a1b4df3dc57945be031bb3cd7fae6ce575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99771b7b_e597fad7",
+        "filename": "common/proto/protowalk/fields_test.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-22T22:57:14Z",
+      "side": 1,
+      "message": "could you make sure that `value` has some tag on it, and then have a test with multiple levels of Recursive?",
+      "revId": "2e31a8a1b4df3dc57945be031bb3cd7fae6ce575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
