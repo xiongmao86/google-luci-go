@@ -16,6 +16,24 @@
       "message": "Please update patch version as it has interface change (i.e cq lib)",
       "revId": "2b726ad7cfdf51c4e50cc7bca7cef353ad532d41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea09676_f48081ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-22T19:46:54Z",
+      "side": 1,
+      "message": "I keep forgetting about it. thanks for a reminder; done.",
+      "parentUuid": "7c69ccc7_0c9dbf24",
+      "revId": "2b726ad7cfdf51c4e50cc7bca7cef353ad532d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
