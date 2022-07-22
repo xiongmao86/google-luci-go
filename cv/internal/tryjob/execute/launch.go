@@ -136,7 +136,6 @@ func (w *worker) tryLaunchTryjobsOnce(ctx context.Context, tryjobs []*tryjob.Try
 			launchLogs = append(launchLogs, &tryjob.ExecutionLogEntry_TryjobLaunched{
 				Definition: tj.Definition,
 				TryjobId:   int64(tj.ID),
-				ExternalId: string(tj.ExternalID),
 			})
 		}
 	case !ok:
@@ -153,7 +152,6 @@ func (w *worker) tryLaunchTryjobsOnce(ctx context.Context, tryjobs []*tryjob.Try
 				launchLogs = append(launchLogs, &tryjob.ExecutionLogEntry_TryjobLaunched{
 					Definition: tryjobs[i].Definition,
 					TryjobId:   int64(tryjobs[i].ID),
-					ExternalId: string(tryjobs[i].ExternalID),
 				})
 			}
 		}
