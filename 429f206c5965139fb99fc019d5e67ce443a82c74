@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2160d29_cb3efdce",
+        "filename": "client/cmd/cas/casimpl/archive.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-22T22:22:06Z",
+      "side": 0,
+      "message": "Renaming this flag is a breaking change since it is used in run_isolated.py: https://source.chromium.org/search?q\u003d%22dump-stats-json%22\u0026ss\u003dchromium\n\nTo avoid complications during the rollout, better to keep it, add new \"-dump-json\" flag and use whatever flag is given. Once the change to use \"-dump-json\" lands comfortably in Swarming, \"-dump-stats-json\" can be removed.",
+      "range": {
+        "startLine": 58,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "revId": "429f206c5965139fb99fc019d5e67ce443a82c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
