@@ -106,10 +106,14 @@ func TestPrepExecutionPlan(t *testing.T) {
 					So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
 						{
 							Time: timestamppb.New(ct.Clock.Now().UTC()),
-							Kind: &tryjob.ExecutionLogEntry_TryjobEnded_{
-								TryjobEnded: &tryjob.ExecutionLogEntry_TryjobEnded{
-									Definition: def,
-									TryjobId:   tjID,
+							Kind: &tryjob.ExecutionLogEntry_TryjobsEnded_{
+								TryjobsEnded: &tryjob.ExecutionLogEntry_TryjobsEnded{
+									Tryjobs: []*tryjob.ExecutionLogEntry_TryjobEnded{
+										{
+											Definition: def,
+											TryjobId:   tjID,
+										},
+									},
 								},
 							},
 						},
@@ -174,10 +178,14 @@ func TestPrepExecutionPlan(t *testing.T) {
 					So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
 						{
 							Time: timestamppb.New(ct.Clock.Now().UTC()),
-							Kind: &tryjob.ExecutionLogEntry_TryjobEnded_{
-								TryjobEnded: &tryjob.ExecutionLogEntry_TryjobEnded{
-									Definition: def,
-									TryjobId:   tjID,
+							Kind: &tryjob.ExecutionLogEntry_TryjobsEnded_{
+								TryjobsEnded: &tryjob.ExecutionLogEntry_TryjobsEnded{
+									Tryjobs: []*tryjob.ExecutionLogEntry_TryjobEnded{
+										{
+											Definition: def,
+											TryjobId:   tjID,
+										},
+									},
 								},
 							},
 						},
@@ -414,7 +422,6 @@ func TestExecutePlan(t *testing.T) {
 						TryjobDiscarded: &tryjob.ExecutionLogEntry_TryjobDiscarded{
 							Definition: def,
 							TryjobId:   58,
-							ExternalId: string(tryjob.MustBuildbucketID(bbHost, 5858)),
 							Reason:     "no longer needed",
 						},
 					},

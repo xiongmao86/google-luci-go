@@ -158,7 +158,6 @@ func TestWorker(t *testing.T) {
 								{
 									Definition: def,
 									TryjobId:   int64(tryjobs[0].ID),
-									ExternalId: string(eid),
 								},
 							},
 						},

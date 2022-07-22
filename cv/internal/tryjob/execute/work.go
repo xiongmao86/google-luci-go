@@ -210,7 +210,6 @@ func (w *worker) findReuse(ctx context.Context, definitions []*tryjob.Definition
 			reusedTryjobLogEntries = append(reusedTryjobLogEntries, &tryjob.ExecutionLogEntry_TryjobReused{
 				Definition: def,
 				TryjobId:   int64(tj.ID),
-				ExternalId: string(tj.ExternalID),
 			})
 		}
 		w.logEntries = append(w.logEntries, &tryjob.ExecutionLogEntry{
