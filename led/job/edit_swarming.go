@@ -41,7 +41,13 @@ func newSwarmingEditor(jd *Definition) *swarmingEditor {
 	if sw.Task == nil {
 		sw.Task = &api.TaskRequest{}
 	}
-	return &swarmingEditor{jd, sw, jd.CasUserPayload, nil}
+
+	casUserPayload := sw.GetCasUserPayload()
+	if casUserPayload == nil {
+		casUserPayload = jd.CasUserPayload
+	}
+
+	return &swarmingEditor{jd, sw, casUserPayload, nil}
 }
 
 func (swe *swarmingEditor) Close() error {
@@ -73,6 +79,10 @@ func (swe *swarmingEditor) ClearCurrentIsolated() {
 	swe.tweak(func() error {
 		swe.casUserPayload = nil
 		swe.jd.CasUserPayload = nil
+		if swarming := swe.jd.GetSwarming(); swarming != nil {
+			swarming.CasUserPayload = nil
+		}
+
 		return nil
 	})
 	swe.tweakSlices(func(slc *api.TaskSlice) error {

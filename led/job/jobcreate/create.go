@@ -163,6 +163,9 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 			if err := populateCasPayload(ret.CasUserPayload, cir); err != nil {
 				return nil, errors.Annotate(err, "task slice %d", i).Err()
 			}
+			if ret.GetSwarming() != nil {
+				ret.GetSwarming().CasUserPayload = ret.CasUserPayload
+			}
 		}
 	}
 
