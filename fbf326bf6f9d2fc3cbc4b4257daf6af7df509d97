@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a676b43_0fe61dc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-07-22T17:44:34Z",
+      "side": 1,
+      "message": "Currently this just calls DeleteGroup then refreshes the whole window, in the future I\u0027d like to just refresh the group scroller but I wanted to get something working first.",
+      "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ea042f_8198e9f4",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-07-22T17:44:34Z",
+      "side": 1,
+      "message": "This formatting was just because vscode wouldn\u0027t collapse it properly so I realigned it.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 6
+      },
+      "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
