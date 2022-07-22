@@ -87,6 +87,30 @@
       },
       "revId": "9e890af252edc3d51980e5191c785600b6c40d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9e214b_e98effa4",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-22T01:02:16Z",
+      "side": 1,
+      "message": "\u003e why does it set the status to SUCCEEDED only if len(...) \u003d\u003d 0?\n\nThis is for handling the special case where there is not a single Tryjob defined in the config (either the Run starts with that or the Project Config has changed to have no Tryjob while run is still running). This seems to be the only place to handle this edge case correctly (I wouldn\u0027t say this is the best place).\n\n\u003e I don\u0027t see anywhere in setting the execution status with SUCCEEDED?\nL222-L240 also manipulates the execState.Status which also includes setting status to SUCCEEDED when all critical Tryjobs have succeeded. fwiw, this is also inside `prepExecutionPlan`. `excutePlan` only launch new tryjobs now and will only change the status to FAILED if it can\u0027t launch any tryjob.",
+      "parentUuid": "5d5b1972_6217b9d8",
+      "range": {
+        "startLine": 317,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 2
+      },
+      "revId": "9e890af252edc3d51980e5191c785600b6c40d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
