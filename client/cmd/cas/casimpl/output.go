@@ -24,6 +24,47 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
+type StatusCode int
+
+// possible exit errors
+const (
+	ArgumentsInvalid StatusCode = iota
+	IOError
+	ClientError
+	RPCError
+	DigestInvalid
+	Unknown
+)
+
+// writeExitResult writes the status msg
+func writeExitResult(path string, statusCode StatusCode) error {
+	if path == "" {
+		return nil
+	}
+
+	var toString = map[StatusCode]string{
+		ArgumentsInvalid: "bad_arguments",
+		IOError:          "io_error",
+		ClientError:      "client_error",
+		RPCError:         "rpc_error",
+		DigestInvalid:    "bad_digest",
+		Unknown:          "unknown",
+	}
+
+	body, err := json.Marshal(struct {
+		Result string `json:"result"`
+	}{
+		Result: toString[statusCode],
+	})
+	if err != nil {
+		return errors.Annotate(err, "failed to marshal json").Err()
+	}
+	if err := ioutil.WriteFile(path, body, 0600); err != nil {
+		return errors.Annotate(err, "failed to write json").Err()
+	}
+	return nil
+}
+
 // writeStats writes cache stats in packed format.
 func writeStats(path string, hot, cold []int64) error {
 	// Copy before sort.
@@ -46,15 +87,17 @@ func writeStats(path string, hot, cold []int64) error {
 	statsJSON, err := json.Marshal(struct {
 		ItemsCold []byte `json:"items_cold"`
 		ItemsHot  []byte `json:"items_hot"`
+		Result    string `json:"result,omitempty"`
 	}{
 		ItemsCold: packedCold,
 		ItemsHot:  packedHot,
+		Result:    "success",
 	})
 	if err != nil {
-		return errors.Annotate(err, "failed to marshal stats json").Err()
+		return errors.Annotate(err, "failed to marshal json").Err()
 	}
 	if err := ioutil.WriteFile(path, statsJSON, 0600); err != nil {
-		return errors.Annotate(err, "failed to write stats json").Err()
+		return errors.Annotate(err, "failed to write json").Err()
 	}
 
 	return nil
