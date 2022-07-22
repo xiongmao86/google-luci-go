@@ -43,6 +43,8 @@ var AuthorizeRPCAccess = rpcacl.Interceptor(rpcacl.Map{
 	// Only administrators can create groups.
 	"/auth.service.Groups/CreateGroup": model.AdminGroup,
 
+	"/auth.service.Groups/DeleteGroup": model.AdminGroup,
+
 	// All methods to work with allowlists require authorization.
 	"/auth.service.Allowlists/*": ServiceAccessGroup,
 
