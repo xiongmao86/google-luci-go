@@ -327,14 +327,15 @@ func downloadCipdPackages(ctx context.Context, cwd string, input *bbpb.BBAgentAr
 }
 
 func mainImpl() int {
+	// set the log level in the context
 	ctx := logging.SetLevel(gologger.StdConfig.Use(context.Background()), logging.Info)
 
+	// parse the input
 	bbclient, hostname, input, outputFile, secrets := parseBbArgs(ctx)
+
+	// do literally all of the context setup
 	ctx, cancel := populateContext(ctx, input, hostname, secrets)
 	defer cancel()
-
-	logdogOutput, err := mkLogdogOutput(ctx, input.Build.Infra.Logdog)
-	check(ctx, errors.Annotate(err, "could not create logdog output").Err())
 
 	// We send a single status=STARTED here, and will send the final build status
 	// after the user executable completes.
@@ -354,6 +355,7 @@ func mainImpl() int {
 		return cancelBuild(ctx, bbclient, updatedBuild)
 	}
 
+	// takes a pointer to input build and sets START status, update/start times, logs, populates things from Swarming by calling populateSwarmingInfo
 	prepareInputBuild(ctx, input.Build)
 
 	// TODO(crbug.com/1211789) - As part of adding 'dry_run' functionality
@@ -375,8 +377,17 @@ func mainImpl() int {
 	hostOptionsBaseBuild := proto.Clone(input.Build).(*bbpb.Build)
 	hostOptionsBaseBuild.Tags = nil
 
+	// things needed for host.Options
+	cwd, err := os.Getwd()
+	checkReport(ctx, bbclient, input, errors.Annotate(err, "getting cwd").Err())
+	// set up the logdog output used in host.Options later
+	logdogOutput, err := mkLogdogOutput(ctx, input.Build.Infra.Logdog)
+	check(ctx, errors.Annotate(err, "could not create logdog output").Err())
+
+	// let's construct host.Options (to be used on host.Run later)
 	opts := &host.Options{
 		BaseBuild:      hostOptionsBaseBuild,
+		BaseDir:        filepath.Join(cwd, "x"),
 		ButlerLogLevel: logging.Warning,
 		// TODO(crbug.com/1219086) - generate a correct URL for LED tasks.
 		ViewerURL: fmt.Sprintf("https://%s/build/%d",
@@ -384,22 +395,29 @@ func mainImpl() int {
 		LogdogOutput: logdogOutput,
 		ExeAuth:      host.DefaultExeAuth("bbagent", input.KnownPublicGerritHosts),
 	}
-	cwd, err := os.Getwd()
-	checkReport(ctx, bbclient, input, errors.Annotate(err, "getting cwd").Err())
-	opts.BaseDir = filepath.Join(cwd, "x")
 
+	// Is the only point of this to marshal to string for.... logging? I'm otherwise unsure why this exists.
 	initialJSONPB, err := (&jsonpb.Marshaler{
 		OrigName: true, Indent: "  ",
 	}).MarshalToString(input)
+
 	checkReport(ctx, bbclient, input, errors.Annotate(err, "marshalling input args").Err())
 	logging.Infof(ctx, "Input args:\n%s", initialJSONPB)
 
 	// Downloading cipd packages if any.
 	downloadCipdPackages(ctx, cwd, input, bbclient)
 
+	// figure out the string of command that's actually going to be run: this is used in invoke.Start
 	exeArgs := processExeArgs(ctx, bbclient, input)
+
+	// set up a bunch of channels for communication
+
+	// the dispatcher sends updated build protos to bb
 	dispatcherOpts, dispatcherErrCh := channelOpts(ctx)
 	canceledBuildCh := newCloseOnceCh()
+
+	// channel for error in *starting* the subprocesses
+
 	invokeErr := make(chan error)
 	// Use a dedicated BuildsClient for dispatcher, which turns off retries.
 	// dispatcher.Channel will handle retries instead.
@@ -407,13 +425,20 @@ func mainImpl() int {
 	if err != nil {
 		checkReport(ctx, bbclient, input, errors.Annotate(err, "could not connect to Buildbucket").Err())
 	}
+
+	// buffered channel used for sending updated build protos to bb
 	buildsCh, err := dispatcher.NewChannel(ctx, dispatcherOpts, mkSendFn(ctx, bbclientForDispatcher, input.Build.Id, canceledBuildCh))
 	checkReport(ctx, bbclient, input, errors.Annotate(err, "could not create builds dispatcher channel").Err())
 	defer buildsCh.CloseAndDrain(ctx)
 
+	// used to shut down the build, seems to be used for if there's a grpc error code coming from the dispatcherErr channel
 	shutdownCh := newCloseOnceCh()
 	var statusDetails *bbpb.StatusDetails
+
+	// error from the Wait() part of the subprocess
 	var subprocErr error
+
+	// yay let's run the thing!
 	builds, err := host.Run(ctx, opts, func(ctx context.Context, hostOpts host.Options) {
 		logging.Infof(ctx, "running luciexe: %q", exeArgs)
 		logging.Infof(ctx, "  (cache dir): %q", input.CacheDir)
@@ -453,6 +478,7 @@ func mainImpl() int {
 		build, subprocErr = subp.Wait()
 		statusDetails = build.StatusDetails
 	})
+
 	if err != nil {
 		checkReport(ctx, bbclient, input, errors.Annotate(err, "could not start luciexe host environment").Err())
 	}
@@ -462,33 +488,8 @@ func mainImpl() int {
 		fatalUpdateBuildErrorSlot atomic.Value
 	)
 
-	go func() {
-		// Monitors events that cause the build to stop.
-		// * Monitors the `dispatcherErrCh` and checks for fatal error.
-		//   * Stops the build shuttling and shuts down the luciexe if a fatal error
-		//     is received.
-		// * Monitors the returned build from UpdateBuild rpcs and checks if the
-		//   build has been canceled.
-		//   * Shuts down the luciexe if the build is canceled.
-		stopped := false
-		for {
-			select {
-			case err := <-invokeErr:
-				checkReport(ctx, bbclient, input, errors.Annotate(err, "could not invoke luciexe").Err())
-			case err := <-dispatcherErrCh:
-				if !stopped && grpcutil.Code(err) == codes.InvalidArgument {
-					shutdownCh.close()
-					fatalUpdateBuildErrorSlot.Store(err)
-					stopped = true
-				}
-			case <-canceledBuildCh.ch:
-				// The build has been canceled, bail out early.
-				shutdownCh.close()
-			case <-ctx.Done():
-				return
-			}
-		}
-	}()
+	// keep track of things that might stop the build
+	go stopEvents(ctx, invokeErr, bbclient, input, shutdownCh, canceledBuildCh, dispatcherErrCh, fatalUpdateBuildErrorSlot)
 
 	// Now all we do is shuttle builds through to the buildbucket client channel
 	// until there are no more builds to shuttle.
@@ -501,6 +502,34 @@ func mainImpl() int {
 	buildsCh.CloseAndDrain(ctx)
 
 	return finalizeRetcode(ctx, bbclient, finalBuild, fatalUpdateBuildErrorSlot, outputFile, statusDetails, subprocErr, err)
+}
+
+func stopEvents(ctx context.Context, invokeErr chan error, bbclient BuildsClient, input *bbpb.BBAgentArgs, shutdownCh *closeOnceCh, canceledBuildCh *closeOnceCh, dispatcherErrCh <-chan error, fatalUpdateBuildErrorSlot atomic.Value) {
+	// Monitors events that cause the build to stop.
+	// * Monitors the `dispatcherErrCh` and checks for fatal error.
+	//   * Stops the build shuttling and shuts down the luciexe if a fatal error
+	//     is received.
+	// * Monitors the returned build from UpdateBuild rpcs and checks if the
+	//   build has been canceled.
+	//   * Shuts down the luciexe if the build is canceled.
+	stopped := false
+	for {
+		select {
+		case err := <-invokeErr:
+			checkReport(ctx, bbclient, input, errors.Annotate(err, "could not invoke luciexe").Err())
+		case err := <-dispatcherErrCh:
+			if !stopped && grpcutil.Code(err) == codes.InvalidArgument {
+				shutdownCh.close()
+				fatalUpdateBuildErrorSlot.Store(err)
+				stopped = true
+			}
+		case <-canceledBuildCh.ch:
+			// The build has been canceled, bail out early.
+			shutdownCh.close()
+		case <-ctx.Done():
+			return
+		}
+	}
 }
 
 func finalizeRetcode(ctx context.Context, bbclient BuildsClient, finalBuild *bbpb.Build, fatalUpdateBuildErrorSlot atomic.Value, outputFile *luciexe.OutputFlag, statusDetails *bbpb.StatusDetails,
