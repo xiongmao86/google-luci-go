@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "cb0cd577663a1387eeb6372aba8725a6fd45525a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce991f7_13843b1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-22T18:23:44Z",
+      "side": 1,
+      "message": "LGTM. How did you reformat the HTML?",
+      "revId": "cb0cd577663a1387eeb6372aba8725a6fd45525a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
