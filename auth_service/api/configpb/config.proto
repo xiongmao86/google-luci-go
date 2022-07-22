@@ -1,0 +1,40 @@
+// Copyright 2015 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+// Configuration schema for configs fetched via a config service.
+//
+// See also //components/auth/proto/security_config.proto for the schema of
+// 'security.cfg', which is distributed to all linked services as is as part
+// of AuthDB proto.
+
+syntax = "proto3";
+
+package auth.service;
+
+option go_package = "go.chromium.org/luci/auth_service/api/configpb";
+
+// IP allowlists config: a set of named IP allowlists and a mapping between
+// identity name -> IP allowlist to restrict it to.
+message IPAllowlistConfig {
+  message IPAllowlist {
+    // Name of the IP allowlist.
+    string name = 1;
+    // List of subnets.
+    repeated string subnets = 2;
+    // Names of other IPAllowlist entities to include.
+    repeated string includes = 3;
+  }
+
+  message Assignment {
+    // Identity to restrict IPs to.
+    string identity = 1;
+    // Name of the corresponding IPAllowlist with a set of subnets.
+    string ip_allowlist_name = 2;
+  }
+
+  // A set of named subnets.
+  repeated IPAllowlist ip_allowlists = 1;
+  // A mapping "identity name -> IP allowlist name".
+  repeated Assignment assignments = 2;
+}
