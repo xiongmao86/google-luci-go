@@ -24,13 +24,15 @@ import (
 	"github.com/dustin/go-humanize"
 	"golang.org/x/sync/errgroup"
 
+	bbutil "go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 
 	"go.chromium.org/luci/cv/internal/acls"
 	"go.chromium.org/luci/cv/internal/common"
-	adminpb "go.chromium.org/luci/cv/internal/rpc/admin/api"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/tryjob"
@@ -48,25 +50,11 @@ func runDetails(c *router.Context) {
 		return
 	}
 
-	// Reverse entries to get the most recent at the top of the list.
-	logEntries, err := run.LoadRunLogEntries(ctx, r.ID)
+	cls, tryjobsToDisplay, runLogs, err := loadRunInfo(ctx, r)
 	if err != nil {
 		errPage(c, err)
 		return
 	}
-	nEntries := len(logEntries)
-	for i := 0; i < nEntries/2; i++ {
-		logEntries[i], logEntries[nEntries-1-i] = logEntries[nEntries-1-i], logEntries[i]
-	}
-
-	cls, err := run.LoadRunCLs(ctx, common.RunID(r.ID), r.CLs)
-	if err != nil {
-		errPage(c, err)
-		return
-	}
-
-	// Sort a stack of CLs by external ID.
-	sort.Slice(cls, func(i, j int) bool { return cls[i].ExternalID < cls[j].ExternalID })
 
 	// Compute next and previous runs for all cls in parallel.
 	clsAndLinks, err := computeCLsAndLinks(ctx, cls, r.ID)
@@ -78,7 +66,7 @@ func runDetails(c *router.Context) {
 
 	templates.MustRender(ctx, c.Writer, "pages/run_details.html", templates.Args{
 		"Run":  r,
-		"Logs": logEntries,
+		"Logs": runLogs,
 		"Cls":  clsAndLinks,
 		"RelTime": func(ts time.Time) string {
 			return humanize.RelTime(ts, startTime(ctx), "ago", "from now")
@@ -117,8 +105,62 @@ func runDetails(c *router.Context) {
 				return ""
 			}
 		},
-		"AllTryjobs": r.Tryjobs.GetTryjobs(),
+		"TryjobsToDisplay": tryjobsToDisplay,
 	})
+}
+
+func loadRunInfo(ctx context.Context, r *run.Run) ([]*run.RunCL, []*tryjob.Tryjob, []*run.LogEntry, error) {
+	var cls []*run.RunCL
+	var tryjobsToDisplay []*tryjob.Tryjob
+	var runLogs []*run.LogEntry
+	eg, ctx := errgroup.WithContext(ctx)
+	eg.Go(func() (err error) {
+		cls, err = run.LoadRunCLs(ctx, common.RunID(r.ID), r.CLs)
+		if err != nil {
+			return err
+		}
+		// Sort a stack of CLs by external ID.
+		sort.Slice(cls, func(i, j int) bool { return cls[i].ExternalID < cls[j].ExternalID })
+		return nil
+	})
+	eg.Go(func() (err error) {
+		runLogs, err = run.LoadRunLogEntries(ctx, r.ID)
+		if err != nil {
+			return err
+		}
+		// ensure most recent log is at the top of the list
+		sort.Slice(runLogs, func(i, j int) bool {
+			return runLogs[i].GetTime().AsTime().After(runLogs[j].GetTime().AsTime())
+		})
+		return nil
+	})
+	eg.Go(func() (err error) {
+		if r.UseCVTryjobExecutor {
+			for _, execution := range r.Tryjobs.GetState().GetExecutions() {
+				// TODO(yiwzhang): display the tryjob as not-started even if no
+				// attempt has been triggered.
+				if len(execution.GetAttempts()) == 0 {
+					continue
+				}
+				latestAttempt := execution.GetAttempts()[len(execution.GetAttempts())-1]
+				tryjobsToDisplay = append(tryjobsToDisplay, &tryjob.Tryjob{
+					ID: common.TryjobID(latestAttempt.GetTryjobId()),
+				})
+			}
+			if err := datastore.Get(ctx, tryjobsToDisplay); err != nil {
+				return errors.Annotate(err, "failed to load tryjobs").Tag(transient.Tag).Err()
+			}
+		} else {
+			for _, tj := range r.Tryjobs.GetTryjobs() {
+				tryjobsToDisplay = append(tryjobsToDisplay, synthesizeTryjobEntity(tj))
+			}
+		}
+		return nil
+	})
+	if err := eg.Wait(); err != nil {
+		return nil, nil, nil, err
+	}
+	return cls, tryjobsToDisplay, runLogs, nil
 }
 
 type clAndNeighborRuns struct {
@@ -212,39 +254,49 @@ type uiTryjob struct {
 	Link, Class, Display string
 }
 
-func makeUITryjob(t *run.Tryjob) *uiTryjob {
+func makeUITryjob(tj *tryjob.Tryjob) *uiTryjob {
 	// TODO(crbug/1233963):  Make sure we are not leaking any sensitive info
 	// based on Read Perms. E.g. internal builder name.
-	builder := t.Definition.GetBuildbucket().Builder
-	return &uiTryjob{
-		Link:    tryjob.ExternalID(t.ExternalId).MustURL(),
-		Class:   toCSSClass(t),
-		Display: fmt.Sprintf("%s/%s/%s", builder.Project, builder.Bucket, builder.Builder),
+	// Use the result builder as authoritative because of equivalent builder. It
+	// is possible that the definition of the Tryjob is (main=builder_a, equi=
+	// builder_b) but the actual launched builder is builder_b.
+	builder := tj.Result.GetBuildbucket().GetBuilder()
+	if builder == nil {
+		builder = tj.Definition.GetBuildbucket().GetBuilder()
 	}
+	ret := &uiTryjob{
+		Class:   toCSSClass(tj),
+		Display: bbutil.FormatBuilderID(builder),
+	}
+	if tj.ExternalID != "" {
+		ret.Link = tj.ExternalID.MustURL()
+	}
+	return ret
 }
 
 // toCSSClass returns a css class for styling a tryjob chip based on its
 // status and its result's status.
-func toCSSClass(t *run.Tryjob) string {
-	switch t.GetStatus() {
+func toCSSClass(tj *tryjob.Tryjob) string {
+	switch tj.Status {
 	case tryjob.Status_PENDING:
 		return "not-started"
 	case tryjob.Status_CANCELLED:
 		return "cancelled"
-	case tryjob.Status_TRIGGERED, tryjob.Status_ENDED:
-		switch t.GetResult().GetStatus() {
-		case tryjob.Result_FAILED_PERMANENTLY, tryjob.Result_FAILED_TRANSIENTLY:
+	case tryjob.Status_TRIGGERED:
+		return "running"
+	case tryjob.Status_ENDED:
+		switch tj.Result.GetStatus() {
+		case tryjob.Result_RESULT_STATUS_UNSPECIFIED:
+			panic("Tryjob status is ENDED but result status is not set")
+		case tryjob.Result_FAILED_PERMANENTLY, tryjob.Result_FAILED_TRANSIENTLY, tryjob.Result_TIMEOUT:
 			return "failed"
 		case tryjob.Result_SUCCEEDED:
 			return "passed"
 		default:
-			if t.GetStatus() == tryjob.Status_ENDED {
-				panic("Tryjob status is ENDED but result status is not set")
-			}
-			return "running"
+			panic(fmt.Errorf("unexpected Tryjob result status %s", tj.Result.GetStatus()))
 		}
 	default:
-		panic(fmt.Errorf("unknown tryjob status: %s", t.GetStatus()))
+		panic(fmt.Errorf("unknown tryjob status: %s", tj.Status))
 	}
 }
 
@@ -288,22 +340,22 @@ func logTypeString(rle *run.LogEntry) string {
 }
 
 // groupTryjobsByStatus puts tryjobs in the list into separate lists by status.
-func groupTryjobsByStatus(tjs []*run.Tryjob) map[string][]*run.Tryjob {
-	ret := map[string][]*run.Tryjob{}
-	for _, t := range tjs {
-		k := strings.Title(strings.ToLower(t.Status.String()))
-		ret[k] = append(ret[k], t)
+func groupTryjobsByStatus(tjs []*run.Tryjob) map[string][]*tryjob.Tryjob {
+	ret := map[string][]*tryjob.Tryjob{}
+	for _, tj := range tjs {
+		k := strings.Title(strings.ToLower(tj.Status.String()))
+		ret[k] = append(ret[k], synthesizeTryjobEntity(tj))
 	}
 	return ret
 }
 
-func indexOf(runs []*adminpb.GetRunResponse, runID common.RunID) int {
-	for i := 0; i < len(runs); i++ {
-		if runs[i].Id == string(runID) {
-			return i
-		}
+func synthesizeTryjobEntity(tj *run.Tryjob) *tryjob.Tryjob {
+	return &tryjob.Tryjob{
+		ExternalID: tryjob.ExternalID(tj.ExternalId),
+		Definition: tj.Definition,
+		Status:     tj.Status,
+		Result:     tj.Result,
 	}
-	return -1
 }
 
 func makeURLMap(cls []*run.RunCL) map[common.CLID]string {
