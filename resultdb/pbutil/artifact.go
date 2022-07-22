@@ -23,7 +23,7 @@ import (
 )
 
 const (
-	artifactIDPattern = `[[:word:]]([[:print:]]{0,254}[[:word:]])?`
+	artifactIDPattern = `[[:word:]]([\p{L}\p{M}\p{N}\p{P}\p{S}\p{Zs}]{0,254}[[:word:]])?`
 )
 
 var (
