@@ -63,6 +63,30 @@
       },
       "revId": "9e890af252edc3d51980e5191c785600b6c40d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5b1972_6217b9d8",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-22T00:13:14Z",
+      "side": 1,
+      "message": "I see. It\u0027s ok not to change the name, but why does it set the status to SUCCEEDED only if len(...) \u003d\u003d 0? Is the intention that\n1. prepExecutionPlan() does not change the status, and executePlan() sets it, but\n2. this line is just to help executePlan() because it\u0027s too obvious that executePlan() will succeed if len(...) \u003d\u003d 0?\n\nQ. I don\u0027t see anywhere in setting the execution status with SUCCEEDED, and I don\u0027t see it in executePlan(), either. Is len(...) \u003d\u003d 0 the only case the status is set to SUCCEEDED, but all the other cases are either FAILED at L362 or unspecified?\n\nhttps://source.chromium.org/search?q\u003dExecutionState_SUCCEEDED\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2Fcv%2Finternal%2F\u0026start\u003d1",
+      "parentUuid": "1c2c5890_e9033916",
+      "range": {
+        "startLine": 317,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 2
+      },
+      "revId": "9e890af252edc3d51980e5191c785600b6c40d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
