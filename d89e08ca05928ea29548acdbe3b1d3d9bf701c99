@@ -16,6 +16,24 @@
       "message": "Is this accurate?",
       "revId": "d89e08ca05928ea29548acdbe3b1d3d9bf701c99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bcf29e2_6b8ef9c2",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-22T18:05:41Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "9324d529_29ba5615",
+      "revId": "d89e08ca05928ea29548acdbe3b1d3d9bf701c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

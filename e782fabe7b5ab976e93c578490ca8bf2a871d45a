@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3d8e7a_4b655973",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-22T18:05:41Z",
+      "side": 1,
+      "message": "if you want, you could make this a separate function for populating buildbucket context, same for below for realm context. Basically like setResultDBContext()",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 2
+      },
+      "revId": "e782fabe7b5ab976e93c578490ca8bf2a871d45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921f964d_6d97de18",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-22T18:05:41Z",
+      "side": 1,
+      "message": "I feel this part can be kept in mainImpl. Since it\u0027s different from the logic above, which is manipulating LUCI_CONTEXT.",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 2
+      },
+      "revId": "e782fabe7b5ab976e93c578490ca8bf2a871d45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa385d7_89695ad5",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-22T18:05:41Z",
+      "side": 1,
+      "message": "Hmm this is a long list of arguments...\n\nI think you could consider define a struct to wrap the common arguments (e.g. bbclient, input, etc), and make these functions to be a method of that struct. It could make the code cleaner.",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 230
+      },
+      "revId": "e782fabe7b5ab976e93c578490ca8bf2a871d45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2624bb_b21353bc",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-22T18:05:41Z",
+      "side": 1,
+      "message": "What does this function do?",
+      "range": {
+        "startLine": 535,
+        "startChar": 5,
+        "endLine": 535,
+        "endChar": 20
+      },
+      "revId": "e782fabe7b5ab976e93c578490ca8bf2a871d45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
