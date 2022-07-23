@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e551f605_1dc55372",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-23T18:59:45Z",
+      "side": 1,
+      "message": "well... kind of... I think this has the opposite problem now where we now assume that ALL recursive messages will need to be processed?\n\ne.g.\n\n```\nmessage List {\n  string field \u003d 1 [deprecated \u003d true];\n  List next \u003d 2;\n}\n```\n\nThe deprecated processor needs to recurse on `List`, but the \u0027required\u0027 processor doesn\u0027t need to.",
+      "revId": "996e4b3cd79788746b393bcc5c8314c5cd06b566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
