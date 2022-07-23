@@ -20,6 +20,8 @@ import (
 	"sync"
 
 	"google.golang.org/protobuf/reflect/protoreflect"
+
+	"go.chromium.org/luci/common/data/stringset"
 )
 
 // fieldProcessorSelectors maps from all the registered processors to an
@@ -79,7 +81,7 @@ func resetGlobalFieldProcessorCache() {
 // message/processor combination.
 //
 // This will calculate and return the cache entry.
-func generateCacheEntry(msg protoreflect.MessageDescriptor, processor *procBundle) (ret fieldProcessorCacheEntry) {
+func generateCacheEntry(msg protoreflect.MessageDescriptor, processor *procBundle, visitedSubMsgs stringset.Set) (ret fieldProcessorCacheEntry) {
 	fields := msg.Fields()
 	for f := 0; f < fields.Len(); f++ {
 		field := fields.Get(f)
@@ -95,7 +97,7 @@ func generateCacheEntry(msg protoreflect.MessageDescriptor, processor *procBundl
 
 		if field.IsMap() {
 			if mapVal := field.MapValue(); mapVal.Kind() == protoreflect.MessageKind {
-				if len(setCacheEntry(mapVal.Message(), processor)) > 0 {
+				if len(setCacheEntry(mapVal.Message(), processor, visitedSubMsgs)) > 0 {
 					switch field.MapKey().Kind() {
 					case protoreflect.BoolKind:
 						value.recurseAttr = recurseMapBool
@@ -109,7 +111,23 @@ func generateCacheEntry(msg protoreflect.MessageDescriptor, processor *procBundl
 				}
 			}
 		} else if field.Kind() == protoreflect.MessageKind {
-			if len(setCacheEntry(field.Message(), processor)) > 0 {
+			fldName := string(field.FullName())
+			if visitedSubMsgs.Add(fldName) {
+				if len(setCacheEntry(field.Message(), processor, visitedSubMsgs)) > 0 {
+					if field.IsList() {
+						value.recurseAttr = recurseRepeated
+					} else {
+						value.recurseAttr = recurseOne
+					}
+				}
+			} else {
+				// Find a recursive message, for example
+				// message List {
+				//   string value = 1;
+				//   List next = 2;
+				// }
+				// We don't need to call setCacheEntry for it again, but we still
+				// need to set its recurseAttr.
 				if field.IsList() {
 					value.recurseAttr = recurseRepeated
 				} else {
@@ -127,7 +145,6 @@ func generateCacheEntry(msg protoreflect.MessageDescriptor, processor *procBundl
 			ret = append(ret, value)
 		}
 	}
-
 	return
 }
 
@@ -135,7 +152,7 @@ func generateCacheEntry(msg protoreflect.MessageDescriptor, processor *procBundl
 // `msg` for the given `processor`.
 //
 // Returns the entry for this message/processor combination.
-func setCacheEntry(msg protoreflect.MessageDescriptor, processor *procBundle) (ret fieldProcessorCacheEntry) {
+func setCacheEntry(msg protoreflect.MessageDescriptor, processor *procBundle, visitedSubMsgs stringset.Set) (ret fieldProcessorCacheEntry) {
 	key := fieldProcessorCacheKey{
 		message:    msg.FullName(),
 		processorT: processor.proc,
@@ -148,7 +165,7 @@ func setCacheEntry(msg protoreflect.MessageDescriptor, processor *procBundle) (r
 		return
 	}
 
-	ret = generateCacheEntry(msg, processor)
+	ret = generateCacheEntry(msg, processor, visitedSubMsgs)
 
 	globalFieldProcessorCacheMu.Lock()
 	if ce, ok := globalFieldProcessorCache[key]; !ok {
