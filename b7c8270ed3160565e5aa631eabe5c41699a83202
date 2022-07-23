@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "849ebb9a_a475c82c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-23T00:34:22Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b7c8270ed3160565e5aa631eabe5c41699a83202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1ff31b_e97eb15e",
+        "filename": "led/job/job.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-23T00:34:22Z",
+      "side": 1,
+      "message": "note that the //led folder contains 100% of the uses of this; you should be able to just remove this field",
+      "range": {
+        "startLine": 99,
+        "startChar": 5,
+        "endLine": 99,
+        "endChar": 15
+      },
+      "revId": "b7c8270ed3160565e5aa631eabe5c41699a83202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
