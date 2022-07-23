@@ -17,7 +17,10 @@ package protowalk
 import (
 	"testing"
 
+	"google.golang.org/protobuf/types/known/structpb"
+
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestOutputOnly(t *testing.T) {
@@ -29,11 +32,65 @@ func TestOutputOnly(t *testing.T) {
 			OutputInner: &Inner{
 				Regular: "a bunch of stuff",
 				Output:  "ignored because output_inner is cleared",
+				Struct: &structpb.Struct{
+					Fields: map[string]*structpb.Value{
+						"input": {
+							Kind: &structpb.Value_StringValue{
+								StringValue: "inner struct",
+							},
+						},
+					},
+				},
+				Recursive: &Inner_Recursive{
+					OutputOnly: 1,
+					Regular:    1,
+					Next: &Inner_Recursive{
+						OutputOnly: 2,
+						Regular:    2,
+					},
+				},
+			},
+			IntMapInner: map[int32]*Inner{
+				1: {
+					Recursive: &Inner_Recursive{
+						OutputOnly: 1,
+						Regular:    1,
+						Next: &Inner_Recursive{
+							OutputOnly: 2,
+							Regular:    2,
+						},
+					},
+				},
+			},
+			Struct: &structpb.Struct{
+				Fields: map[string]*structpb.Value{
+					"input": {
+						Kind: &structpb.Value_StringValue{
+							StringValue: "outer struct",
+						},
+					},
+				},
 			},
 		}
 		So(Fields(msg, &OutputOnlyProcessor{}).Strings(), ShouldResemble, []string{
 			`.output: cleared OUTPUT_ONLY field`,
+			`.int_map_inner[1].recursive.output_only: cleared OUTPUT_ONLY field`,
+			".int_map_inner[1].recursive.next.output_only: cleared OUTPUT_ONLY field",
 			`.output_inner: cleared OUTPUT_ONLY field`,
+			`.struct: cleared OUTPUT_ONLY field`,
 		})
+
+		So(msg, ShouldResembleProto,
+			&Outer{
+				IntMapInner: map[int32]*Inner{
+					1: {Recursive: &Inner_Recursive{
+						Regular: 1,
+						Next: &Inner_Recursive{
+							Regular: 2,
+						},
+					}},
+				},
+			},
+		)
 	})
 }
