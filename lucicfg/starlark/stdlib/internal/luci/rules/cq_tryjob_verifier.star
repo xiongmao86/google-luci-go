@@ -505,6 +505,14 @@ def _make_location_filter(regexp, exclude = False):
         # Match everything.
         return cq.location_filter(exclude = exclude)
 
+    # Pattern matching path, potentially matching at either root directory or
+    # subdirectly, e.g ".*/OWNERS.
+    if "[+]" not in regexp and (regexp.startswith(".*/") or regexp.startswith(".+/")):
+        # Because the character immediately preceeding the path part is "/",
+        # a regexp like this could match at the root or a subdirectory.
+        path_regexp = regexp[len('.*/'):] + '|' + regexp
+        return cq.location_filter(path_regexp = path_regexp, exclude = exclude)
+
     # Pattern matching path but not at root directory, e.g ".*OWNERS".
     if "[+]" not in regexp and (regexp.startswith(".*") or regexp.startswith(".+")):
         return cq.location_filter(path_regexp = regexp, exclude = exclude)
