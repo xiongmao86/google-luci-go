@@ -23,6 +23,8 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/descriptorpb"
 
+	"go.chromium.org/luci/common/data/stringset"
+
 	. "github.com/smartystreets/goconvey/convey"
 )
 
@@ -73,8 +75,12 @@ func TestFields(t *testing.T) {
 			}
 			sort.Strings(keys)
 			So(keys, ShouldResemble, []string{
+				"google.protobuf.ListValue+*protowalk.DeprecatedProcessor",
+				"google.protobuf.Struct+*protowalk.DeprecatedProcessor",
+				"google.protobuf.Value+*protowalk.DeprecatedProcessor",
 				"protowalk.Inner+*protowalk.DeprecatedProcessor",
 				"protowalk.Inner.Embedded+*protowalk.DeprecatedProcessor",
+				"protowalk.Inner.Recursive+*protowalk.DeprecatedProcessor",
 				"protowalk.Outer+*protowalk.DeprecatedProcessor",
 			})
 		})
@@ -149,7 +155,7 @@ func BenchmarkCache(b *testing.B) {
 	b.ResetTimer()
 
 	for i := 0; i < b.N; i++ {
-		generateCacheEntry(desc, lookupProcBundles(checker)[0])
+		generateCacheEntry(desc, lookupProcBundles(checker)[0], stringset.New(0))
 	}
 }
 
@@ -197,7 +203,7 @@ func BenchmarkFields(b *testing.B) {
 		&CustomChecker{},
 	}
 	for _, chk := range checkers {
-		setCacheEntry(msg.ProtoReflect().Descriptor(), lookupProcBundles(chk)[0])
+		setCacheEntry(msg.ProtoReflect().Descriptor(), lookupProcBundles(chk)[0], stringset.New(0))
 	}
 	expect := []string{
 		`.deprecated: deprecated`,
