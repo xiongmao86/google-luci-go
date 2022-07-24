@@ -18,6 +18,103 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ff1abe_f2a02073",
+        "filename": "auth_service/impl/acl.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-24T22:18:37Z",
+      "side": 1,
+      "message": "I don\u0027t think this is right... group owners can also delete groups, right?",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 54
+      },
+      "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9374b416_b7ee9c67",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-24T22:18:37Z",
+      "side": 1,
+      "message": "revert this file, looks like just a debug log and some formatting changes (btw, where do the formatting changes come from? is there a tool other than `go fmt` i should be using for formatting?)",
+      "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798e12fc_64e10ed4",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-24T22:18:37Z",
+      "side": 1,
+      "message": "instead of this, can we have a util function that we can call from all of the RPCs? something like this:\n\n```\nfunc gRPCifyAndLog(ctx context.Context, err error) error {\n\tif err \u003d\u003d nil {\n\t\treturn nil\n\t}\n\tif errors.Is(err, context.DeadlineExceeded) {\n\t\treturn status.Error(codes.DeadlineExceeded, err.Error())\n\t}\n\tif errors.Is(err, context.Canceled) {\n\t\treturn status.Error(codes.Canceled, err.Error())\n\t}\n\tlucierrors.Log(ctx, err)\n\treturn New(codes.Internal, \"internal error\")\n}\n```\n\nthen here (and in the other RPCs), after checking the special cases, we can just do:\n```\ndefault:\n\treturn nil, gRPCifyAndLog(ctx, err)\n```\n\nSide note: it might be worth making this change in a separate CL so we can refine it and not hold up your UI changes.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 26
+      },
+      "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7e8176_561d5d83",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-24T22:18:37Z",
+      "side": 1,
+      "message": "can we show an error to the user if this fails?",
+      "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c856cb06_aea1e871",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-24T22:18:37Z",
+      "side": 1,
+      "message": "probably only want to reload if there was no error, right? that way we can also show the user an error. so might be better to reload in the first `.then(...)` block instead of adding a second one here",
+      "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e2ea042f_8198e9f4",
