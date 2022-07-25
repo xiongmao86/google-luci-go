@@ -864,11 +864,11 @@ func UpdateAuthGroup(ctx context.Context, groupUpdate *AuthGroup, updateMask *fi
 // DeleteAuthGroup deletes the specified auth group.
 //
 // Possible errors:
-//  datastore.ErrNoSuchEntity if the specified group does not exist.
-//  ErrPermissionDenied if the caller is not allowed to delete the group.
-//  ErrConcurrentModification if the provided etag is not up-to-date.
-//  ErrReferencedEntity if the group is referenced by another group.
-//  Annotated error for other errors.
+//	datastore.ErrNoSuchEntity if the specified group does not exist.
+//	ErrPermissionDenied if the caller is not allowed to delete the group.
+//	ErrConcurrentModification if the provided etag is not up-to-date.
+//	ErrReferencedEntity if the group is referenced by another group.
+//	Annotated error for other errors.
 func DeleteAuthGroup(ctx context.Context, groupName string, etag string) error {
 	// Disallow deletion of the admin group.
 	if groupName == AdminGroup {
@@ -1017,8 +1017,8 @@ func GetAuthDBSnapshotLatest(ctx context.Context) (*AuthDBSnapshotLatest, error)
 // Fetches a list of AuthDBShard entities and merges their payload.
 //
 // shardIDs:
-// 	a list of shard IDs as produced by shard_authdb.
-// 	comes in format "authdb_rev:sha256hash(blob)", e.g. 42:7F404D83A3F4405...
+//	a list of shard IDs as produced by shard_authdb.
+//  comes in format "authdb_rev:sha256hash(blob)", e.g. 42:7F404D83A3F4405...
 //
 // Returns datastore.ErrNoSuchEntity if an AuthDBShard is not present.
 // Returns an annotated error for other errors.
