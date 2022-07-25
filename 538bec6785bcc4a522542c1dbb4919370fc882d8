@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb47d995_604a4be5",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-25T17:15:59Z",
+      "side": 1,
+      "message": "I think this should be 2. Unless we are skipping 2 on purpose, in which case a comment would be useful.",
+      "range": {
+        "startLine": 326,
+        "startChar": 20,
+        "endLine": 326,
+        "endChar": 22
+      },
+      "revId": "538bec6785bcc4a522542c1dbb4919370fc882d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
