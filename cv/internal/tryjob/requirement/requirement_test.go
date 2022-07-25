@@ -515,6 +515,8 @@ func TestCompute(t *testing.T) {
 				res, err := Compute(ctx, *in)
 				So(err, ShouldBeNil)
 				So(res.ComputationFailure, ShouldBeNil)
+				// If the builder is skipped, then there will be no
+				// res.Requirement.Definitions.
 				So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 					RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 						SingleQuota: 2,
@@ -541,8 +543,8 @@ func TestCompute(t *testing.T) {
 					res, err := Compute(ctx, *in)
 					So(err, ShouldBeNil)
 					So(res.ComputationFailure, ShouldBeNil)
-					So(err, ShouldBeNil)
-					So(res.ComputationFailure, ShouldBeNil)
+					// If the builder is not skipped, it will be in
+					// res.Requirement.Definitions.
 					So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 						RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 							SingleQuota: 2,
@@ -577,11 +579,9 @@ func TestCompute(t *testing.T) {
 					})
 				})
 				Convey("CL with empty filediff", func() {
-					// No files changed. See crbug/1006534
+					// No files changed. This simulates a merge commit. See crbug/1006534.
 					in.CLs[0].Detail.GetGerrit().Files = []string{}
 					res, err := Compute(ctx, *in)
-					So(err, ShouldBeNil)
-					So(res.ComputationFailure, ShouldBeNil)
 					So(err, ShouldBeNil)
 					So(res.ComputationFailure, ShouldBeNil)
 					So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
@@ -603,6 +603,63 @@ func TestCompute(t *testing.T) {
 							Critical: true,
 						}},
 					})
+				})
+			})
+			Convey("multi-CL, one CL with empty filediff, with location_regexp", func() {
+				// One CL has a file (non-matching) and the other is empty.
+				multiCLIn := makeInput(ctx, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{
+					Name: "luci/test/builder1",
+					LocationRegexp: []string{
+						"https://example.com/repo/[+]/some/.+",
+					},
+				}.generate()})
+				multiCLIn.CLs[0].Detail.GetGerrit().Files = []string{
+					"other/directory/contains/some/file",
+				}
+				multiCLIn.addCL(userA.Email())
+				multiCLIn.CLs[1].Detail.GetGerrit().Files = []string{}
+				res, err := Compute(ctx, *multiCLIn)
+				So(err, ShouldBeNil)
+				So(res.ComputationFailure, ShouldBeNil)
+				// Build is skipped, not triggered, because there is at least one
+				// file, where
+				So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
+					RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
+						SingleQuota: 2,
+						GlobalQuota: 8,
+					},
+				})
+			})
+			Convey("multi-CL, one CL with empty filediff, with location_filters", func() {
+				// One CL has a file (non-matching) and the other is empty.
+				// Normally the location filter check is skipped for empty
+				// CLs, but for multi-CL runs with at least one file,
+				multiCLIn := makeInput(ctx, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{
+					Name: "luci/test/builder1",
+					LocationFilters: []*cfgpb.Verifiers_Tryjob_Builder_LocationFilter{
+						{
+							GerritHostRegexp:    "example.com",
+							GerritProjectRegexp: "repo",
+							PathRegexp:          "some/.+",
+						},
+					},
+				}.generate()})
+				multiCLIn.CLs[0].Detail.GetGerrit().Files = []string{
+					"other/directory/contains/some/file",
+				}
+				multiCLIn.addCL(userA.Email())
+				multiCLIn.CLs[1].Detail.GetGerrit().Files = []string{}
+				res, err := Compute(ctx, *multiCLIn)
+				So(err, ShouldBeNil)
+				So(res.ComputationFailure, ShouldBeNil)
+				// For consistency with location_regexp: Because there is at least
+				// one CL that has files, and those files don't match the filter,
+				// this builder is skipped.
+				So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
+					RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
+						SingleQuota: 2,
+						GlobalQuota: 8,
+					},
 				})
 			})
 			Convey("with location filters and exclusion", func() {
