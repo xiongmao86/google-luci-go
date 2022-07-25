@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28012b4_0834fd34",
+        "filename": "auth_service/impl/acl.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-07-25T18:23:52Z",
+      "side": 1,
+      "message": "Good point, reverted back to service access group.",
+      "parentUuid": "b7ff1abe_f2a02073",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 54
+      },
+      "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9374b416_b7ee9c67",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-07-24T22:18:37Z",
       "side": 1,
       "message": "revert this file, looks like just a debug log and some formatting changes (btw, where do the formatting changes come from? is there a tool other than `go fmt` i should be using for formatting?)",
+      "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795d49b5_b177d906",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-07-25T18:23:52Z",
+      "side": 1,
+      "message": "Done. I think I had prettier configured formatting my go files? But I\u0027m not 100% sure, I\u0027m using go fmt as well. Fixed the formatting changes but some of them took a while as there was a mixture of spaces and tabs in the formatting. I\u0027m not sure if this was done by go fmt or my prettier formatting.",
+      "parentUuid": "9374b416_b7ee9c67",
       "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "904b8a07_7c4d2ca1",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-07-25T18:23:52Z",
+      "side": 1,
+      "message": "Ack. Will refactor and submit this in separate CL.",
+      "parentUuid": "798e12fc_64e10ed4",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 26
+      },
+      "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb7e8176_561d5d83",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "293cc286_7bad1a67",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-07-25T18:23:52Z",
+      "side": 1,
+      "message": "Done. Currently just added alert, but will change to a UI error modal in future CL.",
+      "parentUuid": "eb7e8176_561d5d83",
+      "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c856cb06_aea1e871",
@@ -111,6 +195,24 @@
       "writtenOn": "2022-07-24T22:18:37Z",
       "side": 1,
       "message": "probably only want to reload if there was no error, right? that way we can also show the user an error. so might be better to reload in the first `.then(...)` block instead of adding a second one here",
+      "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98d1fc2_99fa49d4",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-07-25T18:23:52Z",
+      "side": 1,
+      "message": "Done. Good catch, thank you.",
+      "parentUuid": "c856cb06_aea1e871",
       "revId": "fbf326bf6f9d2fc3cbc4b4257daf6af7df509d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
