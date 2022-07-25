@@ -17,6 +17,7 @@
 package validation
 
 import (
+	"errors"
 	"fmt"
 	"net/url"
 	"regexp"
@@ -670,7 +671,33 @@ func validateQuotaPolicy(ctx *validation.Context, p *cfgpb.QuotaPolicy, namesSee
 		}
 		ctx.Exit()
 	}
-	// TODO(ddomna): validate run_limits and tryjob_limits.
+
+	ctx.Enter("run_limits")
+	switch limits := p.GetRunLimits(); {
+	case limits == nil:
+		ctx.Errorf("missing; set all limits with `unlimited` if there are no limits")
+	default:
+		ctx.Enter("max_active")
+		if err := validateLimit(limits.GetMaxActive()); err != nil {
+			ctx.Errorf("%s", err)
+		}
+		ctx.Exit()
+	}
+	ctx.Exit()
+
+	ctx.Enter("tryjob_limits")
+	switch limits := p.GetTryjobLimits(); {
+	case limits == nil:
+		ctx.Errorf("missing; set all limits with `unlimited` if there are no limits")
+	default:
+		ctx.Enter("max_active")
+		if err := validateLimit(limits.GetMaxActive()); err != nil {
+			ctx.Errorf("%s", err)
+		}
+		ctx.Exit()
+	}
+	ctx.Exit()
+
 }
 
 func validatePrincipalID(id string) error {
@@ -688,4 +715,15 @@ func validatePrincipalID(id string) error {
 		return err
 	}
 	return fmt.Errorf("unknown principal type %q", chunks[0])
+}
+
+func validateLimit(l *cfgpb.QuotaPolicy_Limit) error {
+	if l.GetLimit() == nil {
+		return errors.New("missing; set `unlimited` if there is no limit")
+	}
+	// Unless unlimited == true, the limit must be > 0.
+	if !l.GetUnlimited() && l.GetValue() < 1 {
+		return fmt.Errorf("invalid limit %d; limit must be > 0, unless unlimited == true", l.GetValue())
+	}
+	return nil
 }
