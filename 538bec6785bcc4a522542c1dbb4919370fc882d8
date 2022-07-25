@@ -22,6 +22,30 @@
       },
       "revId": "538bec6785bcc4a522542c1dbb4919370fc882d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95efa362_eab064bb",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-25T19:52:23Z",
+      "side": 1,
+      "message": "oops. this is a mistake. I\u0027ve update the change to use TryjobSnapshot I introduced in the earlier CL. PTAL again. Thanks!",
+      "parentUuid": "fb47d995_604a4be5",
+      "range": {
+        "startLine": 326,
+        "startChar": 20,
+        "endLine": 326,
+        "endChar": 22
+      },
+      "revId": "538bec6785bcc4a522542c1dbb4919370fc882d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
