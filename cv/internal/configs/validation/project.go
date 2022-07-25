@@ -31,9 +31,13 @@ import (
 )
 
 const (
-	CQStatusHostPublic   = "chromium-cq-status.appspot.com"
+	// CQStatusHostPublic is the public host of the CQ status app.
+	CQStatusHostPublic = "chromium-cq-status.appspot.com"
+	// CQStatusHostInternal is the internal host of the CQ status app.
 	CQStatusHostInternal = "internal-cq-status.appspot.com"
 )
+
+var policyNameRe = regexp.MustCompile(`^[0-9A-Za-z][0-9A-Za-z.\-@_+]{0,511}$`)
 
 // ValidateProject validates project config and returns error only on blocking
 // errors (ie ignores problems with warning severity).
@@ -197,6 +201,7 @@ func validateConfigGroup(ctx *validation.Context, group *cfgpb.ConfigGroup, know
 		validateVerifiers(ctx, group.Verifiers, additionalModes.Union(standardModes))
 		ctx.Exit()
 	}
+	validateUserQuotas(ctx, group.GetUserQuotas(), group.GetUserQuotaDefault())
 }
 
 func validateGerrit(ctx *validation.Context, g *cfgpb.ConfigGroup_Gerrit) {
@@ -616,4 +621,43 @@ func validateTryjobRetry(ctx *validation.Context, r *cfgpb.Verifiers_Tryjob_Retr
 	if r.TimeoutWeight < 0 {
 		ctx.Errorf("negative timeout_weight not allowed (%d given)", r.TimeoutWeight)
 	}
+}
+
+func validateUserQuotas(ctx *validation.Context, ps []*cfgpb.QuotaPolicy, def *cfgpb.QuotaPolicy) {
+	names := stringset.New(len(ps))
+	for i, p := range ps {
+		ctx.Enter("user_quotas #%d", i+1)
+		if p == nil {
+			ctx.Errorf("cannot be nil")
+			continue
+		}
+		if !names.Add(p.GetName()) {
+			ctx.Errorf("duplicate policy name %q", p.GetName())
+		}
+		validateQuotaPolicy(ctx, p, true)
+		ctx.Exit()
+	}
+
+	if def != nil {
+		ctx.Enter("user_quota_default")
+		if !names.Add(def.GetName()) {
+			ctx.Errorf("duplicate policy name %q", def.GetName())
+		}
+		validateQuotaPolicy(ctx, def, false)
+		ctx.Exit()
+	}
+}
+
+func validateQuotaPolicy(ctx *validation.Context, p *cfgpb.QuotaPolicy, principalsRequired bool) {
+	if !policyNameRe.MatchString(p.GetName()) {
+		ctx.Errorf("name %q does not match %q", p.GetName(), policyNameRe)
+	}
+	switch {
+	case principalsRequired && len(p.GetPrincipals()) == 0:
+		ctx.Errorf("must have at least one principal")
+	case !principalsRequired && len(p.GetPrincipals()) > 0:
+		ctx.Errorf("must not have any principals (%d principal(s) given)", len(p.GetPrincipals()))
+	}
+
+	// TODO(ddomna): validate run_limits and tryjob_limits.
 }
