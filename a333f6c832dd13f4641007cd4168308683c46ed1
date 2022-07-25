@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf270bb_6084262e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-25T22:46:22Z",
+      "side": 1,
+      "message": "PTAL, thanks.\n\nThings to think about:\n\n - You suggested in chat that ideally there should be a better way to check if a CL is a merge CL like in crbug.comc/1006534, but I didn\u0027t see any such way.\n - It\u0027s not immediately obvious that the current location_regexp behavior is the correct behavior -- if the top CL has no files changed, maybe no builders should be skipped due to filters? Any thoughts?",
+      "revId": "a333f6c832dd13f4641007cd4168308683c46ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
