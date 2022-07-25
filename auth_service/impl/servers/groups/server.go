@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/impl/model/graph"
+	lucierrors "go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 )
@@ -123,7 +124,11 @@ func (*Server) DeleteGroup(ctx context.Context, request *rpcpb.DeleteGroupReques
 		return nil, status.Error(codes.Aborted, err.Error())
 	case errors.Is(err, model.ErrReferencedEntity):
 		return nil, status.Error(codes.FailedPrecondition, err.Error())
+	case errors.Is(err, context.Canceled):
+		lucierrors.Log(ctx, err)
+		return nil, status.Error(codes.Canceled, err.Error())
 	default:
+		lucierrors.Log(ctx, err)
 		return nil, status.Errorf(codes.Internal, "failed to delete group %q: %s", name, err)
 	}
 }
