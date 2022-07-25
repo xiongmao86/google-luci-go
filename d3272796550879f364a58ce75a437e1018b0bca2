@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa65e31_1a1217b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-25T18:21:13Z",
+      "side": 1,
+      "message": "I like this better than what I originally did. I was, and still am, very new with templating stuff.",
+      "revId": "d3272796550879f364a58ce75a437e1018b0bca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a104b03d_ebb4a09b",
+        "filename": "cv/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-25T18:21:13Z",
+      "side": 1,
+      "message": "🫡",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "d3272796550879f364a58ce75a437e1018b0bca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc04c249_40820b1f",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-25T18:21:13Z",
+      "side": 1,
+      "message": "I am not sure about this deprecation notice. Are we supposed to use the tryjobs from the runState at some point?",
+      "revId": "d3272796550879f364a58ce75a437e1018b0bca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
