@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c38425_74e22e93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-25T19:56:14Z",
+      "side": 1,
+      "message": "me too. but you setup a great foundation so it wasn\u0027t hard for me to improve on top of it 😄",
+      "parentUuid": "5fa65e31_1a1217b6",
+      "revId": "d3272796550879f364a58ce75a437e1018b0bca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a104b03d_ebb4a09b",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed316c0c_14986d34",
+        "filename": "cv/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-25T19:56:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a104b03d_ebb4a09b",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "d3272796550879f364a58ce75a437e1018b0bca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc04c249_40820b1f",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-07-25T18:21:13Z",
       "side": 1,
       "message": "I am not sure about this deprecation notice. Are we supposed to use the tryjobs from the runState at some point?",
+      "revId": "d3272796550879f364a58ce75a437e1018b0bca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9fb77e_e460b9e7",
+        "filename": "cv/internal/userhtml/run_details.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-25T19:56:14Z",
+      "side": 1,
+      "message": "Right. run.Tryjobs.State stores the Tryjob info if Tryjob is handled by CV. run.Tryjobs.Tryjobs are all Tryjobs reported by CQDaemon and I\u0027m too lazy to backfill those Tryjobs to State. So to your question, once CQDaemon is gone, filed `run.Tryjobs.Tryjobs` will be deleted.",
+      "parentUuid": "dc04c249_40820b1f",
       "revId": "d3272796550879f364a58ce75a437e1018b0bca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
