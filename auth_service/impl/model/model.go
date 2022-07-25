@@ -1017,8 +1017,8 @@ func GetAuthDBSnapshotLatest(ctx context.Context) (*AuthDBSnapshotLatest, error)
 // Fetches a list of AuthDBShard entities and merges their payload.
 //
 // shardIDs:
-// 	a list of shard IDs as produced by shard_authdb.
-// 	comes in format "authdb_rev:sha256hash(blob)", e.g. 42:7F404D83A3F4405...
+//  	a list of shard IDs as produced by shard_authdb.
+//  	comes in format "authdb_rev:sha256hash(blob)", e.g. 42:7F404D83A3F4405...
 //
 // Returns datastore.ErrNoSuchEntity if an AuthDBShard is not present.
 // Returns an annotated error for other errors.
