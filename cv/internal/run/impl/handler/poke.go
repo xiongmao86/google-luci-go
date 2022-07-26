@@ -128,7 +128,7 @@ func (impl *Impl) Poke(ctx context.Context, rs *state.RunState) (*Result, error)
 				case latestAttempt.GetExternalId() == "":
 					// There's no point to update Tryjob if Tryjob hasn't been triggered
 					// yet.
-				default:
+				case latestAttempt.GetStatus() == tryjob.Status_TRIGGERED:
 					i := i
 					workCh <- func() error {
 						errs.Assign(i, impl.TN.ScheduleUpdate(ctx,
