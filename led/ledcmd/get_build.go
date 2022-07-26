@@ -63,6 +63,7 @@ func GetBuild(ctx context.Context, authClient *http.Client, opts GetBuildOpts) (
 	}
 
 	logging.Infof(ctx, "getting build definition: done")
+	fmt.Println(answer)
 
 	swarmingTaskID := answer.Infra.Swarming.TaskId
 	swarmingHostname := answer.Infra.Swarming.Hostname
