@@ -33,6 +33,24 @@
       "message": "In my defense, this guidance was added after I implemented the pulling batch processor. https://github.com/googleapis/google-cloud-go/commit/b43368882ec2496be4e3b11c87e34a16a9068b5a",
       "revId": "9f27f625ef68484341c53640caa6e97c23b30dea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2646585d_9ff4ab66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-26T18:43:12Z",
+      "side": 1,
+      "message": "I will never blame you for this. This type of mistake will inevitably happens. I think the lesson  here is that we should check the metric to ensure everything looks good after we land the feature even if the feature is not in active use. FWIW, I was still hoping to get pulling batch processor to work as I dislike CV needs to call datastore everytime it receives a message. Maybe we should just ack every message immediately after CV receives it and send it to the batch processor. If anything fails, batch processor can send it to some kind of dead letter queue to process it latter.",
+      "parentUuid": "9947a7d6_27dc33d9",
+      "revId": "9f27f625ef68484341c53640caa6e97c23b30dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
