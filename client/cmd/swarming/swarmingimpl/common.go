@@ -88,6 +88,7 @@ type swarmingService interface {
 	ListBots(ctx context.Context, dimensions []string, fields []googleapi.Field) ([]*swarming.SwarmingRpcsBotInfo, error)
 	DeleteBot(ctx context.Context, botID string) (*swarming.SwarmingRpcsDeletedResponse, error)
 	TerminateBot(ctx context.Context, botID string) (*swarming.SwarmingRpcsTerminateResponse, error)
+	ListBotTasks(ctx context.Context, botID string, state string, fields []googleapi.Field) (*swarming.SwarmingRpcsBotTasks, error)
 }
 
 type swarmingServiceImpl struct {
@@ -250,6 +251,21 @@ func (s *swarmingServiceImpl) TerminateBot(ctx context.Context, botID string) (r
 	return
 }
 
+func (s *swarmingServiceImpl) ListBotTasks(ctx context.Context, botID string, state string, fields []googleapi.Field) (res *swarming.SwarmingRpcsBotTasks, err error) {
+	err = retryGoogleRPC(ctx, "ListBotTasks", func() (ierr error) {
+		if len(fields) > 0 {
+			fields = append(fields, "cursor")
+		}
+
+		funcCall := s.service.Bot.Tasks(botID).Context(ctx).Fields(fields...)
+		if state != "" {
+			funcCall.State(state)
+		}
+		res, ierr = funcCall.Do()
+		return
+	})
+	return
+}
 type taskState int32
 
 const (
