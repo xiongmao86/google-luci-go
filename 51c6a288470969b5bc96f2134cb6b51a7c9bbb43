@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ab6499_9f98a1f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-26T05:05:32Z",
+      "side": 1,
+      "message": "I\u0027m not totally happy with this, but I think we need to keep -vpython-interpreter as an option for platforms we don\u0027t build python for. Also, all of the tests seem to rely on finding python on the system; I\u0027m not sure what a good way would be to unittest the new functionality.\n\nThere will be a second part for this in go/src/infra/tools/vpython once this is landed.",
+      "revId": "51c6a288470969b5bc96f2134cb6b51a7c9bbb43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
