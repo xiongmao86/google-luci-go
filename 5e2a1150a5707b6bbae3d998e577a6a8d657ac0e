@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32463e93_b3ffd8e4",
+        "filename": "server/quota/proto/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-26T20:36:33Z",
+      "side": 1,
+      "message": "Thanks for the response.\n\nI expect that ds entities would have other properties, like version, and I don\u0027t think I would use the policy name as the key.\n\nFor example, it\u0027s possible that the limits get updated while there exist ongoing CV runs with the previous limits. Using the policy name as the key would disable being able to maintain different versions of the policy in the datastore entities.\n\n64 chars are lengthy enough for the policies that I will create in CV, but I will consider increasing limit, as necessary.",
+      "parentUuid": "da92e744_b0322180",
+      "range": {
+        "startLine": 23,
+        "startChar": 40,
+        "endLine": 23,
+        "endChar": 42
+      },
+      "revId": "5e2a1150a5707b6bbae3d998e577a6a8d657ac0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1cf6257_37f741aa",
