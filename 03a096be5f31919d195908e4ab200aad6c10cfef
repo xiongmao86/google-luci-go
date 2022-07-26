@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c9486e_1cff34bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-26T00:13:10Z",
+      "side": 1,
+      "message": "PTAL\n\nHave tested the changes with test cases in https://paste.googleplex.com/4858988303745024\n\n",
+      "revId": "03a096be5f31919d195908e4ab200aad6c10cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
