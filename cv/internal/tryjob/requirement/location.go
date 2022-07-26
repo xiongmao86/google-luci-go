@@ -40,18 +40,14 @@ func locationFilterMatch(ctx context.Context, locationFilters []*cfgpb.Verifiers
 		return false, err
 	}
 
+	totalFiles := 0
 	for _, cl := range cls {
 		gerrit := cl.Detail.GetGerrit()
-		switch {
-		case gerrit == nil:
+		if gerrit == nil {
 			// Could result from error or if there is an non-Gerrit backend.
 			return false, errors.New("empty Gerrit detail")
-		case len(gerrit.GetFiles()) == 0:
-			// Gerrit treats CLs representing merged commits (i.e. CLs with with a
-			// git commit with multiple parents) as having no file diff. In this
-			// case, the builder is included. See crbug/1006534.
-			return true, nil
 		}
+		totalFiles += len(gerrit.GetFiles())
 		host := gerrit.GetHost()
 		project := gerrit.GetInfo().GetProject()
 
@@ -78,8 +74,19 @@ func locationFilterMatch(ctx context.Context, locationFilters []*cfgpb.Verifiers
 			}
 		}
 	}
+	if totalFiles == 0 {
+		// Gerrit treats CLs representing merged commits (i.e. CLs with with a
+		// git commit with multiple parents) as having no file diff. There may
+		// also be no file diff if there is no longer a diff after rebase.
+		//
+		// To avoid inadvertently landing such a CLs without triggering any
+		// builders, location filters are not used if NO CLs have any files
+		// changed. See crbug/1006534.
+		return true, nil
+	}
 
-	// After looping through all files in all CLs, all were considered excluded.
+	// After looping through all files in all CLs, all were considered
+	// excluded, so the builder should not be triggered.
 	return false, nil
 }
 
