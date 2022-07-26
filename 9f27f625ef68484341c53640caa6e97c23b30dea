@@ -16,6 +16,23 @@
       "message": "PTAL. I\u0027ve deployed the code to dev and I believe it should do the work. https://screenshot.googleplex.com/8iF7sBDnoXFCAgq",
       "revId": "9f27f625ef68484341c53640caa6e97c23b30dea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9947a7d6_27dc33d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-26T15:48:33Z",
+      "side": 1,
+      "message": "In my defense, this guidance was added after I implemented the pulling batch processor. https://github.com/googleapis/google-cloud-go/commit/b43368882ec2496be4e3b11c87e34a16a9068b5a",
+      "revId": "9f27f625ef68484341c53640caa6e97c23b30dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
