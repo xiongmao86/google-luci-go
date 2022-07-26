@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db124260_d0da3dc6",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-07-26T01:07:48Z",
+      "side": 1,
+      "message": "Done. Thank you, I appreciate the clarification.",
+      "parentUuid": "1a1fa3b8_72aab025",
+      "revId": "ca19628317beba9f7617cbc60b1776c392b5acac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e4edc9c_85b33aea",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-26T00:02:49Z",
       "side": 1,
       "message": "what\u0027s the rationale for setting this handler after constructing the form? could this function just be inlined on line 209 to remove some indirection?",
+      "revId": "ca19628317beba9f7617cbc60b1776c392b5acac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27644dc_42e2e81b",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-07-26T01:07:48Z",
+      "side": 1,
+      "message": "The rationale at the time was just following what I had done for the \u0027selection changed\u0027 listener and not realizing I could put it in at 209😅. Changed it to inline, I still set the \"onDeleteGroup\" function though. Is this okay or not preferred? I wasn\u0027t sure if it was better to just do an anonymous function or just a temporary function inside there.",
+      "parentUuid": "8e4edc9c_85b33aea",
       "revId": "ca19628317beba9f7617cbc60b1776c392b5acac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e63906_8859c8cf",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-07-26T01:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d89517e_eaa404ba",
+      "revId": "ca19628317beba9f7617cbc60b1776c392b5acac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd6cc7d7_9158074f",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-07-26T00:02:49Z",
       "side": 1,
       "message": "nit: missing semicolon",
+      "revId": "ca19628317beba9f7617cbc60b1776c392b5acac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1c9e94_d14d1089",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-07-26T01:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd6cc7d7_9158074f",
       "revId": "ca19628317beba9f7617cbc60b1776c392b5acac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
