@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967af51f_4b9e9597",
+        "filename": "lucicfg/cli/cmds/fmt/callordering.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-26T23:49:26Z",
+      "side": 1,
+      "message": "The functionality in this file isn\u0027t specific to callordering. Either this file should be renamed or the functions should just exist in fmt.go.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "042766a902bbbcf3f0ba7c0121e52408d52c9917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a0bd33_2c6500a8",
+        "filename": "lucicfg/cli/cmds/fmt/callordering.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-26T23:49:26Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to use ProtoReflect, it can just be:\nluci :\u003d \u0026LucicfgFmtConfig{}\nif err :\u003d protojson.Unmarshal(file, luci); err !\u003d nil {\n\nIf you don\u0027t need the error value later, it\u0027s idiomatic to just assign to it in the if statement.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 71
+      },
+      "revId": "042766a902bbbcf3f0ba7c0121e52408d52c9917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9121e43_d2ed2a00",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-26T23:49:26Z",
+      "side": 1,
+      "message": "This can just be called err",
+      "range": {
+        "startLine": 122,
+        "startChar": 12,
+        "endLine": 122,
+        "endChar": 35
+      },
+      "revId": "042766a902bbbcf3f0ba7c0121e52408d52c9917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488fe58c_5f1208ff",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-26T23:49:26Z",
+      "side": 1,
+      "message": "I recommend using *build.Rewriter, that way in error cases nil can be explicitly returned, which makes it clearer to the reader and also makes it so that a caller can\u0027t forget to check the error and just start using a rewriter when it\u0027s not intended to do so.",
+      "range": {
+        "startLine": 176,
+        "startChar": 89,
+        "endLine": 176,
+        "endChar": 97
+      },
+      "revId": "042766a902bbbcf3f0ba7c0121e52408d52c9917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25b7bf6_7fe956d5",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-26T23:49:26Z",
+      "side": 1,
+      "message": "Reading the directory and iterating over it is unnecessary and if there\u0027s many files in the directory could be very slow depending on what order the entries are returned in. Instead, you can just attempt to read the file and detect if the error indicates the file does not exist:\n\n```\ncontents, err :\u003d os.ReadFile(filepath.Join(path, configName))\nif err \u003d\u003d nil {\n  // Create rewriter from contents\n} else if !errors.Is(err, fs.ErrNotExist) {\n  return rewriter, err\n}\n\n// File doesn\u0027t exist, proceed to try the parent.\n```\n\nSince the logic in this function depends on whether the file exists or not, there won\u0027t need to be a separate getRewriterFromFile function.",
+      "range": {
+        "startLine": 183,
+        "startChar": 28,
+        "endLine": 183,
+        "endChar": 48
+      },
+      "revId": "042766a902bbbcf3f0ba7c0121e52408d52c9917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
