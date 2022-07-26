@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a5ad6a_50c5a8b9",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-26T01:39:51Z",
+      "side": 1,
+      "message": "add a TODO to handle this in a more general way",
+      "revId": "3444b797b3473d291cde9a6f76a99f4f927fe35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

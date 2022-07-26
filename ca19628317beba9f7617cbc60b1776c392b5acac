@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec876e86_af548794",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-26T01:39:51Z",
+      "side": 1,
+      "message": "You don\u0027t need either -- you can just call api.groupDelete directly there. Should make things a bit simpler.",
+      "parentUuid": "f27644dc_42e2e81b",
+      "revId": "ca19628317beba9f7617cbc60b1776c392b5acac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d89517e_eaa404ba",
         "filename": "auth_service/services/frontend/static/js/groups.js",
         "patchSetId": 18
