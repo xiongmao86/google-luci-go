@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "402c1be1_4eb51460",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-26T14:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98b9fd2d_81fa0fed",
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "202e03b3_ab747bf7",
@@ -176,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0aab32_6b5bf058",
+        "filename": "lucicfg/cli/cmds/fmt/LucicfgFmtConfig.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-26T14:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94c6fd9d_92d0d144",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bccf010e_b2f40cc7",
@@ -213,6 +255,30 @@
       "side": 1,
       "message": "Question - Does a nil rewriter mean an empty rewriter struct",
       "parentUuid": "bccf010e_b2f40cc7",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e12716_a8dcecf2",
+        "filename": "lucicfg/cli/cmds/fmt/callordering.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-26T14:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f82ef4e6_ec755215",
       "range": {
         "startLine": 32,
         "startChar": 0,
@@ -481,6 +547,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f517e713_a694b26a",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-26T14:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2abce374_60466acb",
+      "range": {
+        "startLine": 180,
+        "startChar": 5,
+        "endLine": 180,
+        "endChar": 23
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "176e6b54_cd24f746",
@@ -576,6 +666,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5cad624_c33322a4",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-26T14:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65cd9987_56d40d83",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 18
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cc01511_4a02f601",
@@ -589,6 +703,30 @@
       "writtenOn": "2022-07-20T19:03:03Z",
       "side": 1,
       "message": "It shouldn\u0027t be necessary to separately track directories without configs. If there is no config, it should use whatever rewriter the parent directory uses. If it doesn\u0027t find a config file, it should just use getRewriterForConfig(nil). This function would lend itself well to being recursive:\n\n```\nfunc getRewriterForDir(dir string, rewriterByDir map[string]Rewriter) Rewriter {\n  if rewriter, ok :\u003d rewriterByDir[dir]; ok {\n    return rewriter\n  }\n  \n  var rewriter Rewriter\n  // If .lucifgfmtrc exists in dir\n  if ... {\n    config \u003d ... // create config from file\n    rewriter \u003d ... // create rewriter from config\n  } else {\n    parent :\u003d filepath.Dir(dir)\n    if parent \u003d\u003d dir {\n      rewriter \u003d ... // create rewriter from nil config\n    } else {\n      rewriter \u003d getRewriterForDir(parent)\n    }\n  }\n  \n  rewriterByDir[dir] \u003d rewriter\n  return rewriter\n}\n```",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 52
+      },
+      "revId": "5d63bc2cab38a14cf6fd2df96a49317e750185c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c82313_aaaefaf6",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-26T14:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cc01511_4a02f601",
       "range": {
         "startLine": 194,
         "startChar": 0,
