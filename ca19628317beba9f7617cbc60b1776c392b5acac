@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1fa3b8_72aab025",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-26T00:02:49Z",
+      "side": 1,
+      "message": "In general, we should only log errors that are useful for developers to know about (in other words, errors that are caused by bugs). This doesn\u0027t meet that criteria, because it can happen any time the client cancels a request.\n\nBut as mentioned in the other comment, let\u0027s add this context error handling in another CL in a more principled way and add it to all the endpoints at once. Now that the page-refresh bug is fixed, you don\u0027t need this to implement Delete in the UI, right?",
+      "revId": "ca19628317beba9f7617cbc60b1776c392b5acac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e4edc9c_85b33aea",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-26T00:02:49Z",
+      "side": 1,
+      "message": "what\u0027s the rationale for setting this handler after constructing the form? could this function just be inlined on line 209 to remove some indirection?",
+      "revId": "ca19628317beba9f7617cbc60b1776c392b5acac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d89517e_eaa404ba",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-26T00:02:49Z",
+      "side": 1,
+      "message": "nit: successfully",
+      "revId": "ca19628317beba9f7617cbc60b1776c392b5acac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6cc7d7_9158074f",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-07-26T00:02:49Z",
+      "side": 1,
+      "message": "nit: missing semicolon",
+      "revId": "ca19628317beba9f7617cbc60b1776c392b5acac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
