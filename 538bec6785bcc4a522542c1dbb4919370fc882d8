@@ -46,6 +46,30 @@
       },
       "revId": "538bec6785bcc4a522542c1dbb4919370fc882d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeca167f_9360ba5a",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-26T18:44:07Z",
+      "side": 1,
+      "message": "I\u0027m landing this now to unblock my subsequent change. Let me know if anything doesn\u0027t lgtu and I can make a follow up CL",
+      "parentUuid": "95efa362_eab064bb",
+      "range": {
+        "startLine": 326,
+        "startChar": 20,
+        "endLine": 326,
+        "endChar": 22
+      },
+      "revId": "538bec6785bcc4a522542c1dbb4919370fc882d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
