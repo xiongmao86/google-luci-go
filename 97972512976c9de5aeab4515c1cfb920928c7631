@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7102be87_e443d1c6",
+        "filename": "milo/frontend/resultui/src/components/associated_bugs_tooltip.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-07-26T23:58:22Z",
+      "side": 1,
+      "message": "can this be moved to an abstract extending class that they all inherit?",
+      "revId": "97972512976c9de5aeab4515c1cfb920928c7631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
