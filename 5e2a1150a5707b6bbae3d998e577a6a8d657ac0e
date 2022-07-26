@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da92e744_b0322180",
+        "filename": "server/quota/proto/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2022-07-26T19:33:21Z",
+      "side": 1,
+      "message": "The SHA256 is only used after substituting in a value for ${user}. The quota library also needs to be able to look up policies in the config, where the policy name is used directly without computing a hash. These configs may be stored outside of redis (see implementations in server/quota/quotaconfig and subpackages). I think datastore keys can have at most 64 character IDs, so I restricted it here in case anyone intends to use datastore in the future and wants to use these names directly as datastore entity IDs (note that there\u0027s currently no datastore implementation in server/quota/quotaconfig).\n\nYou can change this limit, but 512 might exceed the limit for key length in server/caching.BlobCache. If so, you\u0027ll have to update server/quota/quotaconfig/configservice which internally uses these names directly as BlobCache keys.",
+      "parentUuid": "4ca76b7a_02a3226d",
+      "range": {
+        "startLine": 23,
+        "startChar": 40,
+        "endLine": 23,
+        "endChar": 42
+      },
+      "revId": "5e2a1150a5707b6bbae3d998e577a6a8d657ac0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1cf6257_37f741aa",
         "filename": "server/quota/proto/config.proto",
         "patchSetId": 3
