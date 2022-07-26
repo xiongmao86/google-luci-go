@@ -21,6 +21,9 @@
  * trying to map a file that is not at the project root).
  */
 
+import { configure } from 'mobx';
+configure({ enforceActions: 'never' });
+
 // require all modules ending in "_test" from the
 // src directory and all subdirectories
 const testsContext = require.context('./src', true, /_test$/);
