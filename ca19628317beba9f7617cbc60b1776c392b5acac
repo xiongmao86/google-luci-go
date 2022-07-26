@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9118783e_08066d12",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-07-26T18:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec876e86_af548794",
+      "revId": "ca19628317beba9f7617cbc60b1776c392b5acac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d89517e_eaa404ba",
