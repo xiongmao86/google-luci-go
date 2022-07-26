@@ -22,7 +22,7 @@ import foldGutterStyle from 'codemirror/addon/fold/foldgutter.css';
 import codemirrorStyle from 'codemirror/lib/codemirror.css';
 import { css, customElement, LitElement } from 'lit-element';
 import { html } from 'lit-html';
-import { observable } from 'mobx';
+import { makeObservable, observable } from 'mobx';
 
 /**
  * A lit-element wrapper of codemirror
@@ -32,6 +32,11 @@ export class CodeMirrorEditorElement extends LitElement {
   @observable.ref value!: string;
   @observable.ref options: CodeMirror.EditorConfiguration | undefined;
   onInit = (_editor: CodeMirror.Editor) => {};
+
+  constructor() {
+    super();
+    makeObservable(this);
+  }
 
   protected firstUpdated() {
     const editor = CodeMirror.fromTextArea(
