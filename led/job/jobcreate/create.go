@@ -61,11 +61,7 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 		return nil, errors.New("swarming tasks without task slices are not supported")
 	}
 
-	ret = &job.Definition{
-		CasUserPayload: &swarmingpb.CASReference{
-			Digest: &swarmingpb.Digest{},
-		},
-	}
+	ret = &job.Definition{}
 	name = "led: " + name
 
 	switch detectMode(r) {
@@ -158,15 +154,15 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 	}
 
 	// ensure isolate/rbe-cas source consistency
-	for i, slice := range r.TaskSlices {
-		if cir := slice.Properties.CasInputRoot; cir != nil {
-			if err := populateCasPayload(ret.CasUserPayload, cir); err != nil {
-				return nil, errors.Annotate(err, "task slice %d", i).Err()
+	if ret.GetSwarming() != nil {
+		ret.GetSwarming().CasUserPayload = &swarmingpb.CASReference{Digest: &swarmingpb.Digest{}}
+		for i, slice := range r.TaskSlices {
+			if cir := slice.Properties.CasInputRoot; cir != nil {
+				if err := populateCasPayload(ret.GetSwarming().CasUserPayload, cir); err != nil {
+					return nil, errors.Annotate(err, "task slice %d", i).Err()
+				}
 			}
 		}
-	}
-	if ret.GetSwarming() != nil {
-		ret.GetSwarming().CasUserPayload = ret.CasUserPayload
 	}
 
 	return ret, err
