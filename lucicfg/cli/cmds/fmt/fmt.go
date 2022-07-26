@@ -21,6 +21,7 @@ import (
 	"fmt"
 	"io/ioutil"
 	"os"
+	"path/filepath"
 	"sync"
 
 	"github.com/bazelbuild/buildtools/build"
@@ -32,6 +33,8 @@ import (
 	"go.chromium.org/luci/lucicfg/buildifier"
 	"go.chromium.org/luci/lucicfg/cli/base"
 )
+
+const configName = ".lucicfgfmtrc"
 
 // Cmd is 'fmt' subcommand.
 func Cmd(params base.Parameters) *subcommands.Command {
@@ -112,8 +115,20 @@ func (fr *fmtRun) run(ctx context.Context, inputs []string) (*fmtResult, error) 
 		l.Unlock()
 	}
 
+	var folderToConfigMap = make(map[string]build.Rewriter)
+	// The visit method will track down all the wanted files within the directory
 	errs := buildifier.Visit(base.PathLoader, files, func(path string, body []byte, f *build.File) errors.MultiError {
-		formatted := build.Format(f)
+		// Code to find the cfg file. If found, use it, else dont pass it through to build.format
+		rewriter, getRewriterFromDirError := getRewriterFromDir(filepath.Dir(f.Path), folderToConfigMap)
+
+		if getRewriterFromDirError != nil {
+			return errors.NewMultiError(getRewriterFromDirError)
+		}
+
+		var formatted []byte
+
+		formatted = build.FormatWithRewriter(&rewriter, f)
+
 		if bytes.Equal(body, formatted) {
 			outcome(path, outcomeGood, nil)
 			return nil
@@ -156,4 +171,38 @@ func (fr *fmtRun) run(ctx context.Context, inputs []string) (*fmtResult, error) 
 		return &res, errs
 	}
 	return &res, nil
+}
+
+func getRewriterFromDir(path string, folderToConfigMap map[string]build.Rewriter) (build.Rewriter, error) {
+	if rewriter, ok := folderToConfigMap[path]; ok {
+		return rewriter, nil
+	}
+
+	var rewriter build.Rewriter
+
+	filesWithinDirectory, _ := ioutil.ReadDir(path)
+
+	for _, fileName := range filesWithinDirectory {
+		if fileName.Name() == configName {
+			rewriter, rewriterFromFileError := getRewriterFromFile(path + "/" + fileName.Name())
+			if rewriterFromFileError != nil {
+				return rewriter, rewriterFromFileError
+			}
+			folderToConfigMap[path] = rewriter
+			return rewriter, nil
+		}
+	}
+
+	var parent = filepath.Dir(path)
+	if parent != path {
+		rewriter, rewriterFromFileError := getRewriterFromDir(parent, folderToConfigMap)
+		if rewriterFromFileError != nil {
+			return rewriter, rewriterFromFileError
+		}
+		folderToConfigMap[path] = rewriter
+		return rewriter, nil
+	}
+
+	folderToConfigMap[path] = rewriter
+	return rewriter, nil
 }
