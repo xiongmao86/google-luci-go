@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "fad0dfd630bbe8810d32e7f62835b34c1fb6b901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e7eb32_01616749",
+        "filename": "cv/internal/run/impl/handler/poke.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-27T20:04:08Z",
+      "side": 1,
+      "message": "I would dedent this comment as it now applies to the case below.\nmaybe:\n`// Only update Tryjob if it has been triggered and not ended.`\nOr something to that effect.a",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 130,
+        "endChar": 12
+      },
+      "revId": "fad0dfd630bbe8810d32e7f62835b34c1fb6b901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
