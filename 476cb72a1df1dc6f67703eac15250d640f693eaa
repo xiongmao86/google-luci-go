@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4e783c_40da69b1",
+        "filename": "cv/internal/tryjob/execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-27T19:15:06Z",
+      "side": 1,
+      "message": "Could you explain \"logically oldest\"?",
+      "range": {
+        "startLine": 122,
+        "startChar": 16,
+        "endLine": 122,
+        "endChar": 43
+      },
+      "revId": "476cb72a1df1dc6f67703eac15250d640f693eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d7f43c_4ac2cd87",
+        "filename": "cv/internal/tryjob/execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-27T19:15:06Z",
+      "side": 1,
+      "message": "Do you mean that the older log entries are being deleted between the fetching of the keys in the query above and the current Get() ?\n\nIf so, feel free to resolve this. Otherwise please clarify.",
+      "range": {
+        "startLine": 144,
+        "startChar": 30,
+        "endLine": 144,
+        "endChar": 68
+      },
+      "revId": "476cb72a1df1dc6f67703eac15250d640f693eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
