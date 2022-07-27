@@ -117,6 +117,30 @@
       },
       "revId": "9e11fde22ead98786f445c422d1930cc4c51cb4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b8a564_9998a7d8",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-27T21:27:07Z",
+      "side": 1,
+      "message": "yep, that\u0027s exactly what I mean.",
+      "parentUuid": "43f15092_34980a29",
+      "range": {
+        "startLine": 634,
+        "startChar": 3,
+        "endLine": 634,
+        "endChar": 11
+      },
+      "revId": "9e11fde22ead98786f445c422d1930cc4c51cb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
