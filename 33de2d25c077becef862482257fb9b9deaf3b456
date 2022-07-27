@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f85483_94f17a69",
+        "filename": "milo/frontend/resultui/src/components/StoreProvider.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-07-27T04:30:56Z",
+      "side": 1,
+      "message": "Not at the moment. But I plan to move towards a single store (tree) solution gradually.\nCurrently, we need to manually sync updates between different stores (most notably between the InvocationState and BuildState).\nThe manually sync process is fragile and hard to trace.\nInitially, we will just \"mount\" other stores needed by the React portion to the root store. They will still use the existing implementation (with all the synchronization code), but managed by a common root store.\nOvertime, I\u0027d love to get rid of the manual sync code.",
+      "parentUuid": "b09e2449_a0a68fe4",
+      "revId": "33de2d25c077becef862482257fb9b9deaf3b456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff47aef5_0e9824aa",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-27T02:10:58Z",
       "side": 1,
       "message": "I\u0027m confused, why are we integrating with MobX here.  Are you expecting interaction between the React page and the other MobX state in Milo?",
+      "revId": "33de2d25c077becef862482257fb9b9deaf3b456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb1d4e0_dadd3e4f",
+        "filename": "milo/frontend/resultui/src/pages/search_page/index.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-07-27T04:30:56Z",
+      "side": 1,
+      "message": "At the very least, the authentication/request caching are in the AppState.\nSo we will need some mobx support in react.\nAlso, once we added the test search to the page, we will reuse a lot of existing components, which rely on redux states.",
+      "parentUuid": "ff47aef5_0e9824aa",
       "revId": "33de2d25c077becef862482257fb9b9deaf3b456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
