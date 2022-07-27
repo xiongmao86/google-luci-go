@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960de796_e089046c",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-27T01:12:33Z",
+      "side": 1,
+      "message": "nit: I think the one of relationship is clearer if you change the code to to\n\n```\nswitch l.GetLimit().(type) {\n  case *cfgpb.QuotaPolicy_Limit_Unlimited:\n  case *cfgpb.QuotaPolicy_Limit_Value:\n    if val :\u003d l.GetValue(); val \u003c 1 {\n      return errors.Reason(\"invalid limit value %d; must be \u003e 0\", val).Err()\n    }\n  default:\n    return errors.Reason(\"unknown limit type %T\", l.GetLimit())\n}\n```",
+      "revId": "91b27b1c729c69870962dded4dc9fdc139c3eecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899067ad_ee739dff",
+        "filename": "cv/internal/configs/validation/project_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-27T01:12:33Z",
+      "side": 1,
+      "message": "Is this providing any value? I think `3, true` same as `0, true` since you can\u0027t specify both?",
+      "range": {
+        "startLine": 646,
+        "startChar": 26,
+        "endLine": 646,
+        "endChar": 33
+      },
+      "revId": "91b27b1c729c69870962dded4dc9fdc139c3eecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
