@@ -18,6 +18,7 @@ package module
 
 import (
 	"context"
+	"net"
 
 	"google.golang.org/grpc"
 
@@ -80,6 +81,11 @@ type HostOptions struct {
 type Host interface {
 	// ServiceRegistrar is a registrar that can be used to register gRPC services.
 	ServiceRegistrar() grpc.ServiceRegistrar
+
+	// HTTPAddr is the address the main HTTP port is bound to.
+	//
+	// May be nil if the server doesn't expose the main port.
+	HTTPAddr() net.Addr
 
 	// Routes returns a router that servers HTTP requests hitting the main port.
 	//
