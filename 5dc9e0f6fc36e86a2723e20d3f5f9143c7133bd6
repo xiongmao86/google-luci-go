@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4ec6e6_59e388c7",
+        "filename": "lucicfg/doc/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3434,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-27T17:29:22Z",
+      "side": 1,
+      "message": "Thanks for catching this! This README.md was actually auto generated from starlark file, and here is the starlark file with the typo.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/starlark/stdlib/internal/luci/lib/cq.star;l\u003d278\n\n$ vi lucicfg/starlark/.../lib/cq.star  # fix fix\n$ go generate ./...\n$ git commit; git cl ....\n\nI am happy to fix and send you a CL for review, or you can include the change in this CL. LMK.",
+      "range": {
+        "startLine": 3434,
+        "startChar": 57,
+        "endLine": 3434,
+        "endChar": 63
+      },
+      "revId": "5dc9e0f6fc36e86a2723e20d3f5f9143c7133bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
