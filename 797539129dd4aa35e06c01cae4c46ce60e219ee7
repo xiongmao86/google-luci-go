@@ -16,6 +16,23 @@
       "message": "The resulting config change looks like this: https://chromium-review.googlesource.com/c/infra/infra/+/3790035",
       "revId": "797539129dd4aa35e06c01cae4c46ce60e219ee7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f43275_c82f743f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-27T23:20:23Z",
+      "side": 1,
+      "message": "move comment too",
+      "revId": "797539129dd4aa35e06c01cae4c46ce60e219ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
