@@ -22,6 +22,30 @@
       },
       "revId": "429f206c5965139fb99fc019d5e67ce443a82c74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efee9a5b_d9131129",
+        "filename": "client/cmd/cas/casimpl/archive.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-07-27T12:25:55Z",
+      "side": 0,
+      "message": "Done. I\u0027ve made note in the message that --dump-stats-json is deprecated.",
+      "parentUuid": "f2160d29_cb3efdce",
+      "range": {
+        "startLine": 58,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "revId": "429f206c5965139fb99fc019d5e67ce443a82c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

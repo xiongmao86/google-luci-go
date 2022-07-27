@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c8a086_8b5d9a96",
+        "filename": "client/cmd/cas/casimpl/download.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-07-27T12:25:55Z",
+      "side": 1,
+      "message": "Yes, it should be RPCError. However I would like permissions to be its own error code and be surfaced to Swarming as a CLIENT_ERROR like an invalid CAS. I don\u0027t think it makes since to retry if the task running on the bot doesn\u0027t have the correct permissions to download from CAS?",
+      "parentUuid": "5706464c_d24d0da4",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 3
+      },
+      "revId": "f03e40cb125276e9719179753f72178228de56dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "151201f5_b5988631",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc9664fd_70fb08b4",
+        "filename": "client/cmd/cas/casimpl/output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-07-27T12:25:55Z",
+      "side": 1,
+      "message": "I\u0027ve added comments and sorted the error codes.\n\nSome of the error codes were chosen to be intentionally vague as I don\u0027t want to fall into the trap of categorising every possible error when I only really care about disambiguating the missing CAS inputs. Additionally, there are some errors which don\u0027t map to RPC status codes (e.g. io_error), so I\u0027m not sure how we\u0027d deal with them.",
+      "parentUuid": "151201f5_b5988631",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "f03e40cb125276e9719179753f72178228de56dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74a68d09_fe23d42a",
         "filename": "client/cmd/cas/casimpl/output.go",
         "patchSetId": 4
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-22T22:22:06Z",
       "side": 1,
       "message": "nit: why use different words? it will just invite confusion. Please either rename the enum to BadArguments or the string to \"arguments_invalid\". Same for DigestInvalid.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 36
+      },
+      "revId": "f03e40cb125276e9719179753f72178228de56dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a11f47_5ec20281",
+        "filename": "client/cmd/cas/casimpl/output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-07-27T12:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74a68d09_fe23d42a",
       "range": {
         "startLine": 46,
         "startChar": 2,
