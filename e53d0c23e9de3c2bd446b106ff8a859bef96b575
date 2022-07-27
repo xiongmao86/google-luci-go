@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b432f5_be42ff48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-27T23:51:27Z",
+      "side": 1,
+      "message": "My general question is that instead of group reasons by trigger, why not group reasons by error? I mean PurgeReason can have singular error and repeated triggers that the error applies to. I think a typical use case would be a CL has only one reason applies to one triggers (e.g. requesting full_run when `commit:false` footer is present)  or all triggers (e.g. CL is watched by multiple config group). It might be easier for the purger to processing the purging requests for purging all triggers because we will end up posting one messages for all triggers instead of posting one message for each purged trigger if we go with group by trigger way.",
+      "revId": "e53d0c23e9de3c2bd446b106ff8a859bef96b575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
