@@ -22,6 +22,30 @@
       },
       "revId": "5dc9e0f6fc36e86a2723e20d3f5f9143c7133bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb5502b_c798f511",
+        "filename": "lucicfg/doc/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3434,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2022-07-27T17:39:10Z",
+      "side": 1,
+      "message": "I only checked out luci-go to fix this (and apparently missed the other \"unqiue\" when grepping). I don\u0027t have an environment setup for running go for Chromium infra stuff, so it\u0027s probably easiest if you do it. (I\u0027ve learned enough about gclient to do this in the past, but that was probably 18 months ago...)\n\nHappy to review a CL from you on this.",
+      "parentUuid": "ee4ec6e6_59e388c7",
+      "range": {
+        "startLine": 3434,
+        "startChar": 57,
+        "endLine": 3434,
+        "endChar": 63
+      },
+      "revId": "5dc9e0f6fc36e86a2723e20d3f5f9143c7133bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
