@@ -12,118 +12,167 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package bblistener listens to build updates notification from Buildbucket
-// Pubsub.
 package bblistener
 
 import (
 	"context"
 	"encoding/json"
-	"sync"
+	"fmt"
+	"sync/atomic"
+	"time"
 
 	"cloud.google.com/go/pubsub"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/durationpb"
 
-	v1pb "go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
+	bbv1pb "go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/cv/internal/common"
-	pubsubutils "go.chromium.org/luci/cv/internal/common/pubsub"
 	"go.chromium.org/luci/cv/internal/tryjob"
 )
 
-// SubscriptionID is the default subscription ID for listening to Buildbucket
-// build updates.
-const SubscriptionID = "buildbucket-builds"
+const (
+	// NumConcurrentListeners defines the number of Buildbucket Pubsub listeners
+	// that runs concurrently.
+	//
+	// Increase this value if the notification processing speed can't keep up
+	// with the incoming speed.
+	NumConcurrentListeners = 5
+	// SubscriptionID is the default subscription ID for listening to Buildbucket
+	// build updates.
+	SubscriptionID = "buildbucket-builds"
+	// ListenDuration is how long each listener will running for.
+	//
+	// This should be in sync with the interval of the cron job that kicks the
+	// listener to ensure continuous processing of Buildbucket pubsub events
+	ListenDuration = 5 * time.Minute
+)
 
 // This interface encapsulate the communication with tryjob component.
 type tryjobNotifier interface {
 	ScheduleUpdate(context.Context, common.TryjobID, tryjob.ExternalID) error
 }
 
-// New creates a pulling batch processor that pulls Buildbucket build
-// notifications from the PubSub subscription specified by projectID and subID,
-// and when they concern a Tryjob corresponding to one of our Runs, schedules
-// tasks to notify the appropriate Run Manager.
-func New(tjNotifier tryjobNotifier, projectID, subID string) (*pubsubutils.PullingBatchProcessor, error) {
-	listener := &pubsubutils.PullingBatchProcessor{
-		ProcessBatch: func(ctx context.Context, msgs []*pubsub.Message) error {
-			return processNotificationsBatch(ctx, tjNotifier, notsFromMsgs(msgs))
+// Register register tasks for listener and returns a function to kick off
+// `NumConcurrentListeners` listeners.
+func Register(tqd *tq.Dispatcher, projectID string, tjNotifier tryjobNotifier) func(context.Context) error {
+	_ = tqd.RegisterTaskClass(tq.TaskClass{
+		ID:           "listen-bb-pubsub",
+		Prototype:    &ListenBBPubsubTask{},
+		Queue:        "listen-bb-pubsub",
+		Kind:         tq.NonTransactional,
+		Quiet:        true,
+		QuietOnError: true,
+		Handler: func(ctx context.Context, payload proto.Message) error {
+			client, err := pubsub.NewClient(ctx, projectID)
+			if err != nil {
+				return err
+			}
+			defer func() {
+				if err := client.Close(); err != nil {
+					logging.Errorf(ctx, "failed to close PubSub client: %s", err)
+				}
+			}()
+			l := &listener{
+				pubsubClient: client,
+				tjNotifier:   tjNotifier,
+			}
+			defer l.reportStats(ctx)
+			duration := payload.(*ListenBBPubsubTask).GetDuration().AsDuration()
+			if duration == 0 {
+				duration = ListenDuration
+			}
+			cctx, cancel := clock.WithTimeout(ctx, duration)
+			defer cancel()
+			if err := l.start(cctx); err != nil {
+				// Never retry the tasks because the listener will be started
+				// periodically by the Cron.
+				return common.TQIfy{NeverRetry: true}.Error(ctx, err)
+			}
+			return nil
 		},
-		ProjectID: projectID,
-		SubID:     subID,
+	})
+	return func(ctx context.Context) error {
+		return parallel.FanOutIn(func(workCh chan<- func() error) {
+			for i := 0; i < NumConcurrentListeners; i++ {
+				i := i
+				workCh <- func() error {
+					return tqd.AddTask(ctx, &tq.Task{
+						Title: fmt.Sprintf("listener-%d", i),
+						Payload: &ListenBBPubsubTask{
+							Duration: durationpb.New(ListenDuration),
+						},
+					})
+				}
+			}
+		})
 	}
-	if err := listener.Validate(); err != nil {
-		return nil, err
-	}
-	return listener, nil
 }
 
-func processNotificationsBatch(ctx context.Context, tjNotifier tryjobNotifier, msgs []notification) error {
-	var lastPermErr error
+type listener struct {
+	pubsubClient *pubsub.Client
+	tjNotifier   tryjobNotifier
 
-	eids := make([]tryjob.ExternalID, 0, len(msgs))
-	remainingMessages := make([]notification, 0, len(msgs))
-	for i := range msgs {
-		eid, err := getBuildIDFromPubsubMessage(ctx, msgs[i].GetData())
-		if err == nil {
-			eids = append(eids, eid)
-			remainingMessages = append(remainingMessages, msgs[i])
-			continue
+	stats       listenerStats
+	processedCh chan string // for testing only
+}
+
+type listenerStats struct {
+	totalProcessedCount, transientErrCount, permanentErrCount int64
+}
+
+func (l *listener) start(ctx context.Context) error {
+	subscription := l.pubsubClient.Subscription(SubscriptionID)
+	return subscription.Receive(ctx, func(ctx context.Context, msg *pubsub.Message) {
+		switch err := l.processMsg(ctx, msg); {
+		case err == nil:
+			msg.Ack()
+		case transient.Tag.In(err):
+			logging.Warningf(ctx, "encounter transient error when processing buildbucket pubsub message %q; Reason: %s", string(msg.Data), err)
+			msg.Nack()
+			atomic.AddInt64(&l.stats.totalProcessedCount, 1)
+		default:
+			logging.Errorf(ctx, "encounter non-transient error when processing  buildbucket pubsub message: %q; Reason: %s", string(msg.Data), err)
+			// Dismiss non-transient failure.
+			msg.Ack()
+			atomic.AddInt64(&l.stats.permanentErrCount, 1)
 		}
-		common.LogError(ctx, err)
-		lastPermErr = err
-		// Dismiss unparseable messages.
-		msgs[i].Ack()
-	}
+		atomic.AddInt64(&l.stats.transientErrCount, 1)
+		if l.processedCh != nil {
+			l.processedCh <- msg.ID
+		}
+	})
+}
 
-	ids, err := tryjob.Resolve(ctx, eids...)
+func (l *listener) processMsg(ctx context.Context, msg *pubsub.Message) error {
+	eid, err := parseExternalID(ctx, msg.Data)
 	if err != nil {
 		return err
 	}
-
-	var lastPermErrMutex sync.Mutex
-	poolErr := parallel.WorkPool(min(8, len(ids)), func(work chan<- func() error) {
-		for i := range ids {
-			i := i
-			if ids[i] == 0 {
-				// Dismiss irrelevant notifications.
-				remainingMessages[i].Ack()
-				continue
-			}
-			work <- func() error {
-				switch err := tjNotifier.ScheduleUpdate(ctx, ids[i], eids[i]); {
-				case err == nil:
-					remainingMessages[i].Ack()
-				case transient.Tag.In(err):
-					logging.Warningf(ctx, "transient error in scheduling update to %q: %s", eids[i], err)
-					remainingMessages[i].Nack()
-				default:
-					common.LogError(ctx, err)
-					lastPermErrMutex.Lock()
-					defer lastPermErrMutex.Unlock()
-					lastPermErr = err
-					// Dismiss notifications that cause permanent errors.
-					remainingMessages[i].Ack()
-				}
-				return nil
-			}
-		}
-	})
-	if poolErr != nil {
-		panic(poolErr)
+	switch ids, err := tryjob.Resolve(ctx, eid); {
+	case err != nil:
+		return err
+	case len(ids) != 1:
+		panic(fmt.Errorf("impossible; requested to resolve 1 external ID %s, got %d", eid, len(ids)))
+	case ids[0] != 0:
+		// Build that is tracked by LUCI CV.
+		return l.tjNotifier.ScheduleUpdate(ctx, ids[0], eid)
 	}
-	return lastPermErr
+	return nil
 }
 
 type buildMessage struct {
-	Build    *v1pb.LegacyApiCommonBuildMessage `json:"build"`
-	Hostname string                            `json:"hostname"`
+	Build    *bbv1pb.LegacyApiCommonBuildMessage `json:"build"`
+	Hostname string                              `json:"hostname"`
 }
 
-func getBuildIDFromPubsubMessage(ctx context.Context, data []byte) (tryjob.ExternalID, error) {
+func parseExternalID(ctx context.Context, data []byte) (tryjob.ExternalID, error) {
 	build := &buildMessage{}
 	if err := json.Unmarshal(data, build); err != nil {
 		return "", errors.Annotate(err, "while unmarshalling build notification").Err()
@@ -135,31 +184,11 @@ func getBuildIDFromPubsubMessage(ctx context.Context, data []byte) (tryjob.Exter
 	return tryjob.BuildbucketID(build.Hostname, build.Build.Id)
 }
 
-func min(i, j int) int {
-	if i < j {
-		return i
-	}
-	return j
-}
-
-type notification interface {
-	Ack()
-	Nack()
-	GetData() []byte
-}
-
-type psNotification struct {
-	*pubsub.Message
-}
-
-func (psn *psNotification) GetData() []byte {
-	return psn.Data
-}
-
-func notsFromMsgs(msgs []*pubsub.Message) []notification {
-	ret := make([]notification, 0, len(msgs))
-	for _, msg := range msgs {
-		ret = append(ret, &psNotification{msg})
-	}
-	return ret
+func (l *listener) reportStats(ctx context.Context) {
+	logging.Infof(ctx, "processed %d buildbucket pubsub messages in total. %d of them have transient failure. %d of them have non-transient failure",
+		l.stats.totalProcessedCount,
+		l.stats.transientErrCount,
+		l.stats.permanentErrCount)
+	// TODO(yiwzhang): send tsmon metrics. Especially for non-transient count to
+	// to alert on.
 }
