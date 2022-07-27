@@ -21,6 +21,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/golang/protobuf/proto"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	"go.chromium.org/luci/buildbucket/cmd/bbagent/bbinput"
@@ -76,6 +77,7 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 		switch {
 		case len(cmd) == 2:
 			bb.BbagentArgs, err = bbinput.Parse(cmd[len(cmd)-1])
+			updateBuildFromBbagentArgs(bb)
 		case bld != nil:
 			bb.BbagentArgs = bbagentArgsFromBuild(bld)
 		default:
@@ -135,7 +137,7 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 			// convert to new mode
 			payload, arg := path.Split(exePath)
 			bb.BbagentArgs.ExecutablePath = ""
-			bb.BbagentArgs.PayloadPath = strings.TrimSuffix(payload, "/")
+			updatePayloadPath(bb, strings.TrimSuffix(payload, "/"))
 			bb.BbagentArgs.Build.Exe.Cmd = []string{arg}
 		}
 
@@ -164,6 +166,10 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 			}
 		}
 	}
+	if casUserPayload.Digest.GetHash() == "" {
+		return ret, err
+	}
+
 	if ret.GetSwarming() != nil {
 		ret.GetSwarming().CasUserPayload = casUserPayload
 	}
@@ -172,29 +178,28 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 		// we need to fill in the data to ret.GetBuildbucket() for its builds.
 		// TODO(crbug.com/1345722): remove this after we migrate away from
 		// swarmingbucket.get_task_def.
-		agent := ret.GetBuildbucket().BbagentArgs.Build.Infra.Buildbucket.GetAgent()
-		if agent == nil {
-			agent = &bbpb.BuildInfra_Buildbucket_Agent{
-				Input: &bbpb.BuildInfra_Buildbucket_Agent_Input{
-					Data: map[string]*bbpb.InputDataRef{},
-				},
-				Purposes: map[string]bbpb.BuildInfra_Buildbucket_Agent_Purpose{},
-			}
-			ret.GetBuildbucket().BbagentArgs.Build.Infra.Buildbucket.Agent = agent
-		}
 		payloadPath := ret.GetBuildbucket().BbagentArgs.PayloadPath
-		agent.Purposes[payloadPath] = bbpb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD
-		agent.Input.Data[payloadPath] = &bbpb.InputDataRef{
-			DataType: &bbpb.InputDataRef_Cas{
-				Cas: &bbpb.InputDataRef_CAS{
-					CasInstance: casUserPayload.GetCasInstance(),
-					Digest: &bbpb.InputDataRef_CAS_Digest{
-						Hash:      casUserPayload.GetDigest().GetHash(),
-						SizeBytes: casUserPayload.GetDigest().GetSizeBytes(),
+		updates := &bbpb.BuildInfra_Buildbucket_Agent{
+			Input: &bbpb.BuildInfra_Buildbucket_Agent_Input{
+				Data: map[string]*bbpb.InputDataRef{
+					payloadPath: {
+						DataType: &bbpb.InputDataRef_Cas{
+							Cas: &bbpb.InputDataRef_CAS{
+								CasInstance: casUserPayload.GetCasInstance(),
+								Digest: &bbpb.InputDataRef_CAS_Digest{
+									Hash:      casUserPayload.GetDigest().GetHash(),
+									SizeBytes: casUserPayload.GetDigest().GetSizeBytes(),
+								},
+							},
+						},
 					},
 				},
 			},
+			Purposes: map[string]bbpb.BuildInfra_Buildbucket_Agent_Purpose{
+				payloadPath: bbpb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+			},
 		}
+		updateBuildbucketAgent(ret.GetBuildbucket(), updates)
 	}
 
 	return ret, err
@@ -282,4 +287,47 @@ func bbagentArgsFromBuild(bld *bbpb.Build) *bbpb.BBAgentArgs {
 		KnownPublicGerritHosts: bld.Infra.Buildbucket.KnownPublicGerritHosts,
 		Build:                  bld,
 	}
+}
+
+func updateBuildbucketAgent(bb *job.Buildbucket, updates *bbpb.BuildInfra_Buildbucket_Agent) {
+	if bb.BbagentArgs.Build.Infra.Buildbucket.GetAgent() == nil {
+		bb.BbagentArgs.Build.Infra.Buildbucket.Agent = &bbpb.BuildInfra_Buildbucket_Agent{}
+	}
+	proto.Merge(bb.BbagentArgs.Build.Infra.Buildbucket.Agent, updates)
+}
+
+func updateBuildbucketAgentPayloadPath(bb *job.Buildbucket, newPath string) {
+	for p, purpose := range bb.BbagentArgs.Build.Infra.Buildbucket.GetAgent().GetPurposes() {
+		if purpose == bbpb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD {
+			delete(bb.BbagentArgs.Build.Infra.Buildbucket.Agent.Purposes, p)
+		}
+	}
+	updateBuildbucketAgent(bb, &bbpb.BuildInfra_Buildbucket_Agent{
+		Purposes: map[string]bbpb.BuildInfra_Buildbucket_Agent_Purpose{
+			newPath: bbpb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+		},
+	})
+}
+
+func updateBuildFromBbagentArgs(bb *job.Buildbucket) {
+	bb.EnsureBasics()
+
+	bb.BbagentArgs.Build.Infra.Bbagent = &bbpb.BuildInfra_BBAgent{
+		PayloadPath: bb.BbagentArgs.PayloadPath,
+		CacheDir:    bb.BbagentArgs.CacheDir,
+	}
+
+	bb.BbagentArgs.Build.Infra.Buildbucket.KnownPublicGerritHosts = bb.BbagentArgs.KnownPublicGerritHosts
+
+	updateBuildbucketAgentPayloadPath(bb, bb.BbagentArgs.PayloadPath)
+}
+
+func updatePayloadPath(bb *job.Buildbucket, newPath string) {
+	bb.BbagentArgs.PayloadPath = newPath
+	if bb.BbagentArgs.Build.Infra.GetBbagent() == nil {
+		bb.BbagentArgs.Build.Infra.Bbagent = &bbpb.BuildInfra_BBAgent{}
+	}
+	bb.BbagentArgs.Build.Infra.Bbagent.PayloadPath = newPath
+
+	updateBuildbucketAgentPayloadPath(bb, newPath)
 }
