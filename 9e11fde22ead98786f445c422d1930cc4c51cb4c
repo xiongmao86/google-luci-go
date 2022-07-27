@@ -45,6 +45,30 @@
       },
       "revId": "9e11fde22ead98786f445c422d1930cc4c51cb4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd699592_b506bae7",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-27T21:17:01Z",
+      "side": 1,
+      "message": "I found that this validation logic seems to give out as many errors as possible. For example, given the following 3 QuotaPolicies in `user_quotas,\n- user_quotas #1: nil\n- user_quotas #2: QuotaPolicy(name\u003d\"i n valid \", principals\u003d[..])\n- user_quotas #3: QuotaPolicy(name\u003d\"policy\", principals\u003d[])\n\nIt should return an error for each of the user_quota #1, #2, and #3?\ne.g., the outputs would be like\n\n(... / user_quotas #1): cannot be nil\n(... / user_quotas #2 / name): invalid\n(... / user_quotas #3 / principals): missing\n\nOR\n\n(... / user_quotas #1): cannot be nil (and 2 other errors)",
+      "parentUuid": "80f7bf38_b36406da",
+      "range": {
+        "startLine": 634,
+        "startChar": 3,
+        "endLine": 634,
+        "endChar": 11
+      },
+      "revId": "9e11fde22ead98786f445c422d1930cc4c51cb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
