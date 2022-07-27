@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a053d2_660ddda7",
+        "filename": "milo/frontend/resultui/src/components/StoreProvider.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-07-27T05:14:05Z",
+      "side": 1,
+      "message": "should this be:\n```\nif(!clientStore) {\n   clientStore \u003d Store.create(snapshot, storeEnv);\n}\n```",
+      "revId": "bdeeb677701a82ffa910f07ddc219f0ca55790a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d38d4e_6926c312",
+        "filename": "milo/frontend/resultui/src/context/store.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-07-27T05:14:05Z",
+      "side": 1,
+      "message": "q: What does `I` stand for here?",
+      "revId": "bdeeb677701a82ffa910f07ddc219f0ca55790a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cef916a_6c529fdd",
+        "filename": "milo/frontend/resultui/src/pages/search_page/index.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-07-27T05:14:05Z",
+      "side": 1,
+      "message": "nit: organize the imports.",
+      "revId": "bdeeb677701a82ffa910f07ddc219f0ca55790a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

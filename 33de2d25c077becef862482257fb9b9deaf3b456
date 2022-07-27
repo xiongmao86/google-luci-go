@@ -87,6 +87,24 @@
       "parentUuid": "4bb1d4e0_dadd3e4f",
       "revId": "33de2d25c077becef862482257fb9b9deaf3b456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeeaafa4_146c5173",
+        "filename": "milo/frontend/resultui/src/pages/search_page/index.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-07-27T05:14:05Z",
+      "side": 1,
+      "message": "Can we pass those as params to the React component instead of making it rely on the MobX store?",
+      "parentUuid": "37204c8c_f444aeef",
+      "revId": "33de2d25c077becef862482257fb9b9deaf3b456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
