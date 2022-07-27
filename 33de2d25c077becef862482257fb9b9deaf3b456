@@ -123,6 +123,24 @@
       "parentUuid": "aeeaafa4_146c5173",
       "revId": "33de2d25c077becef862482257fb9b9deaf3b456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa9a7c2_6122137e",
+        "filename": "milo/frontend/resultui/src/pages/search_page/index.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-07-27T06:22:38Z",
+      "side": 1,
+      "message": "So it is used here as a global state handler right? My idea was just to pass them as params and then we can use a context to propagate the data downstream if needed. But I don\u0027t have a strong opinion, the current approach should work too as we already rely heavily on MobX for state.",
+      "parentUuid": "bf2a3baf_e1a474cd",
+      "revId": "33de2d25c077becef862482257fb9b9deaf3b456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
