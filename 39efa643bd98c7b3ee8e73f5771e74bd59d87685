@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25759240_f3ab2c36",
+        "filename": "client/cmd/cas/casimpl/download.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-27T20:56:58Z",
+      "side": 1,
+      "message": "Have you verified it picks up either of `-dump-json` or `-dump-stats-json`? I can imagine Go flag package may decide to assign the var default \"\" when not seeing `-dumps-stats-json` flag (thus clobbering what was set via `-dump-json`).",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 104
+      },
+      "revId": "39efa643bd98c7b3ee8e73f5771e74bd59d87685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
