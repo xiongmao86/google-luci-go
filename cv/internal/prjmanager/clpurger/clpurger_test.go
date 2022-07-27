@@ -112,9 +112,10 @@ func TestPurgeCL(t *testing.T) {
 				Deadline:    timestamppb.New(ct.Clock.Now().Add(10 * time.Minute)),
 			},
 			Trigger: trigger.Find(&trigger.FindInput{ChangeInfo: ci, ConfigGroup: cfg.GetConfigGroups()[0]}).GetCqVoteTrigger(),
-			Reasons: []*changelist.CLError{
-				{Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true}},
-			},
+			PurgeReasons: []*prjpb.PurgeReason{{
+				ClErrors: []*changelist.CLError{
+					{Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true}},
+				}}},
 			ConfigGroups: []string{string(cfgMeta.ConfigGroupIDs[0])},
 		}
 		So(task.Trigger, ShouldNotBeNil)

@@ -223,7 +223,9 @@ func (s *State) makePCL(ctx context.Context, cl *changelist.CL) *prjpb.PCL {
 			return pcl
 		}
 		// Special case if the CL is watched by more than one project.
-		pcl.Errors = append(pcl.Errors, newMultiProjectWatchError(cl))
+		pcl.PurgeReasons = append(pcl.PurgeReasons,
+			&prjpb.PurgeReason{
+				ClErrors: []*changelist.CLError{newMultiProjectWatchError(cl)}})
 		pcl.Status = prjpb.PCL_OK
 	case changelist.AccessGranted:
 		switch {
@@ -244,7 +246,7 @@ func (s *State) makePCL(ctx context.Context, cl *changelist.CL) *prjpb.PCL {
 
 	s.setApplicableConfigGroups(ap, cl.Snapshot, pcl)
 	if errs := cl.Snapshot.GetErrors(); len(errs) > 0 {
-		pcl.Errors = append(pcl.Errors, errs...)
+		pcl.PurgeReasons = append(pcl.PurgeReasons, &prjpb.PurgeReason{ClErrors: errs})
 	}
 
 	pcl.Deps = cl.Snapshot.GetDeps()
@@ -255,8 +257,13 @@ func (s *State) makePCL(ctx context.Context, cl *changelist.CL) *prjpb.PCL {
 				// If this actually happens, better to proceed with bad error message to
 				// the user than crash later while processing the CL.
 			}
-			pcl.Errors = append(pcl.Errors, &changelist.CLError{
-				Kind: &changelist.CLError_SelfCqDepend{SelfCqDepend: true},
+			// TODO(robertocn): allow new patchset runs to continue even in the
+			// case of this error, since new patchset runs should not be subject
+			// to dependencies.
+			pcl.PurgeReasons = append(pcl.PurgeReasons, &prjpb.PurgeReason{
+				ClErrors: []*changelist.CLError{{
+					Kind: &changelist.CLError_SelfCqDepend{SelfCqDepend: true},
+				}},
 			})
 		}
 	}
@@ -268,8 +275,10 @@ func (s *State) makePCL(ctx context.Context, cl *changelist.CL) *prjpb.PCL {
 	}
 
 	if ci.GetOwner().GetEmail() == "" {
-		pcl.Errors = append(pcl.Errors, &changelist.CLError{
-			Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true},
+		pcl.PurgeReasons = append(pcl.PurgeReasons, &prjpb.PurgeReason{
+			ClErrors: []*changelist.CLError{{
+				Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true},
+			}},
 		})
 	}
 
@@ -278,8 +287,11 @@ func (s *State) makePCL(ctx context.Context, cl *changelist.CL) *prjpb.PCL {
 	// Check for "Commit: false" footer after setting Trigger, because this should
 	// only have an effect in the case of an attempted full run.
 	if hasCommitFalseFlag(cl.Snapshot.GetMetadata()) && pcl.GetTriggers().GetCqVoteTrigger().GetMode() == string(run.FullRun) {
-		pcl.Errors = append(pcl.Errors, &changelist.CLError{
-			Kind: &changelist.CLError_CommitBlocked{CommitBlocked: true},
+		pcl.PurgeReasons = append(pcl.PurgeReasons, &prjpb.PurgeReason{
+			ClErrors: []*changelist.CLError{{
+				Kind: &changelist.CLError_CommitBlocked{CommitBlocked: true},
+			}},
+			Trigger: pcl.GetTriggers().GetCqVoteTrigger(),
 		})
 	}
 	return pcl
@@ -356,8 +368,11 @@ func (s *State) setTriggers(ci *gerritpb.ChangeInfo, pcl *prjpb.PCL) {
 	switch mode := run.Mode(t.GetMode()); mode {
 	case "", run.DryRun, run.FullRun, run.QuickDryRun:
 	default:
-		pcl.Errors = append(pcl.Errors, &changelist.CLError{
-			Kind: &changelist.CLError_UnsupportedMode{UnsupportedMode: string(mode)},
+		pcl.PurgeReasons = append(pcl.PurgeReasons, &prjpb.PurgeReason{
+			ClErrors: []*changelist.CLError{{
+				Kind: &changelist.CLError_UnsupportedMode{UnsupportedMode: string(mode)},
+			}},
+			Trigger: t,
 		})
 		return
 	}

@@ -118,8 +118,13 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 	if err != nil {
 		return nil
 	}
-
-	msg, err := usertext.SFormatCLErrors(ctx, task.GetReasons(), cl, run.Mode(task.GetTrigger().GetMode()))
+	reasons := make([]*changelist.CLError, 0, len(task.GetReasons()))
+	for _, pr := range task.GetPurgeReasons() {
+		for _, cle := range pr.GetClErrors() {
+			reasons = append(reasons, cle)
+		}
+	}
+	msg, err := usertext.SFormatCLErrors(ctx, reasons, cl, run.Mode(task.GetTrigger().GetMode()))
 	if err != nil {
 		return errors.Annotate(err, "CL %d of project %q", cl.ID, task.GetLuciProject()).Err()
 	}

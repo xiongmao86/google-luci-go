@@ -147,10 +147,12 @@ func TestCLsTriage(t *testing.T) {
 			})
 
 			Convey("CL already with Errors is not ready", func() {
-				sup.pb.Pcls[0].Errors = []*changelist.CLError{
-					{Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true}},
-					{Kind: &changelist.CLError_UnsupportedMode{UnsupportedMode: "CUSTOM_RUN"}},
-				}
+				sup.pb.Pcls[0].PurgeReasons = []*prjpb.PurgeReason{{
+					ClErrors: []*changelist.CLError{
+						{Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true}},
+						{Kind: &changelist.CLError_UnsupportedMode{UnsupportedMode: "CUSTOM_RUN"}},
+					},
+				}}
 				cls := do(&prjpb.Component{Clids: []int64{1}})
 				So(cls, ShouldHaveLength, 1)
 				expected := &clInfo{
@@ -159,7 +161,7 @@ func TestCLsTriage(t *testing.T) {
 					purgingCL:  nil,
 
 					triagedCL: triagedCL{
-						purgeReasons: sup.pb.Pcls[0].Errors,
+						purgeReasons: sup.pb.Pcls[0].GetPurgeReasons(),
 					},
 				}
 				So(cls[1], shouldResembleTriagedCL, expected)
@@ -203,15 +205,17 @@ func TestCLsTriage(t *testing.T) {
 					purgingCL:  nil,
 
 					triagedCL: triagedCL{
-						purgeReasons: []*changelist.CLError{
-							{
-								Kind: &changelist.CLError_WatchedByManyConfigGroups_{
-									WatchedByManyConfigGroups: &changelist.CLError_WatchedByManyConfigGroups{
-										ConfigGroups: []string{"singular", "another"},
+						purgeReasons: []*prjpb.PurgeReason{{
+							ClErrors: []*changelist.CLError{
+								{
+									Kind: &changelist.CLError_WatchedByManyConfigGroups_{
+										WatchedByManyConfigGroups: &changelist.CLError_WatchedByManyConfigGroups{
+											ConfigGroups: []string{"singular", "another"},
+										},
 									},
 								},
 							},
-						},
+						}},
 						ready: false,
 						deps:  nil, // not checked.
 					},
@@ -290,15 +294,18 @@ func TestCLsTriage(t *testing.T) {
 					pcl: sup.PCL(3),
 					triagedCL: triagedCL{
 						ready: false,
-						purgeReasons: []*changelist.CLError{
-							{
-								Kind: &changelist.CLError_InvalidDeps_{
-									InvalidDeps: &changelist.CLError_InvalidDeps{
-										SingleFullDeps: sup.PCL(3).GetDeps(),
+						purgeReasons: []*prjpb.PurgeReason{{
+							ClErrors: []*changelist.CLError{
+								{
+									Kind: &changelist.CLError_InvalidDeps_{
+										InvalidDeps: &changelist.CLError_InvalidDeps{
+											SingleFullDeps: sup.PCL(3).GetDeps(),
+										},
 									},
 								},
 							},
-						},
+							Trigger: fullRun(epoch),
+						}},
 						deps: &triagedDeps{
 							lastCQVoteTriggered: epoch,
 							invalidDeps: &changelist.CLError_InvalidDeps{
@@ -326,15 +333,18 @@ func TestCLsTriage(t *testing.T) {
 					pcl: sup.PCL(3),
 					triagedCL: triagedCL{
 						ready: false,
-						purgeReasons: []*changelist.CLError{
-							{
-								Kind: &changelist.CLError_InvalidDeps_{
-									InvalidDeps: &changelist.CLError_InvalidDeps{
-										SingleFullDeps: []*changelist.Dep{{Clid: 2, Kind: changelist.DepKind_HARD}},
+						purgeReasons: []*prjpb.PurgeReason{{
+							ClErrors: []*changelist.CLError{
+								{
+									Kind: &changelist.CLError_InvalidDeps_{
+										InvalidDeps: &changelist.CLError_InvalidDeps{
+											SingleFullDeps: []*changelist.Dep{{Clid: 2, Kind: changelist.DepKind_HARD}},
+										},
 									},
 								},
 							},
-						},
+							Trigger: fullRun(epoch),
+						}},
 						deps: &triagedDeps{
 							lastCQVoteTriggered: epoch.UTC(),
 							submitted:           []*changelist.Dep{{Clid: 1, Kind: changelist.DepKind_SOFT}},
@@ -398,15 +408,16 @@ func TestCLsTriage(t *testing.T) {
 					pcl: sup.PCL(3),
 					triagedCL: triagedCL{
 						ready: false,
-						purgeReasons: []*changelist.CLError{
-							{
+						purgeReasons: []*prjpb.PurgeReason{{
+							ClErrors: []*changelist.CLError{{
 								Kind: &changelist.CLError_InvalidDeps_{
 									InvalidDeps: &changelist.CLError_InvalidDeps{
 										CombinableMismatchedMode: sup.PCL(3).GetDeps(),
 									},
 								},
-							},
-						},
+							}},
+							Trigger: dryRun(epoch),
+						}},
 						deps: &triagedDeps{
 							lastCQVoteTriggered: epoch,
 							invalidDeps: &changelist.CLError_InvalidDeps{
@@ -424,13 +435,16 @@ func TestCLsTriage(t *testing.T) {
 				cls := do(&prjpb.Component{Clids: []int64{1, 2, 3}})
 				for _, info := range cls {
 					So(info.ready, ShouldBeFalse)
-					So(info.purgeReasons, ShouldResembleProto, []*changelist.CLError{
-						{
-							Kind: &changelist.CLError_InvalidDeps_{
-								InvalidDeps: info.triagedCL.deps.invalidDeps,
+					So(info.purgeReasons, ShouldResembleProto, []*prjpb.PurgeReason{{
+						ClErrors: []*changelist.CLError{
+							{
+								Kind: &changelist.CLError_InvalidDeps_{
+									InvalidDeps: info.triagedCL.deps.invalidDeps,
+								},
 							},
 						},
-					})
+						Trigger: dryRun(epoch),
+					}})
 				}
 
 				Convey("unless dependency is already submitted", func() {

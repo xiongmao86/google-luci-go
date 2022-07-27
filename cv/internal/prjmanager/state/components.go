@@ -290,9 +290,11 @@ func (s *State) validatePurgeCLTasks(c *prjpb.Component, ts []*prjpb.PurgeCLTask
 		case t.GetReasons() == nil:
 			panic(fmt.Errorf("at least 1 reason must be given"))
 		}
-		for i, r := range t.GetReasons() {
-			if r.GetKind() == nil {
-				panic(fmt.Errorf("Reason #%d is nil", i))
+		for i, r := range t.GetPurgeReasons() {
+			for j, cle := range r.GetClErrors() {
+				if cle.GetKind() == nil {
+					panic(fmt.Errorf("Reason #%d,%d is nil", i, j))
+				}
 			}
 		}
 		m.AddI64(id)
