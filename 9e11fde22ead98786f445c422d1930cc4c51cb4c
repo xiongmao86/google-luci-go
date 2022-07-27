@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23e429f_8f3b9536",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-27T01:00:16Z",
+      "side": 1,
+      "message": "thanks",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "9e11fde22ead98786f445c422d1930cc4c51cb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f7bf38_b36406da",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-27T01:00:16Z",
+      "side": 1,
+      "message": "should we exit the context?",
+      "range": {
+        "startLine": 634,
+        "startChar": 3,
+        "endLine": 634,
+        "endChar": 11
+      },
+      "revId": "9e11fde22ead98786f445c422d1930cc4c51cb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
