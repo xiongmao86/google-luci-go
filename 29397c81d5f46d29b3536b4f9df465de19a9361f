@@ -16,6 +16,29 @@
       "message": "Swarming is owned by Foundation now, so let me ask Foundation folks to review this.",
       "revId": "29397c81d5f46d29b3536b4f9df465de19a9361f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a1f503_06ab83d7",
+        "filename": "client/cmd/swarming/swarmingimpl/bot_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-07-27T00:11:46Z",
+      "side": 1,
+      "message": "2022?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "29397c81d5f46d29b3536b4f9df465de19a9361f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
