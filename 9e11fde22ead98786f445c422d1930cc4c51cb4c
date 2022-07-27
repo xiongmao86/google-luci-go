@@ -93,6 +93,30 @@
       },
       "revId": "9e11fde22ead98786f445c422d1930cc4c51cb4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f15092_34980a29",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-27T21:20:01Z",
+      "side": 1,
+      "message": "Done. PTAL",
+      "parentUuid": "b47bb3d4_2e97bd91",
+      "range": {
+        "startLine": 634,
+        "startChar": 3,
+        "endLine": 634,
+        "endChar": 11
+      },
+      "revId": "9e11fde22ead98786f445c422d1930cc4c51cb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
