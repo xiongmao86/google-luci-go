@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee73b5ec_fe97aac7",
+        "filename": "milo/frontend/resultui/src/components/StoreProvider.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-07-27T05:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48a053d2_660ddda7",
+      "revId": "bdeeb677701a82ffa910f07ddc219f0ca55790a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44d38d4e_6926c312",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76582bf2_c2523355",
+        "filename": "milo/frontend/resultui/src/context/store.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-07-27T05:41:42Z",
+      "side": 1,
+      "message": "Interface. Normally we don\u0027t use a prefix. This is just to avoid name collision.",
+      "parentUuid": "44d38d4e_6926c312",
+      "revId": "bdeeb677701a82ffa910f07ddc219f0ca55790a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cef916a_6c529fdd",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-07-27T05:14:05Z",
       "side": 1,
       "message": "nit: organize the imports.",
+      "revId": "bdeeb677701a82ffa910f07ddc219f0ca55790a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca51522b_bc33067a",
+        "filename": "milo/frontend/resultui/src/pages/search_page/index.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-07-27T05:41:42Z",
+      "side": 1,
+      "message": "It\u0027s sorted automatically though?",
+      "parentUuid": "3cef916a_6c529fdd",
       "revId": "bdeeb677701a82ffa910f07ddc219f0ca55790a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

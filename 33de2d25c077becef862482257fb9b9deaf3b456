@@ -105,6 +105,24 @@
       "parentUuid": "37204c8c_f444aeef",
       "revId": "33de2d25c077becef862482257fb9b9deaf3b456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2a3baf_e1a474cd",
+        "filename": "milo/frontend/resultui/src/pages/search_page/index.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-07-27T05:41:42Z",
+      "side": 1,
+      "message": "For the root page, yes.\nBut later down the track, we will want to use context providers though.\nAs passing the state through multiple layers of components will get very verbose.\n\nOr do you mean doing a smart/dumb components split?\nI don\u0027t think we should do that on a Page component.\nIt\u0027s will handle state updates in the future. Passing in all the props and callbacks separately seems a bit excessive and doesn\u0027t make the component reusable anyway.",
+      "parentUuid": "aeeaafa4_146c5173",
+      "revId": "33de2d25c077becef862482257fb9b9deaf3b456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
