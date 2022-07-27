@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09e2449_a0a68fe4",
+        "filename": "milo/frontend/resultui/src/components/StoreProvider.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-27T02:10:58Z",
+      "side": 1,
+      "message": "Is there only a single MobX store for Milo?",
+      "revId": "33de2d25c077becef862482257fb9b9deaf3b456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff47aef5_0e9824aa",
+        "filename": "milo/frontend/resultui/src/pages/search_page/index.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-27T02:10:58Z",
+      "side": 1,
+      "message": "I\u0027m confused, why are we integrating with MobX here.  Are you expecting interaction between the React page and the other MobX state in Milo?",
+      "revId": "33de2d25c077becef862482257fb9b9deaf3b456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
