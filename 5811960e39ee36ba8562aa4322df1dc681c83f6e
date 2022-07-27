@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cce35b9_e4fc9187",
+        "filename": "common/proto/protowalk/field_processor_cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-27T22:32:51Z",
+      "side": 1,
+      "message": "I think we need a new test with something like:\n\n  message A {\n     string a_value \u003d 1;\n     B b \u003d 2;\n  }\n  \n  message B {\n     string b_value \u003d 1 [deprecated \u003d true];\n     A a \u003d 2;\n  }\n\nAnd then check that B will be processed for \u0027deprecated\u0027 and A will recurse for \u0027deprecated\u0027\n\nI have a sneaking suspicion that the solution here isn\u0027t fully recursive, but it\u0027s hard for me to put my finger on it; A test should make it clear (or not 😊)",
+      "revId": "5811960e39ee36ba8562aa4322df1dc681c83f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
