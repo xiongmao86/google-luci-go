@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12718ef7_c2cb6ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-28T23:01:07Z",
+      "side": 1,
+      "message": "Good idea.\n\nSo as a quick run-through I ran cfggrab again and then\ngrep --no-filename location_regexp * | sort | uniq \u003e ~/patterns.txt\n\nThen for quick inspection I also grabbed the first 12 characters of each of these patterns (https://docs.google.com/document/d/1h6CuwXXTOw6_2e86xQzWDgNR2S3noEe-kL69czb1Fkc/edit). As expected, most start with \".+/[+]/...\" to match path.\n\nThere are some cases that match part of Gerrit project then maybe path:\n\n\".+/chromeos/overlays/baseboard-dedede-private/[+]/sys-boot/coreboot-private-files-baseboard-dedede/files/blobs/.+\"\n\".+/experiences/[+]/.+\n\nThis case is a little bit like the CQ playground case in that it looks like it\u0027s meant to match the whole literal project name, but it could also match a project like \"foo/chromeos/overlays/baseboard-dedede-private\" too.\n\nThere are a couple cases that are intended to match path but could also theoretically match Gerrit project etc.\n\n\".+generated.+\"\n\".+pubkeys.+pub\" \n\"(starlark/.+pillar/crimson.sls|salt/device_management/files/.+\\\\.textproto)\"\n\nThe last case wasn\u0027t handled yet; it is in turquoise project.\n\nI modified this CL to handle those cases; so after this CL I should regenerate chromeos and turquoise as well.",
+      "parentUuid": "f39222b7_af33b0aa",
+      "revId": "38f1f99077e06fb5ed5ff682200e42f7c9a3cd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae3bdb57_52ea766b",
@@ -31,6 +49,42 @@
       "writtenOn": "2022-07-28T19:18:18Z",
       "side": 1,
       "message": "nit-nit: I feel like (.+/)?OWNERS is more readable then OWNERS|.+/OWNERS",
+      "revId": "38f1f99077e06fb5ed5ff682200e42f7c9a3cd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272bbe6d_19da421c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-28T23:01:07Z",
+      "side": 1,
+      "message": "No problem,",
+      "parentUuid": "ae3bdb57_52ea766b",
+      "revId": "38f1f99077e06fb5ed5ff682200e42f7c9a3cd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3804d366_8fd18fea",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-28T23:01:07Z",
+      "side": 1,
+      "message": "SGTM, done",
+      "parentUuid": "ae3bdb57_52ea766b",
       "revId": "38f1f99077e06fb5ed5ff682200e42f7c9a3cd12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
