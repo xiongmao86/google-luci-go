@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39222b7_af33b0aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-28T19:18:18Z",
+      "side": 1,
+      "message": "Can you try to go through your past CL and see if any project other than cq-test gets impacted by this? If so, we will need to prepare the regeneration CL and land the roll and the regeneration CL at the same time. Otherwise, the existing generated config will be conflict with the builder generated config using latest lucicfg.",
+      "revId": "38f1f99077e06fb5ed5ff682200e42f7c9a3cd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3bdb57_52ea766b",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-28T19:18:18Z",
+      "side": 1,
+      "message": "nit-nit: I feel like (.+/)?OWNERS is more readable then OWNERS|.+/OWNERS",
+      "revId": "38f1f99077e06fb5ed5ff682200e42f7c9a3cd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
