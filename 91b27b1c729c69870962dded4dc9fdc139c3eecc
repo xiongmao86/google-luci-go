@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f449d5_c037d885",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-28T16:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "960de796_e089046c",
+      "revId": "91b27b1c729c69870962dded4dc9fdc139c3eecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "899067ad_ee739dff",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-27T01:12:33Z",
       "side": 1,
       "message": "Is this providing any value? I think `3, true` same as `0, true` since you can\u0027t specify both?",
+      "range": {
+        "startLine": 646,
+        "startChar": 26,
+        "endLine": 646,
+        "endChar": 33
+      },
+      "revId": "91b27b1c729c69870962dded4dc9fdc139c3eecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ebe1c2_6724250d",
+        "filename": "cv/internal/configs/validation/project_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-07-28T16:27:31Z",
+      "side": 1,
+      "message": "no, it doesn\u0027t. removed unnecessary ones.",
+      "parentUuid": "899067ad_ee739dff",
       "range": {
         "startLine": 646,
         "startChar": 26,
