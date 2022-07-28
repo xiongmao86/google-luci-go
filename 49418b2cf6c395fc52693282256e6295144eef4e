@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "49418b2cf6c395fc52693282256e6295144eef4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2a91902_5583a517",
+        "filename": "cv/internal/tryjob/execute/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-28T17:43:56Z",
+      "side": 1,
+      "message": "This looks good. Though I don\u0027t get what is being optimized, all I see is the slice of tryjobs is not being traversed, but that is not meaninful when there\u0027s a single  entry.\n\nI do see that the message is more compact when there is a single failed tryjob.",
+      "revId": "49418b2cf6c395fc52693282256e6295144eef4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
