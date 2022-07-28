@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9fc2759_92c1e20c",
+        "filename": "resultdb/internal/invocations/graph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-28T07:09:56Z",
+      "side": 1,
+      "message": "Good find, thanks.",
+      "parentUuid": "b3c2c56e_c4542d24",
+      "range": {
+        "startLine": 108,
+        "startChar": 29,
+        "endLine": 108,
+        "endChar": 42
+      },
+      "revId": "9bfef8d90115b56a18839ec27e8806c3d866dc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5ede26f_e9544be6",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa808e98_3fd1b142",
+        "filename": "resultdb/internal/invocations/graph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-28T07:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5ede26f_e9544be6",
+      "range": {
+        "startLine": 116,
+        "startChar": 40,
+        "endLine": 116,
+        "endChar": 49
+      },
+      "revId": "9bfef8d90115b56a18839ec27e8806c3d866dc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88e244a5_2f812331",
@@ -60,6 +108,54 @@
       "writtenOn": "2022-07-21T01:42:25Z",
       "side": 1,
       "message": "Please add a test showing that errors from the processor callback are returned to the caller.",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "9bfef8d90115b56a18839ec27e8806c3d866dc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef79b2ae_89545d63",
+        "filename": "resultdb/internal/invocations/graph_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-28T07:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88e244a5_2f812331",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "9bfef8d90115b56a18839ec27e8806c3d866dc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c35bed4_14970517",
+        "filename": "resultdb/internal/invocations/graph_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-28T07:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88e244a5_2f812331",
       "range": {
         "startLine": 75,
         "startChar": 5,
@@ -94,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5890e90_91ab8ff0",
+        "filename": "resultdb/internal/invocations/graph_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-28T07:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "344a2408_590d40e6",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "9bfef8d90115b56a18839ec27e8806c3d866dc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6c2483d_d8cddfbb",
@@ -108,6 +228,30 @@
       "side": 1,
       "message": "\u003e S1019: should use make(invocations.IDSet) instead\n\nPlease fix.",
       "parentUuid": "4486c70a_5484605f",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 0
+      },
+      "revId": "9bfef8d90115b56a18839ec27e8806c3d866dc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35f398c4_614ea7b9",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-28T07:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6c2483d_d8cddfbb",
       "range": {
         "startLine": 240,
         "startChar": 0,
