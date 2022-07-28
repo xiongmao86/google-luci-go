@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa1eaee_33cc8320",
+        "filename": "led/job/jobcreate/create.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-07-28T01:54:33Z",
+      "side": 1,
+      "message": "\u003e SA1019: package github.com/golang/protobuf/proto is deprecated: Use the \"google.golang.org/protobuf/proto\" package instead. \n\nPlease fix.",
+      "parentUuid": "35d300cc_9689abeb",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "fff9753e1dc462b8441e5625552254bbdb4c9dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
