@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8d2654_effc1bee",
+        "filename": "buildbucket/appengine/rpc/batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-07-28T01:47:24Z",
+      "side": 0,
+      "message": "It was used when `bb batch` cli only retried on top level error. Now `bb` can retry on individual ops level. This hack is no longer needed.",
+      "range": {
+        "startLine": 150,
+        "startChar": 23,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "60808fdc3bf1a1d0da20d8eb759d39ad47cf20ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
