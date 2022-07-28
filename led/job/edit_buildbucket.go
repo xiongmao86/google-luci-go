@@ -96,7 +96,7 @@ func (bbe *buildbucketEditor) TaskPayloadSource(cipdPkg, cipdVers string) {
 
 func (bbe *buildbucketEditor) TaskPayloadPath(path string) {
 	bbe.tweak(func() error {
-		bbe.bb.UpdatePayloadPath(path)
+		bbe.bb.UpdateBuildbucketAgentPayloadPath(path)
 		return nil
 	})
 }

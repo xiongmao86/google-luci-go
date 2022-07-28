@@ -65,7 +65,15 @@ func (b *Buildbucket) UpdateBuildbucketAgent(updates *bbpb.BuildInfra_Buildbucke
 	proto.Merge(b.BbagentArgs.Build.Infra.Buildbucket.Agent, updates)
 }
 
-func (b *Buildbucket) updateBuildbucketAgentPayloadPath(newPath string) {
+// UpdateBuildbucketAgentPayloadPath updates the payload path of the led build.
+func (b *Buildbucket) UpdateBuildbucketAgentPayloadPath(newPath string) {
+	b.BbagentArgs.PayloadPath = newPath
+
+	if b.BbagentArgs.Build.Infra.GetBbagent() == nil {
+		b.BbagentArgs.Build.Infra.Bbagent = &bbpb.BuildInfra_BBAgent{}
+	}
+	b.BbagentArgs.Build.Infra.Bbagent.PayloadPath = newPath
+
 	for p, purpose := range b.BbagentArgs.Build.Infra.Buildbucket.GetAgent().GetPurposes() {
 		if purpose == bbpb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD {
 			delete(b.BbagentArgs.Build.Infra.Buildbucket.Agent.Purposes, p)
@@ -82,12 +90,38 @@ func (b *Buildbucket) updateBuildbucketAgentPayloadPath(newPath string) {
 // from b.BbagentArgs.
 func (b *Buildbucket) UpdateBuildFromBbagentArgs() {
 	b.EnsureBasics()
+
+	if b.BbagentArgs.Build.Infra.GetBbagent() == nil {
+		b.BbagentArgs.Build.Infra.Bbagent = &bbpb.BuildInfra_BBAgent{
+			PayloadPath: b.BbagentArgs.PayloadPath,
+			CacheDir:    b.BbagentArgs.CacheDir,
+		}
+	}
+
 	b.BbagentArgs.Build.Infra.Buildbucket.KnownPublicGerritHosts = b.BbagentArgs.KnownPublicGerritHosts
-	b.updateBuildbucketAgentPayloadPath(b.BbagentArgs.PayloadPath)
+	b.UpdateBuildbucketAgentPayloadPath(b.BbagentArgs.PayloadPath)
 }
 
 // UpdatePayloadPath updates the payload path of the led build.
 func (b *Buildbucket) UpdatePayloadPath(newPath string) {
 	b.BbagentArgs.PayloadPath = newPath
-	b.updateBuildbucketAgentPayloadPath(newPath)
+	if b.BbagentArgs.Build.Infra.GetBbagent() == nil {
+		b.BbagentArgs.Build.Infra.Bbagent = &bbpb.BuildInfra_BBAgent{}
+	}
+	b.BbagentArgs.Build.Infra.Bbagent.PayloadPath = newPath
+	b.UpdateBuildbucketAgentPayloadPath(newPath)
+}
+
+// PayloadPath returns the payload path of the led build.
+func (b *Buildbucket) PayloadPath() string {
+	for p, purpose := range b.BbagentArgs.GetBuild().GetInfra().GetBuildbucket().GetAgent().GetPurposes() {
+		if purpose == bbpb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD {
+			return p
+		}
+	}
+	return ""
+}
+
+func (b *Buildbucket) CacheDir() string {
+	return b.BbagentArgs.GetBuild().GetInfra().GetBbagent().GetCacheDir()
 }
