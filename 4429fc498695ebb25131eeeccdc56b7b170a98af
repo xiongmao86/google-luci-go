@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a7620f_1b0d7af8",
+        "filename": "client/cmd/swarming/swarmingimpl/bot_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1533345
+      },
+      "writtenOn": "2022-07-28T00:25:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c979fe7c_c7bf056b",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 67
+      },
+      "revId": "4429fc498695ebb25131eeeccdc56b7b170a98af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09248024_36f07a99",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-27T23:48:05Z",
       "side": 1,
       "message": "this needs a check that it is !\u003d \"\"",
+      "range": {
+        "startLine": 57,
+        "startChar": 22,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "4429fc498695ebb25131eeeccdc56b7b170a98af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e51587_4c4e8918",
+        "filename": "client/cmd/swarming/swarmingimpl/bot_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1533345
+      },
+      "writtenOn": "2022-07-28T00:25:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09248024_36f07a99",
       "range": {
         "startLine": 57,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb09e20_2d98899d",
+        "filename": "client/cmd/swarming/swarmingimpl/bot_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1533345
+      },
+      "writtenOn": "2022-07-28T00:25:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b3ebec43_8de8a260",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "4429fc498695ebb25131eeeccdc56b7b170a98af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eef81d9_46655d7f",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-27T23:48:05Z",
       "side": 1,
       "message": "it needs to support pagination using the cursor the same way as e.g. ListTasks does (including new \u0027limit\u0027 argument), otherwise there\u0027ll be no way to look \"deeper\" into the bot history",
+      "range": {
+        "startLine": 254,
+        "startChar": 30,
+        "endLine": 254,
+        "endChar": 42
+      },
+      "revId": "4429fc498695ebb25131eeeccdc56b7b170a98af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3060240_5e299cb5",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1533345
+      },
+      "writtenOn": "2022-07-28T00:25:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eef81d9_46655d7f",
       "range": {
         "startLine": 254,
         "startChar": 30,
