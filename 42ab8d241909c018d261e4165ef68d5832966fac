@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e10781_3236689a",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-28T20:07:00Z",
+      "side": 1,
+      "message": "I\u0027d just change it to \n```\nif f.path_regexp and f.path_regexp.startswith(r\u0027.+\\.\u0027):\n  exts.append(f.path_regexp.lstrip(r\u0027.+\\.\u0027))\n```\nSince this is already verified in cq_tryjob_filter.star.",
+      "range": {
+        "startLine": 1553,
+        "startChar": 0,
+        "endLine": 1556,
+        "endChar": 48
+      },
+      "revId": "42ab8d241909c018d261e4165ef68d5832966fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63edc37_e83174ea",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-28T20:07:00Z",
+      "side": 1,
+      "message": "this doesn\u0027t verify the path_regexp must start with `.+`. The idea is we don\u0027t want user to pass something like `.*_pb2\\.py`",
+      "range": {
+        "startLine": 468,
+        "startChar": 34,
+        "endLine": 468,
+        "endChar": 84
+      },
+      "revId": "42ab8d241909c018d261e4165ef68d5832966fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec39c057_9df69ee1",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-28T20:07:00Z",
+      "side": 1,
+      "message": "hmm. is this right? if user pass \".+\\.py\", then the strip won\u0027t work.",
+      "revId": "42ab8d241909c018d261e4165ef68d5832966fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00367fb_022fb810",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-28T20:07:00Z",
+      "side": 1,
+      "message": "why not move this after L480 and do the matching separately.\n\n```\nif not empty_host and not empty_project:\n  gerrit_url \u003d ...\n  if not re.submatch(re_for_gerrit_host_re, f.gerrit_host_regexp):\n    fail(..)\n  if not re.submatch(re_for_gerrit_project_re, f.gerrit_project_regexp):\n    fail(..)\n```",
+      "range": {
+        "startLine": 487,
+        "startChar": 1,
+        "endLine": 491,
+        "endChar": 81
+      },
+      "revId": "42ab8d241909c018d261e4165ef68d5832966fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
