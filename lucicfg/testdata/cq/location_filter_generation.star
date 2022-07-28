@@ -25,6 +25,8 @@ luci.cq_group(
                 r".+[+]/dashboard/.+",
                 r".*manifest/[+].*",
                 r".+/[+].*/OWNERS",
+                r".+/something",
+                r".*/OWNERS",
             ],
             location_regexp_exclude = [
                 r".+/[+]/3pp/exception/.+",
@@ -67,6 +69,8 @@ luci.cq_group(
 #         location_regexp: ".+[+]/dashboard/.+"
 #         location_regexp: ".*manifest/[+].*"
 #         location_regexp: ".+/[+].*/OWNERS"
+#         location_regexp: ".+/something"
+#         location_regexp: ".*/OWNERS"
 #         location_regexp_exclude: ".+/[+]/3pp/exception/.+"
 #         location_regexp_exclude: "https://example.com/repo/[+]/all/one.txt"
 #         location_regexp_exclude: "https://example.com/external/github.com/repo/[+]/all/one.txt"
@@ -89,6 +93,16 @@ luci.cq_group(
 #           gerrit_host_regexp: ".*"
 #           gerrit_project_regexp: ".+"
 #           path_regexp: ".*/OWNERS"
+#         }
+#         location_filters {
+#           gerrit_host_regexp: ".*"
+#           gerrit_project_regexp: ".*"
+#           path_regexp: "something|.+/something"
+#         }
+#         location_filters {
+#           gerrit_host_regexp: ".*"
+#           gerrit_project_regexp: ".*"
+#           path_regexp: "OWNERS|.*/OWNERS"
 #         }
 #         location_filters {
 #           gerrit_host_regexp: ".*"
