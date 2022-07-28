@@ -23,6 +23,8 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/descriptorpb"
 
+	"go.chromium.org/luci/common/data/stringset"
+
 	. "github.com/smartystreets/goconvey/convey"
 )
 
@@ -68,14 +70,20 @@ func TestFields(t *testing.T) {
 			msg := &Outer{}
 			So(Fields(msg, &DeprecatedProcessor{}), ShouldResemble, Results{nil})
 			keys := make([]string, 0, len(globalFieldProcessorCache))
-			for k := range globalFieldProcessorCache {
-				keys = append(keys, fmt.Sprintf("%s+%s", k.message, k.processorT))
+			for k, v := range globalFieldProcessorCache {
+				keys = append(keys, fmt.Sprintf("%s+%s+%d", k.message, k.processorT, len(v)))
 			}
 			sort.Strings(keys)
 			So(keys, ShouldResemble, []string{
-				"protowalk.Inner+*protowalk.DeprecatedProcessor",
-				"protowalk.Inner.Embedded+*protowalk.DeprecatedProcessor",
-				"protowalk.Outer+*protowalk.DeprecatedProcessor",
+				"google.protobuf.ListValue+*protowalk.DeprecatedProcessor+0",
+				"google.protobuf.Struct+*protowalk.DeprecatedProcessor+0",
+				"google.protobuf.Value+*protowalk.DeprecatedProcessor+0",
+				"protowalk.A+*protowalk.DeprecatedProcessor+0",
+				"protowalk.B+*protowalk.DeprecatedProcessor+0",
+				"protowalk.Inner+*protowalk.DeprecatedProcessor+5",
+				"protowalk.Inner.Embedded+*protowalk.DeprecatedProcessor+1",
+				"protowalk.Inner.Recursive+*protowalk.DeprecatedProcessor+0",
+				"protowalk.Outer+*protowalk.DeprecatedProcessor+7",
 			})
 		})
 
@@ -149,7 +157,7 @@ func BenchmarkCache(b *testing.B) {
 	b.ResetTimer()
 
 	for i := 0; i < b.N; i++ {
-		generateCacheEntry(desc, lookupProcBundles(checker)[0])
+		generateCacheEntry(desc, lookupProcBundles(checker)[0], stringset.New(0), map[string]fieldProcessorCacheEntry{})
 	}
 }
 
@@ -197,7 +205,7 @@ func BenchmarkFields(b *testing.B) {
 		&CustomChecker{},
 	}
 	for _, chk := range checkers {
-		setCacheEntry(msg.ProtoReflect().Descriptor(), lookupProcBundles(chk)[0])
+		setCacheEntry(msg.ProtoReflect().Descriptor(), lookupProcBundles(chk)[0], stringset.New(0), map[string]fieldProcessorCacheEntry{})
 	}
 	expect := []string{
 		`.deprecated: deprecated`,
