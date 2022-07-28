@@ -16,6 +16,40 @@
       "message": "There appears to be an issue with patchset 3. Will be resolved and re-uploaded.",
       "revId": "fbfd9d4a37eb2b19c9bb842cb2e087d4a9992efb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "286722ad_6e5dda0a",
+        "filename": "client/cmd/swarming/swarmingimpl/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-07-28T00:28:46Z",
+      "side": 1,
+      "message": "Did you change new line for this file?",
+      "revId": "fbfd9d4a37eb2b19c9bb842cb2e087d4a9992efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b3badc_bf884993",
+        "filename": "client/cmd/swarming/swarmingimpl/testcommon.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-07-28T00:28:46Z",
+      "side": 1,
+      "message": "Did you change new line for this file?",
+      "revId": "fbfd9d4a37eb2b19c9bb842cb2e087d4a9992efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
