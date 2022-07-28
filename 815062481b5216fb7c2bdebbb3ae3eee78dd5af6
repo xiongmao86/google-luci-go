@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8561b0_8ed081a7",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-28T23:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0c3ddf0_d16f9325",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 41
+      },
+      "revId": "815062481b5216fb7c2bdebbb3ae3eee78dd5af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae046a7f_49c7852d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-28T16:40:26Z",
       "side": 1,
       "message": "With the change to call rewriterFromConfig(nil) that I indicate below, this function should never return both a nil rewriter and a nil error.",
+      "range": {
+        "startLine": 134,
+        "startChar": 3,
+        "endLine": 134,
+        "endChar": 31
+      },
+      "revId": "815062481b5216fb7c2bdebbb3ae3eee78dd5af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e25653_7e24e2ee",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-28T23:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae046a7f_49c7852d",
       "range": {
         "startLine": 134,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e59b8a_c96de59f",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-28T23:49:25Z",
+      "side": 1,
+      "message": "got rid of the variable all together",
+      "parentUuid": "c5f3d3d3_2b7e5567",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 29
+      },
+      "revId": "815062481b5216fb7c2bdebbb3ae3eee78dd5af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "875f349b_1fb67a0b",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-28T16:40:26Z",
       "side": 1,
       "message": "If you get to here, this should be calling rewriterFromConfig(nil) so that it applies the non-callsort rewrites.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 35
+      },
+      "revId": "815062481b5216fb7c2bdebbb3ae3eee78dd5af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43b46f4_05d19c21",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-28T23:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875f349b_1fb67a0b",
       "range": {
         "startLine": 217,
         "startChar": 0,
