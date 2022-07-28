@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534ad70a_71e20a73",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-28T19:07:20Z",
+      "side": 1,
+      "message": "I\u0027m afraid this approach has a bug. imagine a run of 2 CLs (CL A and CL B). CL A has files but location filter decide not to include the builder. CL B is a merge commit. Assuming host and project matches, location filter still won\u0027t include the Tryjob because totalFiles is not 0, it is # of files in CL A). I\u0027d propose a flow of \n\n```\nfor each CL {\n  if is_merge_commit(cl):\n    if host_and_project_matched:\n      return true\n  elif len(files) \u003d\u003d 0:\n    continue\n  else\n    // existing logic that iterate through all files\n```\n  \nI believe the is_merge_commit can be implemented by checking `len(files) \u003d\u003d 0 \u0026\u0026 len(parents) \u003e 1`. See parents at https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/gerrit/gerrit.proto;l\u003d568;drc\u003deb3d63eb6d5e282bb53ada04f9d500e5faa7097d\n\nNote that LUCI CV clear up the parent info to save storage cost at rest. I think we should just start saving it. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/util.go;l\u003d121;drc\u003dc1bdc4c1cde00765d4c0ca4574177642083fd41b",
+      "revId": "271de4307ebaaa0a2300df762d115d9114655912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

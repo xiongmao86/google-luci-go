@@ -34,6 +34,24 @@
       "parentUuid": "ecf270bb_6084262e",
       "revId": "a333f6c832dd13f4641007cd4168308683c46ed1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37cbe824_6a7eb397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-28T19:07:20Z",
+      "side": 1,
+      "message": "\u003e You suggested in chat that ideally there should be a better way to check if a CL is a merge CL like in crbug.comc/1006534, but I didn\u0027t see any such way.\n\u003e Now, I guess the whole reason why we do this in the first place is that somebody unexpectedly had a CL landed because no builders were triggered. It seems like one possible alternative to is document that builders with location filters might be excluded if there is no file diff, and so if this is a problem, there should be a builder with no location filters? (I\u0027m not sure what\u0027s best here.)\n\n\nPTAL my proposal in code.\n\n\u003e It\u0027s not immediately obvious that the current location_regexp behavior is the correct behavior -- if the top CL has no files changed, maybe no builders should be skipped due to filters? Any thoughts?\n\nnot really, I think in this case, the location regexp is doing the right thing. If you look at the log, the location regexp definition is \n\n```\n\"location_regexp\":[]string{\"https://chromium-review.googlesource.com/chromiumos/infra/proto/[+]/.+\"}\n\"location_regexp_exclude\":[]string{\"https://chromium-review.googlesource.com/chromiumos/chromite/[+]/ide_tooling/.+\"},\n```\n\nFor the two CLs involved in the Run.\n* https://crrev.com/c/3782977/1\n* https://crrev.com/c/3779813/2\n\nBoth of them are from `chromiumos/platform2` repo so they are not actually watched by this builder. Therefore, even if one of the CL has empty diff, I think it is the right thing not to trigger this builder.",
+      "parentUuid": "4075dba5_e3b40582",
+      "revId": "a333f6c832dd13f4641007cd4168308683c46ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
