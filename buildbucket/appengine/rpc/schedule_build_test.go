@@ -6163,6 +6163,9 @@ func TestScheduleBuild(t *testing.T) {
 						},
 					},
 				},
+				Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+					"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+				},
 			})
 		})
 

@@ -50,6 +50,7 @@ import (
 	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/buildbucket/cmd/bbagent/bbinput"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/cipd/client/cipd/platform"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
@@ -129,7 +130,7 @@ func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64) (*b
 		Build:                  build,
 		CacheDir:               build.Infra.Bbagent.CacheDir,
 		KnownPublicGerritHosts: build.Infra.Buildbucket.KnownPublicGerritHosts,
-		PayloadPath:            build.Infra.Bbagent.PayloadPath,
+		PayloadPath:            protoutil.ExePayloadPath(build),
 	}
 	return input, bbclient, secrets
 }
