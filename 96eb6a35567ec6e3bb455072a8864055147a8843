@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0123fea_de931b25",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-29T17:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d8e396f_794952f2",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 37
+      },
+      "revId": "96eb6a35567ec6e3bb455072a8864055147a8843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84248dd1_2bc4e3a8",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-29T00:08:07Z",
       "side": 1,
       "message": "Actually, this whole block can be simplified to just\n\n`return getRewriterFromDir(parent, folderToConfigMap)`\n\nThe recursive call should already be adding it to the map, so nothing needs to be done except forward the values on.",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 37
+      },
+      "revId": "96eb6a35567ec6e3bb455072a8864055147a8843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf83fe8_b51c989f",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-07-29T17:31:50Z",
+      "side": 1,
+      "message": "Ahhh good catch",
+      "parentUuid": "84248dd1_2bc4e3a8",
       "range": {
         "startLine": 203,
         "startChar": 0,
