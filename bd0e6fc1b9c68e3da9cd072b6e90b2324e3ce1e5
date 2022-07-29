@@ -69,6 +69,24 @@
       "parentUuid": "8c291b76_7209ea41",
       "revId": "bd0e6fc1b9c68e3da9cd072b6e90b2324e3ce1e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43dba71e_b1f49036",
+        "filename": "milo/frontend/resultui/src/pages/search_page/builders_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-07-29T06:28:07Z",
+      "side": 1,
+      "message": "ok got it thanks! yeah I thought this was in the SPA.",
+      "parentUuid": "acaac415_bb17edb2",
+      "revId": "bd0e6fc1b9c68e3da9cd072b6e90b2324e3ce1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
