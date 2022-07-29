@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4697d59d_4c38d3f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-29T20:44:00Z",
+      "side": 1,
+      "message": "PTAL. I apologize for my laziness of not adding test since I hope we will throw this code away after next week.",
+      "revId": "89167adc452776b19fe408d1b594a0233290acbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
