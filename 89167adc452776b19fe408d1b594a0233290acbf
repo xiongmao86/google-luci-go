@@ -16,6 +16,52 @@
       "message": "PTAL. I apologize for my laziness of not adding test since I hope we will throw this code away after next week.",
       "revId": "89167adc452776b19fe408d1b594a0233290acbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac271585_25e7f1bc",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-29T21:57:05Z",
+      "side": 1,
+      "message": "encountered",
+      "range": {
+        "startLine": 119,
+        "startChar": 24,
+        "endLine": 119,
+        "endChar": 33
+      },
+      "revId": "89167adc452776b19fe408d1b594a0233290acbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8082c868_83bb6375",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-07-29T21:57:05Z",
+      "side": 1,
+      "message": "missingDef ?",
+      "range": {
+        "startLine": 412,
+        "startChar": 9,
+        "endLine": 412,
+        "endChar": 22
+      },
+      "revId": "89167adc452776b19fe408d1b594a0233290acbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
