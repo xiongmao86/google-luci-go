@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8e396f_794952f2",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-29T00:08:07Z",
+      "side": 1,
+      "message": "nit: I prefer to avoid duplicating index expressions, so I would write this as\n```\nrewriter :\u003d rewriterFromConfig(luci)\nfolderToConfigMap[path] \u003d rewriter\nreturn rewriter, nil\n```\n\nSame thing at the end of the function. It also makes it easier if you ever need to drop into a debugger because you\u0027ll have the rewriter variable that allows you to see what the value was instead of having to find the appropriate entry in the map.",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 37
+      },
+      "revId": "96eb6a35567ec6e3bb455072a8864055147a8843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84248dd1_2bc4e3a8",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-29T00:08:07Z",
+      "side": 1,
+      "message": "Actually, this whole block can be simplified to just\n\n`return getRewriterFromDir(parent, folderToConfigMap)`\n\nThe recursive call should already be adding it to the map, so nothing needs to be done except forward the values on.",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 37
+      },
+      "revId": "96eb6a35567ec6e3bb455072a8864055147a8843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
