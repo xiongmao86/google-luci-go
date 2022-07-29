@@ -43,14 +43,12 @@ import (
 	"github.com/golang/protobuf/jsonpb"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/proto"
-	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/buildbucket/cmd/bbagent/bbinput"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/cipd/client/cipd/platform"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -82,9 +80,35 @@ func (c *closeOnceCh) close() {
 	c.once.Do(func() { close(c.ch) })
 }
 
+type clientInput struct {
+	bbclient BuildsClient
+	input    *bbpb.BBAgentArgs
+}
+
 func check(ctx context.Context, err error) {
 	if err != nil {
 		logging.Errorf(ctx, err.Error())
+		os.Exit(1)
+	}
+}
+
+// from this point forward we want to try to report errors to buildbucket,
+// too.
+func checkReport(ctx context.Context, c clientInput, err error) {
+	if err != nil {
+		logging.Errorf(ctx, err.Error())
+		if _, bbErr := c.bbclient.UpdateBuild(
+			ctx,
+			&bbpb.UpdateBuildRequest{
+				Build: &bbpb.Build{
+					Id:              c.input.Build.Id,
+					Status:          bbpb.Status_INFRA_FAILURE,
+					SummaryMarkdown: fmt.Sprintf("fatal error in startup: %s", err),
+				},
+				UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status", "build.summary_markdown"}},
+			}); bbErr != nil {
+			logging.Errorf(ctx, "Failed to report INFRA_FAILURE status to Buildbucket: %s", bbErr)
+		}
 		os.Exit(1)
 	}
 }
@@ -234,31 +258,31 @@ func processCmd(path, cmd string) (string, error) {
 //
 // This includes resolving paths relative to the current working directory
 // (expected to be the task's root).
-func processExeArgs(input *bbpb.BBAgentArgs, check func(err error)) []string {
-	exeArgs := make([]string, 0, len(input.Build.Exe.Wrapper)+len(input.Build.Exe.Cmd)+1)
+func processExeArgs(ctx context.Context, c clientInput) []string {
+	exeArgs := make([]string, 0, len(c.input.Build.Exe.Wrapper)+len(c.input.Build.Exe.Cmd)+1)
 
-	if len(input.Build.Exe.Wrapper) != 0 {
-		exeArgs = append(exeArgs, input.Build.Exe.Wrapper...)
+	if len(c.input.Build.Exe.Wrapper) != 0 {
+		exeArgs = append(exeArgs, c.input.Build.Exe.Wrapper...)
 		exeArgs = append(exeArgs, "--")
 
 		if strings.Contains(exeArgs[0], "/") || strings.Contains(exeArgs[0], "\\") {
 			absPath, err := filepath.Abs(exeArgs[0])
-			check(errors.Annotate(err, "absoluting wrapper path: %q", exeArgs[0]).Err())
+			checkReport(ctx, c, errors.Annotate(err, "absoluting wrapper path: %q", exeArgs[0]).Err())
 			exeArgs[0] = absPath
 		}
 
 		cmdPath, err := exec.LookPath(exeArgs[0])
-		check(errors.Annotate(err, "wrapper not found: %q", exeArgs[0]).Err())
+		checkReport(ctx, c, errors.Annotate(err, "wrapper not found: %q", exeArgs[0]).Err())
 		exeArgs[0] = cmdPath
 	}
 
-	exeCmd := input.Build.Exe.Cmd[0]
-	payloadPath := input.PayloadPath
-	if len(input.Build.Exe.Cmd) == 0 {
+	exeCmd := c.input.Build.Exe.Cmd[0]
+	payloadPath := c.input.PayloadPath
+	if len(c.input.Build.Exe.Cmd) == 0 {
 		// TODO(iannucci): delete me with ExecutablePath.
-		payloadPath, exeCmd = path.Split(input.ExecutablePath)
+		payloadPath, exeCmd = path.Split(c.input.ExecutablePath)
 	} else {
-		for p, purpose := range input.Build.GetInfra().GetBuildbucket().GetAgent().GetPurposes() {
+		for p, purpose := range c.input.Build.GetInfra().GetBuildbucket().GetAgent().GetPurposes() {
 			if purpose == bbpb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD {
 				payloadPath = p
 				break
@@ -266,9 +290,9 @@ func processExeArgs(input *bbpb.BBAgentArgs, check func(err error)) []string {
 		}
 	}
 	exePath, err := processCmd(payloadPath, exeCmd)
-	check(err)
+	checkReport(ctx, c, err)
 	exeArgs = append(exeArgs, exePath)
-	exeArgs = append(exeArgs, input.Build.Exe.Cmd[1:]...)
+	exeArgs = append(exeArgs, c.input.Build.Exe.Cmd[1:]...)
 
 	return exeArgs
 }
@@ -377,24 +401,7 @@ func mainImpl() int {
 
 	// from this point forward we want to try to report errors to buildbucket,
 	// too.
-	check := func(err error) {
-		if err != nil {
-			logging.Errorf(cctx, err.Error())
-			if _, bbErr := bbclient.UpdateBuild(
-				cctx,
-				&bbpb.UpdateBuildRequest{
-					Build: &bbpb.Build{
-						Id:              input.Build.Id,
-						Status:          bbpb.Status_INFRA_FAILURE,
-						SummaryMarkdown: fmt.Sprintf("fatal error in startup: %s", err),
-					},
-					UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status", "build.summary_markdown"}},
-				}); bbErr != nil {
-				logging.Errorf(cctx, "Failed to report INFRA_FAILURE status to Buildbucket: %s", bbErr)
-			}
-			os.Exit(1)
-		}
-	}
+	bbclientInput := clientInput{bbclient, input}
 
 	cctx = setResultDBContext(cctx, input.Build, secrets)
 	prepareInputBuild(cctx, input.Build)
@@ -428,98 +435,23 @@ func mainImpl() int {
 		ExeAuth:      host.DefaultExeAuth("bbagent", input.KnownPublicGerritHosts),
 	}
 	cwd, err := os.Getwd()
-	check(errors.Annotate(err, "getting cwd").Err())
+	checkReport(ctx, bbclientInput, errors.Annotate(err, "getting cwd").Err())
 	opts.BaseDir = filepath.Join(cwd, "x")
 
 	initialJSONPB, err := (&jsonpb.Marshaler{
 		OrigName: true, Indent: "  ",
 	}).MarshalToString(input)
-	check(errors.Annotate(err, "marshalling input args").Err())
+	checkReport(ctx, bbclientInput, errors.Annotate(err, "marshalling input args").Err())
 	logging.Infof(ctx, "Input args:\n%s", initialJSONPB)
 
 	// Downloading cipd packages if any.
 	if stringset.NewFromSlice(input.Build.Input.Experiments...).Has(buildbucket.ExperimentBBAgentDownloadCipd) {
-		// Most likely happens in `led get-build` process where it creates from an old build
-		// before new Agent field was there. This new feature shouldn't work for those builds.
-		if input.Build.Infra.Buildbucket.Agent == nil {
-			check(errors.New("Cannot enable downloading cipd pkgs feature; Build Agent field is not set"))
-		}
-
-		agent := input.Build.Infra.Buildbucket.Agent
-		agent.Output = &bbpb.BuildInfra_Buildbucket_Agent_Output{
-			Status: bbpb.Status_STARTED,
-		}
-		updateReq := &bbpb.UpdateBuildRequest{
-			Build: &bbpb.Build{
-				Id: input.Build.Id,
-				Infra: &bbpb.BuildInfra{
-					Buildbucket: &bbpb.BuildInfra_Buildbucket{
-						Agent: agent,
-					},
-				},
-			},
-			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.infra.buildbucket.agent.output"}},
-			Mask:       readMask,
-		}
-		bldStartCipd, err := bbclient.UpdateBuild(cctx, updateReq)
-		if err != nil {
-			// Carry on and bear the non-fatal update failure.
-			logging.Warningf(ctx, "Failed to report build agent STARTED status: %s", err)
-		}
-		// The build has been canceled, bail out early.
-		if bldStartCipd.CancelTime != nil {
-			return cancelBuild(cctx, bbclient, bldStartCipd)
-		}
-
-		agent.Output.AgentPlatform = platform.CurrentPlatform()
-
-		// Encapsulate all the installation logic with a defer to set the
-		// TotalDuration. As we add more installation logic (e.g. RBE-CAS),
-		// TotalDuration should continue to surround that logic.
-		err = func() error {
-			start := clock.Now(ctx)
-			defer func() {
-				agent.Output.TotalDuration = &durationpb.Duration{
-					Seconds: int64(clock.Since(ctx, start).Round(time.Second).Seconds()),
-				}
-			}()
-			if err := prependPath(input.Build, cwd); err != nil {
-				return err
-			}
-			if err = installCipdPackages(ctx, input.Build, cwd); err != nil {
-				return err
-			}
-			return downloadCasFiles(ctx, input.Build, cwd)
-		}()
-
-		if err != nil {
-			logging.Errorf(ctx, "Failure in installing cipd packages: %s", err)
-			agent.Output.Status = bbpb.Status_FAILURE
-			agent.Output.SummaryHtml = err.Error()
-			updateReq.Build.Status = bbpb.Status_INFRA_FAILURE
-			updateReq.Build.SummaryMarkdown = "Failed to install cipd packages for this build"
-			updateReq.UpdateMask.Paths = append(updateReq.UpdateMask.Paths, "build.status", "build.summary_markdown")
-		} else {
-			agent.Output.Status = bbpb.Status_SUCCESS
-			if input.Build.Exe != nil {
-				updateReq.UpdateMask.Paths = append(updateReq.UpdateMask.Paths, "build.infra.buildbucket.agent.purposes")
-			}
-		}
-
-		bldCompleteCipd, bbErr := bbclient.UpdateBuild(cctx, updateReq)
-		if bbErr != nil {
-			logging.Warningf(ctx, "Failed to report build agent output status: %s", bbErr)
-		}
-		if err != nil {
-			os.Exit(-1)
-		}
-		// The build has been canceled, bail out early.
-		if bldCompleteCipd.CancelTime != nil {
-			return cancelBuild(cctx, bbclient, bldCompleteCipd)
+		if retcode := downloadCipdPackages(ctx, cwd, bbclientInput); retcode != 0 {
+			return retcode
 		}
 	}
 
-	exeArgs := processExeArgs(input, check)
+	exeArgs := processExeArgs(ctx, bbclientInput)
 	dispatcherOpts, dispatcherErrCh := channelOpts(cctx)
 	canceledBuildCh := newCloseOnceCh()
 	invokeErr := make(chan error)
@@ -527,10 +459,10 @@ func mainImpl() int {
 	// dispatcher.Channel will handle retries instead.
 	bbclientForDispatcher, _, err := newBuildsClient(cctx, input.Build.Infra.Buildbucket.GetHostname(), func() retry.Iterator { return nil })
 	if err != nil {
-		check(errors.Annotate(err, "could not connect to Buildbucket").Err())
+		checkReport(ctx, bbclientInput, errors.Annotate(err, "could not connect to Buildbucket").Err())
 	}
 	buildsCh, err := dispatcher.NewChannel(cctx, dispatcherOpts, mkSendFn(cctx, bbclientForDispatcher, input.Build.Id, canceledBuildCh))
-	check(errors.Annotate(err, "could not create builds dispatcher channel").Err())
+	checkReport(ctx, bbclientInput, errors.Annotate(err, "could not create builds dispatcher channel").Err())
 	defer buildsCh.CloseAndDrain(cctx)
 
 	shutdownCh := newCloseOnceCh()
@@ -576,7 +508,7 @@ func mainImpl() int {
 		statusDetails = build.StatusDetails
 	})
 	if err != nil {
-		check(errors.Annotate(err, "could not start luciexe host environment").Err())
+		checkReport(ctx, bbclientInput, errors.Annotate(err, "could not start luciexe host environment").Err())
 	}
 
 	var (
@@ -596,7 +528,7 @@ func mainImpl() int {
 		for {
 			select {
 			case err := <-invokeErr:
-				check(errors.Annotate(err, "could not invoke luciexe").Err())
+				checkReport(ctx, bbclientInput, errors.Annotate(err, "could not invoke luciexe").Err())
 			case err := <-dispatcherErrCh:
 				if !stopped && grpcutil.Code(err) == codes.InvalidArgument {
 					shutdownCh.close()
