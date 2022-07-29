@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8e7d57_de3b63ea",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-29T18:46:24Z",
+      "side": 1,
+      "message": "Done.\n\nNote that the lstrip doesn\u0027t work as you might expect; the argument is treated as a set of characters, and characters from that set are stripped until there are no more to strip.\n\n    \u003e\u003e\u003e \"..+\\\\..+foo\".lstrip(\"+.\\\\\")\n    \u0027foo\u0027\n    \u003e\u003e\u003e \".+\\..\\\\\".lstrip(\".+\\\\\")\n    \u0027\u0027\n  \nSo maybe\n\n    if f.path_regexp and f.path_regexp.startswith(r\u0027.+\\.\u0027):\n      exts.append(f.path_regexp[len(r\u0027.+\\.\u0027):])\n    \nis more straightforward or explicit?",
+      "parentUuid": "73e10781_3236689a",
+      "range": {
+        "startLine": 1553,
+        "startChar": 0,
+        "endLine": 1556,
+        "endChar": 48
+      },
+      "revId": "42ab8d241909c018d261e4165ef68d5832966fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a63edc37_e83174ea",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-28T20:07:00Z",
       "side": 1,
       "message": "this doesn\u0027t verify the path_regexp must start with `.+`. The idea is we don\u0027t want user to pass something like `.*_pb2\\.py`",
+      "range": {
+        "startLine": 468,
+        "startChar": 34,
+        "endLine": 468,
+        "endChar": 84
+      },
+      "revId": "42ab8d241909c018d261e4165ef68d5832966fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "398df58f_5fc283f3",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-29T18:46:24Z",
+      "side": 1,
+      "message": "Right, I think that the re_for_extension_re needs to change.\n\nNote, technically, .*_pb2\\.py *should* be possible. It\u0027s not actually the case that Tricium path_filters only works for file extensions. The issue with Tricium path_filters is that it uses glob patterns, rather than regex. So \".*_pb2\\.py\" could be converted to \"*_pb2.py\" and that would be fine.\n\nBut anyway in practice Tricium path_filters are only used for extensions, so keeping the restriction is OK with me; it makes it simpler. Trying to convert a wider range of regex to glob patterns is more complicated.\n\nIn the latest patchset, re_for_extension_re now changed to r\"\\.[*+]\\\\\\.\\w+\" so that it would match a slightly wider range of extension patterns, e.g. r\".*\\.py\" or  r\".+\\.X1\".",
+      "parentUuid": "a63edc37_e83174ea",
       "range": {
         "startLine": 468,
         "startChar": 34,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe9709b_6b8908c2",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-29T18:46:24Z",
+      "side": 1,
+      "message": "Good point. In this case the strip wouldn\u0027t remove the \"+\", which may be unexpected. This didn\u0027t break anything here because the extension pattern here is actually only used in the ext_to_gerrit_urls for validation, and doesn\u0027t end up in the actual Tricium config.\n\ntestdata/full_example.star has tests for what ends up in the actual config, which is determined by generators.star (more tests added in latest patchset).",
+      "parentUuid": "ec39c057_9df69ee1",
+      "revId": "42ab8d241909c018d261e4165ef68d5832966fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b00367fb_022fb810",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-07-28T20:07:00Z",
       "side": 1,
       "message": "why not move this after L480 and do the matching separately.\n\n```\nif not empty_host and not empty_project:\n  gerrit_url \u003d ...\n  if not re.submatch(re_for_gerrit_host_re, f.gerrit_host_regexp):\n    fail(..)\n  if not re.submatch(re_for_gerrit_project_re, f.gerrit_project_regexp):\n    fail(..)\n```",
+      "range": {
+        "startLine": 487,
+        "startChar": 1,
+        "endLine": 491,
+        "endChar": 81
+      },
+      "revId": "42ab8d241909c018d261e4165ef68d5832966fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "457783e6_f527aae4",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-07-29T18:46:24Z",
+      "side": 1,
+      "message": "Done, makes sense",
+      "parentUuid": "b00367fb_022fb810",
       "range": {
         "startLine": 487,
         "startChar": 1,
