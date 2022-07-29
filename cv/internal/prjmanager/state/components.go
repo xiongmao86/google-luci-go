@@ -287,12 +287,13 @@ func (s *State) validatePurgeCLTasks(c *prjpb.Component, ts []*prjpb.PurgeCLTask
 			panic(fmt.Errorf("clid must be set"))
 		case m.HasI64(id):
 			panic(fmt.Errorf("duplicated clid %d", id))
-		case t.GetReasons() == nil:
+		case t.GetPurgeReasons() == nil:
 			panic(fmt.Errorf("at least 1 reason must be given"))
 		}
-		for i, r := range t.GetReasons() {
-			if r.GetKind() == nil {
+		for i, r := range t.GetPurgeReasons() {
+			if r.GetClError().GetKind() == nil {
 				panic(fmt.Errorf("Reason #%d is nil", i))
+
 			}
 		}
 		m.AddI64(id)

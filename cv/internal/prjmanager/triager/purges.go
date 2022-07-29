@@ -37,8 +37,8 @@ func stagePurges(ctx context.Context, cls map[int64]*clInfo, pm pmState) ([]*prj
 			next = earliest(next, when)
 		default:
 			out = append(out, &prjpb.PurgeCLTask{
-				Reasons:   info.purgeReasons,
-				PurgingCl: &prjpb.PurgingCL{Clid: clid},
+				PurgeReasons: info.purgeReasons,
+				PurgingCl:    &prjpb.PurgingCL{Clid: clid},
 			})
 		}
 	}
