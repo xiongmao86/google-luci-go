@@ -84,7 +84,7 @@ func (p *Purger) Schedule(ctx context.Context, t *prjpb.PurgeCLTask) error {
 func (p *Purger) PurgeCL(ctx context.Context, task *prjpb.PurgeCLTask) error {
 	now := clock.Now(ctx)
 
-	if len(task.GetReasons()) == 0 {
+	if len(task.GetPurgeReasons()) == 0 {
 		return errors.Reason("no reasons given in %s", task).Err()
 	}
 
@@ -118,8 +118,13 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 	if err != nil {
 		return nil
 	}
-
-	msg, err := usertext.SFormatCLErrors(ctx, task.GetReasons(), cl, run.Mode(task.GetTrigger().GetMode()))
+	// TODO(robertocn): Group ClErrors by Trigger perform one cancellation per
+	// trigger in parallel.
+	reasons := make([]*changelist.CLError, 0, len(task.GetPurgeReasons()))
+	for _, pr := range task.GetPurgeReasons() {
+		reasons = append(reasons, pr.GetClError())
+	}
+	msg, err := usertext.SFormatCLErrors(ctx, reasons, cl, run.Mode(task.GetTrigger().GetMode()))
 	if err != nil {
 		return errors.Annotate(err, "CL %d of project %q", cl.ID, task.GetLuciProject()).Err()
 	}
