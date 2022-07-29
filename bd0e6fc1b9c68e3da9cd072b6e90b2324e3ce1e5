@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e088a8cc_f20fab4f",
+        "filename": "milo/frontend/resultui/src/context/store.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-07-29T03:16:16Z",
+      "side": 1,
+      "message": "This is automatically formatted by TS lint.\nIt\u0027s long because I set the line limit to 120 chars rather than 80 chars.\nI find 80 chars too limiting with typescript especially when there are long type annotations.\nThe downside is that occasionally we will get things like this.\nBut I think this is not a big deal.",
+      "parentUuid": "8ce79593_ede1178c",
+      "revId": "bd0e6fc1b9c68e3da9cd072b6e90b2324e3ce1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c291b76_7209ea41",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-29T02:16:35Z",
       "side": 1,
       "message": "would that cause a page refresh?",
+      "revId": "bd0e6fc1b9c68e3da9cd072b6e90b2324e3ce1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acaac415_bb17edb2",
+        "filename": "milo/frontend/resultui/src/pages/search_page/builders_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-07-29T03:16:16Z",
+      "side": 1,
+      "message": "What do you mean a page refresh?\n\nThe builder page is still SSR in go.\nThe request will hit the server.\nWe don\u0027t open this in a new tab. This matches the behavior of the existing search page.",
+      "parentUuid": "8c291b76_7209ea41",
       "revId": "bd0e6fc1b9c68e3da9cd072b6e90b2324e3ce1e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
