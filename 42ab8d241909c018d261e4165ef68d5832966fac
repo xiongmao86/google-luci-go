@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7814f89_cfa12f54",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-30T01:05:35Z",
+      "side": 1,
+      "message": "sgtm, please make the change.",
+      "parentUuid": "db8e7d57_de3b63ea",
+      "range": {
+        "startLine": 1553,
+        "startChar": 0,
+        "endLine": 1556,
+        "endChar": 48
+      },
+      "revId": "42ab8d241909c018d261e4165ef68d5832966fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a63edc37_e83174ea",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
         "patchSetId": 6
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Right, I think that the re_for_extension_re needs to change.\n\nNote, technically, .*_pb2\\.py *should* be possible. It\u0027s not actually the case that Tricium path_filters only works for file extensions. The issue with Tricium path_filters is that it uses glob patterns, rather than regex. So \".*_pb2\\.py\" could be converted to \"*_pb2.py\" and that would be fine.\n\nBut anyway in practice Tricium path_filters are only used for extensions, so keeping the restriction is OK with me; it makes it simpler. Trying to convert a wider range of regex to glob patterns is more complicated.\n\nIn the latest patchset, re_for_extension_re now changed to r\"\\.[*+]\\\\\\.\\w+\" so that it would match a slightly wider range of extension patterns, e.g. r\".*\\.py\" or  r\".+\\.X1\".",
       "parentUuid": "a63edc37_e83174ea",
+      "range": {
+        "startLine": 468,
+        "startChar": 34,
+        "endLine": 468,
+        "endChar": 84
+      },
+      "revId": "42ab8d241909c018d261e4165ef68d5832966fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "158e93e4_f3a1eacb",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-30T01:05:35Z",
+      "side": 1,
+      "message": "\u003e Note, technically, .*_pb2\\.py *should* be possible. It\u0027s not actually the case that Tricium path_filters only works for file extensions. The issue with Tricium path_filters is that it uses glob patterns, rather than regex. So \".*_pb2\\.py\" could be converted to \"*_pb2.py\" and that would be fine.\n\nThat\u0027s the exact reason I\u0027m restricting syntax to only `.+` or `.+\\.ext`",
+      "parentUuid": "398df58f_5fc283f3",
       "range": {
         "startLine": 468,
         "startChar": 34,
