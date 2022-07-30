@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e75de2f_de58d053",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-30T00:34:34Z",
+      "side": 1,
+      "message": "what if pubkeys is also at the top level? Should we just change it to .*?",
+      "range": {
+        "startLine": 517,
+        "startChar": 7,
+        "endLine": 517,
+        "endChar": 15
+      },
+      "revId": "5bf4d082d3fcfb05de2e866fa050f3e5cf43b5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
