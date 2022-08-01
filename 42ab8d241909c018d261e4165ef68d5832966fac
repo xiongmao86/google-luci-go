@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b7f22d_70f92228",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-01T20:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7814f89_cfa12f54",
+      "range": {
+        "startLine": 1553,
+        "startChar": 0,
+        "endLine": 1556,
+        "endChar": 48
+      },
+      "revId": "42ab8d241909c018d261e4165ef68d5832966fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a63edc37_e83174ea",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "\u003e Note, technically, .*_pb2\\.py *should* be possible. It\u0027s not actually the case that Tricium path_filters only works for file extensions. The issue with Tricium path_filters is that it uses glob patterns, rather than regex. So \".*_pb2\\.py\" could be converted to \"*_pb2.py\" and that would be fine.\n\nThat\u0027s the exact reason I\u0027m restricting syntax to only `.+` or `.+\\.ext`",
       "parentUuid": "398df58f_5fc283f3",
+      "range": {
+        "startLine": 468,
+        "startChar": 34,
+        "endLine": 468,
+        "endChar": 84
+      },
+      "revId": "42ab8d241909c018d261e4165ef68d5832966fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7bc4bbb_4a46c18b",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-01T20:53:33Z",
+      "side": 1,
+      "message": "Makes sense; btw now changing it back to only matching patterns starting with \".+\\.\".",
+      "parentUuid": "158e93e4_f3a1eacb",
       "range": {
         "startLine": 468,
         "startChar": 34,

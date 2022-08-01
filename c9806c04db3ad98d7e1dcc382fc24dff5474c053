@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c693ab_8aa56ccb",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-01T20:53:33Z",
+      "side": 1,
+      "message": "Done. Also edited this to make it explicit that the path regexp must start with a literal \".+\\.\".",
+      "parentUuid": "414b0122_c764e719",
+      "range": {
+        "startLine": 474,
+        "startChar": 32,
+        "endLine": 474,
+        "endChar": 47
+      },
+      "revId": "c9806c04db3ad98d7e1dcc382fc24dff5474c053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9bb3e00_beff51b7",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b241d232_4b0b1dfc",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-01T20:53:33Z",
+      "side": 1,
+      "message": "I agree.\n\nAlthough the main problem with adding stuff that you probably don\u0027t need is increasing technical debt. In this case, I\u0027ve already written this and we\u0027re planning to delete this whole thing after migration to location_filters, so I don\u0027t believe it\u0027s really increasing tech debt; I think I can just leave it here.",
+      "parentUuid": "b9bb3e00_beff51b7",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 9
+      },
+      "revId": "c9806c04db3ad98d7e1dcc382fc24dff5474c053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f4c1828_2197bfb3",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-30T01:05:35Z",
       "side": 1,
       "message": "2\n\nThis diff is likely to be gone after you land https://crrev.com/c/3783795 and rebase.",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "c9806c04db3ad98d7e1dcc382fc24dff5474c053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe3a0a8_7c62e9b8",
+        "filename": "lucicfg/version.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-01T20:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f4c1828_2197bfb3",
       "range": {
         "startLine": 27,
         "startChar": 17,
