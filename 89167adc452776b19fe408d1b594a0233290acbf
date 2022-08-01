@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6061ecbd_db97568c",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-01T20:19:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac271585_25e7f1bc",
+      "range": {
+        "startLine": 119,
+        "startChar": 24,
+        "endLine": 119,
+        "endChar": 33
+      },
+      "revId": "89167adc452776b19fe408d1b594a0233290acbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8082c868_83bb6375",
@@ -72,6 +96,30 @@
       "writtenOn": "2022-07-29T21:57:05Z",
       "side": 1,
       "message": "missingDef ?",
+      "range": {
+        "startLine": 412,
+        "startChar": 9,
+        "endLine": 412,
+        "endChar": 22
+      },
+      "revId": "89167adc452776b19fe408d1b594a0233290acbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac1240f_f2dcc0ba",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-01T20:19:50Z",
+      "side": 1,
+      "message": "phew.. good catch!!",
+      "parentUuid": "8082c868_83bb6375",
       "range": {
         "startLine": 412,
         "startChar": 9,
