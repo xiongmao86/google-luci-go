@@ -22,6 +22,30 @@
       },
       "revId": "5bf4d082d3fcfb05de2e866fa050f3e5cf43b5b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59d906e_87e3b8d6",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-01T19:04:35Z",
+      "side": 1,
+      "message": "That would be possible. Technically it would also be possible that pubkeys is in the project part and \"pub\" is at the root level.\n\nIn practice, I believe the one case that looks like this is meant to match files in https://source.corp.google.com/fuchsia-infra/turquoise/salt/salt/ipxe-server/files/pubkeys/\n\nAnd it should all be unambiguous once we migrate to only location_filters soon :-)",
+      "parentUuid": "7e75de2f_de58d053",
+      "range": {
+        "startLine": 517,
+        "startChar": 7,
+        "endLine": 517,
+        "endChar": 15
+      },
+      "revId": "5bf4d082d3fcfb05de2e866fa050f3e5cf43b5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
