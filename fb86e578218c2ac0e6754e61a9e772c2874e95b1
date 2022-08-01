@@ -22,6 +22,30 @@
       },
       "revId": "fb86e578218c2ac0e6754e61a9e772c2874e95b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c427305_91bccb86",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-01T22:42:13Z",
+      "side": 1,
+      "message": "Right; I don\u0027t think it\u0027s strictly necessary, but I added it in order to be extra clear/explicit that the starts with `ext_prefix` and that\u0027s the same prefix that\u0027s being removed.",
+      "parentUuid": "ca3849df_99889145",
+      "range": {
+        "startLine": 459,
+        "startChar": 50,
+        "endLine": 459,
+        "endChar": 75
+      },
+      "revId": "fb86e578218c2ac0e6754e61a9e772c2874e95b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
