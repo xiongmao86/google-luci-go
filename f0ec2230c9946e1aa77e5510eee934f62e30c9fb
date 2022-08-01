@@ -39,6 +39,30 @@
       },
       "revId": "f0ec2230c9946e1aa77e5510eee934f62e30c9fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539a167f_37c376d3",
+        "filename": "cv/internal/tryjob/execute/retry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-01T20:46:12Z",
+      "side": 1,
+      "message": "that would create unnecessary object (the blank retry config) but if that way increase the readability, I\u0027m okay with doing it since the cost is trivial.",
+      "parentUuid": "b5014b57_af5cf9ae",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 1
+      },
+      "revId": "f0ec2230c9946e1aa77e5510eee934f62e30c9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
