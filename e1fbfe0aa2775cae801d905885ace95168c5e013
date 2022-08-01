@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7c8979e_aa65c59b",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-01T18:39:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this. We set build.Infra.Bbagent.PayloadPath in ScheduleBuild, then why not build.Infra.Buildbucket.Agent.Purposes (which is also suppose to replace build.Infra.Bbagent.PayloadPath eventually)?",
+      "parentUuid": "734e18f7_b7f4726d",
+      "range": {
+        "startLine": 1050,
+        "startChar": 3,
+        "endLine": 1050,
+        "endChar": 19
+      },
+      "revId": "e1fbfe0aa2775cae801d905885ace95168c5e013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79699a3c_878be416",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 2
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eec94066_16f2c95f",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-01T18:39:55Z",
+      "side": 1,
+      "message": "I\u0027ll need it in led refactoring.",
+      "parentUuid": "79699a3c_878be416",
+      "range": {
+        "startLine": 131,
+        "startChar": 26,
+        "endLine": 131,
+        "endChar": 52
+      },
+      "revId": "e1fbfe0aa2775cae801d905885ace95168c5e013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac600a98_81c0b61f",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2022-08-01T16:54:02Z",
       "side": 1,
       "message": "According to the 1st comment, this refactor is not needed as well 😊\n\nThe `PayloadPath` is only been used here [1], which is after bbagent downloads cipd. So the PURPOSE_EXE_PAYLOAD will have already been set. And [1] will successfully detect which path to use. If you worry about CAS input, I believe `led` already sets the `PURPOSE_EXE_PAYLOAD`.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/main.go;l\u003d279;drc\u003d64cd4f5901733b2da2692a5f0bfb1e245f217d71",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 13
+      },
+      "revId": "e1fbfe0aa2775cae801d905885ace95168c5e013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e105ecdf_d6455da6",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-01T18:39:55Z",
+      "side": 1,
+      "message": "Same as above. I need PayloadPath in led.",
+      "parentUuid": "ac600a98_81c0b61f",
       "range": {
         "startLine": 133,
         "startChar": 2,
