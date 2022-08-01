@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "e1fbfe0aa2775cae801d905885ace95168c5e013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "734e18f7_b7f4726d",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-01T16:54:02Z",
+      "side": 1,
+      "message": "Purpose shouldn\u0027t be set on ScheduleBuild side. Our plan is to have bbagent fully manage which path it wants to install exe in - https://docs.google.com/document/d/15Xr-tWunCFOylQFzHXByR2c2ppkTlHR3mATeGLGDvhI/edit#heading\u003dh.161epmjbtckd\n\n\nbtw, the exe_payload path is controlled by bbagent here [1]. It will set the `PURPOSE_EXE_PAYLOAD` for every build.   \n[1]https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/cipd.go;l\u003d40;drc\u003d14bc3aaa6fece1749066d015d09b72f923543ca7",
+      "range": {
+        "startLine": 1050,
+        "startChar": 3,
+        "endLine": 1050,
+        "endChar": 19
+      },
+      "revId": "e1fbfe0aa2775cae801d905885ace95168c5e013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79699a3c_878be416",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-01T16:54:02Z",
+      "side": 1,
+      "message": "emm, moving to protoutil seems unnecessary? And also only L545 uses CacheDir. According to the build.infra.bbagent proto[1], it\u0027s a required field. we want the bbagent to be panic if build.Infra.Bbagent.CacheDir is not set, instead of using an empty path returned by `b.GetInfra().GetBbagent().GetCacheDir()` \n\n\n\n[1]https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/build.proto;l\u003d778;drc\u003d79d1875fa181c245afeb67f0643fbcfeef2302b5",
+      "range": {
+        "startLine": 131,
+        "startChar": 26,
+        "endLine": 131,
+        "endChar": 52
+      },
+      "revId": "e1fbfe0aa2775cae801d905885ace95168c5e013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac600a98_81c0b61f",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-01T16:54:02Z",
+      "side": 1,
+      "message": "According to the 1st comment, this refactor is not needed as well 😊\n\nThe `PayloadPath` is only been used here [1], which is after bbagent downloads cipd. So the PURPOSE_EXE_PAYLOAD will have already been set. And [1] will successfully detect which path to use. If you worry about CAS input, I believe `led` already sets the `PURPOSE_EXE_PAYLOAD`.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/main.go;l\u003d279;drc\u003d64cd4f5901733b2da2692a5f0bfb1e245f217d71",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 13
+      },
+      "revId": "e1fbfe0aa2775cae801d905885ace95168c5e013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
