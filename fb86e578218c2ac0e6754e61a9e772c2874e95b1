@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca3849df_99889145",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-01T22:30:39Z",
+      "side": 1,
+      "message": "nit: if you change re_for_ext_re to \u003d  `r\"^\\.\\+\\\\\\.(\\w+)$\"`, I don\u0027t think you\u0027ll need this.",
+      "range": {
+        "startLine": 459,
+        "startChar": 50,
+        "endLine": 459,
+        "endChar": 75
+      },
+      "revId": "fb86e578218c2ac0e6754e61a9e772c2874e95b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
