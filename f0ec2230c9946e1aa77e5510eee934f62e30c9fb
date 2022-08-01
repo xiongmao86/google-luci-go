@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "f0ec2230c9946e1aa77e5510eee934f62e30c9fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5014b57_af5cf9ae",
+        "filename": "cv/internal/tryjob/execute/retry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-01T20:43:56Z",
+      "side": 1,
+      "message": "I probably don\u0027t understand protos enough, but why not just comparing against a blank retryconfig?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 1
+      },
+      "revId": "f0ec2230c9946e1aa77e5510eee934f62e30c9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
