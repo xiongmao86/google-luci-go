@@ -1046,6 +1046,9 @@ func setInfraAgent(build *pb.Build, globalCfg *pb.SettingsCfg) error {
 	if err := setInfraAgentSource(build, globalCfg); err != nil {
 		return err
 	}
+	build.Infra.Buildbucket.Agent.Purposes = map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+		"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+	}
 	return nil
 }
 
