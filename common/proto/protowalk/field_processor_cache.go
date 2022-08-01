@@ -17,6 +17,7 @@ package protowalk
 import (
 	"fmt"
 	"reflect"
+	//"strings"
 	"sync"
 
 	"google.golang.org/protobuf/reflect/protoreflect"
@@ -107,6 +108,7 @@ func generateCacheEntry(msg protoreflect.MessageDescriptor, processor *procBundl
 			fieldNum:    field.Number(),
 			ProcessAttr: processor.sel(field),
 		}
+		//fmt.Println(strings.Repeat(" ", deepness), "field_name", field.FullName())
 
 		if !value.ProcessAttr.Valid() {
 			panic(fmt.Errorf("(%T).ShouldProcess returned invalid ProcessAttr value: %d",
