@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7efcc50e_4b9968e1",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-02T22:48:26Z",
+      "side": 1,
+      "message": "hmm... but I thought that is only when mutate modifies the patchset number right? cancelling the NPR shouldn\u0027t modify the patchset number iiuc.",
+      "parentUuid": "b376ca1d_a13584de",
+      "range": {
+        "startLine": 130,
+        "startChar": 63,
+        "endLine": 130,
+        "endChar": 83
+      },
+      "revId": "b3864313d286e986f21f5917c4ab2af0a62bbe28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f59c76f0_93aa79d2",

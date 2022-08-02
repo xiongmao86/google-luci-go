@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494be906_591e29f1",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-02T22:48:26Z",
+      "side": 1,
+      "message": "nit: return in.CLMutator ....",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 236,
+        "endChar": 13
+      },
+      "revId": "569cac7395530769179a05f03d41e15a306fd855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e1ee73_c6e68405",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-02T22:48:26Z",
+      "side": 1,
+      "message": "nit-nit: This sounds unreal. I\u0027d change to \"cancelling new patchset run trigger\"",
+      "range": {
+        "startLine": 214,
+        "startChar": 20,
+        "endLine": 214,
+        "endChar": 50
+      },
+      "revId": "569cac7395530769179a05f03d41e15a306fd855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "548524d6_dbd11cf2",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-02T22:48:26Z",
+      "side": 1,
+      "message": "Del? or just change outer Convey to \"Cancelling NewPatchsetRun succeeds\"",
+      "revId": "569cac7395530769179a05f03d41e15a306fd855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
