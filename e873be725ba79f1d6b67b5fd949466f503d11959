@@ -153,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b12d20e_93679749",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-02T20:53:43Z",
+      "side": 1,
+      "message": "SG. (I don\u0027t have strong opinion on this)",
+      "parentUuid": "ad7ffca9_a6f53d13",
+      "revId": "e873be725ba79f1d6b67b5fd949466f503d11959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8aa2c58_5eceef54",
