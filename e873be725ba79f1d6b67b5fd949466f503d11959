@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74f89d2_780eb247",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-02T20:51:09Z",
+      "side": 1,
+      "message": "That will be the next CL (I like to do \"reorganizing CLs\" as a dedicated change)",
+      "parentUuid": "713e22d3_10081b27",
+      "range": {
+        "startLine": 198,
+        "startChar": 5,
+        "endLine": 198,
+        "endChar": 18
+      },
+      "revId": "e873be725ba79f1d6b67b5fd949466f503d11959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e4bddb4_8b9da0d6",
@@ -72,6 +96,24 @@
       "writtenOn": "2022-08-02T18:50:08Z",
       "side": 1,
       "message": "Not related to this CL, but prepareInputBuild is kinda stale now.\n\nWe should use the updatedBuild\u0027s UpdateTime and StartTime to prepare the input build. It means we need to change the readMask for the above UpdateBuild request as well.\n\nCould you make this change in a follow-up CL?",
+      "revId": "e873be725ba79f1d6b67b5fd949466f503d11959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fcb1b0e_3eb39a1c",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-02T20:51:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1e4bddb4_8b9da0d6",
       "revId": "e873be725ba79f1d6b67b5fd949466f503d11959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -95,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad7ffca9_a6f53d13",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-02T20:51:09Z",
+      "side": 1,
+      "message": "I think it simplifies the way the main function \"scans\", which is why I like this change (my brain split is 70% for the change 30% keep as is)",
+      "parentUuid": "f14746d6_52c1bd0e",
+      "revId": "e873be725ba79f1d6b67b5fd949466f503d11959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8aa2c58_5eceef54",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 1
@@ -106,6 +166,30 @@
       "writtenOn": "2022-08-02T18:50:08Z",
       "side": 1,
       "message": "I think this piece of code could be pulled out. Actually I\u0027d make a func called \"finalizeBuild\" for it. And rename current \"finalizeBuild\" to something else like \"readyToFinalizeBuild\" or something.",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 2
+      },
+      "revId": "e873be725ba79f1d6b67b5fd949466f503d11959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd9b8f4_948edcf6",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-02T20:51:09Z",
+      "side": 1,
+      "message": "I\u0027ll make a follow up CL to finalize build and retcode as another function",
+      "parentUuid": "e8aa2c58_5eceef54",
       "range": {
         "startLine": 569,
         "startChar": 0,
