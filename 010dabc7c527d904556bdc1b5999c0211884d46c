@@ -46,6 +46,30 @@
       },
       "revId": "010dabc7c527d904556bdc1b5999c0211884d46c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d9d9cc_817418f1",
+        "filename": "milo/frontend/resultui/src/pages/search_page/index.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-08-02T06:49:30Z",
+      "side": 1,
+      "message": "I mean `pageState.builderLoader \u003d\u003d\u003d undefined || pageState.builderLoader?.isLoading`\ni.e. if the builder is not ready, we treat it as the builder is loading.\n\n`??` falls back to the second expression (`true` in this case) when the first expression evaluates to null or undefined. (Unlike `\u0026\u0026` , `??` doesn\u0027t fallback to the second expression when the first one evaluates to false).",
+      "parentUuid": "18308672_7244cef1",
+      "range": {
+        "startLine": 69,
+        "startChar": 45,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "010dabc7c527d904556bdc1b5999c0211884d46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
