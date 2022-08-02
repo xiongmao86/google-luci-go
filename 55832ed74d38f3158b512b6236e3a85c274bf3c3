@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5e854a_7ee05dfd",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-02T17:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "980b8cef_d914c63e",
+      "revId": "55832ed74d38f3158b512b6236e3a85c274bf3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6984f914_f8d6e3c8",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-08-01T21:27:54Z",
       "side": 1,
       "message": "nit: in favor of pruge_reasons.",
+      "range": {
+        "startLine": 192,
+        "startChar": 15,
+        "endLine": 192,
+        "endChar": 16
+      },
+      "revId": "55832ed74d38f3158b512b6236e3a85c274bf3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a75d105_c3cb9aef",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-02T17:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6984f914_f8d6e3c8",
       "range": {
         "startLine": 192,
         "startChar": 15,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee67288b_1284f9ba",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-02T17:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6586b7f_ffdc8e01",
+      "range": {
+        "startLine": 193,
+        "startChar": 53,
+        "endLine": 193,
+        "endChar": 54
+      },
+      "revId": "55832ed74d38f3158b512b6236e3a85c274bf3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6447df21_ac172493",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-08-01T21:27:54Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 54
+      },
+      "revId": "55832ed74d38f3158b512b6236e3a85c274bf3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42b65d7_03c41555",
+        "filename": "cv/internal/prjmanager/prjpb/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-02T17:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6447df21_ac172493",
       "range": {
         "startLine": 60,
         "startChar": 1,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2fb004_fa6621d6",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-02T17:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3a2cb3a_4a1bc509",
+      "range": {
+        "startLine": 290,
+        "startChar": 1,
+        "endLine": 291,
+        "endChar": 55
+      },
+      "revId": "55832ed74d38f3158b512b6236e3a85c274bf3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aeb6522_b814f992",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-08-01T21:27:54Z",
       "side": 1,
       "message": "should we also check one of the applies_to is provided?",
+      "range": {
+        "startLine": 296,
+        "startChar": 3,
+        "endLine": 296,
+        "endChar": 4
+      },
+      "revId": "55832ed74d38f3158b512b6236e3a85c274bf3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca71df5_f372ee34",
+        "filename": "cv/internal/prjmanager/state/components.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-02T17:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aeb6522_b814f992",
       "range": {
         "startLine": 296,
         "startChar": 3,
