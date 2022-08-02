@@ -16,6 +16,104 @@
       "message": "I\u0027m actually pretty ambivalent about what else can be pulled out of mainImpl() right now; any feedback along those lines would also be helpful",
       "revId": "e873be725ba79f1d6b67b5fd949466f503d11959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "465e66f9_e995b75d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-02T18:50:08Z",
+      "side": 1,
+      "message": "I have added some comments on the things I can think of right now. We could re-evaluate the current main.go after all the refactoring and see what else can we do.",
+      "parentUuid": "8731e3cb_3c5a7b64",
+      "revId": "e873be725ba79f1d6b67b5fd949466f503d11959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "713e22d3_10081b27",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-02T18:50:08Z",
+      "side": 1,
+      "message": "Could you re-organize the functions? Probably in the same order as mainImpl calls them. It\u0027ll making finding functions easier.",
+      "range": {
+        "startLine": 198,
+        "startChar": 5,
+        "endLine": 198,
+        "endChar": 18
+      },
+      "revId": "e873be725ba79f1d6b67b5fd949466f503d11959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4bddb4_8b9da0d6",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-02T18:50:08Z",
+      "side": 1,
+      "message": "Not related to this CL, but prepareInputBuild is kinda stale now.\n\nWe should use the updatedBuild\u0027s UpdateTime and StartTime to prepare the input build. It means we need to change the readMask for the above UpdateBuild request as well.\n\nCould you make this change in a follow-up CL?",
+      "revId": "e873be725ba79f1d6b67b5fd949466f503d11959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14746d6_52c1bd0e",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-02T18:50:08Z",
+      "side": 1,
+      "message": "I\u0027m actually on the fence for this change. I think it\u0027 also fine to keep it as is.",
+      "revId": "e873be725ba79f1d6b67b5fd949466f503d11959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8aa2c58_5eceef54",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-02T18:50:08Z",
+      "side": 1,
+      "message": "I think this piece of code could be pulled out. Actually I\u0027d make a func called \"finalizeBuild\" for it. And rename current \"finalizeBuild\" to something else like \"readyToFinalizeBuild\" or something.",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 2
+      },
+      "revId": "e873be725ba79f1d6b67b5fd949466f503d11959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
