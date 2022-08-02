@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8731e3cb_3c5a7b64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-02T01:26:15Z",
+      "side": 1,
+      "message": "I\u0027m actually pretty ambivalent about what else can be pulled out of mainImpl() right now; any feedback along those lines would also be helpful",
+      "revId": "e873be725ba79f1d6b67b5fd949466f503d11959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
