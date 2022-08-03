@@ -213,11 +213,26 @@ func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64) (cl
 	return clientInput{bbclient, input}, secrets
 }
 
-func prepareInputBuild(ctx context.Context, build *bbpb.Build) {
-	// mark started
-	build.Status = bbpb.Status_STARTED
-	now := timestamppb.New(clock.Now(ctx))
-	build.StartTime, build.UpdateTime = now, now
+// prepareInputBuild sets status=STARTED and adds log entries
+func prepareInputBuild(ctx context.Context, ci clientInput) int {
+
+	updatedBuild, err := ci.bbclient.UpdateBuild(
+		ctx,
+		&bbpb.UpdateBuildRequest{
+			Build: &bbpb.Build{
+				Id:     ci.input.Build.Id,
+				Status: bbpb.Status_STARTED,
+			},
+			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status"}},
+			Mask:       readMask,
+		})
+	check(ctx, errors.Annotate(err, "failed to report status STARTED to Buildbucket").Err())
+	// The build has been canceled, bail out early.
+	if updatedBuild.CancelTime != nil {
+		return cancelBuild(ctx, ci.bbclient, updatedBuild)
+	}
+
+	ci.input.Build.StartTime, ci.input.Build.UpdateTime = updatedBuild.StartTime, updatedBuild.UpdateTime
 	// TODO(iannucci): this is sketchy, but we preemptively add the log entries
 	// for the top level user stdout/stderr streams.
 	//
@@ -225,14 +240,14 @@ func prepareInputBuild(ctx context.Context, build *bbpb.Build) {
 	// Output.Logs, but host.Run makes a copy of this build immediately. Find
 	// a way to set these up nicely (maybe have opts.BaseBuild be a function
 	// returning an immutable bbpb.Build?).
-	build.Output = &bbpb.Build_Output{
+	ci.input.Build.Output = &bbpb.Build_Output{
 		Logs: []*bbpb.Log{
 			{Name: "stdout", Url: "stdout"},
 			{Name: "stderr", Url: "stderr"},
 		},
 	}
-	populateSwarmingInfoFromEnv(build, environ.System())
-	return
+	populateSwarmingInfoFromEnv(ci.input.Build, environ.System())
+	return 0
 }
 
 func resolveExe(path string) (string, error) {
@@ -400,26 +415,11 @@ func mainImpl() int {
 	}
 	defer cancel()
 
-	// We send a single status=STARTED here, and will send the final build status
-	// after the user executable completes.
-	updatedBuild, err := bbclientInput.bbclient.UpdateBuild(
-		cctx,
-		&bbpb.UpdateBuildRequest{
-			Build: &bbpb.Build{
-				Id:     bbclientInput.input.Build.Id,
-				Status: bbpb.Status_STARTED,
-			},
-			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status"}},
-			Mask:       readMask,
-		})
-	check(ctx, errors.Annotate(err, "failed to report status STARTED to Buildbucket").Err())
-	// The build has been canceled, bail out early.
-	if updatedBuild.CancelTime != nil {
-		return cancelBuild(ctx, bbclientInput.bbclient, updatedBuild)
+	if retcode := prepareInputBuild(cctx, bbclientInput); retcode != 0 {
+		return retcode
 	}
 
 	cctx = setResultDBContext(cctx, bbclientInput.input.Build, secrets)
-	prepareInputBuild(cctx, bbclientInput.input.Build)
 
 	// TODO(crbug.com/1211789) - As part of adding 'dry_run' functionality
 	// to ScheduleBuild, it was necessary to start saving `tags` in the
