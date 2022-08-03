@@ -33,6 +33,24 @@
       "message": "Ah I was just thinking to pass updatedBuild to prepareInputBuild()... Not necessarily do this UpdateBuild inside prepareInputBuild()",
       "revId": "ed1be26d24533ab9484205f7f125599a234bedb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4277d3ea_4f1931f3",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-03T00:21:40Z",
+      "side": 1,
+      "message": "Makes sense, I do not understand logically why they are separate, since the start of prepareInputBuild is to set status\u003dSTARTED, which is mostly what UpdateBuild does - is there a strong reason to set STATUS\u003dSTARTED twice?",
+      "parentUuid": "14432abb_19946bc3",
+      "revId": "ed1be26d24533ab9484205f7f125599a234bedb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
