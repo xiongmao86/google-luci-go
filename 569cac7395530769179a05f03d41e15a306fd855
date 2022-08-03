@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2865a1_5e806863",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-03T20:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "494be906_591e29f1",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 236,
+        "endChar": 13
+      },
+      "revId": "569cac7395530769179a05f03d41e15a306fd855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e1ee73_c6e68405",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b09d244_ffabcbbe",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-03T20:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52e1ee73_c6e68405",
+      "range": {
+        "startLine": 214,
+        "startChar": 20,
+        "endLine": 214,
+        "endChar": 50
+      },
+      "revId": "569cac7395530769179a05f03d41e15a306fd855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "548524d6_dbd11cf2",
@@ -60,6 +108,24 @@
       "writtenOn": "2022-08-02T22:48:26Z",
       "side": 1,
       "message": "Del? or just change outer Convey to \"Cancelling NewPatchsetRun succeeds\"",
+      "revId": "569cac7395530769179a05f03d41e15a306fd855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f13ec3_fb399e10",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-03T20:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "548524d6_dbd11cf2",
       "revId": "569cac7395530769179a05f03d41e15a306fd855",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

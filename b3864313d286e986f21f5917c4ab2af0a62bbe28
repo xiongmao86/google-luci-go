@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad90b812_b246e740",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-03T20:45:05Z",
+      "side": 1,
+      "message": "I am confused. Cancelling a new patchset run is done by updating the TriggerNewPatchsetRunAfterPS so that the run is no longer triggered (by trigger.Find no longer finding the npr trigger).\n\nWhat am I misunderstanding?",
+      "parentUuid": "7efcc50e_4b9968e1",
+      "range": {
+        "startLine": 130,
+        "startChar": 63,
+        "endLine": 130,
+        "endChar": 83
+      },
+      "revId": "b3864313d286e986f21f5917c4ab2af0a62bbe28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f59c76f0_93aa79d2",
         "filename": "cv/internal/gerrit/cancel/cancel_test.go",
         "patchSetId": 5
