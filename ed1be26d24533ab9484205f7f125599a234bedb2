@@ -51,6 +51,24 @@
       "parentUuid": "14432abb_19946bc3",
       "revId": "ed1be26d24533ab9484205f7f125599a234bedb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6efbf6_f07a8189",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-03T00:33:44Z",
+      "side": 1,
+      "message": "We set build.Status \u003d bbpb.Status_STARTED here is to update the local copy\u0027s status, while the UpdateBuild() RPC was to update the build at Buildbucket server side. And yes we still need to set the status here to make the local copy up to date.\n\nTo make things a bit more clear, you could do\nbuild.Status \u003d updateBuild.Status\nbuild.StartTime \u003d updateBuild.StartTime\nbuild.UpdateTime \u003d updateBuild.UpdateTime",
+      "parentUuid": "4277d3ea_4f1931f3",
+      "revId": "ed1be26d24533ab9484205f7f125599a234bedb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
