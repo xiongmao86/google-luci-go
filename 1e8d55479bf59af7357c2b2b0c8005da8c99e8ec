@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "1e8d55479bf59af7357c2b2b0c8005da8c99e8ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad63efd_17a8db2b",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-04T16:27:53Z",
+      "side": 1,
+      "message": "This approach is definitely not perfect as it could lead to false positive. But in order to categorize the use case super correctly would require a much larger overhaul. Thus, I just take this shortcut as it should be enough to serve the purpose here.",
+      "range": {
+        "startLine": 373,
+        "startChar": 59,
+        "endLine": 374,
+        "endChar": 62
+      },
+      "revId": "1e8d55479bf59af7357c2b2b0c8005da8c99e8ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
