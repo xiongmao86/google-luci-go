@@ -22,6 +22,8 @@ import (
 	"os"
 	"sync"
 	"sync/atomic"
+
+	"go.chromium.org/luci/common/errors"
 )
 
 // This file has no tests, but contains definition of a mock for 'storage'
@@ -90,7 +92,7 @@ func (s *mockedStorage) download(ctx context.Context, url string, output io.Writ
 
 	body := s.getStored(url)
 	if body == "" {
-		return ErrDownloadError
+		return errors.Reason("mocked downloaded error").Err()
 	}
 
 	_, err := io.MultiWriter(output, h).Write([]byte(body))

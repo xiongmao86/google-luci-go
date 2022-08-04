@@ -17,10 +17,11 @@ package pkg
 import (
 	"bytes"
 	"context"
-	"fmt"
 	"io"
 	"os"
 	"sync"
+
+	"go.chromium.org/luci/common/errors"
 )
 
 // Source is an underlying data source with CIPD package data.
@@ -94,7 +95,7 @@ type ReadSeekerSource struct {
 
 func (r *ReadSeekerSource) ReadAt(data []byte, off int64) (int, error) {
 	if off < 0 {
-		return 0, fmt.Errorf("ReadSeekerSource.ReadAt: negative offset")
+		return 0, errors.Reason("ReadSeekerSource.ReadAt: negative offset").Err()
 	}
 
 	// Make sure we don't exceed the advertised size even if the underlying
