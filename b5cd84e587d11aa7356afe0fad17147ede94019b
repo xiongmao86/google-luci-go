@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "b5cd84e587d11aa7356afe0fad17147ede94019b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb2276b_1b108cc6",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-04T00:04:45Z",
+      "side": 1,
+      "message": "might be worth adding a comment with an example in each clause.",
+      "range": {
+        "startLine": 153,
+        "startChar": 1,
+        "endLine": 160,
+        "endChar": 3
+      },
+      "revId": "b5cd84e587d11aa7356afe0fad17147ede94019b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
