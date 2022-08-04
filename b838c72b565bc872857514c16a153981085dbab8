@@ -1,6 +1,63 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb95d39_0304c3d2",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-04T23:50:18Z",
+      "side": 1,
+      "message": "Del",
+      "revId": "b838c72b565bc872857514c16a153981085dbab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e3b042_63929e1b",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-04T23:50:18Z",
+      "side": 1,
+      "message": "Del",
+      "revId": "b838c72b565bc872857514c16a153981085dbab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4e0ba3_4db30543",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-04T23:50:18Z",
+      "side": 1,
+      "message": "nit: I\u0027d move this inside the isMergeCommit if block. i.e.\n```\nif isMergeCommit(gerrit) {\n  if hostAndProjectMatch(compiled, host, project) {\n    return true, nil\n  }\n  continue\n}\n//...\n```\nI think we should keep the special logic for merge commit contained. Right now, the code is implicitly relying on the assumption that the merge commit won\u0027t have any files in order to handle the use case that `isMergeCommit and not hostProjMatched`. My suggestion is definitely more verbose, but makes the code more explicit.",
+      "range": {
+        "startLine": 55,
+        "startChar": 30,
+        "endLine": 55,
+        "endChar": 74
+      },
+      "revId": "b838c72b565bc872857514c16a153981085dbab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9ba19f13_8c6b8b90",
@@ -14,6 +71,24 @@
       "writtenOn": "2022-08-04T23:07:41Z",
       "side": 1,
       "message": "Note, this function has to behave differently than the matching above, because it has to return true if they could match for any possible path; but as of this patchset it\u0027s not yet correct in the case of default include (first filter exclude).",
+      "revId": "b838c72b565bc872857514c16a153981085dbab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a56d1f_f7c351c4",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-04T23:50:18Z",
+      "side": 1,
+      "message": "why can\u0027t we use the exact matching logic above except that `match(f.pathRE, path)` always returns true?",
+      "parentUuid": "9ba19f13_8c6b8b90",
       "revId": "b838c72b565bc872857514c16a153981085dbab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
