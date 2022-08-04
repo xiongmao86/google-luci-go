@@ -33,6 +33,23 @@
       "message": "friendly ping for this CL stack",
       "revId": "b4ba329739872916bbe740a4866ff3f1d91abf82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4191d692_eb56b138",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-04T16:32:46Z",
+      "side": 1,
+      "message": "nit: del",
+      "revId": "b4ba329739872916bbe740a4866ff3f1d91abf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
