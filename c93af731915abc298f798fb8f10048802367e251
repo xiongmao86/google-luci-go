@@ -63,6 +63,30 @@
       },
       "revId": "c93af731915abc298f798fb8f10048802367e251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b5de7d_bbb2bb9b",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-04T18:42:26Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "07dd48c3_59c34983",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "c93af731915abc298f798fb8f10048802367e251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
