@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "c93af731915abc298f798fb8f10048802367e251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ca95b3_98ca8954",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-04T18:09:39Z",
+      "side": 1,
+      "message": "why don\u0027t we want both still?",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "c93af731915abc298f798fb8f10048802367e251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
