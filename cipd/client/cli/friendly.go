@@ -17,7 +17,6 @@ package cli
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"flag"
 	"fmt"
 	"io/ioutil"
@@ -28,11 +27,13 @@ import (
 
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/luci/cipd/client/cipd"
 	"go.chromium.org/luci/cipd/client/cipd/deployer"
 	"go.chromium.org/luci/cipd/client/cipd/fs"
 	"go.chromium.org/luci/cipd/common"
+	"go.chromium.org/luci/cipd/common/cipderr"
 )
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -71,16 +72,16 @@ func optionalSiteRoot(siteRoot string) (string, error) {
 		}
 		siteRoot = findSiteRoot(cwd)
 		if siteRoot == "" {
-			return "", fmt.Errorf("directory %s is not in a site root, use 'init' to create one", cwd)
+			return "", errors.Reason("directory %s is not in a site root, use 'init' to create one", cwd).Tag(cipderr.BadArgument).Err()
 		}
 		return siteRoot, nil
 	}
 	siteRoot, err := filepath.Abs(siteRoot)
 	if err != nil {
-		return "", err
+		return "", errors.Annotate(err, "bad site root path").Tag(cipderr.BadArgument).Err()
 	}
 	if !isSiteRoot(siteRoot) {
-		return "", fmt.Errorf("directory %s doesn't look like a site root, use 'init' to create one", siteRoot)
+		return "", errors.Reason("directory %s doesn't look like a site root, use 'init' to create one", siteRoot).Tag(cipderr.BadArgument).Err()
 	}
 	return siteRoot, nil
 }
@@ -134,7 +135,7 @@ func readConfig(siteRoot string) (installationSiteConfig, error) {
 	path := filepath.Join(siteRoot, fs.SiteServiceDir, "config.json")
 	c := installationSiteConfig{}
 	if err := c.read(path); err != nil && !os.IsNotExist(err) {
-		return c, err
+		return c, errors.Annotate(err, "failed to read site root config").Tag(cipderr.IO).Err()
 	}
 	return c, nil
 }
@@ -179,7 +180,7 @@ func getInstallationSite(siteRoot, defaultServiceURL string) (*installationSite,
 func initInstallationSite(rootDir, defaultServiceURL string, force bool) (*installationSite, error) {
 	rootDir, err := filepath.Abs(rootDir)
 	if err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "bad root path").Tag(cipderr.BadArgument).Err()
 	}
 
 	// rootDir is inside an existing site root?
@@ -494,7 +495,7 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 	} else {
 		site, err = initInstallationSite(c.rootDir, c.defaultServiceURL, false)
 		if err != nil {
-			err = fmt.Errorf("can't auto initialize cipd site root (%s), use 'init'", err)
+			err = errors.Annotate(err, "can't auto initialize cipd site root, use 'init'").Err()
 		}
 	}
 	if err != nil {

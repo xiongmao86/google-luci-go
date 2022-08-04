@@ -22,6 +22,8 @@ import (
 
 	"go.chromium.org/luci/cipd/client/cipd/fs"
 	"go.chromium.org/luci/cipd/common"
+	"go.chromium.org/luci/cipd/common/cipderr"
+	"go.chromium.org/luci/common/errors"
 )
 
 func (client *clientImpl) installClient(ctx context.Context, fs fs.FileSystem, h hash.Hash, fetchURL, destination, hexDigest string) error {
@@ -31,7 +33,7 @@ func (client *clientImpl) installClient(ctx context.Context, fs fs.FileSystem, h
 			return err
 		}
 		if got := common.HexDigest(h); got != hexDigest {
-			return fmt.Errorf("file hash mismatch: expecting %q, got %q", hexDigest, got)
+			return errors.Reason("client binary file hash mismatch: expecting %q, got %q", hexDigest, got).Tag(cipderr.HashMismatch).Err()
 		}
 		return nil
 	})
