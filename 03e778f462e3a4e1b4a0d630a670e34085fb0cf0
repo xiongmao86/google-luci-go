@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29bff000_993dce8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-04T18:49:59Z",
+      "side": 1,
+      "message": "I\u0027ve started to make the proposed changes (but not yet updated tests or behavior of location_regexp).\n\nI\u0027m not totally convinced that some od the added complexity is worth it -- but if you take a look (at the functions added to location.go) and think that it\u0027s alright, then I will proceed.",
+      "revId": "03e778f462e3a4e1b4a0d630a670e34085fb0cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
