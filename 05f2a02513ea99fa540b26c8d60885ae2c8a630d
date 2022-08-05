@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b659939_eb5e9f0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-05T20:19:15Z",
+      "side": 1,
+      "message": "Looking back, I think it would have been more ideal to first make the small-ish change to make location_regexp/location_filters behave the same, and then make other improvements or behavior changes in separate CLs.\n\nI made a couple CLs to see what this would look like:\n\n  https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3812291\n  https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3814092",
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

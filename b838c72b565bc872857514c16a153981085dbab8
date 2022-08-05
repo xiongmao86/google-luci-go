@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9df06a3_a2f527e8",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-05T20:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb95d39_0304c3d2",
+      "revId": "b838c72b565bc872857514c16a153981085dbab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8e3b042_63929e1b",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a9e382_e7215c9d",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-05T20:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8e3b042_63929e1b",
+      "revId": "b838c72b565bc872857514c16a153981085dbab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba4e0ba3_4db30543",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-08-04T23:50:18Z",
       "side": 1,
       "message": "nit: I\u0027d move this inside the isMergeCommit if block. i.e.\n```\nif isMergeCommit(gerrit) {\n  if hostAndProjectMatch(compiled, host, project) {\n    return true, nil\n  }\n  continue\n}\n//...\n```\nI think we should keep the special logic for merge commit contained. Right now, the code is implicitly relying on the assumption that the merge commit won\u0027t have any files in order to handle the use case that `isMergeCommit and not hostProjMatched`. My suggestion is definitely more verbose, but makes the code more explicit.",
+      "range": {
+        "startLine": 55,
+        "startChar": 30,
+        "endLine": 55,
+        "endChar": 74
+      },
+      "revId": "b838c72b565bc872857514c16a153981085dbab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fbf163d_1faec74b",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-05T20:19:15Z",
+      "side": 1,
+      "message": "I think I see what you\u0027re saying, and being explicit is better than not.\n\nDone.\n\nIn the case of `isMergeCommit and not hostProjMatched`, however, then still nothing would ever be done for the given CL because host and project would never match (by definition), even if hypothetically there were files.",
+      "parentUuid": "ba4e0ba3_4db30543",
       "range": {
         "startLine": 55,
         "startChar": 30,
@@ -89,6 +149,24 @@
       "side": 1,
       "message": "why can\u0027t we use the exact matching logic above except that `match(f.pathRE, path)` always returns true?",
       "parentUuid": "9ba19f13_8c6b8b90",
+      "revId": "b838c72b565bc872857514c16a153981085dbab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ff26cd_3f0c4342",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-05T20:19:15Z",
+      "side": 1,
+      "message": "So, logic matching the above would look like this:\n\n\t// If the first filter is an exclude filter, then include by default\n\t// and vice versa.\n\tincluded :\u003d locationFilters[0].Exclude\n\t// Iterate backwards through the filters and break when a matching\n\t// filter is found.\n\tfor i :\u003d len(compiled) - 1; i \u003e\u003d 0; i-- {\n\t\tf :\u003d compiled[i]\n\t\t// Check for inclusion; if it matches then this is the filter\n\t\t// that applies.\n\t\tif match(f.hostRE, host) \u0026\u0026 match(f.projectRE, project) {\n\t\t\tincluded \u003d !f.exclude\n\t\t\tbreak\n\t\t}\n\t}\n\treturn included\n\nNow consider:\n\n\tlocation_filter(host\u003d\"x.com\", project\u003d\"A\", path\u003d\".*\", exclude\u003dFalse)\n\tlocation_filter(host\u003d\"x.com\", project\u003d\"A\", path\u003d\"3pp/.*\", exclude\u003dTrue)\n\nIn this case, `hostAndProjectMatch(compiled, \"x.com\", \"A\")` should return true because that host and project do in fact match for most files in the repo. However, the above function would return false, because it would break after finding the exclude filter.\n\nI have now changed the function so that it passes a test for this, so I *believe* it behaves correctly now.",
+      "parentUuid": "70a56d1f_f7c351c4",
       "revId": "b838c72b565bc872857514c16a153981085dbab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
