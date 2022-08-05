@@ -33,15 +33,15 @@ import (
 	"go.chromium.org/luci/cv/internal/tryjob/requirement"
 )
 
-// Executor reacts to changes in external world and tries to fulfills the
-// tryjob requirement.
+// Executor reacts to changes in the external world and tries to fulfill the
+// Tryjob Requirement.
 type Executor struct {
-	// Backend is the Tryjob backend that executor will search reusable Tryjobs
-	// from and launch new Tryjobs.
+	// Backend is the TryjobBackend that Executor will search reusable Tryjobs
+	// from, and launch new Tryjobs.
 	Backend TryjobBackend
-	// RM is used to notify Run for changes in Tryjob states.
+	// RM is used to notify the Run about changes in Tryjob states.
 	RM rm
-	// ShouldStop returns whether executor should stop the execution.
+	// ShouldStop returns whether Executor should stop the execution.
 	ShouldStop func() bool
 	// logEntries records what has happened during the execution.
 	logEntries []*tryjob.ExecutionLogEntry
@@ -59,7 +59,7 @@ type rm interface {
 	NotifyTryjobsUpdated(ctx context.Context, runID common.RunID, tryjobs *tryjob.TryjobUpdatedEvents) error
 }
 
-// Do executes the tryjob requirement for a Run.
+// Do executes the Tryjob requirement for a Run.
 //
 // This function is idempotent, so it is safe to retry.
 func (e *Executor) Do(ctx context.Context, r *run.Run, payload *tryjob.ExecuteTryjobsPayload) error {
@@ -128,7 +128,7 @@ type plan struct {
 	// Typically used if to new tryjob definition or retrying failed tryjobs.
 	triggerNewAttempt []planItem
 
-	// Discard the tryjob execution as it is no longer needed.
+	// Discard the Tryjob execution as it is no longer needed.
 	//
 	// Typically used if the tryjob definition is removed from the Project Config.
 	discard []planItem
@@ -141,30 +141,31 @@ func (p *plan) isEmpty() bool {
 const noLongerRequiredInConfig = "Tryjob is no longer required in Project Config"
 
 // prepExecutionPlan updates the states and computes a plan in order to
-// fulfill the requirement.
+// fulfill the Requirement.
 func (e *Executor) prepExecutionPlan(ctx context.Context, execState *tryjob.ExecutionState, r *run.Run, tryjobsUpdated []int64, reqmtChanged bool) (*tryjob.ExecutionState, *plan, error) {
-	switch hasTryjobsUpdated := len(tryjobsUpdated) > 0; {
-	case hasTryjobsUpdated && reqmtChanged:
-		panic(fmt.Errorf("the executor can't handle requirement update and tryjobs update at the same time"))
-	case hasTryjobsUpdated:
+	switch haveTryjobsUpdated := len(tryjobsUpdated) > 0; {
+	case haveTryjobsUpdated && reqmtChanged:
+		panic(fmt.Errorf("the Executor can't handle updates to Requirement and Tryjobs at the same time"))
+	case haveTryjobsUpdated:
 		logging.Debugf(ctx, "received update for tryjobs %s", tryjobsUpdated)
 		return e.handleUpdatedTryjobs(ctx, tryjobsUpdated, execState)
 	case reqmtChanged && r.Tryjobs.GetRequirementVersion() <= execState.GetRequirementVersion():
-		logging.Errorf(ctx, "Tryjob executor is executing requirement that is either later or equal to the requested requirement version. current: %d, got: %d ", r.Tryjobs.GetRequirementVersion(), execState.GetRequirementVersion())
+		logging.Errorf(ctx, "Tryjob Executor is executing requirement that is either later than or equal to the requested Requirement version. current: %d, got: %d ", r.Tryjobs.GetRequirementVersion(), execState.GetRequirementVersion())
 		return execState, nil, nil
 	case reqmtChanged:
 		curReqmt, targetReqmt := execState.GetRequirement(), r.Tryjobs.GetRequirement()
 		if curReqmt != nil {
-			// Only log when existing requirement is present. In another words,
-			// the requirement has changed when Run is running.
+			// Only log when the existing Requirement is present. In another words,
+			// log when the Requirement has changed when Run is running.
 			e.logRequirementChanged(ctx)
 		}
 		return handleRequirementChange(curReqmt, targetReqmt, execState)
 	default:
-		panic(fmt.Errorf("the executor is called without any update on either tryjobs or requirement"))
+		panic(fmt.Errorf("the Executor was called without any update on either Tryjobs or Requirement"))
 	}
 }
 
+//
 func (e *Executor) handleUpdatedTryjobs(ctx context.Context, tryjobs []int64, execState *tryjob.ExecutionState) (*tryjob.ExecutionState, *plan, error) {
 	tryjobByID, err := tryjob.LoadTryjobsMapByIDs(ctx, common.MakeTryjobIDs(tryjobs...))
 	if err != nil {
@@ -235,10 +236,11 @@ func (e *Executor) handleUpdatedTryjobs(ctx context.Context, tryjobs []int64, ex
 
 	switch hasFailed, hasNewAttemptToTrigger := len(failedIndices) > 0, len(p.triggerNewAttempt) > 0; {
 	case !hasFailed && !hasNewAttemptToTrigger && !hasNonEndedCriticalTryjob:
-		// All critical tryjobs have completed successfully.
+		// All critical Tryjobs have completed successfully.
 		execState.Status = tryjob.ExecutionState_SUCCEEDED
 		return execState, nil, nil
 	case hasFailed:
+		// Some
 		if ok := e.canRetryAll(ctx, execState, failedIndices); !ok {
 			execState.Status = tryjob.ExecutionState_FAILED
 			execState.FailureReason = composeReason(failedTryjobs)
