@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "366def3d_738fa18d",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-05T01:00:50Z",
+      "side": 0,
+      "message": "I don\u0027t think this error reporting is quite needed, but I do still think we should log the bbErr.",
+      "revId": "9e7f66208c660c9876436e75c57685fc3dd3fd42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
