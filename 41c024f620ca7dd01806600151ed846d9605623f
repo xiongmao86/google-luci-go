@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153fa986_0a25d166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-05T20:13:54Z",
+      "side": 1,
+      "message": "This would be a change that only makes the behavior consistent between location_regexp and location_filters, for crbug.com/1171945, without yet making other changes in behavior.\n",
+      "revId": "41c024f620ca7dd01806600151ed846d9605623f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
