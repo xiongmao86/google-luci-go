@@ -200,15 +200,16 @@ func locationMatch(ctx context.Context, locationRegexp, locationRegexpExclude []
 	changedLocations := make(stringset.Set)
 	for _, cl := range cls {
 		host, project := cl.Detail.GetGerrit().GetHost(), cl.Detail.GetGerrit().GetInfo().GetProject()
+		if len(cl.Detail.GetGerrit().GetFiles()) == 0 {
+			// Gerrit treats CLs representing merged commits (i.e. CL's git commit
+			// has >2 parents) as having no file diff (example crrev.com/c/1817639).
+			// To avoid landing a CL without doing any tests, ignore location
+			// filters if any CLs appear to be merge commits. See crbug/1006534.
+			return true, nil
+		}
 		for _, f := range cl.Detail.GetGerrit().GetFiles() {
 			changedLocations.Add(fmt.Sprintf("https://%s/%s/+/%s", host, project, f))
 		}
-	}
-	if changedLocations.Len() == 0 {
-		// Gerrit treats CLs representing merged commits (i.e. CL's git commit
-		// has >2 parents) as having 0 filediff. Therefore, assume that the CL
-		// matches all location(files)-conditioned builders. See crbug/1006534.
-		return true, nil
 	}
 	// First remove from the list the files that match locationRegexpExclude, and
 	for _, lre := range locationRegexpExclude {
