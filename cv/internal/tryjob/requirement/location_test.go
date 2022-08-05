@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/cvtesting"
+	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -74,7 +75,7 @@ func TestLocationFilterMatch(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(included, ShouldBeFalse)
 
-			// Host doesn't match
+			// Host doesn't match.
 			included, err = locationFilterMatch(ctx, lfs,
 				[]*run.RunCL{makeCL("other-review.googlesource.com", "gp", []string{"included/foo"})})
 			So(err, ShouldBeNil)
@@ -86,13 +87,14 @@ func TestLocationFilterMatch(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(included, ShouldBeFalse)
 
-			// Empty paths, assumed merge commit
-			included, err = locationFilterMatch(ctx, lfs,
-				[]*run.RunCL{makeCL("x-review.googlesource.com", "gp", []string{})})
+			// Empty paths and two parents; assumed merge commit.
+			mergeCL := makeCL("x-review.googlesource.com", "gp", []string{})
+			mergeCL.Detail.GetGerrit().Info = gf.CI(1234, gf.Project("gp"), gf.ParentCommits([]string{"one", "two"}))
+			included, err = locationFilterMatch(ctx, lfs, []*run.RunCL{mergeCL})
 			So(err, ShouldBeNil)
 			So(included, ShouldBeTrue)
 
-			// With multiple CLs and multiple files
+			// With multiple CLs and multiple files.
 			included, err = locationFilterMatch(ctx, lfs,
 				[]*run.RunCL{
 					makeCL("x-review.googlesource.com", "gp", []string{"included/readme.md", "included/excluded/foo.txt"}),
@@ -191,6 +193,31 @@ func TestLocationFilterMatch(t *testing.T) {
 				[]*run.RunCL{makeCL("x-review.googlesource.com", "gp", []string{"included/excluded/included.txt"})})
 			So(err, ShouldBeNil)
 			So(included, ShouldBeTrue)
+		})
+	})
+}
+
+func TestHelperFunctions(t *testing.T) {
+	Convey("isMergeCommit", t, func() {
+		Convey("returns false on missing data", func() {
+			So(isMergeCommit(nil), ShouldBeFalse)
+			So(isMergeCommit(&changelist.Gerrit{}), ShouldBeFalse)
+			So(isMergeCommit(&changelist.Gerrit{Info: &gerritpb.ChangeInfo{}}), ShouldBeFalse)
+			So(isMergeCommit(&changelist.Gerrit{Info: gf.CI(10)}), ShouldBeFalse)
+		})
+		Convey("returns true with no files and two parents", func() {
+			So(isMergeCommit(
+				&changelist.Gerrit{
+					Files: []string{},
+					Info:  gf.CI(10, gf.ParentCommits([]string{"one", "two"})),
+				}), ShouldBeTrue)
+		})
+		Convey("returns false with no files and one parent", func() {
+			So(isMergeCommit(
+				&changelist.Gerrit{
+					Files: []string{},
+					Info:  gf.CI(10, gf.ParentCommits([]string{"one"})),
+				}), ShouldBeFalse)
 		})
 	})
 }

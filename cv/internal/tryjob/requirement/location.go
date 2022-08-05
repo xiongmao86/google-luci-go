@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/run"
 )
 
@@ -46,7 +47,7 @@ func locationFilterMatch(ctx context.Context, locationFilters []*cfgpb.Verifiers
 		case gerrit == nil:
 			// Could result from error or if there is an non-Gerrit backend.
 			return false, errors.New("empty Gerrit detail")
-		case len(gerrit.GetFiles()) == 0:
+		case isMergeCommit(gerrit):
 			// Gerrit treats CLs representing merged commits (i.e. CLs with with a
 			// git commit with multiple parents) as having no file diff. In this
 			// case, the builder is included. See crbug/1006534.
@@ -125,4 +126,15 @@ type compiledLocationFilter struct {
 	hostRE, projectRE, pathRE *regexp.Regexp
 	// Whether this filter is an exclude filter.
 	exclude bool
+}
+
+// isMergeCommit checks whether the current revision of the change is a merge
+// commit based on available Gerrit information.
+func isMergeCommit(g *changelist.Gerrit) bool {
+	i := g.GetInfo()
+	rev, ok := i.GetRevisions()[i.GetCurrentRevision()]
+	if !ok {
+		return false
+	}
+	return len(rev.GetCommit().GetParents()) > 1 && len(g.GetFiles()) == 0
 }

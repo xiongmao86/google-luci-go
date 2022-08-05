@@ -32,6 +32,7 @@ import (
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/cvtesting"
+	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
 
@@ -580,8 +581,10 @@ func TestCompute(t *testing.T) {
 						},
 					})
 				})
-				Convey("CL with empty filediff", func() {
-					// No files changed. This simulates a merge commit. See crbug/1006534.
+				Convey("CL with merge commit", func() {
+					// No files changed and two parent commits. This simulates
+					// a merge commit. See crbug/1006534.
+					in.CLs[0].Detail.GetGerrit().Info = gf.CI(10, gf.ParentCommits([]string{"one", "two"}), gf.Project("repo"))
 					in.CLs[0].Detail.GetGerrit().Files = []string{}
 					res, err := Compute(ctx, *in)
 					So(err, ShouldBeNil)
@@ -620,6 +623,7 @@ func TestCompute(t *testing.T) {
 				}
 				multiCLIn.addCL(userA.Email())
 				multiCLIn.CLs[1].Detail.GetGerrit().Files = []string{}
+				multiCLIn.CLs[1].Detail.GetGerrit().Info = gf.CI(10, gf.ParentCommits([]string{"one", "two"}), gf.Project("repo"))
 				res, err := Compute(ctx, *multiCLIn)
 				So(err, ShouldBeNil)
 				So(res.ComputationFailure, ShouldBeNil)
@@ -661,6 +665,7 @@ func TestCompute(t *testing.T) {
 				}
 				multiCLIn.addCL(userA.Email())
 				multiCLIn.CLs[1].Detail.GetGerrit().Files = []string{}
+				multiCLIn.CLs[1].Detail.GetGerrit().Info = gf.CI(10, gf.ParentCommits([]string{"one", "two"}), gf.Project("repo"))
 				res, err := Compute(ctx, *multiCLIn)
 				So(err, ShouldBeNil)
 				So(res.ComputationFailure, ShouldBeNil)
