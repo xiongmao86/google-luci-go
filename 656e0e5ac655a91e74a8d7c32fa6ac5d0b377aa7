@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ffcc59_ff1c46c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-05T02:37:26Z",
+      "side": 1,
+      "message": "Tested in dev and the subscription is able to successfully parse and handle msg -https://screenshot.googleplex.com/4qD9CBo6y4bWt9u",
+      "revId": "656e0e5ac655a91e74a8d7c32fa6ac5d0b377aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
