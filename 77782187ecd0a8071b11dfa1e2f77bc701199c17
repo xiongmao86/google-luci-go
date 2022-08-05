@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f463d506_f7c1f45b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-05T20:15:05Z",
+      "side": 1,
+      "message": "This change would detect merge commits more accurately, without changing other aspects of behavior. Note that this is an improvement for the behavior of location_regexp/location_filters but isn\u0027t really for crbug.com/1171945.",
+      "revId": "77782187ecd0a8071b11dfa1e2f77bc701199c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
