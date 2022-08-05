@@ -1333,7 +1333,6 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 					if cfg == nil {
 						return nil
 					}
-
 					if err := tasks.CreateSwarmingTask(ctx, &taskdefs.CreateSwarmingTask{
 						BuildId: b.ID,
 					}); err != nil {
