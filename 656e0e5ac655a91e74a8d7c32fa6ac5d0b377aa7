@@ -16,6 +16,69 @@
       "message": "Tested in dev and the subscription is able to successfully parse and handle msg -https://screenshot.googleplex.com/4qD9CBo6y4bWt9u",
       "revId": "656e0e5ac655a91e74a8d7c32fa6ac5d0b377aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e6bd4d_967986c9",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-05T22:43:01Z",
+      "side": 1,
+      "message": "Use Getters? same below",
+      "range": {
+        "startLine": 183,
+        "startChar": 23,
+        "endLine": 183,
+        "endChar": 31
+      },
+      "revId": "656e0e5ac655a91e74a8d7c32fa6ac5d0b377aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae51516b_f265462a",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-05T22:43:01Z",
+      "side": 1,
+      "message": "Stale link?",
+      "revId": "656e0e5ac655a91e74a8d7c32fa6ac5d0b377aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02fe77ff_596003ea",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-05T22:43:01Z",
+      "side": 1,
+      "message": "Do we need to validate the hostname?",
+      "range": {
+        "startLine": 248,
+        "startChar": 27,
+        "endLine": 248,
+        "endChar": 43
+      },
+      "revId": "656e0e5ac655a91e74a8d7c32fa6ac5d0b377aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
