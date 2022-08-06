@@ -36,26 +36,32 @@ type Matcher interface {
 // sequence.
 type Pattern []Matcher
 
-// MakePattern returns a Pattern from a series of tokens.
+// ParseRegLiteral parses `token` as either a regex or literal matcher.
+//
+// If `token` starts and ends with `/` it's contents is parsed as
+// a RegexpMatcher, otherwise `token` is returned as a LiteralMatcher.
+func ParseRegLiteral(token string) (Matcher, error) {
+	if strings.HasPrefix(token, "/") && strings.HasSuffix(token, "/") {
+		pat, err := regexp.Compile(token[1 : len(token)-1])
+		if err != nil {
+			return nil, errors.Annotate(err, "invalid regexp").Err()
+		}
+		return RegexpMatcher{pat}, nil
+	}
+	return LiteralMatcher(token), nil
+}
+
+// NewPattern returns a Pattern from a series of tokens.
 //
 // Tokens can be:
-//   * "/a regex/" - A regular expression indicated by slashes.
-//     this will transform the bit inside the slashes into a
-//     RegexpMatcher.
-//   * "..." - An Ellipsis. MakePattern will transform this into
-//     an Ellipsis token.
-//   * "^" at index 0 - An Edge. MakePattern will transform this into
-//     an Edge token.
-//   * "$" at index -1 - An Edge. MakePattern will transform this into
-//     an Edge token.
-//   * "any other string" - MakePattern will transform this into
-//     a LiteralMatcher.
-//   * *regexp.Regexp - MakePattern will transform this into a
-//     RegexpMatcher.
-//   * A Matcher implementation - MakePattern will use this token as-is.
-//     * Note that you can use LiteralMatcher to make the pattern match
-//       an arbitrary string literal.
-func MakePattern(patternTokens ...interface{}) (Pattern, error) {
+//   * "/a regex/" - A regular expression surrounded by slashes.
+//   * "..." - An Ellipsis which matches any number of sequence entries.
+//   * "^" at index 0 - Zero-width matches at the beginning of the sequence.
+//   * "$" at index -1 - Zero-width matches at the end of the sequence.
+//   * "=string" - Literally match anything after the "=". Allows escaping
+//     special strings, e.g. "=/regex/", "=...", "=^", "=$", "==something".
+//   * "any other string" - Literally match without escaping.
+func NewPattern(patternTokens ...string) (Pattern, error) {
 	if len(patternTokens) == 0 {
 		return nil, nil
 	}
@@ -63,39 +69,28 @@ func MakePattern(patternTokens ...interface{}) (Pattern, error) {
 
 	prevEllipsis := false
 	for i, p := range patternTokens {
-		switch x := p.(type) {
-		case string:
-			if strings.HasPrefix(x, "/") && strings.HasSuffix(x, "/") {
-				pat, err := regexp.Compile(x[1 : len(x)-1])
-				if err != nil {
-					return nil, errors.Annotate(err, "invalid regexp (i=%d)", i).Err()
-				}
-				ret[i] = RegexpMatcher{pat}
-			} else if x == "..." {
-				ret[i] = Ellipsis
-			} else if x == "^" {
-				if i != 0 {
-					return nil, errors.Reason("cannot use `^` for Edge except at beginning (i=%d)", i).Err()
-				}
-				ret[i] = Edge
-			} else if x == "$" {
-				if i != len(patternTokens)-1 {
-					return nil, errors.Reason("cannot use `$` for Edge except at end (i=%d)", i).Err()
-				}
-				ret[i] = Edge
-			} else {
-				ret[i] = LiteralMatcher(x)
+		if strings.HasPrefix(p, "=") {
+			ret[i] = LiteralMatcher(p[1:])
+		} else if strings.HasPrefix(p, "/") && strings.HasSuffix(p, "/") {
+			pat, err := regexp.Compile(p[1 : len(p)-1])
+			if err != nil {
+				return nil, errors.Annotate(err, "invalid regexp (i=%d)", i).Err()
 			}
-		case *regexp.Regexp:
-			ret[i] = RegexpMatcher{x}
-		case ellipsis:
+			ret[i] = RegexpMatcher{pat}
+		} else if p == "..." {
 			ret[i] = Ellipsis
-		case edge:
+		} else if p == "^" {
+			if i != 0 {
+				return nil, errors.Reason("cannot use `^` for Edge except at beginning (i=%d)", i).Err()
+			}
 			ret[i] = Edge
-		case Matcher:
-			ret[i] = x
-		default:
-			return nil, errors.Reason("invalid pattern type (i=%d): %T", i, p).Err()
+		} else if p == "$" {
+			if i != len(patternTokens)-1 {
+				return nil, errors.Reason("cannot use `$` for Edge except at end (i=%d)", i).Err()
+			}
+			ret[i] = Edge
+		} else {
+			ret[i] = LiteralMatcher(p)
 		}
 		if ret[i] == Ellipsis {
 			if prevEllipsis {
@@ -147,38 +142,31 @@ func (r RegexpMatcher) Matches(tok string) bool {
 	return r.R.MatchString(tok)
 }
 
-// MustMatch checks this pattern against the given Command.
+// In checks this pattern against the given Command.
 //
-// If this Pattern is malformed, panics.
+// If this Pattern is malformed, this panics. Use NewPattern to avoid this.
 //
-// `patterns` is a sequence of items which can be either:
-//   * string - Match this token exactly in the Command at this location.
-//   * Ellipsis - Allow zero or more tokens here.
-//   * Edge - Must match either the beginning or the end of the Command. Can only
-//     be the first or last token in pattern.
-//   * *regexp.Regexp - Match this token with this regexp.
-//
-// By default Contains matches the pattern sequence anywhere; You can constrain
+// By default In matches the pattern sequence anywhere; You can constrain
 // this by setting Edge at the start or end of the pattern.
 //
 // Examples (return true):
 //
 //   c := []string{"foo", "bar", "baz"}
-//   MakePattern("foo").MustMatch(c...)
-//   MakePattern("/a/").MustMatch(c...)
-//   MakePattern("foo", "bar").MustMatch(c...)
-//   MakePattern("/o$/", "bar", "/^b/").MustMatch(c...)
+//   NewPattern("foo").In(c...)
+//   NewPattern("/a/").In(c...)
+//   NewPattern("foo", "bar").In(c...)
+//   NewPattern("/o$/", "bar", "/^b/").In(c...)
 //
 //   c := []string{"foo", "monkey", "stuff", "bar"}
-//   MakePattern("foo", "...", "bar").MustMatch(c...)
+//   NewPattern("foo", "...", "bar").In(c...)
 //
 //   c := []string{"foo", "bar"}
-//   MakePattern("foo", "...", "bar").MustMatch(c...)
+//   NewPattern("foo", "...", "bar").In(c...)
 //
 //   c := Command{"foo", "bar", "bar", "baz"}
-//   MakePattern(Edge, "bar", "baz")c.Contains(Edge, "bar", "baz") // false
-//   c.Contains("bar", "baz", Edge) // true
-func (p Pattern) MustMatch(cmd ...string) bool {
+//   NewPattern(Edge, "bar", "baz").In(Edge, "bar", "baz") // false
+//   c.In("bar", "baz", Edge) // true
+func (p Pattern) In(cmd ...string) bool {
 	if len(p) == 0 {
 		return true
 	}
