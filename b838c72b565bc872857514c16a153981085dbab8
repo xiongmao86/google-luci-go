@@ -169,6 +169,24 @@
       "parentUuid": "70a56d1f_f7c351c4",
       "revId": "b838c72b565bc872857514c16a153981085dbab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e6152b_c5855ae3",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-06T02:45:26Z",
+      "side": 1,
+      "message": "Good thinking, you are right!",
+      "parentUuid": "e1ff26cd_3f0c4342",
+      "revId": "b838c72b565bc872857514c16a153981085dbab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

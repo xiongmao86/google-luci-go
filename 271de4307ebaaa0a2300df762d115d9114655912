@@ -34,6 +34,24 @@
       "parentUuid": "534ad70a_71e20a73",
       "revId": "271de4307ebaaa0a2300df762d115d9114655912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180e0c58_6f1e6a39",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-06T02:45:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0bd22a15_f1cd9f15",
+      "revId": "271de4307ebaaa0a2300df762d115d9114655912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,190 @@
       "message": "Looking back, I think it would have been more ideal to first make the small-ish change to make location_regexp/location_filters behave the same, and then make other improvements or behavior changes in separate CLs.\n\nI made a couple CLs to see what this would look like:\n\n  https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3812291\n  https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3814092",
       "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d87eb6_d1196f0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-06T02:45:26Z",
+      "side": 1,
+      "message": "True. But I\u0027d also argue that right now the logic for location_regexp in LUCI CV is consistent with CQDaemon so even if we don\u0027t fix the bug, it\u0027s not a regression. Given that we should be close enabling the location_filter. I\u0027m even fine with leaving the location_regexp logic as is and ignore the diff (I don\u0027t think there\u0027s a lot since empty commit or merge commit is rare).",
+      "parentUuid": "9b659939_eb5e9f0a",
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939dfc65_9038e4ae",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-06T02:45:26Z",
+      "side": 1,
+      "message": "nit-nit: This is probably not a bug and I\u0027m not sure if this is by intention. But can you move this into the for loop so that the included variable is scoped to each file? Right now, included may be changed when evaluating the previous file and will be carried over when evaluating the next file if it is changed to false. I think it\u0027s cleaner for each file start with default inclusiveness.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2426e624_f90b49ad",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-06T02:45:26Z",
+      "side": 1,
+      "message": "This is uncommon. I\u0027ll panic or at least log an error.",
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8eaf248_125fb42f",
+        "filename": "cv/internal/tryjob/requirement/location_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-06T02:45:26Z",
+      "side": 1,
+      "message": "This deserves separate Convey and I\u0027d add another Convey for testing empty file diffs (not merge commit).",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e457773f_180bde1b",
+        "filename": "cv/internal/tryjob/requirement/location_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-06T02:45:26Z",
+      "side": 1,
+      "message": "👍 but next time I\u0027d save my time by not writing those tests because we are not building a rocket ship here :) and the functions should already be covered by the test cases above (if not, please add as locationFilterMatch is the main interface for file).",
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93877c48_9727e10a",
+        "filename": "cv/internal/tryjob/requirement/location_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-06T02:45:26Z",
+      "side": 1,
+      "message": "Del, this is not used.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 16
+      },
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74de95db_a9dcc705",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-06T02:45:26Z",
+      "side": 1,
+      "message": "nit: I\u0027d move it right after L202 because if it is a merge commit. There\u0027s no point computing location.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 3
+      },
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea71035_2a00ae6c",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-06T02:45:26Z",
+      "side": 1,
+      "message": "Del.I think the requirement has definition.",
+      "range": {
+        "startLine": 551,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 36
+      },
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f17417_daeb41f7",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-06T02:45:26Z",
+      "side": 1,
+      "message": "Will this test pass? Since location_filter now only runs in shadow mode, I think CV should decide to launch the builder?",
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
