@@ -118,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a99ef2_a9b11832",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-08T23:45:59Z",
+      "side": 1,
+      "message": "ah, right.",
+      "parentUuid": "a58d4ea9_18b4dced",
+      "revId": "656e0e5ac655a91e74a8d7c32fa6ac5d0b377aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02fe77ff_596003ea",
@@ -179,6 +197,30 @@
       "side": 1,
       "message": "I wanted to ask if we need to validate the hostname like https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/internal/config/config.go;l\u003d101;drc\u003d4a3c660f8353235cc08b7427de73294a572f07a1",
       "parentUuid": "648934bf_d770a334",
+      "range": {
+        "startLine": 248,
+        "startChar": 27,
+        "endLine": 248,
+        "endChar": 43
+      },
+      "revId": "656e0e5ac655a91e74a8d7c32fa6ac5d0b377aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c20baf1_9d90793f",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-08T23:45:59Z",
+      "side": 1,
+      "message": "We can include that since the NewSwarmingClient doesn\u0027t accept that format.",
+      "parentUuid": "f162fba5_9c51a176",
       "range": {
         "startLine": 248,
         "startChar": 27,
