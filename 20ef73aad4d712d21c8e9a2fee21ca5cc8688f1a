@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a427fdf2_5c4c02e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-08T21:18:35Z",
+      "side": 1,
+      "message": "Could you review the approach before I add tests?\n\nAlso there may be stray comments from copy-pasting chunks of code, I\u0027d clean those up before landing.\n\nLeaving this unresolved s.t. I don\u0027t forget to do the above.",
+      "revId": "20ef73aad4d712d21c8e9a2fee21ca5cc8688f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
