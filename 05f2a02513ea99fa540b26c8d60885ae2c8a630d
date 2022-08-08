@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66621d42_e1cbfea2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-08T18:01:36Z",
+      "side": 1,
+      "message": "Right. It would also have been easier to split this into multiple separate CLs just so that each CL does one thing.\n\nAnyway, as of the last patchset, the situation is:\n\nCV checks number of parents when determining merge commits, and ignores filters if any CLs are merge commits. With location_filters, we additionally check if host and project would match any files in the merge commit.",
+      "parentUuid": "d1d87eb6_d1196f0f",
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "939dfc65_9038e4ae",
@@ -59,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a5fdfb_25263faa",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-08T18:01:36Z",
+      "side": 1,
+      "message": "Thanks, Done",
+      "parentUuid": "939dfc65_9038e4ae",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2426e624_f90b49ad",
@@ -72,6 +114,24 @@
       "writtenOn": "2022-08-06T02:45:26Z",
       "side": 1,
       "message": "This is uncommon. I\u0027ll panic or at least log an error.",
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "224c05b3_cf3badd5",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-08T18:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2426e624_f90b49ad",
       "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +161,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "40c60ad4_9998b595",
+        "filename": "cv/internal/tryjob/requirement/location_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-08T18:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8eaf248_125fb42f",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e457773f_180bde1b",
         "filename": "cv/internal/tryjob/requirement/location_test.go",
         "patchSetId": 5
@@ -112,6 +196,24 @@
       "writtenOn": "2022-08-06T02:45:26Z",
       "side": 1,
       "message": "👍 but next time I\u0027d save my time by not writing those tests because we are not building a rocket ship here :) and the functions should already be covered by the test cases above (if not, please add as locationFilterMatch is the main interface for file).",
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a6f405_43aed8c9",
+        "filename": "cv/internal/tryjob/requirement/location_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-08T18:01:36Z",
+      "side": 1,
+      "message": "Ype. They should be covered by more general tests, but this did help me to debug hostAndProjectMatch and sanity-check that isMergeCommit handles the missing data case right.",
+      "parentUuid": "e457773f_180bde1b",
       "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -129,6 +231,30 @@
       "writtenOn": "2022-08-06T02:45:26Z",
       "side": 1,
       "message": "Del, this is not used.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 16
+      },
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4571085f_360291f8",
+        "filename": "cv/internal/tryjob/requirement/location_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-08T18:01:36Z",
+      "side": 1,
+      "message": "ctx is used in call to compileLocationFilters.",
+      "parentUuid": "93877c48_9727e10a",
       "range": {
         "startLine": 230,
         "startChar": 0,
@@ -162,6 +288,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab723766_f6a499db",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-08T18:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74de95db_a9dcc705",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 3
+      },
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ea71035_2a00ae6c",
@@ -185,6 +335,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c808f091_8e7a0306",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-08T18:01:36Z",
+      "side": 1,
+      "message": "Done. (The point of this comment is that the Requirement does has a Definition, and that means the builder was triggered. I originally added teh comment because when reading the test I thought that it\u0027s not obvious that \"presence of Definition \u003d\u003e triggered\". But now I think this comment is unnecessary.)",
+      "parentUuid": "3ea71035_2a00ae6c",
+      "range": {
+        "startLine": 551,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 36
+      },
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4f17417_daeb41f7",
@@ -198,6 +372,24 @@
       "writtenOn": "2022-08-06T02:45:26Z",
       "side": 1,
       "message": "Will this test pass? Since location_filter now only runs in shadow mode, I think CV should decide to launch the builder?",
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "466340ec_32ff0e95",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-08T18:01:36Z",
+      "side": 1,
+      "message": "The purpose of this test is to check that location_filters and location_regexp behave the same, which is the original purpose of this CL. CV will used LocationFilters if only LocationFilters is specified, so that\u0027s how LocationFilters is tested in this test case.\n\nI did notice that there was an omission in this test and the last though, since these tests are supposed to test the merge commit case, the empty CL commit should have multiple parents. Now fixed.\n\nAs of this patchset, the behavior is: if *any* CLs are merge commits, ignore filters and trigger the builder.",
+      "parentUuid": "b4f17417_daeb41f7",
       "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
