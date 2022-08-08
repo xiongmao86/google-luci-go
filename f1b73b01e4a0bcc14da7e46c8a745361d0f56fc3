@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e69456_991b6a1b",
+        "filename": "common/data/text/sequence/in.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-08T20:04:58Z",
+      "side": 1,
+      "message": "Should this be `len(seq) - minSlots[matcherIdx+1]`?",
+      "range": {
+        "startLine": 98,
+        "startChar": 56,
+        "endLine": 98,
+        "endChar": 64
+      },
+      "revId": "f1b73b01e4a0bcc14da7e46c8a745361d0f56fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76bed39_f66e51ae",
+        "filename": "common/data/text/sequence/pattern.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-08T20:04:58Z",
+      "side": 1,
+      "message": "Is this redundant given the the checks you have in L77 and L81?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 60
+      },
+      "revId": "f1b73b01e4a0bcc14da7e46c8a745361d0f56fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
