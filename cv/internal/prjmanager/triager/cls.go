@@ -92,11 +92,15 @@ type triagedCL struct {
 	//
 	// Not set if CL is .purgingCL is non-nil since CL is already being purged.
 	purgeReasons []*prjpb.PurgeReason
-	// ready is true if it can be used in creation of new Runs.
+	// cqReady is true if it can be used in creation of new CQ-Vote Runs.
 	//
 	// If true, purgeReason must be nil, and deps must be OK though they may contain
 	// not-yet-loaded deps.
-	ready bool
+	cqReady bool
+
+	// nporReady is true if it can be used in the creation of a new patchset
+	// run.
+	nprReady bool
 }
 
 // triage sets the triagedCL part of clInfo.
@@ -137,11 +141,20 @@ func (info *clInfo) triageInRun(pm pmState) {
 		panic(fmt.Errorf("PCL has unrecognized status %s", s))
 	}
 
-	cgIndex := pcl.GetConfigGroupIndexes()[0]
-	info.deps = triageDeps(pcl, cgIndex, pm)
-	// A purging CL must not be "ready" to avoid creating new Runs with them.
-	if info.deps.OK() && info.purgingCL == nil {
-		info.ready = true
+	// Check readiness based on the trigger mode.
+	// Assume legacy triggers are CQ-Vote based.
+	if pcl.GetTriggers().GetCqVoteTrigger() != nil || pcl.GetTrigger() != nil {
+		cgIndex := pcl.GetConfigGroupIndexes()[0]
+		info.deps = triageDeps(pcl, cgIndex, pm)
+		// A purging CL must not be "ready" to avoid creating new Runs with them.
+		if info.deps.OK() && info.purgingCL == nil {
+			info.cqReady = true
+		}
+	}
+	if pcl.GetTriggers().GetNewPatchsetRunTrigger() != nil {
+		if info.purgingCL == nil {
+			info.nprReady = true
+		}
 	}
 }
 
@@ -246,10 +259,20 @@ func (info *clInfo) triageNew(pm pmState) {
 	case 0:
 		panic(fmt.Errorf("PCL %d without ConfigGroup index %s", clid, assumption))
 	case 1:
-		if info.deps = triageDeps(pcl, cgIndexes[0], pm); info.deps.OK() {
-			info.ready = true
-		} else {
-			info.addPurgeReason(info.pcl.Triggers.GetCqVoteTrigger(), info.deps.makePurgeReason())
+		if pcl.GetTriggers().GetCqVoteTrigger() != nil || pcl.GetTrigger() != nil {
+			if info.deps = triageDeps(pcl, cgIndexes[0], pm); info.deps.OK() {
+				info.cqReady = true
+			} else {
+				switch {
+				case pcl.GetTriggers().GetCqVoteTrigger() != nil:
+					info.addPurgeReason(info.pcl.Triggers.GetCqVoteTrigger(), info.deps.makePurgeReason())
+				case pcl.GetTrigger() != nil:
+					info.addPurgeReason(info.pcl.Trigger, info.deps.makePurgeReason())
+				}
+			}
+		}
+		if pcl.GetTriggers().GetNewPatchsetRunTrigger() != nil {
+			info.nprReady = true
 		}
 	default:
 		cgNames := make([]string, len(cgIndexes))
