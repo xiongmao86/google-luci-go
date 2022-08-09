@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e285e5_7bbf18b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-09T21:40:58Z",
+      "side": 1,
+      "message": "This may be easier to implement using https://pkg.go.dev/go.chromium.org/luci/server/caching#GlobalCache API (it uses Redis underneath). E.g. it has simpler testing mocks.",
+      "revId": "c54a684a1f48192a4b3619151d1d049bebe0f3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23a2bbd7_aaeebae5",
