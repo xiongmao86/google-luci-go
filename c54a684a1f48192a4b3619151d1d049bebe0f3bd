@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "584f24bf_c7965ef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-09T20:24:41Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "c54a684a1f48192a4b3619151d1d049bebe0f3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a2bbd7_aaeebae5",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-09T20:24:41Z",
+      "side": 1,
+      "message": "Do we really need every received message? Or do you plan to remove this log after the new pubsub flow is stable?",
+      "revId": "c54a684a1f48192a4b3619151d1d049bebe0f3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f784c509_1e5ce5b7",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-09T20:24:41Z",
+      "side": 1,
+      "message": "\u003e Error return value of `(*go.chromium.org/luci/common/errors.Annotator).Err` is not checked\n\nPlease fix.",
+      "parentUuid": "7a4e6cd4_4e1ec01c",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 0
+      },
+      "revId": "c54a684a1f48192a4b3619151d1d049bebe0f3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
