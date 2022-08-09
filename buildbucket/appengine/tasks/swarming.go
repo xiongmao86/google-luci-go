@@ -27,7 +27,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/gomodule/redigo/redis"
 	"github.com/google/uuid"
+	"go.chromium.org/luci/server/redisconn"
 	"google.golang.org/api/googleapi"
 	"google.golang.org/protobuf/proto"
 
@@ -155,7 +157,24 @@ func SubNotify(ctx context.Context, body io.Reader) error {
 	if err != nil {
 		return err
 	}
-	// TODO(yuanjunh): Dedup msg by msgID.
+	logging.Infof(ctx, "Received message: %+v", nt)
+
+	conn, err := redisconn.Get(ctx)
+	if err != nil {
+		errors.Annotate(err, "establishing connection").Tag(transient.Tag).Err()
+	}
+	defer conn.Close()
+	// Try not to process same message more than once.
+	key := fmt.Sprintf("swarming-pubsub-msg-id:%s", nt.messageID)
+	msgCached, err := redis.Bool(conn.Do("GET", key))
+	switch {
+	case err == redis.ErrNil: // no-op, continue
+	case err != nil:
+		return errors.Annotate(err, "failed to read %s from redis", key).Tag(transient.Tag).Err()
+	case msgCached:
+		logging.Infof(ctx, "seen this message %s before, ignoring", key)
+		return nil
+	}
 
 	taskURL := func(hostname, taskID string) string {
 		return fmt.Sprintf("https://%s/task?id=%s", hostname, taskID)
@@ -196,7 +215,11 @@ func SubNotify(ctx context.Context, body io.Reader) error {
 	if err != nil {
 		return errors.Annotate(err, "failed to create a swarming client for build %d (%s), in %s", nt.BuildID, bld.Project, sw.Hostname).Err()
 	}
-	return syncBuildWithTaskResult(ctx, nt.BuildID, sw.TaskId, swarm)
+	if err := syncBuildWithTaskResult(ctx, nt.BuildID, sw.TaskId, swarm); err != nil {
+		return err
+	}
+	_, err = conn.Do("SET", key, true, "NX", "EX", 10*60) // TTL after 10 minutes.
+	return err
 }
 
 // unpackMsg unpacks swarming-go pubsub message and extracts message id,

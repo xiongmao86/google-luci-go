@@ -25,7 +25,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alicebob/miniredis/v2"
 	"github.com/golang/mock/gomock"
+	"github.com/gomodule/redigo/redis"
+	"go.chromium.org/luci/server/redisconn"
 	"google.golang.org/api/googleapi"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -47,7 +50,6 @@ import (
 	"go.chromium.org/luci/buildbucket/protoutil"
 
 	. "github.com/smartystreets/goconvey/convey"
-
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
@@ -796,6 +798,14 @@ func TestSubNotify(t *testing.T) {
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
 		ctx, _ = tq.TestingContext(ctx, nil)
+		s, err := miniredis.Run()
+		So(err, ShouldBeNil)
+		defer s.Close()
+		ctx = redisconn.UsePool(ctx, &redis.Pool{
+			Dial: func() (redis.Conn, error) {
+				return redis.Dial("tcp", s.Addr())
+			},
+		})
 
 		b := &model.Build{
 			ID: 123,
@@ -954,6 +964,11 @@ func TestSubNotify(t *testing.T) {
 			err := SubNotify(ctx, body)
 			So(err, ShouldErrLike, "googleapi: Error 500: swarming internal error")
 			So(transient.Tag.In(err), ShouldBeTrue)
+
+			conn, err := redisconn.Get(ctx)
+			So(err, ShouldBeNil)
+			_, err = redis.Bool(conn.Do("GET", "swarming-pubsub-msg-id:msg1"))
+			So(err, ShouldEqual, redis.ErrNil)
 		})
 
 		Convey("success", func() {
@@ -973,6 +988,28 @@ func TestSubNotify(t *testing.T) {
 			So(syncedBuild.Status, ShouldEqual, pb.Status_SUCCESS)
 			So(syncedBuild.Proto.StartTime, ShouldResembleProto, &timestamppb.Timestamp{Seconds: 1517260502, Nanos: 649750000})
 			So(syncedBuild.Proto.EndTime, ShouldResembleProto, &timestamppb.Timestamp{Seconds: 1517271318, Nanos: 162860000})
+
+			conn, err := redisconn.Get(ctx)
+			So(err, ShouldBeNil)
+			cached, err := redis.Bool(conn.Do("GET", "swarming-pubsub-msg-id:msg1"))
+			So(err, ShouldBeNil)
+			So(cached, ShouldBeTrue)
+		})
+
+		Convey("duplicate message", func() {
+			conn, err := redisconn.Get(ctx)
+			So(err, ShouldBeNil)
+			_, err = conn.Do("SET", "swarming-pubsub-msg-id:msg123", true)
+			So(err, ShouldBeNil)
+
+			body := makeSwarmingPubsubMsg(&userdata{
+				BuildID:          123,
+				CreatedTS:        1517260502000000,
+				SwarmingHostname: "swarm",
+			}, "task123", "msg123")
+			mockSwarm.EXPECT().GetTaskResult(ctx, gomock.Any()).Times(0)
+			err = SubNotify(ctx, body)
+			So(err, ShouldBeNil)
 		})
 	})
 }
