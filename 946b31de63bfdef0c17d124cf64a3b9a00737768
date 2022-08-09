@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d7d223_8321a5c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-09T17:44:33Z",
+      "side": 1,
+      "message": "It seems this CL fails Autoroller with the error `libs\\cipkg\\builtins\\cipd.go:125:5: Fprintf format %s has arg err of wrong type go.chromium.org/luci/cipd/client/cipd.ActionError` \n https://screenshot.googleplex.com/6hjBsQ54hjCkZ9z\n \n",
+      "revId": "946b31de63bfdef0c17d124cf64a3b9a00737768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
