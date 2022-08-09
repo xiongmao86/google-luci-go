@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18206bc_0bf348bf",
+        "filename": "cv/internal/tryjob/requirement/location.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-09T00:26:44Z",
+      "side": 1,
+      "message": "return false.",
+      "range": {
+        "startLine": 164,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "44066543359015a8a1df78b28409d99e9a814d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

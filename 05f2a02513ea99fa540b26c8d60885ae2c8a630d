@@ -392,6 +392,24 @@
       "parentUuid": "b4f17417_daeb41f7",
       "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23dcd794_a8169c49",
+        "filename": "cv/internal/tryjob/requirement/requirement_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-09T00:26:44Z",
+      "side": 1,
+      "message": "\u003e CV will used LocationFilters if only LocationFilters is specified, so that\u0027s how LocationFilters is tested in this test case.\n\noh, I see. Sorry I missed this behavior.",
+      "parentUuid": "466340ec_32ff0e95",
+      "revId": "05f2a02513ea99fa540b26c8d60885ae2c8a630d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
