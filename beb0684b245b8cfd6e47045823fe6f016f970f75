@@ -39,6 +39,30 @@
       },
       "revId": "beb0684b245b8cfd6e47045823fe6f016f970f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00fc0d1_169ca5ac",
+        "filename": "cv/internal/buildbucket/facade/launch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-10T23:35:00Z",
+      "side": 1,
+      "message": "Good idea. Done!",
+      "parentUuid": "0e31bc70_2d212b36",
+      "range": {
+        "startLine": 245,
+        "startChar": 1,
+        "endLine": 247,
+        "endChar": 2
+      },
+      "revId": "beb0684b245b8cfd6e47045823fe6f016f970f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
