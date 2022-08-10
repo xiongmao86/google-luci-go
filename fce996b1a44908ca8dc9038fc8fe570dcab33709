@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9512900_f731563d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-10T19:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3115e478_31e1d693",
+      "range": {
+        "startLine": 10,
+        "startChar": 59,
+        "endLine": 10,
+        "endChar": 62
+      },
+      "revId": "fce996b1a44908ca8dc9038fc8fe570dcab33709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20d666ed_ada0b75c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-10T19:41:52Z",
       "side": 1,
       "message": "will this always panic? Shouldn\u0027t L326 stop the flow?",
+      "range": {
+        "startLine": 329,
+        "startChar": 3,
+        "endLine": 329,
+        "endChar": 124
+      },
+      "revId": "fce996b1a44908ca8dc9038fc8fe570dcab33709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ff670f_d1393f65",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-10T19:44:39Z",
+      "side": 1,
+      "message": "oops. turns out I didn\u0027t upload the latest patchset. now PTAL.",
+      "parentUuid": "20d666ed_ada0b75c",
       "range": {
         "startLine": 329,
         "startChar": 3,
