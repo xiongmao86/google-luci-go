@@ -16,6 +16,24 @@
       "message": "This is what the reused chips look like: https://screenshot.googleplex.com/DnqKchWRfFhKZ4M",
       "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48395a32_9a0cd8fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-10T22:27:22Z",
+      "side": 1,
+      "message": "And this is what it looks like with the newer runs: https://screenshot.googleplex.com/ADAqwjGhTkqzKXy",
+      "parentUuid": "3797b3fd_df4a9a6a",
+      "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
