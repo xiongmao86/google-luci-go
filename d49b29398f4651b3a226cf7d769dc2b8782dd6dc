@@ -34,6 +34,63 @@
       "parentUuid": "3797b3fd_df4a9a6a",
       "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e92042_c7ed4a76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-10T22:58:19Z",
+      "side": 1,
+      "message": "nice! I like it!",
+      "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9e1d1d_1dac0250",
+        "filename": "cv/appengine/templates/pages/run_details.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-10T22:58:19Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is needed for newer runs because the label will be `Tryjobs Reused` which already convey the information that these tryjobs are reused.",
+      "range": {
+        "startLine": 260,
+        "startChar": 14,
+        "endLine": 272,
+        "endChar": 21
+      },
+      "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a852833_d9f8bb39",
+        "filename": "cv/internal/userhtml/tryjob.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-10T22:58:19Z",
+      "side": 1,
+      "message": "ideally, this information should come from snapshot. But based on my other comment, I don\u0027t think we\u0027ll need to add the tag for tryjob chips in the log entries because the label itself already indicates those Tryjobs are being reused.",
+      "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
