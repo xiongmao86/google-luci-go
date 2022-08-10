@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4deb506d_797ad7e4",
+        "filename": "cv/appengine/templates/pages/run_details.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-10T23:08:32Z",
+      "side": 1,
+      "message": "I noticed that, but I think the casual user (one who doesn\u0027t often click the links in their CL) may miss it if they are not used to the UI. The tryjob chips immediately draw the attention and make the rest of the table feel less important.\n\nAlso, there\u0027s already a convention that the format of the chip itself conveys the status of the tryjob, I don\u0027t think that reusability should break the convention.",
+      "parentUuid": "6f9e1d1d_1dac0250",
+      "range": {
+        "startLine": 260,
+        "startChar": 14,
+        "endLine": 272,
+        "endChar": 21
+      },
+      "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a852833_d9f8bb39",
         "filename": "cv/internal/userhtml/tryjob.go",
         "patchSetId": 2
@@ -89,6 +113,24 @@
       "writtenOn": "2022-08-10T22:58:19Z",
       "side": 1,
       "message": "ideally, this information should come from snapshot. But based on my other comment, I don\u0027t think we\u0027ll need to add the tag for tryjob chips in the log entries because the label itself already indicates those Tryjobs are being reused.",
+      "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f67434_9faba9af",
+        "filename": "cv/internal/userhtml/tryjob.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-10T23:08:32Z",
+      "side": 1,
+      "message": "I hesitated to modify the protos because this feature is just a minor decoration to surface an existing piece of information.",
+      "parentUuid": "0a852833_d9f8bb39",
       "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
