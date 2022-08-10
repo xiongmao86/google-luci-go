@@ -117,6 +117,30 @@
       },
       "revId": "fce996b1a44908ca8dc9038fc8fe570dcab33709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142e01e9_d5f8f070",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-10T19:50:10Z",
+      "side": 1,
+      "message": "This is a hot fix to unblock fuchsia. I have a more formal fix that\u0027s in the pipeline.",
+      "parentUuid": "14229118_2c159272",
+      "range": {
+        "startLine": 329,
+        "startChar": 3,
+        "endLine": 329,
+        "endChar": 124
+      },
+      "revId": "fce996b1a44908ca8dc9038fc8fe570dcab33709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
