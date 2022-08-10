@@ -225,15 +225,15 @@ func (ul *uiLogEntry) Tryjobs() []*uiTryjob {
 	}
 	switch v := ul.tryjobLog.GetKind().(type) {
 	case *tryjob.ExecutionLogEntry_TryjobsLaunched_:
-		return makeUITryjobsFromSnapshots(v.TryjobsLaunched.GetTryjobs())
+		return makeUITryjobsFromSnapshots(v.TryjobsLaunched.GetTryjobs(), false)
 	case *tryjob.ExecutionLogEntry_TryjobsReused_:
-		return makeUITryjobsFromSnapshots(v.TryjobsReused.GetTryjobs())
+		return makeUITryjobsFromSnapshots(v.TryjobsReused.GetTryjobs(), true)
 	case *tryjob.ExecutionLogEntry_TryjobsEnded_:
-		return makeUITryjobsFromSnapshots(v.TryjobsEnded.GetTryjobs())
+		return makeUITryjobsFromSnapshots(v.TryjobsEnded.GetTryjobs(), false)
 	case *tryjob.ExecutionLogEntry_TryjobDiscarded_:
-		return makeUITryjobsFromSnapshots([]*tryjob.ExecutionLogEntry_TryjobSnapshot{v.TryjobDiscarded.GetSnapshot()})
+		return makeUITryjobsFromSnapshots([]*tryjob.ExecutionLogEntry_TryjobSnapshot{v.TryjobDiscarded.GetSnapshot()}, false)
 	case *tryjob.ExecutionLogEntry_RetryDenied_:
-		return makeUITryjobsFromSnapshots(v.RetryDenied.GetTryjobs())
+		return makeUITryjobsFromSnapshots(v.RetryDenied.GetTryjobs(), false)
 	default:
 		panic(fmt.Errorf("not supported tryjob log kind %T", v))
 	}
