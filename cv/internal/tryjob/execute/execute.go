@@ -321,11 +321,12 @@ func handleRequirementChange(curReqmt, targetReqmt *tryjob.Requirement, execStat
 			}
 			execState.Executions = append(execState.Executions, exec)
 		default: // Nothing has changed for this definition.
-			exec, ok := existingExecutionByDef[def]
-			if !ok {
-				panic(fmt.Errorf("impossible; definition neither shows up in diff nor in existing execution state. Definition: %s", def))
+			for existingDef, exec := range existingExecutionByDef {
+				if proto.Equal(def, existingDef) {
+					execState.Executions = append(execState.Executions, exec)
+				}
 			}
-			execState.Executions = append(execState.Executions, exec)
+			panic(fmt.Errorf("impossible; definition neither shows up in diff nor in existing execution state. Definition: %s", def))
 		}
 	}
 	if len(targetReqmt.GetDefinitions()) == 0 {
