@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "0c0954dbf72a171babfa461d1733c866c62c43b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1f5488_e0444dab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-10T22:33:16Z",
+      "side": 1,
+      "message": "LGTM%Comment",
+      "revId": "0c0954dbf72a171babfa461d1733c866c62c43b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d07cb03_1cef4e2d",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-10T22:33:16Z",
+      "side": 1,
+      "message": "nit: Isn\u0027t this superfluous? the caller could just check len(reasons) to decide the validity\n\nAlso, wouldn\u0027t it make more sense semantically for this to return a multierror? \nThe caller can then compose an error in basically the same way, but instead of iterating over strings, it iterates over the multierror.",
+      "range": {
+        "startLine": 222,
+        "startChar": 63,
+        "endLine": 222,
+        "endChar": 75
+      },
+      "revId": "0c0954dbf72a171babfa461d1733c866c62c43b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
