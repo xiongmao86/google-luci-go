@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d84134_990c75dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-10T21:34:53Z",
+      "side": 1,
+      "message": "izing",
+      "revId": "f7460f42155a0666363fb099eb274337d1a565b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8cc9a8f_68c92db2",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-08-10T17:50:27Z",
       "side": 1,
       "message": "Why not make this whole block to be finalizeBuild?",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 609,
+        "endChar": 51
+      },
+      "revId": "f7460f42155a0666363fb099eb274337d1a565b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a4f650_eef8a2ee",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-10T21:34:53Z",
+      "side": 1,
+      "message": "I don\u0027t like the way that makes the function signature of finalizeBuild even longer (two more parameters, which just intuitively doesn\u0027t feel grest), so in my mind \"finalRetcode takes in the various errors to determine a final retcode\" in a way that finalizeBuild is mostly about \"finalizing\" with buidlbucket. Not a strong feeling, just the reasoning for it.",
+      "parentUuid": "a8cc9a8f_68c92db2",
       "range": {
         "startLine": 599,
         "startChar": 0,
