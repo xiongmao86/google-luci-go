@@ -56,6 +56,30 @@
       },
       "revId": "0c0954dbf72a171babfa461d1733c866c62c43b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba4fab1_8eb0f192",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-10T23:42:32Z",
+      "side": 1,
+      "message": "\u003e Isn\u0027t this superfluous? the caller could just check len(reasons) to decide the validity\n\nCorrect, I can totally do that. But I did that because the best practice in Go is to be explicit and do not overload the return argument. I read an article somewhere  but I can\u0027t find it any more. But a practical example is that, for our `datastore.Get` call, currently, our code is like\n\n```\nswitch err :\u003d datastore.Get(..) {\ncase err \u003d\u003d NoSuchEntity:\n  // do something\ncase err !\u003d nil:\n  // do something\ndefault:\n  // do something with the entity\n}\n```\n\nBut ideally, the absence of entity should be represent in a separate return argument. i.e.\n```\nswitch exist, err :\u003d datastore.Get(..) {\ncase err !\u003d nil:\n  // do something\ncase !exist:\n  // do something\ndefault:\n  // do something with the entity\n}\n```\n\nBut you can always argue that it is verbose :P (well, it is Go). Here, I am exercising this best practice to not overload the reasons return argument by having an explicit isValid argument since it\u0027s internal and cost is trivial. \n\n\u003e Also, wouldn\u0027t it make more sense semantically for this to return a multierror? \n\nGood thinking! I thought of that as well. The problem is that I have a feeling this function will return error one day. so the method signature would become very confusing if it is returning both MultiError and error.",
+      "parentUuid": "9d07cb03_1cef4e2d",
+      "range": {
+        "startLine": 222,
+        "startChar": 63,
+        "endLine": 222,
+        "endChar": 75
+      },
+      "revId": "0c0954dbf72a171babfa461d1733c866c62c43b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
