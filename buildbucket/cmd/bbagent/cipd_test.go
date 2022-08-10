@@ -26,12 +26,23 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"google.golang.org/grpc"
 
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/logging/memlogger"
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/gae/impl/memory"
 )
+
+type testBBClient struct {
+	requests []*bbpb.UpdateBuildRequest
+}
+
+func (t *testBBClient) UpdateBuild(ctx context.Context, in *bbpb.UpdateBuildRequest, opts ...grpc.CallOption) (*bbpb.Build, error) {
+	t.requests = append(t.requests, in)
+	return &bbpb.Build{}, nil
+}
 
 var successResult = &cipdOut{
 	Result: map[string][]*cipdPkg{
@@ -147,6 +158,68 @@ func TestPrependPath(t *testing.T) {
 		}
 		So(strings.Contains(pathEnv, strings.Join(expectedPath, string(os.PathListSeparator))), ShouldBeTrue)
 	})
+}
+
+func TestDownloadCipdPackages(t *testing.T) {
+	resultsFilePath = filepath.Join(t.TempDir(), "cipd_ensure_results.json")
+	build := &pb.Build{
+		Id: 123,
+		Infra: &pb.BuildInfra{
+			Buildbucket: &pb.BuildInfra_Buildbucket{
+				Agent: &pb.BuildInfra_Buildbucket_Agent{
+					Input: &pb.BuildInfra_Buildbucket_Agent_Input{
+						Data: map[string]*pb.InputDataRef{
+							"path_a": {
+								DataType: &pb.InputDataRef_Cipd{
+									Cipd: &pb.InputDataRef_CIPD{
+										Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "pkg_a", Version: "latest"}},
+									},
+								},
+								OnPath: []string{"path_a/bin", "path_a"},
+							},
+							"path_b": {
+								DataType: &pb.InputDataRef_Cas{
+									Cas: &pb.InputDataRef_CAS{
+										CasInstance: "projects/project/instances/instance",
+										Digest: &pb.InputDataRef_CAS_Digest{
+											Hash:      "hash",
+											SizeBytes: 1,
+										},
+									},
+								},
+								OnPath: []string{"path_b/bin", "path_b"},
+							},
+						},
+					},
+					Output: &pb.BuildInfra_Buildbucket_Agent_Output{},
+				},
+			},
+		},
+		Input: &pb.Build_Input{
+			Experiments: []string{"luci.buildbucket.agent.cipd_installation"},
+		},
+		CancelTime: nil,
+	}
+
+	Convey("downloadCipdPackages", t, func(c C) {
+		Convey("success", func() {
+			testCase = "success"
+
+			ctx := memory.Use(context.Background())
+			ctx = memlogger.Use(ctx)
+			execCommandContext = fakeExecCommand
+			defer func() { execCommandContext = exec.CommandContext }()
+			cwd, err := os.Getwd()
+			So(err, ShouldBeNil)
+
+			bbclient := &testBBClient{}
+			input := &bbpb.BBAgentArgs{Build: build}
+			rc := downloadCipdPackages(ctx, cwd, clientInput{bbclient, input})
+			So(rc, ShouldEqual, 0)
+			So(len(bbclient.requests), ShouldEqual, 2)
+		})
+	})
+
 }
 
 func TestInstallCipdPackages(t *testing.T) {

@@ -128,6 +128,7 @@ func downloadCipdPackages(ctx context.Context, cwd string, c clientInput) int {
 	}()
 
 	if err != nil {
+		println(err.Error())
 		logging.Errorf(ctx, "Failure in installing cipd packages: %s", err)
 		agent.Output.Status = bbpb.Status_FAILURE
 		agent.Output.SummaryHtml = err.Error()
