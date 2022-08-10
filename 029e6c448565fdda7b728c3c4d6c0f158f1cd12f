@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a49e0a_2b971430",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003293
+      },
+      "writtenOn": "2022-08-10T23:21:10Z",
+      "side": 1,
+      "message": "PTAL\n\nI want to eventually enable this in bbagent to compress giant UpdateBuild RPCs.",
+      "revId": "029e6c448565fdda7b728c3c4d6c0f158f1cd12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
