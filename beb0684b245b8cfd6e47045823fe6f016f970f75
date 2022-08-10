@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "beb0684b245b8cfd6e47045823fe6f016f970f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e31bc70_2d212b36",
+        "filename": "cv/internal/buildbucket/facade/launch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-10T22:45:55Z",
+      "side": 1,
+      "message": "I am okay with this. But I wonder if TrimSpace is something we should do inside AddTag(), that way this would only be `addTag(\"cq_cl_tag\", r.Options.GetCustomTryjobTags())`",
+      "range": {
+        "startLine": 245,
+        "startChar": 1,
+        "endLine": 247,
+        "endChar": 2
+      },
+      "revId": "beb0684b245b8cfd6e47045823fe6f016f970f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
