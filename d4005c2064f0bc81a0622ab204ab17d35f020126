@@ -16,6 +16,29 @@
       "message": "PTAL. I removed the change to pass a bool to makeUITryjobFromSnapshot.",
       "revId": "d4005c2064f0bc81a0622ab204ab17d35f020126",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3cddd95_5ca053d1",
+        "filename": "cv/internal/userhtml/log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-11T23:13:08Z",
+      "side": 1,
+      "message": "I\u0027d delete this. They should be handled in makeUITryjobsFromSnapshots",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 3
+      },
+      "revId": "d4005c2064f0bc81a0622ab204ab17d35f020126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
