@@ -214,6 +214,7 @@ func (ul *uiLogEntry) LegacyTryjobsByStatus() map[string][]*uiTryjob {
 			Definition: tj.Definition,
 			Status:     tj.Status,
 			Result:     tj.Result,
+			Reused:     tj.Reused,
 		})
 	}
 	return ret
@@ -227,7 +228,7 @@ func (ul *uiLogEntry) Tryjobs() []*uiTryjob {
 	case *tryjob.ExecutionLogEntry_TryjobsLaunched_:
 		return makeUITryjobsFromSnapshots(v.TryjobsLaunched.GetTryjobs())
 	case *tryjob.ExecutionLogEntry_TryjobsReused_:
-		return makeUITryjobsFromSnapshots(v.TryjobsReused.GetTryjobs())
+		return makeReusedUITryjobsFromSnapshots(v.TryjobsReused.GetTryjobs())
 	case *tryjob.ExecutionLogEntry_TryjobsEnded_:
 		return makeUITryjobsFromSnapshots(v.TryjobsEnded.GetTryjobs())
 	case *tryjob.ExecutionLogEntry_TryjobDiscarded_:
