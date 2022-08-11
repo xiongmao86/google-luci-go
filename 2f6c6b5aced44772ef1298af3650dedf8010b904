@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "704d7058_dcd22baa",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-11T19:09:52Z",
+      "side": 1,
+      "message": "`user_limits`, this limit will be applied.",
+      "range": {
+        "startLine": 181,
+        "startChar": 64,
+        "endLine": 181,
+        "endChar": 67
+      },
+      "revId": "2f6c6b5aced44772ef1298af3650dedf8010b904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cd31598a_bb5f64b1",
@@ -19,6 +42,168 @@
         "startChar": 8,
         "endLine": 771,
         "endChar": 17
+      },
+      "revId": "2f6c6b5aced44772ef1298af3650dedf8010b904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33cc865_059b3627",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-11T19:09:52Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "cd31598a_bb5f64b1",
+      "range": {
+        "startLine": 771,
+        "startChar": 8,
+        "endLine": 771,
+        "endChar": 17
+      },
+      "revId": "2f6c6b5aced44772ef1298af3650dedf8010b904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac76fb7f_037c7235",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-11T19:09:52Z",
+      "side": 1,
+      "message": "I think we agreed on simplify the message name to Run since they are in the context of UserLimit?. same for TryjobLimits -\u003e Tryjob.",
+      "range": {
+        "startLine": 791,
+        "startChar": 12,
+        "endLine": 791,
+        "endChar": 21
+      },
+      "revId": "2f6c6b5aced44772ef1298af3650dedf8010b904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aec4a509_ee21363c",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-11T19:09:52Z",
+      "side": 1,
+      "message": "limits",
+      "range": {
+        "startLine": 629,
+        "startChar": 49,
+        "endLine": 629,
+        "endChar": 51
+      },
+      "revId": "2f6c6b5aced44772ef1298af3650dedf8010b904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e43c80_36d4d61c",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-11T19:09:52Z",
+      "side": 1,
+      "message": "`l` or `lmt` or `limit`",
+      "range": {
+        "startLine": 631,
+        "startChar": 8,
+        "endLine": 631,
+        "endChar": 9
+      },
+      "revId": "2f6c6b5aced44772ef1298af3650dedf8010b904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c43c475c_2a9a90e0",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-11T19:09:52Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 648,
+        "startChar": 48,
+        "endLine": 648,
+        "endChar": 49
+      },
+      "revId": "2f6c6b5aced44772ef1298af3650dedf8010b904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55cd2800_6350e332",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-11T19:09:52Z",
+      "side": 1,
+      "message": "and groups.",
+      "range": {
+        "startLine": 288,
+        "startChar": 58,
+        "endLine": 288,
+        "endChar": 61
+      },
+      "revId": "2f6c6b5aced44772ef1298af3650dedf8010b904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16554d4a_31e43c4c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-11T19:09:52Z",
+      "side": 1,
+      "message": "nit: `user_limit_default`",
+      "range": {
+        "startLine": 108,
+        "startChar": 67,
+        "endLine": 109,
+        "endChar": 26
       },
       "revId": "2f6c6b5aced44772ef1298af3650dedf8010b904",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
