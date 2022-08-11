@@ -41,10 +41,25 @@ func stagePurges(ctx context.Context, cls map[int64]*clInfo, pm pmState) ([]*prj
 			for _, pr := range info.purgeReasons {
 				clErrors = append(clErrors, pr.GetClError())
 			}
+			purgeGerritVote, purgePatchset := false, false
+			for _, pr := range info.purgeReasons {
+				switch v := pr.ApplyTo.(type) {
+				case *prjpb.PurgeReason_AllActiveTriggers:
+					purgeGerritVote = purgeGerritVote || info.pcl.GetTriggers().GetCqVoteTrigger() != nil
+					purgePatchset = purgePatchset || info.pcl.GetTriggers().GetNewPatchsetRunTrigger() != nil
+				case *prjpb.PurgeReason_Triggers:
+					purgeGerritVote = purgeGerritVote || v.Triggers.GetCqVoteTrigger() != nil
+					purgePatchset = purgePatchset || v.Triggers.GetNewPatchsetRunTrigger() != nil
+				}
+			}
 			out = append(out, &prjpb.PurgeCLTask{
 				PurgeReasons: info.purgeReasons,
 				Reasons:      clErrors, // For backwards compatibility only.
-				PurgingCl:    &prjpb.PurgingCL{Clid: clid},
+				PurgingCl: &prjpb.PurgingCL{
+					Clid:            clid,
+					PurgeGerritVote: purgeGerritVote,
+					PurgePatchset:   purgePatchset,
+				},
 			})
 		}
 	}

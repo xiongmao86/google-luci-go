@@ -1041,11 +1041,11 @@ func TestOnPurgesCompleted(t *testing.T) {
 			s1 := &State{PB: &prjpb.PState{
 				PurgingCls: []*prjpb.PurgingCL{
 					// expires later
-					{Clid: 1, OperationId: "1", Deadline: timestamppb.New(now.Add(time.Minute))},
+					{Clid: 1, OperationId: "1", Deadline: timestamppb.New(now.Add(time.Minute)), PurgeGerritVote: true},
 					// expires now, but due to grace period it'll stay here.
-					{Clid: 2, OperationId: "2", Deadline: timestamppb.New(now)},
+					{Clid: 2, OperationId: "2", Deadline: timestamppb.New(now), PurgeGerritVote: true},
 					// definitely expired.
-					{Clid: 3, OperationId: "3", Deadline: timestamppb.New(now.Add(-time.Hour))},
+					{Clid: 3, OperationId: "3", Deadline: timestamppb.New(now.Add(-time.Hour)), PurgeGerritVote: true},
 				},
 				// Components require PCLs, but in this test it doesn't matter.
 				Components: []*prjpb.Component{
@@ -1064,7 +1064,7 @@ func TestOnPurgesCompleted(t *testing.T) {
 				So(s1.PB, ShouldResembleProto, pb)
 
 				pb.PurgingCls = []*prjpb.PurgingCL{
-					{Clid: 2, OperationId: "2", Deadline: timestamppb.New(now)},
+					{Clid: 2, OperationId: "2", Deadline: timestamppb.New(now), PurgeGerritVote: true},
 				}
 				pb.Components = []*prjpb.Component{
 					pb.Components[0],

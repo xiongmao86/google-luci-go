@@ -107,9 +107,10 @@ func TestPurgeCL(t *testing.T) {
 		task := &prjpb.PurgeCLTask{
 			LuciProject: lProject,
 			PurgingCl: &prjpb.PurgingCL{
-				OperationId: "op",
-				Clid:        int64(clBefore.ID),
-				Deadline:    timestamppb.New(ct.Clock.Now().Add(10 * time.Minute)),
+				OperationId:     "op",
+				Clid:            int64(clBefore.ID),
+				Deadline:        timestamppb.New(ct.Clock.Now().Add(10 * time.Minute)),
+				PurgeGerritVote: true,
 			},
 			Trigger: trigger.Find(&trigger.FindInput{ChangeInfo: ci, ConfigGroup: cfg.GetConfigGroups()[0]}).GetCqVoteTrigger(),
 			PurgeReasons: []*prjpb.PurgeReason{{

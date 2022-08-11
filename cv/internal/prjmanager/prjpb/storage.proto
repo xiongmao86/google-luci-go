@@ -273,6 +273,12 @@ message PurgingCL {
   // period, PM will consider purge operation expired and it'll be removed from
   // PState.
   google.protobuf.Timestamp deadline = 3;
+  // PurgeGerritVote is set when the purging requires removing vote(s) on the
+  // CL in Gerrit.
+  bool purge_gerrit_vote = 4;
+  // PurgePatchset is set when the purging requires recording in datastore an
+  // indication that a certain patch should not trigger any new patchset runs.
+  bool purge_patchset = 5;
 }
 
 // PurgeReason represent a list of errors with the CL that would require that
