@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80086f1d_d1be65e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-11T23:42:54Z",
+      "side": 1,
+      "message": "Done. Changed to use GlobalCache",
+      "revId": "f7d693984ae7d88593dab5ecc895db23f0a3d621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

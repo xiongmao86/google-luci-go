@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9b937e_87664013",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-11T23:42:54Z",
+      "side": 1,
+      "message": "Yeah, it would make debugging easier during migration. Besides, Py code also have this log. So it won\u0027t make things worse in term of budget. Added a todo to delete once the migration is done.",
+      "parentUuid": "23a2bbd7_aaeebae5",
+      "revId": "c54a684a1f48192a4b3619151d1d049bebe0f3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f784c509_1e5ce5b7",
@@ -66,6 +84,30 @@
       "side": 1,
       "message": "\u003e Error return value of `(*go.chromium.org/luci/common/errors.Annotator).Err` is not checked\n\nPlease fix.",
       "parentUuid": "7a4e6cd4_4e1ec01c",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 0
+      },
+      "revId": "c54a684a1f48192a4b3619151d1d049bebe0f3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7027f25_77c20e5e",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-11T23:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f784c509_1e5ce5b7",
       "range": {
         "startLine": 164,
         "startChar": 0,
