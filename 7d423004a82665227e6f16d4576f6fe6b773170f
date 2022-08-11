@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be06fc7_3f172970",
+        "filename": "buildbucket/cmd/bbagent/cipd_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-11T19:08:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e28e5ad7_5e1a6cba",
+      "range": {
+        "startLine": 181,
+        "startChar": 22,
+        "endLine": 181,
+        "endChar": 38
+      },
+      "revId": "7d423004a82665227e6f16d4576f6fe6b773170f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25913768_3b21d3ac",
@@ -72,6 +96,24 @@
       "writtenOn": "2022-08-10T18:23:05Z",
       "side": 1,
       "message": "Add checks on expected requests?",
+      "revId": "7d423004a82665227e6f16d4576f6fe6b773170f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd827ee_1b9a8ea1",
+        "filename": "buildbucket/cmd/bbagent/cipd_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-11T19:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25913768_3b21d3ac",
       "revId": "7d423004a82665227e6f16d4576f6fe6b773170f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
