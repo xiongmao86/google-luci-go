@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd31598a_bb5f64b1",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-11T01:24:19Z",
+      "side": 1,
+      "message": "I wanted to name this message as `UserLimits`, but it makes too many naming issues, because L177 adds a field, called user_limits.\n(and we don\u0027t want to name the field as user_limitss)",
+      "range": {
+        "startLine": 771,
+        "startChar": 8,
+        "endLine": 771,
+        "endChar": 17
+      },
+      "revId": "2f6c6b5aced44772ef1298af3650dedf8010b904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
