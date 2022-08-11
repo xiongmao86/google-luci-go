@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba0996a_57cd4dc8",
+        "filename": "cv/appengine/templates/pages/run_details.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-11T18:31:36Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "4deb506d_797ad7e4",
+      "range": {
+        "startLine": 260,
+        "startChar": 14,
+        "endLine": 272,
+        "endChar": 21
+      },
+      "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a852833_d9f8bb39",
@@ -131,6 +155,24 @@
       "side": 1,
       "message": "I hesitated to modify the protos because this feature is just a minor decoration to surface an existing piece of information.",
       "parentUuid": "0a852833_d9f8bb39",
+      "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7760100b_4a4a8dbf",
+        "filename": "cv/internal/userhtml/tryjob.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-11T18:31:36Z",
+      "side": 1,
+      "message": "Modifying the proto is a trivial change cause we are simply adding an additional piece of information in the log. Therefore I\u0027d like to do it right since the cost is small. For that, I uploaded https://crrev.com/c/3828061. Let me know if you like it :)",
+      "parentUuid": "39f67434_9faba9af",
       "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
