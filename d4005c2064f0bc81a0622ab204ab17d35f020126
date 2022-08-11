@@ -63,6 +63,30 @@
       },
       "revId": "d4005c2064f0bc81a0622ab204ab17d35f020126",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e66fa84_232d75d7",
+        "filename": "cv/internal/userhtml/log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-11T23:54:21Z",
+      "side": 1,
+      "message": "hmm.. I\u0027m a bit confused. are you talking about `v.TryjobsReused.GetTryjobs()` does not have any information before https://crrev.com/c/3828061 is released? Cause after https://crrev.com/c/3828061 is released, TryjobSnapshot will have the information to determine whether it is being reused. And I don\u0027t think we care that much about the old Run.",
+      "parentUuid": "e68e6605_700f29e1",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 3
+      },
+      "revId": "d4005c2064f0bc81a0622ab204ab17d35f020126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
