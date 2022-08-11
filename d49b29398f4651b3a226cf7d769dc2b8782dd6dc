@@ -175,6 +175,24 @@
       "parentUuid": "39f67434_9faba9af",
       "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cafe5d21_2a25e610",
+        "filename": "cv/internal/userhtml/tryjob.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-11T19:56:55Z",
+      "side": 1,
+      "message": "Thank you.",
+      "parentUuid": "7760100b_4a4a8dbf",
+      "revId": "d49b29398f4651b3a226cf7d769dc2b8782dd6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
