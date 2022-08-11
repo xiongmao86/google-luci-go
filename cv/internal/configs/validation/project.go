@@ -204,7 +204,7 @@ func validateConfigGroup(ctx *validation.Context, group *cfgpb.ConfigGroup, know
 		validateVerifiers(ctx, group.Verifiers, additionalModes.Union(standardModes))
 		ctx.Exit()
 	}
-	validateUserQuotas(ctx, group.GetUserQuotas(), group.GetUserQuotaDefault())
+	validateUserLimits(ctx, group.GetUserLimits(), group.GetUserLimitDefault())
 }
 
 func validateGerrit(ctx *validation.Context, g *cfgpb.ConfigGroup_Gerrit) {
@@ -626,26 +626,26 @@ func validateTryjobRetry(ctx *validation.Context, r *cfgpb.Verifiers_Tryjob_Retr
 	}
 }
 
-func validateUserQuotas(ctx *validation.Context, ps []*cfgpb.QuotaPolicy, def *cfgpb.QuotaPolicy) {
+func validateUserLimits(ctx *validation.Context, ps []*cfgpb.UserLimit, def *cfgpb.UserLimit) {
 	names := stringset.New(len(ps))
 	for i, p := range ps {
-		ctx.Enter("user_quotas #%d", i+1)
+		ctx.Enter("user_limits #%d", i+1)
 		if p == nil {
 			ctx.Errorf("cannot be nil")
 		} else {
-			validateQuotaPolicy(ctx, p, names, true)
+			validateUserLimit(ctx, p, names, true)
 		}
 		ctx.Exit()
 	}
 
 	if def != nil {
-		ctx.Enter("user_quota_default")
-		validateQuotaPolicy(ctx, def, names, false)
+		ctx.Enter("user_limit_default")
+		validateUserLimit(ctx, def, names, false)
 		ctx.Exit()
 	}
 }
 
-func validateQuotaPolicy(ctx *validation.Context, p *cfgpb.QuotaPolicy, namesSeen stringset.Set, principalsRequired bool) {
+func validateUserLimit(ctx *validation.Context, p *cfgpb.UserLimit, namesSeen stringset.Set, principalsRequired bool) {
 	ctx.Enter("name")
 	if !namesSeen.Add(p.GetName()) {
 		ctx.Errorf("duplicate name %q", p.GetName())
@@ -717,10 +717,10 @@ func validatePrincipalID(id string) error {
 	return fmt.Errorf("unknown principal type %q", chunks[0])
 }
 
-func validateLimit(l *cfgpb.QuotaPolicy_Limit) error {
+func validateLimit(l *cfgpb.UserLimit_Limit) error {
 	switch l.GetLimit().(type) {
-	case *cfgpb.QuotaPolicy_Limit_Unlimited:
-	case *cfgpb.QuotaPolicy_Limit_Value:
+	case *cfgpb.UserLimit_Limit_Unlimited:
+	case *cfgpb.UserLimit_Limit_Value:
 		if val := l.GetValue(); val < 1 {
 			return errors.Reason("invalid limit %d; must be > 0", val).Err()
 		}
