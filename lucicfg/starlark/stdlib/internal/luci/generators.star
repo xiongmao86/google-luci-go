@@ -18,10 +18,11 @@ load("@stdlib//internal/error.star", "error")
 load("@stdlib//internal/experiments.star", "experiments")
 load("@stdlib//internal/graph.star", "graph")
 load("@stdlib//internal/lucicfg.star", "lucicfg")
-load("@stdlib//internal/strutil.star", "strutil")
-load("@stdlib//internal/time.star", "time")
 load("@stdlib//internal/luci/common.star", "builder_ref", "keys", "kinds", "triggerer")
 load("@stdlib//internal/luci/lib/acl.star", "acl", "aclimpl")
+load("@stdlib//internal/re.star", "re")
+load("@stdlib//internal/strutil.star", "strutil")
+load("@stdlib//internal/time.star", "time")
 load("@stdlib//internal/luci/lib/cq.star", "cq")
 load("@stdlib//internal/luci/lib/realms.star", "realms")
 load(
@@ -1116,7 +1117,12 @@ def _cq_tryjob_builder(verifier, cq_group, project, seen):
 
     location_filters = None
     if _cq_generate_location_filters.is_enabled():
-        location_filters = [_cq_location_filter(n) for n in verifier.props.location_filters]
+        lfs = []
+        for r in verifier.props.location_regexp:
+            lfs.append(_make_location_filter(r, exclude = False))
+        for r in verifier.props.location_regexp_exclude:
+            lfs.append(_make_location_filter(r, exclude = True))
+        location_filters = [_cq_location_filter(n) for n in lfs]
 
     return cq_pb.Verifiers.Tryjob.Builder(
         name = name,
@@ -1132,6 +1138,92 @@ def _cq_tryjob_builder(verifier, cq_group, project, seen):
         equivalent_to = _cq_equivalent_to(verifier, project),
         mode_allowlist = verifier.props.mode_allowlist,
     )
+
+def _make_location_filter(regexp, exclude = False):
+    """Helper method to convert a location regexp to a location filter.
+
+    Note that this is not foolproof and is only meant to work with location
+    regexps have been found in actual configs; in theory, location regexps can
+    be any valid regular expression and could come in many different variations,
+    but in practice only some types of patterns have been found.
+
+    For example, the host/project + path separator is "/+/" and could be matched
+    by various different regexps but but in actual configs, "/[+]/" is always used.
+
+    Args:
+      regexp: A location_regexp string, which is a regexp that's meant to match
+        a string of the format: <gerrit_url>/<gerrit_project>/+/path>.
+      exclude: Whether this is an exclude rule.
+    """
+    if regexp == ".*" or regexp == ".+":
+        # Match everything.
+        return cq.location_filter(exclude = exclude)
+
+    # Pattern matching path, potentially matching at either root directory or
+    # subdirectory, e.g ".*/OWNERS".
+    if "[+]" not in regexp and (regexp.startswith(".*/") or regexp.startswith(".+/")):
+        # Because the character immediately preceeding the path part is "/",
+        # a regexp like this could match at the root or a subdirectory.
+        path_regexp = "(%s)?%s" % (regexp[:len(".*/")], regexp[len(".*/"):])
+        return cq.location_filter(path_regexp = path_regexp, exclude = exclude)
+
+    # Pattern matching path, but not at root directory, e.g ".*OWNERS",
+    # .+pubkeys.+pub". Note that some
+    # such patterns could potentially also match host or project in addition to
+    # path, but in all observed such patterns, the intent is to match path.
+    if "[+]" not in regexp and (regexp.startswith(".*") or regexp.startswith(".+")):
+        return cq.location_filter(path_regexp = regexp, exclude = exclude)
+
+    # The most common case: match only path, starting at root directory, e.g.
+    # ".+/[+]/gpu/.+" or ".+[+]/dashboard/.+".
+    if regexp.startswith(".+/[+]/"):
+        return cq.location_filter(path_regexp = regexp[len(".+/[+]/"):], exclude = exclude)
+    if regexp.startswith(".+[+]/"):
+        return cq.location_filter(path_regexp = regexp[len(".+[+]/"):], exclude = exclude)
+
+    # Pattern matching exact host and project with path pattern, e.g.
+    # "https://chromium-review.googlesource.com/chromiumos/config/[+]/.+"
+    groups = re.submatches(r"https?://([^/]+)/([/a-z0-9_/\-\.]+)/\[\+\]/(.*)", regexp)
+    if groups:
+        return cq.location_filter(
+            gerrit_host_regexp = groups[1],
+            gerrit_project_regexp = groups[2],
+            path_regexp = groups[3],
+            exclude = exclude,
+        )
+
+    # Pattern matching host and path pattern both not project, e.g.
+    # "https://chromium-review.googlesource.com/.*/[+]/.+"
+    # Note that this doesn't occur in real configs at this time, but is possible.
+    groups = re.submatches(r"https?://([^/]+)/(\.[\+\*])/\[\+\]/(.*)", regexp)
+    if groups:
+        return cq.location_filter(
+            gerrit_host_regexp = groups[1],
+            gerrit_project_regexp = groups[2],
+            path_regexp = groups[3],
+            exclude = exclude,
+        )
+
+    # Pattern matching only project or project and path, such as
+    # ".+/chromeos/overlays/[+]/sys-boot/.+". Note that theoretically this
+    # could match a Gerrit project like "foo/chromeos/overlays", but most
+    # likely the intent is to match exactly the project "chromeos/overlays".
+    groups = re.submatches(r"(.+)/\[\+\]/?(.*)", regexp)
+    if groups and not regexp.startswith("https://"):
+        project_regexp = groups[1]
+        for prefix in (".+/", ".*/"):
+            if project_regexp.startswith(prefix):
+                project_regexp = "(%s)?%s" % (project_regexp[:len(prefix)], project_regexp[len(prefix):])
+                break
+        return cq.location_filter(
+            gerrit_project_regexp = project_regexp,
+            path_regexp = groups[2],
+            exclude = exclude,
+        )
+
+    # None of our possible cases above matched. Shouldn't happen.
+    fail("'location_regexp' didn't match any expected patterns, " +
+         "failed to convert to location_filters. Got %s." % regexp)
 
 def _cq_builder_from_node(node):
     """Given a CQ node returns corresponding 'builder' node by following refs.
@@ -1448,7 +1540,12 @@ def _tricium_config(verifiers, cq_group, project):
             continue
         recipe = _tricium_recipe(verifier, project)
         func_name = _compute_func_name(recipe)
-        gerrit_projs, exts = _parse_location_filters_for_tricium(verifier.props.location_filters)
+        lfs = []
+        for r in verifier.props.location_regexp:
+            lfs.append(_make_location_filter(r, exclude = False))
+        for r in verifier.props.location_regexp_exclude:
+            lfs.append(_make_location_filter(r, exclude = True))
+        gerrit_projs, exts = _parse_location_filters_for_tricium(lfs)
         if watching_gerrit_projects == None:
             watching_gerrit_projects = gerrit_projs
         elif watching_gerrit_projects != gerrit_projs:

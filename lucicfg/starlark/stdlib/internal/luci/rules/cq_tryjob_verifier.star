@@ -396,7 +396,6 @@ def _cq_tryjob_verifier(
         ),
         "location_regexp": location_regexp,
         "location_regexp_exclude": location_regexp_exclude,
-        "location_filters": location_filters,
         "owner_whitelist": owner_whitelist,
         "mode_allowlist": mode_allowlist,
     })
