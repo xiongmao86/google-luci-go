@@ -39,6 +39,30 @@
       },
       "revId": "d4005c2064f0bc81a0622ab204ab17d35f020126",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68e6605_700f29e1",
+        "filename": "cv/internal/userhtml/log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-11T23:22:10Z",
+      "side": 1,
+      "message": "I moved this to a separate function, PTAL. Tho note that `v.TryjobsReused.GetTryjobs()` does not have any information that can be used to determine if the tryjob is reused. So rather that add an extra param to makeUITryjobsFromSnapshots I added a small wrapper to use in the case of ExecutionLogEntry_TryjobsReused.",
+      "parentUuid": "e3cddd95_5ca053d1",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 3
+      },
+      "revId": "d4005c2064f0bc81a0622ab204ab17d35f020126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
