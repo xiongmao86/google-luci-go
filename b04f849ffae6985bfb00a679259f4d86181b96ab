@@ -22,6 +22,30 @@
       },
       "revId": "b04f849ffae6985bfb00a679259f4d86181b96ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d8847b_104ce225",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-11T18:58:51Z",
+      "side": 1,
+      "message": "Have you seen how it looks like in the test? I hope it\u0027s not too message so that it\u0027s easier for you to parse in the log.",
+      "parentUuid": "cee80f91_985d24fc",
+      "range": {
+        "startLine": 481,
+        "startChar": 100,
+        "endLine": 481,
+        "endChar": 103
+      },
+      "revId": "b04f849ffae6985bfb00a679259f4d86181b96ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
