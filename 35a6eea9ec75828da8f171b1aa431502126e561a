@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86eaa03_8a9d925e",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-12T22:03:51Z",
+      "side": 1,
+      "message": "Done, deleted.\n\nI\u0027m still not very clear how implementation of crbug.com/1031205 would affect this feature.\n\nBased on discussion before, if crbug.com/1031205 is fully implemented the Buildbucket will be able to tell us about grandchildren builds... but it seems reasonable that CV would still behave the same maybe? Maybe there should be a bug or a note in the doc or something describing what changes we might make in CV as a result of crbug.com/1031205?",
+      "parentUuid": "50a59423_c9acfccd",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 70
+      },
+      "revId": "35a6eea9ec75828da8f171b1aa431502126e561a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e53a16e_d36cb9d7",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-11T23:10:31Z",
       "side": 1,
       "message": "Tryjob. Please avoid the term build or builder. Use Tryjob Definition for `builder`",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 6
+      },
+      "revId": "35a6eea9ec75828da8f171b1aa431502126e561a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59bb9e0_f2cf799c",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-12T22:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e53a16e_d36cb9d7",
       "range": {
         "startLine": 227,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a45da3_7c0a4de4",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-12T22:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d26b535_cfdeb6f5",
+      "range": {
+        "startLine": 228,
+        "startChar": 56,
+        "endLine": 228,
+        "endChar": 73
+      },
+      "revId": "35a6eea9ec75828da8f171b1aa431502126e561a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "527540bb_a20f6bd3",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f407eb92_099ff70e",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-12T22:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "527540bb_a20f6bd3",
+      "revId": "35a6eea9ec75828da8f171b1aa431502126e561a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93db6677_729ffc75",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-08-11T23:10:31Z",
       "side": 1,
       "message": "nit: I would call out that it\u0027s indirectly triggered by LUCI CV. Not \"indirectly triggered by this attempt\".",
+      "range": {
+        "startLine": 243,
+        "startChar": 9,
+        "endLine": 243,
+        "endChar": 19
+      },
+      "revId": "35a6eea9ec75828da8f171b1aa431502126e561a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c444998_13aa45db",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-12T22:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93db6677_729ffc75",
       "range": {
         "startLine": 243,
         "startChar": 9,
