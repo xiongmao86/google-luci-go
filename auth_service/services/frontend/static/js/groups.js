@@ -35,6 +35,8 @@ class GroupChooser {
   constructor(element) {
     // Root DOM element.
     this.element = document.getElementById(element);
+
+    this.createGroupBtn = document.getElementById("create-group-btn");
   }
 
   // Loads list of groups from a server.
@@ -118,18 +120,117 @@ class GroupChooser {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
+// ContentFrame is the outer frame that will load a GroupForm, this can be 
+// a NewGroupForm or an EditGroupForm.
+class ContentFrame {
+  constructor(element) {
+    // The root element of this ContentFrame (the container for the GroupForm).
+    this.element = document.querySelector(element);
+    // The content that this frame currently has (to load or loaded).
+    this.content = null;
+    // The state of the content in the frame, has it been loaded yet?
+    this.loading = null;
+  }
+  
+  // Sets the content of the content frame.
+  // Previously clears any content that was in the frame.
+  setContent(content) {
+    if (this.content) {
+      this.content.hide();
+      this.content = null;
+    }
+    // Empty the dom element.
+    if (this.element) {
+      this.element.textContent = '';
+    }
+
+    // Set to the new content.
+    this.content = content;
+    this.loading = null;
+
+    if (this.content) {
+      this.content.show(this.element);
+      // trigger content shown handler
+    }
+  }
+
+
+  // Loads new content asynchronously using content.load(...) call.
+  // |content| is an instance of GroupForm class.
+  loadContent(content) {
+    let self = this;
+    // if (self.content) {
+    //   self.content.setInteractionDisabled(true);
+    // }
+    // Disable interaction while we load content.
+    self.loading = content;
+    let defer = content.load()
+      .then(() => {
+        // Switch content only if another 'loadContent' wasn't called before.
+        if (self.loading == content) {
+          self.setContent(content);
+        }
+      })
+      .catch((error) => {
+        // Still loading same content?
+        if (self.loading == content) {
+          self.setContent(null);
+          // append element to frame
+          console.log("error unable to load content")
+          // Load error pane or alert.
+          // self.element.append($(common.render('frame-error-pane', error)));
+        }
+      });
+    return defer;
+  };
+}
+
+////////////////////////////////////////////////////////////////////////////////
 // Common code for 'New group' and 'Edit group' forms.
 class GroupForm {
 
-  constructor(element, groupName, template) {
-    // The content containing the form and heading.
-    this.element = document.querySelector(element);
-    // Name of the group this form operates on.
-    this.groupName = groupName;
+  constructor(template, groupName) {
+    // Set this to the cloned filled template!
+    this.element = null;
     // Template to use: (new or edit).
     this.template = document.querySelector(template);
+    // Name of the group this form operates on.
+    this.groupName = groupName;
+    this.visible = false;
+    this.parent = null;
   }
 
+  // returns a resolved promise, the subclass should overwrite this when
+  // making an RPC call.
+  load() {
+    return new Promise(resolve => {
+      resolve();
+    });
+  }
+
+  hide() {
+    this.visible = false;
+    if (this.parent) {
+      console.log(`attempting to remove ${this.groupName}`)
+      while (this.parent.firstChild) {
+        let fChild = this.parent.firstChild
+        console.log(`attempting to remove ${fChild}`)
+        this.parent.removeChild(this.parent.firstChild);
+        console.log(`removed ${fChild}`)
+      }
+      // this.parent.removeChild(this.element);
+    }
+  }
+
+  show(parent) {
+    this.visible = true;
+    this.parent = parent;
+    this.parent.appendChild(this.element);
+    console.log(`appending ${this.groupName}`)
+    if (this.groupName) {
+      console.log("set current group in url");
+    }
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -138,7 +239,7 @@ class EditGroupForm extends GroupForm {
 
   constructor(groupName) {
     // Call parent constructor.
-    super('#group-content', groupName, '#edit-group-form-template');
+    super('#edit-group-form-template', groupName);
     // Name of the group this form operates on.
     this.groupName = groupName;
   }
@@ -184,7 +285,9 @@ class EditGroupForm extends GroupForm {
       var deleteBtn = clone.querySelector('#delete-btn');
 
       // Clear any previous html.
-      this.element.innerHTML = '';
+      if (this.element) {
+        this.element.innerHTML = '';
+      }
 
       // Modify contents and append to parent.
       heading.textContent = group.name;
@@ -192,7 +295,7 @@ class EditGroupForm extends GroupForm {
       owners.textContent = group.owners;
       membersAndGlobs.textContent = group.membersAndGlobs
       nested.textContent = group.nested;
-      this.element.appendChild(clone);
+      this.element = clone;
     } else {
       // TODO(cjacomet): Find another way to add group-content group.
       // HTML template element is not supported.
@@ -219,13 +322,42 @@ class EditGroupForm extends GroupForm {
   }
 }
 
+class NewGroupForm extends GroupForm {
+
+  constructor(element) {
+    super(element, '');
+  }
+
+  load() {
+    this.buildForm()
+    return super.load()
+  }
+
+  buildForm() {
+    if ('content' in document.createElement('template')) {
+      var clone = this.template.content.cloneNode(true);
+      this.element = clone;
+    } else {
+      // TODO(cjacomet): Find another way to add group-content group.
+      // HTML template element is not supported.
+      console.error('Unable to load HTML template element, not supported.')
+    }
+  }
+}
+
 window.onload = () => {
   // Setup global UI elements.
   var groupChooser = new GroupChooser('group-chooser');
+  var groupContent = new ContentFrame('#group-content');
+
+  const startNewGroupFlow = () => {
+    let form = new NewGroupForm('#new-group-form-template');
+    groupContent.loadContent(form);
+  };
 
   const startEditGroupFlow = (groupName) => {
     let form = new EditGroupForm(groupName);
-    form.load();
+    groupContent.loadContent(form);
   };
 
   groupChooser.element.addEventListener('selectionChanged', (event) => {
@@ -235,6 +367,12 @@ window.onload = () => {
       startEditGroupFlow(event.detail.group);
     }
   });
+
+  groupChooser.createGroupBtn.addEventListener('click', (event) => {
+    console.log("create group button clicked");
+    startNewGroupFlow();
+    groupChooser.setSelection(null);
+  })
 
   const jumpToCurrentGroup = (selectDefault) => {
     if (selectDefault) {
