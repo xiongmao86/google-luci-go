@@ -17,8 +17,10 @@ package configservice
 import (
 	"context"
 	"testing"
+	"time"
 
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/durationpb"
 
 	"go.chromium.org/luci/common/data/caching/lru"
 	"go.chromium.org/luci/config"
@@ -65,9 +67,12 @@ func TestConfigService(t *testing.T) {
 			}
 			So(c.cache, ShouldNotBeNil)
 			bytes, err := proto.Marshal(&pb.Policy{
-				Name:          "name",
-				Resources:     1,
-				Replenishment: 1,
+				Name:  "name",
+				Limit: 1,
+				Replenishment: &pb.Policy_Replenishment{
+					Amount: 1,
+					Window: durationpb.New(time.Second),
+				},
 			})
 			So(err, ShouldBeNil)
 			So(c.cache.Set(ctx, "name", bytes, 0), ShouldBeNil)
@@ -82,9 +87,12 @@ func TestConfigService(t *testing.T) {
 				p, err := c.Get(ctx, "name")
 				So(err, ShouldBeNil)
 				So(p, ShouldResembleProto, &pb.Policy{
-					Name:          "name",
-					Resources:     1,
-					Replenishment: 1,
+					Name:  "name",
+					Limit: 1,
+					Replenishment: &pb.Policy_Replenishment{
+						Amount: 1,
+						Window: durationpb.New(time.Second),
+					},
 				})
 			})
 
@@ -92,19 +100,25 @@ func TestConfigService(t *testing.T) {
 				p, err := c.Get(ctx, "name")
 				So(err, ShouldBeNil)
 				So(p, ShouldResembleProto, &pb.Policy{
-					Name:          "name",
-					Resources:     1,
-					Replenishment: 1,
+					Name:  "name",
+					Limit: 1,
+					Replenishment: &pb.Policy_Replenishment{
+						Amount: 1,
+						Window: durationpb.New(time.Second),
+					},
 				})
 
-				p.Resources++
+				p.Limit++
 
 				p, err = c.Get(ctx, "name")
 				So(err, ShouldBeNil)
 				So(p, ShouldResembleProto, &pb.Policy{
-					Name:          "name",
-					Resources:     1,
-					Replenishment: 1,
+					Name:  "name",
+					Limit: 1,
+					Replenishment: &pb.Policy_Replenishment{
+						Amount: 1,
+						Window: durationpb.New(time.Second),
+					},
 				})
 			})
 		})
@@ -144,9 +158,9 @@ func TestConfigService(t *testing.T) {
 				ctx := cfgclient.Use(ctx, memory.New(map[config.Set]memory.Files{
 					"services/test": map[string]string{
 						"policies.cfg": `
-							policy {
+							policies {
 								name: "name",
-								resources: -1,
+								limit: -1,
 							}
 						`,
 					},
@@ -162,10 +176,15 @@ func TestConfigService(t *testing.T) {
 				ctx := cfgclient.Use(ctx, memory.New(map[config.Set]memory.Files{
 					"services/test": map[string]string{
 						"policies.cfg": `
-							policy {
+							policies {
 								name: "name",
-								resources: 2,
-								replenishment: 1,
+								limit: 2,
+								replenishment: {
+									amount: 1,
+									window: {
+										seconds: 1
+									}
+								}
 							}
 						`,
 					},
@@ -175,9 +194,12 @@ func TestConfigService(t *testing.T) {
 				p, err := c.Get(ctx, "name")
 				So(err, ShouldBeNil)
 				So(p, ShouldResembleProto, &pb.Policy{
-					Name:          "name",
-					Resources:     2,
-					Replenishment: 1,
+					Name:  "name",
+					Limit: 2,
+					Replenishment: &pb.Policy_Replenishment{
+						Amount: 1,
+						Window: durationpb.New(time.Second),
+					},
 				})
 			})
 
@@ -185,16 +207,21 @@ func TestConfigService(t *testing.T) {
 				ctx := cfgclient.Use(ctx, memory.New(map[config.Set]memory.Files{
 					"services/test": map[string]string{
 						"policies.cfg": `
-							policy {
+							policies {
 								name: "policy1",
-								resources: 1,
+								limit: 1,
 							}
-							policy {
+							policies {
 								name: "policy2",
 							}
-							policy {
+							policies {
 								name: "policy3",
-								replenishment: 1,
+								replenishment: {
+									amount: 1,
+									window: {
+										seconds: 1
+									}
+								}
 							}
 						`,
 					},
@@ -204,8 +231,8 @@ func TestConfigService(t *testing.T) {
 				p, err := c.Get(ctx, "policy1")
 				So(err, ShouldBeNil)
 				So(p, ShouldResembleProto, &pb.Policy{
-					Name:      "policy1",
-					Resources: 1,
+					Name:  "policy1",
+					Limit: 1,
 				})
 
 				p, err = c.Get(ctx, "policy2")
@@ -217,16 +244,22 @@ func TestConfigService(t *testing.T) {
 				p, err = c.Get(ctx, "policy3")
 				So(err, ShouldBeNil)
 				So(p, ShouldResembleProto, &pb.Policy{
-					Name:          "policy3",
-					Replenishment: 1,
+					Name: "policy3",
+					Replenishment: &pb.Policy_Replenishment{
+						Amount: 1,
+						Window: durationpb.New(time.Second),
+					},
 				})
 			})
 
 			Convey("update", func() {
 				bytes, err := proto.Marshal(&pb.Policy{
-					Name:          "name",
-					Resources:     1,
-					Replenishment: 1,
+					Name:  "name",
+					Limit: 1,
+					Replenishment: &pb.Policy_Replenishment{
+						Amount: 1,
+						Window: durationpb.New(time.Second),
+					},
 				})
 				So(err, ShouldBeNil)
 				So(c.cache.Set(ctx, "name", bytes, 0), ShouldBeNil)
@@ -234,18 +267,26 @@ func TestConfigService(t *testing.T) {
 				p, err := c.Get(ctx, "name")
 				So(err, ShouldBeNil)
 				So(p, ShouldResembleProto, &pb.Policy{
-					Name:          "name",
-					Resources:     1,
-					Replenishment: 1,
+					Name:  "name",
+					Limit: 1,
+					Replenishment: &pb.Policy_Replenishment{
+						Amount: 1,
+						Window: durationpb.New(time.Second),
+					},
 				})
 
 				ctx := cfgclient.Use(ctx, memory.New(map[config.Set]memory.Files{
 					"services/test": map[string]string{
 						"policies.cfg": `
-							policy {
+							policies {
 								name: "name",
-								resources: 2,
-								replenishment: 1,
+								limit: 2,
+								replenishment: {
+									amount: 1,
+									window: {
+										seconds: 1
+									}
+								}
 							}
 						`,
 					},
@@ -255,18 +296,20 @@ func TestConfigService(t *testing.T) {
 				p, err = c.Get(ctx, "name")
 				So(err, ShouldBeNil)
 				So(p, ShouldResembleProto, &pb.Policy{
-					Name:          "name",
-					Resources:     2,
-					Replenishment: 1,
+					Name:  "name",
+					Limit: 2,
+					Replenishment: &pb.Policy_Replenishment{
+						Amount: 1,
+						Window: durationpb.New(time.Second),
+					},
 				})
 
 				ctx = cfgclient.Use(ctx, memory.New(map[config.Set]memory.Files{
 					"services/test": map[string]string{
 						"policies.cfg": `
-							policy {
+							policies {
 								name: "name",
-								resources: 2,
-								replenishment: 2,
+								limit: 2,
 							}
 						`,
 					},
@@ -276,9 +319,8 @@ func TestConfigService(t *testing.T) {
 				p, err = c.Get(ctx, "name")
 				So(err, ShouldBeNil)
 				So(p, ShouldResembleProto, &pb.Policy{
-					Name:          "name",
-					Resources:     2,
-					Replenishment: 2,
+					Name:  "name",
+					Limit: 2,
 				})
 			})
 		})

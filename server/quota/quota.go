@@ -214,9 +214,9 @@ func UpdateQuota(ctx context.Context, updates map[string]int64, opts *Options) e
 		if err := updateEntry.Execute(s, map[string]interface{}{
 			"Var":           fmt.Sprintf("entries[%d]", i),
 			"Name":          name,
-			"Default":       defs[name].Resources,
+			"Default":       defs[name].GetInitial(),
 			"Now":           now,
-			"Replenishment": defs[name].Replenishment,
+			"Replenishment": defs[name].GetReplenishment().GetAmount(),
 			"Amount":        adj,
 		}); err != nil {
 			return errors.Annotate(err, "rendering template %q", updateEntry.Name()).Err()
