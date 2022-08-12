@@ -22,6 +22,30 @@
       },
       "revId": "8a71a74b999f1d5c53b49fcdf062051d21ef2d8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c72af37_a0a4d059",
+        "filename": "buildbucket/appengine/frontend/service-default-go.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-12T20:34:26Z",
+      "side": 1,
+      "message": "Thanks for catching it. Added - https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3827176",
+      "parentUuid": "10b90869_ac686117",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "8a71a74b999f1d5c53b49fcdf062051d21ef2d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
