@@ -14,6 +14,7 @@
 
 """CQ related supporting structs and functions."""
 
+load("@stdlib//internal/re.star", "re")
 load("@stdlib//internal/luci/proto.star", "cq_pb")
 load("@stdlib//internal/validate.star", "validate")
 
@@ -357,6 +358,181 @@ def _tryjob_limits(max_active = None):
         ),
     )
 
+def _validate_analyzer_location(location_filters):
+    """Validates location_regexp/location_filters for analyzers.
+
+    Some parts of Tricium config are generated from location_filters. But
+    because of the way that Tricium watches one set of repos per config and
+    uses glob path filters which (in practice) are used for file extensions,
+    not all location filters are valid for analyzers.
+
+    Specifically: Since all analyzers in a Tricium config are watching the same
+    set of Gerrit repos, we need to make sure that for each extension this
+    analyzer is watching, it MUST specify the same set of Gerrit repos it is
+    watching. This allows lucicfg to derive a homogeneous set of watching
+    Gerrit repos when generating Tricium config later.
+
+    For example, location_filters values that match repo1 and repo2 with path
+    filter *.go; and only repo1 with path filter .*.py would not be allowed,
+    because the generated Tricium config has to watch both repo1 and repo2. If
+    we allow it, Tricium will implicitly run for Python files in repo2 which is
+    not what user intended.
+    """
+    if not location_filters:
+        return
+
+    re_for_ext_re = r"\.\+\\\.\w+"
+    ext_prefix = r".+\."
+
+    def matches_ext(s):
+        return re.submatches(re_for_ext_re, s) and s.startswith(ext_prefix)
+
+    re_for_gerrit_host_re = r"[a-z\-]+\-review\.googlesource\.com"
+    re_for_gerrit_project_re = r"[a-z0-9\.\-/]+"
+
+    ext_to_gerrit_urls = {}
+    all_gerrit_urls = []
+
+    for f in location_filters:
+        if f.exclude:
+            fail('"analyzer currently can not be used together with exclude filters')
+
+        # Path filter must be empty (matching everything) or match only an extension.
+        empty_path = f.path_regexp in ("", ".*", ".+")
+        if not empty_path and not matches_ext(f.path_regexp):
+            fail('"location_filter" of an analyzer MUST have a path_regexp ' +
+                 'that matches everything, OR a path_regexp like ".+\\.py"; ' +
+                 'got "%s", expecting pattern "%s"' % (f.path_regexp, re_for_ext_re))
+        ext = ""
+        if matches_ext(f.path_regexp):
+            ext = f.path_regexp[len(ext_prefix):]
+
+        empty_host = f.gerrit_host_regexp in ("", ".*", ".+")
+        empty_project = f.gerrit_project_regexp in ("", ".*", ".+")
+        if (not empty_host and empty_project) or (empty_host and not empty_project):
+            # Only host or project specified, not both.
+            fail('"location_filter" of an analyzer MUST have either both Gerrit host and project ' +
+                 'or neither. Got "%s", "%s"' % (f.gerrit_host_regexp, f.gerrit_project_regexp))
+
+        # gerrit_url below is a combination of host and project; both must be
+        # specified and match the expected formats.
+        gerrit_url = ""
+        if not empty_host and not empty_project:
+            gerrit_url = f.gerrit_host_regexp + "/" + f.gerrit_project_regexp
+            if not re.submatches(re_for_gerrit_host_re, f.gerrit_host_regexp):
+                fail("Gerrit host in location filter did not match expected format, " +
+                     'got "%s", expecting pattern "%s"' % (f.gerrit_host_regexp, re_for_gerrit_host_re))
+            if not re.submatches(re_for_gerrit_project_re, f.gerrit_project_regexp):
+                fail("Gerrit project in location filter did not match expected format, " +
+                     'got "%s", expecting pattern "%s"' % (f.gerrit_project_regexp, re_for_gerrit_project_re))
+
+        if ext not in ext_to_gerrit_urls:
+            ext_to_gerrit_urls[ext] = []
+        if ((gerrit_url and "" in all_gerrit_urls) or (gerrit_url == "" and any(all_gerrit_urls))):
+            fail(r'"location_filters" of an analyzer MUST NOT mix two different formats ' +
+                 r'(i.e. only extension, and extension plus gerrit host/project."')
+        ext_to_gerrit_urls[ext].append(gerrit_url)
+        all_gerrit_urls.append(gerrit_url)
+
+    ref_ext, ref_gerrit_urls = ext_to_gerrit_urls.popitem()
+    ref_gerrit_urls = sorted(ref_gerrit_urls)
+    for ext, gerrit_urls in ext_to_gerrit_urls.items():
+        if sorted(gerrit_urls) != ref_gerrit_urls:
+            fail('each extension specified in "location_regexp" or ' +
+                 '"location_filters" of an analyzer MUST have the same set ' +
+                 "of gerrit URLs; got %s for extension %s, but %s for extension %s." % (
+                     sorted(gerrit_urls),
+                     ext,
+                     ref_gerrit_urls,
+                     ref_ext,
+                 ))
+
+def _convert_to_location_filter(regexp, exclude = False):
+    """Helper method to convert a location regexp to a location filter.
+
+    Note that this is not foolproof and is only meant to work with location
+    regexps have been found in actual configs; in theory, location regexps can
+    be any valid regular expression and could come in many different variations,
+    but in practice only some types of patterns have been found.
+
+    For example, the host/project + path separator is "/+/" and could be matched
+    by various different regexps but but in actual configs, "/[+]/" is always used.
+
+    Args:
+      regexp: A location_regexp string, which is a regexp that's meant to match
+        a string of the format: <gerrit_url>/<gerrit_project>/+/path>.
+      exclude: Whether this is an exclude rule.
+    """
+    if regexp == ".*" or regexp == ".+":
+        # Match everything.
+        return cq.location_filter(exclude = exclude)
+
+    # Pattern matching path, potentially matching at either root directory or
+    # subdirectory, e.g ".*/OWNERS".
+    if "[+]" not in regexp and (regexp.startswith(".*/") or regexp.startswith(".+/")):
+        # Because the character immediately preceeding the path part is "/",
+        # a regexp like this could match at the root or a subdirectory.
+        path_regexp = "(%s)?%s" % (regexp[:len(".*/")], regexp[len(".*/"):])
+        return cq.location_filter(path_regexp = path_regexp, exclude = exclude)
+
+    # Pattern matching path, but not at root directory, e.g ".*OWNERS",
+    # .+pubkeys.+pub". Note that some
+    # such patterns could potentially also match host or project in addition to
+    # path, but in all observed such patterns, the intent is to match path.
+    if "[+]" not in regexp and (regexp.startswith(".*") or regexp.startswith(".+")):
+        return cq.location_filter(path_regexp = regexp, exclude = exclude)
+
+    # The most common case: match only path, starting at root directory, e.g.
+    # ".+/[+]/gpu/.+" or ".+[+]/dashboard/.+".
+    if regexp.startswith(".+/[+]/"):
+        return cq.location_filter(path_regexp = regexp[len(".+/[+]/"):], exclude = exclude)
+    if regexp.startswith(".+[+]/"):
+        return cq.location_filter(path_regexp = regexp[len(".+[+]/"):], exclude = exclude)
+
+    # Pattern matching exact host and project with path pattern, e.g.
+    # "https://chromium-review.googlesource.com/chromiumos/config/[+]/.+"
+    groups = re.submatches(r"https?://([^/]+)/([/a-z0-9_/\-\.]+)/\[\+\]/(.*)", regexp)
+    if groups:
+        return cq.location_filter(
+            gerrit_host_regexp = groups[1],
+            gerrit_project_regexp = groups[2],
+            path_regexp = groups[3],
+            exclude = exclude,
+        )
+
+    # Pattern matching host and path pattern both not project, e.g.
+    # "https://chromium-review.googlesource.com/.*/[+]/.+"
+    # Note that this doesn't occur in real configs at this time, but is possible.
+    groups = re.submatches(r"https?://([^/]+)/(\.[\+\*])/\[\+\]/(.*)", regexp)
+    if groups:
+        return cq.location_filter(
+            gerrit_host_regexp = groups[1],
+            gerrit_project_regexp = groups[2],
+            path_regexp = groups[3],
+            exclude = exclude,
+        )
+
+    # Pattern matching only project or project and path, such as
+    # ".+/chromeos/overlays/[+]/sys-boot/.+". Note that theoretically this
+    # could match a Gerrit project like "foo/chromeos/overlays", but most
+    # likely the intent is to match exactly the project "chromeos/overlays".
+    groups = re.submatches(r"(.+)/\[\+\]/?(.*)", regexp)
+    if groups and not regexp.startswith("https://"):
+        project_regexp = groups[1]
+        for prefix in (".+/", ".*/"):
+            if project_regexp.startswith(prefix):
+                project_regexp = "(%s)?%s" % (project_regexp[:len(prefix)], project_regexp[len(prefix):])
+                break
+        return cq.location_filter(
+            gerrit_project_regexp = project_regexp,
+            path_regexp = groups[2],
+            exclude = exclude,
+        )
+
+    # None of our possible cases above matched. Shouldn't happen.
+    fail("'location_regexp' didn't match any expected patterns, " +
+         "failed to convert to location_filters. Got %s." % regexp)
+
 # CQ module exposes structs and enums useful when defining luci.cq_group(...)
 # entities.
 #
@@ -446,4 +622,6 @@ cqimpl = struct(
     validate_run_mode = _validate_run_mode,
     validate_location_filter = _validate_location_filter,
     validate_user_limit = _validate_user_limit,
+    validate_analyzer_location = _validate_analyzer_location,
+    convert_to_location_filter = _convert_to_location_filter,
 )
