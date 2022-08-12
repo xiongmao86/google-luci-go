@@ -17,6 +17,9 @@ package quotaconfig
 import (
 	"context"
 	"testing"
+	"time"
+
+	"google.golang.org/protobuf/types/known/durationpb"
 
 	"go.chromium.org/luci/config/validation"
 
@@ -36,9 +39,13 @@ func TestQuotaConfig(t *testing.T) {
 			m := &Memory{
 				policies: map[string]*pb.Policy{
 					"name": {
-						Name:          "name",
-						Resources:     1,
-						Replenishment: 1,
+						Name:    "name",
+						Limit:   1,
+						Initial: 0,
+						Replenishment: &pb.Policy_Replenishment{
+							Amount: 1,
+							Window: durationpb.New(time.Second),
+						},
 					},
 				},
 			}
@@ -53,9 +60,13 @@ func TestQuotaConfig(t *testing.T) {
 				p, err := m.Get(ctx, "name")
 				So(err, ShouldBeNil)
 				So(p, ShouldResembleProto, &pb.Policy{
-					Name:          "name",
-					Resources:     1,
-					Replenishment: 1,
+					Name:    "name",
+					Limit:   1,
+					Initial: 0,
+					Replenishment: &pb.Policy_Replenishment{
+						Amount: 1,
+						Window: durationpb.New(time.Second),
+					},
 				})
 			})
 
@@ -63,19 +74,27 @@ func TestQuotaConfig(t *testing.T) {
 				p, err := m.Get(ctx, "name")
 				So(err, ShouldBeNil)
 				So(p, ShouldResembleProto, &pb.Policy{
-					Name:          "name",
-					Resources:     1,
-					Replenishment: 1,
+					Name:    "name",
+					Limit:   1,
+					Initial: 0,
+					Replenishment: &pb.Policy_Replenishment{
+						Amount: 1,
+						Window: durationpb.New(time.Second),
+					},
 				})
 
-				p.Resources++
+				p.Limit++
 
 				p, err = m.Get(ctx, "name")
 				So(err, ShouldBeNil)
 				So(p, ShouldResembleProto, &pb.Policy{
-					Name:          "name",
-					Resources:     1,
-					Replenishment: 1,
+					Name:    "name",
+					Limit:   1,
+					Initial: 0,
+					Replenishment: &pb.Policy_Replenishment{
+						Amount: 1,
+						Window: durationpb.New(time.Second),
+					},
 				})
 			})
 		})
@@ -133,17 +152,17 @@ func TestQuotaConfig(t *testing.T) {
 			})
 		})
 
-		Convey("resources", func() {
+		Convey("limit", func() {
 			Convey("negative", func() {
 				p := &pb.Policy{
-					Name:      "name",
-					Resources: -1,
+					Name:  "name",
+					Limit: -1,
 				}
 
 				ValidatePolicy(ctx, p)
 				err := ctx.Finalize()
 				So(err, ShouldNotBeNil)
-				So(err.(*validation.Error).Errors, ShouldContainErr, "resources must not be negative")
+				So(err.(*validation.Error).Errors, ShouldContainErr, "limit must be >= 0")
 			})
 
 			Convey("zero", func() {
@@ -157,8 +176,8 @@ func TestQuotaConfig(t *testing.T) {
 
 			Convey("positive", func() {
 				p := &pb.Policy{
-					Name:      "name",
-					Resources: 1,
+					Name:  "name",
+					Limit: 1,
 				}
 
 				ValidatePolicy(ctx, p)
@@ -166,18 +185,66 @@ func TestQuotaConfig(t *testing.T) {
 			})
 		})
 
-		Convey("replenishment", func() {
+		Convey("initial", func() {
 			Convey("negative", func() {
 				p := &pb.Policy{
-					Name:          "name",
-					Replenishment: -1,
+					Name:    "name",
+					Limit:   1,
+					Initial: -1,
 				}
 
 				ValidatePolicy(ctx, p)
 				err := ctx.Finalize()
-
 				So(err, ShouldNotBeNil)
-				So(err.(*validation.Error).Errors, ShouldContainErr, "replenishment must not be negative")
+				So(err.(*validation.Error).Errors, ShouldContainErr, "initial must be >= 0")
+			})
+
+			Convey("zero", func() {
+				p := &pb.Policy{
+					Name:    "name",
+					Limit:   1,
+					Initial: 0,
+				}
+
+				ValidatePolicy(ctx, p)
+				So(ctx.Finalize(), ShouldBeNil)
+			})
+
+			Convey("positive", func() {
+				p := &pb.Policy{
+					Name:    "name",
+					Limit:   1,
+					Initial: 1,
+				}
+
+				ValidatePolicy(ctx, p)
+				So(ctx.Finalize(), ShouldBeNil)
+			})
+
+			Convey("> limit", func() {
+				p := &pb.Policy{
+					Name:    "name",
+					Limit:   1,
+					Initial: 2,
+				}
+
+				ValidatePolicy(ctx, p)
+				err := ctx.Finalize()
+				So(err, ShouldNotBeNil)
+				So(err.(*validation.Error).Errors, ShouldContainErr, "initial must be <= limit")
+			})
+		})
+
+		Convey("replenishment", func() {
+			Convey("omitted", func() {
+				p := &pb.Policy{
+					Name: "name",
+				}
+
+				ValidatePolicy(ctx, p)
+				So(ctx.Finalize(), ShouldBeNil)
+				//So(err, ShouldNotBeNil)
+				//So(err.(*validation.Error).Errors, ShouldContainErr, "replenishment must not be negative")
 			})
 
 			Convey("zero", func() {
@@ -190,8 +257,8 @@ func TestQuotaConfig(t *testing.T) {
 			})
 			Convey("positive", func() {
 				p := &pb.Policy{
-					Name:          "name",
-					Replenishment: 1,
+					Name: "name",
+					//	Replenishment: 1,
 				}
 
 				ValidatePolicy(ctx, p)
