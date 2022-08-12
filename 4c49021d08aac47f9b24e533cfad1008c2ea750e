@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab964b0f_d576709d",
+        "filename": "cv/internal/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-12T18:45:14Z",
+      "side": 1,
+      "message": "Should we change to use term limit the limit package can use quota lib internally?",
+      "range": {
+        "startLine": 15,
+        "startChar": 54,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "4c49021d08aac47f9b24e533cfad1008c2ea750e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e558a7_dc5d7207",
+        "filename": "cv/internal/quota/user_limits.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-12T18:45:14Z",
+      "side": 1,
+      "message": "nit: This doesn\u0027t read well to me. How about `StartRun consumes the quota for the given user based on the matching policy.If user is out-of-quota, returns quota.ErrInsufficientQuota`",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 75
+      },
+      "revId": "4c49021d08aac47f9b24e533cfad1008c2ea750e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d0a8eef_09f382cc",
+        "filename": "cv/internal/quota/user_limits.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-12T18:45:14Z",
+      "side": 1,
+      "message": "I\u0027d use identity.MakeIdentity https://pkg.go.dev/go.chromium.org/luci/auth/identity#MakeIdentity",
+      "revId": "4c49021d08aac47f9b24e533cfad1008c2ea750e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe73c91_cdc4a8df",
+        "filename": "cv/internal/quota/user_limits.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-12T18:45:14Z",
+      "side": 1,
+      "message": "this can be pre-computed outside of the for loop.",
+      "range": {
+        "startLine": 55,
+        "startChar": 44,
+        "endLine": 55,
+        "endChar": 59
+      },
+      "revId": "4c49021d08aac47f9b24e533cfad1008c2ea750e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da1c672_cb924832",
+        "filename": "cv/internal/quota/user_limits.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-12T18:45:14Z",
+      "side": 1,
+      "message": "I don\u0027t quite get why we need `found` variable and do nil check and break. I think we can simply return once we found a matching limit at here, L70",
+      "revId": "4c49021d08aac47f9b24e533cfad1008c2ea750e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bae9946_ce2dab94",
+        "filename": "cv/internal/quota/user_limits.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-12T18:45:14Z",
+      "side": 1,
+      "message": "nit: be defensive. i.e.\n```\ndefault:\n  panic(fmt.Errorf(\"unknown principle kind %s\", xxx))\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 4
+      },
+      "revId": "4c49021d08aac47f9b24e533cfad1008c2ea750e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
