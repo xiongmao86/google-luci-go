@@ -58,8 +58,9 @@ func main() {
 			// cap.
 			{
 				Name:          "global-rate-limit",
-				Resources:     60,
-				Replenishment: 1,
+				Limit:         60,
+				Initial:       60,
+				Replenishment: nil,
 			},
 		})
 		if err != nil {

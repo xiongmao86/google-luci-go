@@ -4,9 +4,11 @@
 
 syntax = "proto3";
 
+package proto;
+
 option go_package = "go.chromium.org/luci/server/quota/proto";
 
-package proto;
+import "google/protobuf/duration.proto";
 
 // A Policy represents an abstract quota policy.
 //
@@ -23,14 +25,37 @@ message Policy {
   // per-user policies. Must not exceed 64 characters.
   string name = 1;
 
-  // The amount of resources available. Must not be negative.
-  int64 resources = 2;
+  // Upper limit of the quata quantity.
+  //
+  // Must be >= 0.
+  int64 limit = 2;
 
-  // The amount of resources to replenish every second. Must not be negative.
-  int64 replenishment = 3;
+  // Initial account balance to be set, if there is no balance entry
+  // for a given account.
+  //
+  // Must be <= limit.
+  // Must be >= 0.
+  int64 initial = 3;
+
+  message Replenishment {
+    // Amount to be addded into the account balance for each replenishment.
+    // Must be > 0.
+    int64 amount = 1;
+    // Length of the replenishment window in millisecond.
+    //
+    // Required.
+    // Must be > 0.
+    google.protobuf.Duration window = 2;
+  }
+
+  // Replenishment specifies amounts to be added to the account balance,
+  // every given time window.
+  //
+  // Can be omitted.
+  Replenishment replenishment = 4;
 }
 
 // A Config encapsulates a set of quota policies.
 message Config {
-  repeated Policy policy = 1;
+  repeated Policy policies = 1;
 }

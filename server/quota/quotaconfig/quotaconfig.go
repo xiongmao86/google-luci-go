@@ -115,10 +115,23 @@ func ValidatePolicy(ctx *validation.Context, p *pb.Policy) {
 	if len(p.GetName()) > 64 {
 		ctx.Errorf("name must not exceed 64 characters")
 	}
-	if p.GetResources() < 0 {
-		ctx.Errorf("resources must not be negative")
+	if p.GetLimit() < 0 {
+		ctx.Errorf("limit must be >= 0, but was %d", p.GetLimit())
 	}
-	if p.GetReplenishment() < 0 {
-		ctx.Errorf("replenishment must not be negative")
+	if p.GetInitial() < 0 {
+		ctx.Errorf("initial must be >= 0, but was %d", p.GetInitial())
+	}
+	if p.GetInitial() > p.GetLimit() {
+		ctx.Errorf("initial must be <= limit (%d)", p.GetLimit())
+	}
+	if repl := p.GetReplenishment(); repl != nil {
+		ctx.Enter("replenishment")
+		if repl.GetAmount() < 1 {
+			ctx.Errorf("amount must be > 0")
+		}
+		if repl.GetWindow().AsDuration() == 0 {
+			ctx.Errorf("window must be specified with > 0s")
+		}
+		ctx.Exit()
 	}
 }
