@@ -87,6 +87,30 @@
       },
       "revId": "d4005c2064f0bc81a0622ab204ab17d35f020126",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8947b6e0_616e4aee",
+        "filename": "cv/internal/userhtml/log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-12T22:18:28Z",
+      "side": 1,
+      "message": "You are right. This only affected old runs. I removed it.",
+      "parentUuid": "7e66fa84_232d75d7",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 3
+      },
+      "revId": "d4005c2064f0bc81a0622ab204ab17d35f020126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
