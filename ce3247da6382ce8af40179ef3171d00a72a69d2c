@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "188195b6_c7041e59",
+        "filename": "cv/internal/limit/doc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-12T21:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f338a34_4c290118",
+      "range": {
+        "startLine": 15,
+        "startChar": 72,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "ce3247da6382ce8af40179ef3171d00a72a69d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "020281ae_3d50745c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff09694d_f71550d5",
+        "filename": "cv/internal/limit/user_limits.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-12T21:01:20Z",
+      "side": 1,
+      "message": "+1. changed to err. authDB.IsMember() or the redis operation can return a transient error. Hence, this function should return error. Like acls, it can possibly return (bool, error) or (limitEvalResult, error), but let\u0027s do it later if it becomes necessary.",
+      "parentUuid": "020281ae_3d50745c",
+      "range": {
+        "startLine": 31,
+        "startChar": 36,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "ce3247da6382ce8af40179ef3171d00a72a69d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02f3b34d_9563eda9",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-08-12T20:36:29Z",
       "side": 1,
       "message": "nit: `\u0026\u0026 chunks[1] \u003d\u003d ownerEmail:`. You save 2 lines :P",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "ce3247da6382ce8af40179ef3171d00a72a69d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ffdbccf_6271ffa2",
+        "filename": "cv/internal/limit/user_limits.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-12T21:01:20Z",
+      "side": 1,
+      "message": "no, then, it would go to L65 and panic, if a policy has \"user:foo@\", but the CL owner is \"user:bar@\".",
+      "parentUuid": "02f3b34d_9563eda9",
       "range": {
         "startLine": 53,
         "startChar": 27,
