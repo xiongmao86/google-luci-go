@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f338a34_4c290118",
+        "filename": "cv/internal/limit/doc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-12T20:36:29Z",
+      "side": 1,
+      "message": "nit-nit: I would delete this or say `in CV`. Normally the package is just one-liner. You can start a new paragraph if you want to add more information. Also, I don\u0027t think we have a well-known concept called `CV quota`. Therefore, I would just delete it for brevity.",
+      "range": {
+        "startLine": 15,
+        "startChar": 72,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "ce3247da6382ce8af40179ef3171d00a72a69d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "020281ae_3d50745c",
+        "filename": "cv/internal/limit/user_limits.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-12T20:36:29Z",
+      "side": 1,
+      "message": "ah. I think we should encapsulate error from quota lib within this package. Consider translate it to the package\u0027s own error or change the return value to (bool, error) where the function returns false if run can\u0027t be started.",
+      "range": {
+        "startLine": 31,
+        "startChar": 36,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "ce3247da6382ce8af40179ef3171d00a72a69d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f3b34d_9563eda9",
+        "filename": "cv/internal/limit/user_limits.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-12T20:36:29Z",
+      "side": 1,
+      "message": "nit: `\u0026\u0026 chunks[1] \u003d\u003d ownerEmail:`. You save 2 lines :P",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "ce3247da6382ce8af40179ef3171d00a72a69d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
