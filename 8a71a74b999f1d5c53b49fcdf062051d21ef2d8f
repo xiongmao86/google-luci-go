@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b90869_ac686117",
+        "filename": "buildbucket/appengine/frontend/service-default-go.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-12T00:52:15Z",
+      "side": 1,
+      "message": "need to pass this as `-redis-addr` command line flag to `main` below",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "8a71a74b999f1d5c53b49fcdf062051d21ef2d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
