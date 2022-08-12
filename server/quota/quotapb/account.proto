@@ -1,0 +1,64 @@
+// Copyright 2022 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+import "validate/validate.proto";
+
+import "go.chromium.org/luci/server/quota/quotapb/policy.proto";
+
+option go_package = "go.chromium.org/luci/server/quota/quotapb";
+
+package go.chromium.org.luci.server.quota;
+
+// AccountID is a message to document the AccountID characteristic... However
+// RPCs in this service simply use a 'string' instead for conciseness.
+message AccountID {
+  // The name of the account (i.e. "app|domain|where|what|who").
+  //
+  //   * "app" - A short identifier for the application that the account belongs
+  //     to (e.g. "cv", "bb", "rdb", etc.)
+  //   * "domain" - An application-specific domain which this
+  //     covers. Could be a luci project, global, or any other domain.
+  //   * "where" - Application-specific description of where the resource is
+  //     which this policy constrains (e.g. a builder, CQ group, Service.RPCName,
+  //     etc.)
+  //   * "what" - Application-specific description for what kind of resource
+  //     this policy constrains (e.g. qps, time used, cost, count, etc.)
+  //   * "who" - The identity which owns this account balance. (e.g. a user
+  //     account, a group (i.e. collective ownership), a project, etc.)
+  //
+  // The characters "|" and "~" are reserved within sections.
+  //
+  // The section division is intended to allow grouping in a UI as well as redis
+  // HSCAN operations to filter returned values. This will also be used in the
+  // future to allow ACLs which permit administration of a subset of the quota
+  // data in a server.
+  //
+  // Examples:
+  //   cv|proj:chromium|g:groupname|max_runs|user:user@example.com
+  //   bb|proj:chromeos|bld:bucketname/buildername|runtime|group:releases
+  //   rdb|global|ServiceName.RPCName|qps|proj:chromium
+  string name = 1 [
+    (validate.rules).string.pattern = "([^|~]+|){4}[^|~]"
+  ];
+}
+
+// An Account represents the current state of an account.
+message Account {
+  // The name of this Account.
+  //
+  // Refer to AccountID.name for its structure.
+  string account = 1;
+
+  // The amount of resources available.
+  int64 resources = 2;
+
+  // The timestamp when this entry was last updated (seconds granularity).
+  google.protobuf.Timestamp last_updated = 3;
+
+  // The last Policy which was used to update this Account (may be unset)
+  PolicyID last_policy = 4;
+}
