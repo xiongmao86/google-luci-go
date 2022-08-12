@@ -1,0 +1,53 @@
+// Copyright 2022 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+import "validate/validate.proto";
+
+import "go.chromium.org/luci/server/quota/quotapb/account.proto";
+import "go.chromium.org/luci/server/quota/quotapb/ops.proto";
+
+option go_package = "go.chromium.org/luci/server/quota/quotapb";
+
+package go.chromium.org.luci.server.quota;
+
+// A GetAccountsRequest is a request to fetch multiple Account entries.
+message GetAccountsRequest {
+  // The list of specific account names to fetch.
+  //
+  // Refer to AccountID.name for their structure.
+  repeated string accounts = 1 [
+    (validate.rules).repeated.items.string.pattern = "([^|~]+|){4}[^|~]"
+  ];
+}
+
+// GetAccountsResponse is the response to GetAccounts()
+message GetAccountsResponse {
+  repeated Account accounts = 1;
+}
+
+// AdjustRequest allows a number of quota operations to be performed atomically.
+message AdjustRequest {
+  // If provided, the service will de-duplicate the request based on this ID.
+  //
+  // Once this AdjustRequest successfully applies once, futher AdjustRequests
+  // within a 2-hour window will immediately return as successful.
+  string request_id = 1;
+
+  repeated UpdateOp update_ops = 2;
+  repeated ResetOp reset_ops = 3;
+  repeated SetOp set_ops = 4;
+}
+
+// QuotaAdmin exposes admin endpoints for the quota library.
+service QuotaAdmin {
+  // GetAccounts returns the indicated Accounts.
+  rpc GetAccounts(GetAccountsRequest) returns (GetAccountsResponse);
+
+  // Adjust updates the available resources with the provided operations.
+  rpc Adjust(AdjustRequest) returns (google.protobuf.Empty);
+}

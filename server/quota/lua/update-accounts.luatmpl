@@ -1,0 +1,145 @@
+-- Copyright 2022 The LUCI Authors
+--
+-- Licensed under the Apache License, Version 2.0 (the "License");
+-- you may not use this file except in compliance with the License.
+-- You may obtain a copy of the License at
+--
+--      http://www.apache.org/licenses/LICENSE-2.0
+--
+-- Unless required by applicable law or agreed to in writing, software
+-- distributed under the License is distributed on an "AS IS" BASIS,
+-- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-- See the License for the specific language governing permissions and
+-- limitations under the License.
+
+-- Updates multiple quota accounts in one go.
+--
+-- ARGV:
+--   1 - requestIDExpiration
+--   2 - policiesAccountsIdx
+--   3 - ops (see below)
+--
+-- KEYS:
+--   1 - The requestID key
+--   2,policiesAccountsIdx - The policy keys
+--   policiesAccountsIdx+1,#KEYS - The account keys
+--
+-- ops is a msgpack'd array which has elements which are a union of UpdateOp,
+-- ResetOp and SetOp. Each op index corresponds to an account key offset by
+-- policiesAccountsIdx.
+--
+-- UpdateOp:
+--
+--   [
+--     OP_TYPE_UPDATE,
+--     [
+--       (num: index in KEYS of the policy key),
+--       (string: name of the policy),
+--       (num: delta),
+--       (bool: ALLOW_UNDERFLOW),
+--       (bool: ALLOW_OVERFLOW),
+--     ]
+--   ]
+--
+-- ResetOp:
+--
+--   [
+--     OP_TYPE_RESET,
+--     [
+--       (num: index in KEYS of the policy key),
+--       (string: name of the policy),
+--       (RESET_KIND_DEFAULT|RESET_KIND_LIMIT),
+--     ]
+--   ]
+--
+-- SetOp:
+--
+--   [
+--     OP_TYPE_SET,
+--     [
+--       (num: value),
+--     ]
+--   ]
+
+
+-- First check to see if the request has already been processed.
+local requestIDKey = KEYS[1]
+if redis.call("EXISTS", requestIDKey) == 1 then
+  return redis.error_reply("request already processed")
+end
+
+-- Ok, the requestIDKey still exists, so we're 'it'.
+-- Start by unpacking all our args.
+
+local requestIDExpiration = tonumber(ARGV[1])
+local policiesAccountsIdx = tonumber(ARGV[2])
+local ops = cmsgpack.unpack(ARGV[3])
+
+-- Get the current time; We treat the script execution as atomic, so all
+-- accounts will be updated at exactly the same timestamp.
+local nowSecs = tonumber(redis.call('TIME')[1])
+
+-- The go generate in this directory runs ./compile_tmpl/main.go which scans for
+-- "--INCLUDE" directives and renders them in-line in this template.
+
+--INCLUDE:account.lua.fragment
+
+--INCLUDE:policy.lua.fragment
+
+--INCLUDE:update-op.lua.fragment
+
+--INCLUDE:set-op.lua.fragment
+
+--INCLUDE:reset-op.lua.fragment
+
+local parseTable = {}
+for _, op in ipairs{UpdateOp, SetOp, ResetOp} do
+  parseTable[op.OP_TYPE] = op
+end
+
+local function ParseOperation(opSpec)
+  local opType, opArgs = unpack(opSpec)
+  return parseTable[tonumber(opType)]:new(unpack(opArgs))
+end
+
+local accounts = {}
+
+-- errors is a map of input-account-index (0-based) -> error message
+local errors = {}
+local hasErrors = false
+
+-- Iterate through all accounts+ops and calculate toSet and errors.
+for accountKEYSIdx=policiesAccountsIdx+1,#KEYS  do
+  local opIdx = i-policiesAccountsIdx+1
+
+  accounts[opIdx] = Account:new(accountKEYSIdx)
+  accounts[opIdx].read()
+
+  local op = ParseOperation(ops[opIdx])
+  accounts[opIdx].setPolicy(op.policy)  -- sets policy or nil
+
+  local err = op:apply(accounts[opIdx])
+  if err then
+    errors[opIdx-1] = err
+    hasErrors = true
+  end
+end
+
+-- if we had errors, then return them.
+if hasErrors then
+  return {map = errors}
+end
+
+-- Otherwise, write all the accounts. Note that duplicated accounts will only be
+-- written once, and they already internally have the correct accumulation of
+-- all operations.
+for _, account in ipairs(accounts) do
+  account:write()
+end
+
+-- finally, set the requestID; No value is needed.
+redis.call("SETEX", requestIDKey, requestIDExpiration, "")
+
+return redis.status_reply("OK")
+
+-- vim: ft=lua
