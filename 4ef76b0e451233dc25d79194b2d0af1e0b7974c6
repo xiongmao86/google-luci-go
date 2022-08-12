@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "4ef76b0e451233dc25d79194b2d0af1e0b7974c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073eb83c_0bb2034a",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-12T00:52:17Z",
+      "side": 1,
+      "message": "imo, I think we should store the fact in this PurgingCL message (i.e. what are the triggers getting purged) rather than computed value based on what triager needs because if triager later on needs more information, you will again have to change this. I\u0027m suggesting we should copy over the apply_to in PurgeReason to here and it is a consolidated view of all apply_to in all PurgeReasons. i.e. If any of the PurgeReason sets `all_active_triggers` to true, then set all_active_triggers to true. Otherwise, consolidate all triggers into one triggers. Then we let triager to figure out what do with those info. WDYT?",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 26
+      },
+      "revId": "4ef76b0e451233dc25d79194b2d0af1e0b7974c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
