@@ -1,0 +1,135 @@
+// Copyright 2022 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "validate/validate.proto";
+
+option go_package = "go.chromium.org/luci/server/quota/quotapb";
+
+package go.chromium.org.luci.server.quota;
+
+// Looking up a single policy requires a PolicyID, which is composed of 3 parts.
+message PolicyID {
+  // The namespace of the PolicyConfig (i.e. "app|domain")
+  //
+  // Namespaces have 2 sections, separated by "|"
+  //   * "app" - A short identifier for the application that these quotas belong
+  //     to (e.g. "cv", "bb", "rdb", etc.)
+  //   * "domain" - An application-specific domain which this PolicyConfig
+  //     covers. Could be a luci project, global, or any other domain.
+  //
+  // The application prefix allows multiple components (e.g. pRPC services)
+  // within the same redis instance to express quotas without collision.
+  //
+  // The characters "|" and "~" are reserved in each section.
+  //
+  // The section division is intended to allow grouping in a UI as well as redis
+  // HSCAN operations to filter returned values. This will also be used in the
+  // future to allow ACLs which permit administration of a subset of the quota
+  // data in a server.
+  //
+  // Examples:
+  //   cv|proj/chromium
+  //   cv|global
+  string namespace = 1 [
+    (validate.rules).string.pattern = "[^|~]+|[^|~]"
+  ];
+
+  // The version of the PolicyConfig (e.g. `$1:eOoB-(bKhDrun.Ggob:"Fs/u/&94dOI'2<SHjaHS`)
+  //
+  // The characters "|" and "~" are reserved.
+  string version = 2 [
+    (validate.rules).string.pattern = "[^|~]+"
+  ];
+
+  // The name of the Policy within the PolicyConfig (i.e. "where|what|description")
+  //
+  // Policy names have 3 sections, separated by "|"
+  //   * "where" - Application-specific description of where the resource is
+  //     which this policy constrains (e.g. a builder, CQ group, Service.RPCName,
+  //     etc.)
+  //   * "what" - Application-specific description for what kind of resource
+  //     this policy constrains (e.g. qps, time used, cost, count, etc.)
+  //   * "description" - A descriptive name which indicates who this policy
+  //     applies to (group name, user name, "default", etc.) or other
+  //     identifying meaning for this policy. Frequently (but not always) this
+  //     string is specified wholly or partially by the users configuring the
+  //     application and the description is something that makes sense to them
+  //
+  // The characters "|" and "~" are reserved within sections.
+  //
+  // The section division is intended to allow grouping in a UI as well as redis
+  // HSCAN operations to filter returned values.
+  //
+  // Examples:
+  //   bld:cool_bucket/some-builder-name|runtime|googlers
+  //   rpcname|qps|user:specificUser@example.com
+  //   global|ca$h money|default
+  string name = 3 [
+    (validate.rules).string.pattern = "([^|~]+|){2}[^|~]"
+  ];
+}
+
+// A Policy represents a single quota policy.
+//
+// Policies should be defined in ways that are relevant to each service. For
+// example, a policy may represent "builds for builder B", in which case
+// resources may be interpreted as "number of builds", or a policy may represent
+// "storage in database D", in which case resources may be interpreted as
+// "stored bytes".
+message Policy {
+  // The number of resources to assign to an Account when first accessed under
+  // this policy.
+  //
+  // Must be <= `limit`
+  uint64 default = 1 [(validate.rules).uint64.lte = 9007199254740];
+
+  // The maximum amount of resources available to Accounts under this policy.
+  //
+  // NOTE: When modifying a policy, or when applying different policies to the
+  // same Account, it's possible for an Account balance to exceed this value.
+  //
+  // For example, if you had a limit of 100, which a user was at, but then
+  // changed the policy so that the limit was 50, the user's account would
+  // remain at 100. However, the account would not gain any additional
+  // replenishment under the new policy.
+  //
+  // This is done because applications using the quota library may not have full
+  // consistency with their policy choice (e.g. they may choose a policy based
+  // on group membership, which is volatile, or some application nodes may have
+  // gotten a new policy definition while others haven't, etc.). During such
+  // senarios it's less disruptive to the users if their quota balance doesn't
+  // suddenly become truncated due to application nodes disagreeing with one
+  // another.
+  //
+  // Must be <= ((2^53-1)/1000) (9007199254740)
+  //
+  // NOTE: The odd-looking upper limit is because the current implementation
+  // uses Lua for quota accounting, which stores numbers as 64bit floats (making
+  // the maximum integer value 2^53). In addition, the implementation currently
+  // stores the account balance in thousandths of units (to make replenishment
+  // math easier). It would be possible to lift both of these limits with some
+  // work (e.g. holding thousandths in a separate overflow variable, and
+  // potentially allowing values to overflow a single float64). If you have
+  // a need of a limit (or account balance) over this threshold, please let us
+  // know.
+  uint64 limit = 2 [(validate.rules).uint64.lte = 9007199254740];
+
+  // The amount of 1000ths of a resource to replenish every second.
+  //
+  // This can be positive or negative, and is in thousandths of a unit per
+  // second. This means that if you want to replenish 1 unit per second, you'd
+  // set this to 1000.
+  //
+  // Must be >= -2^53+1 (-9007199254740991)
+  // Must be <=  2^53-1 ( 9007199254740991)
+  //
+  // (Note that these extreme values are silly, as they would cause the account
+  // to be permanently empty or full)
+  int64 replenish = 3 [(validate.rules).int64 = {
+    gte: -9007199254740991
+    lte:  9007199254740991
+  }];
+}

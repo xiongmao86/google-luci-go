@@ -12,5 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package quota provides a LUCI Quota Library implementation.
+// Package quota provides an implementation for server quotas which are backed
+// by Redis.
+//
+// Rationale
+//
+// Logical Model
+//
+// There are 2 different types of entities managed by the quota libary:
+// Accounts and Policies. The library provides a variety of Operations which all
+// work in terms of these entities.
+//
+// A PolicyID includes a Namespace, a Version, and a Name. The Policy stores
+// a numeric Default, Limit and ReplenishmentRate.
+//
+// Implementation notes
 package quota

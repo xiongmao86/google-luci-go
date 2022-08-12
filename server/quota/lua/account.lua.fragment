@@ -1,0 +1,118 @@
+-- Copyright 2022 The LUCI Authors
+--
+-- Licensed under the Apache License, Version 2.0 (the "License");
+-- you may not use this file except in compliance with the License.
+-- You may obtain a copy of the License at
+--
+--      http://www.apache.org/licenses/LICENSE-2.0
+--
+-- Unless required by applicable law or agreed to in writing, software
+-- distributed under the License is distributed on an "AS IS" BASIS,
+-- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-- See the License for the specific language governing permissions and
+-- limitations under the License.
+
+local Account = {
+  -- UPDATE_TIME is the unix timestamp in seconds of when this Account was last
+  -- updated.
+  UPDATE_TIME = "u",
+
+  -- VALUE is the current value of this account, stored in thousanths of a unit.
+  VALUE = "v",
+
+  -- POLICY_KEY is the policy key (p/<ns>/<vers>) which was most recently used
+  -- to write to this account.
+  POLICY_KEY = "pk",
+  --
+  -- POLICY_NAME is the policy name within the POLICY_KEY which was most
+  -- recently used to write to this account.
+  POLICY_NAME = "pn",
+
+  -- Account key -> Account
+  CACHE = {},
+}
+
+function Account:new(accountKEYSIdx)
+    key = KEYS[accountKEYSIdx]
+    local o = CACHE[key]
+    if not o then
+      local o = {key = key}
+      setmetatable(o, self)
+      self.__index = self
+    end
+    return o
+end
+
+function Account:read()
+  -- updates (self.value, self.update) as numbers.
+  -- returns false if missing
+  local value, utime = redis.call("HMGET", self.key, Account.VALUE, Account.UPDATE_TIME)
+  if not utime then
+    return false
+  end
+
+  self.value = tonumber(value)
+  self.update = tonumber(utime)
+
+  return true
+end
+
+
+function Account:setValue(value)
+  self.value = value
+  self.update = nowSecs
+  self.needWrite = true
+end
+
+function Account:setPolicy(policy)
+  -- sets policy on this Account, updating its policy entry and replenishing
+  -- it.
+  self.policy = policy
+  if self.value == nil then
+    -- this account didn't exist before; set the initial value and write this
+    -- account out so that it can begin the replenishment process.
+    self:setValue(policy.default)
+    self:write()
+  elseif self.update < nowSecs then
+    -- If the account already existed and hasn't been replenished by us yet
+    -- (e.g. if the application has multiple ops on the same Account for some
+    -- reason), replenish it by the specified rate, but only if curVal is
+    -- inside of (0, limit).
+    --
+    -- If curVal is outside that range, then leave it alone.
+    local curVal = self.value
+    if policy.replenish > 0 and curVal < policy.limit then
+      -- replenish is positive; We want to update curVal if it's under the limit.
+      self:setValue(math.min(policy.limit, curVal + ((nowSecs - self.update) * self.replenish)))
+    elseif policy.replenish < 0 and curVal > 0 then
+      -- replenish is negative; We want to update curVal if it's over 0.
+      self:setValue(math.max(0, curVal + ((nowSecs - self.update) * self.replenish)))
+    else
+      -- Otherwise we just indicate that the current value is the correct
+      -- current value; Call setValue to set update and needWrite to reflect this.
+      self:setValue(self.value)
+    end
+  end
+end
+
+function Account:write()
+  -- Writes the account if setValue was called since the last write.
+
+  if not self.needWrite then
+    return
+  end
+  self.needWrite = false
+
+  if self.policy then
+    return redis.call(
+      "HSET", self.key,
+      Account.VALUE, self.value,
+      Account.UPDATE_TIME, self.update,
+      Account.POLICY_KEY, self.policy.key,
+      Account.POLICY_NAME, self.policy.name)
+  end
+  return redis.call(
+    "HSET", self.key,
+    Account.VALUE, self.value,
+    Account.UPDATE_TIME, self.update)
+end
