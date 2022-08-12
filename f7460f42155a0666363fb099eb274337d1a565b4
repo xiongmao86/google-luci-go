@@ -87,6 +87,30 @@
       },
       "revId": "f7460f42155a0666363fb099eb274337d1a565b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff7a69c_92e43920",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-12T23:21:26Z",
+      "side": 1,
+      "message": "\u003e Got it. Then how about make L599 ~ L607 to be finalizeBuild? \n\nSame reason, because then we need to add 3 more params to finalizeBuild.\n\nI\u0027ll put finalRetcode back into mainImpl though",
+      "parentUuid": "0c5c23ca_2ac3775f",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 609,
+        "endChar": 51
+      },
+      "revId": "f7460f42155a0666363fb099eb274337d1a565b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
