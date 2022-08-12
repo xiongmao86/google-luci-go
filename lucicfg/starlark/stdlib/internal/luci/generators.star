@@ -17,12 +17,12 @@
 load("@stdlib//internal/error.star", "error")
 load("@stdlib//internal/experiments.star", "experiments")
 load("@stdlib//internal/graph.star", "graph")
-load("@stdlib//internal/lucicfg.star", "lucicfg")
 load("@stdlib//internal/strutil.star", "strutil")
 load("@stdlib//internal/time.star", "time")
+load("@stdlib//internal/lucicfg.star", "lucicfg")
 load("@stdlib//internal/luci/common.star", "builder_ref", "keys", "kinds", "triggerer")
 load("@stdlib//internal/luci/lib/acl.star", "acl", "aclimpl")
-load("@stdlib//internal/luci/lib/cq.star", "cq")
+load("@stdlib//internal/luci/lib/cq.star", "cq", "cqimpl")
 load("@stdlib//internal/luci/lib/realms.star", "realms")
 load(
     "@stdlib//internal/luci/proto.star",
@@ -1116,7 +1116,18 @@ def _cq_tryjob_builder(verifier, cq_group, project, seen):
 
     location_filters = None
     if _cq_generate_location_filters.is_enabled():
-        location_filters = [_cq_location_filter(n) for n in verifier.props.location_filters]
+        lfs = []
+        for r in verifier.props.location_regexp:
+            lfs.append(cqimpl.convert_to_location_filter(r, exclude = False))
+        for r in verifier.props.location_regexp_exclude:
+            lfs.append(cqimpl.convert_to_location_filter(r, exclude = True))
+        location_filters = [_cq_location_filter(n) for n in lfs]
+        num_lf = len(location_filters)
+        num_lr = len(verifier.props.location_regexp) + len(verifier.props.location_regexp_exclude)
+        if num_lf != num_lr:
+            fail("Length of location_filters (%d) didn't match the sum of " +
+                 "location_regexp and location_regexp_exclude " +
+                 "(%d and %d respectively)" % (num_lf, num_lr))
 
     return cq_pb.Verifiers.Tryjob.Builder(
         name = name,
@@ -1447,7 +1458,18 @@ def _tricium_config(verifiers, cq_group, project):
             continue
         recipe = _tricium_recipe(verifier, project)
         func_name = _compute_func_name(recipe)
-        gerrit_projs, exts = _parse_location_filters_for_tricium(verifier.props.location_filters)
+
+        # Generate location_filters from location_regexp and validate.
+        # TODO(crbug/1171945): If location_filters are specified directly,
+        # they will not need to be generated here.
+        lfs = []
+        for r in verifier.props.location_regexp:
+            lfs.append(cqimpl.convert_to_location_filter(r, exclude = False))
+        for r in verifier.props.location_regexp_exclude:
+            lfs.append(cqimpl.convert_to_location_filter(r, exclude = True))
+        cqimpl.validate_analyzer_location(lfs)
+        gerrit_projs, exts = _parse_location_filters_for_tricium(lfs)
+
         if watching_gerrit_projects == None:
             watching_gerrit_projects = gerrit_projs
         elif watching_gerrit_projects != gerrit_projs:
