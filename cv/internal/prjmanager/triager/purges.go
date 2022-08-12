@@ -23,6 +23,7 @@ import (
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"go.chromium.org/luci/cv/internal/run"
 )
 
 // stagePurges returns either purgeCLtasks for immediate purging OR the earliest
@@ -41,10 +42,35 @@ func stagePurges(ctx context.Context, cls map[int64]*clInfo, pm pmState) ([]*prj
 			for _, pr := range info.purgeReasons {
 				clErrors = append(clErrors, pr.GetClError())
 			}
+			purgingCl := &prjpb.PurgingCL{
+				Clid: clid,
+			}
+			var triggers *run.Triggers
+		loop:
+			for _, pr := range info.purgeReasons {
+				switch v := pr.ApplyTo.(type) {
+				case *prjpb.PurgeReason_AllActiveTriggers:
+					purgingCl.ApplyTo = &prjpb.PurgingCL_AllActiveTriggers{AllActiveTriggers: true}
+					break loop
+				case *prjpb.PurgeReason_Triggers:
+					switch {
+					case triggers == nil:
+						triggers = v.Triggers
+						purgingCl.ApplyTo = &prjpb.PurgingCL_Triggers{Triggers: triggers}
+					default:
+						if v.Triggers.GetCqVoteTrigger() != nil {
+							triggers.CqVoteTrigger = v.Triggers.CqVoteTrigger
+						}
+						if v.Triggers.GetNewPatchsetRunTrigger() != nil {
+							triggers.NewPatchsetRunTrigger = v.Triggers.NewPatchsetRunTrigger
+						}
+					}
+				}
+			}
 			out = append(out, &prjpb.PurgeCLTask{
 				PurgeReasons: info.purgeReasons,
 				Reasons:      clErrors, // For backwards compatibility only.
-				PurgingCl:    &prjpb.PurgingCL{Clid: clid},
+				PurgingCl:    purgingCl,
 			})
 		}
 	}
