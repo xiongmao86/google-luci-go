@@ -91,7 +91,7 @@ func (c *configService) Refresh(ctx context.Context) error {
 	v := &validation.Context{
 		Context: ctx,
 	}
-	for i, p := range s.GetPolicy() {
+	for i, p := range s.GetPolicies() {
 		v.Enter("policy %d", i)
 		quotaconfig.ValidatePolicy(v, p)
 		v.Exit()
@@ -99,7 +99,7 @@ func (c *configService) Refresh(ctx context.Context) error {
 	if err := v.Finalize(); err != nil {
 		return errors.Annotate(err, "policy config %q for config set %q did not pass validation", c.path, c.cfgSet).Err()
 	}
-	for _, p := range s.GetPolicy() {
+	for _, p := range s.GetPolicies() {
 		b, err := proto.Marshal(p)
 		if err != nil {
 			return errors.Annotate(err, "marshalling policy %q", p.Name).Err()
