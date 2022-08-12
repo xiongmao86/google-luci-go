@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e77e322_b1c21f8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547129
+      },
+      "writtenOn": "2022-08-12T05:49:50Z",
+      "side": 1,
+      "message": "Sync bots.proto from luci-py to luci-go.",
+      "revId": "78c2e529fccb56ed2bbe70f6c0f0ca5f4199c649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
