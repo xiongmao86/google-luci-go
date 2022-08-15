@@ -479,14 +479,60 @@ func shouldInclude(ctx context.Context, in Input, dm *definitionMaker, experimen
 			// If the result using LocationRegexp is not the same as LocationFilter,
 			// we want to know about it because this means that locationFilterMatch
 			// is not correct.
-			logging.Fields{
-				"location_regexp":         b.LocationRegexp,
-				"location_regexp_exclude": b.LocationRegexpExclude,
-				"location_regexp result":  locationRegexpMatched,
-				"location_filters result": locationFilterMatched,
-				"builder name":            b.Name,
-			}.Errorf(ctx, "LocationFilters and LocationRegexp did not give the same result. LocationFilters: %+v", b.LocationFilters, in.CLs)
+			var sb strings.Builder
+			sb.WriteString("LocationFilters and LocationRegexp did not give the same result.")
+			if locationFilterMatched {
+				sb.WriteString("LocationFilters decides to launch the builder. ")
+			} else {
+				sb.WriteString("LocationFilters decides to skip the builder ")
+			}
+			if locationRegexpMatched {
+				sb.WriteString("But LocationRegexp decides to launch the builder.")
+			} else {
+				sb.WriteString("But LocationRegexp decides to skip the builder.")
+			}
+			sb.WriteString("\n\n")
+			sb.WriteString("location_filters:")
+			for _, lf := range b.GetLocationFilters() {
+				sb.WriteString("\n  * ")
+				if lf.Exclude {
+					sb.WriteString("exclude")
+				} else {
+					sb.WriteString("include")
+				}
+				sb.WriteString("host: ")
+				sb.WriteString(lf.GetGerritHostRegexp())
+				sb.WriteString(" project: ")
+				sb.WriteString(lf.GetGerritProjectRegexp())
+				sb.WriteString(" path: ")
+				sb.WriteString(lf.GetPathRegexp())
+			}
 
+			sb.WriteString("\n\n")
+			sb.WriteString("location_regexp:")
+			for _, lr := range b.GetLocationRegexp() {
+				sb.WriteString("\n  * ")
+				sb.WriteString(lr)
+			}
+			sb.WriteString("\n")
+			sb.WriteString("location_regexp_exclude:")
+			for _, lr := range b.GetLocationRegexpExclude() {
+				sb.WriteString("\n  * ")
+				sb.WriteString(lr)
+			}
+
+			sb.WriteString("\n\n")
+			sb.WriteString("builder name: ")
+			sb.WriteString(b.GetName())
+			sb.WriteString("\nconfig group name: ")
+			sb.WriteString(in.ConfigGroup.GetName())
+			sb.WriteString("\ncls:")
+			for _, cl := range in.CLs {
+				sb.WriteString("\n  * ")
+				sb.WriteString(cl.ExternalID.MustURL())
+			}
+
+			logging.Errorf(ctx, "%s", sb.String())
 		}
 		fallthrough
 	case locationRegexpSpecified:
