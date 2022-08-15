@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f7a08f_6b92be6e",
+        "filename": "cv/internal/prjmanager/triager/purges.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-15T18:00:53Z",
+      "side": 1,
+      "message": "`triggers \u003d proto.Clone(v.Triggers).(*run.Triggers)` or\n\n```\nif triggers \u003d\u003d nil {\n  triggers \u003d \u0026run.Triggers{}\n  purgingCl.ApplyTo \u003d \u0026prjpb.PurgingCL_Triggers{Triggers: triggers}\n}\n\nproto.Merge(triggers, v.Triggers)\n```\n\n\nOtherwise, you may accidentally modify the previous trigger.",
+      "revId": "6e578c724458e1c601d33535565a1f57c13b3834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3c38ab_e1692af3",
+        "filename": "cv/internal/prjmanager/triager/purges.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-15T18:00:53Z",
+      "side": 1,
+      "message": "consider `proto.Merge`.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 7
+      },
+      "revId": "6e578c724458e1c601d33535565a1f57c13b3834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
