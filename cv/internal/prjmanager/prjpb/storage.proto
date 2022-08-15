@@ -273,6 +273,11 @@ message PurgingCL {
   // period, PM will consider purge operation expired and it'll be removed from
   // PState.
   google.protobuf.Timestamp deadline = 3;
+  // What trigger(s) are being purged.
+  oneof apply_to {
+    cv.internal.run.Triggers triggers = 4;
+    bool all_active_triggers = 5;
+  }
 }
 
 // PurgeReason represent a list of errors with the CL that would require that
