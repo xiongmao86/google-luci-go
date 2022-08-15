@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e91f8fb_71b40323",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-15T18:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63ec1065_67633f05",
+      "range": {
+        "startLine": 483,
+        "startChar": 3,
+        "endLine": 493,
+        "endChar": 4
+      },
+      "revId": "bf0b66ababfec2ae361f47694d30100be377eb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1136ac5_eda824c8",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0bd8c7d_1b5a13a4",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-15T18:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1136ac5_eda824c8",
+      "range": {
+        "startLine": 497,
+        "startChar": 4,
+        "endLine": 508,
+        "endChar": 38
+      },
+      "revId": "bf0b66ababfec2ae361f47694d30100be377eb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cc112d9_0727453b",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-08-15T17:33:12Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 511,
+        "startChar": 3,
+        "endLine": 535,
+        "endChar": 41
+      },
+      "revId": "bf0b66ababfec2ae361f47694d30100be377eb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f14fb51_1fd68b8d",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-15T18:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc112d9_0727453b",
       "range": {
         "startLine": 511,
         "startChar": 3,
