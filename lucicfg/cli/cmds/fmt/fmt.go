@@ -18,13 +18,16 @@ package fmt
 import (
 	"bytes"
 	"context"
+	goErrors "errors"
 	"fmt"
 	"io/ioutil"
 	"os"
+	"path/filepath"
 	"sync"
 
 	"github.com/bazelbuild/buildtools/build"
 	"github.com/maruel/subcommands"
+	"google.golang.org/protobuf/encoding/protojson"
 
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
@@ -32,6 +35,8 @@ import (
 	"go.chromium.org/luci/lucicfg/buildifier"
 	"go.chromium.org/luci/lucicfg/cli/base"
 )
+
+const configName = ".lucicfgfmtrc"
 
 // Cmd is 'fmt' subcommand.
 func Cmd(params base.Parameters) *subcommands.Command {
@@ -112,8 +117,21 @@ func (fr *fmtRun) run(ctx context.Context, inputs []string) (*fmtResult, error) 
 		l.Unlock()
 	}
 
+	var folderToConfigMap = make(map[string]*build.Rewriter)
+	folderToConfigMapMutex := sync.Mutex{}
+	// The visit method will track down all the wanted files within the directory
 	errs := buildifier.Visit(base.PathLoader, files, func(path string, body []byte, f *build.File) errors.MultiError {
-		formatted := build.Format(f)
+		folderToConfigMapMutex.Lock()
+		rewriter, err := getRewriterFromDir(filepath.Dir(f.Path), folderToConfigMap)
+
+		folderToConfigMapMutex.Unlock()
+
+		if err != nil {
+			return errors.NewMultiError(err)
+		}
+
+		var formatted = build.FormatWithRewriter(rewriter, f)
+
 		if bytes.Equal(body, formatted) {
 			outcome(path, outcomeGood, nil)
 			return nil
@@ -156,4 +174,70 @@ func (fr *fmtRun) run(ctx context.Context, inputs []string) (*fmtResult, error) 
 		return &res, errs
 	}
 	return &res, nil
+}
+
+func getRewriterFromDir(path string, folderToConfigMap map[string]*build.Rewriter) (*build.Rewriter, error) {
+	if rewriter, ok := folderToConfigMap[path]; ok {
+		return rewriter, nil
+	}
+
+	contents, err := os.ReadFile(filepath.Join(path, configName))
+
+	if err == nil {
+		luci := &LucicfgFmtConfig{}
+
+		if err := protojson.Unmarshal(contents, luci); err != nil {
+			return nil, err
+		}
+		rewriter := rewriterFromConfig(luci)
+		folderToConfigMap[path] = rewriter
+
+		return rewriter, nil
+	} else if !goErrors.Is(err, os.ErrNotExist) {
+		return nil, err
+	}
+
+	var parent = filepath.Dir(path)
+
+	if parent != path {
+		return getRewriterFromDir(parent, folderToConfigMap)
+	}
+
+	rewriter := rewriterFromConfig(nil)
+	folderToConfigMap[path] = rewriter
+	return rewriter, nil
+}
+
+func convertOrderingToTable(nameOrdering []string) *map[string]int {
+	count := len(nameOrdering)
+	table := make(map[string]int, count)
+	// This sequentially gives the names a priority value in the range
+	// [-count, 0). This ensures that all names have distinct priority
+	// values that sort them in the specified order. Since all priority
+	// values are less than the default 0, all names present in the
+	// ordering will sort before names that don't appear in the ordering.
+	for i, n := range nameOrdering {
+		table[n] = i - count
+	}
+	return &table
+}
+
+func rewriterFromConfig(config *LucicfgFmtConfig) *build.Rewriter {
+	var rewriter = &build.Rewriter{
+		DisableRewrites: &[]string{
+			"removeParens",
+			"label",
+			"multiplus",
+		},
+	}
+	if config != nil {
+		rewriter.NamePriority =
+			convertOrderingToTable(config.ArgumentNameOrdering)
+	} else {
+		// If we don't have a config file, we don't want to reorder thus adding callsort to disabled list
+		var newDisableRewrites []string = append(*rewriter.DisableRewrites, "callsort")
+		rewriter.DisableRewrites = &newDisableRewrites
+
+	}
+	return rewriter
 }
