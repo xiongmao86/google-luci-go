@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ec1065_67633f05",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-15T17:33:12Z",
+      "side": 1,
+      "message": "I believe that this log is for ourselves, and don\u0027t need to be very human friendly.\nWDYT of removing the conditional statements?\n\n```\nvar sb strings.Builder\nsb.WriteString(\"crbug(xxx): disagreed location outputs: Filter(%t) Regxp(%t)\", localFilterMatched, locationRegexpMatched)\n```",
+      "range": {
+        "startLine": 483,
+        "startChar": 3,
+        "endLine": 493,
+        "endChar": 4
+      },
+      "revId": "bf0b66ababfec2ae361f47694d30100be377eb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1136ac5_eda824c8",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-15T17:33:12Z",
+      "side": 1,
+      "message": "Can be one-line with fmt.Fprintf(). (It can be used along with WriteString())\n\n```\nfmt.Fprintf(\u0026sb, \"\\n  * include: %t, host: %s, project: %s, path: %s\", ...)\n```",
+      "range": {
+        "startLine": 497,
+        "startChar": 4,
+        "endLine": 508,
+        "endChar": 38
+      },
+      "revId": "bf0b66ababfec2ae361f47694d30100be377eb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc112d9_0727453b",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-15T17:33:12Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 511,
+        "startChar": 3,
+        "endLine": 535,
+        "endChar": 41
+      },
+      "revId": "bf0b66ababfec2ae361f47694d30100be377eb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
