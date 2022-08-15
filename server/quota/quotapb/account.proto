@@ -1,0 +1,53 @@
+// Copyright 2022 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+import "validate/validate.proto";
+
+import "go.chromium.org/luci/server/quota/quotapb/policy.proto";
+
+option go_package = "go.chromium.org/luci/server/quota/quotapb";
+
+package go.chromium.org.luci.server.quota;
+
+
+// An Account represents the current state of an account.
+message Account {
+  // The name of this Account (ASI).
+  string account = 1 [
+    (validate.rules).string.pattern = "[^|~]+(|[^|~]+)*"
+  ];
+
+  // The amount of resources this account has available.
+  //
+  // NOTE: The odd-looking limits are because the current implementation uses
+  // Lua5.1 (embedded in Redis) for quota accounting, which stores numbers as
+  // doubles (making the maximum safe integer range only 53 bits). It would be
+  // possible to address this limit with some work. If you have a need of an
+  // account balance under/over these thresholds, please let us know.
+  int64 resources = 2 [(validate.rules).int64 = {
+    gte: -9007199254740991
+    lte:  9007199254740991
+  }];
+
+  // The timestamp when this entry was last updated.
+  //
+  // This currently only has per-second granularity.
+  google.protobuf.Timestamp last_updated = 3;
+
+  // The timestamp when this entry was last refilled.
+  //
+  // This currently only has per-second granularity.
+  //
+  // This will be <= last_updated, up to a maximium of Policy.refill.every_secs,
+  // and will indicate the effective time of the last refill.
+  //
+  // Unset if last_policy had no refill configuration.
+  google.protobuf.Timestamp last_refill = 4;
+
+  // The last Policy which was used to update this Account (may be unset).
+  PolicyID last_policy = 5;
+}
