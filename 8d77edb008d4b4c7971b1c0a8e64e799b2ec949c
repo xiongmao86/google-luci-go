@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e97aa8_4d210032",
+        "filename": "server/quota/quotapb/account.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-15T15:33:25Z",
+      "side": 1,
+      "message": "I\u0027d call this as last_checked, which doesn\u0027t necessarily mean either `resources` was modified or not.",
+      "range": {
+        "startLine": 36,
+        "startChar": 43,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "8d77edb008d4b4c7971b1c0a8e64e799b2ec949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29adc21b_c262c2b0",
+        "filename": "server/quota/quotapb/account.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-15T15:33:25Z",
+      "side": 1,
+      "message": "hence, this could be last_checked.\n\n(Or, last_evaluated)",
+      "range": {
+        "startLine": 39,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 40
+      },
+      "revId": "8d77edb008d4b4c7971b1c0a8e64e799b2ec949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b410919_1fde4b92",
+        "filename": "server/quota/quotapb/account.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-15T15:33:25Z",
+      "side": 1,
+      "message": "re*fill* sounds like replenish_rate is positive. This could be renamed to last_updated, if the current last_updated is renamed to last_checked.",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "8d77edb008d4b4c7971b1c0a8e64e799b2ec949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73065eb_c968f8ca",
+        "filename": "server/quota/quotapb/account.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-15T15:33:25Z",
+      "side": 1,
+      "message": "I\u0027m curious how this could happen.",
+      "range": {
+        "startLine": 51,
+        "startChar": 58,
+        "endLine": 51,
+        "endChar": 74
+      },
+      "revId": "8d77edb008d4b4c7971b1c0a8e64e799b2ec949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1bf4bf9_4cd8cb66",
+        "filename": "server/quota/quotapb/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-15T15:33:25Z",
+      "side": 1,
+      "message": "Can you explain the intent of this regexp? this matches with \" \"",
+      "range": {
+        "startLine": 19,
+        "startChar": 39,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "8d77edb008d4b4c7971b1c0a8e64e799b2ec949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a838bb69_22c59b03",
+        "filename": "server/quota/quotapb/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-15T15:33:25Z",
+      "side": 1,
+      "message": "Would it be possible to formalize this format in a more structured way with fields? For example, it could be a message like below, and then quota_lib can encode/decode the message into/from a single string before/after redis operation.\n\n```\nmessage Namespace {\n    string app \u003d 1;\n    string module \u003d 2;\n}\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 39,
+        "endLine": 19,
+        "endChar": 56
+      },
+      "revId": "8d77edb008d4b4c7971b1c0a8e64e799b2ec949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
