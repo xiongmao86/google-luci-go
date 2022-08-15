@@ -1,0 +1,249 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e51c8a_655765c5",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-15T22:49:27Z",
+      "side": 1,
+      "message": "what\u0027s the expected type of this field? an element? a GroupForm?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 24
+      },
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811c6e40_ae895785",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-15T22:49:27Z",
+      "side": 1,
+      "message": "this one also needs a clearer comment and variable name: \"loading\" sounds like a boolean, and the comment backs this up, but the code suggests it\u0027s actually the same type as `this.content`",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 24
+      },
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0001e3b1_c6588c6c",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-15T22:49:27Z",
+      "side": 1,
+      "message": "can this ever be null?",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31852806_52038f32",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-15T22:49:27Z",
+      "side": 1,
+      "message": "can just return this directly, no need for \"defer\" var",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a010a8b9_7f7b6655",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-15T22:49:27Z",
+      "side": 1,
+      "message": "hmm, this is a bit confusing. Before, this class was hard to misuse: if you had a GroupForm, then you could be sure it had an underlying DOM element, and calling load() was always valid.\n\nNow it\u0027s not, because element (and parent, though I suggest removing that in another comment) can be null; you\u0027re relying on the subclass to do things in the correct order.\n\nIs there a way we can factor this such that we remove possible null states? This might be a good one to chat about over VC, if you like.",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 24
+      },
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a075394_151a3255",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-15T22:49:27Z",
+      "side": 1,
+      "message": "this field is never used",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bc7d5e_ba7e3ef1",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-15T22:49:27Z",
+      "side": 1,
+      "message": "nit: override, not overwrite",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9cd0ec_73126384",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-15T22:49:27Z",
+      "side": 1,
+      "message": "this method is only ever called from ContentFrame: just move it there? It really belongs there anyway, since this actually empties the frame (put another way: it\u0027s overly indirect for the parent to ask the child to remove itself from the parent; the parent should just remove the child directly)",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c593852a_29090502",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-15T22:49:27Z",
+      "side": 1,
+      "message": "same here, just put this in ContentFrame",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9cf8725_7f4003ce",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-15T22:49:27Z",
+      "side": 1,
+      "message": "aside (I know it\u0027s not changed in this CL) but could this be written more simply as the following?\n\n```\n  load() {\n    return api.groupRead(this.groupName).then((response) \u003d\u003e {\n      this.buildForm(response);\n    });\n  }\n```",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 3
+      },
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9404922_81bcefa6",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-15T22:49:27Z",
+      "side": 1,
+      "message": "nit: i think you can remove this TODO",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46eeba58_c0c57f8c",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-15T22:49:27Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this TODO. HTML template elements have been supported in major browsers for a long time: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template#browser_compatibility",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b77b67_62210453",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-15T22:49:27Z",
+      "side": 1,
+      "message": "minor consistency nit: it\u0027s slightly odd that you have some stuff using querySelector(\u0027#foo\u0027) and some stuff using getElementById(\u0027foo\u0027), suggest picking one to reduce noise in the code",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
