@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "729c1e85_73067d08",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-15T18:34:39Z",
+      "side": 1,
+      "message": "logging.Errorf(ctx, sb.String())",
+      "range": {
+        "startLine": 517,
+        "startChar": 3,
+        "endLine": 517,
+        "endChar": 41
+      },
+      "revId": "bfa17049891a443fc04e05e5af37891fa74a8724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
