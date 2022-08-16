@@ -22,6 +22,30 @@
       },
       "revId": "93f0ad64197b168a1b73536d13963a6866b92dbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e739030_83249c49",
+        "filename": "buildbucket/cmd/bbagent/main_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-16T03:38:56Z",
+      "side": 1,
+      "message": "makes sense; I copied over the buildFileCodecNoop{}; do you think it should be exported?",
+      "parentUuid": "41dddee8_a5a12a59",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "93f0ad64197b168a1b73536d13963a6866b92dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
