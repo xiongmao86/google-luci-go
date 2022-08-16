@@ -16,6 +16,24 @@
       "message": "I tried merging the two templates into one with common fields but it was becoming a bit of a hassle to handle the form properly when updating so I\u0027ll leave a TODO and do it in the future.",
       "revId": "ad784a4f94c55ee1e787098b48e8c7f29bce9313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1a89f2_6aa0711f",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc868fc9_6a541d13",
+      "revId": "ad784a4f94c55ee1e787098b48e8c7f29bce9313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
