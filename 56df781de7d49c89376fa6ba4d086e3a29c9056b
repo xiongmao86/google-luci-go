@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e670346c_0dfbd263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-16T03:45:36Z",
+      "side": 1,
+      "message": "FYI you could go one further and make all of these lets (except the first one) \"const\" instead.",
+      "revId": "56df781de7d49c89376fa6ba4d086e3a29c9056b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
