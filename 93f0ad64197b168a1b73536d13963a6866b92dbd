@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41dddee8_a5a12a59",
+        "filename": "buildbucket/cmd/bbagent/main_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-16T02:15:48Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this?\n\nI think we can just pass in a \u0026luciexe.OutputFlag{Codec: buildFileCodecNoop{}}, based on https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/luciexe/output_flag.go;l\u003d73;drc\u003ddba87d8c5a808d200ec6b6bfaad1fb077f156dce",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "93f0ad64197b168a1b73536d13963a6866b92dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
