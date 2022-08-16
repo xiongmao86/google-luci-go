@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fb0e6da_4ed1e3f6",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:37:55Z",
+      "side": 1,
+      "message": "I added a comment saying that this will be a GroupForm object. WDYT? Is the comment clear?",
+      "parentUuid": "01e51c8a_655765c5",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 24
+      },
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "811c6e40_ae895785",
         "filename": "auth_service/services/frontend/static/js/groups.js",
         "patchSetId": 9
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-15T22:49:27Z",
       "side": 1,
       "message": "this one also needs a clearer comment and variable name: \"loading\" sounds like a boolean, and the comment backs this up, but the code suggests it\u0027s actually the same type as `this.content`",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 24
+      },
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ba838f_fa33f26a",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:37:55Z",
+      "side": 1,
+      "message": "I changed the comment a bit, lmk what you think.",
+      "parentUuid": "811c6e40_ae895785",
       "range": {
         "startLine": 132,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9254fc4_ed37adfe",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:37:55Z",
+      "side": 1,
+      "message": "No, fixed to just always empty.",
+      "parentUuid": "0001e3b1_c6588c6c",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31852806_52038f32",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-08-15T22:49:27Z",
       "side": 1,
       "message": "can just return this directly, no need for \"defer\" var",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95b07f4_aab76aa3",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31852806_52038f32",
       "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dcf014f_47c79710",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:37:55Z",
+      "side": 1,
+      "message": "Discussed in GVC, came to conclusion of just using template clone as element. Also minimized code necessary in NewGroupForm populate function a lot.",
+      "parentUuid": "a010a8b9_7f7b6655",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 24
+      },
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a075394_151a3255",
@@ -117,6 +225,24 @@
       "writtenOn": "2022-08-15T22:49:27Z",
       "side": 1,
       "message": "this field is never used",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1b56e9_a46d7f1a",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:37:55Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "7a075394_151a3255",
       "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff8b396_23ff1da6",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4bc7d5e_ba7e3ef1",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d9cd0ec_73126384",
@@ -155,6 +299,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "046ed2b9_0ba0be1e",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:37:55Z",
+      "side": 1,
+      "message": "Done. Good point.",
+      "parentUuid": "7d9cd0ec_73126384",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c593852a_29090502",
@@ -168,6 +330,24 @@
       "writtenOn": "2022-08-15T22:49:27Z",
       "side": 1,
       "message": "same here, just put this in ContentFrame",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea05a62_bf8f8278",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c593852a_29090502",
       "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -195,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8b7450_adff1006",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9cf8725_7f4003ce",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 3
+      },
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9404922_81bcefa6",
@@ -208,6 +412,24 @@
       "writtenOn": "2022-08-15T22:49:27Z",
       "side": 1,
       "message": "nit: i think you can remove this TODO",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "905afd38_489afc9f",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9404922_81bcefa6",
       "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -229,6 +451,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e033d8_a5aebf2d",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46eeba58_c0c57f8c",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99b77b67_62210453",
@@ -242,6 +482,24 @@
       "writtenOn": "2022-08-15T22:49:27Z",
       "side": 1,
       "message": "minor consistency nit: it\u0027s slightly odd that you have some stuff using querySelector(\u0027#foo\u0027) and some stuff using getElementById(\u0027foo\u0027), suggest picking one to reduce noise in the code",
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab137e4_bcefc048",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T02:37:55Z",
+      "side": 1,
+      "message": "I\u0027ll add this in follow up code health CL and I\u0027ll change all the uses of var to let.",
+      "parentUuid": "99b77b67_62210453",
       "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
