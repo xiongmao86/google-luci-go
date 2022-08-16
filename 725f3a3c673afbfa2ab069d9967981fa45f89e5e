@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "941f4368_fcfcaab1",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-16T03:55:46Z",
+      "side": 1,
+      "message": "nit: call this elementId or elementSelector or something?",
+      "revId": "725f3a3c673afbfa2ab069d9967981fa45f89e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7bdbda_112572f8",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-16T03:55:46Z",
+      "side": 1,
+      "message": "doesn\u0027t this do the same thing as this.hide()? probably you could just do this instead and delete this.hide()",
+      "revId": "725f3a3c673afbfa2ab069d9967981fa45f89e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79d59af_4cd41677",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-16T03:55:46Z",
+      "side": 1,
+      "message": "now that it\u0027s in the frame class, I\u0027d call this something else like \"remove children\" and update the comment accordingly. Or alternatively just inline it since it\u0027s only called in one place and it\u0027s not that complex. (or just remove it as per my comment above)",
+      "revId": "725f3a3c673afbfa2ab069d9967981fa45f89e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47f7f259_db4f0032",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-16T03:55:46Z",
+      "side": 1,
+      "message": "just inline this one at the call site instead",
+      "revId": "725f3a3c673afbfa2ab069d9967981fa45f89e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b701e8e_a1150987",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-16T03:55:46Z",
+      "side": 1,
+      "message": "i don\u0027t think you want this bit now, right? this is done when you call setContent",
+      "revId": "725f3a3c673afbfa2ab069d9967981fa45f89e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

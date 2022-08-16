@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8375bf9_2404d111",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-16T03:55:46Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "1fb0e6da_4ed1e3f6",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 24
+      },
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "811c6e40_ae895785",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I changed the comment a bit, lmk what you think.",
       "parentUuid": "811c6e40_ae895785",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 24
+      },
+      "revId": "46b4414f7c316bc72ff0f105a1744c6eee1f16a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea953ce0_4724eca1",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-16T03:55:46Z",
+      "side": 1,
+      "message": "better, thanks!",
+      "parentUuid": "49ba838f_fa33f26a",
       "range": {
         "startLine": 132,
         "startChar": 0,
