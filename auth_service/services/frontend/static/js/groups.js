@@ -21,7 +21,7 @@ const trimGroupDescription = (desc) => {
   if (desc == null) {
     return '';
   }
-  var firstLine = desc.split('\n')[0];
+  let firstLine = desc.split('\n')[0];
   if (firstLine.length > 55) {
     firstLine = firstLine.slice(0, 55) + '...';
   }
@@ -34,25 +34,23 @@ class GroupChooser {
 
   constructor(element) {
     // Root DOM element.
-    this.element = document.getElementById(element);
+    this.element = document.querySelector(element);
 
     // Button for triggering create group workflow.
-    this.createGroupBtn = document.getElementById("create-group-btn");
+    this.createGroupBtn = document.querySelector("#create-group-btn");
   }
 
   // Loads list of groups from a server.
   // Updates group chooser UI. Returns deferred.
   refetchGroups() {
-    var self = this;
-    var defer = api.groups();
-    defer
+    let self = this;
+    return api.groups()
       .then((response) => {
         self.setGroupList(response.groups);
       })
       .catch((err) => {
         console.log(err);
       });
-    return defer;
   }
 
   // Sets groupList (group-chooser) element.
@@ -60,13 +58,13 @@ class GroupChooser {
     // Adds list item to group-chooser.
     const addElement = (group) => {
       if ('content' in document.createElement('template')) {
-        var template = document.querySelector('#group-scroller-row-template');
+        let template = document.querySelector('#group-scroller-row-template');
 
         // Clone and grab elements to modify.
-        var clone = template.content.cloneNode(true);
-        var listEl = clone.querySelector('li');
-        var name = clone.querySelector('p');
-        var description = clone.querySelector('small');
+        let clone = template.content.cloneNode(true);
+        let listEl = clone.querySelector('li');
+        let name = clone.querySelector('p');
+        let description = clone.querySelector('small');
 
         // Modify contents and append to parent.
         listEl.setAttribute('data-group-name', group.name);
@@ -230,9 +228,9 @@ class EditGroupForm extends GroupForm {
   buildForm(group) {
     const groupClone = { ...group };
 
-    var members = (groupClone.members ? groupClone.members.map((member) => common.stripPrefix('user', member)) : []);
-    var globs = (groupClone.globs ? groupClone.globs.map((glob) => common.stripPrefix('user', glob)) : []);
-    var membersAndGlobs = [].concat(members, globs);
+    let members = (groupClone.members ? groupClone.members.map((member) => common.stripPrefix('user', member)) : []);
+    let globs = (groupClone.globs ? groupClone.globs.map((glob) => common.stripPrefix('user', glob)) : []);
+    let membersAndGlobs = [].concat(members, globs);
 
     // TODO(cjacomet): Assert that membersAndGlobs can be split.
 
@@ -247,12 +245,12 @@ class EditGroupForm extends GroupForm {
   // Populates the form with the text lists of the group.
   populateForm(group) {
     // Clone template and grab elements to modify.
-    var heading = this.element.querySelector('#group-heading');
-    var description = this.element.querySelector('#description-box');
-    var owners = this.element.querySelector('#owners-box');
-    var membersAndGlobs = this.element.querySelector('#membersAndGlobs');
-    var nested = this.element.querySelector('#nested');
-    var deleteBtn = this.element.querySelector('#delete-btn');
+    let heading = this.element.querySelector('#group-heading');
+    let description = this.element.querySelector('#description-box');
+    let owners = this.element.querySelector('#owners-box');
+    let membersAndGlobs = this.element.querySelector('#membersAndGlobs');
+    let nested = this.element.querySelector('#nested');
+    let deleteBtn = this.element.querySelector('#delete-btn');
 
     // Clear any previous html.
     this.element.innerHTML = '';
@@ -295,8 +293,8 @@ class NewGroupForm extends GroupForm {
 
 window.onload = () => {
   // Setup global UI elements.
-  var groupChooser = new GroupChooser('group-chooser');
-  var groupContent = new ContentFrame('#group-content');
+  let groupChooser = new GroupChooser('#group-chooser');
+  let groupContent = new ContentFrame('#group-content');
 
   const startNewGroupFlow = () => {
     let form = new NewGroupForm();
