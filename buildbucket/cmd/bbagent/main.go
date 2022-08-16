@@ -102,7 +102,7 @@ type stopInfo struct {
 //
 //	build has been canceled.
 //	* Shuts down the luciexe if the build is canceled.
-func (si stopInfo) stopEvents(ctx context.Context, c clientInput, fatalUpdateBuildErrorSlot atomic.Value) {
+func (si stopInfo) stopEvents(ctx context.Context, c clientInput, fatalUpdateBuildErrorSlot *atomic.Value) {
 	stopped := false
 	for {
 		select {
@@ -565,7 +565,7 @@ func mainImpl() int {
 
 	var (
 		finalBuild                *bbpb.Build = proto.Clone(bbclientInput.input.Build).(*bbpb.Build)
-		fatalUpdateBuildErrorSlot atomic.Value
+		fatalUpdateBuildErrorSlot *atomic.Value
 	)
 
 	si := stopInfo{
