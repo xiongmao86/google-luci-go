@@ -547,7 +547,7 @@ func mainImpl() int {
 
 	var (
 		finalBuild                *bbpb.Build = proto.Clone(bbclientInput.input.Build).(*bbpb.Build)
-		fatalUpdateBuildErrorSlot atomic.Value
+		fatalUpdateBuildErrorSlot *atomic.Value
 	)
 
 	si := stopInfo{
