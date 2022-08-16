@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5537f036_406311dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-16T00:14:55Z",
+      "side": 1,
+      "message": "I couldn\u0027t figure out a good way to test the \"return because context cancelled\" case of the goroutine.",
+      "revId": "8b69fac09c440c64664b6765f56b46a40e1143f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
