@@ -33,6 +33,24 @@
       "message": "I\u0027m not sure about this... I feel it\u0027s better to test this in end-to-end tests.",
       "revId": "8b69fac09c440c64664b6765f56b46a40e1143f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c33d459_3ee4f6b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-16T18:33:28Z",
+      "side": 1,
+      "message": "My instinct is at least 1-2 cases are useful so there\u0027s assurance of behavior of some of the individual pieces/cases in addition to e2e.\n\nNot a strong opinion, though.",
+      "parentUuid": "7a32c529_730ef359",
+      "revId": "8b69fac09c440c64664b6765f56b46a40e1143f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
