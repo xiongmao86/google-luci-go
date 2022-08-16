@@ -28,6 +28,51 @@ const trimGroupDescription = (desc) => {
   return firstLine;
 }
 
+// Form validation functions.
+const groupsRe = /^([a-z\-]+\/)?[0-9a-z_\-\.@]{1,100}$/;
+const membersRe = /^((user|bot|project|service|anonymous)\:)?[\w\-\+\%\.\@\*\[\]]+$/;
+
+const groupNameValid = (element, groupName) => {
+  let error = element.nextElementSibling;
+  if (groupsRe.test(groupName)) {
+    element.classList.remove('invalid');
+    element.classList.add('valid');
+    error.textContent = "";
+    error.className = "error";
+  } else {
+    element.classList.remove('valid');
+    element.classList.add('invalid');
+    error.textContent = "Incorrect name!";
+    error.className = "error active";
+  }
+}
+// Splits 'value' on lines boundaries, trims spaces and returns lines
+// as an array of strings.
+const splitItemList = (list) => {
+  let trimmed = list.split('\n').map((item) => { 
+    return item.trim(); 
+  });
+  return trimmed.filter((item) => { 
+    return !!item; 
+  });
+};
+// True if string looks like a glob pattern (and not as group member name).
+const isGlob = (item) => {
+  // Glob patterns contain '*' and '[]' not allowed in member names.
+  return item.search(/[\*\[\]]/) != -1;
+}
+
+const validateInput = (element, callback, errorMsg) => {
+  let error = element.nextElementSibling;
+  if (!callback()) {
+    error.textContent = errorMsg
+    error.className = "error active";
+  } else {
+    error.textContent = "";
+    error.className = "error";
+  }
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 // GroupChooser is a scrollable list containing the auth service groups.
 class GroupChooser {
@@ -133,7 +178,7 @@ class ContentFrame {
   setContent(content) {
     // Empty the dom element.
     this.element.innerHTML = '';
-
+ 
     // Set to the new content.
     this.content = content;
     this.loading = null;
@@ -177,6 +222,73 @@ class GroupForm {
     this.element = document.querySelector(templateName).content.cloneNode(true);
     // Name of the group this form operates on.
     this.groupName = groupName;
+
+    this.form = this.element.querySelector('#group-form');
+
+    // Is the form valid to submit?
+    this.valid = false;
+
+    this.validators = {
+      'groupName': [
+        (value) => { return groupsRe.test(value); },
+        'Invalid group name.'
+      ],
+      'groupNameOrEmpty': [
+        (value) => { return !value || groupsRe.test(value); },
+        'Invalid group name.'
+      ],
+      'membersAndGlobsList': [
+        (value) => { return true },
+      ],
+      'groupList': [
+        (value) => { return true },
+      ],
+      'required': [
+        (value) => { return !!value },
+        'Field is required.',
+      ],
+    };
+
+    // field: value, validator, validity
+    this.fields = (() => {
+      let fieldsArr = [];
+      Array.from(this.form.getElementsByClassName('form-control')).map((input) => {
+        // map id -> {value, validator, validity}
+        fieldsArr.push({
+          name: input.id, 
+          value: input.value,
+          validatorCallbacks: Array.from(input.classList).filter((name) => { return name in this.validators; }), 
+          validity: false,
+          errorMsg: "",
+          errorElement: input.nextElementSibling,
+        });
+      });
+      return fieldsArr;
+    })();
+
+    this.form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      // Validate form contents
+      // GroupName -> regex
+      // Description -> required
+      // Owners -> empty | regex
+      // Members -> split list -> members regex
+      // Subgroups -> split list? -> groups regex
+      this.groupNameBox = this.form.querySelector('#group-name-box');
+      this.fields.forEach((field) => {
+        field.validity = true;
+        field.value = this.form.querySelector('#' + field.name).value;
+        field.validatorCallbacks.forEach((validator) => {
+          if (!this.validators[validator][0](field.value)) {
+            field.validity = false;
+            field.errorElement.textContent = this.validators[validator][1];
+            field.errorElement.className = "error active";
+            return;
+          }
+        });
+      })
+      console.log('form submitted');
+    })
   }
 
   // returns a resolved promise, the subclass should override this when
@@ -187,7 +299,11 @@ class GroupForm {
     });
   }
 
-
+  validate() {
+    this.fields.forEach((field) => {
+      this.valid = this.valid && field.validator(field.value);
+    })
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -267,6 +383,10 @@ class EditGroupForm extends GroupForm {
 class NewGroupForm extends GroupForm {
   constructor() {
     super('#new-group-form-template', '');
+    // Form element.
+    this.form = this.element.querySelector('#group-form');
+
+    this.groupNameBox = null;
   }
 }
 
