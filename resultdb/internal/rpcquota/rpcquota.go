@@ -1,0 +1,127 @@
+// Copyright 2022 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package rpcquota is a wrapper around LUCI quota for ResultDB.
+//
+// It provides a LUCI module that configures and initializes the LUCI quota
+// library with a quotaconfig configservice.  That module also installs a
+// UnaryServerInterceptor to automatically check quota for incoming ResultDB
+// and Recorder RPCs.
+//
+// It also automatically falls back to deducting quota from a wildcard policy
+// if there's no policy specific to that user.  See UpdateUserQuota for
+// details.
+package rpcquota
+
+import (
+	"context"
+	"fmt"
+	"strings"
+
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/tsmon/field"
+	"go.chromium.org/luci/common/tsmon/metric"
+	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/quota"
+	"go.chromium.org/luci/server/quota/quotaconfig"
+)
+
+var quotaResultCounter = metric.NewCounter(
+	"resultdb/rpc/quota",
+	"RPC request quota check results",
+	nil,
+	field.String("service"),     // RPC service
+	field.String("method"),      // RPC method
+	field.Bool("wildcard_user"), // Did this use the ${user} policy?
+	field.Bool("sufficient"),    // Did this request have enough quota?
+)
+
+// quotaCheckInterceptor returns a gPRC interceptor to check LUCI quota for
+// ResultDB and Recorder RPCs.
+func quotaCheckInterceptor() grpc.UnaryServerInterceptor {
+	return func(ctx context.Context, req interface{}, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp interface{}, err error) {
+		parts := strings.Split(info.FullMethod, "/")
+		if len(parts) != 3 || parts[0] != "" {
+			panic(fmt.Sprintf("unexpected format of info.FullMethod: %q", info.FullMethod))
+		}
+		service, method := parts[1], parts[2]
+		if service == "luci.resultdb.v1.ResultDB" || service == "luci.resultdb.v1.Recorder" {
+			cost := int64(1)
+			if method == "BatchGetTestVariants" {
+				cost = 10
+			}
+			if err := UpdateUserQuota(ctx, "rpc_10min/", cost, service, method); err != nil {
+				return nil, err
+			}
+		}
+		return handler(ctx, req)
+	}
+}
+
+// UpdateUserQuota is a ResultDB-specific wrapper around quota.UpdateQuota.
+//
+// Its main purpose is to add a 2-stage policy lookup: first look for a
+// user-specific policy, and iff none found fall back to a default user policy.
+// This is used to control quota granted to different service accounts.
+//
+// For example, given a config with 2 policies like:
+//
+// - name: RPC/hourly/${user}, resources: 100, replenishment: 10
+// - name: RPC/hourly/user:alice@example.com, resources: 200, replenishment: 10
+//
+// The outcome of UpdateUserQuota(ctx, "RPC/hourly/", 1) will depend on the
+// currently authenticated identity.  If it is 'user:alice@example.com', the
+// quota will be debited from a quota bucket called
+// "RPC/hourly/user:alice@example.com" (initialized with 200 resources).
+// However for 'user:bob@example.com' it would be debited from a bucket called
+// "RPC/hourly/user:bob@example.com" (initialized with 100).
+//
+// In this way, we can set a default policy to apply to any user, and configure
+// overrides for specific users that need more (or less).  This includes
+// allowing overrides for "anonymous:anonymous".
+//
+// Note that unlike quota.UpdateQuota this only supports updating a single
+// resource at a time; this is sufficent for ResultDB's needs, and keeps the
+// fallback logic simple.
+//
+// This also handles transforming ErrInsufficientQuota into a ResourceExhausted
+// appstatus.
+//
+// - TODO: automatic opts.RequestID..?
+func UpdateUserQuota(ctx context.Context, resourcePrefix string, cost int64, service string, method string) error {
+	who := string(auth.CurrentIdentity(ctx)) // TODO: should this be PeerIdentity?
+	wildcard := false
+	// Try deduct from current user first.  If no policy exists for this
+	// user this fails quickly, because policies are in in-process memory.
+	err := quota.UpdateQuota(ctx, map[string]int64{resourcePrefix + who: -cost}, nil)
+	if errors.Unwrap(err) == quotaconfig.ErrNotFound {
+		// Fallback to generic ${user} policy.
+		wildcard = true
+		err = quota.UpdateQuota(ctx, map[string]int64{resourcePrefix + "${user}": -cost}, &quota.Options{User: who})
+	}
+	quotaResultCounter.Add(ctx, 1, service, method, wildcard, err == quota.ErrInsufficientQuota)
+	if err == quota.ErrInsufficientQuota {
+		if ctx.Value(&quotaTrackOnlyKey) != nil {
+			return appstatus.Errorf(codes.ResourceExhausted, "not enough RPC quota")
+		} else {
+			// Suppress the quota error.
+			err = nil
+		}
+	}
+	return err
+}
