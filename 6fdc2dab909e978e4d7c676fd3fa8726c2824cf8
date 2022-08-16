@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5fbf9b_478f8173",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-16T20:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b8219e_f89cf70e",
+      "range": {
+        "startLine": 122,
+        "startChar": 23,
+        "endLine": 122,
+        "endChar": 30
+      },
+      "revId": "6fdc2dab909e978e4d7c676fd3fa8726c2824cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50858808_2b742e92",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-16T19:09:59Z",
       "side": 1,
       "message": "Could expSecs ever by negative?",
+      "range": {
+        "startLine": 662,
+        "startChar": 13,
+        "endLine": 662,
+        "endChar": 15
+      },
+      "revId": "6fdc2dab909e978e4d7c676fd3fa8726c2824cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf708b77_551c7035",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-16T20:34:35Z",
+      "side": 1,
+      "message": "No, in practice. Added here just in case.",
+      "parentUuid": "50858808_2b742e92",
       "range": {
         "startLine": 662,
         "startChar": 13,
