@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56442775_ff566d60",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T16:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "941f4368_fcfcaab1",
+      "revId": "725f3a3c673afbfa2ab069d9967981fa45f89e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db7bdbda_112572f8",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-16T03:55:46Z",
       "side": 1,
       "message": "doesn\u0027t this do the same thing as this.hide()? probably you could just do this instead and delete this.hide()",
+      "revId": "725f3a3c673afbfa2ab069d9967981fa45f89e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa228b75_2015fec4",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T16:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db7bdbda_112572f8",
       "revId": "725f3a3c673afbfa2ab069d9967981fa45f89e5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd3f5b87_3f6ab0bd",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T16:10:29Z",
+      "side": 1,
+      "message": "Just removed this function since the `this.element.innerHTML \u003d \u0027\u0027;` does the same thing.",
+      "parentUuid": "a79d59af_4cd41677",
+      "revId": "725f3a3c673afbfa2ab069d9967981fa45f89e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47f7f259_db4f0032",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee90053f_628ecdb0",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T16:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47f7f259_db4f0032",
+      "revId": "725f3a3c673afbfa2ab069d9967981fa45f89e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b701e8e_a1150987",
@@ -82,6 +154,24 @@
       "writtenOn": "2022-08-16T03:55:46Z",
       "side": 1,
       "message": "i don\u0027t think you want this bit now, right? this is done when you call setContent",
+      "revId": "725f3a3c673afbfa2ab069d9967981fa45f89e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8441a54b_d8792ef7",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-16T16:10:29Z",
+      "side": 1,
+      "message": "Correct, done.",
+      "parentUuid": "3b701e8e_a1150987",
       "revId": "725f3a3c673afbfa2ab069d9967981fa45f89e5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
