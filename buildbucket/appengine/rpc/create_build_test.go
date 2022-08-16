@@ -19,10 +19,15 @@ import (
 	"testing"
 
 	"google.golang.org/protobuf/types/known/durationpb"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/gae/service/datastore"
+
+	"go.chromium.org/luci/buildbucket/appengine/model"
+	pb "go.chromium.org/luci/buildbucket/proto"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -30,7 +35,7 @@ import (
 
 func TestValidateCreateBuildRequest(t *testing.T) {
 	t.Parallel()
-	ctx := context.Background()
+	//ctx := context.Background()
 	Convey("validateCreateBuildRequest", t, func() {
 		req := &pb.CreateBuildRequest{
 			Build: &pb.Build{
@@ -80,12 +85,14 @@ func TestValidateCreateBuildRequest(t *testing.T) {
 					Swarming: &pb.BuildInfra_Swarming{
 						Hostname: "host",
 						Priority: 25,
+
 						TaskDimensions: []*pb.RequestedDimension{
 							{
-								Key:   "key",
-								Value: "value",
+								Key:   "pool",
+								Value: "example.pool",
 							},
 						},
+						TaskServiceAccount: "example@account.com",
 						Caches: []*pb.BuildInfra_Swarming_CacheEntry{
 							{
 								Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
@@ -131,17 +138,373 @@ func TestValidateCreateBuildRequest(t *testing.T) {
 			RequestId: "request_id",
 		}
 		wellknownExps := stringset.NewFromSlice("luci.wellknown.exp")
+		ctx := memory.Use(context.Background())
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
+
+		So(datastore.Put(ctx, &model.Bucket{
+			ID:     "bucket",
+			Parent: model.ProjectKey(ctx, "project"),
+			Proto: &pb.Bucket{
+				Acls: []*pb.Acl{
+					{
+						Identity: "user:caller@example.com",
+						Role:     pb.Acl_SCHEDULER,
+					},
+				},
+				Name: "bucket",
+				Constraints: &pb.Bucket_Constraints{
+					Pools:           []string{"example.pool"},
+					ServiceAccounts: []string{"example@account.com"},
+				},
+			},
+		}), ShouldBeNil)
 
 		Convey("works", func() {
 			_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
 			So(err, ShouldBeNil)
 		})
 
-		Convey("output_only fields are cleared", func() {
-			req.Build.Id = 87654321
+		Convey("mask", func() {
+			req.Mask = &pb.BuildMask{
+				Fields: &fieldmaskpb.FieldMask{
+					Paths: []string{
+						"invalid",
+					},
+				},
+			}
 			_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
-			So(err, ShouldBeNil)
-			So(req.Build.Id, ShouldEqual, 0)
+			So(err, ShouldErrLike, `invalid mask`)
+		})
+
+		Convey("RequestID", func() {
+			req.RequestId = "request/id"
+			_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+			So(err, ShouldErrLike, `request_id cannot contain '/'`)
+		})
+
+		Convey("Build", func() {
+			Convey("Builder", func() {
+				Convey("invalid Builder", func() {
+					req.Build.Builder = &pb.BuilderID{
+						Project: "project",
+					}
+					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+					So(err, ShouldErrLike, `build: builder: bucket is required`)
+				})
+				Convey("w/o Builder", func() {
+					req.Build.Builder = nil
+					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+					So(err, ShouldErrLike, `build: builder is required`)
+				})
+			})
+
+			Convey("status", func() {
+				req.Build.Status = pb.Status_SCHEDULED
+				_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+				So(err, ShouldErrLike, `build: status cannot be specified`)
+			})
+
+			Convey("summary_markdown", func() {
+				req.Build.SummaryMarkdown = "a summary"
+				_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+				So(err, ShouldErrLike, `build: summary_markdown cannot be specified`)
+			})
+
+			Convey("status_details", func() {
+				req.Build.StatusDetails = &pb.StatusDetails{}
+				_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+				So(err, ShouldErrLike, `build: status_details cannot be specified`)
+			})
+
+			Convey("steps", func() {
+				req.Build.Steps = []*pb.Step{
+					{
+						Name: "step1",
+					},
+				}
+				_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+				So(err, ShouldErrLike, `build: steps cannot be specified`)
+			})
+
+			Convey("output", func() {
+				req.Build.Output = &pb.Build_Output{}
+				_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+				So(err, ShouldErrLike, `build: output cannot be specified`)
+			})
+
+			Convey("Exe", func() {
+				Convey("cipd_package", func() {
+					req.Build.Exe = &pb.Executable{
+						CipdPackage: "Invalid",
+					}
+					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+					So(err, ShouldErrLike, `build: exe: cipd_package`)
+				})
+				Convey("cipd_version", func() {
+					req.Build.Exe = &pb.Executable{
+						CipdPackage: "valid/package/name",
+						CipdVersion: "+100",
+					}
+					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+					So(err, ShouldErrLike, `build: exe: cipd_version`)
+				})
+			})
+
+			Convey("Input", func() {
+				Convey("unspecified", func() {
+					req.Build.Input = nil
+					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+					So(err, ShouldErrLike, `build: input: unspecified`)
+				})
+				Convey("gerrit_changes", func() {
+					req.Build.Input.GerritChanges = []*pb.GerritChange{
+						{
+							Host: "host",
+						},
+					}
+					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+					So(err, ShouldErrLike, `build: input: gerrit_changes`)
+				})
+				Convey("gitiles_commit", func() {
+					req.Build.Input.GitilesCommit = &pb.GitilesCommit{
+						Host: "host",
+					}
+					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+					So(err, ShouldErrLike, `build: input: gitiles_commit`)
+				})
+				Convey("properties", func() {
+					req.Build.Input.Properties = &structpb.Struct{
+						Fields: map[string]*structpb.Value{
+							"$recipe_engine/buildbucket": {
+								Kind: &structpb.Value_StringValue{
+									StringValue: "value",
+								},
+							},
+						},
+					}
+					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+					So(err, ShouldErrLike, `build: input: properties`)
+				})
+				Convey("experiments", func() {
+					req.Build.Input.Experiments = []string{"luci.not.wellknown"}
+					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+					So(err, ShouldErrLike, `build: input: experiment "luci.not.wellknown"`)
+				})
+			})
+
+			Convey("Tags", func() {
+				req.Build.Tags = []*pb.StringPair{
+					{
+						Key:   "build_address",
+						Value: "value2",
+					},
+				}
+				_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+				So(err, ShouldErrLike, `build: tags`)
+			})
+
+			Convey("Infra", func() {
+				Convey("unspecified", func() {
+					req.Build.Infra = nil
+					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+					So(err, ShouldErrLike, `build: infra: unspecified`)
+				})
+
+				Convey("buildbucket", func() {
+					Convey("unspecified", func() {
+						req.Build.Infra.Buildbucket = nil
+						_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+						So(err, ShouldErrLike, `build: infra: buildbucket: unspecified`)
+					})
+					Convey("agent", func() {
+						Convey("unspecified", func() {
+							req.Build.Infra.Buildbucket.Agent = nil
+							_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+							So(err, ShouldErrLike, `build: infra: buildbucket: agent: unspecified`)
+						})
+						Convey("output", func() {
+							req.Build.Infra.Buildbucket.Agent.Output = &pb.BuildInfra_Buildbucket_Agent_Output{}
+							_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+							So(err, ShouldErrLike, `build: infra: buildbucket: agent: output: should not be specified`)
+						})
+						Convey("input", func() {
+							Convey("unspecified", func() {
+								req.Build.Infra.Buildbucket.Agent.Input = nil
+								_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+								So(err, ShouldErrLike, `build: infra: buildbucket: agent: input: unspecified`)
+							})
+							Convey("package", func() {
+								req.Build.Infra.Buildbucket.Agent.Input = &pb.BuildInfra_Buildbucket_Agent_Input{
+									Data: map[string]*pb.InputDataRef{
+										"path_a": {
+											DataType: &pb.InputDataRef_Cipd{
+												Cipd: &pb.InputDataRef_CIPD{
+													Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "", Version: "latest"}},
+												},
+											},
+										},
+									},
+								}
+								_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+								So(err, ShouldErrLike, `build: infra: buildbucket: agent: input: [path_a]: [0]: cipd.package`)
+							})
+							Convey("version", func() {
+								req.Build.Infra.Buildbucket.Agent.Input = &pb.BuildInfra_Buildbucket_Agent_Input{
+									Data: map[string]*pb.InputDataRef{
+										"path_a": {
+											DataType: &pb.InputDataRef_Cipd{
+												Cipd: &pb.InputDataRef_CIPD{
+													Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "a/package", Version: ""}},
+												},
+											},
+										},
+									},
+								}
+								_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+								So(err, ShouldErrLike, `build: infra: buildbucket: agent: input: [path_a]: [0]: cipd.version`)
+							})
+						})
+						Convey("source", func() {
+							Convey("unspecified", func() {
+								req.Build.Infra.Buildbucket.Agent.Source = nil
+								_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+								So(err, ShouldErrLike, `build: infra: buildbucket: agent: source: unspecified`)
+							})
+							Convey("package", func() {
+								req.Build.Infra.Buildbucket.Agent.Source.GetCipd().Package = "cipd/package"
+								_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+								So(err, ShouldErrLike, `build: infra: buildbucket: agent: source: cipd.package`)
+							})
+							Convey("version", func() {
+								req.Build.Infra.Buildbucket.Agent.Source.GetCipd().Version = "+100"
+								_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+								So(err, ShouldErrLike, `build: infra: buildbucket: agent: source: cipd.version`)
+							})
+						})
+						Convey("purposes", func() {
+							req.Build.Infra.Buildbucket.Agent.Input = &pb.BuildInfra_Buildbucket_Agent_Input{
+								Data: map[string]*pb.InputDataRef{
+									"path_a": {
+										DataType: &pb.InputDataRef_Cipd{
+											Cipd: &pb.InputDataRef_CIPD{
+												Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "pkg_a", Version: "latest"}},
+											},
+										},
+										OnPath: []string{"path_a/bin", "path_a"},
+									},
+								},
+							}
+							req.Build.Infra.Buildbucket.Agent.Purposes = map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+								"path_b": pb.BuildInfra_Buildbucket_Agent_PURPOSE_BBAGENT_UTILITY,
+							}
+							_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+							So(err, ShouldErrLike, `build: infra: buildbucket: agent: purposes`)
+						})
+					})
+					Convey("known_public_gerrit_hosts", func() {
+						req.Build.Infra.Buildbucket.KnownPublicGerritHosts = []string{
+							"",
+						}
+						_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+						So(err, ShouldErrLike, `build: infra: buildbucket: known_public_gerrit_hosts`)
+					})
+				})
+
+				Convey("swarming", func() {
+					Convey("unspecified", func() {
+						req.Build.Infra.Swarming = nil
+						_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+						So(err, ShouldErrLike, `build: infra: swarming: unspecified`)
+					})
+					Convey("hostname", func() {
+						req.Build.Infra.Swarming.Hostname = ""
+						_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+						So(err, ShouldErrLike, `build: infra: swarming: hostname: unspecified`)
+					})
+					Convey("priority", func() {
+						req.Build.Infra.Swarming.Priority = 500
+						_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+						So(err, ShouldErrLike, `build: infra: swarming: priority must be in [0, 255]`)
+					})
+					Convey("task_dimensions", func() {
+						Convey("key", func() {
+							req.Build.Infra.Swarming.TaskDimensions = []*pb.RequestedDimension{
+								{
+									Key: "",
+								},
+							}
+							_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+							So(err, ShouldErrLike, `build: infra: swarming: task_dimensions: [0]: key must be specified`)
+						})
+						Convey("value", func() {
+							req.Build.Infra.Swarming.TaskDimensions = []*pb.RequestedDimension{
+								{
+									Key:   "key",
+									Value: "",
+								},
+							}
+							_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+							So(err, ShouldErrLike, `build: infra: swarming: task_dimensions: [0]: value must be specified`)
+						})
+						Convey("expiration", func() {
+							req.Build.Infra.Swarming.TaskDimensions = []*pb.RequestedDimension{
+								{
+									Key:   "key",
+									Value: "value",
+									Expiration: &durationpb.Duration{
+										Seconds: 200,
+									},
+								},
+							}
+							_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+							So(err, ShouldErrLike, `build: infra: swarming: task_dimensions: [0]: expiration:`)
+						})
+					})
+				})
+
+				Convey("logdog", func() {
+					Convey("unspecified", func() {
+						req.Build.Infra.Logdog = nil
+						_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+						So(err, ShouldErrLike, `build: infra: logdog: unspecified`)
+					})
+					Convey("hostname", func() {
+						req.Build.Infra.Logdog.Hostname = ""
+						_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+						So(err, ShouldErrLike, `build: infra: logdog: hostname: unspecified`)
+					})
+				})
+
+				Convey("resultdb", func() {
+					Convey("hostname", func() {
+						req.Build.Infra.Resultdb.Hostname = ""
+						_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+						So(err, ShouldErrLike, `build: infra: resultdb: hostname: unspecified`)
+					})
+				})
+
+				Convey("backend", func() {
+					Convey("should not specified", func() {
+						req.Build.Infra.Backend = &pb.BuildInfra_Backend{}
+						_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+						So(err, ShouldErrLike, `build: infra: backend: should not be specified`)
+					})
+				})
+			})
+
+			Convey("unspecified", func() {
+				req.Build = nil
+				_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+				So(err, ShouldErrLike, `build: unspecified`)
+			})
+
+			Convey("output_only fields are cleared", func() {
+				req.Build.Id = 87654321
+				_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+				So(err, ShouldBeNil)
+				So(req.Build.Id, ShouldEqual, 0)
+			})
 		})
 
 		Convey("CreateBuild specified output_only fields are cleared", func() {
