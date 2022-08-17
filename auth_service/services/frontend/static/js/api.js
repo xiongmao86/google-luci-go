@@ -152,6 +152,10 @@ var api = (function() {
     return call('auth.service.Groups', 'DeleteGroup', {'name': name, 'etag': etag});
   };
 
+  exports.groupCreate = function(authGroup) {
+    return call('auth.service.Groups', 'CreateGroup', {'authGroup': authGroup});
+  }
+
   // Get all allowlists.
   exports.ipAllowlists = function() {
     return call('auth.service.Allowlists', 'ListAllowlists');
