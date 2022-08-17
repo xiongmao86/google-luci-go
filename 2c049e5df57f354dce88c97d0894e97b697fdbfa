@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69cc8e3_7724facf",
+        "filename": "milo/backend/list_builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-17T00:28:33Z",
+      "side": 1,
+      "message": "Should we log the currentIdentity and the project too?",
+      "range": {
+        "startLine": 93,
+        "startChar": 56,
+        "endLine": 93,
+        "endChar": 58
+      },
+      "revId": "2c049e5df57f354dce88c97d0894e97b697fdbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad2b306_285f1f63",
+        "filename": "milo/backend/list_builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-17T00:28:33Z",
+      "side": 1,
+      "message": "Is it worth it to abstract this into helper function, as this looks repeated?",
+      "revId": "2c049e5df57f354dce88c97d0894e97b697fdbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
