@@ -86,6 +86,35 @@ func TestState(t *testing.T) {
 				So(st.Infra(), ShouldBeNil)
 			})
 		})
+
+		Convey(`BuildID`, func() {
+			st, _, err := Start(ctx, &bbpb.Build{Id: 12345})
+			So(err, ShouldBeNil)
+			defer func() {
+				if st != nil {
+					st.End(nil)
+				}
+			}()
+			So(st.BuildID(), ShouldEqual, 12345)
+		})
+
+		Convey(`Build`, func() {
+			build := &bbpb.Build{
+				Id:        12345,
+				Status:    bbpb.Status_STARTED,
+				StartTime: timestamppb.New(testclock.TestRecentTimeUTC),
+				Output:    &bbpb.Build_Output{},
+				Input:     &bbpb.Build_Input{},
+			}
+			st, _, err := Start(ctx, build)
+			So(err, ShouldBeNil)
+			defer func() {
+				if st != nil {
+					st.End(nil)
+				}
+			}()
+			So(st.Build(), ShouldResembleProto, build)
+		})
 	})
 }
 

@@ -97,11 +97,11 @@ var _ Loggable = (*State)(nil)
 //
 // End must be invoked like:
 //
-//    var err error
-//    state, ctx := build.Start(ctx, initialBuild, ...)
-//    defer func() { state.End(err) }()
+//	var err error
+//	state, ctx := build.Start(ctx, initialBuild, ...)
+//	defer func() { state.End(err) }()
 //
-//    err = opThatErrsOrPanics(ctx)
+//	err = opThatErrsOrPanics(ctx)
 //
 // NOTE: A panic will still crash the program as usual. This does NOT
 // `recover()` the panic. Please use conventional Go error handling and control
@@ -138,8 +138,8 @@ func (s *State) End(err error) {
 // `name` is the user-provided name for the log.
 //
 // `openStream` is a callback which takes
-//   * `dedupedName` - the deduplicated version of `name`
-//   * `relLdName` - The logdog stream name, relative to this process'
+//   - `dedupedName` - the deduplicated version of `name`
+//   - `relLdName` - The logdog stream name, relative to this process'
 //     LOGDOG_NAMESPACE, suitable for use with s.state.logsink.
 func (s *State) addLog(name string, openStream func(dedupedName string, relLdName ldTypes.StreamName) io.Closer) {
 	relLdName := ""
@@ -197,6 +197,20 @@ func (s *State) LogDatagram(name string, opts ...streamclient.Option) streamclie
 	}
 
 	return ret
+}
+
+// Build returns a clone of the Build message.
+func (s *State) Build() *bbpb.Build {
+	s.buildPbMu.RLock()
+	defer s.buildPbMu.RUnlock()
+	return proto.Clone(s.buildPb).(*bbpb.Build)
+}
+
+// BuildID returns the Build's ID.
+func (s *State) BuildID() int64 {
+	s.buildPbMu.RLock()
+	defer s.buildPbMu.RUnlock()
+	return s.buildPb.Id
 }
 
 // Infra returns a clone of the Build.Infra submessage.
