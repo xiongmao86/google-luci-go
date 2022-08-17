@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88358845_fe5c5886",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-17T16:00:25Z",
+      "side": 1,
+      "message": "Correct, done.",
+      "parentUuid": "96180220_0151aac0",
+      "revId": "accff466f26024e01ccf9b4f8c8a3941240d4b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "690565b0_5767aaf8",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-16T22:51:55Z",
       "side": 1,
       "message": "nit: \"Clears any content that was previously in the frame.\"",
+      "revId": "accff466f26024e01ccf9b4f8c8a3941240d4b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe4a9e4_435ccc78",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-17T16:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "690565b0_5767aaf8",
       "revId": "accff466f26024e01ccf9b4f8c8a3941240d4b19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eac1035_5642cfb3",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-17T16:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aaf97f0_4e25017a",
+      "revId": "accff466f26024e01ccf9b4f8c8a3941240d4b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38523c02_15a66976",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-08-16T22:51:55Z",
       "side": 1,
       "message": "nit: i\u0027d rename this variable to `contentFrame`",
+      "revId": "accff466f26024e01ccf9b4f8c8a3941240d4b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c6ab75_2df1f061",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-17T16:00:25Z",
+      "side": 1,
+      "message": "Done. Ty, that\u0027s a better name.",
+      "parentUuid": "38523c02_15a66976",
       "revId": "accff466f26024e01ccf9b4f8c8a3941240d4b19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb143dd2_b8d520cb",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-17T16:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "306bea69_04cd75d5",
+      "revId": "accff466f26024e01ccf9b4f8c8a3941240d4b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83e919f7_501e4cee",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-08-16T22:51:55Z",
       "side": 1,
       "message": "missing a closing `\u003c/form\u003e` tag here",
+      "revId": "accff466f26024e01ccf9b4f8c8a3941240d4b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a568af6_200a18a0",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-17T16:00:25Z",
+      "side": 1,
+      "message": "Done. HTML...🙃",
+      "parentUuid": "83e919f7_501e4cee",
       "revId": "accff466f26024e01ccf9b4f8c8a3941240d4b19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
