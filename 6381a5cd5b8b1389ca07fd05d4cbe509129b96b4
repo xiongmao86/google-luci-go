@@ -39,6 +39,30 @@
       },
       "revId": "6381a5cd5b8b1389ca07fd05d4cbe509129b96b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3957f3_5e26690b",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-17T17:55:02Z",
+      "side": 1,
+      "message": "ah, that must mean chromeos must have some experimental builders that it\u0027s not necessary to apply the location_regexp to.",
+      "parentUuid": "caf2e7c0_b8d8e5ed",
+      "range": {
+        "startLine": 644,
+        "startChar": 3,
+        "endLine": 647,
+        "endChar": 4
+      },
+      "revId": "6381a5cd5b8b1389ca07fd05d4cbe509129b96b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
