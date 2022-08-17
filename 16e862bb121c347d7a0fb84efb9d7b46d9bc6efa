@@ -16,6 +16,24 @@
       "message": "nit: I would mentioned in the doc that `if multiple triggers of the same type get purged (although not possible today), only one will be kept.`",
       "revId": "16e862bb121c347d7a0fb84efb9d7b46d9bc6efa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d532fb_42b44b3d",
+        "filename": "cv/internal/prjmanager/prjpb/storage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-17T21:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c954527d_52b7ddae",
+      "revId": "16e862bb121c347d7a0fb84efb9d7b46d9bc6efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
