@@ -65,6 +65,44 @@ const setValidity = (formObj, isValid, errorMsg) => {
   }
 }
 
+const validators = {
+  'groupName': [
+    (value) => { return groupsRe.test(value); },
+    'Invalid group name.'
+  ],
+  'groupNameOrEmpty': [
+    (value) => { return !value || groupsRe.test(value); },
+    'Invalid group name.'
+  ],
+  'membersAndGlobsList': [
+    (value) => {
+      let testVal = true;
+      splitItemList(value).forEach((item) => {
+        if (!membersRe.test('user:' + item)) {
+          testVal = false;
+        }
+      });
+      return testVal;
+    },
+  ],
+  'groupList': [
+    (value) => {
+      let testVal = true
+      splitItemList(value).forEach((item) => {
+        if (!groupsRe.test(item)) {
+          testVal = false;
+        }
+      });
+      return testVal;
+    },
+    'Invalid group name.'
+  ],
+  'required': [
+    (value) => { return !!value },
+    'Field is required.',
+  ],
+};
+
 ////////////////////////////////////////////////////////////////////////////////
 // GroupChooser is a scrollable list containing the auth service groups.
 class GroupChooser {
@@ -175,7 +213,7 @@ class ContentFrame {
     this.loading = null;
 
     if (this.content) {
-      this.element.appendChild(this.content.element);
+      this.element.appendChild(this.content.formElement);
       // TODO(cjacomet): Trigger content shown handler.
     }
   }
@@ -214,96 +252,10 @@ class GroupForm {
     // Name of the group this form operates on.
     this.groupName = groupName;
 
-    this.form = this.element.querySelector('#group-form');
-
     // Is the form valid to submit?
     this.valid = false;
 
-    this.validators = {
-      'groupName': [
-        (value) => { return groupsRe.test(value); },
-        'Invalid group name.'
-      ],
-      'groupNameOrEmpty': [
-        (value) => { return !value || groupsRe.test(value); },
-        'Invalid group name.'
-      ],
-      'membersAndGlobsList': [
-        (value) => {
-          let testVal = true;
-          splitItemList(value).forEach((item) => {
-            if (!membersRe.test('user:' + item)) {
-              testVal = false;
-            }
-          });
-          return testVal;
-        },
-      ],
-      'groupList': [
-        (value) => {
-          let testVal = true
-          splitItemList(value).forEach((item) => {
-            if (!groupsRe.test(item)) {
-              testVal = false;
-            }
-          });
-          return testVal;
-        },
-        'Invalid group name.'
-      ],
-      'required': [
-        (value) => { return !!value },
-        'Field is required.',
-      ],
-    };
-
-    this.fields = (() => {
-      let formMap = {};
-      Array.from(this.form.getElementsByClassName('form-control')).map((input) => {
-        formMap[input.id] = {
-          element: this.form.querySelector('#' + input.id),
-          value: input.value,
-          validatorCallbacks: Array.from(input.classList).filter((name) => { return name in this.validators; }),
-          errorMsg: "",
-          errorElement: input.nextElementSibling,
-        }
-
-        let currObj = formMap[input.id];
-
-        currObj.element.addEventListener('input', (event) => {
-          currObj.value = currObj.element.value;
-          currObj.validity = true;
-          currObj.validatorCallbacks.forEach((validator) => {
-            if (!currObj.validity) {
-              return;
-            }
-            setValidity(currObj, this.validators[validator][0](currObj.value), this.validators[validator][1]);
-          })
-        });
-      });
-      return formMap;
-    })();
-
-    this.form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      this.groupNameBox = this.form.querySelector('#group-name-box');
-      this.valid = true;
-      for (const [_, formField] of Object.entries(this.fields)) {
-        formField.validity = true;
-        formField.validatorCallbacks.forEach((validator) => {
-          if (!formField.validity) {
-            this.valid = false;
-            return;
-          }
-          setValidity(formField, this.validators[validator][0](formField.value), this.validators[validator][1]);
-        });
-      }
-      // If valid -> submit w/ json
-      if (this.valid) {
-        console.log('form is valid... submitting');
-        // TODO(cjacomet): Setup request and make GroupCreate API call.  
-      }
-    })
+    this.fieldsMap = {};
   }
 
   // returns a resolved promise, the subclass should override this when
@@ -328,6 +280,10 @@ class EditGroupForm extends GroupForm {
   constructor(groupName) {
     // Call parent constructor.
     super('#edit-group-form-template', groupName);
+
+    this.formElement = this.element.querySelector('#edit-group-form');
+
+    this.deleteBtn = this.formElement.querySelector('#delete-btn');
   }
 
   // Get group response and build the form.
@@ -358,12 +314,12 @@ class EditGroupForm extends GroupForm {
   // Populates the form with the text lists of the group.
   populateForm(group) {
     // Grab form fields.
-    const heading = this.element.querySelector('#group-heading');
-    const description = this.element.querySelector('#description-box');
-    const owners = this.element.querySelector('#owners-box');
-    const membersAndGlobs = this.element.querySelector('#membersAndGlobs');
-    const nested = this.element.querySelector('#nested');
-    const deleteBtn = this.element.querySelector('#delete-btn');
+    const heading = this.formElement.querySelector('#group-heading');
+    const description = this.formElement.querySelector('#description-box');
+    const owners = this.formElement.querySelector('#owners-box');
+    const membersAndGlobs = this.formElement.querySelector('#membersAndGlobs');
+    const nested = this.formElement.querySelector('#nested');
+    // const deleteBtn = this.formElement .querySelector('#delete-btn');
 
     // Modify contents.
     heading.textContent = group.name;
@@ -371,25 +327,6 @@ class EditGroupForm extends GroupForm {
     owners.textContent = group.owners;
     membersAndGlobs.textContent = group.membersAndGlobs
     nested.textContent = group.nested;
-
-
-    deleteBtn.addEventListener('click', () => {
-      let result = confirm(`Are you sure you want to delete ${group.name}?`)
-      if (result) {
-        console.log(`attempting to delete ${group.name}...`);
-        api.groupDelete(group.name, group.etag)
-          .then(() => {
-            console.log(`deleted ${group.name} successfully!`);
-            // TODO(cjacomet): Optimize this to just reload content of scroller and not entire window.
-            location.reload();
-          })
-          .catch((error) => {
-            console.log(`failed trying to delete ${group.name}: ${error}`);
-            // TODO(cjacomet): Replace alert with error modal to display error to users through UI.
-            alert(`failed trying to delete ${group.name}: ${error}`);
-          });
-      }
-    })
   }
 }
 
@@ -399,7 +336,7 @@ class NewGroupForm extends GroupForm {
   constructor() {
     super('#new-group-form-template', '');
     // Form element.
-    this.form = this.element.querySelector('#group-form');
+    this.formElement = this.element.querySelector('#new-group-form');
 
     this.groupNameBox = null;
   }
@@ -409,17 +346,12 @@ window.onload = () => {
   // Setup global UI elements.
   const groupChooser = new GroupChooser('#group-chooser');
   const contentFrame = new ContentFrame('#group-content');
+  const newGroupForm = new NewGroupForm();
+  const editGroupForm = new EditGroupForm('');
 
-  const startNewGroupFlow = () => {
-    let form = new NewGroupForm();
-    contentFrame.loadContent(form);
-  };
+  // Attach event Listeners
 
-  const startEditGroupFlow = (groupName) => {
-    let form = new EditGroupForm(groupName);
-    contentFrame.loadContent(form);
-  };
-
+  // GroupChooser Event Listeners
   groupChooser.element.addEventListener('selectionChanged', (event) => {
     if (event.detail.group === null) {
       console.log('new group flow');
@@ -432,6 +364,87 @@ window.onload = () => {
     startNewGroupFlow();
     groupChooser.setSelection(null);
   })
+
+  editGroupForm.deleteBtn.addEventListener('click', () => {
+    let result = confirm(`Are you sure you want to delete ${group.name}?`)
+    if (result) {
+      console.log(`attempting to delete ${group.name}...`);
+      api.groupDelete(group.name, group.etag)
+        .then(() => {
+          console.log(`deleted ${group.name} successfully!`);
+          // TODO(cjacomet): Optimize this to just reload content of scroller and not entire window.
+          location.reload();
+        })
+        .catch((error) => {
+          console.log(`failed trying to delete ${group.name}: ${error}`);
+          // TODO(cjacomet): Replace alert with error modal to display error to users through UI.
+          alert(`failed trying to delete ${group.name}: ${error}`);
+        });
+    }
+  })
+
+  let forms = [newGroupForm, editGroupForm];
+  // Form event listeners
+  // Both Have Submit
+  [newGroupForm, editGroupForm].forEach((form) => {
+    form.formElement.addEventListener('submit', (event) => {
+      event.preventDefault();
+      form.valid = true;
+
+      // Check validity of all fields before submitting.
+      for (const [_, formField] of Object.entries(form.fieldsMap)) {
+        formField.validity = true;
+        formField.validatorCallbacks.forEach((validator) => {
+          if (!formField.validity) {
+            form.valid = false;
+            return;
+          }
+          setValidity(formField, validators[validator][0](formField.value), validators[validator][1]);
+        });
+      }
+      
+      // If valid -> submit w/ json
+      if (form.valid) {
+        console.log('form is valid... submitting');
+        // TODO(cjacomet): Setup request and make GroupCreate API call.  
+      }
+    });
+
+    let fields = Array.from(form.formElement.getElementsByClassName('form-control'));
+    
+    fields.map((input) => {
+      form.fieldsMap[input.id] = {
+        element: form.formElement.querySelector('#' + input.id),
+        value: input.value,
+        validatorCallbacks: Array.from(input.classList).filter((name) => { return name in validators; }),
+        errorMsg: "",
+        errorElement: input.nextElementSibling,
+      }
+
+      let currObj = form.fieldsMap[input.id];
+
+      currObj.element.addEventListener('input', (event) => {
+        currObj.value = currObj.element.value;
+        currObj.validity = true;
+        currObj.validatorCallbacks.forEach((validator) => {
+          if (!currObj.validity) {
+            return;
+          }
+          setValidity(currObj, validators[validator][0](currObj.value), validators[validator][1]);
+        })
+      });
+    });
+  });
+
+  // Form Flows
+  const startNewGroupFlow = () => {
+    contentFrame.loadContent(newGroupForm);
+  };
+
+  const startEditGroupFlow = (groupName) => {
+    editGroupForm.groupName = groupName;
+    contentFrame.loadContent(editGroupForm);
+  };
 
   const jumpToCurrentGroup = (selectDefault) => {
     if (selectDefault) {
