@@ -16,6 +16,46 @@
       "message": "PTAL.\n\nWe hope to log the failed requests with invalid wire-format data to debug.",
       "revId": "b781c482c7b44158f7aaebe7f471aa4440760c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89583e4d_82323de3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-18T21:04:49Z",
+      "side": 1,
+      "message": "To clarify that this code will only be deployed to dev and will be reverted, right?",
+      "revId": "b781c482c7b44158f7aaebe7f471aa4440760c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1cb0bcf_62c4d8eb",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-18T21:04:49Z",
+      "side": 1,
+      "message": "suggest to also check if the err string contains `could not decode body`. Otherwise, other types of InvalidArgument requests will also be logged.",
+      "range": {
+        "startLine": 357,
+        "startChar": 38,
+        "endLine": 357,
+        "endChar": 39
+      },
+      "revId": "b781c482c7b44158f7aaebe7f471aa4440760c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
