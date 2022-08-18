@@ -1,0 +1,112 @@
+-- Copyright 2022 The LUCI Authors
+--
+-- Licensed under the Apache License, Version 2.0 (the "License");
+-- you may not use this file except in compliance with the License.
+-- You may obtain a copy of the License at
+--
+--      http://www.apache.org/licenses/LICENSE-2.0
+--
+-- Unless required by applicable law or agreed to in writing, software
+-- distributed under the License is distributed on an "AS IS" BASIS,
+-- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-- See the License for the specific language governing permissions and
+-- limitations under the License.
+
+-- Updates multiple quota accounts in one go.
+--
+-- See quota.go:Adjust for the input spec for this script.
+
+-- lua magicks. Apparently this helps with lookup times.
+-- Or something.
+local next = next
+local tonumber = tonumber
+local KEYS = KEYS
+local unpack = table.unpack or unpack
+
+-- First check to see if the request has already been processed.
+local requestIDKey = KEYS[#KEYS]
+if redis.call("EXISTS", requestIDKey) == 1 then
+  return redis.status_reply("request already processed")
+end
+
+-- Ok, the requestIDKey still exists, so we're 'it'.
+--
+-- Start by unpacking all our args.
+local scriptArg = cmsgpack.unpack(ARGV[1])
+local requestIDExpiration = scriptArg[1]
+local policyNames = scriptArg[2]
+local ops = scriptArg[3]
+
+-- Get the current time; We treat the script execution as atomic, so all
+-- accounts will be updated at exactly the same timestamp.
+local nowSecs = tonumber(redis.call('TIME')[1])
+
+-- NOTE: This trick only works while version is <128.
+-- After that it will be encoded as multiple bytes... However we're at 0 right
+-- now, so someone else can figure this out later :)
+local function readVersionedMsgpack(kind, packed, allowed)
+  local version, data = cmsgpack.unpack(string.strsub(packed, 1, 2)), cmsgpack.unpack(string.strsub(packed, 2)),
+  for _, val in ipairs(allowed) do
+    if val == version then
+      return version, data
+    end
+  end
+  error(string.format("unsupported %s version: %d", kind, version))
+end
+
+local function writeVersionedMsgpack(version, data)
+  return cmsgpack.pack(version) .. cmsgpack.pack(data)
+end
+
+-- The go generate in this directory runs ./compile_tmpl/main.go which scans for
+-- "--INCLUDE" directives and renders them in-line in this template.
+
+--INCLUDE:policy.lua.fragment
+
+--INCLUDE:account.lua.fragment
+
+--INCLUDE:update-op.lua.fragment
+
+--INCLUDE:set-op.lua.fragment
+
+--INCLUDE:reset-op.lua.fragment
+
+-- errors is a map of input-account-index (0-based) -> error message
+local errors = {}
+
+local parseTable = {
+  0: UpdateOp,
+  1: ResetOp,
+  2: SetOp,
+}
+-- Iterate through all accounts+ops and calculate toSet and errors.
+for opIdx,op in ipairs(ops) do
+  local op = ops[opIdx]
+  local fn = parseTable[op[1]]
+  if not fn then
+    return redis.error_reply(string.format("ERROR: Bad operation type: %d", ops[opIdx]))
+  end
+  local err = fn(unpack(op[2]))
+  if err then
+    errors[opIdx] = err
+  end
+end
+
+-- if we had errors, then return them.
+if next(errors) != nil then
+  return redis.error_reply(cmsgpack.pack(errors))
+end
+
+-- Otherwise, write all the accounts. Note that duplicated accounts will only be
+-- written once, and they already internally have the correct accumulation of
+-- all operations.
+for _, account in ipairs(Account.CACHE) do
+  account:write()
+end
+
+-- finally, set the requestID; No value is needed.
+redis.call("SETEX", requestIDKey, requestIDExpiration, "")
+
+return redis.status_reply("OK")
+
+-- vim: ft=lua

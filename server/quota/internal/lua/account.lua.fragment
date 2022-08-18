@@ -1,0 +1,124 @@
+-- Copyright 2022 The LUCI Authors
+--
+-- Licensed under the Apache License, Version 2.0 (the "License");
+-- you may not use this file except in compliance with the License.
+-- You may obtain a copy of the License at
+--
+--      http://www.apache.org/licenses/LICENSE-2.0
+--
+-- Unless required by applicable law or agreed to in writing, software
+-- distributed under the License is distributed on an "AS IS" BASIS,
+-- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-- See the License for the specific language governing permissions and
+-- limitations under the License.
+
+local Account = {
+  -- Account keyidx -> {
+  --   key: (redis key),
+  --   value: (num),
+  --   last_updated: (num),
+  --   last_refill: (num|nil),
+  --   policy_key: (redis key),
+  --   policy_name: (redis key),
+  -- }
+  CACHE = {},
+
+  -- Currently supported version number.
+  CUR_VERSION = 0,
+}
+
+function Account:get(KEYSIdx)
+  local o = Account.CACHE[KEYSIdx]
+  if not o then
+    local o = {key = KEYS[KEYSIdx]}
+    setmetatable(o, self)
+    self.__index = self
+    Account.CACHE[KEYSIdx] = o
+
+    local packed = redis.call("GET", self.key)
+    if packed then
+      local _, data = readVersionedMsgpack("account", packed, {Account.CUR_VERSION})
+
+      -- Currently the stored policy is only used for admin/debugging;
+      -- we'll call setPolicy later when we apply an op to this Account.
+      --
+      -- However, persist the policy keys in case the only op we apply is
+      -- "SetOp" so that we can retain it when we save.
+      o.value, o.last_updated, o.last_refill, o.policy_key, o.policy_name = data
+    end
+  end
+  return o
+end
+
+function Account:setValue(value)
+  self.value = value
+  self.last_updated = nowSecs
+  self.needWrite = true
+end
+
+function Account:setPolicy(policy)
+  -- sets policy on this Account, updating its policy entry and replenishing
+  -- it.
+  if not policy then
+    return
+  end
+
+  self.policy_key = policy.key
+  self.policy_name = policy.name
+
+  local refill = policy.refill
+  local curVal = self.value
+
+  if curVal == nil then
+    -- this account didn't exist before; set the initial value and write this
+    -- account out so that it can begin the replenishment process.
+    self:setValue(policy.default)
+    self.last_refill = nowSecs
+    return self:write()
+  elseif refill then
+    -- the account exists and has a refill policy.
+    if policy.refill_special != nil then
+      -- special case, zero or infinity. clear the last_refill time and write
+      -- the special value.
+      self.last_refill = nil
+      self:setValue(policy.refill_special)
+      return self:write()
+    else
+      -- finite refill rate, calculate how many intervals have passed since the
+      -- last update, and multiply this out with the refill units.
+      local refill_intervals = math.floor((nowSecs - self.last_refill)/refill.every_secs)
+      if refill_intervals > 0 then
+        self.last_refill = self.last_refill + (refill_intervals * refill.every_secs)
+        local delta = refill.units * refill_intervals
+        if delta > 0 and curVal < policy.limit then
+          self:setValue(math.min(curVal+delta, policy.limit))
+        elseif delta < 0 and curVal > 0 then
+          self:setValue(math.max(curVal+delta, 0))
+        end
+      end
+    end
+  end
+end
+
+function Account:write()
+  -- Writes the account if setValue was called since the last write.
+  if not self.needWrite then
+    return
+  end
+  self.needWrite = false
+  return redis.call(
+    "SET", self.key,
+    writeVersionedMsgpack(
+      Account.CUR_VERSION,
+      cmsgpack.pack({
+        self.value
+        self.last_updated,
+        self.last_refill,
+        self.policy_key,
+        self.policy_name,
+      })
+    )
+  )
+end
+
+-- vim: ft=lua

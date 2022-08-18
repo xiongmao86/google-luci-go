@@ -1,0 +1,70 @@
+-- Copyright 2022 The LUCI Authors
+--
+-- Licensed under the Apache License, Version 2.0 (the "License");
+-- you may not use this file except in compliance with the License.
+-- You may obtain a copy of the License at
+--
+--      http://www.apache.org/licenses/LICENSE-2.0
+--
+-- Unless required by applicable law or agreed to in writing, software
+-- distributed under the License is distributed on an "AS IS" BASIS,
+-- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-- See the License for the specific language governing permissions and
+-- limitations under the License.
+
+local Policy = {
+  -- KEYSIdx => policyName => {
+  --   key: (redis key),
+  --   name: (string),
+  --
+  --   default: (num),
+  --   limit: (num),
+  --   refill: {
+  --     units: (num),
+  --     every_secs: (num),
+  --   },
+  --   refill_special: (nil, 0, or limit) -- depends on refill
+  -- }
+  CACHE = {},
+
+  -- Currently supported version number.
+  CUR_VERSION = 0,
+}
+
+local function Policy.get(KEYSIdx, policyName)
+  -- Looks up the policy for KEYSIdx, policyName, fetching it from redis
+  -- if necessary. This also precomputes the `refill_special` field to help
+  -- UpdateOp later.
+  local policyConfig = Policy.KEY_CACHE[KEYSIdx]
+  if not policyConfig then
+    policyConfig = {}
+    Policy.CACHE[KEYSIdx] = policyConfig
+  end
+
+  local policy = policyConfig[policyName]
+  if not policy then
+    policy = {key: KEYS[KEYSIdx], name: policyName}
+    local _, data = readVersionedMsgpack("policy", redis.call("HGET", policy.key, policyName), {Policy.CUR_VERSION})
+
+    policy.default, policy.limit, policy.refill = unpack(data)
+    if policy.refill then
+      local refill = policy.refill
+      if refill.every_secs == 0 then
+        if refill.units > 0 then
+          policy.refill_special = policy.limit
+        elseif refill.units < 0 then
+          policy.refill_special = 0
+        else
+          -- this is weird; the units and frequency are both zero.
+          -- nomalize this.
+          policy.refill = nil
+        end
+      end
+    end
+    policyConfig[policyName] = policy
+  end
+
+  return policy
+end
+
+-- vim: ft=lua

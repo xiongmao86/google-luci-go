@@ -1,0 +1,95 @@
+// Copyright 2022 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "validate/validate.proto";
+
+import "go.chromium.org/luci/server/quota/quotapb/account.proto";
+import "go.chromium.org/luci/server/quota/quotapb/config.proto";
+import "go.chromium.org/luci/server/quota/quotapb/errors.proto";
+import "go.chromium.org/luci/server/quota/quotapb/ops.proto";
+
+option go_package = "go.chromium.org/luci/server/quota/quotapb";
+
+package go.chromium.org.luci.server.quota;
+
+// A GetAccountsRequest is a request to fetch multiple Account entries.
+message GetAccountsRequest {
+  // The list of specific account names to fetch.
+  //
+  // Realm and/or namespace and/or name may be omitted to do a scan, though this
+  // will be substantially less performant than including all three.
+  repeated AccountID account = 1;
+}
+
+// GetAccountsResponse is the response to GetAccounts()
+//
+// All entries will have their full AccountID populated.
+message GetAccountsResponse {
+  repeated NamedAccount accounts = 1;
+}
+
+// AdjustRequest allows a number of quota operations to be performed atomically.
+message AdjustRequest {
+  // If provided, the service will de-duplicate the request based on this ID.
+  //
+  // Once this AdjustRequest successfully applies once, futher AdjustRequests
+  // within a 2-hour window will immediately return as successful.
+  string request_id = 1;
+
+  repeated UpdateOp update_ops = 2;
+  repeated ResetOp reset_ops = 3;
+  repeated SetOp set_ops = 4;
+}
+
+message AdjustResponse {
+  repeated Status update_op_status = 1;
+  repeated Status reset_op_status = 2;
+  repeated Status set_op_status = 3;
+}
+
+enum PolicyConfigHashVersion {
+  V1 = 0;
+}
+
+message LoadConfigRequest {
+  oneof version_type {
+    option (validate.required) = true;
+
+    // An application specific version identifier for this config.
+    //
+    // An ASI, but must not begin with "$".
+    string version = 1 [
+      (validate.rules).string.pattern = "[^$|~][^|~]*(|[^|~]+)*"
+    ];
+
+    // Use one of the quota library's built-in versioning schemes.
+    PolicyConfigHashVersion hash_version = 2 [
+      (validate.rules).enum.defined_only = true
+    ];
+  }
+
+  PolicyConfig policy_config = 3 [
+    (validate.rules).message.required = true
+  ];
+}
+
+message LoadConfigResponse {
+  // Returns the computed hash version (or responds with the input `version` if
+  // using an application-specific version)
+  string version = 1;
+}
+
+// QuotaAdmin exposes admin endpoints for the quota library.
+service QuotaAdmin {
+  // GetAccounts returns the indicated Accounts.
+  rpc GetAccounts(GetAccountsRequest) returns (GetAccountsResponse);
+
+  // Adjust updates the available resources with the provided operations.
+  rpc Adjust(AdjustRequest) returns (AdjustResponse);
+
+  // LoadConfig ingests the given config into the database.
+  rpc LoadConfig(LoadConfigRequest) returns (LoadConfigResponse);
+}
