@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39adeea_ec0ffc5d",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-18T20:04:36Z",
+      "side": 1,
+      "message": "A bit unsure if this is confusing code logic but I realize it may be now that I\u0027m looking over it. \n\nisValid is a callback for validation on a given form field, the result of this is what I rely on for setting the validation classes for this field.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 1
+      },
+      "revId": "080300349e395c9e4a73e411372bb5c79c4881a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
