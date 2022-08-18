@@ -28,6 +28,81 @@ const trimGroupDescription = (desc) => {
   return firstLine;
 }
 
+// Form validation regex.
+const groupsRe = /^([a-z\-]+\/)?[0-9a-z_\-\.@]{1,100}$/;
+const membersRe = /^((user|bot|project|service|anonymous)\:)?[\w\-\+\%\.\@\*\[\]]+$/;
+
+// Splits 'value' on lines boundaries, trims spaces and returns lines
+// as an array of strings.
+const splitItemList = (list) => {
+  let trimmed = list.split('\n').map((item) => {
+    return item.trim();
+  });
+  return trimmed.filter((item) => {
+    return !!item;
+  });
+};
+
+// True if string looks like a glob pattern (and not as group member name).
+const isGlob = (item) => {
+  // Glob patterns contain '*' and '[]' not allowed in member names.
+  return item.search(/[\*\[\]]/) != -1;
+}
+
+// Sets classes for invalid or valid element.
+const setValidity = (formObj, isValid, errorMsg) => {
+  if (isValid) {
+    formObj.element.classList.remove('is-invalid');
+    formObj.element.classList.add('is-valid');
+    formObj.errorElement.textContent = "";
+    formObj.errorElement.className = "error";
+  } else {
+    formObj.element.classList.remove('is-valid');
+    formObj.element.classList.add('is-invalid');
+    formObj.errorElement.textContent = errorMsg;
+    formObj.errorElement.className = "error active text-danger";
+    formObj.validity = false
+  }
+}
+
+const validators = {
+  'groupName': [
+    (value) => { return groupsRe.test(value); },
+    'Invalid group name.'
+  ],
+  'groupNameOrEmpty': [
+    (value) => { return !value || groupsRe.test(value); },
+    'Invalid group name.'
+  ],
+  'membersAndGlobsList': [
+    (value) => {
+      let testVal = true;
+      splitItemList(value).forEach((item) => {
+        if (!membersRe.test('user:' + item)) {
+          testVal = false;
+        }
+      });
+      return testVal;
+    },
+  ],
+  'groupList': [
+    (value) => {
+      let testVal = true
+      splitItemList(value).forEach((item) => {
+        if (!groupsRe.test(item)) {
+          testVal = false;
+        }
+      });
+      return testVal;
+    },
+    'Invalid group name.'
+  ],
+  'required': [
+    (value) => { return !!value },
+    'Field is required.',
+  ],
+};
+
 ////////////////////////////////////////////////////////////////////////////////
 // GroupChooser is a scrollable list containing the auth service groups.
 class GroupChooser {
@@ -110,7 +185,6 @@ class GroupChooser {
       this.setSelection(elements[0].dataset.groupName);
     }
   }
-
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -177,6 +251,50 @@ class GroupForm {
     this.element = document.querySelector(templateName).content.cloneNode(true);
     // Name of the group this form operates on.
     this.groupName = groupName;
+
+    this.form = this.element.querySelector('#group-form');
+
+    // Is the form valid to submit?
+    this.valid = false;
+
+    // map [input-id] -> {}
+    // Maintains a map of each field and the state of that field.
+    this.formFieldsMap = (() => {
+      let formMap = {};
+      
+      // Fields found inside the form.
+      const formFields = Array.from(this.form.getElementsByClassName('form-control'));
+
+      formFields.forEach((field) => {
+        formMap[field.id] = {
+          element: this.form.querySelector('#' + field.id),
+          value: field.value,
+          validatorCallbacks: Array.from(field.classList).filter((name) => { return name in validators; }),
+          errorMsg: "",
+          errorElement: field.nextElementSibling,
+        }
+
+        // Attach event listener to this field.
+        formMap[field.id].element.addEventListener('input', () => {
+          formMap[field.id].value = formMap[field.id].element.value;
+          this.validate(formMap[field.id]);
+        });
+      });
+      return formMap;
+    })();
+
+    this.form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      this.valid = true;
+      for (const [_, formField] of Object.entries(this.formFieldsMap)) {
+        this.validate(formField);
+      }
+      // If valid -> submit w/ json
+      if (this.valid) {
+        console.log('form is valid... submitting');
+        // TODO(cjacomet): Setup request and make GroupCreate API call.  
+      }
+    })
   }
 
   // returns a resolved promise, the subclass should override this when
@@ -187,7 +305,19 @@ class GroupForm {
     });
   }
 
-
+  // Fields to validate?
+  // callbacks per field?
+  // FormField obj
+  validate(formFieldObj) {
+    formFieldObj.validity = true;
+    formFieldObj.validatorCallbacks.forEach((cb) => {
+      if (!formFieldObj.validity) {
+        this.valid = false;
+        return
+      }
+      setValidity(formFieldObj, validators[cb][0](formFieldObj.value), validators[cb][1]);
+    })
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -267,12 +397,16 @@ class EditGroupForm extends GroupForm {
 class NewGroupForm extends GroupForm {
   constructor() {
     super('#new-group-form-template', '');
+    // Form element.
+    this.form = this.element.querySelector('#group-form');
+
+    this.groupNameBox = null;
   }
 }
 
 window.onload = () => {
   // Setup global UI elements.
-  const groupChooser = new GroupChooser('group-chooser');
+  const groupChooser = new GroupChooser('#group-chooser');
   const contentFrame = new ContentFrame('#group-content');
 
   const startNewGroupFlow = () => {
