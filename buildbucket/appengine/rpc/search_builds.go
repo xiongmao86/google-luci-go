@@ -17,11 +17,14 @@ package rpc
 import (
 	"context"
 
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/internal/search"
 	"go.chromium.org/luci/buildbucket/appengine/model"
+	"go.chromium.org/luci/buildbucket/bbperms"
 
 	bb "go.chromium.org/luci/buildbucket"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -145,7 +148,29 @@ func (*Builds) SearchBuilds(ctx context.Context, req *pb.SearchBuildsRequest) (*
 	if err != nil {
 		return nil, err
 	}
-	if err = model.LoadBuildDetails(ctx, mask, rsp.Builds...); err != nil {
+
+	// Once all builds have been loaded, check which buckets the user has BuildsGet permission in.
+	// If the user doesn't have BuildsGet permission in a bucket, builds from that bucket are
+	// post-processed to remove detailed fields.
+	fullAccessBuckets, err := perm.BucketsByPerm(ctx, bbperms.BuildsGet, req.GetPredicate().GetBuilder().GetProject())
+	if err != nil {
+		return nil, err
+	}
+	fullAccessBucketSet := stringset.NewFromSlice(fullAccessBuckets...)
+
+	err = model.LoadBuildDetailsAndPostProcess(ctx, mask, func(b *pb.Build) error {
+		bucket := protoutil.FormatBucketID(b.GetBuilder().GetProject(), b.GetBuilder().GetBucket())
+		if !fullAccessBucketSet.Has(bucket) {
+			if err := model.LimitedBuildMask.Trim(b); err != nil {
+				return errors.Annotate(err, "error trimming fields").Err()
+			}
+		}
+		if err := mask.Trim(b); err != nil {
+			return errors.Annotate(err, "error trimming fields for %q", b).Err()
+		}
+		return nil
+	}, rsp.Builds...)
+	if err != nil {
 		return nil, err
 	}
 	return rsp, nil

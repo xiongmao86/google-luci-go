@@ -356,6 +356,17 @@ func (b *Build) ClearLease() {
 // LoadBuildDetails loads the details of the given builds, trimming them
 // according to the mask.
 func LoadBuildDetails(ctx context.Context, m *BuildMask, builds ...*pb.Build) error {
+	return LoadBuildDetailsAndPostProcess(ctx, m, func(b *pb.Build) error {
+		if err := m.Trim(b); err != nil {
+			return errors.Annotate(err, "error trimming fields for %q", b).Err()
+		}
+		return nil
+	}, builds...)
+}
+
+// LoadBuildDetailsAndPostProcess loads the details of the given builds and applies the
+// provided post-processing function.
+func LoadBuildDetailsAndPostProcess(ctx context.Context, m *BuildMask, f func(b *pb.Build) error, builds ...*pb.Build) error {
 	l := len(builds)
 	inf := make([]*BuildInfra, 0, l)
 	inp := make([]*BuildInputProperties, 0, l)
@@ -409,8 +420,8 @@ func LoadBuildDetails(ctx context.Context, m *BuildMask, builds ...*pb.Build) er
 		if err != nil {
 			return errors.Annotate(err, "error fetching steps for build %q", p).Err()
 		}
-		if err = m.Trim(p); err != nil {
-			return errors.Annotate(err, "error trimming fields for %q", p).Err()
+		if err = f(p); err != nil {
+			return err
 		}
 	}
 	return nil

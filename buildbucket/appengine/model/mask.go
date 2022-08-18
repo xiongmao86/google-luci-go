@@ -47,6 +47,30 @@ var defaultFieldMask = fieldmaskpb.FieldMask{
 	},
 }
 
+// The field mask to use for callers who have the BuildsList permission but not BuildsGet.
+// These callers should only be able to see fields specified in this mask.
+var limitedFieldMask = fieldmaskpb.FieldMask{
+	Paths: []string{
+		"builder",
+		"canary",
+		"create_time",
+		"critical",
+		"end_time",
+		"id",
+		"infra.resultdb",
+		"input.experimental",
+		"input.gerrit_changes",
+		"input.gitiles_commit",
+		"number",
+		"start_time",
+		"status",
+		"status_details",
+		// TODO(crbug/1353534): Add a limited/sanitized version of summary_markdown once we've
+		// made a decision on how best to implement that.
+		"update_time",
+	},
+}
+
 // Used just for their type information.
 var (
 	buildPrototype       = pb.Build{}
@@ -58,6 +82,11 @@ var NoopBuildMask = &BuildMask{m: mask.All(&buildPrototype)}
 
 // DefaultBuildMask is the default mask to use for read requests.
 var DefaultBuildMask = HardcodedBuildMask(defaultFieldMask.Paths...)
+
+// LimitedBuildMask is an extra mask to hide fields from callers who have the BuildsList permission
+// but not BuildsGet.
+// These callers should only be able to see fields specified in this mask.
+var LimitedBuildMask = HardcodedBuildMask(limitedFieldMask.Paths...)
 
 // BuildMask knows how to filter pb.Build proto messages.
 type BuildMask struct {

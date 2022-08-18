@@ -150,7 +150,7 @@ func HasInBucket(ctx context.Context, perm realms.Permission, project, bucket st
 		return nil
 	}
 
-	// For compatibility with legacy ALCs, administrators have implicit access to
+	// For compatibility with legacy ACLs, administrators have implicit access to
 	// everything. Log when this rule is invoked, since it's surprising and it
 	// something we might want to get rid of after everything is migrated to
 	// Realms.
