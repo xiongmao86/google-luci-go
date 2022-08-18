@@ -56,6 +56,53 @@
       },
       "revId": "b781c482c7b44158f7aaebe7f471aa4440760c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ceae035_0868adeb",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-18T21:09:24Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "a1cb0bcf_62c4d8eb",
+      "range": {
+        "startLine": 357,
+        "startChar": 38,
+        "endLine": 357,
+        "endChar": 39
+      },
+      "revId": "b781c482c7b44158f7aaebe7f471aa4440760c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffebd6f3_2f4f4b38",
+        "filename": "grpc/prpc/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-18T21:09:24Z",
+      "side": 1,
+      "message": "I would explicitly state what logs it prints... for example, printing the whole body could reveal secrets that they don\u0027t want logged.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 77
+      },
+      "revId": "b781c482c7b44158f7aaebe7f471aa4440760c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
