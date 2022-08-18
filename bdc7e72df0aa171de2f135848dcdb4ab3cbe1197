@@ -16,6 +16,23 @@
       "message": "This was a bit tricky. After fetching builds, I needed the bucket name for each resulting build so I could check whether to apply `LimitedBuildMask`. That meant I had to inject some postprocessing code to run *before* the user-specified mask trimming, since the user-specified mask might trim the bucket name from the `pb.Build`.\n\nAnother option could\u0027ve been to put the extra masking in `LoadBuildDetails`, but a) that creates a dependency cycle between appengine/internal/perm and appengine/model, and b) it adds a bunch of unnecessary ACL checks for other callsites of this function.",
       "revId": "bdc7e72df0aa171de2f135848dcdb4ab3cbe1197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4a0147_a2556c82",
+        "filename": "buildbucket/bbperms/bbperms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-18T03:49:04Z",
+      "side": 1,
+      "message": "you know, if someone has this permission in a bucket, it seems like they should be able to Get on a build in the bucket and get the limited mask too... being able to search for a Build but not Get it seems awkward.\n\nmaybe this should really be a \"get_limited\" permission and for list to work you need one or the other?",
+      "revId": "bdc7e72df0aa171de2f135848dcdb4ab3cbe1197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
