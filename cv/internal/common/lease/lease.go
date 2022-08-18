@@ -248,6 +248,10 @@ func TryApply(ctx context.Context, latestLease *Lease, app Application) (*Lease,
 	if datastore.CurrentTransaction(ctx) == nil {
 		panic("must be called in transaction context")
 	}
+	return bareTryApply(ctx, latestLease, app)
+}
+
+func bareTryApply(ctx context.Context, latestLease *Lease, app Application) (*Lease, error) {
 	if err := app.validate(ctx); err != nil {
 		return nil, err
 	}
