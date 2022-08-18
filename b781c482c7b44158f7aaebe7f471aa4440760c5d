@@ -84,6 +84,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ee37510_7ad9e3f5",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-18T21:10:48Z",
+      "side": 1,
+      "message": "btw, may also worth printing the `options.inFormat.MediaType()`, so we can make sure which format it uses",
+      "range": {
+        "startLine": 358,
+        "startChar": 14,
+        "endLine": 358,
+        "endChar": 20
+      },
+      "revId": "b781c482c7b44158f7aaebe7f471aa4440760c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffebd6f3_2f4f4b38",
         "filename": "grpc/prpc/options.go",
         "patchSetId": 1
