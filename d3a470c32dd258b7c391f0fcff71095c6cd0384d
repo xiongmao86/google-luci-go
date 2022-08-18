@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d3a470c32dd258b7c391f0fcff71095c6cd0384d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb38ca6_9ad44b95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-18T23:46:27Z",
+      "side": 1,
+      "message": "Why not Errorf? This is during an error condition after all?",
+      "revId": "d3a470c32dd258b7c391f0fcff71095c6cd0384d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
