@@ -33,6 +33,24 @@
       "message": "thx for catching them.",
       "revId": "02b8377f0f717bd866047eb7f9996a3ca7d183db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c57a9e_46b62904",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-18T00:23:46Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "28d5910b_3eb0720b",
+      "revId": "02b8377f0f717bd866047eb7f9996a3ca7d183db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
