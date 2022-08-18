@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aadca272_c213b96b",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-18T03:27:23Z",
+      "side": 1,
+      "message": "This was a bit tricky. After fetching builds, I needed the bucket name for each resulting build so I could check whether to apply `LimitedBuildMask`. That meant I had to inject some postprocessing code to run *before* the user-specified mask trimming, since the user-specified mask might trim the bucket name from the `pb.Build`.\n\nAnother option could\u0027ve been to put the extra masking in `LoadBuildDetails`, but a) that creates a dependency cycle between appengine/internal/perm and appengine/model, and b) it adds a bunch of unnecessary ACL checks for other callsites of this function.",
+      "revId": "bdc7e72df0aa171de2f135848dcdb4ab3cbe1197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
