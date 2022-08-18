@@ -16,6 +16,23 @@
       "message": "I was reading the diff and noticed that the update has inconsistent usage of `cctx` vs `ctx`: this is revised to track usage from https://source.chromium.org/chromium/_/chromium/infra/luci/luci-go/+/4f77527b1cd8eccfac8eb06299505084d1c191c1:buildbucket/cmd/bbagent/main.go",
       "revId": "02b8377f0f717bd866047eb7f9996a3ca7d183db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28d5910b_3eb0720b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-18T00:11:42Z",
+      "side": 1,
+      "message": "thx for catching them.",
+      "revId": "02b8377f0f717bd866047eb7f9996a3ca7d183db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
