@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc14a7c_2e0b44a4",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-19T21:35:31Z",
+      "side": 1,
+      "message": "I added this to trim no matter what, that way I can trim the single string fields and then it also doesn\u0027t affect the other trimming that happens in split item list.",
+      "range": {
+        "startLine": 325,
+        "startChar": 52,
+        "endLine": 325,
+        "endChar": 59
+      },
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
