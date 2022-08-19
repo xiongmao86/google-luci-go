@@ -33,6 +33,24 @@
       "message": "you know, if someone has this permission in a bucket, it seems like they should be able to Get on a build in the bucket and get the limited mask too... being able to search for a Build but not Get it seems awkward.\n\nmaybe this should really be a \"get_limited\" permission and for list to work you need one or the other?",
       "revId": "bdc7e72df0aa171de2f135848dcdb4ab3cbe1197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b94607_3dac8021",
+        "filename": "buildbucket/bbperms/bbperms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-19T03:21:41Z",
+      "side": 1,
+      "message": "Yeah, I agree it makes sense to be able to call Get using this permission as well. I\u0027ll implement that in a follow-up.\n\nUp to you what we call the permission; I don\u0027t mind renaming it if that\u0027s what you prefer, but will do it afterwards so the migration has fewer moving pieces.",
+      "parentUuid": "ef4a0147_a2556c82",
+      "revId": "bdc7e72df0aa171de2f135848dcdb4ab3cbe1197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
