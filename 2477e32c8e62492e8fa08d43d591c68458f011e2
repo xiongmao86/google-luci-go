@@ -16,6 +16,24 @@
       "message": "How about just \"Create new group\"?",
       "revId": "2477e32c8e62492e8fa08d43d591c68458f011e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7843d0a1_842d04dc",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-19T21:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cd0de82_34b183e3",
+      "revId": "2477e32c8e62492e8fa08d43d591c68458f011e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
