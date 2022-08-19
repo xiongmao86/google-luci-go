@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baceb17d_df34b4f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-19T20:59:12Z",
+      "side": 1,
+      "message": "(posting on the correct CL this time)\n\nchanli/yaunjunh, I think we also need to disable the search APIs on bb py, too (at least stop returning any v2 builds for them)... I\u0027m actually not sure if the search code in python is defunct or not... can we just delete it?\n\nIt looks like it\u0027s still exposed via v1 (e.g. skia may be using it still): https://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/legacy/api.py;l\u003d509",
+      "revId": "bdc7e72df0aa171de2f135848dcdb4ab3cbe1197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aadca272_c213b96b",
