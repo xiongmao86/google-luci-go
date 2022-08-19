@@ -29,6 +29,85 @@ const trimGroupDescription = (desc) => {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
+// Form Validation.
+
+// Form validation regex.
+const groupsRe = /^([a-z\-]+\/)?[0-9a-z_\-\.@]{1,100}$/;
+const membersRe = /^((user|bot|project|service|anonymous)\:)?[\w\-\+\%\.\@\*\[\]]+$/;
+
+// Splits 'value' on lines boundaries, trims spaces and returns lines
+// as an array of strings.
+const splitItemList = (list) => {
+  let trimmed = list.split('\n').map((item) => {
+    return item.trim();
+  });
+  return trimmed.filter((item) => {
+    return !!item;
+  });
+};
+
+// True if string looks like a glob pattern (and not as group member name).
+const isGlob = (item) => {
+  // Glob patterns contain '*' and '[]' not allowed in member names.
+  return item.search(/[\*\[\]]/) != -1;
+}
+
+// Sets classes for invalid or valid element.
+const setInvalid = (formObj, errorMsg) => {
+  formObj.element.classList.add('is-invalid');
+  formObj.errorElement.textContent = errorMsg;
+  formObj.errorElement.className = "error active text-danger";
+}
+
+// Resets the validity of the field's html classes.
+const resetValidity = (fieldElement, errorElement) => {
+  fieldElement.classList.remove('is-invalid');
+  errorElement.textContent = "";
+  errorElement.className = "error";
+}
+
+// Set of callbacks and respective error message for each type of validation.
+// Key comes from class names added to HTML form-control element inside the
+// current form.
+const validators = {
+  'groupName': [
+    (value) => { return groupsRe.test(value); },
+    'Invalid group name.'
+  ],
+  'groupNameOrEmpty': [
+    (value) => { return !value || groupsRe.test(value); },
+    'Invalid group name.'
+  ],
+  'membersAndGlobsList': [
+    (value) => {
+      let testVal = true;
+      splitItemList(value).forEach((item) => {
+        if (!membersRe.test('user:' + item)) {
+          testVal = false;
+        }
+      });
+      return testVal;
+    },
+  ],
+  'groupList': [
+    (value) => {
+      let testVal = true
+      splitItemList(value).forEach((item) => {
+        if (!groupsRe.test(item)) {
+          testVal = false;
+        }
+      });
+      return testVal;
+    },
+    'Invalid group name.'
+  ],
+  'required': [
+    (value) => { return !!value },
+    'Field is required.',
+  ],
+};
+
+////////////////////////////////////////////////////////////////////////////////
 // GroupChooser is a scrollable list containing the auth service groups.
 class GroupChooser {
 
@@ -110,7 +189,6 @@ class GroupChooser {
       this.setSelection(elements[0].dataset.groupName);
     }
   }
-
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -177,6 +255,60 @@ class GroupForm {
     this.element = document.querySelector(templateName).content.cloneNode(true);
     // Name of the group this form operates on.
     this.groupName = groupName;
+
+    // The Form element.
+    this.form = this.element.querySelector('#group-form');
+
+    // Is the form valid to submit?
+    this.valid = false;
+
+    // Maintains a map of each field and information necessary to
+    // validate that field.
+    // TODO(cjacomet): Move this outside to not have to run every
+    // time group form is constructed.
+    this.formFieldsMap = (() => {
+      let formMap = {};
+
+      // Fields found inside the form.
+      const formFields = Array.from(this.form.getElementsByClassName('form-control'));
+
+      // For each form field we want to:
+      //  1. Create an object for this field containing everything necessary to validate this field.
+      //  2. Map this object to it's html id.
+      //  3. Attach event listener on input to validate as user types.
+      formFields.forEach((field) => {
+        formMap[field.id] = {
+          element: this.form.querySelector('#' + field.id),
+          value: field.value,
+          validatorCallbacks: Array.from(field.classList).filter((name) => { return name in validators; }),
+          errorMsg: "",
+          errorElement: field.nextElementSibling,
+        }
+
+        // Attach event listener to this field.
+        formMap[field.id].element.addEventListener('input', () => {
+          this.validate(formMap[field.id]);
+        });
+      });
+      return formMap;
+    })();
+
+    // Event listener to trigger validation workflow when form submit event
+    // happens.
+    this.form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      this.valid = true;
+      for (const [_, formField] of Object.entries(this.formFieldsMap)) {
+        this.validate(formField);
+      }
+      // If valid -> submit w/ json
+      if (this.valid) {
+        console.log('form is valid... submitting');
+        // TODO(cjacomet): Setup request and make GroupCreate API call.
+      } else {
+        console.log('form invalid!! check your fields!');
+      }
+    })
   }
 
   // returns a resolved promise, the subclass should override this when
@@ -187,7 +319,22 @@ class GroupForm {
     });
   }
 
+  // Updates the value of the current formField Object
+  // then calls validation callbacks on the given field.
+  validate(formFieldObj) {
+    formFieldObj.value = formFieldObj.element.value.trim();
+    
+    const {element, errorElement, value} = formFieldObj;
+    resetValidity(element, errorElement);
 
+    formFieldObj.validatorCallbacks.forEach((cb) => {
+      const isValid = validators[cb][0](value);
+      if (!isValid) {
+        this.valid = false;
+        setInvalid(formFieldObj, validators[cb][1]);
+      }
+    })
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -240,7 +387,6 @@ class EditGroupForm extends GroupForm {
     owners.textContent = group.owners;
     membersAndGlobs.textContent = group.membersAndGlobs
     nested.textContent = group.nested;
-
 
     deleteBtn.addEventListener('click', () => {
       let result = confirm(`Are you sure you want to delete ${group.name}?`)
