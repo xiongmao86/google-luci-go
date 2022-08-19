@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186ec5a1_252155d3",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-19T21:16:40Z",
+      "side": 1,
+      "message": "Do you have any better naming ideas for this? I wasn\u0027t sold on the name I gave it. I also was curious about your thoughts on this field being set by an anonymous function like I\u0027m doing here or if you think there is a more appropriate way to do it.",
+      "range": {
+        "startLine": 269,
+        "startChar": 9,
+        "endLine": 269,
+        "endChar": 22
+      },
+      "revId": "97275b87f393e8d7e87eb572de424f7ee3a3a80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
