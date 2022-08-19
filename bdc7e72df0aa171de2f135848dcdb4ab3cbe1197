@@ -51,6 +51,24 @@
       "parentUuid": "ef4a0147_a2556c82",
       "revId": "bdc7e72df0aa171de2f135848dcdb4ab3cbe1197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c5192a_363524df",
+        "filename": "buildbucket/bbperms/bbperms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-19T05:46:27Z",
+      "side": 1,
+      "message": "What I was getting at is that \"list\" should only allow getting the most basic information (probably just `id`), but that it should be coupled with get and/or get_limited to obtain more information.\n\nHere is a CL to add get_limited: https://chromium-review.googlesource.com/c/infra/luci/luci-py/+/3840197/\n\nWith this in mind, I think SearchBuilds should filter the Builds returned based on the highest get permission variant the user has:\n  * none? just return `id`\n  * getLimited? return the subset you defined\n  * get? whatever they want",
+      "parentUuid": "13b94607_3dac8021",
+      "revId": "bdc7e72df0aa171de2f135848dcdb4ab3cbe1197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
