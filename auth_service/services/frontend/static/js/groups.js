@@ -304,8 +304,38 @@ class GroupForm {
       }
       // If valid -> submit w/ json
       if (this.valid) {
+
+        // This is not present in UPDATE!
+        let groupName = this.formFieldsMap['group-name-box'].value;
+        let membersList = [];
+        let globsList = [];
+        splitItemList(this.formFieldsMap['membersAndGlobs'].value).forEach((item) => {
+          if (isGlob(item)) {
+            globsList.push(item);
+          } else {
+            membersList.push(item);
+          }
+        })
+        let subGroups = splitItemList(this.formFieldsMap['nested'].value);
+        let desc = this.formFieldsMap['description-box'].value;
+        let ownersVal = this.formFieldsMap['owners-box'].value;
+
         console.log('form is valid... submitting');
         // TODO(cjacomet): Setup request and make GroupCreate API call.
+        const createReq = {
+          "name": groupName,
+          "members": membersList.map((mem) => 'user:' + mem),
+          "globs": globsList.map((glob) => 'user:' + glob),
+          "nested": subGroups,
+          "description": desc,
+          "owners": ownersVal,
+        };
+        console.table(createReq);
+        api.groupCreate(createReq).then((resp) => {
+          console.log(resp);
+        }).catch((error) =>{
+          console.log(error);
+        });
       } else {
         console.log('form invalid!! check your fields!');
       }
