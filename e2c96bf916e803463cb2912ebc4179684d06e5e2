@@ -16,6 +16,91 @@
       "message": "Still needs a bit more edge cases I\u0027m noticing as I work on the next CL, feel free to comment but I will change a bit to cover those cases.",
       "revId": "e2c96bf916e803463cb2912ebc4179684d06e5e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd9ce84_e043ee67",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-19T03:17:57Z",
+      "side": 1,
+      "message": "not really an issue but just for my own curiosity, is there a reason to define all these as arrow functions rather than regular functions?",
+      "revId": "e2c96bf916e803463cb2912ebc4179684d06e5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3afc6e0b_20702eb5",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-19T03:17:57Z",
+      "side": 1,
+      "message": "do you need a specific class for `is-valid`? could just remove it if it doesn\u0027t do anything",
+      "revId": "e2c96bf916e803463cb2912ebc4179684d06e5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b02a7b_665bfce6",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-19T03:17:57Z",
+      "side": 1,
+      "message": "this logic doesn\u0027t look correct, because if a form field has multiple validators and the last one passes, it won\u0027t show an error message.\n\nSuggest doing the following: have a separate method to clear validity errors (classes, error text, etc) from the DOM, call that at the start of `validate`, and then instead of `setValidity` just have a method to set error classes + text which you only call `if (!isValid)`.",
+      "revId": "e2c96bf916e803463cb2912ebc4179684d06e5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39dfd589_8a8abcbe",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-19T03:17:57Z",
+      "side": 1,
+      "message": "since you only use `.validity` in this function, and it\u0027s just the result of calling the validator, suggest removing the field and just doing this:\n```\nconst isValid \u003d validators[cb][0](formFieldObj.value);\nsetValidity(formFieldObj, isValid, validators[cb][1]);\nif (!isValid) {\n```",
+      "revId": "e2c96bf916e803463cb2912ebc4179684d06e5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5adc169_0b97bf06",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-19T03:17:57Z",
+      "side": 1,
+      "message": "note that this return doesn\u0027t do anything. if you want to early exit, I recommend not using the .forEach() functional loop style; just write a normal `for..of` loop:\n\n```\nfor (const [name, validator] of formFieldObj.validatorCallbacks) {\n```",
+      "revId": "e2c96bf916e803463cb2912ebc4179684d06e5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
