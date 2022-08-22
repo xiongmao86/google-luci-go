@@ -17,11 +17,15 @@ package rpc
 import (
 	"context"
 
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/server/auth/realms"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/internal/search"
 	"go.chromium.org/luci/buildbucket/appengine/model"
+	"go.chromium.org/luci/buildbucket/bbperms"
 
 	bb "go.chromium.org/luci/buildbucket"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -131,6 +135,16 @@ func validateSearch(req *pb.SearchBuildsRequest) error {
 	return nil
 }
 
+// bucketsByPerm is a convenience wrapper around perm.BucketsByPerm.
+// It returns a stringset.Set of all buckets in the request's project in which the user has a particular permission.
+func bucketsByPerm(ctx context.Context, p realms.Permission, req *pb.SearchBuildsRequest) (stringset.Set, error) {
+	fullAccessBuckets, err := perm.BucketsByPerm(ctx, p, req.GetPredicate().GetBuilder().GetProject())
+	if err != nil {
+		return nil, err
+	}
+	return stringset.NewFromSlice(fullAccessBuckets...), nil
+}
+
 // SearchBuilds handles a request to search for builds. Implements pb.BuildsServer.
 func (*Builds) SearchBuilds(ctx context.Context, req *pb.SearchBuildsRequest) (*pb.SearchBuildsResponse, error) {
 	if err := validateSearch(req); err != nil {
@@ -145,7 +159,38 @@ func (*Builds) SearchBuilds(ctx context.Context, req *pb.SearchBuildsRequest) (*
 	if err != nil {
 		return nil, err
 	}
-	if err = model.LoadBuildDetails(ctx, mask, rsp.Builds...); err != nil {
+
+	// Once all builds have been loaded, check which buckets the user has BuildsGet permission in.
+	// If the user doesn't have BuildsGet permission in a bucket, builds from that bucket are
+	// post-processed to remove detailed fields.
+	fullAccessBuckets, err := bucketsByPerm(ctx, bbperms.BuildsGet, req)
+	if err != nil {
+		return nil, err
+	}
+	limitedAccessBuckets, err := bucketsByPerm(ctx, bbperms.BuildsGetLimited, req)
+	if err != nil {
+		return nil, err
+	}
+
+	err = model.LoadBuildDetailsAndPostProcess(ctx, mask, func(b *pb.Build) error {
+		bucket := protoutil.FormatBucketID(b.GetBuilder().GetProject(), b.GetBuilder().GetBucket())
+		if !fullAccessBuckets.Has(bucket) {
+			var redactionMask *model.BuildMask
+			if limitedAccessBuckets.Has(bucket) {
+				redactionMask = model.GetLimitedBuildMask
+			} else {
+				redactionMask = model.ListOnlyBuildMask
+			}
+			if err := redactionMask.Trim(b); err != nil {
+				return errors.Annotate(err, "error trimming fields").Err()
+			}
+		}
+		if err := mask.Trim(b); err != nil {
+			return errors.Annotate(err, "error trimming fields for %q", b).Err()
+		}
+		return nil
+	}, rsp.Builds...)
+	if err != nil {
 		return nil, err
 	}
 	return rsp, nil

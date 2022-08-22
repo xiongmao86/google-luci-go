@@ -22,7 +22,9 @@ var (
 	BuildsAdd = realms.RegisterPermission("buildbucket.builds.add")
 	// BuildsGet allows to see all information about a build.
 	BuildsGet = realms.RegisterPermission("buildbucket.builds.get")
-	// BuildsList allows to list and search builds in a bucket.
+	// BuildsGetLimited allows to see a limited set of information about a build.
+	BuildsGetLimited = realms.RegisterPermission("buildbucket.builds.getLimited")
+	// BuildsList allows to list and search builds in a bucket and see their IDs only.
 	BuildsList = realms.RegisterPermission("buildbucket.builds.list")
 	// BuildsCancel allows to cancel a build.
 	BuildsCancel = realms.RegisterPermission("buildbucket.builds.cancel")
