@@ -46,6 +46,30 @@
       },
       "revId": "f6d9229f382051362976173fde422f4142b06cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ad7d83_7d36876d",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-22T21:19:26Z",
+      "side": 1,
+      "message": "I think right now only \"Updates a build task\" is fine. And like you said, we could add more to the comment later.",
+      "parentUuid": "727f47ea_a93f09c2",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 30
+      },
+      "revId": "f6d9229f382051362976173fde422f4142b06cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
