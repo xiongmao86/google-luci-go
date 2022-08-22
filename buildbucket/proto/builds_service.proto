@@ -16,6 +16,7 @@ import "go.chromium.org/luci/buildbucket/proto/build.proto";
 import "go.chromium.org/luci/buildbucket/proto/builder_common.proto";
 import "go.chromium.org/luci/buildbucket/proto/common.proto";
 import "go.chromium.org/luci/buildbucket/proto/notification.proto";
+import "go.chromium.org/luci/buildbucket/proto/task.proto";
 import "go.chromium.org/luci/common/proto/structmask/structmask.proto";
 
 // Manages builds.
@@ -55,6 +56,11 @@ service Builds {
   // The requester must have at least SCHEDULER role in the destination bucket.
   // Example: go/buildbucket-rpc#schedulebuild
   rpc ScheduleBuild(ScheduleBuildRequest) returns (Build) {};
+
+  // Updates a build task
+  //
+  // RPC metadata must include
+  rpc UpdateBuildTask(UpdateBuildTaskRequest) returns (Task) {};
 
   // Cancels a build.
   // The requester must have at least SCHEDULER role in the destination bucket.
@@ -642,4 +648,12 @@ message BuildRange {
   int64 start_build_id = 1;
   // Inclusive upper (more recent build) boundary. Optional.
   int64 end_build_id = 2;
+}
+
+message UpdateBuildTaskRequest {
+  // A build id.
+  string build_id = 1;
+
+  // Task
+  Task task = 2;
 }
