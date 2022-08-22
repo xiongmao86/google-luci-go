@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25192720_6644003f",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "Good to know, thanks!",
+      "parentUuid": "ec196fa1_b65b3492",
+      "revId": "e2c96bf916e803463cb2912ebc4179684d06e5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3afc6e0b_20702eb5",

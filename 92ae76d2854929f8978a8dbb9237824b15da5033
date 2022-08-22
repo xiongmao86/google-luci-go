@@ -1,6 +1,302 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c253701_f3f401b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "This bug should be 1336134, right? 1336136 is for group imports, which is the last part of stage 2 in our migration.",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730bef95_1c5aff3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "Sorry about the large number of comments! I think they should all be fairly straightforward. Most are just suggestions to make the code simpler.",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcfa6737_aa0fe23b",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "up to you as a matter of taste, but this whole function could be a one-liner:\n\n```\nconst splitItemList \u003d (list) \u003d\u003e list.split(\u0027\\n\u0027).map((item) \u003d\u003e item.trim()).filter((item) \u003d\u003e !!item);\n```\n\nor if that line\u0027s too long:\n\n```\nconst splitItemList \u003d (list) \u003d\u003e {\n  return list.split(\u0027\\n\u0027).map((item) \u003d\u003e item.trim()).filter((item) \u003d\u003e !!item);\n}\n```",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a67a8ce9_89c7395a",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "can be const",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f1a25da_e1ac6152",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "typo: as -\u003e a",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3085f042_bf1cc584",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "this looks like it\u0027s unused?",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210faab7_a9d79ad0",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "nit: update comment",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144394a0_1787407a",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "this could be simplified to:\n\n```\n(value) \u003d\u003e splitItemList(value).every((item) \u003d\u003e membersRe.test(\u0027user:\u0027 + item));\n```\n\n(though I\u0027m guessing you also want to add some glob checking in here as well?)",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e138f001_3f67c2a8",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "same here, this can be:\n\n```\n(value) \u003d\u003e splitItemList(value).every((item) \u003d\u003e groupsRe.test(item));\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 6
+      },
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f682eb5_70159ffa",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "as discussed on chat, you probably don\u0027t actually need this one since the only required field is `name`, and that being empty is covered by the `groupName` validator",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 4
+      },
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f907ba3_f83b01a8",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "now that I\u0027ve read the code properly I don\u0027t think you need this TODO; you do have to create this every time a GroupForm is constructed because the DOM elements will be different.",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 38
+      },
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4ff888_fb1a4e35",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "do you need to select this again? isn\u0027t your input param already the element?",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84b02eb5_ce6b7811",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "i don\u0027t think you need the value, that\u0027s already stored on `element`",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee5a200_b3ad4dbb",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "suggest validatorNames instead of validatorCallbacks, otherwise it looks like this is a list of callbacks",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc97737_a992cf62",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "this looks unused",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6236214_7db985db",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "this can just be a `.forEach` if you change to a list as suggested above",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4cc14a7c_2e0b44a4",

@@ -22,6 +22,30 @@
       },
       "revId": "97275b87f393e8d7e87eb572de424f7ee3a3a80a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a647fd_7e9cc56f",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:10:16Z",
+      "side": 1,
+      "message": "It doesn\u0027t need to be a map since you only read the values, so you could simplify by making it a list and calling it `this.fields`.\n\nYou could also simplify initialization by removing the anon function and using `.map()` like so:\n\n```\nconst fieldElems \u003d Array.from(this.form.getElementsByClassName(\u0027form-control\u0027));\n\nthis.fields \u003d fieldElems.map((fieldElem) \u003d\u003e {\n  const field \u003d {\n    element: this.form.querySelector(\u0027#\u0027 + fieldElem.id),\n    value: fieldElem.value,\n    validatorCallbacks: Array.from(fieldElem.classList).filter((name) \u003d\u003e { return name in validators; }),\n    errorMsg: \"\",\n    errorElement: fieldElem.nextElementSibling,\n  }\n  // Attach event listener to this field that validates on every input event.\n  field.element.addEventListener(\u0027input\u0027, () \u003d\u003e {\n    this.validate(field);\n  });\n  return field;\n});\n\n```\n\n(+ note other suggested simplifications to the field object below)",
+      "parentUuid": "186ec5a1_252155d3",
+      "range": {
+        "startLine": 269,
+        "startChar": 9,
+        "endLine": 269,
+        "endChar": 22
+      },
+      "revId": "97275b87f393e8d7e87eb572de424f7ee3a3a80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
