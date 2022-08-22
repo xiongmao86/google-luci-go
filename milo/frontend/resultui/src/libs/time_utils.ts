@@ -42,7 +42,7 @@ export function displayDuration(duration: Duration) {
   return parts.join(' ');
 }
 
-export function displayCompactDuration(duration: Duration) {
+export function displayCompactDuration(duration: Duration): string {
   const shifted = duration.shiftTo('days', 'hours', 'minutes', 'seconds', 'milliseconds');
   if (shifted.days >= 1) {
     return `${(shifted.days + shifted.hours / 24).toFixed(1)}d`;
@@ -61,6 +61,16 @@ export function displayCompactDuration(duration: Duration) {
     return `${(shifted.seconds + shifted.milliseconds / 1000).toPrecision(2)}s`;
   }
   return `${shifted.milliseconds.toFixed(0)}ms`;
+}
+
+export function displayCompactDurationUnits(compactDuration: string): string {
+  let lastChar = compactDuration[compactDuration.length - 1];
+  if (lastChar === "s") {
+    if (compactDuration[compactDuration.length - 2] === "m") {
+      return "ms";
+    }
+  }
+  return lastChar;
 }
 
 /* eslint-disable max-len */

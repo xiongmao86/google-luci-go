@@ -30,7 +30,7 @@ import { consumeConfigsStore, UserConfigsStore } from '../../../context/user_con
 import { GA_ACTIONS, GA_CATEGORIES, trackEvent } from '../../../libs/analytics_utils';
 import { BUILD_STATUS_CLASS_MAP, BUILD_STATUS_DISPLAY_MAP, BUILD_STATUS_ICON_MAP } from '../../../libs/constants';
 import { lazyRendering, RenderPlaceHolder } from '../../../libs/observer_element';
-import { displayCompactDuration, displayDuration, NUMERIC_TIME_FORMAT } from '../../../libs/time_utils';
+import { displayCompactDuration, displayCompactDurationUnits, displayDuration, NUMERIC_TIME_FORMAT } from '../../../libs/time_utils';
 import { StepExt } from '../../../models/step_ext';
 import { BuildStatus } from '../../../services/buildbucket';
 import colorClasses from '../../../styles/color_classes.css';
@@ -110,12 +110,14 @@ export class BuildPageStepEntryElement extends MiloBaseElement implements Render
 
   private renderDuration() {
     if (!this.step.startTime) {
-      return html` <span class="badge" title="No duration">N/A</span> `;
+      return html` <span class="duration" title="No duration">N/A</span> `;
     }
+
+    let compactDuration: string = displayCompactDuration(this.step.duration);
 
     return html`
       <div
-        class="badge"
+        class="duration ${displayCompactDurationUnits(compactDuration)}"
         @mouseover=${(e: MouseEvent) => {
           const tooltip = document.createElement('div');
           render(this.renderDurationTooltip(), tooltip);
@@ -134,7 +136,7 @@ export class BuildPageStepEntryElement extends MiloBaseElement implements Render
           window.dispatchEvent(new CustomEvent<HideTooltipEventDetail>('hide-tooltip', { detail: { delay: 50 } }));
         }}
       >
-        ${displayCompactDuration(this.step.duration)}
+        ${compactDuration}
       </div>
     `;
   }
@@ -300,7 +302,7 @@ export class BuildPageStepEntryElement extends MiloBaseElement implements Render
         vertical-align: bottom;
       }
 
-      .badge {
+      .duration {
         margin-top: 3px;
         margin-bottom: 5px;
       }
