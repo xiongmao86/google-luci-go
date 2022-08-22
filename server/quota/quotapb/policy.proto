@@ -1,0 +1,132 @@
+// Copyright 2022 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "validate/validate.proto";
+
+option go_package = "go.chromium.org/luci/server/quota/quotapb";
+
+package go.chromium.org.luci.server.quota;
+
+// Looking up a single policy requires a PolicyID, which is composed of 3 parts.
+message PolicyID {
+  // The short application id (ASI)
+  //
+  // This is used to separate different applications in the same service
+  // deployment.
+  //
+  // This should be a short indicator of what logical service this Policy
+  // applies to (like `cv` or `rdb`, not `luci-cv.appspot.com`).
+  string app_id = 1 [
+    (validate.rules).string.pattern = "[^|~]+"
+  ];
+
+  // The LUCI realm that the Policy belongs to.
+  //
+  // Realm is used for access control in the Quota Admin API and UI.
+  //
+  //   chromium:realmName
+  //   @internal:<LUCI service-name>
+  string realm = 2 [
+    (validate.rules).string.pattern = "("
+      "(@internal:([a-z0-9\\-_]+|@root|@legacy))"
+      "|"
+      "(([a-z0-9\\-]{1,30}):([a-z0-9_\\.\\-/]{1,400}|@root|@legacy))"
+    ")"
+  ];
+
+  // The version of the PolicyConfig.
+  //
+  // This is an ASI, but may be a content hash which looks like:
+  //   $1:eOoB-(bKhDrun.Ggob:"Fs/u/&94dOI'2<SHjaHS
+  //
+  // The "$" character in the first position is reserved, and is used when the
+  // version is a content hash produced by the quota library itself.
+  string version = 3 [
+    (validate.rules).string.pattern = "[^|~]+(|[^|~]+)*"
+  ];
+
+  // The name of the Policy within the PolicyConfig (ASI)
+  //
+  // This will frequently include the resource_kind that the policy applies to,
+  // but this isn't required.
+  string name = 4 [
+    (validate.rules).string.pattern = "[^|~]+(|[^|~]+)*"
+  ];
+}
+
+// A Policy represents a single quota policy.
+//
+// Policies should be defined in ways that are relevant to each service. For
+// example, a policy may represent "builds for builder B", in which case
+// resources may be interpreted as "number of builds", or a policy may represent
+// "storage in database D", in which case resources may be interpreted as
+// "stored bytes".
+message Policy {
+  // The number of resources to assign to an Account when first accessed under
+  // this policy.
+  //
+  // Must be <= `limit`
+  uint64 default = 1 [(validate.rules).uint64.lte = 9007199254740991];
+
+  // The maximum amount of resources available to Accounts under this policy.
+  //
+  // NOTE: When modifying a policy, or when applying different policies to the
+  // same Account, it's possible for an Account balance to exceed this value.
+  //
+  // For example, if you had a limit of 100, which a user was at, but then
+  // changed the policy so that the limit was 50, the user's account would
+  // remain at 100. However, the account would not gain any additional
+  // refill under the new policy.
+  //
+  // This is done because applications using the quota library may not have full
+  // consistency with their policy choice (e.g. they may choose a policy based
+  // on group membership, which is volatile, or some application nodes may have
+  // gotten configuration to use a new policy version while others haven't,
+  // etc.). During such senarios it's less disruptive to the users if their
+  // quota balance doesn't suddenly become truncated due to application nodes
+  // disagreeing with one another.
+  uint64 limit = 2 [(validate.rules).uint64.lte = 9007199254740991];
+
+  message Refill {
+    // The number of resource units to restore every refill interval.
+    //
+    // The refill process is discrete; From T0..T0+every_secs, none of
+    // these units will appear in the Account balance. At T0+every_secs, all
+    // the units will be added at once.
+    //
+    // Note that it's permitted to have a negative amount of refill to have
+    // account balances drain back to 0 over time.
+    //
+    // It's not permitted for the units to be 0 (just omit the Refill message
+    // entirely in that case).
+    int64 units = 1 [(validate.rules).int64 = {
+      gte: -9007199254740991
+      not_in: 0
+      lte:  9007199254740991
+    }];
+
+    // The number of seconds between refill events.
+    //
+    // If this is 0 an and units is positive, the Account will be
+    // treated as if it always has `limit` quota.
+    //
+    // If this is 0 an and units is negative, the Account will be
+    // treated as if it always has 0 quota.
+    //
+    // If this and units are both 0, no refill occurs.
+    uint32 every_secs = 2;
+  }
+  Refill refill = 3;
+
+  // The number of seconds that accounts created with this policy should
+  // persist. Each op on the account refreshes the timeout.
+  //
+  // This could be used to create temporary quota accounts based on e.g. IP
+  // address which automatically garbage collect after a certain time.
+  //
+  // A value of 0 means an 'infinite' account lifetime (the default).
+  uint64 lifetime_secs = 4;
+}
