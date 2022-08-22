@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b83351e_c902614c",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-22T19:09:25Z",
+      "side": 1,
+      "message": "I think it\u0027s actually fine to define the data model in a separate CL.",
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33931d9a_d655c1d1",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-22T19:09:25Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this for Task.",
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf60fec2_a2ce6b23",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-22T19:09:25Z",
+      "side": 1,
+      "message": "I assume you tried to follow model/build.go when constructing Task model, but they are different. Actually [1] is closer - I mean Task should be a child of Build.\n\nSo I think we should define Task like:\n\ntype TaskID struct {\n\t// Target is the task\u0027s target.\n\tTarget string `gae:\"$target\"`\n\t// ID is the task\u0027s id.\n\tID string `gae:\"$id\"`\n}\n\n// Task is a representation of a build\u0027s task in the datastore.\ntype Task struct {\n\t_kind string `gae:\"$kind,Task\"`\n        TaskId TaskID `gae:\"task_id\"`\n\t// Build is the key for the build this entity belongs to.\n\tBuild *datastore.Key `gae:\"$parent\"`\n\t// Proto is the pb.Task proto representation of the task.\n\tProto *pb.Task `gae:\"infra,legacy\"`\n}\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/model/details.go;l\u003d54;drc\u003d906e4be9c570e74d69805865e7cd72a4b9bf4a53",
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c47bc17_e27333bd",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-22T19:09:25Z",
+      "side": 1,
+      "message": "Nit: task?",
+      "range": {
+        "startLine": 27,
+        "startChar": 53,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c86ea00_85056356",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-22T19:09:25Z",
+      "side": 1,
+      "message": "Nit: Could you adjust the imports? Specifically, we usually use different import groups for these imports, in the order like below:\n\n// external imports\n\"google.golang.org/grpc/codes\"\n\n// imports from other part of luci\n\"go.chromium.org/luci/grpc/appstatus\"\n\n// same project imports\npb \"go.chromium.org/luci/buildbucket/proto\"",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "886da66d_181524be",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-22T19:09:25Z",
+      "side": 1,
+      "message": "nit: I\u0027d put this after L101, so we could keep the RPCs operate on Builds together.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de46b9f_ac578a65",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-22T19:09:25Z",
+      "side": 1,
+      "message": "build_id should be required, so could you make it \"string build_id \u003d 1 [(google.api.field_behavior) \u003d REQUIRED];\" ?\n\n(You\u0027ll need to import \"google/api/field_behavior.proto\" for this)",
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af179136_0744d356",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-22T19:09:25Z",
+      "side": 1,
+      "message": "Same here, task is required.",
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076fcaed_5101cc4f",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-22T19:09:25Z",
+      "side": 1,
+      "message": "Nit: add a newline at the end.",
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e14fef_f90ffdf7",
+        "filename": "buildbucket/proto/task.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-22T19:09:25Z",
+      "side": 1,
+      "message": "Nit: could you switch the imports\u0027 order?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
