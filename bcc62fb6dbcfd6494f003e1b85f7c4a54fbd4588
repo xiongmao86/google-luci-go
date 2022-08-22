@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f92352d5_dea5e595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-22T19:14:29Z",
+      "side": 1,
+      "message": "I will push up a revision of this CL soon with all of these comments fixed",
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b83351e_c902614c",
@@ -18,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e87bf5_1592e4c9",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-22T19:14:29Z",
+      "side": 1,
+      "message": "cool will remove from this CL!",
+      "parentUuid": "8b83351e_c902614c",
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33931d9a_d655c1d1",
@@ -31,6 +66,24 @@
       "writtenOn": "2022-08-22T19:09:25Z",
       "side": 1,
       "message": "I don\u0027t think we need this for Task.",
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0171efd9_d89b3c3c",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-22T19:14:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "33931d9a_d655c1d1",
       "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -93,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6ea922_40eed380",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-22T19:14:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c47bc17_e27333bd",
+      "range": {
+        "startLine": 27,
+        "startChar": 53,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c86ea00_85056356",
@@ -106,6 +183,30 @@
       "writtenOn": "2022-08-22T19:09:25Z",
       "side": 1,
       "message": "Nit: Could you adjust the imports? Specifically, we usually use different import groups for these imports, in the order like below:\n\n// external imports\n\"google.golang.org/grpc/codes\"\n\n// imports from other part of luci\n\"go.chromium.org/luci/grpc/appstatus\"\n\n// same project imports\npb \"go.chromium.org/luci/buildbucket/proto\"",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18479c3_8de19715",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-22T19:14:29Z",
+      "side": 1,
+      "message": "got it! will do!",
+      "parentUuid": "2c86ea00_85056356",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -139,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf809272_4f23df0a",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-22T19:14:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "886da66d_181524be",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7de46b9f_ac578a65",
@@ -152,6 +277,24 @@
       "writtenOn": "2022-08-22T19:09:25Z",
       "side": 1,
       "message": "build_id should be required, so could you make it \"string build_id \u003d 1 [(google.api.field_behavior) \u003d REQUIRED];\" ?\n\n(You\u0027ll need to import \"google/api/field_behavior.proto\" for this)",
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e679df8_f3f96d6a",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-22T19:14:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7de46b9f_ac578a65",
       "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +316,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc18ac3_727914db",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-22T19:14:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af179136_0744d356",
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "076fcaed_5101cc4f",
@@ -190,6 +351,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7675f8_a4d20300",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-22T19:14:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "076fcaed_5101cc4f",
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2e14fef_f90ffdf7",
@@ -203,6 +382,30 @@
       "writtenOn": "2022-08-22T19:09:25Z",
       "side": 1,
       "message": "Nit: could you switch the imports\u0027 order?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "bcc62fb6dbcfd6494f003e1b85f7c4a54fbd4588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "480e38a9_e4ccba0e",
+        "filename": "buildbucket/proto/task.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-22T19:14:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c2e14fef_f90ffdf7",
       "range": {
         "startLine": 19,
         "startChar": 0,
