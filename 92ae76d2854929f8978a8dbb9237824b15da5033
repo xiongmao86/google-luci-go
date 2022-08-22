@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c8f4c4_d42994b4",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:40:17Z",
+      "side": 1,
+      "message": "Nvm, this one is needed for `description` too, so need to keep it. In which case might as well also leave it on the `name` field",
+      "parentUuid": "3f682eb5_70159ffa",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 4
+      },
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f907ba3_f83b01a8",
