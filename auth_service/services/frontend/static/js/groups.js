@@ -303,12 +303,42 @@ class GroupForm {
       }
       // If valid -> submit w/ json
       if (this.valid) {
-        console.log('form is valid... submitting');
-        // TODO(cjacomet): Setup request and make GroupCreate API call.
+        const authGroup = this.getAuthGroupbject();
+        api.groupCreate(authGroup).then((resp) => {
+          console.log(resp);
+          location.reload();
+        }).catch((error) =>{
+          console.log(error);
+        });
       } else {
         console.log('form invalid!! check your fields!');
       }
     })
+  }
+
+  getAuthGroupbject() {
+    const groupNameBox = this.formFieldsMap['group-name-box'];
+    const groupName = groupNameBox != null ? groupNameBox.value.trim() : document.querySelector('#group-heading').value;
+    let membersList = [];
+    let globsList = [];
+    splitItemList(this.formFieldsMap['membersAndGlobs'].value).forEach((item) => {
+      if (isGlob(item)) {
+        globsList.push(item);
+      } else {
+        membersList.push(item);
+      }
+    })
+    const subGroups = splitItemList(this.formFieldsMap['nested'].value);
+    const desc = this.formFieldsMap['description-box'].value.trim();
+    const ownersVal = this.formFieldsMap['owners-box'].value.trim();
+    return {
+      "name": groupName,
+      "members": membersList.map((mem) => 'user:' + mem),
+      "globs": globsList.map((glob) => 'user:' + glob),
+      "nested": subGroups,
+      "description": desc,
+      "owners": ownersVal,
+    };
   }
 
   // returns a resolved promise, the subclass should override this when
