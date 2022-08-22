@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2974a05_e3822830",
+        "filename": "buildbucket/appengine/internal/buildcron/retention.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-22T19:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e04e4aa_69e4ad6d",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 77,
+        "endChar": 15
+      },
+      "revId": "47b15a839c65413c0b12b77cf1d9a53734b6e062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fece412e_d59f96c5",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-22T19:46:16Z",
       "side": 1,
       "message": "also oops",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "47b15a839c65413c0b12b77cf1d9a53734b6e062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d9ae5b0_b66f3c9e",
+        "filename": "buildbucket/appengine/internal/buildcron/retention_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-22T19:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fece412e_d59f96c5",
       "range": {
         "startLine": 37,
         "startChar": 1,
