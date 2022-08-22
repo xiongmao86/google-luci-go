@@ -22,6 +22,30 @@
       },
       "revId": "f6d9229f382051362976173fde422f4142b06cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "727f47ea_a93f09c2",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-22T20:59:22Z",
+      "side": 1,
+      "message": "Whops! copied this from the UpdateBuild rpc. What if I changed this to \"updates a build from the specified backend\" and can update it when UpdateBuildTask gets fleshed out more?",
+      "parentUuid": "4bfcfd3b_b8fc692c",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 30
+      },
+      "revId": "f6d9229f382051362976173fde422f4142b06cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
