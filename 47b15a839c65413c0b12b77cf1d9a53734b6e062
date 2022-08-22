@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af6cba6_a3c0b0a1",
+        "filename": "gae/impl/memory/datastore_query_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-22T19:45:25Z",
+      "side": 1,
+      "message": "this is just moved up",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 3
+      },
+      "revId": "47b15a839c65413c0b12b77cf1d9a53734b6e062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b61722b_23078833",
+        "filename": "gae/impl/memory/datastore_query_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-22T19:45:25Z",
+      "side": 1,
+      "message": "Note that this is actually the new part.",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 302,
+        "endChar": 3
+      },
+      "revId": "47b15a839c65413c0b12b77cf1d9a53734b6e062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999b54d4_8dcfb8b1",
+        "filename": "gae/impl/memory/datastore_query_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-22T19:45:25Z",
+      "side": 1,
+      "message": "and this was moved down",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 3
+      },
+      "revId": "47b15a839c65413c0b12b77cf1d9a53734b6e062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b548c89_911175cf",
+        "filename": "gae/impl/memory/datastore_query_execution.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-22T19:45:25Z",
+      "side": 1,
+      "message": "inline cast got moved up because we need to read the key now",
+      "range": {
+        "startLine": 315,
+        "startChar": 51,
+        "endLine": 315,
+        "endChar": 52
+      },
+      "revId": "47b15a839c65413c0b12b77cf1d9a53734b6e062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
