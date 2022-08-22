@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8280b6_a919c3c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-22T22:45:12Z",
+      "side": 1,
+      "message": "PTAL",
+      "parentUuid": "a427fdf2_5c4c02e4",
+      "revId": "20ef73aad4d712d21c8e9a2fee21ca5cc8688f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e7679da_b1de0d64",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-08-09T19:55:21Z",
       "side": 1,
       "message": "As discussed, this may exposed a bug that a CL has new patchset run ongoing, but it is not able to purge a cq vote based run due to not okay deps. It\u0027s actually cleaner to iterate at a higher level (i.e. in `triage` function at L110) that for each type of trigger (i.e. cqVote and newPatchset), go through the switch block with information relevant to the iterated type only. For example, runIndexes should point to the run that is triggered due to cq vote when iterating over cq vote trigger.",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 3
+      },
+      "revId": "20ef73aad4d712d21c8e9a2fee21ca5cc8688f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a866d499_d1670685",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-22T22:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e7679da_b1de0d64",
       "range": {
         "startLine": 146,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3474757b_ecfe427a",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-22T22:45:12Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "52b7e93a_24cfbbfe",
+      "revId": "20ef73aad4d712d21c8e9a2fee21ca5cc8688f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c3a8023_8b62cabd",
@@ -88,6 +148,24 @@
       "writtenOn": "2022-08-09T19:55:21Z",
       "side": 1,
       "message": "This might not be right, a newpatchset run could be created when there is an ongoing CQ run and vice versa. I believe we need to pass in all the current incomplete run IDs.",
+      "revId": "20ef73aad4d712d21c8e9a2fee21ca5cc8688f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df43a17_b09e6bad",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-22T22:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c3a8023_8b62cabd",
       "revId": "20ef73aad4d712d21c8e9a2fee21ca5cc8688f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
