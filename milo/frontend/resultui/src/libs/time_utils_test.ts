@@ -15,7 +15,7 @@
 import { assert } from 'chai';
 import { Duration } from 'luxon';
 
-import { displayCompactDuration, displayDuration } from '../../src/libs/time_utils';
+import { displayCompactDuration, displayCompactDurationUnits, displayDuration } from '../../src/libs/time_utils';
 
 describe('Time Utils Tests', () => {
   describe('displayDuration', () => {
@@ -77,6 +77,24 @@ describe('Time Utils Tests', () => {
     it("should display the duration in ms if it's less than 999.5ms", async () => {
       const duration = Duration.fromMillis(999.4999);
       assert.strictEqual(displayCompactDuration(duration), '999ms');
+    });
+  });
+
+  describe('displayCompactDurationUnits', () => {
+    it('should display d', async () => {
+      assert.strictEqual(displayCompactDurationUnits('3.5d'), 'd');
+    });
+    it('should display h', async () => {
+      assert.strictEqual(displayCompactDurationUnits('10h'), 'h');
+    });
+    it('should display m', async () => {
+      assert.strictEqual(displayCompactDurationUnits('1m'), 'm');
+    });
+    it('should display s', async () => {
+      assert.strictEqual(displayCompactDurationUnits('3s'), 's');
+    });
+    it('should display ms', async () => {
+      assert.strictEqual(displayCompactDurationUnits('1ms'), 'ms');
     });
   });
 });
