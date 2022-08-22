@@ -46,6 +46,30 @@
       },
       "revId": "97275b87f393e8d7e87eb572de424f7ee3a3a80a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a9e3e0_c9fe6eaf",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-22T04:13:06Z",
+      "side": 1,
+      "message": "Actually this could be even simpler. Including my other suggestions, you could do:\n\n```\nconst fieldElems \u003d Array.from(this.form.getElementsByClassName(\u0027form-control\u0027));\n\nthis.fields \u003d fieldElems.map((fieldElem) \u003d\u003e {\n  // Attach event listener to this field that validates on every input event.\n  fieldElem.addEventListener(\u0027input\u0027, () \u003d\u003e {\n    this.validate(field);\n  });\n  return {\n    element: fieldElem,\n    validatorNames: Array.from(fieldElem.classList).filter((name) \u003d\u003e { return name in validators; }),\n    errorElement: fieldElem.nextElementSibling,\n  }\n});\n```",
+      "parentUuid": "e4a647fd_7e9cc56f",
+      "range": {
+        "startLine": 269,
+        "startChar": 9,
+        "endLine": 269,
+        "endChar": 22
+      },
+      "revId": "97275b87f393e8d7e87eb572de424f7ee3a3a80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
