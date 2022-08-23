@@ -24,6 +24,7 @@ import '../../context/artifact_provider';
 import '../associated_bugs_badge';
 import '../expandable_entry';
 import './image_diff_artifact';
+import './link_artifact';
 import './text_artifact';
 import './text_diff_artifact';
 import { AppState, consumeAppState } from '../../context/app_state';
@@ -133,6 +134,11 @@ export class ResultEntryElement extends MobxLitElement {
   @computed private get textDiffArtifact() {
     return this.resultArtifacts.find((a) => a.artifactId === 'text_diff');
   }
+
+  @computed private get stainlessLogArtifact() {
+    return this.invArtifacts.find((a) => a.artifactId === 'stainless_logs');
+  }
+
   @computed private get imageDiffArtifactGroup() {
     return {
       expected: this.resultArtifacts.find((a) => a.artifactId === 'expected_image'),
@@ -295,6 +301,8 @@ export class ResultEntryElement extends MobxLitElement {
 
     return html`
       ${this.renderFailureReason()}${this.renderSummaryHtml()}
+      ${this.stainlessLogArtifact &&
+      html`<milo-link-artifact .artifact=${this.stainlessLogArtifact}> </milo-link-artifact>`}
       ${this.textDiffArtifact &&
       html` <milo-text-diff-artifact .artifact=${this.textDiffArtifact}> </milo-text-diff-artifact> `}
       ${this.imageDiffArtifactGroup.diff &&
