@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "520d8c88_fb04c1c4",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T01:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70570774_47b2da21",
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b2c996cc_0448e5c3",
         "filename": "auth_service/services/frontend/static/js/groups.js",
         "patchSetId": 21
@@ -64,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee45fad_8f2c97ef",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T01:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e0b14c0_1482bca6",
+      "range": {
+        "startLine": 256,
+        "startChar": 22,
+        "endLine": 256,
+        "endChar": 61
+      },
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9364e03a_bcf4c347",
@@ -77,6 +119,24 @@
       "writtenOn": "2022-08-23T00:10:56Z",
       "side": 1,
       "message": "probably don\u0027t need these log statements now",
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb8915b_7162972b",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T01:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9364e03a_bcf4c347",
       "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d94d8b_e2c71e78",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T01:04:40Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c869d052_6852a821",
+      "range": {
+        "startLine": 297,
+        "startChar": 41,
+        "endLine": 297,
+        "endChar": 43
+      },
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89d13ef6_1e410a82",
@@ -117,6 +201,24 @@
       "writtenOn": "2022-08-23T00:10:56Z",
       "side": 1,
       "message": "remove required?",
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea2b8a2_d17d8b1f",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 21
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T01:04:40Z",
+      "side": 1,
+      "message": "placeholder\u003d\"required\" or the class required?",
+      "parentUuid": "89d13ef6_1e410a82",
       "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
