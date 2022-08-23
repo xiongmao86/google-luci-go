@@ -41,6 +41,12 @@ const splitItemList = (list) => {
   return list.split('\n').map((item) => item.trim()).filter((item) => !!item);
 };
 
+// True if string looks like a glob pattern (and not as group member name).
+const isGlob = (item) => {
+  // Glob patterns contain '*' and '[]' not allowed in member names.
+  return item.search(/[\*\[\]]/) != -1;
+};
+
 // Sets classes for invalid element.
 const setInvalid = (formObj, errorMsg) => {
   formObj.element.classList.add('is-invalid');
@@ -70,12 +76,12 @@ const validators = {
   'membersAndGlobsList': [
     (value) => {
       // TODO(cjacomet): Check globs here as well.
-      return splitItemList(value).every((item) => {membersRe.test('user:' + item)});
+      return splitItemList(value).every((item) => membersRe.test('user:' + item));
     },
   ],
   'groupList': [
     (value) => {
-      return splitItemList(value).every((item) => {groupsRe.test(item)});
+      return splitItemList(value).every((item) => groupsRe.test(item));
     },
     'Invalid group name.'
   ],
@@ -265,12 +271,42 @@ class GroupForm {
     this.form.addEventListener('submit', (event) => {
       event.preventDefault();
       this.valid = true;
-      this.fields.forEach((formField) => { this.validate(formField);  });
-      // If valid -> submit w/ json
+      this.fields.forEach((formField) => { this.validate(formField); });
       if (this.valid) {
-        // TODO(cjacomet): Setup request and make GroupCreate API call.
+        const authGroup = this.getAuthGroupbject();
+        api.groupCreate(authGroup).then((resp) => {
+          console.log(resp);
+          location.reload();
+        }).catch((error) =>{
+          console.log(error);
+        });
       }
     })
+  }
+
+  getAuthGroupbject() {
+    const elementsMap = this.fields.reduce((map, obj) => {
+      map[obj.element.id] = obj.element.value.trim();
+      return map;
+    }, {});
+
+    // Create group vs update group.
+    const groupName = 'group-name-box' in elementsMap ? elementsMap['group-name-box'] : document.querySelector('#group-heading').value;
+    let membersList = [];
+    let globsList = [];
+    splitItemList(elementsMap['membersAndGlobs']).forEach((item) => { isGlob(item) ? globsList.push(item) : membersList.push(item); });
+    const subGroups = splitItemList(elementsMap['nested']);
+    const desc = elementsMap['description-box'];
+    const ownersVal = elementsMap['owners-box'];
+
+    return {
+      "name": groupName,
+      "members": membersList.map((mem) => 'user:' + mem),
+      "globs": globsList.map((glob) => 'user:' + glob),
+      "nested": subGroups,
+      "description": desc,
+      "owners": ownersVal,
+    };
   }
 
   // returns a resolved promise, the subclass should override this when
