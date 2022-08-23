@@ -167,6 +167,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "175f700f_ec4b0ad9",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-23T23:53:30Z",
+      "side": 1,
+      "message": "nit: adding a comment saying like `tokenType should be one of a token constant defined in proto.go`",
+      "range": {
+        "startLine": 292,
+        "startChar": 70,
+        "endLine": 292,
+        "endChar": 79
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa7c9a8_e28430eb",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-23T23:53:30Z",
+      "side": 1,
+      "message": "Agree that we keep it as int64. Changing the way the id is generated won\u0027t happen soon.",
+      "parentUuid": "f6c1e57c_ae83cb8f",
+      "range": {
+        "startLine": 292,
+        "startChar": 40,
+        "endLine": 292,
+        "endChar": 49
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "149df4bd_920f3ea3",
         "filename": "buildbucket/appengine/rpc/common.go",
         "patchSetId": 2
@@ -196,6 +243,29 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "149df4bd_920f3ea3",
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e335167d_54b68e4f",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-23T23:53:30Z",
+      "side": 1,
+      "message": "No need to validate this. The build is the returned value from validateBuildTaskToken. And that\u0027s from our datastore. We can always trust it that the value.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 19
+      },
       "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -383,6 +453,29 @@
         "startLine": 66,
         "startChar": 29,
         "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74441c7f_7c8c5625",
+        "filename": "buildbucket/proto.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-23T23:53:30Z",
+      "side": 1,
+      "message": "Nit: Since we are adding more token headers, we should group these similar constants together, like what we did at L55 for Well-known experiment strings. e.g:\n\n```\nconst(\nBuildTokenHeader \u003d \"x-build-token\"\nBuildbucketTokenHeader \u003d \"x-buildbucket-token\"\nBuildbucketBackendTokenHeader \u003d \"x-buildbucket-backend-token\"\n)\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
         "endChar": 40
       },
       "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
