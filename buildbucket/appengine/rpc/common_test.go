@@ -319,3 +319,50 @@ func TestValidateBuildToken(t *testing.T) {
 		})
 	})
 }
+
+func TestValidateBuildTaskToken(t *testing.T) {
+	t.Parallel()
+
+	Convey("validateBuildTaskToken", t, func() {
+		ctx := memory.Use(context.Background())
+		ctx, _ = testclock.UseTime(ctx, time.Unix(1444945245, 0))
+		tk1 := base64.RawURLEncoding.EncodeToString([]byte("a token"))
+		tk2 := base64.RawURLEncoding.EncodeToString([]byte("b token"))
+		build := &model.Build{
+			ID: 1,
+			Proto: &pb.Build{
+				Id: 1,
+				Builder: &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				},
+				Status: pb.Status_STARTED,
+			},
+			UpdateToken: tk1,
+		}
+		So(datastore.Put(ctx, build), ShouldBeNil)
+
+		Convey("Works", func() {
+			ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketBackendTokenHeader, tk1))
+			_, _, err := validateBuildTaskToken(ctx, "1", true)
+			So(err, ShouldBeNil)
+		})
+
+		Convey("Fails", func() {
+			Convey("if unmatched", func() {
+				ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketBackendTokenHeader, tk2))
+				_, _, err := validateBuildTaskToken(ctx, "1", true)
+				So(err, ShouldNotBeNil)
+			})
+			Convey("if missing", func() {
+				_, _, err := validateBuildTaskToken(ctx, "1", true)
+				So(err, ShouldNotBeNil)
+			})
+			Convey("if not int", func() {
+				_, _, err := validateBuildTaskToken(ctx, "one", true)
+				So(err, ShouldNotBeNil)
+			})
+		})
+	})
+}
