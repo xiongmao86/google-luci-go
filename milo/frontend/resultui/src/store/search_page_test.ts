@@ -87,7 +87,8 @@ describe('SearchPage', () => {
       listBuildersStub = sinon.stub(buildersService, 'listBuilders');
 
       listBuildersStub.callsFake(async ({ pageToken }) => listBuilderResponses[pageToken || 'page1']);
-      searchPage = SearchPage.create({ buildersService });
+      searchPage = SearchPage.create();
+      searchPage.setDependencies(buildersService, null);
 
       when(() => Boolean(searchPage.builderLoader?.loadedAll), done);
     });
@@ -153,7 +154,8 @@ describe('SearchPage', () => {
       const testHistoryService = new TestHistoryService(new PrpcClientExt({}, () => ''));
       queryTestsStub = sinon.stub(testHistoryService, 'queryTests');
 
-      searchPage = SearchPage.create({ testHistoryService });
+      searchPage = SearchPage.create();
+      searchPage.setDependencies(null, testHistoryService);
     });
 
     it('e2e', async () => {
