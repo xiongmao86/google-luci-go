@@ -39,7 +39,7 @@ func triageCLs(c *prjpb.Component, pm pmState) map[int64]*clInfo {
 		}
 	}
 	for _, info := range cls {
-		info.triage(pm)
+		info.triage(c, pm)
 	}
 	return cls
 }
@@ -94,31 +94,72 @@ type triagedCL struct {
 	// If true, purgeReason must be nil, and deps must be OK though they may contain
 	// not-yet-loaded deps.
 	cqReady bool
+
+	// nprReady is true if it can be used in the creation of a new patchset
+	// run.
+	nprReady bool
 }
 
 func isCQVotePurging(purgingCL *prjpb.PurgingCL) bool {
 	return purgingCL.GetTriggers().GetCqVoteTrigger() != nil || purgingCL.GetAllActiveTriggers()
 }
 
+func isNPRVotePurging(purgingCL *prjpb.PurgingCL) bool {
+	return purgingCL.GetTriggers().GetNewPatchsetRunTrigger() != nil || purgingCL.GetAllActiveTriggers()
+}
+
+func (info *clInfo) PRunCountByType(c *prjpb.Component) (int, int) {
+	var nCQVoteRuns, nNewPatchsetRuns int
+	for _, i := range info.runIndexes {
+		r := c.Pruns[i]
+		switch run.Mode(r.Mode) {
+		case run.NewPatchsetRun:
+			nNewPatchsetRuns++
+		case run.DryRun, run.FullRun, run.QuickDryRun:
+			nCQVoteRuns++
+		default:
+			panic(fmt.Errorf("unsupported runmode: %s", r.Mode))
+		}
+	}
+	return nCQVoteRuns, nNewPatchsetRuns
+}
+
 // triage sets the triagedCL part of clInfo.
 //
 // Expects non-triagedCL part of clInfo to be already set.
 // panics iff component is not in a valid state.
-func (info *clInfo) triage(pm pmState) {
+func (info *clInfo) triage(c *prjpb.Component, pm pmState) {
+	nCQVoteRuns, nNewPatchsetRuns := info.PRunCountByType(c)
+
 	switch {
-	case len(info.runIndexes) > 0:
+	case nCQVoteRuns > 0:
 		// Once CV supports API-based triggering, a CL may be both in purged
-		// state and have an incomplete Run at the same time. The presence in a
-		// Run is more important, so treat it as such.
+		// state and have an incomplete Run for the same type of trigger at the
+		// same time. The presence in a Run is more important, so treat it as
+		// such.
 		info.triageInCQVoteRun(pm)
 	case isCQVotePurging(info.purgingCL):
 		info.triageInCQVotePurge(pm)
 	case info.pcl.GetTriggers().GetCqVoteTrigger() != nil:
 		info.triageCQVoteNew(pm)
 	}
+
+	for _, r := range info.purgeReasons {
+		if r.GetAllActiveTriggers() {
+			return
+		}
+	}
+
+	switch {
+	case nNewPatchsetRuns > 0:
+		info.triageInNewPatchetRun(pm)
+	case isNPRVotePurging(info.purgingCL):
+		info.triageInNewPatchsetPurge(pm)
+	case info.pcl.GetTriggers().GetNewPatchsetRunTrigger() != nil:
+		info.triageNewPatchsetUploaded(pm)
+	}
 }
 
-// triageInCQVoteRun checks the pcl status, if ok, checks deps, then sets cqReady
 func (info *clInfo) triageInCQVoteRun(pm pmState) {
 	if info.pclStatusTriageReady() && info.pcl.GetTriggers().GetCqVoteTrigger() != nil {
 		pcl := info.pcl
@@ -128,6 +169,13 @@ func (info *clInfo) triageInCQVoteRun(pm pmState) {
 		if info.deps.OK() && !isCQVotePurging(info.purgingCL) {
 			info.cqReady = true
 		}
+	}
+}
+
+func (info *clInfo) triageInNewPatchetRun(pm pmState) {
+	if info.pclStatusTriageReady() && info.pcl.GetTriggers().GetNewPatchsetRunTrigger() != nil &&
+		!isNPRVotePurging(info.purgingCL) {
+		info.nprReady = true
 	}
 }
 
@@ -173,6 +221,20 @@ func (info *clInfo) triageInCQVotePurge(pm pmState) {
 	}
 }
 
+func (info *clInfo) triageInNewPatchsetPurge(pm pmState) {
+	// The PM hasn't noticed yet the completion of the async purge.
+	// The result of purging is modified CL, which may be observed by PM earlier
+	// than completion of purge.
+	//
+	// Thus, consider these CLs in potential Run Creation, but don't mark them
+	// ready in order to avoid creating new Runs.
+	if info.pclStatusTriageReady() && info.pcl.Triggers.GetNewPatchsetRunTrigger() != nil {
+		if len(info.pcl.GetConfigGroupIndexes()) == 0 {
+			panic(fmt.Errorf("PCL %d without ConfigGroup index not possible for CL not referenced by any Runs (partitioning bug?)", info.pcl.GetClid()))
+		}
+	}
+}
+
 func (info *clInfo) addPurgeReason(t *run.Trigger, clError *changelist.CLError) {
 	switch {
 	case t == nil:
@@ -206,7 +268,60 @@ func (info *clInfo) addPurgeReason(t *run.Trigger, clError *changelist.CLError) 
 		panic(fmt.Sprintf("impossible Run mode %q", t.GetMode()))
 	}
 }
+func (info *clInfo) triageNewPatchsetUploaded(pm pmState) {
+	pcl := info.pcl
+	clid := pcl.GetClid()
+	assumption := "not possible for CL not referenced by any Runs (partitioning bug?)"
+	switch s := pcl.GetStatus(); s {
+	case prjpb.PCL_DELETED, prjpb.PCL_UNWATCHED, prjpb.PCL_UNKNOWN:
+		panic(fmt.Errorf("PCL %d status %s %s", clid, s, assumption))
+	case prjpb.PCL_OK:
+		// OK.
+	default:
+		panic(fmt.Errorf("PCL has unrecognized status %s", s))
+	}
 
+	purgeReasonsApply := func(prs []*prjpb.PurgeReason) bool {
+		for _, r := range prs {
+			switch {
+			case r.GetAllActiveTriggers():
+				return true
+			case r.GetTriggers().GetNewPatchsetRunTrigger() != nil:
+				return true
+			}
+		}
+		return false
+	}
+	switch {
+	case pcl.GetSubmitted():
+		panic(fmt.Errorf("PCL %d submitted %s", clid, assumption))
+	case pcl.GetTriggers().GetNewPatchsetRunTrigger() == nil:
+		panic(fmt.Errorf("PCL %d not triggered %s", clid, assumption))
+	case purgeReasonsApply(pcl.GetPurgeReasons()):
+		info.purgeReasons = pcl.GetPurgeReasons()
+		return
+	}
+
+	cgIndexes := pcl.GetConfigGroupIndexes()
+	switch len(cgIndexes) {
+	case 0:
+		panic(fmt.Errorf("PCL %d without ConfigGroup index %s", clid, assumption))
+	case 1:
+		info.nprReady = true
+	default:
+		cgNames := make([]string, len(cgIndexes))
+		for i, idx := range cgIndexes {
+			cgNames[i] = pm.ConfigGroup(idx).ID.Name()
+		}
+		info.addPurgeReason(nil, &changelist.CLError{
+			Kind: &changelist.CLError_WatchedByManyConfigGroups_{
+				WatchedByManyConfigGroups: &changelist.CLError_WatchedByManyConfigGroups{
+					ConfigGroups: cgNames,
+				},
+			},
+		})
+	}
+}
 func (info *clInfo) triageCQVoteNew(pm pmState) {
 	pcl := info.pcl
 	clid := pcl.GetClid()
@@ -220,12 +335,23 @@ func (info *clInfo) triageCQVoteNew(pm pmState) {
 		panic(fmt.Errorf("PCL has unrecognized status %s", s))
 	}
 
+	purgeReasonsApply := func(prs []*prjpb.PurgeReason) bool {
+		for _, r := range prs {
+			switch {
+			case r.GetAllActiveTriggers():
+				return true
+			case r.GetTriggers().GetCqVoteTrigger() != nil:
+				return true
+			}
+		}
+		return false
+	}
 	switch {
 	case pcl.GetSubmitted():
 		panic(fmt.Errorf("PCL %d submitted %s", clid, assumption))
 	case pcl.GetTriggers().GetCqVoteTrigger() == nil:
 		panic(fmt.Errorf("PCL %d not triggered %s", clid, assumption))
-	case len(pcl.GetPurgeReasons()) > 0:
+	case purgeReasonsApply(pcl.GetPurgeReasons()):
 		info.purgeReasons = pcl.GetPurgeReasons()
 		return
 	}
