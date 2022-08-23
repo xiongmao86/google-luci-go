@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4197497a_8d592ce4",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-23T17:21:37Z",
+      "side": 1,
+      "message": "lets add the following fields:\n  * status\n  * status_details\n  * can_outlive_parent\n  * ancestor_ids\n  \n(these last two should be added to getLimited as well)",
+      "revId": "12b14b19ac3e28b5d80ccd7c3db42e0ae126e424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23d21bdf_153935bd",
         "filename": "buildbucket/appengine/rpc/search_builds.go",
         "patchSetId": 2
@@ -54,6 +71,30 @@
       "writtenOn": "2022-08-23T17:14:33Z",
       "side": 1,
       "message": "these can still leak information; you could still potentially search on a redacted field even if you can\u0027t subsequently observe it. Solving this would be quite tricky, I think, though. Let\u0027s just document for now? To exploit this, users would still be granted the list permission anyway.\n\nI\u0027m not sure where the best place to document this is... maybe in bbperms.go?",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 43
+      },
+      "revId": "12b14b19ac3e28b5d80ccd7c3db42e0ae126e424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b07787_86ceca04",
+        "filename": "buildbucket/appengine/rpc/search_builds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-23T17:21:37Z",
+      "side": 1,
+      "message": "actually on second thought; since we\u0027re scanning buckets anyway, can we just restrict searches to only the fields listed in the masks?",
+      "parentUuid": "6392c8b1_0334830f",
       "range": {
         "startLine": 179,
         "startChar": 1,
