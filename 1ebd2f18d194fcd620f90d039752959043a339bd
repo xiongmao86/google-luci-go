@@ -102,6 +102,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ba87d5f_609e4393",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-23T21:31:37Z",
+      "side": 1,
+      "message": "Should I change this to be a string and then in `validateBuildToken` (the one that is currently in use), I do conversion from int64 to string? that way the underlying function uses string?",
+      "range": {
+        "startLine": 292,
+        "startChar": 40,
+        "endLine": 292,
+        "endChar": 49
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "149df4bd_920f3ea3",
         "filename": "buildbucket/appengine/rpc/common.go",
         "patchSetId": 2
