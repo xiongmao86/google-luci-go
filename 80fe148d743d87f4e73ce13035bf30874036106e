@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "70570774_47b2da21",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-23T00:10:56Z",
+      "side": 1,
+      "message": "this doesn\u0027t need to be a field, can just be a local const var",
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b2c996cc_0448e5c3",
@@ -20,6 +37,137 @@
         "endLine": 254,
         "endChar": 26
       },
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0b14c0_1482bca6",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-23T00:10:56Z",
+      "side": 1,
+      "message": "you\u0027re now defining this object twice (once here and once in the return value), make it a const local var?",
+      "range": {
+        "startLine": 256,
+        "startChar": 22,
+        "endLine": 256,
+        "endChar": 61
+      },
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9364e03a_bcf4c347",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-23T00:10:56Z",
+      "side": 1,
+      "message": "probably don\u0027t need these log statements now",
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c869d052_6852a821",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-23T00:10:56Z",
+      "side": 1,
+      "message": "maybe call this \"name\" rather than \"cb\"",
+      "range": {
+        "startLine": 297,
+        "startChar": 41,
+        "endLine": 297,
+        "endChar": 43
+      },
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d13ef6_1e410a82",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 21
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-23T00:10:56Z",
+      "side": 1,
+      "message": "remove required?",
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef113c6e_8fd9f14d",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 21
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-23T00:10:56Z",
+      "side": 1,
+      "message": "remove required?",
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd994936_412e6415",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 21
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-23T00:10:56Z",
+      "side": 1,
+      "message": "remove required?",
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5743e8f1_1a9f85ff",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 21
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-23T00:10:56Z",
+      "side": 1,
+      "message": "remove required?",
       "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
