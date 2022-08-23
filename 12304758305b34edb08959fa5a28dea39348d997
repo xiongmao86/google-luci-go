@@ -70,6 +70,30 @@
       },
       "revId": "12304758305b34edb08959fa5a28dea39348d997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d7c5db_2671f571",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-23T16:57:21Z",
+      "side": 1,
+      "message": "got it! We can leave as string then so we don\u0027t have to add more tech debt.",
+      "parentUuid": "90ca0ff0_c2d82342",
+      "range": {
+        "startLine": 654,
+        "startChar": 2,
+        "endLine": 654,
+        "endChar": 17
+      },
+      "revId": "12304758305b34edb08959fa5a28dea39348d997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
