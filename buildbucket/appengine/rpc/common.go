@@ -18,6 +18,7 @@ import (
 	"context"
 	"crypto/subtle"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
@@ -275,7 +276,7 @@ func validateCommit(cm *pb.GitilesCommit) error {
 	return nil
 }
 
-// validateBuildToken validates the update token from the header.
+// validateToken validates the update token from the header.
 //
 // bID is mainly used to retrieve the build with the old build token
 // for validation, if known (i.e. in UpdateBuild, bID can be retrieved from
@@ -288,10 +289,12 @@ func validateCommit(cm *pb.GitilesCommit) error {
 // only attached in the context when scheduling a child build.
 // So missing the build token in ScheduleBuild doesn't necessarily mean there's an
 // error.
-func validateBuildToken(ctx context.Context, bID int64, requireToken bool) (*pb.TokenBody, *model.Build, error) {
+func validateToken(ctx context.Context, bID int64, requireToken bool, tokenType string) (*pb.TokenBody, *model.Build, error) {
 	md, _ := metadata.FromIncomingContext(ctx)
-	buildToks := md.Get(buildbucket.BuildbucketTokenHeader)
-	if len(buildToks) == 0 {
+	buildToks := md.Get(tokenType)
+
+	// Only want to perform this validation when token is BuildbucketTokenHeader
+	if len(buildToks) == 0 && tokenType == buildbucket.BuildbucketTokenHeader {
 		// TODO(crbug.com/1031205): remove buildbucket.BuildTokenHeader.
 		buildToks = md.Get(buildbucket.BuildTokenHeader)
 		if len(buildToks) > 0 {
@@ -302,7 +305,7 @@ func validateBuildToken(ctx context.Context, bID int64, requireToken bool) (*pb.
 		if !requireToken {
 			return nil, nil, nil
 		}
-		return nil, nil, appstatus.Errorf(codes.Unauthenticated, "missing header %q", buildbucket.BuildbucketTokenHeader)
+		return nil, nil, appstatus.Errorf(codes.Unauthenticated, "missing header %q", tokenType)
 	}
 
 	if len(buildToks) > 1 {
@@ -338,4 +341,18 @@ func validateBuildToken(ctx context.Context, bID int64, requireToken bool) (*pb.
 		return tokBody, bld, nil
 	}
 	return nil, nil, perm.NotFoundErr(ctx)
+}
+
+// validateBuildToken validates the update token for the UpdateBuild RPC
+func validateBuildToken(ctx context.Context, bID int64, requireToken bool) (*pb.TokenBody, *model.Build, error) {
+	return validateToken(ctx, bID, requireToken, buildbucket.BuildbucketTokenHeader)
+}
+
+// validateBuildTaskToken validates the update token for the UpdateBuildTask RPC
+func validateBuildTaskToken(ctx context.Context, bID string, requireToken bool) (*pb.TokenBody, *model.Build, error) {
+	intBuildID, err := strconv.ParseInt(bID, 0, 64)
+	if err != nil {
+		return nil, nil, errors.Reason("the build ID provided could not be converted from string to int64").Err()
+	}
+	return validateToken(ctx, intBuildID, requireToken, buildbucket.BuildbucketBackendTokenHeader)
 }

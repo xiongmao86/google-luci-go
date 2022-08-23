@@ -38,6 +38,11 @@ const BuildTokenHeader = "x-build-token"
 // TODO(crbug.com/1031205) Replace BuildTokenHeader with this.
 const BuildbucketTokenHeader = "x-buildbucket-token"
 
+// BuildbucketBackendTokenHeader is the gRPC metadata header that indicating 
+// the backend build task token.
+// Currently it's used by UpdateBuildTask RPC
+const BuildbucketBackendTokenHeader = "x-buildbucket-backend-token"
+
 // DummyBuildbucketToken is the dummy token for led builds.
 const DummyBuildbucketToken = "dummy token"
 
